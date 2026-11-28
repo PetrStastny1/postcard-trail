@@ -32,18 +32,46 @@ async function recordStartedMusic(page: Page) {
   })
 }
 
-/** Music files the page has requested, in order. */
+const musicFile = (url: string) => {
+  const { pathname } = new URL(url)
+  return pathname.includes('/music/') ? pathname.slice(pathname.lastIndexOf('/') + 1) : null
+}
+
+/** Music files the page has requested, in order, aborted ones included. */
 function recordMusicRequests(page: Page): string[] {
   const files: string[] = []
   page.on('request', (request) => {
-    const { pathname } = new URL(request.url())
-    if (pathname.includes('/music/')) files.push(pathname.slice(pathname.lastIndexOf('/') + 1))
+    const file = musicFile(request.url())
+    if (file) files.push(file)
+  })
+  return files
+}
+
+/** Music files the page has downloaded in full; a download aborted for the current track is not among them. */
+function recordFinishedMusic(page: Page): string[] {
+  const files: string[] = []
+  page.on('requestfinished', (request) => {
+    const file = musicFile(request.url())
+    if (file) files.push(file)
   })
   return files
 }
 
 /** The length in seconds of the track that started last. */
 const lastStartedSeconds = (page: Page) => page.evaluate(() => window.startedMusic?.at(-1)?.duration ?? 0)
+
+/** Decoded `AudioBuffer`s the page still holds, counted in the heap after a garbage collection. */
+async function liveAudioBuffers(page: Page): Promise<number> {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('HeapProfiler.collectGarbage')
+  const { result: prototype } = await cdp.send('Runtime.evaluate', { expression: 'AudioBuffer.prototype' })
+  if (!prototype.objectId) throw new Error('The page has no AudioBuffer prototype.')
+  const { objects } = await cdp.send('Runtime.queryObjects', { prototypeObjectId: prototype.objectId })
+  if (!objects.objectId) throw new Error('The heap query returned nothing.')
+  const { result } = await cdp.send('Runtime.callFunctionOn', { objectId: objects.objectId, functionDeclaration: 'function () { return this.length }', returnByValue: true })
+  await cdp.detach()
+  return Number(result.value)
+}
 
 const settingsIn = (locale: 'en' | 'cs') => ({ locale, soundEnabled: true, musicEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion: false, untimed: false, shownHintIds: [] })
 
@@ -69,6 +97,7 @@ test('no music loads before the first input; the first input loads the menu trac
 test('the game screen plays the game track and the title the menu track again', async ({ page }) => {
   await recordStartedMusic(page)
   const requests = recordMusicRequests(page)
+  const downloads = recordFinishedMusic(page)
   await page.goto('/')
   await page.getByRole('button', { name: 'Play' }).click()
   await expectState(page, 'question')
@@ -83,11 +112,15 @@ test('the game screen plays the game track and the title the menu track again', 
   await page.locator('[data-focus-id="pause-continue"]').click()
   await expectState(page, 'question')
   expect(await page.evaluate(() => window.startedMusic?.length), 'pause and settings keep the game track playing').toBe(startedInGame)
+  // The menu download the Play click began may be aborted for the game track and fetched again afterwards.
+  await expect.poll(() => downloads.includes('menu-loop-v2.mp3')).toBe(true)
+  const downloadsInGame = [...downloads]
+  expect(downloadsInGame.filter((file) => file === 'window-seat-loop-v2.mp3')).toHaveLength(1)
 
   await page.locator('.play-bar').getByRole('button', { name: 'Save and go to Home' }).click()
   await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
   await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(menuSeconds, 0)
-  expect(requests, 'each track is downloaded once').toEqual(['menu-loop-v2.mp3', 'window-seat-loop-v2.mp3'])
+  expect(downloads, 'the menu track plays from the kept file, without a new download').toEqual(downloadsInGame)
 })
 
 for (const [locale, words] of [
@@ -135,3 +168,27 @@ for (const [locale, words] of [
     await expect(music).toBeChecked()
   })
 }
+
+test('after trips between the title and the game the page holds only the playing track decoded', async ({ page }) => {
+  await recordStartedMusic(page)
+  const downloads = recordFinishedMusic(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expectState(page, 'question')
+  await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
+  await expect.poll(() => downloads.includes('menu-loop-v2.mp3')).toBe(true)
+  const downloadsBeforeTrips = [...downloads]
+  for (let trip = 0; trip < 2; trip++) {
+    await page.locator('.play-bar').getByRole('button', { name: 'Save and go to Home' }).click()
+    await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(menuSeconds, 0)
+    await page.getByRole('button', { name: 'Continue' }).click()
+    // A continued run opens in the pause.
+    await page.locator('[data-focus-id="pause-continue"]').click()
+    await expectState(page, 'question')
+    await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
+  }
+  expect(await page.evaluate(() => window.startedMusic?.length), 'each trip starts its track once').toBe(5)
+  // The track left behind is released once its one-second fade has ended.
+  await expect.poll(() => liveAudioBuffers(page), { timeout: 10_000 }).toBe(1)
+  expect(downloads, 'changing tracks needs no new download').toEqual(downloadsBeforeTrips)
+})

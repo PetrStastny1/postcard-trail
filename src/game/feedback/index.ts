@@ -52,8 +52,6 @@ const MUSIC_CROSSFADE_SECONDS = 1
 // Muting, unmuting and the music switch ramp the level instead of jumping, which would click.
 const MUSIC_LEVEL_FADE_SECONDS = 0.2
 
-const MUSIC_TRACKS: readonly MusicTrack[] = ['menu', 'game']
-
 // Short linear attack so every tone starts and ends at zero gain without a click.
 const ATTACK_SECONDS = 0.004
 
@@ -111,9 +109,12 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   let audio: { context: AudioContext; master: GainNode; music: GainNode } | undefined
   let musicTrack: MusicTrack | undefined
   let playingMusic: PlayingMusic | undefined
-  const musicBuffers: Partial<Record<MusicTrack, AudioBuffer>> = {}
+  // Compressed MP3 bytes (about 2 MB a track) stay, so a change of track never waits for the network; decoded audio
+  // (about 50 MB a track) is held only for the track that plays.
+  const compressedMusic: Partial<Record<MusicTrack, ArrayBuffer>> = {}
   // One download at a time, so the second track never competes with the first.
-  let musicLoading = false
+  let download: { track: MusicTrack; controller: AbortController } | undefined
+  let decodingTrack: MusicTrack | undefined
   // A failed track is tried again only on the next player input, so a missing file or no network is not hammered.
   let musicLoadFailed = false
   let audioUnavailable = false
@@ -146,38 +147,100 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     level.linearRampToValueAtTime(musicLevel(), now + MUSIC_LEVEL_FADE_SECONDS)
   }
 
-  function nextMusicToLoad(): MusicTrack | undefined {
-    const current = musicTrack ?? 'menu'
-    return [current, ...MUSIC_TRACKS.filter((track) => track !== current)].find((track) => !musicBuffers[track])
+  function otherTrack(track: MusicTrack): MusicTrack {
+    return track === 'menu' ? 'game' : 'menu'
   }
 
+  /**
+   * Downloads the compressed files, one at a time and the current track first. A download of the other track is
+   * aborted when the current one is still missing, so the player never waits for a track that does not play.
+   */
   function loadMusic(): void {
-    if (!audio || !musicEnabled || musicLoading || musicLoadFailed) return
-    const track = nextMusicToLoad()
+    if (!audio || !musicEnabled || musicLoadFailed) return
+    const current = musicTrack ?? 'menu'
+    if (download) {
+      if (download.track === current || compressedMusic[current]) return
+      download.controller.abort()
+      download = undefined
+    }
+    const track = [current, otherTrack(current)].find((candidate) => !compressedMusic[candidate])
     if (!track) return
-    const { context } = audio
-    musicLoading = true
-    fetch(musicUrls[track])
+    const controller = new AbortController()
+    download = { track, controller }
+    fetch(musicUrls[track], { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`${musicUrls[track]} answered ${response.status}`)
         return response.arrayBuffer()
       })
-      .then((bytes) => context.decodeAudioData(bytes))
       .then(
-        (buffer) => {
-          musicBuffers[track] = buffer
-          musicLoading = false
-          switchMusic()
-          loadMusic()
+        (bytes) => {
+          if (download?.controller !== controller) return
+          download = undefined
+          compressedMusic[track] = bytes
+          updateMusic()
         },
         () => {
-          // Music is optional: a failed download or decode leaves the game playing without it.
-          musicLoading = false
+          // A download this feedback aborted itself is no failure.
+          if (download?.controller !== controller) return
+          // Music is optional: a failed download leaves the game playing without it.
+          download = undefined
           musicLoadFailed = true
         },
       )
   }
 
+  /**
+   * Decodes the wanted track from a copy of its compressed bytes (`decodeAudioData` detaches the buffer it gets), so
+   * only the playing track is ever held decoded. A decode that finishes after the player has moved on is dropped.
+   */
+  function decodeMusic(track: MusicTrack, bytes: ArrayBuffer): void {
+    if (!audio || decodingTrack === track) return
+    decodingTrack = track
+    audio.context.decodeAudioData(bytes.slice(0)).then(
+      (buffer) => {
+        // `updateMusic` clears `decodingTrack` whenever the wanted track changes, so a stale decode ends here.
+        if (decodingTrack !== track) return
+        decodingTrack = undefined
+        startMusic(track, buffer)
+      },
+      () => {
+        if (decodingTrack !== track) return
+        // Bytes that do not decode are downloaded again on the next player input.
+        decodingTrack = undefined
+        delete compressedMusic[track]
+        musicLoadFailed = true
+      },
+    )
+  }
+
+  function wantedTrack(): MusicTrack | undefined {
+    return musicEnabled ? musicTrack : undefined
+  }
+
+  /**
+   * Fades the playing track out when it is no longer wanted and starts the wanted one: at once from its compressed
+   * bytes, or once they have downloaded.
+   */
+  function updateMusic(): void {
+    if (!audio) return
+    const wanted = wantedTrack()
+    if (playingMusic && playingMusic.track !== wanted) {
+      fadeOutMusic(playingMusic, audio.context.currentTime)
+      playingMusic = undefined
+    }
+    if (!musicEnabled) {
+      download?.controller.abort()
+      download = undefined
+      decodingTrack = undefined
+      return
+    }
+    if (decodingTrack !== wanted) decodingTrack = undefined
+    const bytes = wanted && compressedMusic[wanted]
+    if (wanted && bytes && !playingMusic) decodeMusic(wanted, bytes)
+    loadMusic()
+  }
+
+  /** The stopped source and its decoded buffer are released once the fade has ended. */
   function fadeOutMusic(playing: PlayingMusic, now: number): void {
     const gain = playing.crossfade.gain
     gain.cancelScheduledValues(now)
@@ -186,15 +249,10 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     playing.source.stop(now + MUSIC_CROSSFADE_SECONDS)
   }
 
-  /** Crossfades to the current track; the old one fades out at once, even while the new one is still loading. */
-  function switchMusic(): void {
-    if (!audio || !musicTrack || playingMusic?.track === musicTrack) return
+  function startMusic(track: MusicTrack, buffer: AudioBuffer): void {
+    if (!audio) return
     const { context, music } = audio
     const now = context.currentTime
-    if (playingMusic) fadeOutMusic(playingMusic, now)
-    playingMusic = undefined
-    const buffer = musicBuffers[musicTrack]
-    if (!buffer) return
     // The whole buffer loops: the v2 files are cut so their end flows into their start.
     const source = context.createBufferSource()
     source.buffer = buffer
@@ -206,8 +264,12 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     crossfade.gain.linearRampToValueAtTime(1, now + MUSIC_CROSSFADE_SECONDS)
     source.connect(crossfade)
     crossfade.connect(music)
+    source.onended = () => {
+      source.disconnect()
+      crossfade.disconnect()
+    }
     source.start(now)
-    playingMusic = { track: musicTrack, source, crossfade }
+    playingMusic = { track, source, crossfade }
   }
 
   function playTone(context: AudioContext, master: GainNode, tone: Tone): void {
@@ -249,7 +311,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
       musicLoadFailed = false
       if (audio) {
         resumeIfHalted(audio.context)
-        loadMusic()
+        updateMusic()
         return
       }
       if (audioUnavailable || typeof AudioContext === 'undefined') return
@@ -270,7 +332,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
       audio = { context, master, music }
       applyMasterLevel()
       resumeIfHalted(context)
-      loadMusic()
+      updateMusic()
     },
 
     play(cue) {
@@ -290,7 +352,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     setMusicEnabled(enabled) {
       musicEnabled = enabled
       applyMusicLevel()
-      loadMusic()
+      updateMusic()
     },
 
     setVibrationEnabled(enabled) {
@@ -299,7 +361,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
 
     setMusicTrack(track) {
       musicTrack = track
-      switchMusic()
+      updateMusic()
     },
 
     setPageHidden(hidden) {
