@@ -437,60 +437,60 @@
     {
       "id": "B08",
       "place": {
-        "en": "Right beside the sculptural group on Heroes’ Square",
-        "cs": "Přímo u sousoší na Náměstí hrdinů"
+        "en": "On the terrace of Fisherman’s Bastion on Castle Hill",
+        "cs": "Na terase Rybářské bašty na Hradním kopci"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/B08.webp",
       "sceneAlt": {
-        "en": "A winged figure atop a column holds two separate metal objects, one topped with a small cross and the other with two bars",
-        "cs": "Okřídlená postava na sloupu nese v rukou dva oddělené kovové předměty, jeden s malým křížem nahoře a druhý se dvěma příčkami"
+        "en": "White stone turrets with conical roofs above a staircase and terraces with arched arcades",
+        "cs": "Bílé kamenné věžičky s kuželovými střechami nad schodištěm a terasami s obloukovými arkádami"
       },
       "question": {
-        "en": "Which Budapest monument has a winged figure holding a crown and a double cross atop its tall column?",
-        "cs": "Který budapešťský památník má na vysokém sloupu okřídlenou postavu s korunou a dvojitým křížem?"
+        "en": "Which Budapest lookout terrace with white conical turrets can you see?",
+        "cs": "Kterou budapešťskou vyhlídkovou terasu s bílými kuželovitými věžičkami vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Millennium Monument",
-            "cs": "Památník tisíciletí"
+            "en": "Fisherman’s Bastion",
+            "cs": "Rybářská bašta"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Liberty Statue on Gellért Hill",
-            "cs": "Socha svobody na Gellértově vrchu"
+            "en": "Citadella",
+            "cs": "Citadela"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Memorial to the Victims of the German Occupation",
-            "cs": "Památník obětem německé okupace"
+            "en": "Castle Garden Bazaar",
+            "cs": "Hradní bazar"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Shoes on the Danube Bank",
-            "cs": "Boty na břehu Dunaje"
+            "en": "Elizabeth Lookout",
+            "cs": "Vyhlídka Alžběty"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Heroes’ Square, you can see the winged Gabriel holding a crown and a double cross.",
-        "cs": "Na Náměstí hrdinů vidíš, že okřídlený Gabriel drží korunu a dvojitý kříž."
+        "en": "At Fisherman’s Bastion on Castle Hill, you can see white turrets with conical roofs above the lookout terraces.",
+        "cs": "Na Rybářské baště na Hradním kopci vidíš bílé věžičky s kuželovými střechami nad vyhlídkovými terasami."
       },
       "sourceUrls": [
-        "https://ligetbudapest.hu/en/visitor-information/statue-of-archangel-gabriel",
-        "https://en.wikipedia.org/wiki/Heroes%27_Square_(Budapest)"
+        "https://budavar.abtk.hu/en/streets-squares-buildings/fishermen-s-bastion.html",
+        "https://en.wikipedia.org/wiki/Fisherman%27s_Bastion"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Budapest,_H%C5%91s%C3%B6k_tere_G%C3%A1briel_arkangyal_szobor_2022_02.jpg"
+        "https://commons.wikimedia.org/wiki/File:2022-03_Budapest_-_Fisherman%27s_Bastion_%284%29.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
