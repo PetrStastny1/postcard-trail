@@ -2,7 +2,7 @@
 
 **Trasa** — Gellértův vrch → Hradní kopec → lanovka → Řetězový most → Parlament → Oktogon → Náměstí hrdinů → Rybářská bašta → M1 → Městský park.
 **Pohlednice** — scéna B04.
-**Ověřeno** — 26. 11. 2026. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08, volby B08 a B10 a rozlišovací znak B10; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace), vzhled zámku podle fotografie https://commons.wikimedia.org/wiki/File:Volt_Rudny%C3%A1nszky-kast%C3%A9ly_(1296._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08, volby B08 a B10 a rozlišovací znak B10 a v poli Scéna B08 zdůrazněna kuželová střecha jako znak proti rozhledně; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace), vzhled zámku podle fotografie https://commons.wikimedia.org/wiki/File:Volt_Rudny%C3%A1nszky-kast%C3%A9ly_(1296._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## B01 · Lehká
 
@@ -115,4 +115,4 @@
 - **Po odpovědi CS** — Zpátky na povrchu v Městském parku vidíš hrad Vajdahunyad a jeho věžičky nad vodou.
 - **After answering EN** — Back above ground in City Park, you can see Vajdahunyad Castle and its turrets over the water.
 - **Stabilní** · [Místní či oficiální zdroj](<https://ligetbudapest.hu/en/vajdahunyad-castle>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Vajdahunyad_Castle>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Vajdahunyad_vára_Budapest_September_2013.jpg>)
-- **Rozlišovací znak** — Gotizující věžičky a štíty stojí přímo u klidné vody v rovinatém městském parku. Budínský hrad a Citadela naopak leží vysoko nad Dunajem a zámek Nagytétény na jihu města je žlutá barokní budova s dlouhým průčelím bez gotizujících věžiček, kterou od Dunaje odděluje železnice a silnice.
+- **Rozlišovací znak** — Gotizující věžičky a štíty stojí přímo u klidné vody v rovinatém městském parku. Budínský hrad a Citadela naopak leží vysoko nad Dunajem a zámek Nagytétény na jihu města je žlutá barokní budova s dlouhým průčelím bez gotizujících věžiček.
