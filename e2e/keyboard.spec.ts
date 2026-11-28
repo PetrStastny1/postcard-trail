@@ -199,6 +199,8 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await page.keyboard.press('Enter')
     await page.keyboard.press('Enter')
     await expect(page.locator('.play-title')).toHaveText('Paris · 3/10')
+    // A pause opened while the scene still loads gains the skip once the scene shows, so wait for the question.
+    await expectState(page, 'question')
 
     // Escape on the game pauses; in the pause it works like ×, which continues.
     await page.keyboard.press('Escape')
