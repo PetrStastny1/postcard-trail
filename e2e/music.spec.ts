@@ -17,12 +17,21 @@ interface StartedMusic {
 declare global {
   interface Window {
     startedMusic?: StartedMusic[]
+    audioContexts?: AudioContext[]
   }
 }
 
 async function recordStartedMusic(page: Page) {
   await page.addInitScript(() => {
     window.startedMusic = []
+    window.audioContexts = []
+    const Original = window.AudioContext
+    window.AudioContext = class extends Original {
+      constructor(...args: ConstructorParameters<typeof AudioContext>) {
+        super(...args)
+        window.audioContexts?.push(this)
+      }
+    }
     const start = AudioBufferSourceNode.prototype.start
     AudioBufferSourceNode.prototype.start = function (...args: Parameters<typeof start>) {
       const { buffer, loop, loopStart, loopEnd } = this
@@ -101,8 +110,9 @@ test('the game screen plays the game track and the title the menu track again', 
   await page.goto('/')
   await page.getByRole('button', { name: 'Play' }).click()
   await expectState(page, 'question')
-  expect(requests[0]).toBe('menu-loop-v2.mp3')
   await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
+  await expect.poll(() => downloads.length).toBe(2)
+  expect(requests, 'the first click on Play downloads the game track first and never the menu before it').toEqual(['window-seat-loop-v2.mp3', 'menu-loop-v2.mp3'])
 
   await page.locator('[data-focus-id="play-pause"]').click()
   const startedInGame = await page.evaluate(() => window.startedMusic?.length)
@@ -112,10 +122,7 @@ test('the game screen plays the game track and the title the menu track again', 
   await page.locator('[data-focus-id="pause-continue"]').click()
   await expectState(page, 'question')
   expect(await page.evaluate(() => window.startedMusic?.length), 'pause and settings keep the game track playing').toBe(startedInGame)
-  // The menu download the Play click began may be aborted for the game track and fetched again afterwards.
-  await expect.poll(() => downloads.includes('menu-loop-v2.mp3')).toBe(true)
   const downloadsInGame = [...downloads]
-  expect(downloadsInGame.filter((file) => file === 'window-seat-loop-v2.mp3')).toHaveLength(1)
 
   await page.locator('.play-bar').getByRole('button', { name: 'Save and go to Home' }).click()
   await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
@@ -176,7 +183,7 @@ test('after trips between the title and the game the page holds only the playing
   await page.getByRole('button', { name: 'Play' }).click()
   await expectState(page, 'question')
   await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
-  await expect.poll(() => downloads.includes('menu-loop-v2.mp3')).toBe(true)
+  await expect.poll(() => downloads.length).toBe(2)
   const downloadsBeforeTrips = [...downloads]
   for (let trip = 0; trip < 2; trip++) {
     await page.locator('.play-bar').getByRole('button', { name: 'Save and go to Home' }).click()
@@ -191,4 +198,76 @@ test('after trips between the title and the game the page holds only the playing
   // The track left behind is released once its one-second fade has ended.
   await expect.poll(() => liveAudioBuffers(page), { timeout: 10_000 }).toBe(1)
   expect(downloads, 'changing tracks needs no new download').toEqual(downloadsBeforeTrips)
+})
+
+async function homeFromGame(page: Page) {
+  await page.locator('.play-bar').getByRole('button', { name: 'Save and go to Home' }).click()
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
+}
+
+/** A continued run opens in the pause. */
+async function continueGame(page: Page) {
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.locator('[data-focus-id="pause-continue"]').click()
+  await expectState(page, 'question')
+}
+
+test('with the audio context suspended and its resume refused, trips hold at most two decoded tracks and then one', async ({ page }) => {
+  await recordStartedMusic(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expectState(page, 'question')
+  await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
+  // As after an iOS interruption: the clock stands still and the player's inputs cannot resume it.
+  await page.evaluate(async () => {
+    const context = window.audioContexts?.[0]
+    if (!context) throw new Error('No audio context was created.')
+    await context.suspend()
+    context.resume = () => Promise.resolve()
+  })
+  for (let trip = 0; trip < 3; trip++) {
+    await homeFromGame(page)
+    await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(menuSeconds, 0)
+    expect(await liveAudioBuffers(page), 'during the crossfade').toBeLessThanOrEqual(2)
+    await expect.poll(() => liveAudioBuffers(page), { timeout: 5_000 }).toBe(1)
+    await continueGame(page)
+    await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
+    expect(await liveAudioBuffers(page), 'during the crossfade').toBeLessThanOrEqual(2)
+    await expect.poll(() => liveAudioBuffers(page), { timeout: 5_000 }).toBe(1)
+  }
+  expect(await page.evaluate(() => window.audioContexts?.[0]?.state)).toBe('suspended')
+})
+
+test('quick trips between the title and the game never hold more than two decoded tracks', async ({ page }) => {
+  await recordStartedMusic(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expectState(page, 'question')
+  await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
+  const peaks: number[] = []
+  for (let trip = 0; trip < 4; trip++) {
+    await homeFromGame(page)
+    peaks.push(await liveAudioBuffers(page))
+    await continueGame(page)
+    peaks.push(await liveAudioBuffers(page))
+  }
+  expect(Math.max(...peaks), `live decoded tracks after each change: ${peaks.join(', ')}`).toBeLessThanOrEqual(2)
+  await expect.poll(() => liveAudioBuffers(page), { timeout: 5_000 }).toBe(1)
+  await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
+})
+
+test('a route that does not load leaves the menu track playing', async ({ page }) => {
+  await recordStartedMusic(page)
+  const downloads = recordFinishedMusic(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.keyboard.press('Escape')
+  await expect.poll(() => downloads.length).toBe(2)
+  await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(menuSeconds, 0)
+  await page.route('**/src/content/routes/paris.json*', (route) => route.abort())
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expect(page.locator('.route-error')).toBeVisible()
+  await page.waitForTimeout(1_500)
+  expect(await lastStartedSeconds(page)).toBeCloseTo(menuSeconds, 0)
+  expect(await liveAudioBuffers(page)).toBe(1)
 })

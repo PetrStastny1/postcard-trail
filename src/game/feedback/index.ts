@@ -51,6 +51,11 @@ const MUSIC_VOLUME = 0.25
 const MUSIC_CROSSFADE_SECONDS = 1
 // Muting, unmuting and the music switch ramp the level instead of jumping, which would click.
 const MUSIC_LEVEL_FADE_SECONDS = 0.2
+// A track still fading out when the next change comes is cut this fast, short enough to free its memory at once and
+// long enough not to click.
+const MUSIC_CUT_SECONDS = 0.03
+// The release waits a little past the fade, so a running context has played the fade to silence first.
+const MUSIC_RELEASE_MARGIN_MS = 100
 
 // Short linear attack so every tone starts and ends at zero gain without a click.
 const ATTACK_SECONDS = 0.004
@@ -95,6 +100,7 @@ interface PlayingMusic {
   track: MusicTrack
   source: AudioBufferSourceNode
   crossfade: GainNode
+  releaseTimer: ReturnType<typeof setTimeout> | undefined
 }
 
 /** `musicUrls` are fetched only after `unlock()`, so the music is never part of the start payload. */
@@ -109,6 +115,9 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   let audio: { context: AudioContext; master: GainNode; music: GainNode } | undefined
   let musicTrack: MusicTrack | undefined
   let playingMusic: PlayingMusic | undefined
+  let fadingMusic: PlayingMusic | undefined
+  // Set while `unlock()` waits for the input handler to choose the track of the next screen.
+  let musicUpdateScheduled = false
   // Compressed MP3 bytes (about 2 MB a track) stay, so a change of track never waits for the network; decoded audio
   // (about 50 MB a track) is held only for the track that plays.
   const compressedMusic: Partial<Record<MusicTrack, ArrayBuffer>> = {}
@@ -151,6 +160,10 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     return track === 'menu' ? 'game' : 'menu'
   }
 
+  function wantedTrack(): MusicTrack | undefined {
+    return musicEnabled ? musicTrack : undefined
+  }
+
   /**
    * Downloads the compressed files, one at a time and the current track first. A download of the other track is
    * aborted when the current one is still missing, so the player never waits for a track that does not play.
@@ -190,21 +203,21 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   }
 
   /**
-   * Decodes the wanted track from a copy of its compressed bytes (`decodeAudioData` detaches the buffer it gets), so
-   * only the playing track is ever held decoded. A decode that finishes after the player has moved on is dropped.
+   * Decodes one track at a time from a copy of its compressed bytes (`decodeAudioData` detaches the buffer it gets).
+   * A track that fades out meanwhile is let go first, so at most two decoded tracks are ever alive.
    */
   function decodeMusic(track: MusicTrack, bytes: ArrayBuffer): void {
-    if (!audio || decodingTrack === track) return
+    if (!audio) return
+    if (fadingMusic) retireMusic(fadingMusic, MUSIC_CUT_SECONDS)
     decodingTrack = track
     audio.context.decodeAudioData(bytes.slice(0)).then(
       (buffer) => {
-        // `updateMusic` clears `decodingTrack` whenever the wanted track changes, so a stale decode ends here.
-        if (decodingTrack !== track) return
         decodingTrack = undefined
-        startMusic(track, buffer)
+        // A track the player has left again while it decoded is dropped; the current state decides what comes next.
+        if (wantedTrack() === track && playingMusic?.track !== track) crossfadeTo(track, buffer)
+        else updateMusic()
       },
       () => {
-        if (decodingTrack !== track) return
         // Bytes that do not decode are downloaded again on the next player input.
         decodingTrack = undefined
         delete compressedMusic[track]
@@ -213,45 +226,57 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     )
   }
 
-  function wantedTrack(): MusicTrack | undefined {
-    return musicEnabled ? musicTrack : undefined
-  }
-
   /**
-   * Fades the playing track out when it is no longer wanted and starts the wanted one: at once from its compressed
-   * bytes, or once they have downloaded.
+   * Brings the playing track in line with the wanted one. The playing track goes on unchanged until the new one is
+   * decoded and then crossfades with it; it falls silent at once only when nothing will replace it soon: music off, or
+   * a new track that has not downloaded yet.
    */
   function updateMusic(): void {
     if (!audio) return
     const wanted = wantedTrack()
-    if (playingMusic && playingMusic.track !== wanted) {
-      fadeOutMusic(playingMusic, audio.context.currentTime)
-      playingMusic = undefined
-    }
     if (!musicEnabled) {
       download?.controller.abort()
       download = undefined
-      decodingTrack = undefined
-      return
     }
-    if (decodingTrack !== wanted) decodingTrack = undefined
+    if (playingMusic?.track === wanted) return loadMusic()
     const bytes = wanted && compressedMusic[wanted]
-    if (wanted && bytes && !playingMusic) decodeMusic(wanted, bytes)
+    if (playingMusic && !bytes) {
+      retireMusic(playingMusic, MUSIC_CROSSFADE_SECONDS)
+      playingMusic = undefined
+    }
+    if (wanted && bytes && !decodingTrack) decodeMusic(wanted, bytes)
     loadMusic()
   }
 
-  /** The stopped source and its decoded buffer are released once the fade has ended. */
-  function fadeOutMusic(playing: PlayingMusic, now: number): void {
-    const gain = playing.crossfade.gain
+  /**
+   * Fades the track out over `seconds` and then lets it go: stopped, disconnected and without its buffer, so the decoded
+   * audio can be freed. The release runs on a timer rather than on `ended`, because a suspended context never ends a
+   * source and would otherwise keep every left track decoded.
+   */
+  function retireMusic(retiring: PlayingMusic, seconds: number): void {
+    if (!audio) return
+    const now = audio.context.currentTime
+    const gain = retiring.crossfade.gain
     gain.cancelScheduledValues(now)
     gain.setValueAtTime(gain.value, now)
-    gain.linearRampToValueAtTime(0, now + MUSIC_CROSSFADE_SECONDS)
-    playing.source.stop(now + MUSIC_CROSSFADE_SECONDS)
+    gain.linearRampToValueAtTime(0, now + seconds)
+    retiring.source.stop(now + seconds)
+    clearTimeout(retiring.releaseTimer)
+    retiring.releaseTimer = setTimeout(() => {
+      retiring.source.stop()
+      retiring.source.disconnect()
+      retiring.crossfade.disconnect()
+      retiring.source.buffer = null
+      if (fadingMusic === retiring) fadingMusic = undefined
+    }, seconds * 1000 + MUSIC_RELEASE_MARGIN_MS)
+    if (fadingMusic && fadingMusic !== retiring) retireMusic(fadingMusic, MUSIC_CUT_SECONDS)
+    fadingMusic = retiring
   }
 
-  function startMusic(track: MusicTrack, buffer: AudioBuffer): void {
+  function crossfadeTo(track: MusicTrack, buffer: AudioBuffer): void {
     if (!audio) return
     const { context, music } = audio
+    if (playingMusic) retireMusic(playingMusic, MUSIC_CROSSFADE_SECONDS)
     const now = context.currentTime
     // The whole buffer loops: the v2 files are cut so their end flows into their start.
     const source = context.createBufferSource()
@@ -264,12 +289,8 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     crossfade.gain.linearRampToValueAtTime(1, now + MUSIC_CROSSFADE_SECONDS)
     source.connect(crossfade)
     crossfade.connect(music)
-    source.onended = () => {
-      source.disconnect()
-      crossfade.disconnect()
-    }
     source.start(now)
-    playingMusic = { track, source, crossfade }
+    playingMusic = { track, source, crossfade, releaseTimer: undefined }
   }
 
   function playTone(context: AudioContext, master: GainNode, tone: Tone): void {
@@ -301,6 +322,20 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     })
   }
 
+  /**
+   * `unlock()` runs in a capturing listener, before the handler of the same input shows the next screen and chooses
+   * its track. Listeners of a real input each end in a microtask checkpoint, so only a new task comes after them;
+   * the first download is then the track of the screen the input leads to.
+   */
+  function scheduleMusicUpdate(): void {
+    if (musicUpdateScheduled) return
+    musicUpdateScheduled = true
+    setTimeout(() => {
+      musicUpdateScheduled = false
+      updateMusic()
+    }, 0)
+  }
+
   function vibrate(durationMs: number): void {
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return
     navigator.vibrate(durationMs)
@@ -311,7 +346,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
       musicLoadFailed = false
       if (audio) {
         resumeIfHalted(audio.context)
-        updateMusic()
+        scheduleMusicUpdate()
         return
       }
       if (audioUnavailable || typeof AudioContext === 'undefined') return
@@ -332,7 +367,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
       audio = { context, master, music }
       applyMasterLevel()
       resumeIfHalted(context)
-      updateMusic()
+      scheduleMusicUpdate()
     },
 
     play(cue) {

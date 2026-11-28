@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { afterEach, beforeEach, test } from 'node:test'
+import { afterEach, beforeEach, mock, test } from 'node:test'
 import { setFlagsFromString } from 'node:v8'
 import { runInNewContext } from 'node:vm'
 import { createFeedback, type FeedbackCue } from './index.ts'
@@ -70,15 +70,23 @@ class FakeAudioBuffer {
 }
 
 class FakeBufferSource {
-  buffer: FakeAudioBuffer | null = null
+  #buffer: FakeAudioBuffer | null = null
+  #bufferSet = false
+  // Like the browser, a source takes one buffer; only null may follow, which lets the buffer go.
+  get buffer(): FakeAudioBuffer | null {
+    return this.#buffer
+  }
+  set buffer(buffer: FakeAudioBuffer | null) {
+    if (buffer && this.#bufferSet) throw new Error('InvalidStateError: the buffer is already set')
+    if (buffer) this.#bufferSet = true
+    this.#buffer = buffer
+  }
   loop = false
   loopStart = 0
   loopEnd = 0
   target: FakeGain | undefined
   startTime: number | undefined
-  stopTime: number | undefined
-  onended: (() => void) | null = null
-  ended = false
+  stopTimes: number[] = []
   connect(target: FakeGain) {
     this.target = target
   }
@@ -88,8 +96,13 @@ class FakeBufferSource {
   start(time: number) {
     this.startTime = time
   }
-  stop(time: number) {
-    this.stopTime = time
+  /** When the source was first asked to stop, i.e. the end of its fade. */
+  get stopTime(): number | undefined {
+    return this.stopTimes[0]
+  }
+  stop(time = 0) {
+    assert.ok(this.startTime !== undefined, 'a source is stopped only after it started')
+    this.stopTimes.push(time)
   }
 }
 
@@ -167,15 +180,7 @@ class FakeAudioContext {
       else call.finish()
     })
   }
-  /** The browser reaches the stop time of every stopped source and lets go of the ended ones. */
-  endStoppedSources() {
-    for (const source of this.sources) {
-      if (source.stopTime === undefined || source.ended) continue
-      source.ended = true
-      source.onended?.()
-    }
-    this.sources = this.sources.filter((source) => !source.ended)
-  }
+
   resume() {
     this.resumeCalls += 1
     if (FakeAudioContext.resumeRejects) return Promise.reject(new Error('NotAllowedError'))
@@ -276,10 +281,12 @@ beforeEach(() => {
   fetchCalls = []
   installFetch()
   installAudioContext()
+  mock.timers.enable({ apis: ['setTimeout'] })
   installNavigator(true)
 })
 
 afterEach(() => {
+  mock.timers.reset()
   Reflect.deleteProperty(globalThis, 'AudioContext')
   if (originalFetch) Object.defineProperty(globalThis, 'fetch', originalFetch)
   else Reflect.deleteProperty(globalThis, 'fetch')
@@ -790,6 +797,15 @@ const GAME_URL = musicUrls.game
 setFlagsFromString('--expose-gc')
 const collectGarbage = runInNewContext('gc') as () => void
 
+/** Lets `ms` of wall-clock time pass (timers are mocked) and every promise chain started by it settle. */
+async function elapse(ms = 0) {
+  mock.timers.tick(ms)
+  for (let round = 0; round < 4; round++) {
+    await settle()
+    mock.timers.tick(0)
+  }
+}
+
 const answered = new WeakSet<FetchCall>()
 
 /** Answers the oldest open request and lets the download and the decode finish. */
@@ -798,13 +814,13 @@ async function answerFetch(answer: (call: FetchCall) => void = (call) => call.su
   assert.ok(call, 'a music request is open')
   answered.add(call)
   answer(call)
-  await settle()
+  await elapse()
   return call
 }
 
 const requestedUrls = () => fetchCalls.map((call) => call.url)
 const decodedUrls = (context: FakeAudioContext) => context.decodes.map((call) => call.url)
-/** Sources started and not yet stopped. */
+/** Tracks started and not asked to stop. */
 const playingUrls = (context: FakeAudioContext) => context.sources.filter((source) => source.stopTime === undefined).map((source) => source.buffer?.url)
 
 function lastSource(context: FakeAudioContext): FakeBufferSource {
@@ -819,14 +835,20 @@ function crossfadeOf(source: FakeBufferSource): FakeGain {
   return crossfade
 }
 
-/** Decoded buffers that are still reachable once ended sources are let go and garbage is collected. */
+/** Decoded buffers still reachable after a garbage collection; the fake context keeps every source it made. */
 async function liveDecodedBuffers(context: FakeAudioContext): Promise<number> {
-  context.endStoppedSources()
   await settle()
   collectGarbage()
   await settle()
   collectGarbage()
   return context.decodedBuffers.filter((buffer) => buffer.deref() !== undefined).length
+}
+
+/** A released source: stopped now, disconnected and without its buffer. */
+function assertReleased(source: FakeBufferSource) {
+  assert.equal(source.buffer, null, 'the source lets its buffer go')
+  assert.equal(source.target, undefined, 'the source is disconnected')
+  assert.equal(source.stopTimes.at(-1), 0, 'the source is stopped at once')
 }
 
 /** Unlocks with the menu track on screen: the menu plays and the game file waits compressed. */
@@ -835,6 +857,7 @@ async function playingMenu(settings = allOn) {
   feedback.setMusicTrack('menu')
   feedback.unlock()
   const context = onlyContext()
+  await elapse()
   await answerFetch()
   await answerFetch()
   return { feedback, context }
@@ -845,9 +868,25 @@ test('M1 before unlock nothing is downloaded, even with a track chosen or music 
   feedback.setMusicTrack('menu')
   feedback.setMusicEnabled(true)
   feedback.setPageHidden(false)
-  await settle()
+  await elapse()
   assert.equal(fetchCalls.length, 0)
   assert.equal(FakeAudioContext.instances.length, 0)
+})
+
+test('M1 the first download waits for the input handler, so it is the track of the screen the input leads to', async () => {
+  const feedback = createFeedback(allOn, musicUrls)
+  feedback.setMusicTrack('menu')
+  feedback.unlock()
+  assert.equal(fetchCalls.length, 0, 'unlock itself fetches nothing within the input')
+  feedback.setMusicTrack('game')
+  await elapse()
+  assert.deepEqual(requestedUrls(), [GAME_URL], 'the menu is neither downloaded nor aborted')
+
+  const title = createFeedback(allOn, musicUrls)
+  title.setMusicTrack('menu')
+  title.unlock()
+  await elapse()
+  assert.deepEqual(requestedUrls(), [GAME_URL, MENU_URL], 'an input that keeps the screen loads its track after the handler')
 })
 
 test('M1 unlock downloads the track of the current screen first and the other one only after it', async () => {
@@ -855,13 +894,14 @@ test('M1 unlock downloads the track of the current screen first and the other on
   feedback.setMusicTrack('game')
   feedback.unlock()
   feedback.unlock()
+  await elapse()
   assert.deepEqual(requestedUrls(), [GAME_URL], 'one request at a time, the current track first')
   await answerFetch()
   assert.deepEqual(requestedUrls(), [GAME_URL, MENU_URL])
   await answerFetch()
   feedback.unlock()
   feedback.setMusicTrack('menu')
-  await settle()
+  await elapse()
   assert.equal(fetchCalls.length, 2, 'a downloaded track is not downloaded again')
 })
 
@@ -876,6 +916,7 @@ test('M1 a change of track aborts the download of a track that no longer plays a
   const feedback = createFeedback(allOn, musicUrls)
   feedback.setMusicTrack('menu')
   feedback.unlock()
+  await elapse()
   const context = onlyContext()
   feedback.setMusicTrack('game')
   assert.equal(fetchCalls[0]?.aborted, true, 'the menu download is aborted')
@@ -891,6 +932,7 @@ test('M1 the prefetch of the other track goes on when the player moves to it', a
   const feedback = createFeedback(allOn, musicUrls)
   feedback.setMusicTrack('menu')
   feedback.unlock()
+  await elapse()
   const context = onlyContext()
   await answerFetch()
   feedback.setMusicTrack('game')
@@ -909,6 +951,7 @@ test('M2 the decoded track loops whole through its own level, apart from the cue
   const musicVolume = context.musicLevel().gain.lastValue()
   const cueVolume = context.master().gain.lastValue()
   assert.ok(musicVolume !== undefined && cueVolume !== undefined && musicVolume <= cueVolume / 2, 'music is at most half the cue volume')
+  await elapse()
   await answerFetch()
   assert.equal(context.sources.length, 1)
   const menu = lastSource(context)
@@ -927,73 +970,63 @@ test('M2 the decoded track loops whole through its own level, apart from the cue
   assert.equal(context.oscillators.length, 0, 'music uses no oscillator')
 })
 
-test('M3 a new track is decoded from the kept bytes and crossfades in about a second; the same track plays on', async () => {
+test('M3 the playing track goes on unchanged until the new one is decoded, then both fade together for a second', async () => {
   const { feedback, context } = await playingMenu()
   const menu = lastSource(context)
+  FakeAudioContext.holdDecodes = true
   context.currentTime = 20
   feedback.setMusicTrack('menu')
-  assert.equal(context.sources.length, 1, 'the same track is not restarted')
+  assert.equal(context.decodes.length, 1, 'the same track is not decoded or restarted')
 
   feedback.setMusicTrack('game')
+  await elapse(500)
+  context.currentTime = 20.5
+  assert.equal(menu.stopTime, undefined, 'the menu does not fade while the game track decodes')
+  assert.equal(crossfadeOf(menu).gain.events.length, 2)
+  context.decodes.at(-1)?.finish()
+  await elapse()
   assert.deepEqual(crossfadeOf(menu).gain.events.slice(-3), [
-    { kind: 'cancel', value: Number.NaN, time: 20 },
-    { kind: 'set', value: 1, time: 20 },
-    { kind: 'ramp', value: 0, time: 21 },
+    { kind: 'cancel', value: Number.NaN, time: 20.5 },
+    { kind: 'set', value: 1, time: 20.5 },
+    { kind: 'ramp', value: 0, time: 21.5 },
   ])
-  assert.equal(menu.stopTime, 21)
-  await settle()
+  assert.equal(menu.stopTime, 21.5)
   const game = lastSource(context)
   assert.equal(game.buffer?.url, GAME_URL)
   assert.equal(game.loopEnd, 109)
-  assert.equal(game.startTime, 20)
+  assert.equal(game.startTime, 20.5)
   assert.deepEqual(crossfadeOf(game).gain.events, [
-    { kind: 'set', value: 0, time: 20 },
-    { kind: 'ramp', value: 1, time: 21 },
+    { kind: 'set', value: 0, time: 20.5 },
+    { kind: 'ramp', value: 1, time: 21.5 },
   ])
   assert.equal(fetchCalls.length, 2, 'the change needs no network')
 
-  feedback.setMusicTrack('game')
-  context.currentTime = 30
-  feedback.setMusicTrack('menu')
-  await settle()
-  assert.equal(game.stopTime, 31)
-  assert.deepEqual(playingUrls(context), [MENU_URL], 'going back decodes and starts the menu track again')
-  assert.deepEqual(decodedUrls(context), [MENU_URL, GAME_URL, MENU_URL])
+  await elapse(1099)
+  assert.equal(menu.buffer?.url, MENU_URL, 'the menu plays out its fade')
+  await elapse(1)
+  assertReleased(menu)
 })
 
-test('M3 only the playing track stays decoded: the old one is let go once its fade has ended', async () => {
-  const { feedback, context } = await playingMenu()
-  for (const track of ['game', 'menu', 'game', 'menu'] as const) {
-    feedback.setMusicTrack(track)
-    await settle()
-  }
-  assert.equal(context.sources.filter((source) => !source.ended).length, 5, 'fading sources play out their second')
-  assert.equal(await liveDecodedBuffers(context), 1)
-  assert.equal(context.sources.length, 1, 'only the playing source is left')
-  assert.equal(context.decodedBuffers.length, 5)
-  assert.equal(fetchCalls.length, 2)
-})
-
-test('M3 a decode the player has moved on from is dropped and the current track wins', async () => {
+test('M3 going back to the playing track while the new one decodes keeps it playing and decodes nothing more', async () => {
   const { feedback, context } = await playingMenu()
   FakeAudioContext.holdDecodes = true
   feedback.setMusicTrack('game')
   feedback.setMusicTrack('menu')
-  assert.deepEqual(decodedUrls(context), [MENU_URL, GAME_URL, MENU_URL], 'the menu does not wait for the game decode')
-  const [, gameDecode, menuDecode] = context.decodes
-  gameDecode?.finish()
-  await settle()
-  assert.deepEqual(playingUrls(context), [], 'the game track never starts')
-  menuDecode?.finish()
-  await settle()
+  feedback.setMusicTrack('game')
+  feedback.setMusicTrack('menu')
+  assert.deepEqual(decodedUrls(context), [MENU_URL, GAME_URL], 'a track the player left is not decoded again')
+  context.decodes.at(-1)?.finish()
+  await elapse(2000)
   assert.deepEqual(playingUrls(context), [MENU_URL])
-  assert.equal(await liveDecodedBuffers(context), 1)
+  assert.equal(context.sources.length, 1, 'the menu is not restarted')
+  assert.equal(await liveDecodedBuffers(context), 1, 'the dropped game decode is let go')
 })
 
-test('M3 leaving for a track that is still downloading fades the old one out and starts the new one once loaded', async () => {
+test('M3 leaving for a track that has not downloaded yet silences the old one at once and starts the new one once loaded', async () => {
   const feedback = createFeedback(allOn, musicUrls)
   feedback.setMusicTrack('menu')
   feedback.unlock()
+  await elapse()
   const context = onlyContext()
   await answerFetch()
   const menu = lastSource(context)
@@ -1003,6 +1036,43 @@ test('M3 leaving for a track that is still downloading fades the old one out and
   await answerFetch()
   assert.deepEqual(playingUrls(context), [GAME_URL])
   assert.equal(lastSource(context).startTime, 15)
+})
+
+for (const clock of ['running', 'suspended with a frozen clock'] as const) {
+  test(`M7 with the context ${clock}, trips leave at most two decoded tracks during a crossfade and one after`, async () => {
+    if (clock === 'running') FakeAudioContext.initialState = 'running'
+    else FakeAudioContext.resumeNeverSettles = true
+    const { feedback, context } = await playingMenu()
+    for (const track of ['game', 'menu', 'game', 'menu', 'game', 'menu'] as const) {
+      feedback.setMusicTrack(track)
+      await elapse()
+      if (clock === 'running') context.currentTime += 0.5
+      assert.ok((await liveDecodedBuffers(context)) <= 2, `at most two decoded tracks while ${track} fades in`)
+      await elapse(1100)
+      if (clock === 'running') context.currentTime += 1.1
+      assert.equal(await liveDecodedBuffers(context), 1, `only ${track} is left decoded`)
+    }
+    assert.equal(context.state, clock === 'running' ? 'running' : 'suspended')
+    assert.deepEqual(playingUrls(context), [MENU_URL])
+    for (const source of context.sources.slice(0, -1)) assertReleased(source)
+    assert.equal(fetchCalls.length, 2)
+  })
+}
+
+test('M7 four changes within a second cut the earlier fades at once and never hold more than two decoded tracks', async () => {
+  const { feedback, context } = await playingMenu()
+  let peak = 0
+  for (const track of ['game', 'menu', 'game', 'menu'] as const) {
+    feedback.setMusicTrack(track)
+    await elapse(200)
+    peak = Math.max(peak, await liveDecodedBuffers(context))
+  }
+  assert.ok(peak <= 2, `peak ${peak}`)
+  assert.deepEqual(context.sources.map((source) => source.stopTimes), [[11, 10.03, 0], [11, 10.03, 0], [11, 10.03, 0], [11], []], 'a fade still running at the next change is cut in 30 ms and released')
+  for (const cut of context.sources.slice(0, 3)) assertReleased(cut)
+  await elapse(1100)
+  assert.equal(await liveDecodedBuffers(context), 1)
+  assert.deepEqual(playingUrls(context), [MENU_URL])
 })
 
 test('M4 music and sound switch independently and the music level ramps instead of jumping', async () => {
@@ -1036,15 +1106,16 @@ test('M4 music off fades the track out and lets its decoded audio go; on decodes
   context.currentTime = 50
   feedback.setMusicEnabled(false)
   assert.equal(context.sources[0]?.stopTime, 51)
+  await elapse(1100)
   assert.equal(await liveDecodedBuffers(context), 0)
   feedback.setMusicTrack('game')
   feedback.unlock()
-  await settle()
+  await elapse()
   assert.deepEqual(playingUrls(context), [], 'nothing plays or decodes while music is off')
   assert.deepEqual(decodedUrls(context), [MENU_URL])
 
   feedback.setMusicEnabled(true)
-  await settle()
+  await elapse()
   assert.deepEqual(playingUrls(context), [GAME_URL])
   assert.equal(fetchCalls.length, 2)
   assert.equal(await liveDecodedBuffers(context), 1)
@@ -1057,7 +1128,7 @@ test('M4 music saved off downloads nothing until it is switched on, and switchin
   const context = onlyContext()
   assert.equal(context.musicLevel().gain.lastValue(), 0)
   feedback.unlock()
-  await settle()
+  await elapse()
   assert.equal(fetchCalls.length, 0)
 
   feedback.setMusicEnabled(true)
@@ -1136,9 +1207,9 @@ for (const [failure, answer] of [
       const feedback = createFeedback(allOn, musicUrls)
       feedback.setMusicTrack('menu')
       feedback.unlock()
+      await elapse()
       const context = onlyContext()
       await answerFetch(answer)
-      await settle()
       assert.deepEqual(unhandled, [])
       assert.equal(context.sources.length, 0)
       // A failed download stops all loading; bytes that would not decode had already started the other file.
@@ -1146,7 +1217,7 @@ for (const [failure, answer] of [
       assert.deepEqual(requestedUrls(), afterFailure, 'no retry without an input')
       feedback.setMusicTrack('game')
       feedback.setMusicEnabled(true)
-      await settle()
+      await elapse()
       assert.deepEqual(requestedUrls(), afterFailure)
       feedback.play('choice')
       assert.equal(context.oscillators.length, 1, 'cues still sound')
@@ -1154,6 +1225,7 @@ for (const [failure, answer] of [
       FakeAudioContext.decodeRejects = false
       feedback.unlock()
       feedback.unlock()
+      await elapse()
       assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL], 'the next input tries once, the current track first')
       await answerFetch()
       assert.deepEqual(playingUrls(context), [GAME_URL])
@@ -1171,6 +1243,6 @@ test('M6 without Web Audio the music calls do not throw and nothing is downloade
   assert.doesNotThrow(() => feedback.setMusicTrack('game'))
   assert.doesNotThrow(() => feedback.setMusicEnabled(false))
   assert.doesNotThrow(() => feedback.setPageHidden(true))
-  await settle()
+  await elapse()
   assert.equal(fetchCalls.length, 0)
 })
