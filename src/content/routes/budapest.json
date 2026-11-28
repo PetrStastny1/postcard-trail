@@ -568,11 +568,11 @@
       "sceneAsset": "scenes/B10.webp",
       "sceneAlt": {
         "en": "Turrets and prominent castle gables right above park water",
-        "cs": "Věžičky a výrazné štíty hradu přímo nad parkovou vodou"
+        "cs": "Věžičky a výrazné štíty budovy přímo nad parkovou vodou"
       },
       "question": {
         "en": "Which Budapest castle has these turrets beside the water in a flat city park?",
-        "cs": "Který budapešťský hrad poznáš podle věžiček těsně u vody v rovinatém městském parku?"
+        "cs": "Kterou budapešťskou stavbu s věžičkami poznáš těsně u vody v rovinatém městském parku?"
       },
       "choices": [
         {
