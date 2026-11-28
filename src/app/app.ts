@@ -81,6 +81,9 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       { capture: true },
     )
   }
+  // A hidden page has no music; the game pauses there as well.
+  document.addEventListener('visibilitychange', () => session.feedback.setPageHidden(document.visibilityState === 'hidden'))
+  session.feedback.setPageHidden(document.visibilityState === 'hidden')
   // Escape works like × on a window screen and on the route load error as well; a dialog closes itself on Escape and
   // the game has its own keys.
   document.addEventListener('keydown', (event) => {
@@ -205,6 +208,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   /** A window screen takes the focus on its first control, so the keyboard continues where the eye goes. */
   function showWindow(render: () => HTMLElement, focusIds: string[]): void {
     showScreen(render)
+    session.feedback.setMusicTrack('menu')
     for (const focusId of focusIds) {
       const control = screenSlot.querySelector<HTMLElement>(`[data-focus-id="${focusId}"]`)
       if (control) return control.focus()
@@ -215,6 +219,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     activePlay?.dispose()
     activePlay = null
     showScreen(renderTitle)
+    session.feedback.setMusicTrack('menu')
     if (focusId) screenSlot.querySelector<HTMLElement>(`[data-focus-id="${focusId}"]`)?.focus()
   }
 
@@ -521,6 +526,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       goHome,
       finished: finishRun,
     })
+    // Every screen of the run (question, result, scene loading and error, pause, zoom, skip) plays the game track.
+    session.feedback.setMusicTrack('game')
   }
 
   /**

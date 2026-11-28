@@ -145,6 +145,7 @@ test('an empty store gives the default settings, empty rewards and no active run
   assert.deepEqual(storage.loadSettings(), {
     locale: 'en',
     soundEnabled: true,
+    musicEnabled: true,
     volume: 0.6,
     vibrationEnabled: true,
     reducedMotion: false,
@@ -183,6 +184,7 @@ test('an invalid settings field falls back on its own and the others are kept', 
       settings: v1({
         locale: 'de',
         soundEnabled: false,
+        musicEnabled: 'off',
         volume: 1.5,
         vibrationEnabled: 'yes',
         reducedMotion: true,
@@ -195,12 +197,27 @@ test('an invalid settings field falls back on its own and the others are kept', 
   assert.deepEqual(storage.loadSettings(), {
     locale: 'en',
     soundEnabled: false,
+    musicEnabled: true,
     volume: 0.6,
     vibrationEnabled: true,
     reducedMotion: true,
     untimed: true,
     shownHintIds: [],
   })
+})
+
+test('settings saved before music existed load with music on and keep every other field', () => {
+  const { musicEnabled, ...withoutMusic } = { ...defaultSettings, locale: 'cs' as const, soundEnabled: false, shownHintIds: ['pause'] }
+  assert.equal(musicEnabled, true)
+  const storage = new GameStorage(memoryStore({ settings: v1(withoutMusic) }), 'tab-a')
+  assert.deepEqual(storage.loadSettings(), { ...withoutMusic, musicEnabled: true })
+})
+
+test('music off is saved and loaded on its own, apart from sound', () => {
+  const store = memoryStore()
+  new GameStorage(store, 'tab-a').saveSettings({ ...defaultSettings, musicEnabled: false })
+  assert.deepEqual(new GameStorage(store, 'tab-b').loadSettings(), { ...defaultSettings, musicEnabled: false })
+  assert.equal(JSON.parse(store.values.get('settings') ?? '').version, 1, 'the schema version stays 1')
 })
 
 test('settings are not merged between tabs, the last write wins', () => {

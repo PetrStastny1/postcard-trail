@@ -62,6 +62,9 @@ function fakeFeedback(calls: string[]) {
       unlock: () => calls.push('unlock'),
       play: (cue) => calls.push(`play ${cue}`),
       setSoundEnabled: (enabled) => calls.push(`setSoundEnabled ${enabled}`),
+      setMusicEnabled: (enabled) => calls.push(`setMusicEnabled ${enabled}`),
+      setMusicTrack: (track) => calls.push(`setMusicTrack ${track}`),
+      setPageHidden: (hidden) => calls.push(`setPageHidden ${hidden}`),
       setVibrationEnabled: (enabled) => calls.push(`setVibrationEnabled ${enabled}`),
       muteForAd: () => calls.push('muteForAd'),
       restoreAfterAd: () => calls.push('restoreAfterAd'),
@@ -138,8 +141,16 @@ test('the feedback starts from the settings saved in the adapter store', async (
   const feedback = fakeFeedback(calls)
   let shown: GameSession | undefined
   await startGame(startOptions(calls, fakeAdapter(calls, store).adapter, { createFeedback: feedback.create, showTitle: (session) => (shown = session) }))
-  assert.deepEqual(feedback.created, [{ sound: false, vibration: false }])
+  assert.deepEqual(feedback.created, [{ sound: false, music: true, vibration: false }])
   assert.equal(shown?.settings.locale, 'cs')
+})
+
+test('the feedback starts with music off when the saved settings turned it off', async () => {
+  const calls: string[] = []
+  const store = memoryStore({ [storageKeys.settings]: savedSettings({ musicEnabled: false }) })
+  const feedback = fakeFeedback(calls)
+  await startGame(startOptions(calls, fakeAdapter(calls, store).adapter, { createFeedback: feedback.create }))
+  assert.deepEqual(feedback.created, [{ sound: true, music: false, vibration: true }])
 })
 
 test('the storage writes through the adapter store as the given tab', async () => {
@@ -154,18 +165,21 @@ test('the storage writes through the adapter store as the given tab', async () =
   assert.ok(!ownsActiveRun(storedRun, 'tab-1'))
 })
 
-test('a settings change is saved at once and only changed sound or vibration reach the feedback', async () => {
+test('a settings change is saved at once and only changed sound, music or vibration reach the feedback', async () => {
   const calls: string[] = []
   const store = memoryStore()
   const session = await startGame(startOptions(calls, fakeAdapter(calls, store).adapter))
   calls.length = 0
   changeSettings(session, { soundEnabled: false })
+  changeSettings(session, { musicEnabled: false })
   changeSettings(session, { vibrationEnabled: false })
   changeSettings(session, { locale: 'cs', reducedMotion: true, untimed: true })
-  assert.deepEqual(calls, ['setSoundEnabled false', 'setVibrationEnabled false'])
+  changeSettings(session, { musicEnabled: false })
+  assert.deepEqual(calls, ['setSoundEnabled false', 'setMusicEnabled false', 'setVibrationEnabled false'])
   assert.deepEqual(session.storage.loadSettings(), {
     ...session.settings,
     soundEnabled: false,
+    musicEnabled: false,
     vibrationEnabled: false,
     locale: 'cs',
     reducedMotion: true,

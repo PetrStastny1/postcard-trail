@@ -1,7 +1,11 @@
 export type FeedbackCue = 'choice' | 'correct' | 'wrong' | 'postcard'
 
+/** `menu` plays on the title, map, collection, daily overview and summaries, `game` on the game screen. */
+export type MusicTrack = 'menu' | 'game'
+
 export interface FeedbackSettings {
   sound: boolean
+  music: boolean
   vibration: boolean
 }
 
@@ -11,12 +15,20 @@ export interface Feedback {
    * and not from `pointerdown`: browsers allow audio to start only on an activating input, and a resume that was
    * refused, never finished, or was cut by an iOS interruption is retried only on the next call. Creates the audio
    * context if there is none and asks a halted one to resume; a cue played in the same listener before its first
-   * `await` still sounds.
+   * `await` still sounds. Starts loading the music: the track of the current screen first, then the other one.
    */
   unlock(): void
   play(cue: FeedbackCue): void
   setSoundEnabled(enabled: boolean): void
+  setMusicEnabled(enabled: boolean): void
   setVibrationEnabled(enabled: boolean): void
+  /**
+   * The track of the screen now shown. A different track crossfades in once it is loaded; the same track plays on
+   * without a restart. Before `unlock()` it is only remembered.
+   */
+  setMusicTrack(track: MusicTrack): void
+  /** `document.visibilityState === 'hidden'`; a hidden page has no music. */
+  setPageHidden(hidden: boolean): void
   /** Call from `RewardedAdRequest.onStart`. */
   muteForAd(): void
   /** Call when the attempt has a result (or is abandoned). */
@@ -34,6 +46,13 @@ interface Tone {
 }
 
 const MASTER_VOLUME = 0.6
+// Music sits well under the cues so a choice or a verdict is always heard over it.
+const MUSIC_VOLUME = 0.25
+const MUSIC_CROSSFADE_SECONDS = 1
+// Muting, unmuting and the music switch ramp the level instead of jumping, which would click.
+const MUSIC_LEVEL_FADE_SECONDS = 0.2
+
+const MUSIC_TRACKS: readonly MusicTrack[] = ['menu', 'game']
 
 // Short linear attack so every tone starts and ends at zero gain without a click.
 const ATTACK_SECONDS = 0.004
@@ -74,13 +93,29 @@ const CUE_VIBRATION_MS: Readonly<Partial<Record<FeedbackCue, number>>> = {
   postcard: 35,
 }
 
-export function createFeedback(settings: FeedbackSettings): Feedback {
+interface PlayingMusic {
+  track: MusicTrack
+  source: AudioBufferSourceNode
+  crossfade: GainNode
+}
+
+/** `musicUrls` are fetched only after `unlock()`, so the music is never part of the start payload. */
+export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<Record<MusicTrack, string>>): Feedback {
   let soundEnabled = settings.sound
+  let musicEnabled = settings.music
   let vibrationEnabled = settings.vibration
   let mutedForAd = false
-  // Kept apart from `soundEnabled` so the player's saved setting returns once the portal lifts its mute.
+  // Kept apart from `soundEnabled` and `musicEnabled` so the player's saved settings return once the portal lifts its mute.
   let portalMuted = false
-  let audio: { context: AudioContext; master: GainNode } | undefined
+  let pageHidden = false
+  let audio: { context: AudioContext; master: GainNode; music: GainNode } | undefined
+  let musicTrack: MusicTrack | undefined
+  let playingMusic: PlayingMusic | undefined
+  const musicBuffers: Partial<Record<MusicTrack, AudioBuffer>> = {}
+  // One download at a time, so the second track never competes with the first.
+  let musicLoading = false
+  // A failed track is tried again only on the next player input, so a missing file or no network is not hammered.
+  let musicLoadFailed = false
   let audioUnavailable = false
   // A new or resumed context reaches 'running' only asynchronously; a cue played in the same input handler must still sound.
   // The flag is cleared in a microtask, i.e. when the current listener returns or awaits, so a resume that never finishes
@@ -96,6 +131,83 @@ export function createFeedback(settings: FeedbackSettings): Feedback {
     const now = audio.context.currentTime
     audio.master.gain.cancelScheduledValues(now)
     audio.master.gain.setValueAtTime(masterLevel(), now)
+  }
+
+  function musicLevel(): number {
+    return musicEnabled && !mutedForAd && !portalMuted && !pageHidden ? MUSIC_VOLUME : 0
+  }
+
+  function applyMusicLevel(): void {
+    if (!audio) return
+    const now = audio.context.currentTime
+    const level = audio.music.gain
+    level.cancelScheduledValues(now)
+    level.setValueAtTime(level.value, now)
+    level.linearRampToValueAtTime(musicLevel(), now + MUSIC_LEVEL_FADE_SECONDS)
+  }
+
+  function nextMusicToLoad(): MusicTrack | undefined {
+    const current = musicTrack ?? 'menu'
+    return [current, ...MUSIC_TRACKS.filter((track) => track !== current)].find((track) => !musicBuffers[track])
+  }
+
+  function loadMusic(): void {
+    if (!audio || !musicEnabled || musicLoading || musicLoadFailed) return
+    const track = nextMusicToLoad()
+    if (!track) return
+    const { context } = audio
+    musicLoading = true
+    fetch(musicUrls[track])
+      .then((response) => {
+        if (!response.ok) throw new Error(`${musicUrls[track]} answered ${response.status}`)
+        return response.arrayBuffer()
+      })
+      .then((bytes) => context.decodeAudioData(bytes))
+      .then(
+        (buffer) => {
+          musicBuffers[track] = buffer
+          musicLoading = false
+          switchMusic()
+          loadMusic()
+        },
+        () => {
+          // Music is optional: a failed download or decode leaves the game playing without it.
+          musicLoading = false
+          musicLoadFailed = true
+        },
+      )
+  }
+
+  function fadeOutMusic(playing: PlayingMusic, now: number): void {
+    const gain = playing.crossfade.gain
+    gain.cancelScheduledValues(now)
+    gain.setValueAtTime(gain.value, now)
+    gain.linearRampToValueAtTime(0, now + MUSIC_CROSSFADE_SECONDS)
+    playing.source.stop(now + MUSIC_CROSSFADE_SECONDS)
+  }
+
+  /** Crossfades to the current track; the old one fades out at once, even while the new one is still loading. */
+  function switchMusic(): void {
+    if (!audio || !musicTrack || playingMusic?.track === musicTrack) return
+    const { context, music } = audio
+    const now = context.currentTime
+    if (playingMusic) fadeOutMusic(playingMusic, now)
+    playingMusic = undefined
+    const buffer = musicBuffers[musicTrack]
+    if (!buffer) return
+    // The whole buffer loops: the v2 files are cut so their end flows into their start.
+    const source = context.createBufferSource()
+    source.buffer = buffer
+    source.loop = true
+    source.loopStart = 0
+    source.loopEnd = buffer.duration
+    const crossfade = context.createGain()
+    crossfade.gain.setValueAtTime(0, now)
+    crossfade.gain.linearRampToValueAtTime(1, now + MUSIC_CROSSFADE_SECONDS)
+    source.connect(crossfade)
+    crossfade.connect(music)
+    source.start(now)
+    playingMusic = { track: musicTrack, source, crossfade }
   }
 
   function playTone(context: AudioContext, master: GainNode, tone: Tone): void {
@@ -134,8 +246,10 @@ export function createFeedback(settings: FeedbackSettings): Feedback {
 
   return {
     unlock() {
+      musicLoadFailed = false
       if (audio) {
         resumeIfHalted(audio.context)
+        loadMusic()
         return
       }
       if (audioUnavailable || typeof AudioContext === 'undefined') return
@@ -149,9 +263,14 @@ export function createFeedback(settings: FeedbackSettings): Feedback {
       }
       const master = context.createGain()
       master.connect(context.destination)
-      audio = { context, master }
+      // Music has its own level beside the cues' master, so the two switches stay independent.
+      const music = context.createGain()
+      music.gain.setValueAtTime(musicLevel(), context.currentTime)
+      music.connect(context.destination)
+      audio = { context, master, music }
       applyMasterLevel()
       resumeIfHalted(context)
+      loadMusic()
     },
 
     play(cue) {
@@ -168,23 +287,42 @@ export function createFeedback(settings: FeedbackSettings): Feedback {
       applyMasterLevel()
     },
 
+    setMusicEnabled(enabled) {
+      musicEnabled = enabled
+      applyMusicLevel()
+      loadMusic()
+    },
+
     setVibrationEnabled(enabled) {
       vibrationEnabled = enabled
+    },
+
+    setMusicTrack(track) {
+      musicTrack = track
+      switchMusic()
+    },
+
+    setPageHidden(hidden) {
+      pageHidden = hidden
+      applyMusicLevel()
     },
 
     muteForAd() {
       mutedForAd = true
       applyMasterLevel()
+      applyMusicLevel()
     },
 
     restoreAfterAd() {
       mutedForAd = false
       applyMasterLevel()
+      applyMusicLevel()
     },
 
     setPortalMuted(muted) {
       portalMuted = muted
       applyMasterLevel()
+      applyMusicLevel()
     },
   }
 }

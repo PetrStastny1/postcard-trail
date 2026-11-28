@@ -13,10 +13,11 @@ export interface SettingsOptions {
   onHome(): void
 }
 
-type SwitchSetting = 'soundEnabled' | 'vibrationEnabled' | 'reducedMotion' | 'untimed'
+type SwitchSetting = 'soundEnabled' | 'musicEnabled' | 'vibrationEnabled' | 'reducedMotion' | 'untimed'
 
 const switches: { setting: SwitchSetting; label: MessageKey; note?: MessageKey }[] = [
   { setting: 'soundEnabled', label: 'settings.sound' },
+  { setting: 'musicEnabled', label: 'settings.music' },
   { setting: 'vibrationEnabled', label: 'settings.vibration' },
   { setting: 'reducedMotion', label: 'settings.reducedMotion' },
   { setting: 'untimed', label: 'settings.untimed', note: 'settings.untimedNote' },
