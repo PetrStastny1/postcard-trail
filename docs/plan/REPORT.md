@@ -74,6 +74,7 @@ Všechna jsou v `docs/decisions/LOG.md`, žádné není k potvrzení:
 - `e2e/contrast.spec.ts:119` je pod zátěží nestabilní (měří „Nová pohlednice“ během animace, 1.23:1). Samostatně 36/36 a v klidném běhu celé sady prochází. Sledovat v CI.
 - Ze změn po CI: na tabletu a čtvercovém okně na výšku (768 × 1024, 900 × 900, 1024 × 1366) se výsledek nově posune o 13–19 px a štítek obtížnosti se ořízne; po otočení zařízení s otevřeným zvětšením spadne fokus na `body`; mezi zvětšením a „Další“ je na 375 × 812 u krátké věty jen 5 px; `role="status"` výsledku obsahuje i tlačítko zvětšení; spec B1 nepopisuje pás výsledku na výšku; užší žolíky a menší postup úvodu nejsou v prototypu `docs/design/prototype/`.
 - S DejaVu Sans protíná oblouk loga horní část slova „Postcard“; nápověda 50:50 na 320 × 568 EN má tři řádky.
+- `e2e/keyboard.spec.ts` jednou selhal v CI (běh push na 6c9547b): test otevřel pauzu na 3. zastávce ještě během načítání scény a pauza se pak správně překreslila s „Přeskočit za video“. Test teď počká na otázku (`bc170e8`), reviewer potvrdil příčinu i to, že test neoslabuje.
 - Obsah: věta výsledku AMS03 EN opakuje „Nieuwezijds Voorburgwal“.
 - Kontrola úniku ve validátoru nechytí skloňovaný tvar („Rybářské bašty“) ani rovný apostrof („Fisherman's“) a nerozliší duplicitní volby lišící se jen velikostí písmen.
 - Validátor nekontroluje dekódovatelnost WebP (jen hlavičku).
