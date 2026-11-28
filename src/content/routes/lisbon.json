@@ -446,7 +446,7 @@
       },
       "question": {
         "en": "Which Lisbon landmark is in front of you?",
-        "cs": "Kterou lisabonskou památku máš před sebou?"
+        "cs": "Kterou lisabonskou dominantu máš před sebou?"
       },
       "choices": [
         {
@@ -466,8 +466,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Ajuda Palace",
-            "cs": "Palác Ajuda"
+            "en": "Vasco da Gama Tower",
+            "cs": "Věž Vasco da Gama"
           }
         },
         {
@@ -481,7 +481,7 @@
       "correctChoiceId": "a",
       "feedback": {
         "en": "Belém Tower stands at the edge of the Tagus, with its battlemented bastion reaching out into the water.",
-        "cs": "Belémská věž stojí na kraji Teja a její bašta s cimbuřím vybíhá přímo do vody."
+        "cs": "Belémská věž stojí na břehu Teja a její bašta s cimbuřím vybíhá přímo do vody."
       },
       "sourceUrls": [
         "https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem",
@@ -563,8 +563,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/LIS10.webp",
       "sceneAlt": {
-        "en": "A tall stone prow above the river, with a row of stone figures climbing its side to the one at the front",
-        "cs": "Vysoká kamenná příď nad řekou, po jejímž boku stoupá řada kamenných postav k té v čele"
+        "en": "A tall stone block on the riverbank, with a row of stone figures climbing its sloping side up to the one at the tip",
+        "cs": "Vysoký kamenný blok na břehu řeky, po jehož šikmém boku stoupá řada kamenných postav až k té na špici"
       },
       "question": {
         "en": "Which Lisbon landmark is shown in the scene?",
@@ -596,7 +596,7 @@
           "id": "d",
           "label": {
             "en": "Marquis of Pombal Monument",
-            "cs": "Pomník markýze Pombala"
+            "cs": "Pomník markýze z Pombalu"
           }
         }
       ],
@@ -615,7 +615,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Kamenná příď lodi se stoupající řadou postav mořeplavců na břehu Teja. Socha Krista Krále stojí na vysokém podstavci s oblouky na útesu protějšího břehu, akvadukt Águas Livres je dlouhá řada vysokých oblouků přes údolí a pomník markýze Pombala je vysoký sloup se sochou a lvem uprostřed kruhového náměstí."
+      "distinguishingFeature": "Kamenná příď lodi se stoupající řadou postav mořeplavců a dalších osobností doby objevů na břehu Teja. Socha Krista Krále stojí na vysokém podstavci s oblouky na útesu protějšího břehu, akvadukt Águas Livres je dlouhá řada vysokých oblouků přes údolí a pomník markýze z Pombalu je vysoký sloup se sochou a lvem uprostřed kruhového náměstí."
     }
   ]
 }

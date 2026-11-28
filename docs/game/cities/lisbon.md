@@ -86,9 +86,9 @@
 - **Místo CS / EN** — Na nábřeží Teja na západním okraji města / On the Tagus waterfront at the western edge of the city.
 - **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu: čtyřhranná kamenná věž s balkonem, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, před ní nízká bašta s věžičkami, u její paty voda Teja a lávka z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě / A square stone tower with domed corner turrets and a low battlemented bastion standing in the water.
-- **CS** — Kterou lisabonskou památku máš před sebou? **Belémská věž** · Klášter Jeronymitů · Palác Ajuda · Pevnost Bugio.
-- **EN** — Which Lisbon landmark is in front of you? **Belém Tower** · Jerónimos Monastery · Ajuda Palace · Bugio Fort.
-- **Po odpovědi CS** — Belémská věž stojí na kraji Teja a její bašta s cimbuřím vybíhá přímo do vody.
+- **CS** — Kterou lisabonskou dominantu máš před sebou? **Belémská věž** · Klášter Jeronymitů · Věž Vasco da Gama · Pevnost Bugio.
+- **EN** — Which Lisbon landmark is in front of you? **Belém Tower** · Jerónimos Monastery · Vasco da Gama Tower · Bugio Fort.
+- **Po odpovědi CS** — Belémská věž stojí na břehu Teja a její bašta s cimbuřím vybíhá přímo do vody.
 - **After answering EN** — Belém Tower stands at the edge of the Tagus, with its battlemented bastion reaching out into the water.
 - **Stabilní** · [Místní či oficiální zdroj](<https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg>)
 
@@ -109,11 +109,11 @@
 
 - **Místo CS / EN** — Na nábřeží v Belému / On the Belém waterfront.
 - **Scéna** — Doložený pohled ze západu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a příď mířící k řece, po šikmé rampě stoupá řada kamenných postav k té v čele; vpravo voda Teja s plachetnicemi. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vysoká kamenná příď nad řekou, po jejímž boku stoupá řada kamenných postav k té v čele / A tall stone prow above the river, with a row of stone figures climbing its side to the one at the front.
-- **CS** — Kterou lisabonskou památku vidíš na scéně? **Památník mořeplavců** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze Pombala.
+- **Popis scény CS / EN** — Vysoký kamenný blok na břehu řeky, po jehož šikmém boku stoupá řada kamenných postav až k té na špici / A tall stone block on the riverbank, with a row of stone figures climbing its sloping side up to the one at the tip.
+- **CS** — Kterou lisabonskou památku vidíš na scéně? **Památník mořeplavců** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze z Pombalu.
 - **EN** — Which Lisbon landmark is shown in the scene? **Padrão dos Descobrimentos** · Cristo Rei · Águas Livres Aqueduct · Marquis of Pombal Monument.
 - **Po odpovědi CS** — Na nábřeží v Belému stoupají po obou bocích Památníku mořeplavců (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi.
 - **After answering EN** — On the Belém waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.
 - **Stabilní** · [Místní či oficiální zdroj](<https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Monument_of_the_Discoveries>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg>)
 - [Padrão dos Descobrimentos – sochy na obou bocích](<https://padraodosdescobrimentos.pt/en/sculpture/>).
-- **Rozlišovací znak** — Kamenná příď lodi se stoupající řadou postav mořeplavců na břehu Teja. Socha Krista Krále stojí na vysokém podstavci s oblouky na útesu protějšího břehu, akvadukt Águas Livres je dlouhá řada vysokých oblouků přes údolí a pomník markýze Pombala je vysoký sloup se sochou a lvem uprostřed kruhového náměstí.
+- **Rozlišovací znak** — Kamenná příď lodi se stoupající řadou postav mořeplavců a dalších osobností doby objevů na břehu Teja. Socha Krista Krále stojí na vysokém podstavci s oblouky na útesu protějšího břehu, akvadukt Águas Livres je dlouhá řada vysokých oblouků přes údolí a pomník markýze z Pombalu je vysoký sloup se sochou a lvem uprostřed kruhového náměstí.
