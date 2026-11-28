@@ -28,6 +28,10 @@ Portálové buildy: `npm run build:poki`, `npm run build:crazygames`. Proměnné
 
 Push do `main` spustí workflow `Deploy to GitHub Pages` a hra je na https://petrstastny1.github.io/postcard-trail/. Do `main` se dostává jen schválený pull request.
 
+## Hudba
+
+`public/music/menu-loop-v2.mp3` (úvod, mapa, sbírka, souhrny) a `public/music/window-seat-loop-v2.mp3` (hra) jsou smyčky skladeb „Postcard Trail - Menu“ a „Postcard Trail - Window Seat“. Zdroj: Suno, vytvořené a stažené na placeném plánu, který dovoluje komerční použití. Schválené jsou jen verze v2 (Petr, 28. 11. 2026); originály a jiné střihy do hry nepatří. Hra je stahuje až po prvním vstupu hráče a přehrává přes Web Audio, protože MP3 má na hranici smyčky přes `<audio loop>` krátké ticho.
+
 ## Kontrolní seznam před vydáním
 
 - Ověřit `effectiveUtcDate` první verze katalogu v `src/content/catalog.json` proti skutečnému dni vydání.

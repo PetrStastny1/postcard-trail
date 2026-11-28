@@ -236,7 +236,7 @@ test.describe('settings', () => {
     await expect(dialog.getByRole('button', { name: 'Home' })).toBeVisible()
     await expect(dialog.getByRole('group', { name: 'Language' }).getByRole('button')).toHaveText(['English', 'Čeština'])
     await expect(dialog.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
-    for (const name of ['Sound', 'Vibration']) await expect(dialog.getByRole('switch', { name })).toBeChecked()
+    for (const name of ['Sound', 'Music', 'Vibration']) await expect(dialog.getByRole('switch', { name })).toBeChecked()
     for (const name of ['Reduce motion', 'Untimed']) await expect(dialog.getByRole('switch', { name })).not.toBeChecked()
     await expect(dialog.getByRole('switch', { name: 'Untimed' })).toHaveAccessibleDescription('Applies from your next new route.')
 
@@ -257,7 +257,7 @@ test.describe('settings', () => {
   test('every change is saved and survives a reload', async ({ page }) => {
     await openTitle(page)
     await page.getByRole('button', { name: 'Settings' }).click()
-    for (const name of ['Sound', 'Vibration', 'Reduce motion', 'Untimed']) {
+    for (const name of ['Sound', 'Music', 'Vibration', 'Reduce motion', 'Untimed']) {
       const toggle = page.getByRole('switch', { name })
       const before = await toggle.getAttribute('aria-checked')
       await toggle.click()
@@ -265,11 +265,11 @@ test.describe('settings', () => {
       await expect(page.getByRole('switch', { name })).toBeFocused()
     }
     const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), storageKey('settings'))
-    expect(saved.data).toMatchObject({ soundEnabled: false, vibrationEnabled: false, reducedMotion: true, untimed: true })
+    expect(saved.data).toMatchObject({ soundEnabled: false, musicEnabled: false, vibrationEnabled: false, reducedMotion: true, untimed: true })
 
     await page.reload()
     await page.getByRole('button', { name: 'Settings' }).click()
-    for (const name of ['Sound', 'Vibration']) await expect(page.getByRole('switch', { name })).not.toBeChecked()
+    for (const name of ['Sound', 'Music', 'Vibration']) await expect(page.getByRole('switch', { name })).not.toBeChecked()
     for (const name of ['Reduce motion', 'Untimed']) await expect(page.getByRole('switch', { name })).toBeChecked()
   })
 

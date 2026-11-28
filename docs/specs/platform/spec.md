@@ -1,6 +1,6 @@
 # Specifikace oblasti platform
 
-Oblast dodává portálové adaptéry za kontraktem [`src/platform/types.ts`](../../../src/platform/types.ts) a zvukovou a vibrační odezvu v `src/game/feedback/`. Kontrakt a [API.md](../../plan/API.md) mění jen ředitel. Rozhodnutí k oblasti jsou v [LOG.md](../../decisions/LOG.md) (záznamy „Platform: …“).
+Oblast dodává portálové adaptéry za kontraktem [`src/platform/types.ts`](../../../src/platform/types.ts) a zvukovou a vibrační odezvu a hudbu v `src/game/feedback/`. Kontrakt a [API.md](../../plan/API.md) mění jen ředitel. Rozhodnutí k oblasti jsou v [LOG.md](../../decisions/LOG.md) (záznamy „Platform: …“).
 
 Podklady: BRIEF §3 (tabulka reklam a obnovy), §8 (pocit ze hry), §11 (zvuk), §12 (portál a monetizace), §13 (měření). SDK ověřeno 26. 11. 2026 podle [Poki SDK HTML5](https://developers.poki.com/guide/sdk-html5), [Poki SDK overview](https://developers.poki.com/guide/sdk-overview), [Poki požadavky](https://developers.poki.com/guide/requirements-quality), [Poki herní události](https://developers.poki.com/guide/game-events), [CrazyGames SDK v3](https://docs.crazygames.com/sdk/intro/), [Game module](https://docs.crazygames.com/sdk/game/), [Video ads](https://docs.crazygames.com/sdk/video-ads/) a [požadavky na reklamy](https://docs.crazygames.com/requirements/ads/).
 
@@ -24,8 +24,12 @@ export function createPlatform(): PlatformAdapter
 ```ts
 export type FeedbackCue = 'choice' | 'correct' | 'wrong' | 'postcard'
 
+/** `menu` plays on the title, map, collection, daily overview and summaries, `game` on the game screen. */
+export type MusicTrack = 'menu' | 'game'
+
 export interface FeedbackSettings {
   sound: boolean
+  music: boolean
   vibration: boolean
 }
 
@@ -35,12 +39,20 @@ export interface Feedback {
    * and not from `pointerdown`: browsers allow audio to start only on an activating input, and a resume that was
    * refused, never finished, or was cut by an iOS interruption is retried only on the next call. Creates the audio
    * context if there is none and asks a halted one to resume; a cue played in the same listener before its first
-   * `await` still sounds.
+   * `await` still sounds. Starts loading the music: the track of the current screen first, then the other one.
    */
   unlock(): void
   play(cue: FeedbackCue): void
   setSoundEnabled(enabled: boolean): void
+  setMusicEnabled(enabled: boolean): void
   setVibrationEnabled(enabled: boolean): void
+  /**
+   * The track of the screen now shown. A different track crossfades in once it is loaded; the same track plays on
+   * without a restart. Before `unlock()` it is only remembered.
+   */
+  setMusicTrack(track: MusicTrack): void
+  /** `document.visibilityState === 'hidden'`; a hidden page has no music. */
+  setPageHidden(hidden: boolean): void
   /** Call from `RewardedAdRequest.onStart`. */
   muteForAd(): void
   /** Call when the attempt has a result (or is abandoned). */
@@ -49,13 +61,15 @@ export interface Feedback {
   setPortalMuted(muted: boolean): void
 }
 
-export function createFeedback(settings: FeedbackSettings): Feedback
+export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<Record<MusicTrack, string>>): Feedback
 ```
 
 - App volá `unlock()` na začátku handleru každého aktivujícího vstupu hráče (`click`, `keydown`), ne jen prvního a ne z `pointerdown`. Prohlížeče dovolí spustit zvuk jen při aktivujícím vstupu (dotykový `pointerdown` jím není). Obnova zvuku po odmítnutém nebo nedokončeném `resume()` a po přerušení na iOS (`interrupted`) spoléhá na další `unlock()`.
-- Nastavení zvuku a vibrací ukládá oblast logic, feedback dostává jen jejich hodnoty.
+- Nastavení zvuku, hudby a vibrací ukládá oblast logic, feedback dostává jen jejich hodnoty.
+- `musicUrls` předává `src/main.ts`: `music/menu-loop-v2.mp3` a `music/window-seat-loop-v2.mp3` pod `import.meta.env.BASE_URL` (P11).
+- Viditelnost stránky předává app: `setPageHidden(document.visibilityState === 'hidden')` při připojení a při každém `visibilitychange`.
 - Portálové ztlumení předává app: po `await adapter.init()` zavolá `feedback.setPortalMuted(adapter.portalAudioMuted())` a zaregistruje `adapter.onPortalAudioMutedChange(feedback.setPortalMuted)` (API.md). Feedback ho drží odděleně od nastavení zvuku (S8.5).
-- Úvod je tichý: app na úvodní obrazovce `play` nevolá.
+- Úvod nemá zvukové podněty: app na úvodní obrazovce `play` nevolá. Hudba `menu` na něm hraje po prvním vstupu (P11).
 - Každý podnět má viditelný ekvivalent v UI (zajišťuje app).
 
 ## Požadavky
@@ -188,6 +202,16 @@ Tóny se plánují do kontextu ve stavu `running`, nebo když `unlock()` požád
 - **S10.3** CrazyGames bez SDK: při nenačteném skriptu, selhání `SDK.init()`, prostředí `disabled` a vypršení limitu 5 000 ms (i když skript nebo `SDK.init()` doběhnou později) je `portalAudioMuted()` do konce relace `false`, adaptér se ke změnám nastavení v SDK nepřihlásí a listener nikdy nezavolá. Totéž platí, když SDK po úspěšném `SDK.init()` nemá `game.settings` nebo když čtení nastavení či `addSettingsChangeListener` vyhodí výjimku: `init()` adaptéru se přesto vyřeší, `portalAudioMuted()` je do konce relace `false` a listener se nikdy nezavolá. Reklamy a signály `loading` a `gameplay` se v tom případě řídí dosavadními pravidly (P5, P6).
 - **S10.4** CrazyGames, souběh s reklamou: změna `muteAudio` během běžícího spotu se předá listeneru i do `portalAudioMuted()` hned. Jde o volání ze SDK do hry, ne do SDK, takže se na ni S5.2 nevztahuje.
 - **S10.5** Poki a lokální adaptér: `portalAudioMuted()` je vždy `false` (před `init()`, po něm i po jeho selhání) a listener z `onPortalAudioMutedChange` se nikdy nezavolá. Poki ztlumení hry nevyžaduje a lokální adaptér parametr `muteAudio` v adrese nečte.
+
+### P11 Hudba
+
+Dvě schválené smyčky v2 v `public/music/` (zdroj a licence v `README.md`): `menu` = `menu-loop-v2.mp3` (143 s), `game` = `window-seat-loop-v2.mp3` (109 s). Hodnoty jsou pojmenované konstanty v `src/game/feedback/index.ts`.
+
+- **S11.1** Hudba hraje přes Web Audio ve stejném `AudioContext` jako podněty (S8.1): `fetch`, `decodeAudioData` a `AudioBufferSourceNode` s `loop = true`, `loopStart = 0` a `loopEnd` = délka bufferu, bez `<audio>`, protože MP3 má na hranici smyčky krátké ticho. Zdroj vede přes vlastní zesílení prolnutí do úrovně hudby, která jde přímo na výstup vedle hlavní hlasitosti podnětů, takže `setSoundEnabled` hudbu nemění a `setMusicEnabled` podněty.
+- **S11.2** Líné načtení: před `unlock()` se nic nestahuje ani nevytváří, `setMusicTrack`, `setMusicEnabled` a `setPageHidden` si stav jen zapamatují. `unlock()` začne stahovat skladbu aktuální obrazovky (bez zvolené skladby `menu`), po jejím dekódování druhou. Najednou běží nejvýš jedno stahování. Načtená skladba se znovu nestahuje. Při vypnuté hudbě se nestahuje nic, zapnutí (`setMusicEnabled(true)` po `unlock()`) stahování spustí.
+- **S11.3** Chyba stažení (stav mimo 2xx, chyba sítě) nebo dekódování nic nehází, nic nehlásí a nenechá nezachycené odmítnutí. Hudba nehraje, podněty a vibrace fungují dál. Další pokus až při příštím `unlock()`, znovu nejdřív skladba aktuální obrazovky a zase nejvýš jedno stahování najednou.
+- **S11.4** `setMusicTrack(track)` volí skladbu obrazovky. Stejná skladba hraje dál bez restartu. Jiná skladba: hrající skladba se ztiší lineárně z aktuální úrovně na 0 za 1 s (`MUSIC_CROSSFADE_SECONDS`) a pak se zastaví. Nová začne od začátku hned, je-li načtená, se zesílením prolnutí od 0 na 1 za 1 s, jinak hned po dekódování. Návrat k předchozí skladbě ji spustí znovu od začátku.
+- **S11.5** Úroveň hudby je 0,25 (`MUSIC_VOLUME`, nejvýš polovina hlavní hlasitosti podnětů 0,6), když je hudba zapnutá, neběží reklama (`muteForAd` … `restoreAfterAd`), portál neztlumuje a stránka není skrytá. Jinak 0. Změna úrovně zruší naplánované změny a z aktuální hodnoty přejde lineárně na novou za 0,2 s (`MUSIC_LEVEL_FADE_SECONDS`), takže zapnutí ani vypnutí nelupne. Skladba pod nulovou úrovní hraje dál, po návratu úrovně pokračuje bez restartu. Ztlumení nastavené před `unlock()` platí pro nově vytvořenou úroveň hudby hned. Portálové ztlumení nemění uložené nastavení hudby: po `setPortalMuted(false)` platí `musicEnabled`.
 
 ## Otevřené body pro ředitele a app
 
