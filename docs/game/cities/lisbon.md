@@ -2,7 +2,7 @@
 
 **Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Torre de Belém → Rossio → Padrão dos Descobrimentos.
 **Pohlednice** — scéna LIS07.
-**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 česká volba LIS10 přejmenována na ustálený Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF). Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 česká volba LIS10 přejmenována na ustálený Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 nahrazena čtvrtá volba tramvají 24, jejíž trasa podle Carris kolem Sé nevede. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LIS01 · Lehká
 
@@ -31,11 +31,11 @@
 - **Místo CS / EN** — V ulici před katedrálou / In the street outside the cathedral.
 - **Scéna** — Žlutý krátký tramvajový vůz na uličních kolejích v zatáčce před průčelím lisabonské katedrály. Číslo linky nechat mimo záběr.
 - **Popis scény CS / EN** — Krátký žlutý tramvajový vůz před dvěma věžemi s rozetou, v úzké zatáčce / A short yellow tram rounding a narrow bend in front of twin towers and a rose window.
-- **CS** — Která slavná lisabonská linka projíždí kolem Sé v tomto žlutém jednovozovém provedení? **Tramvaj 28** · Tramvaj 15 · Tramvaj 18 · Lanovka Bica.
-- **EN** — Which well-known Lisbon route uses a yellow single-car tram past the Sé? **Tram 28** · Tram 15 · Tram 18 · Bica Funicular.
+- **CS** — Která slavná lisabonská linka projíždí kolem Sé v tomto žlutém jednovozovém provedení? **Tramvaj 28** · Tramvaj 15 · Tramvaj 18 · Tramvaj 24.
+- **EN** — Which well-known Lisbon route uses a yellow single-car tram past the Sé? **Tram 28** · Tram 15 · Tram 18 · Tram 24.
 - **Po odpovědi CS** — Před Sé tudy projíždí tramvaj 28, zatímco 15 směřuje k Belému po pobřežní trase.
 - **After answering EN** — Tram 28 passes the Sé here, while tram 15 heads towards Belém along the waterfront.
-- **Může se změnit (trasa linky)** · [Zdroj](<https://www.carris.pt/viaje/carreiras/28e/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lisbon._Tram_28_passing_by_S%C3%A9_de_Lisboa._(41223895764).jpg>)
+- **Může se změnit (trasa linky)** · [Zdroj](<https://www.carris.pt/viaje/carreiras/28e/>), [Carris – trasa linky 24E mimo Sé](<https://www.carris.pt/viaje/carreiras/24e/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lisbon._Tram_28_passing_by_S%C3%A9_de_Lisboa._(41223895764).jpg>)
 
 ## LIS04 · Lehká
 
