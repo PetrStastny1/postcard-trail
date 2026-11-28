@@ -116,8 +116,12 @@ for (const lang of ['en', 'cs'] as const) {
 
 // The tallest wrong-answer results of all 200 stops (long questions, stacked choices, long sentences): in portrait the
 // result band holds the zoom, so it stays in view after the screen scrolls to the end of the result.
-// B08 is checked as well because its content was replaced after the measurement and has one of the longest English results.
-const tallResults = { en: ['AMS03', 'OSL09', 'STO10', 'BER10', 'B08'], cs: ['HEL10', 'AMS08', 'STO10', 'PAR10', 'B08'] } as const
+// B08, LIS08 and LIS10 are checked as well because their content was replaced after the measurement; B08 and LIS10 have
+// some of the longest results.
+const tallResults = {
+  en: ['AMS03', 'OSL09', 'STO10', 'BER10', 'B08', 'LIS08', 'LIS10'],
+  cs: ['HEL10', 'AMS08', 'STO10', 'PAR10', 'B08', 'LIS08', 'LIS10'],
+} as const
 for (const size of [{ width: 320, height: 568 }, { width: 375, height: 812 }]) {
   for (const lang of ['en', 'cs'] as const) {
     for (const stopId of tallResults[lang]) {

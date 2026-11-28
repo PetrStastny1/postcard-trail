@@ -98,7 +98,7 @@
           "id": "b",
           "label": {
             "en": "Belém Tower",
-            "cs": "Věž Belém"
+            "cs": "Belémská věž"
           }
         },
         {
@@ -226,7 +226,7 @@
           "id": "c",
           "label": {
             "en": "Belém Tower",
-            "cs": "Věž Belém"
+            "cs": "Belémská věž"
           }
         },
         {
@@ -435,59 +435,60 @@
     {
       "id": "LIS08",
       "place": {
-        "en": "In a side street in Baixa",
-        "cs": "V boční ulici čtvrti Baixa"
+        "en": "On the Tagus waterfront at the western edge of the city",
+        "cs": "Na nábřeží Teja na západním okraji města"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/LIS08.webp",
       "sceneAlt": {
-        "en": "An iron lift tower with a cabin and a level upper walkway",
-        "cs": "Železná výtahová věž s kabinou a vodorovnou horní lávkou"
+        "en": "A square stone tower with domed corner turrets and a low battlemented bastion standing in the water",
+        "cs": "Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě"
       },
       "question": {
-        "en": "Which Lisbon transport landmark can you see?",
-        "cs": "Kterou lisabonskou dopravní dominantu máš před sebou?"
+        "en": "Which Lisbon landmark is in front of you?",
+        "cs": "Kterou lisabonskou památku máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Santa Justa",
-            "cs": "Santa Justa"
+            "en": "Belém Tower",
+            "cs": "Belémská věž"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Glória",
-            "cs": "Glória"
+            "en": "Jerónimos Monastery",
+            "cs": "Klášter Jeronymitů"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Bica",
-            "cs": "Bica"
+            "en": "Ajuda Palace",
+            "cs": "Palác Ajuda"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Lavra",
-            "cs": "Lavra"
+            "en": "Bugio Fort",
+            "cs": "Pevnost Bugio"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In a side street in Baixa, you can see an iron lift tower with a cabin and a level upper walkway.",
-        "cs": "V boční ulici čtvrti Baixa je dobře vidět železná výtahová věž s kabinou a vodorovnou horní lávkou."
+        "en": "Belém Tower stands at the edge of the Tagus, with its battlemented bastion reaching out into the water.",
+        "cs": "Belémská věž stojí na kraji Teja a její bašta s cimbuřím vybíhá přímo do vody."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Santa_Justa_Lift"
+        "https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem",
+        "https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg"
+        "https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -556,64 +557,65 @@
     {
       "id": "LIS10",
       "place": {
-        "en": "At the foot of the hill by Restauradores",
-        "cs": "Na úpatí svahu u Restauradores"
+        "en": "On the Belém waterfront",
+        "cs": "Na nábřeží v Belému"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/LIS10.webp",
       "sceneAlt": {
-        "en": "A yellow car tilted on a short steep street lined by plaster façades",
-        "cs": "Žlutý vůz ve sklonu v krátké strmé ulici mezi omítnutými fasádami"
+        "en": "A tall stone prow above the river, with a row of stone figures climbing its side to the one at the front",
+        "cs": "Vysoká kamenná příď nad řekou, po jejímž boku stoupá řada kamenných postav k té v čele"
       },
       "question": {
-        "en": "Which Lisbon route is shown in the scene?",
-        "cs": "Kterou lisabonskou trať vidíš na scéně?"
+        "en": "Which Lisbon landmark is shown in the scene?",
+        "cs": "Kterou lisabonskou památku vidíš na scéně?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Glória",
-            "cs": "Glória"
+            "en": "Padrão dos Descobrimentos",
+            "cs": "Památník mořeplavců"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Bica",
-            "cs": "Bica"
+            "en": "Cristo Rei",
+            "cs": "Socha Krista Krále"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Lavra",
-            "cs": "Lavra"
+            "en": "Águas Livres Aqueduct",
+            "cs": "Akvadukt Águas Livres"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Graça",
-            "cs": "Graça"
+            "en": "Marquis of Pombal Monument",
+            "cs": "Pomník markýze Pombala"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At the foot of Calçada da Glória, the yellow funicular tilts with the slope of the street.",
-        "cs": "Pod svahem u Restauradores vidíš, jak se žlutý vůz lanovky Glória naklání podle sklonu ulice."
+        "en": "On the Belém waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.",
+        "cs": "Na nábřeží v Belému stoupají po obou bocích Památníku mořeplavců (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Gl%C3%B3ria_Funicular",
-        "https://www.carris.pt/en/discover/fleet/funiculars/"
+        "https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/",
+        "https://en.wikipedia.org/wiki/Monument_of_the_Discoveries",
+        "https://padraodosdescobrimentos.pt/en/sculpture/"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Elevador_da_Glória,_Lisszabon_(2,_20250815)_4.jpg"
+        "https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Přímá ulička vychází z velkého náměstí, v ní žlutý šikmý vůz. Bica je mezi hustými domy a má výhled k řece, Lavra začíná na úzké ulici a Graça má mnohem otevřenější svah směrem k vyhlídce."
+      "distinguishingFeature": "Kamenná příď lodi se stoupající řadou postav mořeplavců na břehu Teja. Socha Krista Krále stojí na vysokém podstavci s oblouky na útesu protějšího břehu, akvadukt Águas Livres je dlouhá řada vysokých oblouků přes údolí a pomník markýze Pombala je vysoký sloup se sochou a lvem uprostřed kruhového náměstí."
     }
   ]
 }

@@ -1,8 +1,8 @@
 # Lisabon / Lisbon
 
-**Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Rossio → Restauradores.
+**Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Torre de Belém → Rossio → Padrão dos Descobrimentos.
 **Pohlednice** — scéna LIS07.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LIS01 · Lehká
 
@@ -20,7 +20,7 @@
 - **Místo CS / EN** — Na bočním svahu s výhledem na hradní vrch / On a side slope overlooking the castle hill.
 - **Scéna** — Široký celek hradu od západu podle fotografie se skalnatým hřebenem, členitou řadou ochozů a obdélníkovými věžemi nad lisabonskými střechami. Cimbuří je jen jeden ze znaků.
 - **Popis scény CS / EN** — Dlouhé kamenné zdi s několika hranatými věžemi na zalesněném skalnatém hřebeni nad hustými střechami / Long stone walls with several square towers on a wooded rocky ridge above densely packed roofs.
-- **CS** — Která lisabonská dominanta je v záběru? **Hrad São Jorge** · Věž Belém · Klášter Jeronymitů · Palác Ajuda.
+- **CS** — Která lisabonská dominanta je v záběru? **Hrad São Jorge** · Belémská věž · Klášter Jeronymitů · Palác Ajuda.
 - **EN** — Which Lisbon landmark can you see? **São Jorge Castle** · Belém Tower · Jerónimos Monastery · Ajuda Palace.
 - **Po odpovědi CS** — Nad hustými střechami Lisabonu se po zalesněném hřebeni táhnou hradby hradu São Jorge.
 - **After answering EN** — Above Lisbon’s roofs, the walls of São Jorge Castle follow a wooded ridge.
@@ -42,7 +42,7 @@
 - **Místo CS / EN** — V Rua dos Bacalhoeiros pod Sé / On Rua dos Bacalhoeiros below the Sé.
 - **Scéna** — Průčelí u ulice má být čitelné od úrovně kamenných spodních dveří po okna nahoře. Nechat ostré reliéfní jehlany hustě pokrýt plochu stěny. Vynechat ceduli nad dveřmi.
 - **Popis scény CS / EN** — Kamenné průčelí pokryté stovkami malých vystupujících jehlanů, mezi nimi několik nestejných oken / A stone frontage studded with small raised pyramids and punctuated by windows of different sizes.
-- **CS** — Kterou lisabonskou stavbu vidíš? **Casa dos Bicos** · Palác Ajuda · Věž Belém · Klášter Jeronymitů.
+- **CS** — Kterou lisabonskou stavbu vidíš? **Casa dos Bicos** · Palác Ajuda · Belémská věž · Klášter Jeronymitů.
 - **EN** — Which Lisbon landmark is in view? **Casa dos Bicos** · Ajuda Palace · Belém Tower · Jerónimos Monastery.
 - **Po odpovědi CS** — V ulici pod katedrálou stojí Casa dos Bicos s kamennými hroty po celém průčelí.
 - **After answering EN** — Below the cathedral stands Casa dos Bicos, with stone points across its façade.
@@ -83,14 +83,14 @@
 
 ## LIS08 · Těžká
 
-- **Místo CS / EN** — V boční ulici čtvrti Baixa / In a side street in Baixa.
-- **Scéna** — Železná výtahová věž s kabinou a vodorovnou horní lávkou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Železná výtahová věž s kabinou a vodorovnou horní lávkou / An iron lift tower with a cabin and a level upper walkway.
-- **CS** — Kterou lisabonskou dopravní dominantu máš před sebou? **Santa Justa** · Glória · Bica · Lavra.
-- **EN** — Which Lisbon transport landmark can you see? **Santa Justa** · Glória · Bica · Lavra.
-- **Po odpovědi CS** — V boční ulici čtvrti Baixa je dobře vidět železná výtahová věž s kabinou a vodorovnou horní lávkou.
-- **After answering EN** — In a side street in Baixa, you can see an iron lift tower with a cabin and a level upper walkway.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Santa_Justa_Lift>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Elevador_de_Santa_Justa_from_Rua_de_Santa_Justa.jpg>)
+- **Místo CS / EN** — Na nábřeží Teja na západním okraji města / On the Tagus waterfront at the western edge of the city.
+- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu: čtyřhranná kamenná věž s balkonem, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, před ní nízká bašta s věžičkami, u její paty voda Teja a lávka z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě / A square stone tower with domed corner turrets and a low battlemented bastion standing in the water.
+- **CS** — Kterou lisabonskou památku máš před sebou? **Belémská věž** · Klášter Jeronymitů · Palác Ajuda · Pevnost Bugio.
+- **EN** — Which Lisbon landmark is in front of you? **Belém Tower** · Jerónimos Monastery · Ajuda Palace · Bugio Fort.
+- **Po odpovědi CS** — Belémská věž stojí na kraji Teja a její bašta s cimbuřím vybíhá přímo do vody.
+- **After answering EN** — Belém Tower stands at the edge of the Tagus, with its battlemented bastion reaching out into the water.
+- **Stabilní** · [Místní či oficiální zdroj](<https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg>)
 
 ## LIS09 · Expert
 
@@ -107,13 +107,13 @@
 
 ## LIS10 · Expert
 
-- **Místo CS / EN** — Na úpatí svahu u Restauradores / At the foot of the hill by Restauradores.
-- **Scéna** — Datovaný pohled z fotopodkladu 15. 8. 2025: žlutý šikmo usazený vůz a přímý svah Calçada da Glória stoupající z širokého náměstí, bez názvů na voze a v ulici.
-- **Popis scény CS / EN** — Žlutý vůz ve sklonu v krátké strmé ulici mezi omítnutými fasádami / A yellow car tilted on a short steep street lined by plaster façades.
-- **CS** — Kterou lisabonskou trať vidíš na scéně? **Glória** · Bica · Lavra · Graça.
-- **EN** — Which Lisbon route is shown in the scene? **Glória** · Bica · Lavra · Graça.
-- **Po odpovědi CS** — Pod svahem u Restauradores vidíš, jak se žlutý vůz lanovky Glória naklání podle sklonu ulice.
-- **After answering EN** — At the foot of Calçada da Glória, the yellow funicular tilts with the slope of the street.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Gl%C3%B3ria_Funicular>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Elevador_da_Glória,_Lisszabon_(2,_20250815)_4.jpg>)
-- [Carris – srovnání tras lisabonských lanovek](<https://www.carris.pt/en/discover/fleet/funiculars/>).
-- **Rozlišovací znak** — Přímá ulička vychází z velkého náměstí, v ní žlutý šikmý vůz. Bica je mezi hustými domy a má výhled k řece, Lavra začíná na úzké ulici a Graça má mnohem otevřenější svah směrem k vyhlídce.
+- **Místo CS / EN** — Na nábřeží v Belému / On the Belém waterfront.
+- **Scéna** — Doložený pohled ze západu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a příď mířící k řece, po šikmé rampě stoupá řada kamenných postav k té v čele; vpravo voda Teja s plachetnicemi. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Vysoká kamenná příď nad řekou, po jejímž boku stoupá řada kamenných postav k té v čele / A tall stone prow above the river, with a row of stone figures climbing its side to the one at the front.
+- **CS** — Kterou lisabonskou památku vidíš na scéně? **Památník mořeplavců** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze Pombala.
+- **EN** — Which Lisbon landmark is shown in the scene? **Padrão dos Descobrimentos** · Cristo Rei · Águas Livres Aqueduct · Marquis of Pombal Monument.
+- **Po odpovědi CS** — Na nábřeží v Belému stoupají po obou bocích Památníku mořeplavců (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi.
+- **After answering EN** — On the Belém waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.
+- **Stabilní** · [Místní či oficiální zdroj](<https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Monument_of_the_Discoveries>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg>)
+- [Padrão dos Descobrimentos – sochy na obou bocích](<https://padraodosdescobrimentos.pt/en/sculpture/>).
+- **Rozlišovací znak** — Kamenná příď lodi se stoupající řadou postav mořeplavců na břehu Teja. Socha Krista Krále stojí na vysokém podstavci s oblouky na útesu protějšího břehu, akvadukt Águas Livres je dlouhá řada vysokých oblouků přes údolí a pomník markýze Pombala je vysoký sloup se sochou a lvem uprostřed kruhového náměstí.
