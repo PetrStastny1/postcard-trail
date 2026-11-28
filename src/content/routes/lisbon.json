@@ -575,7 +575,7 @@
           "id": "a",
           "label": {
             "en": "Padrão dos Descobrimentos",
-            "cs": "Památník mořeplavců"
+            "cs": "Památník objevitelů"
           }
         },
         {
@@ -603,7 +603,7 @@
       "correctChoiceId": "a",
       "feedback": {
         "en": "On the Belém waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.",
-        "cs": "Na nábřeží v Belému stoupají po obou bocích Památníku mořeplavců (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi."
+        "cs": "Na nábřeží v Belému stoupají po obou bocích Památníku objevitelů (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi."
       },
       "sourceUrls": [
         "https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/",

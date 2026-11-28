@@ -2,7 +2,7 @@
 
 **Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Torre de Belém → Rossio → Padrão dos Descobrimentos.
 **Pohlednice** — scéna LIS07.
-**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 česká volba LIS10 přejmenována na ustálený Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF). Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LIS01 · Lehká
 
@@ -110,9 +110,9 @@
 - **Místo CS / EN** — Na nábřeží v Belému / On the Belém waterfront.
 - **Scéna** — Doložený pohled ze západu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a příď mířící k řece, po šikmé rampě stoupá řada kamenných postav k té v čele; vpravo voda Teja s plachetnicemi. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoký kamenný blok na břehu řeky, po jehož šikmém boku stoupá řada kamenných postav až k té na špici / A tall stone block on the riverbank, with a row of stone figures climbing its sloping side up to the one at the tip.
-- **CS** — Kterou lisabonskou dominantu vidíš na scéně? **Památník mořeplavců** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze z Pombalu.
+- **CS** — Kterou lisabonskou dominantu vidíš na scéně? **Památník objevitelů** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze z Pombalu.
 - **EN** — Which Lisbon landmark is shown in the scene? **Padrão dos Descobrimentos** · Cristo Rei · Águas Livres Aqueduct · Marquis of Pombal Monument.
-- **Po odpovědi CS** — Na nábřeží v Belému stoupají po obou bocích Památníku mořeplavců (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi.
+- **Po odpovědi CS** — Na nábřeží v Belému stoupají po obou bocích Památníku objevitelů (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi.
 - **After answering EN** — On the Belém waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.
 - **Stabilní** · [Místní či oficiální zdroj](<https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Monument_of_the_Discoveries>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg>)
 - [Padrão dos Descobrimentos – sochy na obou bocích](<https://padraodosdescobrimentos.pt/en/sculpture/>).
