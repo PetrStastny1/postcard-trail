@@ -83,13 +83,13 @@
 
 ## B08 · Těžká
 
-- **Místo CS / EN** — Na terase Rybářské bašty na Hradním kopci / On the terrace of Fisherman’s Bastion on Castle Hill.
-- **Scéna** — Doložený pohled z náměstí u Matyášova chrámu na hlavní věž s vysokou kuželovou střechou, menší věžičku a schodiště k terasám s obloukovými arkádami ze světlého kamene. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Bílé kamenné věžičky s kuželovými střechami nad schodištěm a terasami s obloukovými arkádami / White stone turrets with conical roofs above a staircase and terraces with arched arcades.
+- **Místo CS / EN** — Na nádvoří pod hlavní věží Rybářské bašty / In the courtyard below the main tower of Fisherman’s Bastion.
+- **Scéna** — Doložený pohled z dlážděného nádvoří před hlavní věží: vysoká věž s kuželovou střechou, vedle ní menší věžička, dvě souměrná schodiště se zábradlím s kruhovými otvory a obloukové arkády ze světlého kamene. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Vysoká bílá kamenná věž s kuželovou střechou a menší věžička nad dvojicí schodišť a obloukovými arkádami / A tall white stone tower with a conical roof and a smaller turret above twin staircases and arched arcades.
 - **CS** — Kterou budapešťskou vyhlídkovou terasu s bílými kuželovitými věžičkami vidíš? **Rybářská bašta** · Citadela · Hradní bazar · Vyhlídka Alžběty.
 - **EN** — Which Budapest lookout terrace with white conical turrets can you see? **Fisherman’s Bastion** · Citadella · Castle Garden Bazaar · Elizabeth Lookout.
-- **Po odpovědi CS** — Na Rybářské baště na Hradním kopci vidíš bílé věžičky s kuželovými střechami nad vyhlídkovými terasami.
-- **After answering EN** — At Fisherman’s Bastion on Castle Hill, you can see white turrets with conical roofs above the lookout terraces.
+- **Po odpovědi CS** — Pod hlavní věží Rybářské bašty na Hradním kopci vidíš bílé věže s kuželovými střechami a schodiště k vyhlídkovým terasám.
+- **After answering EN** — Below the main tower of Fisherman’s Bastion on Castle Hill, you can see white towers with conical roofs and stairs up to the lookout terraces.
 - **Stabilní** · [Místní či oficiální zdroj](<https://budavar.abtk.hu/en/streets-squares-buildings/fishermen-s-bastion.html>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Fisherman%27s_Bastion>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:2022-03_Budapest_-_Fisherman%27s_Bastion_%284%29.jpg>)
 
 ## B09 · Expert

@@ -437,14 +437,14 @@
     {
       "id": "B08",
       "place": {
-        "en": "On the terrace of Fisherman’s Bastion on Castle Hill",
-        "cs": "Na terase Rybářské bašty na Hradním kopci"
+        "en": "In the courtyard below the main tower of Fisherman’s Bastion",
+        "cs": "Na nádvoří pod hlavní věží Rybářské bašty"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/B08.webp",
       "sceneAlt": {
-        "en": "White stone turrets with conical roofs above a staircase and terraces with arched arcades",
-        "cs": "Bílé kamenné věžičky s kuželovými střechami nad schodištěm a terasami s obloukovými arkádami"
+        "en": "A tall white stone tower with a conical roof and a smaller turret above twin staircases and arched arcades",
+        "cs": "Vysoká bílá kamenná věž s kuželovou střechou a menší věžička nad dvojicí schodišť a obloukovými arkádami"
       },
       "question": {
         "en": "Which Budapest lookout terrace with white conical turrets can you see?",
@@ -482,8 +482,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At Fisherman’s Bastion on Castle Hill, you can see white turrets with conical roofs above the lookout terraces.",
-        "cs": "Na Rybářské baště na Hradním kopci vidíš bílé věžičky s kuželovými střechami nad vyhlídkovými terasami."
+        "en": "Below the main tower of Fisherman’s Bastion on Castle Hill, you can see white towers with conical roofs and stairs up to the lookout terraces.",
+        "cs": "Pod hlavní věží Rybářské bašty na Hradním kopci vidíš bílé věže s kuželovými střechami a schodiště k vyhlídkovým terasám."
       },
       "sourceUrls": [
         "https://budavar.abtk.hu/en/streets-squares-buildings/fishermen-s-bastion.html",
