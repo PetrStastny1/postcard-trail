@@ -131,8 +131,8 @@ const layoutRuns = [
 for (const { size, lang, stopId, question } of layoutRuns) {
   const cityIndex = catalog.cities.findIndex((city) => readRoute(city.id).stops.some((stop) => stop.id === stopId))
   const route = readRoute(catalog.cities[cityIndex].id)
-  const checked = question ? 'question and wrong-answer result' : 'wrong-answer result'
-  test(`the ${checked} of ${stopId} keep the layout at ${size.width} × ${size.height} in ${lang}`, async ({ page }) => {
+  const checked = question ? `question and wrong-answer result of ${stopId} keep` : `wrong-answer result of ${stopId} keeps`
+  test(`the ${checked} the layout at ${size.width} × ${size.height} in ${lang}`, async ({ page }) => {
     await page.setViewportSize(size)
     // The cities before it are completed, so Play opens its city.
     await seedStorage(page, { settings: { locale: lang }, progress: progressWith(cityIndex, 0) })
