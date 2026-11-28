@@ -447,8 +447,8 @@
         "cs": "Bílá kamenná věž s kuželovou střechou, menší věžička a schodiště k terasám s arkádami"
       },
       "question": {
-        "en": "Which Budapest lookout terrace with white conical turrets can you see?",
-        "cs": "Kterou budapešťskou vyhlídkovou terasu s bílými kuželovitými věžičkami vidíš?"
+        "en": "Which Budapest landmark is in front of you?",
+        "cs": "Kterou budapešťskou památku máš před sebou?"
       },
       "choices": [
         {
@@ -469,14 +469,14 @@
           "id": "c",
           "label": {
             "en": "Castle Garden Bazaar",
-            "cs": "Hradní bazar"
+            "cs": "Bazar v Hradní zahradě"
           }
         },
         {
           "id": "d",
           "label": {
             "en": "Elizabeth Lookout",
-            "cs": "Vyhlídka Alžběty"
+            "cs": "Alžbětina rozhledna"
           }
         }
       ],
@@ -592,8 +592,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Fisherman’s Bastion",
-            "cs": "Rybářská bašta"
+            "en": "Nagytétény Castle",
+            "cs": "Zámek Nagytétény"
           }
         },
         {
@@ -618,7 +618,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Věžičky a štíty stojí u klidné vody v rovinatém městském parku. Budínský hrad, bašta a Citadela naopak leží vysoko nad městem."
+      "distinguishingFeature": "Gotizující věžičky a štíty stojí přímo u klidné vody v rovinatém městském parku. Budínský hrad a Citadela naopak leží vysoko nad Dunajem a zámek Nagytétény na jihu města je žlutá barokní budova s dlouhým průčelím bez gotizujících věžiček."
     }
   ]
 }
