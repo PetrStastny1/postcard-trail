@@ -118,8 +118,8 @@ for (const lang of ['en', 'cs'] as const) {
 // result band holds the zoom, so it stays in view after the screen scrolls to the end of the result.
 // B08 is checked as well because its content was replaced after the measurement and has one of the longest English results.
 const tallResults = { en: ['AMS03', 'OSL09', 'STO10', 'BER10', 'B08'], cs: ['HEL10', 'AMS08', 'STO10', 'PAR10', 'B08'] } as const
-// LIS08 and LIS10 were replaced after the measurement, so their question is checked too and also in landscape.
-const replacedStops = ['LIS08', 'LIS10'] as const
+// LIS03, LIS08 and LIS10 changed after the measurement, so their question is checked too and also in landscape.
+const replacedStops = ['LIS03', 'LIS08', 'LIS10'] as const
 const layoutRuns = [
   ...[{ width: 320, height: 568 }, { width: 375, height: 812 }].flatMap((size) =>
     (['en', 'cs'] as const).flatMap((lang) => tallResults[lang].map((stopId) => ({ size, lang, stopId, question: false }))),

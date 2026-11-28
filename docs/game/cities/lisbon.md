@@ -2,7 +2,7 @@
 
 **Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Torre de Belém → Rossio → Padrão dos Descobrimentos.
 **Pohlednice** — scéna LIS07.
-**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 česká volba LIS10 přejmenována na ustálený Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 nahrazena čtvrtá volba tramvají 24, jejíž trasa podle Carris kolem Sé nevede. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LIS01 · Lehká
 
