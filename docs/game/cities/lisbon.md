@@ -110,7 +110,7 @@
 - **Místo CS / EN** — Na nábřeží v Belému / On the Belém waterfront.
 - **Scéna** — Doložený pohled ze západu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a příď mířící k řece, po šikmé rampě stoupá řada kamenných postav k té v čele; vpravo voda Teja s plachetnicemi. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoký kamenný blok na břehu řeky, po jehož šikmém boku stoupá řada kamenných postav až k té na špici / A tall stone block on the riverbank, with a row of stone figures climbing its sloping side up to the one at the tip.
-- **CS** — Kterou lisabonskou památku vidíš na scéně? **Památník mořeplavců** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze z Pombalu.
+- **CS** — Kterou lisabonskou dominantu vidíš na scéně? **Památník mořeplavců** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze z Pombalu.
 - **EN** — Which Lisbon landmark is shown in the scene? **Padrão dos Descobrimentos** · Cristo Rei · Águas Livres Aqueduct · Marquis of Pombal Monument.
 - **Po odpovědi CS** — Na nábřeží v Belému stoupají po obou bocích Památníku mořeplavců (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi.
 - **After answering EN** — On the Belém waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.
