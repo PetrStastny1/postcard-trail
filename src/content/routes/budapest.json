@@ -443,8 +443,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/B08.webp",
       "sceneAlt": {
-        "en": "A tall white stone tower with a conical roof and a smaller turret above twin staircases leading up to arcaded terraces",
-        "cs": "Vysoká bílá kamenná věž s kuželovou střechou a menší věžička nad dvojicí schodišť vedoucích k terasám s obloukovými arkádami"
+        "en": "A white stone tower with a conical roof, a smaller turret and stairs up to arcaded terraces",
+        "cs": "Bílá kamenná věž s kuželovou střechou, menší věžička a schodiště k terasám s arkádami"
       },
       "question": {
         "en": "Which Budapest lookout terrace with white conical turrets can you see?",
