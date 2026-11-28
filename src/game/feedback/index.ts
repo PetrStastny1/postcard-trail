@@ -27,6 +27,11 @@ export interface Feedback {
    * without a restart. Before `unlock()` it is only remembered.
    */
   setMusicTrack(track: MusicTrack): void
+  /**
+   * Downloads this track before any other, e.g. while the route of the game screen loads, without changing what plays.
+   * Holds until the next `setMusicTrack`.
+   */
+  prefetchMusicTrack(track: MusicTrack): void
   /** `document.visibilityState === 'hidden'`; a hidden page has no music. */
   setPageHidden(hidden: boolean): void
   /** Call from `RewardedAdRequest.onStart`. */
@@ -51,9 +56,6 @@ const MUSIC_VOLUME = 0.25
 const MUSIC_CROSSFADE_SECONDS = 1
 // Muting, unmuting and the music switch ramp the level instead of jumping, which would click.
 const MUSIC_LEVEL_FADE_SECONDS = 0.2
-// A track still fading out when the next change comes is cut this fast, short enough to free its memory at once and
-// long enough not to click.
-const MUSIC_CUT_SECONDS = 0.03
 // The release waits a little past the fade, so a running context has played the fade to silence first.
 const MUSIC_RELEASE_MARGIN_MS = 100
 
@@ -114,6 +116,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   let pageHidden = false
   let audio: { context: AudioContext; master: GainNode; music: GainNode } | undefined
   let musicTrack: MusicTrack | undefined
+  let prefetchTrack: MusicTrack | undefined
   let playingMusic: PlayingMusic | undefined
   let fadingMusic: PlayingMusic | undefined
   // Set while `unlock()` waits for the input handler to choose the track of the next screen.
@@ -170,7 +173,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
    */
   function loadMusic(): void {
     if (!audio || !musicEnabled || musicLoadFailed) return
-    const current = musicTrack ?? 'menu'
+    const current = prefetchTrack ?? musicTrack ?? 'menu'
     if (download) {
       if (download.track === current || compressedMusic[current]) return
       download.controller.abort()
@@ -204,11 +207,11 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
 
   /**
    * Decodes one track at a time from a copy of its compressed bytes (`decodeAudioData` detaches the buffer it gets).
-   * A track that fades out meanwhile is let go first, so at most two decoded tracks are ever alive.
+   * A track still fading out is let go first, so the playing track and the decoding one are the only two alive.
    */
   function decodeMusic(track: MusicTrack, bytes: ArrayBuffer): void {
     if (!audio) return
-    if (fadingMusic) retireMusic(fadingMusic, MUSIC_CUT_SECONDS)
+    if (fadingMusic) releaseMusic(fadingMusic)
     decodingTrack = track
     audio.context.decodeAudioData(bytes.slice(0)).then(
       (buffer) => {
@@ -218,10 +221,11 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
         else updateMusic()
       },
       () => {
-        // Bytes that do not decode are downloaded again on the next player input.
+        // Bytes that do not decode are downloaded again on the next player input; the track left behind falls silent.
         decodingTrack = undefined
         delete compressedMusic[track]
         musicLoadFailed = true
+        updateMusic()
       },
     )
   }
@@ -241,7 +245,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     if (playingMusic?.track === wanted) return loadMusic()
     const bytes = wanted && compressedMusic[wanted]
     if (playingMusic && !bytes) {
-      retireMusic(playingMusic, MUSIC_CROSSFADE_SECONDS)
+      retireMusic(playingMusic)
       playingMusic = undefined
     }
     if (wanted && bytes && !decodingTrack) decodeMusic(wanted, bytes)
@@ -249,34 +253,37 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   }
 
   /**
-   * Fades the track out over `seconds` and then lets it go: stopped, disconnected and without its buffer, so the decoded
-   * audio can be freed. The release runs on a timer rather than on `ended`, because a suspended context never ends a
-   * source and would otherwise keep every left track decoded.
+   * Fades the track out over a second and then releases it. The release runs on a timer rather than on `ended`,
+   * because a suspended context never ends a source and would otherwise keep every left track decoded. A track still
+   * fading from an earlier change is released at once.
    */
-  function retireMusic(retiring: PlayingMusic, seconds: number): void {
+  function retireMusic(retiring: PlayingMusic): void {
     if (!audio) return
+    if (fadingMusic) releaseMusic(fadingMusic)
     const now = audio.context.currentTime
     const gain = retiring.crossfade.gain
     gain.cancelScheduledValues(now)
     gain.setValueAtTime(gain.value, now)
-    gain.linearRampToValueAtTime(0, now + seconds)
-    retiring.source.stop(now + seconds)
-    clearTimeout(retiring.releaseTimer)
-    retiring.releaseTimer = setTimeout(() => {
-      retiring.source.stop()
-      retiring.source.disconnect()
-      retiring.crossfade.disconnect()
-      retiring.source.buffer = null
-      if (fadingMusic === retiring) fadingMusic = undefined
-    }, seconds * 1000 + MUSIC_RELEASE_MARGIN_MS)
-    if (fadingMusic && fadingMusic !== retiring) retireMusic(fadingMusic, MUSIC_CUT_SECONDS)
+    gain.linearRampToValueAtTime(0, now + MUSIC_CROSSFADE_SECONDS)
+    retiring.source.stop(now + MUSIC_CROSSFADE_SECONDS)
+    retiring.releaseTimer = setTimeout(() => releaseMusic(retiring), MUSIC_CROSSFADE_SECONDS * 1000 + MUSIC_RELEASE_MARGIN_MS)
     fadingMusic = retiring
+  }
+
+  /** Stopped, disconnected and without its buffer, so the decoded audio can be freed. */
+  function releaseMusic(released: PlayingMusic): void {
+    clearTimeout(released.releaseTimer)
+    released.source.stop()
+    released.source.disconnect()
+    released.crossfade.disconnect()
+    released.source.buffer = null
+    if (fadingMusic === released) fadingMusic = undefined
   }
 
   function crossfadeTo(track: MusicTrack, buffer: AudioBuffer): void {
     if (!audio) return
     const { context, music } = audio
-    if (playingMusic) retireMusic(playingMusic, MUSIC_CROSSFADE_SECONDS)
+    if (playingMusic) retireMusic(playingMusic)
     const now = context.currentTime
     // The whole buffer loops: the v2 files are cut so their end flows into their start.
     const source = context.createBufferSource()
@@ -396,7 +403,13 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
 
     setMusicTrack(track) {
       musicTrack = track
+      prefetchTrack = undefined
       updateMusic()
+    },
+
+    prefetchMusicTrack(track) {
+      prefetchTrack = track
+      loadMusic()
     },
 
     setPageHidden(hidden) {

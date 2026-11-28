@@ -493,9 +493,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     const shownBefore = shownScreens
     let route: Route
     let placeholderSceneIds: ReadonlySet<string>
-    // Every screen of the run (question, result, scene loading and error, pause, zoom, skip) plays the game track. It is
-    // chosen in the same input as Play, so the first music download is already the game track.
-    session.feedback.setMusicTrack('game')
+    // The title's music plays on while the route loads; its game track downloads first, in the same input as Play.
+    session.feedback.prefetchMusicTrack('game')
     setRouteLoading(1)
     try {
       ;[route, placeholderSceneIds] = await Promise.all([loadRoute(cityId), loadPlaceholderSceneIds()])
@@ -504,8 +503,6 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       if (settingsDialog) await settingsClosed()
       setRouteLoading(-1)
       if (shownScreens !== shownBefore) return
-      // The load error belongs to the screen the player started from, so its music comes back.
-      session.feedback.setMusicTrack('menu')
       // The player sees the failure and can try again; the run, if any, stays saved as it was.
       showScreen(() => routeErrorScreen({ onRetry: () => void openRoute(cityId, begin), onHome: goHome }))
       screenSlot.querySelector<HTMLElement>('[data-focus-id="route-retry"]')?.focus()
@@ -531,6 +528,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       goHome,
       finished: finishRun,
     })
+    // Every screen of the run (question, result, scene loading and error, pause, zoom, skip) plays the game track.
+    session.feedback.setMusicTrack('game')
   }
 
   /**

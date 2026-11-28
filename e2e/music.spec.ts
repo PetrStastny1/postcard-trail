@@ -17,6 +17,8 @@ interface StartedMusic {
 declare global {
   interface Window {
     startedMusic?: StartedMusic[]
+    /** Lengths of the tracks whose source was asked to stop, in order. */
+    stoppedMusic?: number[]
     audioContexts?: AudioContext[]
   }
 }
@@ -24,7 +26,13 @@ declare global {
 async function recordStartedMusic(page: Page) {
   await page.addInitScript(() => {
     window.startedMusic = []
+    window.stoppedMusic = []
     window.audioContexts = []
+    const stop = AudioBufferSourceNode.prototype.stop
+    AudioBufferSourceNode.prototype.stop = function (...args: Parameters<typeof stop>) {
+      if (this.buffer) window.stoppedMusic?.push(this.buffer.duration)
+      return stop.apply(this, args)
+    }
     const Original = window.AudioContext
     window.AudioContext = class extends Original {
       constructor(...args: ConstructorParameters<typeof AudioContext>) {
@@ -256,6 +264,51 @@ test('quick trips between the title and the game never hold more than two decode
   await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
 })
 
+/** The first input opens Settings, so the menu downloads first and plays on the title. */
+async function menuPlayingOnTitle(page: Page) {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.keyboard.press('Escape')
+  await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(menuSeconds, 0)
+}
+
+const musicChanges = (page: Page) => page.evaluate(() => ({ started: window.startedMusic?.length, stopped: window.stoppedMusic?.length }))
+
+test('while a slow route loads the menu plays on unchanged; the game track starts with the game screen', async ({ page }) => {
+  await recordStartedMusic(page)
+  const downloads = recordFinishedMusic(page)
+  await menuPlayingOnTitle(page)
+  await expect.poll(() => downloads.length).toBe(2)
+  await page.route('**/src/content/routes/paris.json*', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2_500))
+    await route.continue()
+  })
+  await page.getByRole('button', { name: 'Play' }).click()
+  await page.waitForTimeout(2_000)
+  await expect(page.locator('.play')).toHaveCount(0)
+  expect(await musicChanges(page), 'no crossfade and no stop while the route loads').toEqual({ started: 1, stopped: 0 })
+  await expectState(page, 'question')
+  await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(gameSeconds, 0)
+})
+
+test('a route that does not load while the game track still downloads leaves the menu playing, neither cut nor restarted', async ({ page }) => {
+  await recordStartedMusic(page)
+  const requests = recordMusicRequests(page)
+  // The game file answers only after the route has failed.
+  await page.route('**/music/window-seat-loop-v2.mp3', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 4_000))
+    await route.continue()
+  })
+  await menuPlayingOnTitle(page)
+  await page.route('**/src/content/routes/paris.json*', (route) => route.abort())
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expect(page.locator('.route-error')).toBeVisible()
+  expect(requests).toContain('window-seat-loop-v2.mp3')
+  await page.waitForTimeout(1_500)
+  expect(await musicChanges(page)).toEqual({ started: 1, stopped: 0 })
+  expect(await liveAudioBuffers(page)).toBe(1)
+})
+
 test('a route that does not load leaves the menu track playing', async ({ page }) => {
   await recordStartedMusic(page)
   const downloads = recordFinishedMusic(page)
@@ -268,6 +321,6 @@ test('a route that does not load leaves the menu track playing', async ({ page }
   await page.getByRole('button', { name: 'Play' }).click()
   await expect(page.locator('.route-error')).toBeVisible()
   await page.waitForTimeout(1_500)
-  expect(await lastStartedSeconds(page)).toBeCloseTo(menuSeconds, 0)
+  expect(await musicChanges(page), 'the menu is neither cut nor restarted').toEqual({ started: 1, stopped: 0 })
   expect(await liveAudioBuffers(page)).toBe(1)
 })

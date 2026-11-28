@@ -1059,7 +1059,7 @@ for (const clock of ['running', 'suspended with a frozen clock'] as const) {
   })
 }
 
-test('M7 four changes within a second cut the earlier fades at once and never hold more than two decoded tracks', async () => {
+test('M7 four changes within a second release the earlier fades at once and never hold more than two decoded tracks', async () => {
   const { feedback, context } = await playingMenu()
   let peak = 0
   for (const track of ['game', 'menu', 'game', 'menu'] as const) {
@@ -1068,11 +1068,73 @@ test('M7 four changes within a second cut the earlier fades at once and never ho
     peak = Math.max(peak, await liveDecodedBuffers(context))
   }
   assert.ok(peak <= 2, `peak ${peak}`)
-  assert.deepEqual(context.sources.map((source) => source.stopTimes), [[11, 10.03, 0], [11, 10.03, 0], [11, 10.03, 0], [11], []], 'a fade still running at the next change is cut in 30 ms and released')
+  assert.deepEqual(context.sources.map((source) => source.stopTimes), [[11, 0], [11, 0], [11, 0], [11], []], 'a fade still running at the next change is released at once, and only once')
   for (const cut of context.sources.slice(0, 3)) assertReleased(cut)
   await elapse(1100)
   assert.equal(await liveDecodedBuffers(context), 1)
   assert.deepEqual(playingUrls(context), [MENU_URL])
+})
+
+test('M7 a quick return during a crossfade releases the fading track before the next decode starts', async () => {
+  const { feedback, context } = await playingMenu()
+  FakeAudioContext.holdDecodes = true
+  feedback.setMusicTrack('game')
+  context.decodes.at(-1)?.finish()
+  await elapse(100)
+  const [menu, game] = context.sources
+  assert.ok(menu && game)
+  assert.equal(menu.stopTime, 11, 'the menu fades out')
+  assert.equal(await liveDecodedBuffers(context), 2)
+
+  feedback.setMusicTrack('menu')
+  assertReleased(menu)
+  assert.deepEqual(decodedUrls(context), [MENU_URL, GAME_URL, MENU_URL])
+  context.decodes.at(-1)?.finish()
+  await elapse()
+  assert.equal(await liveDecodedBuffers(context), 2, 'the decoded menu and the fading game, never three')
+  await elapse(1100)
+  assert.equal(await liveDecodedBuffers(context), 1)
+  assertReleased(game)
+  assert.deepEqual(game.stopTimes, [11, 0], 'the game track is stopped once at the end of its fade and released once')
+})
+
+test('M3 a new track that does not decode lets the old one fall silent and waits for the next input', async () => {
+  const { feedback, context } = await playingMenu()
+  const menu = lastSource(context)
+  FakeAudioContext.decodeRejects = true
+  feedback.setMusicTrack('game')
+  await elapse()
+  assert.equal(menu.stopTime, 11, 'the menu does not play on over the game screen')
+  await elapse(1100)
+  assertReleased(menu)
+  assert.equal(fetchCalls.length, 2, 'no retry without an input')
+  FakeAudioContext.decodeRejects = false
+  feedback.unlock()
+  await elapse()
+  assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL, GAME_URL])
+  await answerFetch()
+  assert.deepEqual(playingUrls(context), [GAME_URL])
+})
+
+test('M1 a prefetched track downloads first and changes nothing that plays until it is chosen', async () => {
+  const feedback = createFeedback(allOn, musicUrls)
+  feedback.setMusicTrack('menu')
+  feedback.unlock()
+  feedback.prefetchMusicTrack('game')
+  await elapse()
+  const context = onlyContext()
+  assert.deepEqual(requestedUrls(), [GAME_URL])
+  await answerFetch()
+  assert.deepEqual(decodedUrls(context), [], 'the prefetched track is not decoded')
+  await answerFetch()
+  assert.deepEqual(playingUrls(context), [MENU_URL], 'the menu plays while the next screen loads')
+
+  feedback.prefetchMusicTrack('game')
+  await elapse(2000)
+  assert.equal(lastSource(context).stopTime, undefined, 'prefetching a track already there leaves the menu alone')
+  feedback.setMusicTrack('game')
+  await elapse()
+  assert.deepEqual(playingUrls(context), [GAME_URL])
 })
 
 test('M4 music and sound switch independently and the music level ramps instead of jumping', async () => {

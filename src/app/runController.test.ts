@@ -57,6 +57,7 @@ function harness(run: RunState, options: { store?: KeyValueStore; tabId?: string
     setSoundEnabled: () => undefined,
     setMusicEnabled: () => undefined,
     setMusicTrack: () => undefined,
+    prefetchMusicTrack: () => undefined,
     setPageHidden: () => undefined,
     setVibrationEnabled: () => undefined,
     muteForAd: () => calls.push('muteForAd'),
