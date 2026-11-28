@@ -592,8 +592,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Fisherman’s Bastion",
-            "cs": "Rybářská bašta"
+            "en": "Nagytétény Castle",
+            "cs": "Zámek Nagytétény"
           }
         },
         {
@@ -618,7 +618,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Věžičky a štíty stojí u klidné vody v rovinatém městském parku. Budínský hrad, bašta a Citadela naopak leží vysoko nad městem."
+      "distinguishingFeature": "Gotizující věžičky a štíty stojí přímo u klidné vody v rovinatém městském parku. Budínský hrad a Citadela naopak leží vysoko nad Dunajem a zámek Nagytétény na jihu města je žlutá barokní budova s dlouhým průčelím bez gotizujících věžiček."
     }
   ]
 }

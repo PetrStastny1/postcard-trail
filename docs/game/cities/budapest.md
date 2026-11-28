@@ -2,7 +2,7 @@
 
 **Trasa** — Gellértův vrch → Hradní kopec → lanovka → Řetězový most → Parlament → Oktogon → Náměstí hrdinů → Rybářská bašta → M1 → Městský park.
 **Pohlednice** — scéna B04.
-**Ověřeno** — 26. 11. 2026. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08 a volby B08 a B10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08 a volby B08 a B10; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace). Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## B01 · Lehká
 
@@ -84,7 +84,7 @@
 ## B08 · Těžká
 
 - **Místo CS / EN** — Na nádvoří pod hlavní věží Rybářské bašty / In the courtyard below the main tower of Fisherman’s Bastion.
-- **Scéna** — Doložený pohled z dlážděného nádvoří před hlavní věží: vysoká věž s kuželovou střechou, vedle ní menší věžička, dvě souměrná schodiště se zábradlím s kruhovými otvory a obloukové arkády ze světlého kamene. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Doložený pohled z dlážděného nádvoří před hlavní věží: vysoká věž s kuželovou střechou, vedle ní menší věžička, dvě souměrná schodiště se zábradlím s kruhovými otvory a obloukové arkády ze světlého kamene. Kuželovou střechu hlavní věže a menší věžičku držet celé v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Bílá kamenná věž s kuželovou střechou, menší věžička a schodiště k terasám s arkádami / A white stone tower with a conical roof, a smaller turret and stairs up to arcaded terraces.
 - **CS** — Kterou budapešťskou památku máš před sebou? **Rybářská bašta** · Citadela · Bazar v Hradní zahradě · Alžbětina rozhledna.
 - **EN** — Which Budapest landmark is in front of you? **Fisherman’s Bastion** · Citadella · Castle Garden Bazaar · Elizabeth Lookout.
@@ -110,9 +110,9 @@
 - **Místo CS / EN** — U můstku přes vodu v Městském parku / By the bridge over the water in City Park.
 - **Scéna** — Gotizující štíty, věžičky a část paláce přímo nad parkovou vodou podle pohledu od mostku. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Věžičky a výrazné štíty hradu přímo nad parkovou vodou / Turrets and prominent castle gables right above park water.
-- **CS** — Který budapešťský hrad poznáš podle věžiček těsně u vody v rovinatém městském parku? **Hrad Vajdahunyad** · Budínský hrad · Rybářská bašta · Citadela.
-- **EN** — Which Budapest castle has these turrets beside the water in a flat city park? **Vajdahunyad Castle** · Buda Castle · Fisherman’s Bastion · Citadella.
+- **CS** — Který budapešťský hrad poznáš podle věžiček těsně u vody v rovinatém městském parku? **Hrad Vajdahunyad** · Budínský hrad · Zámek Nagytétény · Citadela.
+- **EN** — Which Budapest castle has these turrets beside the water in a flat city park? **Vajdahunyad Castle** · Buda Castle · Nagytétény Castle · Citadella.
 - **Po odpovědi CS** — Zpátky na povrchu v Městském parku vidíš hrad Vajdahunyad a jeho věžičky nad vodou.
 - **After answering EN** — Back above ground in City Park, you can see Vajdahunyad Castle and its turrets over the water.
 - **Stabilní** · [Místní či oficiální zdroj](<https://ligetbudapest.hu/en/vajdahunyad-castle>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Vajdahunyad_Castle>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Vajdahunyad_vára_Budapest_September_2013.jpg>)
-- **Rozlišovací znak** — Věžičky a štíty stojí u klidné vody v rovinatém městském parku. Budínský hrad, bašta a Citadela naopak leží vysoko nad městem.
+- **Rozlišovací znak** — Gotizující věžičky a štíty stojí přímo u klidné vody v rovinatém městském parku. Budínský hrad a Citadela naopak leží vysoko nad Dunajem a zámek Nagytétény na jihu města je žlutá barokní budova s dlouhým průčelím bez gotizujících věžiček.
