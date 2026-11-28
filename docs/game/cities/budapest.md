@@ -85,7 +85,7 @@
 
 - **Místo CS / EN** — Na nádvoří pod hlavní věží Rybářské bašty / In the courtyard below the main tower of Fisherman’s Bastion.
 - **Scéna** — Doložený pohled z dlážděného nádvoří před hlavní věží: vysoká věž s kuželovou střechou, vedle ní menší věžička, dvě souměrná schodiště se zábradlím s kruhovými otvory a obloukové arkády ze světlého kamene. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vysoká bílá kamenná věž s kuželovou střechou a menší věžička nad dvojicí schodišť a obloukovými arkádami / A tall white stone tower with a conical roof and a smaller turret above twin staircases and arched arcades.
+- **Popis scény CS / EN** — Vysoká bílá kamenná věž s kuželovou střechou a menší věžička nad dvojicí schodišť vedoucích k terasám s obloukovými arkádami / A tall white stone tower with a conical roof and a smaller turret above twin staircases leading up to arcaded terraces.
 - **CS** — Kterou budapešťskou vyhlídkovou terasu s bílými kuželovitými věžičkami vidíš? **Rybářská bašta** · Citadela · Hradní bazar · Vyhlídka Alžběty.
 - **EN** — Which Budapest lookout terrace with white conical turrets can you see? **Fisherman’s Bastion** · Citadella · Castle Garden Bazaar · Elizabeth Lookout.
 - **Po odpovědi CS** — Pod hlavní věží Rybářské bašty na Hradním kopci vidíš bílé věže s kuželovými střechami a schodiště k vyhlídkovým terasám.
