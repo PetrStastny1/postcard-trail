@@ -1,8 +1,8 @@
 # Budapešť / Budapest
 
-**Trasa** — Gellértův vrch → Hradní kopec → lanovka → Řetězový most → Parlament → Oktogon → Náměstí hrdinů → M1 → Městský park.
+**Trasa** — Gellértův vrch → Hradní kopec → lanovka → Řetězový most → Parlament → Oktogon → Náměstí hrdinů → Rybářská bašta → M1 → Městský park.
 **Pohlednice** — scéna B04.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávka B08 nahrazena a ověřena 28. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## B01 · Lehká
 
@@ -83,14 +83,14 @@
 
 ## B08 · Těžká
 
-- **Místo CS / EN** — Přímo u sousoší na Náměstí hrdinů / Right beside the sculptural group on Heroes’ Square.
-- **Scéna** — Detail sochy Gabriela z doloženého předrestauračního pohledu, oba předměty oddělené proti obloze. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Okřídlená postava na sloupu nese v rukou dva oddělené kovové předměty, jeden s malým křížem nahoře a druhý se dvěma příčkami / A winged figure atop a column holds two separate metal objects, one topped with a small cross and the other with two bars.
-- **CS** — Který budapešťský památník má na vysokém sloupu okřídlenou postavu s korunou a dvojitým křížem? **Památník tisíciletí** · Socha svobody na Gellértově vrchu · Památník obětem německé okupace · Boty na břehu Dunaje.
-- **EN** — Which Budapest monument has a winged figure holding a crown and a double cross atop its tall column? **Millennium Monument** · Liberty Statue on Gellért Hill · Memorial to the Victims of the German Occupation · Shoes on the Danube Bank.
-- **Po odpovědi CS** — Na Náměstí hrdinů vidíš, že okřídlený Gabriel drží korunu a dvojitý kříž.
-- **After answering EN** — On Heroes’ Square, you can see the winged Gabriel holding a crown and a double cross.
-- **Stabilní** · [Místní či oficiální zdroj](<https://ligetbudapest.hu/en/visitor-information/statue-of-archangel-gabriel>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Heroes%27_Square_(Budapest)>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Budapest,_H%C5%91s%C3%B6k_tere_G%C3%A1briel_arkangyal_szobor_2022_02.jpg>)
+- **Místo CS / EN** — Na nádvoří pod hlavní věží Rybářské bašty / In the courtyard below the main tower of Fisherman’s Bastion.
+- **Scéna** — Doložený pohled z dlážděného nádvoří před hlavní věží: vysoká věž s kuželovou střechou, vedle ní menší věžička, dvě souměrná schodiště se zábradlím s kruhovými otvory a obloukové arkády ze světlého kamene. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Bílá kamenná věž s kuželovou střechou, menší věžička a schodiště k terasám s arkádami / A white stone tower with a conical roof, a smaller turret and stairs up to arcaded terraces.
+- **CS** — Kterou budapešťskou vyhlídkovou terasu s bílými kuželovitými věžičkami vidíš? **Rybářská bašta** · Citadela · Hradní bazar · Vyhlídka Alžběty.
+- **EN** — Which Budapest lookout terrace with white conical turrets can you see? **Fisherman’s Bastion** · Citadella · Castle Garden Bazaar · Elizabeth Lookout.
+- **Po odpovědi CS** — Pod hlavní věží Rybářské bašty na Hradním kopci vidíš bílé věže s kuželovými střechami a schodiště k vyhlídkovým terasám.
+- **After answering EN** — Below the main tower of Fisherman’s Bastion on Castle Hill, you can see white towers with conical roofs and stairs up to the lookout terraces.
+- **Stabilní** · [Místní či oficiální zdroj](<https://budavar.abtk.hu/en/streets-squares-buildings/fishermen-s-bastion.html>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Fisherman%27s_Bastion>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:2022-03_Budapest_-_Fisherman%27s_Bastion_%284%29.jpg>)
 
 ## B09 · Expert
 
