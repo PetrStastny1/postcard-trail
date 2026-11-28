@@ -6,7 +6,7 @@
 - **Limit 5 s na `init()` SDK portálu.** Ověřit v náhledových nástrojích Poki a CrazyGames při nahrávání.
 - **Úložiště na CrazyGames** je `localStorage` bez Data module (potvrzeno pro první verzi). Ověřit, jestli Full Launch Data module nevyžaduje.
 - Ruční body kontrolního seznamu vydání v `README.md` („Kontrolní seznam před vydáním“): B09 proti GTFS BKK, LIS03 proti trase Carris 28E, upload checky portálů.
-- **Budapešť B08 (Rybářská bašta), tvé znění otázky:** otázka se ptá na „vyhlídkovou terasu“, ale Citadela je pevnost, Vyhlídka Alžběty rozhledna a Hradní bazar komplex zahrad a pavilonů (BRIEF §5: všechny volby mají odpovídat otázce); otázka sama jmenuje rozpoznávací znak, takže je spíš lehká. Návrh game-critic: „Kterou budapešťskou památku máš před sebou? / Which Budapest landmark is in front of you?“. České názvy voleb: spíš „Alžbětina rozhledna“ a „Bazar v Hradní zahradě“ (Várkert Bazár). Bašta je zároveň nesprávnou volbou v B01 a B10. Znění jsem neměnil.
+- **Budapešť B10, česká volba „Zámek Nagytétény“:** místo Rybářské bašty je v B10 Zámek Nagytétény / Nagytétény Castle (EN otázce „Which Budapest castle“ odpovídá). Česky odpovídá otázce „Který budapešťský hrad…“ jen volně a hráč ji může vyloučit slovem „zámek“ (skutečný budapešťský hrad, který by šel použít, není). Možnosti: (a) přijmout stav, (b) samostatně upravit českou otázku B10, např. „Kterou budapešťskou stavbu hradního vzhledu poznáš podle věžiček těsně u vody v rovinatém městském parku?“ (vyřeší i Citadelu). Budínský hrad, správná odpověď B01, v B10 zůstává.
 
 Ostatní dříve otevřená rozhodnutí Petr potvrdil (zástupná scéna s popisem, scéna kolem 200 px na nejmenších displejích, světlá paleta bez tmavého režimu, visící spot za odměnu po 90 s).
 
@@ -50,6 +50,8 @@ CI na `release/v1` poprvé běželo až s tímto PR a spadlo ve dvou jobech:
 
 ## Změna obsahu: Budapešť B08
 Zastávka B08 je místo sochy Gabriela (Památník tisíciletí) Rybářská bašta, otázka a volby doslova podle Petra. Místo, scénu, popis scény, větu po odpovědi, zdroj (Budavár, Wikipedia) a fotopodklad (Wikimedia Commons) jsem doplnil a prošly redakční kontrolou game-critic, dvěma koly reviewera a QA. Trasa teď mezi 7. a 9. zastávkou přeskočí z Náměstí hrdinů na Hradní kopec a zpět; záhlaví trasy je doplněné. Datum ověření Budapešti zůstává 26. 11. 2026 s poznámkou, že B08 byla ověřena 28. 11. 2026. V datech se změnil jen záznam B08, e2e nově hlídá rozvržení výsledku B08. Celá sada e2e prošla i s fontem CI runneru (DejaVu Sans). Otázka B08 a velikost 568 × 320 jsou ověřené ručně, ne testem v CI.
+
+Na tvůj pokyn z 28. 11. se B08 ptá „Kterou budapešťskou památku máš před sebou? / Which Budapest landmark is in front of you?“ s českými volbami Rybářská bašta · Citadela · Bazar v Hradní zahradě · Alžbětina rozhledna (EN beze změny) a pole Scéna zdůrazňuje kuželovou střechu jako jediný znak proti rozhledně. V B10 nahradil baštu Zámek Nagytétény / Nagytétény Castle (EN název podle museum.hu, Wikipedie uvádí „Nagytétény Palace“); rozlišovací znak vysvětluje vyloučení Budínského hradu, Citadely i zámku. Prošlo redakční kontrolou game-critic, dvěma koly reviewera, QA a měřením rozvržení celé Budapešti na macOS i s DejaVu.
 
 ## Co ověřeno není
 - Skutečná SDK Poki a CrazyGames a jejich náhledové nástroje (jen falešná SDK se stejným rozhraním).
