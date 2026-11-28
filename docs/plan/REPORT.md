@@ -6,6 +6,7 @@
 - **Limit 5 s na `init()` SDK portálu.** Ověřit v náhledových nástrojích Poki a CrazyGames při nahrávání.
 - **Úložiště na CrazyGames** je `localStorage` bez Data module (potvrzeno pro první verzi). Ověřit, jestli Full Launch Data module nevyžaduje.
 - Ruční body kontrolního seznamu vydání v `README.md` („Kontrolní seznam před vydáním“): B09 proti GTFS BKK, LIS03 proti trase Carris 28E, upload checky portálů.
+- **Budapešť B08 (Rybářská bašta), tvé znění otázky:** otázka se ptá na „vyhlídkovou terasu“, ale Citadela je pevnost, Vyhlídka Alžběty rozhledna a Hradní bazar komplex zahrad a pavilonů (BRIEF §5: všechny volby mají odpovídat otázce); otázka sama jmenuje rozpoznávací znak, takže je spíš lehká. Návrh game-critic: „Kterou budapešťskou památku máš před sebou? / Which Budapest landmark is in front of you?“. České názvy voleb: spíš „Alžbětina rozhledna“ a „Bazar v Hradní zahradě“ (Várkert Bazár). Bašta je zároveň nesprávnou volbou v B01 a B10. Znění jsem neměnil.
 
 Ostatní dříve otevřená rozhodnutí Petr potvrdil (zástupná scéna s popisem, scéna kolem 200 px na nejmenších displejích, světlá paleta bez tmavého režimu, visící spot za odměnu po 90 s).
 
@@ -47,6 +48,9 @@ CI na `release/v1` poprvé běželo až s tímto PR a spadlo ve dvou jobech:
 - **Zvětšení scény ve výsledku na výšku:** měření všech 200 zastávek ukázalo, že na 320 × 568 bylo tlačítko zvětšení ve výsledku mimo zobrazení u 183 ze 400 výsledků s DejaVu a u 80 ze 400 i na macOS. E2E to dřív nezachytily, protože testovaly jen Paříž. Podle rozhodnutí arbitra je ve výsledku na výšku zvětšení teď ve výsledkovém pásu nad „Další“ a scéna zůstává kolem 200 px. Po změně jednorázové měření všech 200 zastávek (EN i CS, chybná odpověď, 320 × 568, 375 × 812, 568 × 320) prošlo: 0 z 1200 chyb na macOS i s DejaVu, zvětšení nejméně 302 px pod horní lištou. E2E nově pokrývají 8 nejhorších zastávek, `check-layout.mjs` hlídá právě jedno viditelné zvětšení. Prototyp a schválené screenshoty výsledku v `docs/design/approved/` jsou přegenerované.
 - Ověřeno lokálně na macOS, v oficiálním obrazu Playwrightu `v1.65.1-noble` a v obrazu s DejaVu Sans: lint, typecheck, test 454/454, tři buildy, e2e 407/407; semgrep `p/default --error` 0 nálezů. Reviewer, QA a vizuální kontrola bez blocker a major.
 
+## Změna obsahu: Budapešť B08
+Zastávka B08 je místo sochy Gabriela (Památník tisíciletí) Rybářská bašta, otázka a volby doslova podle Petra. Místo, scénu, popis scény, větu po odpovědi, zdroj (Budavár, Wikipedia) a fotopodklad (Wikimedia Commons) jsem doplnil a prošly redakční kontrolou game-critic, dvěma koly reviewera a QA. Trasa teď mezi 7. a 9. zastávkou přeskočí z Náměstí hrdinů na Hradní kopec a zpět; záhlaví trasy je doplněné. Datum ověření Budapešti zůstává 26. 11. 2026 s poznámkou, že B08 byla ověřena 28. 11. 2026. V datech se změnil jen záznam B08, e2e nově hlídá rozvržení výsledku B08. Celá sada e2e prošla i s fontem CI runneru (DejaVu Sans). Otázka B08 a velikost 568 × 320 jsou ověřené ručně, ne testem v CI.
+
 ## Co ověřeno není
 - Skutečná SDK Poki a CrazyGames a jejich náhledové nástroje (jen falešná SDK se stejným rozhraním).
 - Jiné prohlížeče než Chromium, skutečná zařízení, čtečka obrazovky, zvuk a vibrace na telefonu, 60 fps na středním mobilu.
@@ -71,6 +75,7 @@ Všechna jsou v `docs/decisions/LOG.md`, žádné není k potvrzení:
 - Ze změn po CI: na tabletu a čtvercovém okně na výšku (768 × 1024, 900 × 900, 1024 × 1366) se výsledek nově posune o 13–19 px a štítek obtížnosti se ořízne; po otočení zařízení s otevřeným zvětšením spadne fokus na `body`; mezi zvětšením a „Další“ je na 375 × 812 u krátké věty jen 5 px; `role="status"` výsledku obsahuje i tlačítko zvětšení; spec B1 nepopisuje pás výsledku na výšku; užší žolíky a menší postup úvodu nejsou v prototypu `docs/design/prototype/`.
 - S DejaVu Sans protíná oblouk loga horní část slova „Postcard“; nápověda 50:50 na 320 × 568 EN má tři řádky.
 - Obsah: věta výsledku AMS03 EN opakuje „Nieuwezijds Voorburgwal“.
+- Kontrola úniku ve validátoru nechytí skloňovaný tvar („Rybářské bašty“) ani rovný apostrof („Fisherman's“) a nerozliší duplicitní volby lišící se jen velikostí písmen.
 - Validátor nekontroluje dekódovatelnost WebP (jen hlavičku).
 - Escape na chybě scény nic nedělá, na chybě trasy funguje jako ×.
 - `Settings.volume` ve schématu v1 nikdo nečte (feedback má pevnou hlasitost).
