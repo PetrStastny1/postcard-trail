@@ -18,7 +18,7 @@
 ## MAD02 · Lehká
 
 - **Místo CS / EN** — Na jižní straně náměstí u paláce / On the south side of the square by the palace.
-- **Scéna** — Z Plaza de la Armería zachytit průčelí naproti královskému paláci se dvěma hranatými věžemi, středovými sloupy a velkým štítem. Bez vlajek jako ústřední stopy.
+- **Scéna** — Z Plaza de la Armería zachytit průčelí na protější straně náměstí se dvěma hranatými věžemi, středovými sloupy a velkým štítem. Bez vlajek jako ústřední stopy.
 - **Popis scény CS / EN** — Světlé průčelí se sloupy a trojúhelníkovým štítem mezi dvěma hranatými věžemi / A pale columned façade with a triangular pediment framed by two square towers.
 - **CS** — Kterou madridskou stavbu poznáváš? **Katedrála Almudena** · Bazilika sv. Františka Velikého · Palacio de Cibeles · Klášter El Escorial.
 - **EN** — Which Madrid landmark can you recognise? **Almudena Cathedral** · San Francisco el Grande · Palacio de Cibeles · El Escorial.
@@ -29,12 +29,12 @@
 ## MAD03 · Lehká
 
 - **Místo CS / EN** — Pod arkádami Plaza Mayor / Under the arcades of Plaza Mayor.
-- **Scéna** — Pravidelné pilíře a sloupy před souvislým podloubím. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Pravidelné pilíře a sloupy před souvislým podloubím / A regular row of piers and columns along a covered walk.
+- **Scéna** — Pravidelná řada sloupů podél krytého podloubí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Pravidelná řada sloupů podél krytého podloubí / A regular row of columns along a covered arcade.
 - **CS** — Které madridské náměstí obklopuje ze všech stran souvislé podloubí pod červenými fasádami? **Plaza Mayor** · Puerta del Sol · Plaza de España · Plaza de Cibeles.
 - **EN** — Which Madrid square is enclosed by arcades below red façades? **Plaza Mayor** · Puerta del Sol · Plaza de España · Plaza de Cibeles.
-- **Po odpovědi CS** — Pod arkádami Plaza Mayor je dobře vidět pravidelné pilíře a sloupy před souvislým podloubím.
-- **After answering EN** — Under the arcades of Plaza Mayor, you can see a regular row of piers and columns along a covered walk.
+- **Po odpovědi CS** — Pod arkádami Plaza Mayor je dobře vidět pravidelnou řadu sloupů podél krytého podloubí.
+- **After answering EN** — Under the arcades of Plaza Mayor, you can see a regular row of columns along the covered walk.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Plaza_Mayor,_Madrid>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Madrid_Plaza_Mayor_(48733706273).jpg>)
 
 ## MAD04 · Lehká
@@ -73,12 +73,12 @@
 ## MAD07 · Těžká
 
 - **Místo CS / EN** — Na Paseo del Prado u kruhového objezdu / On Paseo del Prado beside the roundabout.
-- **Scéna** — Postava s trojzubcem nad vodou a tažní koně místo lvů. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Postava s trojzubcem nad vodou a tažní koně místo lvů / A figure with a trident above the water and horses drawing the chariot.
+- **Scéna** — Postava s trojzubcem na voze taženém dvěma koňmi nad vodou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Postava s trojzubcem na voze taženém dvěma koňmi nad vodou / A figure with a trident on a chariot drawn by two horses above the water.
 - **CS** — Jak se jmenuje tato fontána? Fontána Cibeles · Apollónova fontána · Fontána Galápagos · **Neptunova fontána**.
 - **EN** — What is the name of this fountain? Cibeles Fountain · Fountain of Apollo · Galápagos Fountain · **Fountain of Neptune**.
-- **Po odpovědi CS** — Na Paseo del Prado u kruhového objezdu je dobře vidět postava s trojzubcem nad vodou a tažní koně místo lvů.
-- **After answering EN** — On Paseo del Prado beside the roundabout, you can see a figure with a trident above the water and horses drawing the chariot.
+- **Po odpovědi CS** — Na Paseo del Prado u kruhového objezdu je dobře vidět postavu s trojzubcem na voze taženém dvěma koňmi.
+- **After answering EN** — On Paseo del Prado beside the roundabout, you can see a figure with a trident on a chariot drawn by two horses.
 - **Stabilní** · [Místní či oficiální zdroj](<https://www.esmadrid.com/en/tourist-information/fuente-de-neptuno>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Fountain_of_Neptune_(Madrid)>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fuente_de_Neptuno_(Madrid)_06.jpg>)
 
 ## MAD08 · Těžká
@@ -94,15 +94,15 @@
 
 ## MAD09 · Expert
 
-- **Místo CS / EN** — Na břehu velkého jezera v Retiru / On the bank of the large lake in El Retiro.
+- **Místo CS / EN** — Na loďce na velkém jezeře v Retiru / In a rowing boat on the large lake in El Retiro.
 - **Scéna** — Veslice a půlkruhová kolonáda pod jezdeckým pomníkem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Veslice a půlkruhová kolonáda pod jezdeckým pomníkem / Rowing boats and a semicircular colonnade beneath an equestrian monument.
 - **CS** — Který madridský park poznáš podle jezera s veslicemi a půlkruhové kolonády? **El Retiro** · Casa de Campo · Madrid Río · Parque del Oeste.
 - **EN** — Which Madrid park has a rowing lake bordered by a semicircular colonnade? **El Retiro** · Casa de Campo · Madrid Río · Parque del Oeste.
-- **Po odpovědi CS** — Na břehu velkého jezera v Retiru je dobře vidět veslice a půlkruhová kolonáda pod jezdeckým pomníkem.
-- **After answering EN** — On the bank of the large lake in El Retiro, you can see rowing boats and a semicircular colonnade beneath an equestrian monument.
+- **Po odpovědi CS** — Z loďky na velkém jezeře v Retiru je dobře vidět další veslice a půlkruhovou kolonádu pod jezdeckým pomníkem.
+- **After answering EN** — From a rowing boat on the large lake in El Retiro, you can see other boats and a semicircular colonnade beneath an equestrian monument.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Buen_Retiro_Park>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:MADRID_051116_MXALX_041.jpg>)
-- **Rozlišovací znak** — Jezírko s veslicemi, kolonáda se stáčí do půlkruhu a nad ní je jezdecká socha. Ostatní nábřeží a parky nemají tuto trojici v témže záběru.
+- **Rozlišovací znak** — Jezero s veslicemi, kolonáda se stáčí do půlkruhu a nad ní je jezdecká socha. Ostatní nábřeží a parky nemají tuto trojici v témže záběru.
 
 
 ## MAD10 · Expert

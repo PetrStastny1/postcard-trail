@@ -90,8 +90,8 @@
         "stopId": "MAD09",
         "sceneAsset": "scenes/MAD09.webp",
         "sentence": {
-          "en": "On the bank of the large lake in El Retiro, you can see rowing boats and a semicircular colonnade beneath an equestrian monument.",
-          "cs": "Na břehu velkého jezera v Retiru je dobře vidět veslice a půlkruhová kolonáda pod jezdeckým pomníkem."
+          "en": "From a rowing boat on the large lake in El Retiro, you can see other boats and a semicircular colonnade beneath an equestrian monument.",
+          "cs": "Z loďky na velkém jezeře v Retiru je dobře vidět další veslice a půlkruhovou kolonádu pod jezdeckým pomníkem."
         }
       }
     },
@@ -109,8 +109,8 @@
         "stopId": "AMS06",
         "sceneAsset": "scenes/AMS06.webp",
         "sentence": {
-          "en": "On the Prinsengracht, the narrow front of the Anne Frank House stands next to the museum’s glass entrance.",
-          "cs": "Na Prinsengrachtu stojíš u domu Anne Frankové, jehož úzké průčelí je vedle proskleného vstupu do muzea."
+          "en": "On the Prinsengracht, the narrow old front of the Anne Frank House stands in the same row as the museum’s modern buildings.",
+          "cs": "Přes Prinsengracht vidíš dům Anne Frankové; jeho úzké staré průčelí je v jedné řadě s moderními budovami muzea."
         }
       }
     },

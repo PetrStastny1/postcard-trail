@@ -20,7 +20,7 @@
       "sceneAsset": "scenes/ATH01.webp",
       "sceneAlt": {
         "en": "A guard in a pleated white kilt and red shoes, beside a sentry box",
-        "cs": "Stráž v bílé skládané suknici, červené boty a strážnice"
+        "cs": "Strážný v bílé skládané suknici a červených botách u budky"
       },
       "question": {
         "en": "What is the ceremonial guard in the image called?",
@@ -58,8 +58,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Syntagma Square, you can see red tsarouchia shoes with black pom-poms on their toes during the changing of the guard.",
-        "cs": "Na náměstí Syntagma je dobře vidět červená obuv tsarouchia s černou bambulí na špičce při výměně stráže."
+        "en": "In front of the Parliament, an Evzone stands guard in red tsarouchia shoes with black pom-poms on the toes.",
+        "cs": "Před parlamentem stojí evzon v červených botách tsarouchia s černými bambulemi na špičkách."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Evzones"
@@ -73,14 +73,14 @@
     {
       "id": "ATH02",
       "place": {
-        "en": "On the lower terrace by the fountain in central Athens",
-        "cs": "Na spodní terase u fontány v centru"
+        "en": "On the upper steps of a square in central Athens",
+        "cs": "Na horních schodech náměstí v centru"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/ATH02.webp",
       "sceneAlt": {
-        "en": "A round fountain on a lower terrace with broad steps up to a pale parliament building behind trees",
-        "cs": "Kulatá fontána na dolní terase a široké schody ke světlému parlamentnímu paláci nad stromy"
+        "en": "From broad steps, a view across a paved square to a round fountain among trees and cafés",
+        "cs": "Ze širokých schodů pohled přes dlážděné náměstí ke kulaté fontáně mezi stromy a kavárnami"
       },
       "question": {
         "en": "Which Athens square is in front of you?",
@@ -118,14 +118,14 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "Syntagma Square rises from the fountain towards the Greek Parliament.",
-        "cs": "Náměstí Syntagma stoupá od fontány k budově řeckého parlamentu."
+        "en": "From the upper steps of Syntagma Square, you look down to the fountain, with the Greek Parliament behind you.",
+        "cs": "Z horních schodů náměstí Syntagma se díváš dolů k fontáně a budova řeckého parlamentu stojí za tvými zády."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Syntagma_Square"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Greek_Parliament_and_fountain.jpg"
+        "https://commons.wikimedia.org/wiki/File:Syntagma_Square_at_night_on_August_6,_2020.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -133,14 +133,14 @@
     {
       "id": "ATH03",
       "place": {
-        "en": "At the stadium’s open end",
-        "cs": "Před otevřeným koncem stadionu"
+        "en": "Above the stadium’s curved end",
+        "cs": "Nad oblým koncem stadionu"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/ATH03.webp",
       "sceneAlt": {
-        "en": "A long horseshoe of pale stone seating around the end of a track",
-        "cs": "Dlouhá podkovovitá tribuna ze světlého kamene nad oválem dráhy"
+        "en": "Two long banks of pale stone seating line a track that curves round in the foreground; at the far end the stadium opens towards the city",
+        "cs": "Dvě dlouhé řady světlých kamenných tribun podél dráhy, která se v popředí stáčí do půlkruhu; vzadu je stadion otevřený k městu"
       },
       "question": {
         "en": "Which Greek stadium can you see?",
@@ -178,14 +178,14 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In Athens, you are at the open end of the marble Panathenaic Stadium.",
-        "cs": "Uprostřed Atén stojíš na otevřeném konci mramorového Panathénského stadionu."
+        "en": "In Athens, you look from the curved end of the marble Panathenaic Stadium towards its open entrance.",
+        "cs": "Uprostřed Atén se díváš od oblého konce mramorového Panathénského stadionu k jeho otevřenému vstupu."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Panathenaic_Stadium"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Panathenaic_Stadium_-_panoramio_(1).jpg"
+        "https://commons.wikimedia.org/wiki/File:20140410_71_Athens_Panathinaikon_Stadium_(13824732953).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH05.webp",
       "sceneAlt": {
-        "en": "A single arched opening with a smaller columned upper storey",
-        "cs": "Jediný obloukový průchod s menší sloupovou nástavbou nahoře"
+        "en": "A free-standing round-topped gateway with a smaller columned upper storey",
+        "cs": "Samostatně stojící brána s půlkruhovým otvorem a menším patrem se sloupy nahoře"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -379,8 +379,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH07.webp",
       "sceneAlt": {
-        "en": "A massive rectangle ringed by columns and partly open to the sky",
-        "cs": "Masivní obdélník se sloupy po obvodu a částečně otevřenou střechou"
+        "en": "A massive rectangle ringed by columns and open to the sky",
+        "cs": "Masivní obdélník se sloupy po obvodu, bez střechy"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -418,8 +418,8 @@
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "At the top of the Acropolis, you can see a massive rectangle ringed by columns and partly open to the sky.",
-        "cs": "Na vrcholu Akropole je dobře vidět masivní obdélník se sloupy po obvodu a částečně otevřenou střechou."
+        "en": "At the top of the Acropolis, you can see a massive rectangle ringed by columns and open to the sky.",
+        "cs": "Na vrcholu Akropole je dobře vidět masivní obdélník se sloupy po obvodu, bez střechy."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Parthenon"
@@ -439,8 +439,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH08.webp",
       "sceneAlt": {
-        "en": "A rectangular glazed upper floor rotated out of alignment with the lower floors",
-        "cs": "Prosklené hranaté horní patro natočené jiným směrem než nižší část budovy"
+        "en": "A rectangular glazed top floor with statues behind the glass overhangs the lower floors on pillars, beside a low red-roofed house",
+        "cs": "Hranaté prosklené horní patro se sochami za sklem vyčnívá nad nižšími patry na sloupech, vlevo nízký dům s červenou střechou"
       },
       "question": {
         "en": "Which Athens museum has a rotated glazed upper gallery facing the temples on the rock?",
@@ -485,7 +485,7 @@
         "https://en.wikipedia.org/wiki/Acropolis_Museum"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:New_Acropolis_Museum_5.jpg"
+        "https://commons.wikimedia.org/wiki/File:20090802_athina62.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
