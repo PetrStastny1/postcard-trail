@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Response } from '@playwright/test'
+import { expect, test, type Page, type Request, type Response } from '@playwright/test'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -11,7 +11,10 @@ import { dailyPlanOn, progressWith } from './screens.ts'
 
 const repoRoot = path.resolve(import.meta.dirname, '..')
 const maxStartBytes = 700_000
-const maxBuildBytes = 36_000_000
+// Brief §14: CrazyGames takes at most 250 MB in 1500 files; Poki and CrazyGames want the first download below 8 MB.
+const maxBuildBytes = 250_000_000
+const maxBuildFiles = 1500
+const maxFirstQuestionBytes = 8_000_000
 // The preview looks for a port from the one after the dev server's, so worktrees with their own E2E_PORT never meet.
 // It is not strict: on Linux that port lies in the ephemeral range, where any open client connection may hold it.
 const previewPort = Number(process.env.E2E_PORT ?? '43301') + 1
@@ -54,11 +57,14 @@ function report(line: string) {
 
 const kilobytes = (bytes: number) => `${(bytes / 1000).toFixed(1)} kB`
 
-function directoryBytes(directory: string): number {
+function directoryFiles(directory: string) {
   return readdirSync(directory, { recursive: true, encoding: 'utf8' })
     .map((file) => statSync(path.join(directory, file)))
     .filter((stats) => stats.isFile())
-    .reduce((total, stats) => total + stats.size, 0)
+}
+
+function directoryBytes(directory: string): number {
+  return directoryFiles(directory).reduce((total, stats) => total + stats.size, 0)
 }
 
 /** Every request the page makes, by path below the base. */
@@ -88,7 +94,7 @@ function trackNetwork(page: Page): () => Promise<void> {
 const routeRequests = (paths: string[]) => [...routeChunks].filter(([, file]) => paths.includes(file)).map(([cityId]) => cityId)
 const sceneRequests = (paths: string[]) => [...new Set(paths.filter((file) => file.startsWith('scenes/') && file.endsWith('.webp')).map((file) => path.basename(file, '.webp')))].sort()
 
-test('the start payload of the title stays within 700 kB gzip, the build within 36 MB, and no route or scene loads', async ({ page }) => {
+test('the start payload of the title stays within 700 kB gzip, the build within 250 MB and 1500 files, and no route or scene loads', async ({ page }) => {
   const responses: Response[] = []
   page.on('response', (response) => responses.push(response))
   const paths = recordRequests(page)
@@ -111,8 +117,10 @@ test('the start payload of the title stays within 700 kB gzip, the build within 
   expect(paths.filter((file) => file.includes('placeholders.json'))).toEqual([])
 
   const buildBytes = directoryBytes(outDir)
-  report(`whole build: ${kilobytes(buildBytes)} of ${kilobytes(maxBuildBytes)}`)
+  const buildFiles = directoryFiles(outDir).length
+  report(`whole build: ${kilobytes(buildBytes)} of ${kilobytes(maxBuildBytes)}, ${buildFiles} of ${maxBuildFiles} files`)
   expect(buildBytes).toBeLessThanOrEqual(maxBuildBytes)
+  expect(buildFiles).toBeLessThanOrEqual(maxBuildFiles)
 
   // The entry module the HTML names carries the catalog (with each city's postcard sentence) but nothing else of any
   // route: no question, choice, feedback or scene description. The postcard sentence is the feedback of its stop, and
@@ -133,6 +141,27 @@ test('the start payload of the title stays within 700 kB gzip, the build within 
   const routeOnly = routeTexts.filter((text) => text.length > 2 && !catalogTexts.some((catalogText) => catalogText.includes(text)))
   report(`route texts checked against the entry chunk: ${routeOnly.length} of ${routeTexts.length}`)
   expect(routeOnly.filter((text) => entryCode.includes(text) || entryCode.includes(JSON.stringify(text).slice(1, -1)))).toEqual([])
+})
+
+test('everything transferred up to the first question of Paris, music and the preloaded scene included, stays below 8 MB', async ({ page }) => {
+  const requests: Request[] = []
+  page.on('requestfinished', (request) => requests.push(request))
+  const networkQuiet = trackNetwork(page)
+  await page.goto(`${origin}${base}`)
+  await page.locator('[data-focus-id="title-play"]').click()
+  await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
+  await expect(page.locator('.play-title')).toHaveText('Paris · 1/10')
+  await networkQuiet()
+  let transferred = 0
+  for (const request of requests) {
+    const { responseHeadersSize, responseBodySize } = await request.sizes()
+    transferred += responseHeadersSize + responseBodySize
+  }
+  const paths = requests.map((request) => new URL(request.url()).pathname.replace(base, ''))
+  expect(sceneRequests(paths)).toEqual(['PAR01', 'PAR02'])
+  expect(paths.filter((file) => file.startsWith('music/')).length).toBeGreaterThan(0)
+  report(`first question of Paris: ${requests.length} requests, ${kilobytes(transferred)} transferred of ${kilobytes(maxFirstQuestionBytes)}`)
+  expect(transferred).toBeLessThan(maxFirstQuestionBytes)
 })
 
 test('the route loads only when the run starts, and each stop has fetched exactly the next scene', async ({ page }) => {

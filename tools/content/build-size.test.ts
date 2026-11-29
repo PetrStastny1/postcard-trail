@@ -8,8 +8,13 @@ import { type Rolldown, build } from 'vite'
 import type { Catalog, Route } from '../../src/content/types.ts'
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
-// BRIEF §14 counts the whole first-version build, 200 scenes included, in decimal megabytes.
-const maxBuildBytes = 36_000_000
+// BRIEF §14, in decimal bytes: CrazyGames takes at most 250 MB in 1500 files, Poki and CrazyGames want the download up
+// to the first question below 8 MB. The title's start payload has its own 700 kB budget, measured by
+// e2e/performance.spec.ts on the real app; this test counts that budget in full.
+const maxBuildBytes = 250_000_000
+const maxBuildFiles = 1500
+const maxFirstQuestionBytes = 8_000_000
+const maxStartBytes = 700_000
 
 const catalog = JSON.parse(readFileSync(path.join(repoRoot, 'src/content/catalog.json'), 'utf8')) as Catalog
 const readRoute = (cityId: string) =>
@@ -18,18 +23,21 @@ const readRoute = (cityId: string) =>
 const workDirectory = mkdtempSync(path.join(tmpdir(), 'content-build-'))
 after(() => rmSync(workDirectory, { recursive: true, force: true }))
 
-function directoryBytes(directory: string): number {
+function directoryFiles(directory: string) {
   return readdirSync(directory, { recursive: true, encoding: 'utf8' })
     .map((file) => statSync(path.join(directory, file)))
     .filter((stats) => stats.isFile())
-    .reduce((total, stats) => total + stats.size, 0)
+}
+
+function directoryBytes(directory: string): number {
+  return directoryFiles(directory).reduce((total, stats) => total + stats.size, 0)
 }
 
 function kilobytes(bytes: number): string {
   return `${(bytes / 1000).toFixed(1)} kB`
 }
 
-test('the build splits every route into its own chunk and stays within 36 MB with all scenes', async (t) => {
+test('the build splits every route into its own chunk, stays within the portal limits and the first question within 8 MB', async (t) => {
   const entry = path.join(workDirectory, 'entry.ts')
   const outDir = path.join(workDirectory, 'dist')
   writeFileSync(
@@ -80,6 +88,26 @@ test('the build splits every route into its own chunk and stays within 36 MB wit
   t.diagnostic(`entry chunk: ${kilobytes(Buffer.byteLength(entryCode))}, gzip ${kilobytes(entryGzipBytes)}`)
   t.diagnostic(`route chunks: ${routeChunks.length}`)
   t.diagnostic(`scenes: ${scenes.length} files, ${kilobytes(sceneBytes)}`)
-  t.diagnostic(`whole build: ${kilobytes(buildBytes)} of ${kilobytes(maxBuildBytes)}`)
+  const buildFiles = directoryFiles(outDir).length
+  t.diagnostic(`whole build: ${kilobytes(buildBytes)} of ${kilobytes(maxBuildBytes)}, ${buildFiles} of ${maxBuildFiles} files`)
   assert.ok(buildBytes <= maxBuildBytes, `the build has ${buildBytes} bytes`)
+  assert.ok(buildFiles <= maxBuildFiles, `the build has ${buildFiles} files`)
+
+  // The worst route up to its first question: the title's start payload, the largest route chunk and the placeholder
+  // list (gzip), both music tracks (MP3 does not compress) and the two largest scenes, the first and the preloaded one.
+  const largestRouteGzipBytes = Math.max(
+    ...routeChunks.map((fileName) => gzipSync(readFileSync(path.join(outDir, fileName))).length),
+  )
+  const placeholderListGzipBytes = gzipSync(readFileSync(path.join(outDir, 'scenes/placeholders.json'))).length
+  const musicBytes = directoryBytes(path.join(outDir, 'music'))
+  const twoLargestSceneBytes = scenes
+    .map((file) => statSync(path.join(outDir, 'scenes', file)).size)
+    .sort((a, b) => b - a)
+    .slice(0, 2)
+    .reduce((total, bytes) => total + bytes, 0)
+  const firstQuestionBytes = maxStartBytes + largestRouteGzipBytes + placeholderListGzipBytes + musicBytes + twoLargestSceneBytes
+  t.diagnostic(
+    `first question, worst case: start budget ${kilobytes(maxStartBytes)} + route ${kilobytes(largestRouteGzipBytes)} + placeholder list ${kilobytes(placeholderListGzipBytes)} + music ${kilobytes(musicBytes)} + two largest scenes ${kilobytes(twoLargestSceneBytes)} = ${kilobytes(firstQuestionBytes)} of ${kilobytes(maxFirstQuestionBytes)}`,
+  )
+  assert.ok(firstQuestionBytes < maxFirstQuestionBytes, `the first question needs ${firstQuestionBytes} bytes`)
 })

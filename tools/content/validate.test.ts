@@ -329,7 +329,6 @@ describe('routes and stops', () => {
     assert.deepEqual(factProblems(root), [
       'rome: expected 10 stops, found 9',
       'public/scenes/ROM10.webp: not the scene of a catalog stop',
-      'public/scenes/placeholders.json: ROM10 is not a catalog stop',
     ])
   })
 
@@ -349,8 +348,6 @@ describe('routes and stops', () => {
       'rome rom6: scene public/scenes/rom6.webp not found',
       'public/scenes/ROM05.webp: not the scene of a catalog stop',
       'public/scenes/ROM06.webp: not the scene of a catalog stop',
-      'public/scenes/placeholders.json: ROM05 is not a catalog stop',
-      'public/scenes/placeholders.json: ROM06 is not a catalog stop',
     ])
   })
 
@@ -454,7 +451,6 @@ describe('B09', () => {
       'B09: stop not found',
       'budapest B11: scene public/scenes/B11.webp not found',
       'public/scenes/B09.webp: not the scene of a catalog stop',
-      'public/scenes/placeholders.json: B09 is not a catalog stop',
     ])
   })
 })
@@ -608,16 +604,18 @@ describe('scenes', () => {
     assert.deepEqual(validateContent(root), ['budapest B09: scene public/scenes/B09.webp not found'])
   })
 
+  // The generated placeholders (STO, VIE, WAW) are VP8X, the delivered illustrations a plain VP8 frame.
   test('VP8, VP8L and VP8X scenes of 1280 × 1280 pass', () => {
     const root = copyContent()
-    writeFileSync(scenePath(root, 'PAR01'), riffWebp(vp8Header(1280, 1280)))
     writeFileSync(scenePath(root, 'PAR02'), riffWebp(vp8lHeader(1280, 1280)))
-    assert.equal(readFileSync(scenePath(root, 'PAR03')).toString('latin1', 12, 16), 'VP8X')
+    assert.equal(readFileSync(scenePath(root, 'PAR01')).toString('latin1', 12, 16), 'VP8 ')
+    assert.equal(readFileSync(scenePath(root, 'STO01')).toString('latin1', 12, 16), 'VP8X')
     assert.deepEqual(validateContent(root), [])
   })
 
   test('scenes of another size are reported with the measured size', () => {
     const root = copyContent()
+    writeFileSync(scenePath(root, 'PAR03'), readFileSync(scenePath(root, 'STO01')))
     const vp8x = readFileSync(scenePath(root, 'PAR03'))
     vp8x.writeUIntLE(1279 - 1, 24, 3)
     writeFileSync(scenePath(root, 'PAR03'), vp8x)
@@ -630,30 +628,52 @@ describe('scenes', () => {
     ])
   })
 
-  test('a scene above 150 000 bytes is reported with its size', () => {
+  /** Writes the committed scene of the stop, padded with a JUNK chunk to exactly `bytes`. */
+  function padScene(root: string, stopId: string, bytes: number): Buffer {
+    const scene = readFileSync(path.join(repoRoot, scenesDir, `${stopId}.webp`))
+    const padded = riffWebp(scene.subarray(12), riffChunk('JUNK', Buffer.alloc(bytes - scene.length - 8)))
+    assert.equal(padded.length, bytes)
+    writeFileSync(scenePath(root, stopId), padded)
+    return padded
+  }
+
+  test('a final scene of exactly 1 000 000 bytes passes, one byte more is reported with its size', () => {
     const root = copyContent()
-    const scene = readFileSync(scenePath(root, 'PAR01'))
-    const padding = riffChunk('JUNK', Buffer.alloc(150_000 - scene.length))
-    const padded = riffWebp(scene.subarray(12), padding)
-    writeFileSync(scenePath(root, 'PAR01'), padded)
+    assert.ok(!readJson<{ stopIds: string[] }>(root, placeholdersPath).stopIds.includes('PAR01'))
+    padScene(root, 'PAR01', 1_000_000)
+    assert.deepEqual(validateContent(root), [])
+    padScene(root, 'PAR01', 1_000_001)
     assert.deepEqual(validateContent(root), [
-      `paris PAR01: scene public/scenes/PAR01.webp has ${padded.length} bytes, at most 150000 allowed`,
+      'paris PAR01: scene public/scenes/PAR01.webp has 1000001 bytes, at most 1000000 allowed',
     ])
   })
 
-  test('a scene of exactly 150 000 bytes passes', () => {
+  test('a placeholder scene of exactly 150 000 bytes passes, one byte more is reported with its size', () => {
     const root = copyContent()
-    const scene = readFileSync(scenePath(root, 'PAR01'))
-    const padded = riffWebp(scene.subarray(12), riffChunk('JUNK', Buffer.alloc(150_000 - scene.length - 8)))
-    assert.equal(padded.length, 150_000)
-    writeFileSync(scenePath(root, 'PAR01'), padded)
+    assert.ok(readJson<{ stopIds: string[] }>(root, placeholdersPath).stopIds.includes('STO01'))
+    padScene(root, 'STO01', 150_000)
     assert.deepEqual(validateContent(root), [])
+    padScene(root, 'STO01', 150_001)
+    assert.deepEqual(validateContent(root), [
+      'stockholm STO01: scene public/scenes/STO01.webp has 150001 bytes, at most 150000 allowed',
+    ])
+  })
+
+  test('the limit follows placeholders.json: a listed final scene gets the placeholder limit', () => {
+    const root = copyContent()
+    const listing = readJson<{ stopIds: string[] }>(root, placeholdersPath)
+    writeJson(root, placeholdersPath, { stopIds: ['PAR01', ...listing.stopIds] })
+    const bytes = readFileSync(scenePath(root, 'PAR01')).length
+    assert.ok(bytes > 150_000, `PAR01 has ${bytes} bytes`)
+    assert.deepEqual(validateContent(root), [
+      `paris PAR01: scene public/scenes/PAR01.webp has ${bytes} bytes, at most 150000 allowed`,
+    ])
   })
 
   test('another format and damaged or truncated headers are reported with the stop', () => {
     const root = copyContent()
     const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d, 0x49, 0x48, 0x44, 0x52])
-    const vp8x = readFileSync(scenePath(root, 'PAR06'))
+    const vp8x = readFileSync(scenePath(root, 'STO01'))
     writeFileSync(scenePath(root, 'PAR01'), png)
     writeFileSync(scenePath(root, 'PAR02'), 'RIFF')
     writeFileSync(scenePath(root, 'PAR03'), vp8x.subarray(0, 1000))
@@ -664,7 +684,7 @@ describe('scenes', () => {
     const shortVp8 = riffWebp(vp8Header(1280, 1280))
     shortVp8.writeUInt32LE(9, 16)
     writeFileSync(scenePath(root, 'PAR08'), shortVp8)
-    const shortVp8x = readFileSync(scenePath(root, 'PAR09'))
+    const shortVp8x = readFileSync(scenePath(root, 'STO02'))
     shortVp8x.writeUInt32LE(0, 16)
     writeFileSync(scenePath(root, 'PAR09'), shortVp8x)
     const shortVp8l = riffWebp(vp8lHeader(1280, 1280))
@@ -765,9 +785,9 @@ describe('placeholder list', () => {
 
   test('duplicate and unknown IDs are reported once each', () => {
     const root = copyContent()
-    writeJson(root, placeholdersPath, { stopIds: ['PAR01', 'XYZ01', 'PAR01', 'PAR02', 'XYZ01', 'PAR01'] })
+    writeJson(root, placeholdersPath, { stopIds: ['STO01', 'XYZ01', 'STO01', 'STO02', 'XYZ01', 'STO01'] })
     assert.deepEqual(validateContent(root), [
-      'public/scenes/placeholders.json: PAR01 is listed more than once',
+      'public/scenes/placeholders.json: STO01 is listed more than once',
       'public/scenes/placeholders.json: XYZ01 is listed more than once',
       'public/scenes/placeholders.json: XYZ01 is not a catalog stop',
     ])
@@ -775,7 +795,7 @@ describe('placeholder list', () => {
 
   test('a subset of the catalog passes, because a delivered final scene leaves the list', () => {
     const root = copyContent()
-    writeJson(root, placeholdersPath, { stopIds: ['PAR02', 'B09'] })
+    writeJson(root, placeholdersPath, { stopIds: ['VIE02', 'WAW09'] })
     assert.deepEqual(validateContent(root), [])
     writeJson(root, placeholdersPath, { stopIds: [] })
     assert.deepEqual(validateContent(root), [])
