@@ -80,7 +80,7 @@
       "sceneAsset": "scenes/ROM02.webp",
       "sceneAlt": {
         "en": "Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind",
-        "cs": "Tři průchody různé velikosti, kruhové reliéfy nad bočními a za nimi zelený kopec s piniemi"
+        "cs": "Tři průchody různé velikosti, kruhové reliéfy nad bočními průchody a v pozadí zelený kopec s piniemi"
       },
       "question": {
         "en": "Which Roman arch can you see?",
@@ -499,8 +499,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/ROM09.webp",
       "sceneAlt": {
-        "en": "Stone arches below a row of angels, with a round fortress at the end",
-        "cs": "Kamenné oblouky pod řadou andělů zábradlí a kruhová pevnost na konci"
+        "en": "Stone arches below a row of winged statues, with a round fortress at the end",
+        "cs": "Kamenné oblouky pod řadou okřídlených soch zábradlí a kruhová pevnost na konci"
       },
       "question": {
         "en": "What is the bridge in view called?",
@@ -560,12 +560,12 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/ROM10.webp",
       "sceneAlt": {
-        "en": "A low cylindrical fortress with an upper block and an angel on top",
-        "cs": "Nízká válcová pevnost s nástavbou a andělem na vrcholu"
+        "en": "A low cylindrical fortress with an upper block and a winged statue on top",
+        "cs": "Nízká válcová pevnost s nástavbou a okřídlenou sochou na vrcholu"
       },
       "question": {
         "en": "Which Roman landmark can you see across the Tiber?",
-        "cs": "Kterou římskou dominantu vidíš na druhém břehu Tibery?"
+        "cs": "Kterou římskou dominantu vidíš na protějším břehu Tibery?"
       },
       "choices": [
         {
