@@ -2,7 +2,7 @@
 
 **Trasa** — Prašná brána → Staroměstské náměstí → Karlův most → Kampa → Valdštejnská zahrada → Hrad.
 **Pohlednice** — scéna P04.
-**Ověřeno** — 26. 11. 2026. Zastávka P08 nahrazena a ověřena 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## P01 · Lehká
 
@@ -17,14 +17,14 @@
 
 ## P02 · Lehká
 
-- **Místo CS / EN** — Při příchodu z Celetné na náměstí / Entering the square from Celetná Street.
-- **Scéna** — Dvě hlavní věže Týnského chrámu celé nad štíty domů. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dvě celé vysoké kostelní věže nad štíty domů / Two tall church towers fully visible above house gables.
+- **Místo CS / EN** — Z podloubí na protější straně náměstí / From an arcade across the square.
+- **Scéna** — Pohled z úrovně dlažby mezi pilíři podloubí přes prázdné dlážděné náměstí: dvě hlavní věže Týnského chrámu celé nad řadou barevných štítových domů s podloubím a slunečníky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dvě celé vysoké kostelní věže nad štíty domů za dlážděným náměstím, po stranách oblouky podloubí / Two tall church towers fully visible above house gables beyond a paved square, framed by arcade arches.
 - **CS** — Které pražské náměstí poznáš podle dvou věží vyčnívajících za řadou domovních štítů? **Staroměstské náměstí** · Václavské náměstí · Malostranské náměstí · Náměstí Republiky.
 - **EN** — Which Prague square has these two church towers rising behind a row of house gables? **Old Town Square** · Wenceslas Square · Lesser Town Square · Republic Square.
-- **Po odpovědi CS** — Při příchodu z Celetné na náměstí je dobře vidět dvě hlavní věže Týnského chrámu celé nad štíty domů.
-- **After answering EN** — Entering the square from Celetná Street, you can see the two main towers of the Church of Our Lady before Týn seen in full above the gables.
-- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Church_of_Our_Lady_before_T%C3%BDn>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Prague_07-2016_View_from_Old_Town_Hall_Tower_img2.jpg>)
+- **Po odpovědi CS** — Z podloubí přes Staroměstské náměstí jsou vidět dvě hlavní věže Týnského chrámu celé nad štíty domů.
+- **After answering EN** — From an arcade across Old Town Square, you can see the two main towers of the Church of Our Lady before Týn in full above the gables.
+- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Church_of_Our_Lady_before_T%C3%BDn>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_in_front_of_T%C3%BDn,_Prague,_June_2024.jpg>)
 
 ## P03 · Lehká
 
@@ -40,35 +40,35 @@
 ## P04 · Lehká
 
 - **Místo CS / EN** — Z pravého břehu jižně od mostu / From the right bank south of the bridge.
-- **Scéna** — Vltava, oblouky Karlova mostu, věž na staroměstském konci a silueta Hradu, překreslit podle §9 BRIEF. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Pohled přes řeku s odlesky slunce na kamenné oblouky mostu se sochami na zábradlí, nad nimi Malá Strana s kupolí kostela a silueta Hradu s katedrálou, v popředí okraj kamenného nábřeží. Věž na staroměstském konci mostu je mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem / A river with an arched stone bridge below a castle hill.
 - **CS** — Která řeka protéká Prahou? Labe · **Vltava** · Morava · Ohře.
 - **EN** — Which river flows through Prague? Elbe · **Vltava** · Morava · Ohře.
 - **Po odpovědi CS** — Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene Karlův most.
 - **After answering EN** — On the Old Town bank, you are above the Vltava, with Charles Bridge spanning the river.
-- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Charles_bridge_and_the_Castle.jpg>)
+- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Charles_Bridge_Hradcany.jpg>)
 
 ## P05 · Těžká
 
-- **Místo CS / EN** — Na prvním úseku mostu od Starého Města / On the first stretch of the bridge from Old Town.
-- **Scéna** — Vydlážděná pěší paluba s řadami soch na kamenných soklech a výraznými věžemi na protější straně. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vydlážděná pěší paluba s řadami soch na kamenných soklech a výraznými věžemi na protější straně / A paved pedestrian deck with rows of sculptures on stone plinths and distinct towers on the far side.
+- **Místo CS / EN** — Uprostřed mostu u sochy se svatozáří z hvězd / In the middle of the bridge by the statue with a halo of stars.
+- **Scéna** — Pohled po vydlážděné pěší palubě ke Starému Městu: vlevo v popředí bronzová socha světce se svatozáří z pěti hvězd na kamenném soklu, podél obou zábradlí řady soch na soklech, na konci mostu vysoká věž s průjezdem a vlevo za ní zelená kupole. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Vydlážděná pěší paluba s řadami soch na kamenných soklech, v popředí socha se svatozáří z hvězd a na konci vysoká věž s průjezdem / A paved pedestrian deck with rows of statues on stone plinths, a statue with a halo of stars in front and a tall gate tower at the far end.
 - **CS** — Jak se jmenuje most v záběru? Mánesův most · Most Legií · **Karlův most** · Čechův most.
 - **EN** — What is the name of the bridge in view? Mánes Bridge · Legion Bridge · **Charles Bridge** · Čech Bridge.
-- **Po odpovědi CS** — Na Karlově mostě jdeš kolem kamenných soch směrem k Malé Straně.
-- **After answering EN** — On Charles Bridge, you walk past stone statues towards Lesser Town.
-- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg>)
+- **Po odpovědi CS** — Na Karlově mostě míjíš sochu svatého Jana Nepomuckého se svatozáří z hvězd a díváš se ke Starému Městu.
+- **After answering EN** — On Charles Bridge, you pass the statue of St John of Nepomuk with its halo of stars, looking towards Old Town.
+- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:7_of_10_-_Charles_Bridge,_PRAGUE.jpg>)
 
 ## P06 · Těžká
 
-- **Místo CS / EN** — U západního konce mostu / Near the west end of the bridge.
-- **Scéna** — Dvě různě vysoké věže propojené obloukem, vyšší se špičatou střechou vpravo při pohledu z mostu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dvě různě vysoké věže propojené obloukem, vyšší se špičatou střechou vpravo při pohledu z mostu / Two unequal towers joined by an arch, with the tall pointed-roof tower on the right when viewed from the bridge.
+- **Místo CS / EN** — V ulici pod věžemi na západním konci mostu / In the street below the towers at the west end of the bridge.
+- **Scéna** — Pohled dlážděnou ulicí mezi barevnými domy k bráně mezi dvěma různě vysokými věžemi: vyšší gotická se špičatou břidlicovou střechou a nárožními věžičkami vpravo, nižší se zelenou stanovou střechou vlevo, spojené obloukem s cimbuřím a erby; průjezdem jsou vidět sochy na mostě. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dvě různě vysoké věže spojené obloukem brány na konci dlážděné ulice, vyšší se špičatou střechou vpravo, průjezdem jsou vidět sochy / Two unequal towers joined by a gateway arch at the end of a cobbled street, the tall pointed-roof tower on the right, with statues visible through the arch.
 - **CS** — Které věže vidíš na konci mostu před sebou? Staroměstská mostecká věž · Prašná brána · Vyšehradská Táborská brána · **Malostranské mostecké věže**.
 - **EN** — Which towers stand at the end of the bridge ahead? Old Town Bridge Tower · Powder Gate · Tábor Gate at Vyšehrad · **Lesser Town Bridge Towers**.
 - **Po odpovědi CS** — Na západním konci Karlova mostu vidíš dvě Malostranské mostecké věže spojené průchodem.
 - **After answering EN** — At the west end of Charles Bridge, you can see the two Lesser Town Bridge Towers joined by the gateway.
-- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/>), [fotografický podklad](<https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/>)
+- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:CZE_Prague,_Mostecka_002.jpg>)
 
 ## P07 · Těžká
 
@@ -108,7 +108,7 @@
 ## P10 · Expert
 
 - **Místo CS / EN** — U řady domků těsně pod hradbou / By the row of small houses tight against the rampart.
-- **Scéna** — Drobné domky vestavěné v obloucích hradby a dlažba v sevřeném prostoru, bez cedule s názvem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Drobné barevné domky s taškovými střechami a komíny v řadě těsně pod vysokou kamennou hradbou, úzká dlážděná ulice s chodci, bez cedule s názvem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Drobná barevná průčelí vestavěná těsně pod hradbu v úzké dlážděné ulici / Tiny coloured façades fitted against a rampart along a narrow paved street.
 - **CS** — Která pražská ulička vede podél této řady nízkých barevných domků? Nový Svět · Nerudova · Jánský vršek · **Zlatá ulička**.
 - **EN** — Which Prague lane runs alongside this row of tiny colourful houses? New World · Nerudova · Jánský vršek · **Golden Lane**.

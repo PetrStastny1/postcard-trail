@@ -434,14 +434,14 @@
     {
       "id": "CPH08",
       "place": {
-        "en": "In the middle of the palace square",
-        "cs": "Uprostřed palácového náměstí"
+        "en": "From high above the palace square",
+        "cs": "Z nadhledu nad palácovým náměstím"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/CPH08.webp",
       "sceneAlt": {
-        "en": "Four matching palaces around an octagonal square with an equestrian statue",
-        "cs": "Čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou"
+        "en": "Four matching palaces around an octagonal square with an equestrian statue, seen from above",
+        "cs": "Čtyři odpovídající paláce kolem osmibokého náměstí s jezdeckou sochou, viděné z nadhledu"
       },
       "question": {
         "en": "What is the palace complex around the rider called?",
@@ -479,8 +479,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In the middle of the palace square, you can see four matching palaces around an octagonal square with an equestrian statue.",
-        "cs": "Uprostřed palácového náměstí je dobře vidět čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou."
+        "en": "From high above the Amalienborg palace square, you can see four matching palaces around an octagonal square with an equestrian statue.",
+        "cs": "Z nadhledu nad palácovým náměstím Amalienborg jsou vidět čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Amalienborg"

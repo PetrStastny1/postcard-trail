@@ -2,7 +2,7 @@
 
 **Trasa** — Trinity College → Grafton Street → St Stephen’s Green → Merrion Square → Kildare Street → Temple Bar → Liffey.
 **Pohlednice** — scéna DUB10.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběr DUB02 upraven podle finální ilustrace 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## DUB01 · Lehká
 
@@ -18,8 +18,8 @@
 ## DUB02 · Lehká
 
 - **Místo CS / EN** — Na kraji Grafton Street / At the edge of Grafton Street.
-- **Scéna** — Dlážděný pěší prostor mezi cihelnými výlohami, z jižního konce směrem k oblouku parku, názvy obchodů vynechat.
-- **Popis scény CS / EN** — Dlážděná nákupní ulice a za jejím koncem kamenná brána do zeleně / A paved shopping street with a stone gate to a park at its end.
+- **Scéna** — Dlážděný pěší prostor mezi cihelnými a světlými domy s výlohami, plný chodců; vlevo pouliční hudebník s kytarou, vpravo stánek s květinami pod zeleným slunečníkem, konec ulice se ztrácí v oparu. Názvy obchodů vynechat. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlážděná nákupní ulice plná chodců mezi cihelnými domy, vpravo stánek s květinami a vlevo hudebník s kytarou / A busy paved shopping street between brick buildings, with a flower stall on the right and a guitar busker on the left.
 - **CS** — Která dublinská ulice vede mezi Trinity College a bránou do St Stephen’s Green? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
 - **EN** — Which Dublin street runs between Trinity College and the gate to St Stephen’s Green? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
 - **Po odpovědi CS** — Na kraji Grafton Street je dobře vidět chodci mezi výlohami po celé šířce centrální pěší ulice.

@@ -2,7 +2,7 @@
 
 **Trasa** — Rådhuspladsen → Tivoli → Strøget a Rundetaarn → Slotsholmen → Nyhavn → Amalienborg → Kastellet → Churchillparken.
 **Pohlednice** — scéna CPH06.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběr CPH08 upraven podle finální ilustrace 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## CPH01 · Lehká
 
@@ -83,13 +83,13 @@
 
 ## CPH08 · Těžká
 
-- **Místo CS / EN** — Uprostřed palácového náměstí / In the middle of the palace square.
-- **Scéna** — Čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou / Four matching palaces around an octagonal square with an equestrian statue.
+- **Místo CS / EN** — Z nadhledu nad palácovým náměstím / From high above the palace square.
+- **Scéna** — Nadhled přes osmiboké dlážděné náměstí: čtyři odpovídající paláce v jeho šikmých stranách, uprostřed jezdecká socha na podstavci za nízkým zábradlím, v ose vzadu ulice mizející do oparu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Čtyři odpovídající paláce kolem osmibokého náměstí s jezdeckou sochou, viděné z nadhledu / Four matching palaces around an octagonal square with an equestrian statue, seen from above.
 - **CS** — Jak se jmenuje palácový komplex kolem jezdce? **Amalienborg** · Christiansborg · Rosenborg · Frederiksberg.
 - **EN** — What is the palace complex around the rider called? **Amalienborg** · Christiansborg · Rosenborg · Frederiksberg.
-- **Po odpovědi CS** — Uprostřed palácového náměstí je dobře vidět čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou.
-- **After answering EN** — In the middle of the palace square, you can see four matching palaces around an octagonal square with an equestrian statue.
+- **Po odpovědi CS** — Z nadhledu nad palácovým náměstím Amalienborg jsou vidět čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou.
+- **After answering EN** — From high above the Amalienborg palace square, you can see four matching palaces around an octagonal square with an equestrian statue.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Amalienborg>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_(cropped).jpg>)
 
 ## CPH09 · Expert

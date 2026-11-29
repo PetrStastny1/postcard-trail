@@ -74,14 +74,14 @@
     {
       "id": "P02",
       "place": {
-        "en": "Entering the square from Celetná Street",
-        "cs": "Při příchodu z Celetné na náměstí"
+        "en": "From an arcade across the square",
+        "cs": "Z podloubí na protější straně náměstí"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/P02.webp",
       "sceneAlt": {
-        "en": "Two tall church towers fully visible above house gables",
-        "cs": "Dvě celé vysoké kostelní věže nad štíty domů"
+        "en": "Two tall church towers fully visible above house gables beyond a paved square, framed by arcade arches",
+        "cs": "Dvě celé vysoké kostelní věže nad štíty domů za dlážděným náměstím, po stranách oblouky podloubí"
       },
       "question": {
         "en": "Which Prague square has these two church towers rising behind a row of house gables?",
@@ -119,15 +119,15 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Entering the square from Celetná Street, you can see the two main towers of the Church of Our Lady before Týn seen in full above the gables.",
-        "cs": "Při příchodu z Celetné na náměstí je dobře vidět dvě hlavní věže Týnského chrámu celé nad štíty domů."
+        "en": "From an arcade across Old Town Square, you can see the two main towers of the Church of Our Lady before Týn in full above the gables.",
+        "cs": "Z podloubí přes Staroměstské náměstí jsou vidět dvě hlavní věže Týnského chrámu celé nad štíty domů."
       },
       "sourceUrls": [
         "https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem",
         "https://en.wikipedia.org/wiki/Church_of_Our_Lady_before_T%C3%BDn"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Prague_07-2016_View_from_Old_Town_Hall_Tower_img2.jpg"
+        "https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_in_front_of_T%C3%BDn,_Prague,_June_2024.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -249,7 +249,7 @@
         "https://en.wikipedia.org/wiki/Charles_Bridge"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Charles_bridge_and_the_Castle.jpg"
+        "https://commons.wikimedia.org/wiki/File:Charles_Bridge_Hradcany.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -257,14 +257,14 @@
     {
       "id": "P05",
       "place": {
-        "en": "On the first stretch of the bridge from Old Town",
-        "cs": "Na prvním úseku mostu od Starého Města"
+        "en": "In the middle of the bridge by the statue with a halo of stars",
+        "cs": "Uprostřed mostu u sochy se svatozáří z hvězd"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/P05.webp",
       "sceneAlt": {
-        "en": "A paved pedestrian deck with rows of sculptures on stone plinths and distinct towers on the far side",
-        "cs": "Vydlážděná pěší paluba s řadami soch na kamenných soklech a výraznými věžemi na protější straně"
+        "en": "A paved pedestrian deck with rows of statues on stone plinths, a statue with a halo of stars in front and a tall gate tower at the far end",
+        "cs": "Vydlážděná pěší paluba s řadami soch na kamenných soklech, v popředí socha se svatozáří z hvězd a na konci vysoká věž s průjezdem"
       },
       "question": {
         "en": "What is the name of the bridge in view?",
@@ -302,15 +302,15 @@
       ],
       "correctChoiceId": "c",
       "feedback": {
-        "en": "On Charles Bridge, you walk past stone statues towards Lesser Town.",
-        "cs": "Na Karlově mostě jdeš kolem kamenných soch směrem k Malé Straně."
+        "en": "On Charles Bridge, you pass the statue of St John of Nepomuk with its halo of stars, looking towards Old Town.",
+        "cs": "Na Karlově mostě míjíš sochu svatého Jana Nepomuckého se svatozáří z hvězd a díváš se ke Starému Městu."
       },
       "sourceUrls": [
         "https://prague.eu/en/objevujte/charles-bridge-karluv-most/",
         "https://en.wikipedia.org/wiki/Charles_Bridge"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg"
+        "https://commons.wikimedia.org/wiki/File:7_of_10_-_Charles_Bridge,_PRAGUE.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -318,14 +318,14 @@
     {
       "id": "P06",
       "place": {
-        "en": "Near the west end of the bridge",
-        "cs": "U západního konce mostu"
+        "en": "In the street below the towers at the west end of the bridge",
+        "cs": "V ulici pod věžemi na západním konci mostu"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/P06.webp",
       "sceneAlt": {
-        "en": "Two unequal towers joined by an arch, with the tall pointed-roof tower on the right when viewed from the bridge",
-        "cs": "Dvě různě vysoké věže propojené obloukem, vyšší se špičatou střechou vpravo při pohledu z mostu"
+        "en": "Two unequal towers joined by a gateway arch at the end of a cobbled street, the tall pointed-roof tower on the right, with statues visible through the arch",
+        "cs": "Dvě různě vysoké věže spojené obloukem brány na konci dlážděné ulice, vyšší se špičatou střechou vpravo, průjezdem jsou vidět sochy"
       },
       "question": {
         "en": "Which towers stand at the end of the bridge ahead?",
@@ -370,7 +370,7 @@
         "https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/"
       ],
       "photoReferenceUrls": [
-        "https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/"
+        "https://commons.wikimedia.org/wiki/File:CZE_Prague,_Mostecka_002.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

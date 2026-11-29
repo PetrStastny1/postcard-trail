@@ -497,8 +497,8 @@
     {
       "id": "LIS09",
       "place": {
-        "en": "From the station side of Rossio",
-        "cs": "Od nádražní strany Rossia"
+        "en": "From the south edge of the square, between buildings",
+        "cs": "Z jižního okraje náměstí mezi domy"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/LIS09.webp",
@@ -542,8 +542,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the station side of Rossio, you can see black and white wave paving, two fountains and a high central column.",
-        "cs": "Od nádražní strany Rossia je dobře vidět vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup."
+        "en": "From the south edge of Rossio, you can see black and white wave paving, two fountains and a high central column in front of the National Theatre.",
+        "cs": "Z jižního okraje Rossia je dobře vidět vlnovka v černobílé dlažbě, dvě fontány a vysoký středový sloup před Národním divadlem."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Rossio"
@@ -612,7 +612,7 @@
         "https://padraodosdescobrimentos.pt/en/sculpture/"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg"
+        "https://commons.wikimedia.org/wiki/File:Lado_Este_do_Padr%C3%A3o_dos_Descobrimentos,_Lisboa_01.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
