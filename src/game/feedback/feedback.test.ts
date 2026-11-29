@@ -207,7 +207,7 @@ class FakeAudioContext {
 /** A fetch the test answers itself, so the order and number of requests can be checked. */
 interface FetchCall {
   url: string
-  aborted: boolean
+  signal: AbortSignal | undefined
   succeed(): void
   fail(status: number): void
   drop(): void
@@ -221,7 +221,7 @@ function installFetch() {
     new Promise((resolve, reject) => {
       const call: FetchCall = {
         url,
-        aborted: false,
+        signal: init?.signal,
         succeed: () => {
           const body = new TextEncoder().encode(url).buffer
           resolve({ ok: true, status: 200, arrayBuffer: () => Promise.resolve(body) })
@@ -229,10 +229,6 @@ function installFetch() {
         fail: (status) => resolve({ ok: false, status, arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)) }),
         drop: () => reject(new TypeError('Failed to fetch')),
       }
-      init?.signal?.addEventListener('abort', () => {
-        call.aborted = true
-        reject(new DOMException('The operation was aborted.', 'AbortError'))
-      })
       fetchCalls.push(call)
     })
   Object.defineProperty(globalThis, 'fetch', { value: fakeFetch, configurable: true, writable: true })
@@ -810,7 +806,7 @@ const answered = new WeakSet<FetchCall>()
 
 /** Answers the oldest open request and lets the download and the decode finish. */
 async function answerFetch(answer: (call: FetchCall) => void = (call) => call.succeed()) {
-  const call = fetchCalls.find((each) => !answered.has(each) && !each.aborted)
+  const call = fetchCalls.find((each) => !answered.has(each))
   assert.ok(call, 'a music request is open')
   answered.add(call)
   answer(call)
@@ -919,7 +915,7 @@ test('M1 a change of track fetches the current one at once beside the download o
   await elapse()
   const context = onlyContext()
   feedback.setMusicTrack('game')
-  assert.equal(fetchCalls[0]?.aborted, false, 'the menu download is not aborted')
+  assert.equal(fetchCalls[0]?.signal, undefined, 'the menu download cannot be aborted')
   assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
   fetchCalls[1]?.succeed()
   await elapse()
@@ -938,7 +934,7 @@ test('M1 the prefetch of the other track goes on when the player moves to it', a
   await answerFetch()
   feedback.setMusicTrack('game')
   assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
-  assert.equal(fetchCalls[1]?.aborted, false)
+  assert.equal(fetchCalls[1]?.signal, undefined)
   await answerFetch()
   assert.deepEqual(playingUrls(context), [GAME_URL])
 })
@@ -1198,7 +1194,7 @@ test('M4 music saved off downloads nothing until it is switched on, and switchin
   assert.deepEqual(requestedUrls(), [MENU_URL])
   assert.equal(context.musicLevel().gain.lastValue(), 0.25)
   feedback.setMusicEnabled(false)
-  assert.equal(fetchCalls[0]?.aborted, false)
+  assert.equal(fetchCalls[0]?.signal, undefined)
   await answerFetch()
   assert.deepEqual(playingUrls(context), [], 'a track downloaded with music off does not play')
   assert.deepEqual(requestedUrls(), [MENU_URL], 'music off starts no further download')
