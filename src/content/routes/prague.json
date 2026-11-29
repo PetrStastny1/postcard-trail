@@ -439,14 +439,14 @@
     {
       "id": "P08",
       "place": {
-        "en": "On the main path of a baroque garden in Lesser Town",
-        "cs": "Na hlavní cestě barokní zahrady na Malé Straně"
+        "en": "On the main garden path",
+        "cs": "Na hlavní zahradní cestě"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/P08.webp",
       "sceneAlt": {
-        "en": "A large open hall with three arches at the end of a path lined with bronze statues, a pool in front and peacocks strolling along the path",
-        "cs": "Velká otevřená stavba se třemi oblouky na konci cesty s bronzovými sochami, před ní vodní nádrž a po cestě se procházejí pávi"
+        "en": "A large open hall with three arches at the end of a path lined with bronze statues, a fountain in the foreground and peacocks strolling along the path",
+        "cs": "Velká otevřená stavba se třemi oblouky na konci cesty s bronzovými sochami, v popředí kašna a po cestě se procházejí pávi"
       },
       "question": {
         "en": "Which Prague garden are you walking through?",
@@ -477,15 +477,15 @@
         {
           "id": "d",
           "label": {
-            "en": "Kampa Park",
-            "cs": "Park Kampa"
+            "en": "Franciscan Garden",
+            "cs": "Františkánská zahrada"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In Wallenstein Garden, a path lined with bronze statues leads to the great sala terrena, and peacocks stroll among the flower beds.",
-        "cs": "Ve Valdštejnské zahradě vede cesta s bronzovými sochami k velké sala terreně a mezi záhony se procházejí pávi."
+        "en": "In Wallenstein Garden, a path lined with bronze statues leads to the great sala terrena, an open garden hall, and peacocks stroll across the lawn.",
+        "cs": "Ve Valdštejnské zahradě vede cesta s bronzovými sochami k velké sala terreně, otevřené zahradní hale, a po trávníku se procházejí pávi."
       },
       "sourceUrls": [
         "https://www.senat.cz/informace/pro_verejnost/valdstejnska_zahrada/",
