@@ -124,11 +124,12 @@ describe('real city files', () => {
   test('links are split into photo references and sources by link text', () => {
     const stop = stopById.get('LIS10')
     assert.deepEqual(stop?.sourceUrls, [
-      'https://en.wikipedia.org/wiki/Gl%C3%B3ria_Funicular',
-      'https://www.carris.pt/en/discover/fleet/funiculars/',
+      'https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/',
+      'https://en.wikipedia.org/wiki/Monument_of_the_Discoveries',
+      'https://padraodosdescobrimentos.pt/en/sculpture/',
     ])
     assert.deepEqual(stop?.photoReferenceUrls, [
-      'https://commons.wikimedia.org/wiki/File:Elevador_da_Glória,_Lisszabon_(2,_20250815)_4.jpg',
+      'https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg',
     ])
   })
 
@@ -337,20 +338,20 @@ describe('content:import on a broken source', () => {
     {
       name: 'a links-only bullet with text between links',
       file: lisbon,
-      edit: (source) => source.replace('- [Carris – srovnání', '- [Wikipedie](<https://pt.wikipedia.org/wiki/Ascensor_da_Gl%C3%B3ria>) viz také [Carris – srovnání'),
-      message: /lisbon\.md LIS10: unexpected line "- \[Wikipedie\].* viz také \[Carris/,
+      edit: (source) => source.replace('- [Padrão dos Descobrimentos – sochy', '- [Wikipedie](<https://pt.wikipedia.org/wiki/Padr%C3%A3o_dos_Descobrimentos>) viz také [Padrão dos Descobrimentos – sochy'),
+      message: /lisbon\.md LIS10: unexpected line "- \[Wikipedie\].* viz také \[Padrão/,
     },
     {
       name: 'a links-only bullet with text after the link',
       file: lisbon,
-      edit: (source) => source.replace('funiculars/>).', 'funiculars/>), ověřeno na místě.'),
-      message: /lisbon\.md LIS10: unexpected line "- \[Carris.*ověřeno na místě\."/,
+      edit: (source) => source.replace('sculpture/>).', 'sculpture/>), ověřeno na místě.'),
+      message: /lisbon\.md LIS10: unexpected line "- \[Padrão.*ověřeno na místě\."/,
     },
     {
       name: 'a links-only bullet with a link that does not match the link pattern',
       file: lisbon,
-      edit: (source) => source.replace('(<https://www.carris.pt/en/discover/fleet/funiculars/>)', '(https://www.carris.pt/a b)'),
-      message: /lisbon\.md LIS10: unexpected line "- \[Carris/,
+      edit: (source) => source.replace('(<https://padraodosdescobrimentos.pt/en/sculpture/>)', '(https://padraodosdescobrimentos.pt/a b)'),
+      message: /lisbon\.md LIS10: unexpected line "- \[Padrão/,
     },
     {
       name: 'a missing coordinates row',
