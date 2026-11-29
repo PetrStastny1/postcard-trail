@@ -7,8 +7,8 @@
 ## B01 · Lehká
 
 - **Místo CS / EN** — Na vyhlídce u Citadely na Gellértově vrchu / At the Citadella lookout on Gellért Hill.
-- **Scéna** — Doložený pohled od Citadely na dlouhá světlá křídla paláce s velkou zelenou kupolí nad kamennými terasami a hradbami, pod nimi zalesněný svah a v popředí listí.
-- **Popis scény CS / EN** — Na protějším kopci stojí světlý palác s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami / A pale palace with long wings and a tall green dome rises above stone terraces on the hill across the valley.
+- **Scéna** — Doložený pohled od Citadely na dlouhá světlá křídla rozlehlé budovy s velkou zelenou kupolí nad kamennými terasami a hradbami, pod nimi zalesněný svah a v popředí listí.
+- **Popis scény CS / EN** — Na protějším kopci stojí rozlehlá světlá budova s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami / A large pale building with long wings and a tall green dome rises above stone terraces on the hill across the valley.
 - **CS** — Kterou budapešťskou dominantu vidíš na protějším kopci? Rybářská bašta · Maďarský parlament · Hrad Vajdahunyad · **Budínský hrad**.
 - **EN** — Which Budapest landmark can you see on the hill across from you? Fisherman’s Bastion · Hungarian Parliament · Vajdahunyad Castle · **Buda Castle**.
 - **Po odpovědi CS** — Z Gellértova vrchu vidíš Budínský hrad nad kamennými terasami.
@@ -95,7 +95,7 @@
 ## B09 · Expert
 
 - **Místo CS / EN** — Na nástupišti Hősök tere / On the Hősök tere platform.
-- **Scéna** — Skutečná žlutá souprava M1 u nízkého nástupiště s místním obkladem, nízkým stropem a ověřenými sloupy, bez viditelného čísla linky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Žlutá nízká souprava podzemní dráhy u nízkého nástupiště s bílým obkladem, nízkým stropem, zelenými nýtovanými litinovými sloupy a dřevěnou budkou, bez viditelného čísla ani označení linky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Žlutý vlak u nástupiště s nízkým stropem a sloupy / A yellow train by a low-ceilinged platform with columns.
 - **CS** — Na kterou linku metra právě čekáš? **M1** / M2 / M3 / M4
 - **EN** — Which metro line are you waiting for? **M1** / M2 / M3 / M4
@@ -108,8 +108,8 @@
 ## B10 · Expert
 
 - **Místo CS / EN** — U můstku přes vodu v Městském parku / By the bridge over the water in City Park.
-- **Scéna** — Gotizující štíty, věžičky a část paláce přímo nad parkovou vodou podle pohledu od mostku. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Věžičky a výrazné štíty budovy přímo nad parkovou vodou / Turrets and prominent castle gables right above park water.
+- **Scéna** — Gotizující štíty, věžičky a část hlavní budovy přímo nad parkovou vodou podle pohledu od mostku. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Věžičky a výrazné štíty budovy přímo nad parkovou vodou / Turrets and prominent gables of a building right above park water.
 - **CS** — Kterou budapešťskou stavbu s věžičkami poznáš těsně u vody v rovinatém městském parku? **Hrad Vajdahunyad** · Budínský hrad · Zámek Nagytétény · Citadela.
 - **EN** — Which Budapest castle has these turrets beside the water in a flat city park? **Vajdahunyad Castle** · Buda Castle · Nagytétény Castle · Citadella.
 - **Po odpovědi CS** — Zpátky na povrchu v Městském parku vidíš hrad Vajdahunyad a jeho věžičky nad vodou.

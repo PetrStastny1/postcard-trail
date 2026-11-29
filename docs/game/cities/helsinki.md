@@ -40,8 +40,8 @@
 ## HEL04 · Lehká
 
 - **Místo CS / EN** — Nad přístavem u nástupu na Katajanokku / Above the harbour by the approach to Katajanokka.
-- **Scéna** — Šikmý pohled k nábřeží ze směru Katajanokky. Řady tržních stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody.
-- **Popis scény CS / EN** — Dlážděné náměstí s tržními stánky a moly hned u moře / A paved space beside the sea, lined with stalls and ferry quays.
+- **Scéna** — Šikmý pohled k nábřeží ze směru Katajanokky. Řady stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody.
+- **Popis scény CS / EN** — Dlážděné prostranství se stánky a moly hned u moře / A paved space beside the sea, lined with stalls and ferry quays.
 - **CS** — Které helsinské náměstí máš před sebou? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
 - **EN** — Which Helsinki square is in front of you? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
 - **Po odpovědi CS** — Na Kauppatori končí řady stánků přímo u přístavních mol.
@@ -108,8 +108,8 @@
 ## HEL10 · Expert
 
 - **Místo CS / EN** — Na chodníku u zátoky Töölönlahti / On the path by Töölönlahti bay.
-- **Scéna** — Nízké bílé mramorové bloky a výrazná vyšší část sálu obrácená k zálivu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Nízké bílé mramorové bloky a výrazná vyšší část sálu obrácená k zálivu / Low white marble volumes and a taller auditorium wing towards the bay.
+- **Scéna** — Nízké bílé mramorové bloky a výrazná vyšší bílá část obrácená k zálivu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Nízké bílé mramorové bloky a výrazná vyšší bílá část obrácená k zálivu / Low white marble volumes and a taller white block towards the bay.
 - **CS** — Který koncertní a kongresový dům u zátoky Töölönlahti poznáš podle světlého mramoru a vysokého bílého hranolu sálu? **Finlandia Hall** · Helsinki Music Centre · Národní opera · Budova parlamentu.
 - **EN** — Which hall on Töölönlahti bay has these white marble wings and a higher white auditorium block? **Finlandia Hall** · Helsinki Music Centre · Finnish National Opera · Parliament House.
 - **Po odpovědi CS** — Na chodníku u zátoky Töölönlahti je dobře vidět nízké bílé mramorové bloky a výrazná vyšší část sálu obrácená k zálivu.

@@ -200,7 +200,7 @@
       "sceneAsset": "scenes/HEL04.webp",
       "sceneAlt": {
         "en": "A paved space beside the sea, lined with stalls and ferry quays",
-        "cs": "Dlážděné náměstí s tržními stánky a moly hned u moře"
+        "cs": "Dlážděné prostranství se stánky a moly hned u moře"
       },
       "question": {
         "en": "Which Helsinki square is in front of you?",
@@ -560,8 +560,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/HEL10.webp",
       "sceneAlt": {
-        "en": "Low white marble volumes and a taller auditorium wing towards the bay",
-        "cs": "Nízké bílé mramorové bloky a výrazná vyšší část sálu obrácená k zálivu"
+        "en": "Low white marble volumes and a taller white block towards the bay",
+        "cs": "Nízké bílé mramorové bloky a výrazná vyšší bílá část obrácená k zálivu"
       },
       "question": {
         "en": "Which hall on Töölönlahti bay has these white marble wings and a higher white auditorium block?",

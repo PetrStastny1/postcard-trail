@@ -84,7 +84,7 @@
 ## REY08 · Těžká
 
 - **Místo CS / EN** — U přístavního bazénu poblíž Geirsgaty / At the harbour basin by Geirsgata.
-- **Scéna** — Přístavní bazén s řadou pracovních lodí, barevné přízemní stavby u Geirsgaty a jeden kamenný násep, přístavní jména mimo záběr.
+- **Scéna** — Sevřený bazén s řadou pracovních lodí u mola, barevné přízemní stavby u Geirsgaty a jeden kamenný násep, nápisy mimo záběr.
 - **Popis scény CS / EN** — Dlouhé molo s rybářskými loděmi, přízemní stavby a ochranný násep / A long fishing quay, low buildings and a protective breakwater.
 - **CS** — Kterou část reykjavického pobřeží poznáš podle sevřeného bazénu s rybářskými loděmi a nízkými domečky u mola? **Starý přístav** · Skarfabakki · Viðey · Nauthólsvík.
 - **EN** — Which Reykjavík waterfront area has a sheltered basin with fishing boats and low buildings along the quay? **Old Harbour** · Skarfabakki · Viðey · Nauthólsvík.

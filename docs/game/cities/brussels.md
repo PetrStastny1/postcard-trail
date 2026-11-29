@@ -62,8 +62,8 @@
 ## BRU06 · Těžká
 
 - **Místo CS / EN** — Na Grand Sablon / At Grand Sablon.
-- **Scéna** — Vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad menším náměstím. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad menším náměstím / Tall pointed windows, fine pinnacles and flying buttresses above a smaller square.
+- **Scéna** — Vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad dlážděnou ulicí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad dlážděnou ulicí / Tall pointed windows, fine pinnacles and flying buttresses above a cobbled street.
 - **CS** — Který bruselský chrám vidíš? **Notre-Dame du Sablon** · Katedrála sv. Michaela a Guduly · Bazilika v Koekelbergu · Notre-Dame de Laeken.
 - **EN** — Which Brussels church can you see? **Notre-Dame du Sablon** · Cathedral of St Michael and St Gudula · Basilica of Koekelberg · Notre-Dame de Laeken.
 - **Po odpovědi CS** — Na Grand Sablon je dobře vidět vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad menším náměstím.
@@ -73,8 +73,8 @@
 ## BRU07 · Těžká
 
 - **Místo CS / EN** — Při pohledu přes plot Petit Sablon / Through the railings at Petit Sablon.
-- **Scéna** — Série drobných bronzových postav s nástroji na jednotlivých sloupcích. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Série drobných bronzových postav s nástroji na jednotlivých sloupcích / A series of small bronze figures carrying tools on the individual posts.
+- **Scéna** — Série drobných bronzových postav s nářadím na jednotlivých sloupcích. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Série drobných bronzových postav s nářadím na jednotlivých sloupcích / A series of small bronze figures carrying tools on the individual posts.
 - **CS** — Který bruselský park poznáš podle figurek řemeslníků na sloupcích obvodového plotu? **Petit Sablon** · Parc du Cinquantenaire · Parc de Bruxelles · Parc de Laeken.
 - **EN** — Which Brussels garden has little figures of craftspeople topping the fence posts? **Petit Sablon** · Parc du Cinquantenaire · Parc de Bruxelles · Parc de Laeken.
 - **Po odpovědi CS** — Při pohledu přes plot Petit Sablon je dobře vidět série drobných bronzových postav s nástroji na jednotlivých sloupcích.

@@ -19,8 +19,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/B01.webp",
       "sceneAlt": {
-        "en": "A pale palace with long wings and a tall green dome rises above stone terraces on the hill across the valley",
-        "cs": "Na protějším kopci stojí světlý palác s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami"
+        "en": "A large pale building with long wings and a tall green dome rises above stone terraces on the hill across the valley",
+        "cs": "Na protějším kopci stojí rozlehlá světlá budova s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami"
       },
       "question": {
         "en": "Which Budapest landmark can you see on the hill across from you?",
@@ -567,7 +567,7 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/B10.webp",
       "sceneAlt": {
-        "en": "Turrets and prominent castle gables right above park water",
+        "en": "Turrets and prominent gables of a building right above park water",
         "cs": "Věžičky a výrazné štíty budovy přímo nad parkovou vodou"
       },
       "question": {

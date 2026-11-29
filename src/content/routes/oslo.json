@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/OSL05.webp",
       "sceneAlt": {
-        "en": "A long defensive embankment with castle buildings overlooking the harbour",
-        "cs": "Dlouhý obranný val se stavbami hradu nad přístavem"
+        "en": "A long defensive embankment with brick and stone buildings with green spires overlooking the harbour",
+        "cs": "Dlouhý obranný val s cihlovými a kamennými budovami se zelenými věžemi nad přístavem"
       },
       "question": {
         "en": "Which building is in front of you?",

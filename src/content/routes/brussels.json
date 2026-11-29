@@ -319,8 +319,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/BRU06.webp",
       "sceneAlt": {
-        "en": "Tall pointed windows, fine pinnacles and flying buttresses above a smaller square",
-        "cs": "Vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad menším náměstím"
+        "en": "Tall pointed windows, fine pinnacles and flying buttresses above a cobbled street",
+        "cs": "Vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad dlážděnou ulicí"
       },
       "question": {
         "en": "Which Brussels church can you see?",
@@ -380,7 +380,7 @@
       "sceneAsset": "scenes/BRU07.webp",
       "sceneAlt": {
         "en": "A series of small bronze figures carrying tools on the individual posts",
-        "cs": "Série drobných bronzových postav s nástroji na jednotlivých sloupcích"
+        "cs": "Série drobných bronzových postav s nářadím na jednotlivých sloupcích"
       },
       "question": {
         "en": "Which Brussels garden has little figures of craftspeople topping the fence posts?",
