@@ -2,7 +2,7 @@
 
 **Trasa** — Norrmalm → most Norrbro → Královský palác → Skeppsbron → Gamla stan → Riddarholmen → Slussen → Södermalm.
 **Pohlednice** — scéna STO10.
-**Ověřeno** — 26. 11. 2026. Otázky STO03 a STO10 a ilustrace STO03, STO05 a STO10 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Otázky STO03 a STO10 a ilustrace STO03 a STO05 upraveny a ověřeny 29. 11. 2026, STO10 čeká na novou ilustraci. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## STO01 · Lehká
 
@@ -28,14 +28,14 @@
 
 ## STO03 · Lehká
 
-- **Místo CS / EN** — Z mostu Norrbro / From Norrbro.
-- **Scéna** — Pohled z Norrbro podél severní strany paláce a rampy přes kanál Stallkanalen na zástavbu historického centra pod štíhlou věží kostela, v popředí chodník a zábradlí mostu.
-- **Popis scény CS / EN** — Mohutná světlá kamenná budova vlevo a za vodou staré domy pod štíhlou zelenou věží / A massive pale stone building on the left and, across the water, old buildings below a slender green spire.
+- **Místo CS / EN** — Z protějšího nábřeží / From the opposite quay.
+- **Scéna** — Pohled ze Söder Mälarstrand přes vodu na západní stranu Gamla stan u Kornhamnstorg: souvislá řada vysokých úzkých starých domů v okrové, červené a žluté se strmými měděnými a taškovými střechami a kamenným nábřežím. Palác, kostelní věže ani radnici nezabírat.
+- **Popis scény CS / EN** — Za vodou souvislá řada vysokých úzkých barevných domů se strmými střechami nad kamenným nábřežím / Across the water, a continuous row of tall narrow colourful houses with steep roofs above a stone quay.
 - **CS** — Jak se jmenuje historická ostrovní čtvrť za vodou? **Gamla stan** · Djurgården · Östermalm · Södermalm.
 - **EN** — What is the historic island district across the water called? **Gamla stan** · Djurgården · Östermalm · Södermalm.
-- **Po odpovědi CS** — Z Norrbro přecházíš směrem ke Gamla stan, historickému centru Stockholmu.
-- **After answering EN** — Norrbro leads you towards Gamla stan, the old centre of Stockholm.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Gamla_stan>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Stallkanalen_Norrbro_March_2007.jpg>)
+- **Po odpovědi CS** — Za vodou se táhne řada starých kupeckých domů Gamla stan, historického centra Stockholmu.
+- **After answering EN** — Across the water stands a row of old merchant houses in Gamla stan, the historic centre of Stockholm.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Gamla_stan>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Gamla_stan_von_S%C3%B6dermalm.JPG>)
 
 ## STO04 · Lehká
 
@@ -51,14 +51,14 @@
 
 ## STO05 · Těžká
 
-- **Místo CS / EN** — Pod palácem při sestupu k molu / Below the palace on the way down to the quay.
-- **Scéna** — Historická nábřežní fronta pod palácem, s dlouhou rovnou hranou mola, několika přivázanými loděmi a řadou různě vysokých starých domů; uliční cedule mimo obraz.
-- **Popis scény CS / EN** — Řada starých domů pod masivním palácem a lodě u dlouhého rovného mola / A row of old houses below a massive palace, with boats tied along a long straight quay.
+- **Místo CS / EN** — Na kamenném nábřeží / On the stone quay.
+- **Scéna** — Pohled podél nábřeží na úrovni chodníku od severu k jihu v noci: vpravo řada vysokých starých kupeckých domů různé výšky a barvy, vlevo přivázané bílé parníky a dlouhá rovná hrana mola. Palác je za divákem a není vidět; uliční cedule a jména lodí mimo obraz.
+- **Popis scény CS / EN** — Dlouhé rovné kamenné molo v noci, vlevo bílé parníky a vpravo řada vysokých barevných starých domů pod lampami / A long straight stone quay at night, with white steamboats on the left and a row of tall colourful old houses under street lamps on the right.
 - **CS** — Které stockholmské nábřeží vidíš? **Skeppsbron** · Strandvägen · Söder Mälarstrand · Norr Mälarstrand.
 - **EN** — Which Stockholm waterfront can you see? **Skeppsbron** · Strandvägen · Söder Mälarstrand · Norr Mälarstrand.
-- **Po odpovědi CS** — Pod Královským palácem se lodě vážou u mola na Skeppsbron.
-- **After answering EN** — Boats are moored at Skeppsbron below the Royal Palace.
-- **Stabilní** · [Popis místa](<https://en.wikipedia.org/wiki/Skeppsbron>), [fotografický podklad](<https://commons.wikimedia.org/wiki/Category:Skeppsbron>).
+- **Po odpovědi CS** — Na Skeppsbron kotví lodě u dlouhého rovného mola a nábřeží lemuje řada starých kupeckých domů Gamla stan.
+- **After answering EN** — At Skeppsbron, boats moor along the long straight quay, lined by a row of old merchant houses in Gamla stan.
+- **Stabilní** · [Popis místa](<https://en.wikipedia.org/wiki/Skeppsbron>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Skeppsbrokajen_Stockholm_2022-09-20_01.jpg>).
 
 
 ## STO06 · Těžká
@@ -110,11 +110,11 @@
 ## STO10 · Expert
 
 - **Místo CS / EN** — Z vyhlídky Monteliusvägen / From the Monteliusvägen overlook.
-- **Scéna** — Úzká pěšina se zábradlím podél skalní stěny vysoko nad vodou, za vodou vpravo cihlová radnice s vysokou věží, vlevo most a vzdálený břeh. Nezabírat výtah ani ulici.
-- **Popis scény CS / EN** — Úzká pěšina se zábradlím podél skalní stěny vysoko nad vodou, vpravo za vodou cihlová budova s vysokou věží / A narrow railed path along a rock face high above the water, with a brick hall and tall tower across the water on the right.
+- **Scéna** — Úzká pěšina s nízkým zábradlím na skalním svahu porostlém keři, pohled na západ po Riddarfjärden k Långholmenu a vysokému obloukovému mostu Västerbron. Radnici ani Gamla stan nezabírat, nezabírat výtah ani ulici.
+- **Popis scény CS / EN** — Úzká pěšina s nízkým zábradlím na skalním svahu vysoko nad širokou zátokou, v dálce dlouhý vysoký obloukový most / A narrow path with a low railing on a rocky slope high above a wide bay, with a long high arched bridge in the distance.
 - **CS** — Kterou stockholmskou vyhlídkou vede úzká pěšina vysoko ve skalách Södermalmu nad Riddarfjärdenem? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
 - **EN** — Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
-- **Po odpovědi CS** — Monteliusvägen vede po skalách Södermalmu a z pěšiny vidíš přes Riddarfjärden až ke Stockholmské radnici.
-- **After answering EN** — Monteliusvägen runs along Södermalm’s cliffs, with a view across Riddarfjärden to Stockholm City Hall.
+- **Po odpovědi CS** — Monteliusvägen vede po skalách Södermalmu a z pěšiny je vidět na západ přes Riddarfjärden až k mostu Västerbron.
+- **After answering EN** — Monteliusvägen runs along Södermalm’s cliffs, with a view west across Riddarfjärden to the Västerbron bridge.
 - **Stabilní** · [Místní či oficiální zdroj](<https://www.visitstockholm.com/o/monteliusvagen/>), [fotografický podklad](<https://www.visitstockholm.com/o/monteliusvagen/>)
-- **Rozlišovací znak** — Úzká pěšina se zábradlím na skalní stěně vysoko nad Riddarfjärdenem s výhledem na radniční věž. Katarinahissen je výtah s lávkou, Fjällgatan je ulička nad Saltsjönem na východní straně Södermalmu, odkud radnice vidět není, a Skinnarviksberget je holá skála bez pěšiny.
+- **Rozlišovací znak** — Úzká pěšina s nízkým zábradlím na skalní stěně vysoko nad Riddarfjärdenem s výhledem na západ k obloukovému mostu Västerbron. Katarinahissen je výtah s lávkou, Fjällgatan je ulička nad Saltsjönem na východní straně Södermalmu a Skinnarviksberget je holá skála bez pěšiny.

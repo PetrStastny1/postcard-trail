@@ -261,8 +261,8 @@
         "stopId": "STO10",
         "sceneAsset": "scenes/STO10.webp",
         "sentence": {
-          "en": "Monteliusvägen runs along Södermalm’s cliffs, with a view across Riddarfjärden to Stockholm City Hall.",
-          "cs": "Monteliusvägen vede po skalách Södermalmu a z pěšiny vidíš přes Riddarfjärden až ke Stockholmské radnici."
+          "en": "Monteliusvägen runs along Södermalm’s cliffs, with a view west across Riddarfjärden to the Västerbron bridge.",
+          "cs": "Monteliusvägen vede po skalách Södermalmu a z pěšiny je vidět na západ přes Riddarfjärden až k mostu Västerbron."
         }
       }
     },
