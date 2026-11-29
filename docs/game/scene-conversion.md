@@ -2,9 +2,9 @@
 
 Záznam převodu finálních scén v `public/scenes/` z 29. 11. 2026. Postup, práh a limit určuje BRIEF §9, odstavec „Převod finálních scén“: nástroj sharp 0.34.5 (libvips 8.17.3, libwebp 1.6.0), reference `resize(1280, 1280, { kernel: 'lanczos3' })`, kódování `webp({ quality: q, effort: 6, smartSubsample: true })`, metrika SSIMULACRA 2 (Python port `ssimulacra2` 0.3.0) a nejnižší celé q v rozsahu 50–100, při kterém má výsledný soubor S2 ≥ 80,0, nejvýš 1 000 000 B.
 
-Zdroje jsou PNG 1254 × 1254 RGB bez alfa kanálu ze složky `~/Documents/Projekty/hry/postcard-trail-obrazky/`: 170 scén 17 měst z `hotove/`, STO03 a STO05 ze `stockholm-nove/`. Fotografie ani zdrojová PNG nejsou v repozitáři.
+Zdroje jsou PNG 1254 × 1254 RGB bez alfa kanálu ze složky `~/Documents/Projekty/hry/postcard-trail-obrazky/`: 170 scén 17 měst z `hotove/`, STO03, STO05 a STO10 ze `stockholm-nove/`. Fotografie ani zdrojová PNG nejsou v repozitáři.
 
-Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsledného souboru proti referenci 1280 px, `bajty` je velikost souboru `public/scenes/<ID>.webp`. Celkem 172 scén, q 78–89 (medián 83), S2 80,001–81,273, 236 470–576 558 B na scénu, dohromady 65 560 662 B. Ostatní scény Stockholmu, Vídeň a Varšava jsou zástupné (`public/scenes/placeholders.json`) a v tabulce nejsou.
+Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsledného souboru proti referenci 1280 px, `bajty` je velikost souboru `public/scenes/<ID>.webp`. Celkem 173 scén, q 78–89 (medián 83), S2 80,001–81,273, 236 470–576 558 B na scénu, dohromady 65 952 962 B. Ostatní scény Stockholmu, Vídeň a Varšava jsou zástupné (`public/scenes/placeholders.json`) a v tabulce nejsou.
 
 | ID | q | S2 | bajty | zdroj |
 |---|---:|---:|---:|---|
@@ -180,3 +180,4 @@ Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsl
 | ROM10 | 84 | 80,342 | 351450 | `hotove/ROM10.png` |
 | STO03 | 81 | 80,265 | 273310 | `stockholm-nove/STO03.png` |
 | STO05 | 87 | 80,466 | 466630 | `stockholm-nove/STO05.png` |
+| STO10 | 84 | 80,589 | 392300 | `stockholm-nove/STO10.png` |

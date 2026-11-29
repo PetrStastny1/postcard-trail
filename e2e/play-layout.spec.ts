@@ -157,6 +157,9 @@ const replacedStops = ['LIS03', 'LIS08', 'LIS10', 'P08', 'ROM02', 'ROM09', 'ROM1
 // WAW02 and STO01 are placeholders with the longest scene descriptions of all stops, so the description band is checked
 // at its tallest the same way.
 const longestDescriptions = ['WAW02', 'STO01'] as const
+// STO10 was a placeholder when the results were measured and has its final scene now, so its runs are checked with the
+// final scene and again listed as a placeholder, which brings back the description band the measurement included.
+const finalSinceMeasurement = ['STO10']
 const layoutRuns = [
   ...[{ width: 320, height: 568 }, { width: 375, height: 812 }].flatMap((size) =>
     (['en', 'cs'] as const).flatMap((lang) => tallResults[lang].map((stopId) => ({ size, lang, stopId, question: false }))),
@@ -164,13 +167,15 @@ const layoutRuns = [
   ...[{ width: 320, height: 568 }, { width: 568, height: 320 }, { width: 375, height: 812 }].flatMap((size) =>
     (['en', 'cs'] as const).flatMap((lang) => [...replacedStops, ...longestDescriptions].map((stopId) => ({ size, lang, stopId, question: true }))),
   ),
-]
-for (const { size, lang, stopId, question } of layoutRuns) {
+].flatMap((run) => (finalSinceMeasurement.includes(run.stopId) ? [false, true] : [false]).map((listedAsPlaceholder) => ({ ...run, listedAsPlaceholder })))
+for (const { size, lang, stopId, question, listedAsPlaceholder } of layoutRuns) {
   const cityIndex = catalog.cities.findIndex((city) => readRoute(city.id).stops.some((stop) => stop.id === stopId))
   const route = readRoute(catalog.cities[cityIndex].id)
   const checked = question ? `question and wrong-answer result of ${stopId} keep` : `wrong-answer result of ${stopId} keeps`
-  test(`the ${checked} the layout at ${size.width} × ${size.height} in ${lang}`, async ({ page }) => {
+  const scene = listedAsPlaceholder ? ' with its scene listed as a placeholder' : ''
+  test(`the ${checked} the layout at ${size.width} × ${size.height} in ${lang}${scene}`, async ({ page }) => {
     await page.setViewportSize(size)
+    if (listedAsPlaceholder) await page.route('**/scenes/placeholders.json', (placeholders) => placeholders.fulfill({ json: { stopIds: [stopId] } }))
     // The cities before it are completed, so Play opens its city.
     await seedStorage(page, { settings: { locale: lang }, progress: progressWith(cityIndex, 0) })
     await installClock(page)
@@ -185,7 +190,7 @@ for (const { size, lang, stopId, question } of layoutRuns) {
       await page.locator('.next').click()
     }
     await expectState(page, 'question')
-    if (longestDescriptions.some((id) => id === stopId)) await expect(page.locator('.scene-caption')).toHaveText(route.stops[stopIndex].sceneAlt[lang])
+    if (listedAsPlaceholder || longestDescriptions.some((id) => id === stopId)) await expect(page.locator('.scene-caption')).toHaveText(route.stops[stopIndex].sceneAlt[lang])
     if (question) expect((await inspectPlayLayout(page)).problems, `${stopId} question`).toEqual([])
     await (await wrongChoice(page, route.stops[stopIndex], lang)).click()
     await expectState(page, 'result')
