@@ -133,18 +133,18 @@
     {
       "id": "STO03",
       "place": {
-        "en": "From Norrbro",
-        "cs": "Z mostu Norrbro"
+        "en": "From the opposite quay",
+        "cs": "Z protějšího nábřeží"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/STO03.webp",
       "sceneAlt": {
-        "en": "A bridge and water channel leading towards old houses and a massive palace",
-        "cs": "Most a průliv před hustou starou zástavbou a masivním palácem"
+        "en": "Across the water, a continuous row of tall narrow colourful houses with steep roofs above a stone quay",
+        "cs": "Za vodou souvislá řada vysokých úzkých barevných domů se strmými střechami nad kamenným nábřežím"
       },
       "question": {
-        "en": "What is the historic district across the bridge called?",
-        "cs": "Jak se jmenuje historická část města za mostem?"
+        "en": "What is the historic island district across the water called?",
+        "cs": "Jak se jmenuje historická ostrovní čtvrť za vodou?"
       },
       "choices": [
         {
@@ -178,14 +178,14 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Norrbro leads you towards Gamla stan, the old centre of Stockholm.",
-        "cs": "Z Norrbro přecházíš směrem ke Gamla stan, historickému centru Stockholmu."
+        "en": "Across the water stands a row of old houses in Gamla stan, the historic centre of Stockholm.",
+        "cs": "Za vodou se táhne řada starých domů Gamla stan, historického centra Stockholmu."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Gamla_stan"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Norrbro_Stockholm_July_2006.jpg"
+        "https://commons.wikimedia.org/wiki/File:Gamla_stan_von_S%C3%B6dermalm.JPG"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -253,14 +253,14 @@
     {
       "id": "STO05",
       "place": {
-        "en": "Below the palace on the way down to the quay",
-        "cs": "Pod palácem při sestupu k molu"
+        "en": "On the stone quay",
+        "cs": "Na kamenném nábřeží"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/STO05.webp",
       "sceneAlt": {
-        "en": "A row of old houses below a massive palace, with boats tied along a long straight quay",
-        "cs": "Řada starých domů pod masivním palácem a lodě u dlouhého rovného mola"
+        "en": "A long straight stone quay at night, with white steamboats on the left and a row of tall colourful old houses under street lamps on the right",
+        "cs": "Dlouhé rovné kamenné molo v noci, vlevo bílé parníky a vpravo řada vysokých barevných starých domů pod lampami"
       },
       "question": {
         "en": "Which Stockholm waterfront can you see?",
@@ -298,14 +298,14 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Boats are moored at Skeppsbron below the Royal Palace.",
-        "cs": "Pod Královským palácem se lodě vážou u mola na Skeppsbron."
+        "en": "At Skeppsbron, boats moor along the long straight quay, lined by a row of old merchant houses in Gamla stan.",
+        "cs": "Na Skeppsbron kotví lodě u dlouhého rovného mola a nábřeží lemuje řada starých kupeckých domů Gamla stan."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Skeppsbron"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/Category:Skeppsbron"
+        "https://commons.wikimedia.org/wiki/File:Skeppsbrokajen_Stockholm_2022-09-20_01.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -560,12 +560,12 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/STO10.webp",
       "sceneAlt": {
-        "en": "A narrow railed path against the rocks, aligned with the city hall tower across the water",
-        "cs": "Úzká pěšina se zábradlím pod skálou a radniční věž za vodou v ose pohledu"
+        "en": "A narrow path with a low railing on a rocky slope high above a wide bay, with a long high arched bridge in the distance",
+        "cs": "Úzká pěšina s nízkým zábradlím na skalním svahu vysoko nad širokou zátokou, v dálce dlouhý vysoký obloukový most"
       },
       "question": {
-        "en": "Which Stockholm viewpoint follows a narrow path high on the rocky slope opposite City Hall and Gamla stan?",
-        "cs": "Kterou stockholmskou vyhlídku poznáš podle úzké pěšiny po skalním svahu naproti radnici a Gamla stan?"
+        "en": "Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden?",
+        "cs": "Kterou stockholmskou vyhlídkou vede úzká pěšina vysoko ve skalách Södermalmu nad Riddarfjärdenem?"
       },
       "choices": [
         {
@@ -599,8 +599,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the Monteliusvägen overlook, you can see an elevated view across the lake to separate built-up islands linked by bridges.",
-        "cs": "Z vyhlídky Monteliusvägen je dobře vidět vyvýšený pohled přes jezero na oddělené zastavěné ostrovy s mosty."
+        "en": "Monteliusvägen runs along Södermalm’s cliffs, with a view west across Riddarfjärden to the Västerbron bridge.",
+        "cs": "Monteliusvägen vede po skalách Södermalmu a z pěšiny je vidět na západ přes Riddarfjärden až k mostu Västerbron."
       },
       "sourceUrls": [
         "https://www.visitstockholm.com/o/monteliusvagen/"
@@ -610,7 +610,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Úzké zábradlí na skalní pěšině a osa napříč jezerem přímo k radniční věži. Katarinahissen je výtah, Fjällgatan široká ulice a Skinnarviksberget otevřená holá skála."
+      "distinguishingFeature": "Úzká pěšina s nízkým zábradlím na skalní stěně vysoko nad Riddarfjärdenem s výhledem na západ k obloukovému mostu Västerbron. Katarinahissen je výtah s lávkou, Fjällgatan je ulička nad Saltsjönem na východní straně Södermalmu a Skinnarviksberget je holá skála bez pěšiny."
     }
   ]
 }
