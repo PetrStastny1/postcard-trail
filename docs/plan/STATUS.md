@@ -11,11 +11,15 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/final-scenes` (worktree 
 - WP-sto-scenes: STO03 a STO05 převedeny stejným postupem (Petrův pokyn).
 - Všechny balíčky sloučené do `release/final-scenes`, worktree balíčků odstraněné. Na 59a1c5e prošly lint, typecheck, test (485), build, build:poki, build:crazygames, test:e2e (531).
 
+- Kontrola celku: reviewer, QA a vizuální kontrola bez blockerů a majorů; opravy wp/release-music (dvojí stažení hudby, rozhodnutí arbitra) a wp/release-docs (tabulka převodu, specs) sloučené; opakovaná QA hudby bez blockerů. Codex nedostupný (limit účtu do 3. 12. 2026).
+- Na 1ad0b05 prošly lint, typecheck, test (485), build, build:poki, build:crazygames, test:e2e (533).
+
 ## Běží
 
-- Kontrola celku (reviewer, QA, vizuální kontrola, Codex).
+- Pull request do `main` a CI.
 
 ## Čeká
 
-- Pull request do `main` a CI.
-- `docs/plan/REPORT.md`.
+- Druhý názor Codexu (po 3. 12. 2026, příkaz v popisu PR).
+- Petrova potvrzení (seznam v popisu PR a v LOG, sloupec „K potvrzení“).
+- `docs/plan/REPORT.md` nešlo zapsat (harness subagentům zakazuje soubory se zprávou); obsah zprávy je v popisu PR.
