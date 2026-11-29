@@ -52,8 +52,8 @@
 ## OSL05 · Těžká
 
 - **Místo CS / EN** — Po nábřeží pod zelenými valy / Along the waterfront below the green ramparts.
-- **Scéna** — Dlouhý obranný val s cihlovými a kamennými budovami se zelenými věžemi nad přístavem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dlouhý obranný val s cihlovými a kamennými budovami se zelenými věžemi nad přístavem / A long defensive embankment with brick and stone buildings with green spires overlooking the harbour.
+- **Scéna** — Z dlážděného nábřeží s pacholaty dlouhá kamenná hradba nad vodou, nad ní cihlové a kamenné budovy se zelenými špičatými věžemi. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlouhá kamenná hradba nad vodou, nad ní cihlové a kamenné budovy se zelenými špičatými věžemi / A long stone rampart above the water, with brick and stone buildings with green spires above it.
 - **CS** — Kterou stavbu máš před sebou? Oscarshall · Královský palác · **Pevnost Akershus** · Pevnost Oscarsborg.
 - **EN** — Which building is in front of you? Oscarshall · Royal Palace · **Akershus Fortress** · Oscarsborg Fortress.
 - **Po odpovědi CS** — Po nábřeží pod zelenými valy je dobře vidět dlouhý obranný val se stavbami hradu nad přístavem.

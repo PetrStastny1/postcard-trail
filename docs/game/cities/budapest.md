@@ -44,8 +44,8 @@
 - **Popis scény CS / EN** — Široká rozvlněná řeka s bílou výletní lodí a dlouhou řadou domů na protějším břehu / A broad choppy river with a white sightseeing boat and a long row of houses on the far bank.
 - **CS** — Která řeka protéká Budapeští? Tisa · Dráva · Sáva · **Dunaj**.
 - **EN** — Which river flows through Budapest? Tisza · Drava · Sava · **Danube**.
-- **Po odpovědi CS** — Ze severního chodníku Řetězového mostu vidíš široký Dunaj s výletními loděmi a dlouhou řadou domů na pešťském břehu.
-- **After answering EN** — From the north pavement of the Chain Bridge, you can see the broad Danube with sightseeing boats and a long row of houses on the Pest bank.
+- **Po odpovědi CS** — Ze severního chodníku Řetězového mostu vidíš široký Dunaj s výletní lodí a na pešťském břehu dlouhou řadu domů.
+- **After answering EN** — From the north pavement of the Chain Bridge, you can see the broad Danube with a sightseeing boat and a long row of houses on the Pest bank.
 - **Stabilní** · [Místní či oficiální zdroj](<https://whc.unesco.org/en/list/400/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Budapest#Cityscape>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Budapest_Pest_von_der_Kettenbr%C3%BCcke_1.JPG>)
 
 ## B05 · Těžká

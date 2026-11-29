@@ -58,8 +58,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the Heysel plateau, you are beneath the steel spheres of the Atomium.",
-        "cs": "Na plošině Heysel stojíš pod kovovou konstrukcí Atomia."
+        "en": "On the Heysel plateau, you can see the steel spheres of the Atomium.",
+        "cs": "Na plošině Heysel vidíš kovovou konstrukci Atomia."
       },
       "sourceUrls": [
         "https://atomium.be/atomium_panorama?lang=en"
@@ -358,8 +358,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At Grand Sablon, you can see tall pointed windows, fine pinnacles and flying buttresses above a smaller square.",
-        "cs": "Na Grand Sablon je dobře vidět vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad menším náměstím."
+        "en": "At Grand Sablon, you can see tall pointed windows, fine pinnacles and flying buttresses above a cobbled street.",
+        "cs": "Na Grand Sablon je dobře vidět vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad dlážděnou ulicí."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Church_of_Our_Blessed_Lady_of_the_Sablon"
@@ -560,8 +560,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/BRU10.webp",
       "sceneAlt": {
-        "en": "An equestrian statue on an open square between regular pale façades, aligned with a portico",
-        "cs": "Jezdecká socha na prostranství mezi pravidelnými světlými průčelími a portikus v její ose"
+        "en": "An equestrian statue with a banner on an open square between regular pale façades, with a porticoed church in the background",
+        "cs": "Jezdecká socha s praporem na prostranství mezi pravidelnými světlými průčelími, v pozadí kostel se sloupovým portikem"
       },
       "question": {
         "en": "Which Brussels square has a porch-fronted church and an equestrian statue on an axis of pale palace façades?",

@@ -40,7 +40,7 @@
 ## HEL04 · Lehká
 
 - **Místo CS / EN** — Nad přístavem u nástupu na Katajanokku / Above the harbour by the approach to Katajanokka.
-- **Scéna** — Šikmý pohled k nábřeží ze směru Katajanokky. Řady stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody.
+- **Scéna** — Šikmý pohled k nábřeží ze směru Katajanokky. Řady stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody, v popředí kavárenský stolek s proutěnými židlemi.
 - **Popis scény CS / EN** — Dlážděné prostranství se stánky a moly hned u moře / A paved space beside the sea, lined with stalls and ferry quays.
 - **CS** — Které helsinské náměstí máš před sebou? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
 - **EN** — Which Helsinki square is in front of you? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
@@ -74,7 +74,7 @@
 
 - **Místo CS / EN** — Při příchodu k nádraží / Approaching the railway station.
 - **Scéna** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle štíhlá věž s hodinami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami a vedle věž s hodinami / A granite entrance under a great arch between pairs of large figures holding round lamps, with a clock tower beside it.
+- **Popis scény CS / EN** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle něj věž s hodinami / A granite entrance under a great arch between pairs of large figures holding round lamps, with a clock tower beside it.
 - **CS** — Kterou stavbu máš před sebou? Helsinská radnice · **Hlavní nádraží Helsinky** · Národní divadlo · Finská národní galerie.
 - **EN** — Which building is in front of you? Helsinki City Hall · **Helsinki Central Station** · Finnish National Theatre · Finnish National Gallery.
 - **Po odpovědi CS** — Při příchodu k nádraží je dobře vidět granitový nádražní vstup mezi páry mohutných soch s kulovými lampami.

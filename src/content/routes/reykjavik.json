@@ -384,7 +384,7 @@
       },
       "question": {
         "en": "Which Reykjavík square has a statue of the independence leader Jón Sigurðsson in the middle of its lawn?",
-        "cs": "Které reykjavické náměstí má uprostřed trávníku sochu vůdce hnutí za nezávislost Jóna Sigurðssona?"
+        "cs": "Které reykjavické náměstí má uprostřed trávníku sochu Jóna Sigurðssona, vůdce boje za nezávislost?"
       },
       "choices": [
         {
@@ -439,8 +439,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/REY08.webp",
       "sceneAlt": {
-        "en": "A long fishing quay, low buildings and a protective breakwater",
-        "cs": "Dlouhé molo s rybářskými loděmi, přízemní stavby a ochranný násep"
+        "en": "A long fishing quay with a row of colourful low buildings and a stone breakwater with a small lighthouse",
+        "cs": "Dlouhé molo s rybářskými loděmi, řada barevných nízkých domů a kamenný vlnolam s majáčkem"
       },
       "question": {
         "en": "Which Reykjavík waterfront area has a sheltered basin with fishing boats and low buildings along the quay?",

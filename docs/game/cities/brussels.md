@@ -11,8 +11,8 @@
 - **Popis scény CS / EN** — Velké kovové koule spojené šikmými i svislými trubkami / Large metal spheres joined by diagonal and upright tubes.
 - **CS** — Kterou bruselskou dominantu máš před sebou? **Atomium** · Evropský parlament · Bazilika v Koekelbergu · Vítězný oblouk v Cinquantenaire.
 - **EN** — Which Brussels landmark can you see? **Atomium** · European Parliament · Basilica of Koekelberg · Cinquantenaire Arch.
-- **Po odpovědi CS** — Na plošině Heysel stojíš pod kovovou konstrukcí Atomia.
-- **After answering EN** — On the Heysel plateau, you are beneath the steel spheres of the Atomium.
+- **Po odpovědi CS** — Na plošině Heysel vidíš kovovou konstrukci Atomia.
+- **After answering EN** — On the Heysel plateau, you can see the steel spheres of the Atomium.
 - **Stabilní** · [Atomium – provozovatel a exteriér](<https://atomium.be/atomium_panorama?lang=en>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_Atomium_during_civil_twilight_(DSCF1135).jpg>).
 
 ## BRU02 · Lehká
@@ -66,8 +66,8 @@
 - **Popis scény CS / EN** — Vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad dlážděnou ulicí / Tall pointed windows, fine pinnacles and flying buttresses above a cobbled street.
 - **CS** — Který bruselský chrám vidíš? **Notre-Dame du Sablon** · Katedrála sv. Michaela a Guduly · Bazilika v Koekelbergu · Notre-Dame de Laeken.
 - **EN** — Which Brussels church can you see? **Notre-Dame du Sablon** · Cathedral of St Michael and St Gudula · Basilica of Koekelberg · Notre-Dame de Laeken.
-- **Po odpovědi CS** — Na Grand Sablon je dobře vidět vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad menším náměstím.
-- **After answering EN** — At Grand Sablon, you can see tall pointed windows, fine pinnacles and flying buttresses above a smaller square.
+- **Po odpovědi CS** — Na Grand Sablon je dobře vidět vysoká špičatá okna, jemné věžičky a výrazné opěrné oblouky nad dlážděnou ulicí.
+- **After answering EN** — At Grand Sablon, you can see tall pointed windows, fine pinnacles and flying buttresses above a cobbled street.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Church_of_Our_Blessed_Lady_of_the_Sablon>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kościół_Notre-Dame_du_Sablon_w_Brukseli.jpg>)
 
 ## BRU07 · Těžká
@@ -109,7 +109,7 @@
 
 - **Místo CS / EN** — Na Place Royale ve směru parku / On Place Royale facing the park.
 - **Scéna** — Úplný pohled na náměstí s jezdeckou sochou s praporem vpravo, symetrickou řadou světlých průčelí a sloupovým portikem kostela se zvonicí v ose; bez názvů.
-- **Popis scény CS / EN** — Jezdecká socha na prostranství mezi pravidelnými světlými průčelími a portikus v její ose / An equestrian statue on an open square between regular pale façades, aligned with a portico.
+- **Popis scény CS / EN** — Jezdecká socha s praporem na prostranství mezi pravidelnými světlými průčelími, v pozadí kostel se sloupovým portikem / An equestrian statue with a banner on an open square between regular pale façades, with a porticoed church in the background.
 - **CS** — Které bruselské náměstí má v ose řad světlých palácových průčelí malý kostel s portikem a jezdeckou sochu? **Place Royale** · Grand-Place · Place du Grand Sablon · Place de la Monnaie.
 - **EN** — Which Brussels square has a porch-fronted church and an equestrian statue on an axis of pale palace façades? **Place Royale** · Grand-Place · Place du Grand Sablon · Place de la Monnaie.
 - **Po odpovědi CS** — Na Place Royale se jezdecká socha promítá před symetrická světlá průčelí.

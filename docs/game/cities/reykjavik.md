@@ -75,7 +75,7 @@
 - **Místo CS / EN** — Na trávníku Austurvölluru / On the lawn of Austurvöllur.
 - **Scéna** — Z lavičky na okraji trávníku čelní pohled na bronzovou sochu muže v dlouhém kabátě na vysokém kamenném podstavci uprostřed travnatého náměstí, lidé sedí na trávě a na lavičkách, po stranách barevné domy s kavárnami a slunečníky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Bronzová socha muže v dlouhém kabátě na vysokém podstavci uprostřed trávníku, kolem lidé na trávě a lavičkách a barevné domy s kavárnami / A bronze statue of a man in a long coat on a tall plinth in the middle of a lawn, with people on the grass and benches and colourful houses with cafés around it.
-- **CS** — Které reykjavické náměstí má uprostřed trávníku sochu vůdce hnutí za nezávislost Jóna Sigurðssona? **Austurvöllur** · Ingólfstorg · Lækjartorg · Hlemmur.
+- **CS** — Které reykjavické náměstí má uprostřed trávníku sochu Jóna Sigurðssona, vůdce boje za nezávislost? **Austurvöllur** · Ingólfstorg · Lækjartorg · Hlemmur.
 - **EN** — Which Reykjavík square has a statue of the independence leader Jón Sigurðsson in the middle of its lawn? **Austurvöllur** · Ingólfstorg · Lækjartorg · Hlemmur.
 - **Po odpovědi CS** — Uprostřed trávníku na Austurvölluru stojí socha Jóna Sigurðssona, vůdce islandského hnutí za nezávislost.
 - **After answering EN** — A statue of Jón Sigurðsson, leader of Iceland’s independence movement, stands in the middle of the Austurvöllur lawn.
@@ -84,8 +84,8 @@
 ## REY08 · Těžká
 
 - **Místo CS / EN** — U přístavního bazénu poblíž Geirsgaty / At the harbour basin by Geirsgata.
-- **Scéna** — Sevřený bazén s řadou pracovních lodí u mola, barevné přízemní stavby u Geirsgaty a jeden kamenný násep, nápisy mimo záběr.
-- **Popis scény CS / EN** — Dlouhé molo s rybářskými loděmi, přízemní stavby a ochranný násep / A long fishing quay, low buildings and a protective breakwater.
+- **Scéna** — Sevřený bazén s řadou pracovních lodí u mola, barevné dvoupatrové domy a sklady u Geirsgaty, v dálce kamenný vlnolam s majáčkem, v popředí balvany, nápisy mimo záběr.
+- **Popis scény CS / EN** — Dlouhé molo s rybářskými loděmi, řada barevných nízkých domů a kamenný vlnolam s majáčkem / A long fishing quay with a row of colourful low buildings and a stone breakwater with a small lighthouse.
 - **CS** — Kterou část reykjavického pobřeží poznáš podle sevřeného bazénu s rybářskými loděmi a nízkými domečky u mola? **Starý přístav** · Skarfabakki · Viðey · Nauthólsvík.
 - **EN** — Which Reykjavík waterfront area has a sheltered basin with fishing boats and low buildings along the quay? **Old Harbour** · Skarfabakki · Viðey · Nauthólsvík.
 - **Po odpovědi CS** — Ve Starém přístavu kotví lodě u nízkých domků podél mola.

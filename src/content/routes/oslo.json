@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/OSL05.webp",
       "sceneAlt": {
-        "en": "A long defensive embankment with brick and stone buildings with green spires overlooking the harbour",
-        "cs": "Dlouhý obranný val s cihlovými a kamennými budovami se zelenými věžemi nad přístavem"
+        "en": "A long stone rampart above the water, with brick and stone buildings with green spires above it",
+        "cs": "Dlouhá kamenná hradba nad vodou, nad ní cihlové a kamenné budovy se zelenými špičatými věžemi"
       },
       "question": {
         "en": "Which building is in front of you?",
