@@ -79,8 +79,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/ROM02.webp",
       "sceneAlt": {
-        "en": "Three openings of different sizes with round reliefs above them and part of an oval amphitheatre behind",
-        "cs": "Tři průchody různé velikosti, kruhové reliéfy a za nimi část oválného amfiteátru"
+        "en": "Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind",
+        "cs": "Tři průchody různé velikosti, kruhové reliéfy nad bočními a za nimi zelený kopec s piniemi"
       },
       "question": {
         "en": "Which Roman arch can you see?",
@@ -125,7 +125,7 @@
         "https://www.turismoroma.it/en/node/1025"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg"
+        "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_and_Palatine_Hill_(32467143678).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -564,8 +564,8 @@
         "cs": "Nízká válcová pevnost s nástavbou a andělem na vrcholu"
       },
       "question": {
-        "en": "Which Roman landmark can you see across the bridge?",
-        "cs": "Kterou římskou dominantu vidíš naproti mostu?"
+        "en": "Which Roman landmark can you see across the Tiber?",
+        "cs": "Kterou římskou dominantu vidíš na druhém břehu Tibery?"
       },
       "choices": [
         {

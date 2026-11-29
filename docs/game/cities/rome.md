@@ -2,7 +2,7 @@
 
 **Trasa** — Koloseum → Forum → Vittoriano a Kapitol → Fontána di Trevi → Pantheon → Navona → Tiber a Andělský hrad.
 **Pohlednice** — scéna ROM01.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Otázka ROM10 a záběr ROM02 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## ROM01 · Lehká
 
@@ -18,13 +18,13 @@
 ## ROM02 · Lehká
 
 - **Místo CS / EN** — Na prostranství vedle Kolosea / On the forecourt beside the Colosseum.
-- **Scéna** — Z veřejného prostoru ukázat široké průčelí s jedním vysokým a dvěma menšími průchody, kulatými reliéfy nad bočními otvory a Koloseem v pozadí. Pozor na skutečný pohled z jihu.
-- **Popis scény CS / EN** — Tři průchody různé velikosti, kruhové reliéfy a za nimi část oválného amfiteátru / Three openings of different sizes with round reliefs above them and part of an oval amphitheatre behind.
+- **Scéna** — Pohled od Kolosea na severní stranu oblouku: široké průčelí s jedním vysokým a dvěma menšími průchody, kulatými reliéfy nad bočními otvory a zeleným Palatinem s piniemi v pozadí.
+- **Popis scény CS / EN** — Tři průchody různé velikosti, kruhové reliéfy nad bočními a za nimi zelený kopec s piniemi / Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind.
 - **CS** — Který římský oblouk vidíš? **Konstantinův oblouk** · Titův oblouk · Oblouk Septimia Severa · Janův oblouk.
 - **EN** — Which Roman arch can you see? **Arch of Constantine** · Arch of Titus · Arch of Septimius Severus · Arch of Janus.
 - **Po odpovědi CS** — Konstantinův oblouk stojí u Kolosea a má nad bočními průchody kulaté reliéfy.
 - **After answering EN** — The Arch of Constantine stands by the Colosseum, with round reliefs above its side openings.
-- **Stabilní** · [Zdroj](<https://www.turismoroma.it/en/node/1025>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg>).
+- **Stabilní** · [Zdroj](<https://www.turismoroma.it/en/node/1025>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_and_Palatine_Hill_(32467143678).jpg>).
 
 ## ROM03 · Lehká
 
@@ -110,8 +110,8 @@
 - **Místo CS / EN** — Z druhého břehu Tibery / From the far bank of the Tiber.
 - **Scéna** — Nízká válcová pevnost s nástavbou a andělem na vrcholu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Nízká válcová pevnost s nástavbou a andělem na vrcholu / A low cylindrical fortress with an upper block and an angel on top.
-- **CS** — Kterou římskou dominantu vidíš naproti mostu? **Andělský hrad** · Palazzo Farnese · Palazzo Venezia · Kapitolská muzea.
-- **EN** — Which Roman landmark can you see across the bridge? **Castel Sant’Angelo** · Palazzo Farnese · Palazzo Venezia · Capitoline Museums.
+- **CS** — Kterou římskou dominantu vidíš na druhém břehu Tibery? **Andělský hrad** · Palazzo Farnese · Palazzo Venezia · Kapitolská muzea.
+- **EN** — Which Roman landmark can you see across the Tiber? **Castel Sant’Angelo** · Palazzo Farnese · Palazzo Venezia · Capitoline Museums.
 - **Po odpovědi CS** — Z druhého břehu Tibery je dobře vidět nízká válcová pevnost s nástavbou a andělem na vrcholu.
 - **After answering EN** — From the far bank of the Tiber, you can see a low cylindrical fortress with an upper block and an angel on top.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Castel_Sant%27Angelo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg>)
