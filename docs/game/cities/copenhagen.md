@@ -2,7 +2,7 @@
 
 **Trasa** — Rådhuspladsen → Tivoli → Strøget a Rundetaarn → Slotsholmen → Nyhavn → Amalienborg → Kastellet → Churchillparken.
 **Pohlednice** — scéna CPH06.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběry CPH08 a CPH09 upraveny podle finálních ilustrací 29. 11. 2026, týž den ze Scény a Popisu scény CPH03 a ze Scény CPH04 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## CPH01 · Lehká
 
@@ -29,8 +29,8 @@
 ## CPH03 · Lehká
 
 - **Místo CS / EN** — Na Købmagergade mezi starými domy / On Købmagergade among the old buildings.
-- **Scéna** — Z doloženého pohledu u Købmagergade ukázat samostatně čitelnou válcovou věž, její pravidelná okna, horní kovový ochoz a navazující červené křídlo. Vynechat název z uličních tabulí.
-- **Popis scény CS / EN** — Vysoká válcová cihlová věž s řadami oken a vyhlídkovým ochozem na okraji dlážděné ulice / A tall cylindrical brick tower with rows of windows and a viewing balustrade on a paved street.
+- **Scéna** — Z doloženého pohledu u Købmagergade ukázat samostatně čitelnou cihlovou věž, její pravidelná okna, horní kovový ochoz a navazující červené křídlo. Vynechat název z uličních tabulí.
+- **Popis scény CS / EN** — Vysoká cihlová věž s řadami oken a vyhlídkovým ochozem na okraji dlážděné ulice / A tall brick tower with rows of windows and a viewing balustrade on a paved street.
 - **CS** — Kterou kodaňskou dominantu vidíš v ulici? **Rundetaarn** · Christiansborg · Rosenborg · Marmorkirken.
 - **EN** — Which Copenhagen landmark can you see from the street? **Rundetaarn** · Christiansborg · Rosenborg · Marmorkirken.
 - **Po odpovědi CS** — U Købmagergade stojí Rundetaarn, kodaňská Kulatá věž s vyhlídkou nahoře.
@@ -40,7 +40,7 @@
 ## CPH04 · Lehká
 
 - **Místo CS / EN** — U průplavu k Slotsholmenu / At the canal by Slotsholmen.
-- **Scéna** — Datovaný stav před požárem roku 2024 se čtyřmi zapletenými dračími ocasy nad Børsenem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Datovaný stav před požárem roku 2024 se čtyřmi zapletenými dračími ocasy nad dlouhou cihlovou budovou se zelenou střechou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Čtyři propletené dračí ocasy na špičce střechy / Four dragon tails entwined at the tip of the roof.
 - **CS** — Která kodaňská budova je na dobovém pohledu poznat podle věže ze čtyř spletených dračích ocasů? **Stará burza Børsen** · Radnice · Christiansborg · Kulatá věž.
 - **EN** — Which Copenhagen building is known in this historical view for its spire of four entwined dragon tails? **Old Stock Exchange, Børsen** · City Hall · Christiansborg · Round Tower.
@@ -83,26 +83,26 @@
 
 ## CPH08 · Těžká
 
-- **Místo CS / EN** — Uprostřed palácového náměstí / In the middle of the palace square.
-- **Scéna** — Čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou / Four matching palaces around an octagonal square with an equestrian statue.
+- **Místo CS / EN** — Z nadhledu nad palácovým náměstím / From high above the palace square.
+- **Scéna** — Nadhled přes osmiboké dlážděné náměstí: čtyři stejné paláce v jeho šikmých stranách, uprostřed jezdecká socha na podstavci za nízkým zábradlím, v ose vzadu ulice mizející do oparu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Čtyři stejné paláce kolem osmibokého náměstí s jezdeckou sochou uprostřed, pohled shora / Four matching palaces around an octagonal square with an equestrian statue in the middle, seen from above.
 - **CS** — Jak se jmenuje palácový komplex kolem jezdce? **Amalienborg** · Christiansborg · Rosenborg · Frederiksberg.
 - **EN** — What is the palace complex around the rider called? **Amalienborg** · Christiansborg · Rosenborg · Frederiksberg.
-- **Po odpovědi CS** — Uprostřed palácového náměstí je dobře vidět čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou.
-- **After answering EN** — In the middle of the palace square, you can see four matching palaces around an octagonal square with an equestrian statue.
+- **Po odpovědi CS** — Shora vidíš celé osmiboké náměstí Amalienborgu se čtyřmi stejnými paláci a jezdeckou sochou uprostřed.
+- **After answering EN** — From above, you can see the whole octagonal Amalienborg square, with four matching palaces and an equestrian statue in the middle.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Amalienborg>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Amalienborg_Palace_(cropped).jpg>)
 
 ## CPH09 · Expert
 
 - **Místo CS / EN** — U příkopu za Churchillparken / By the moat beyond Churchillparken.
 - **Scéna** — Doložený nadhled jako na fotopodkladu. Ukázat všech pět zemních bastionů jako jeden hvězdicový celek, včetně vodního příkopu a přístupové cesty.
-- **Popis scény CS / EN** — Pět travnatých bastionů s ostrými špičkami, kolem nich příkop a násep se vstupem / Five grassy bastions with pointed tips, with a moat around them and an approach along a bank.
+- **Popis scény CS / EN** — Pět travnatých bastionů s ostrými špičkami uspořádaných do hvězdy, kolem nich vodní příkop a přes něj most k bráně / Five pointed grassy bastions forming a star, with a moat around them and a bridge across it to a gate.
 - **CS** — Která kodaňská pevnost má pět travnatých bastionů obklopených příkopem? **Kastellet** · Trekroner · Fort Charlottenlund · Christiansø.
 - **EN** — Which Copenhagen fortress has five grassy bastions surrounded by a moat? **Kastellet** · Trekroner · Fort Charlottenlund · Christiansø.
-- **Po odpovědi CS** — U příkopu za Churchillparken je dobře vidět zelené šikmé bastiony, široký příkop a vstup podél náspu.
-- **After answering EN** — By the moat beyond Churchillparken, you can see sloping green bastions, a broad moat and an entrance along an embankment.
+- **Po odpovědi CS** — U příkopu za Churchillparken vidíš zelené šikmé bastiony, široký příkop a most přes něj k bráně.
+- **After answering EN** — By the moat beyond Churchillparken, you can see sloping green bastions, a broad moat and a bridge across it to the gate.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Kastellet,_Copenhagen>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kastellet_aerial.jpg>)
-- **Rozlišovací znak** — Pět bastionů kolem vodního příkopu s trávou až k okraji a zemní přístup oddělují městskou pevnost od mořských pevností a ostrovů v nabídce.
+- **Rozlišovací znak** — Pět bastionů kolem vodního příkopu s trávou až k okraji a přístup po mostě přes příkop oddělují městskou pevnost od mořských pevností a ostrovů v nabídce.
 
 
 ## CPH10 · Expert

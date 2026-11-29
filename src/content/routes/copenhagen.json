@@ -139,8 +139,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/CPH03.webp",
       "sceneAlt": {
-        "en": "A tall cylindrical brick tower with rows of windows and a viewing balustrade on a paved street",
-        "cs": "Vysoká válcová cihlová věž s řadami oken a vyhlídkovým ochozem na okraji dlážděné ulice"
+        "en": "A tall brick tower with rows of windows and a viewing balustrade on a paved street",
+        "cs": "Vysoká cihlová věž s řadami oken a vyhlídkovým ochozem na okraji dlážděné ulice"
       },
       "question": {
         "en": "Which Copenhagen landmark can you see from the street?",
@@ -434,14 +434,14 @@
     {
       "id": "CPH08",
       "place": {
-        "en": "In the middle of the palace square",
-        "cs": "Uprostřed palácového náměstí"
+        "en": "From high above the palace square",
+        "cs": "Z nadhledu nad palácovým náměstím"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/CPH08.webp",
       "sceneAlt": {
-        "en": "Four matching palaces around an octagonal square with an equestrian statue",
-        "cs": "Čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou"
+        "en": "Four matching palaces around an octagonal square with an equestrian statue in the middle, seen from above",
+        "cs": "Čtyři stejné paláce kolem osmibokého náměstí s jezdeckou sochou uprostřed, pohled shora"
       },
       "question": {
         "en": "What is the palace complex around the rider called?",
@@ -479,8 +479,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In the middle of the palace square, you can see four matching palaces around an octagonal square with an equestrian statue.",
-        "cs": "Uprostřed palácového náměstí je dobře vidět čtyři odpovídající paláce kolem osmibokého prostoru s jezdeckou sochou."
+        "en": "From above, you can see the whole octagonal Amalienborg square, with four matching palaces and an equestrian statue in the middle.",
+        "cs": "Shora vidíš celé osmiboké náměstí Amalienborgu se čtyřmi stejnými paláci a jezdeckou sochou uprostřed."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Amalienborg"
@@ -500,8 +500,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/CPH09.webp",
       "sceneAlt": {
-        "en": "Five grassy bastions with pointed tips, with a moat around them and an approach along a bank",
-        "cs": "Pět travnatých bastionů s ostrými špičkami, kolem nich příkop a násep se vstupem"
+        "en": "Five pointed grassy bastions forming a star, with a moat around them and a bridge across it to a gate",
+        "cs": "Pět travnatých bastionů s ostrými špičkami uspořádaných do hvězdy, kolem nich vodní příkop a přes něj most k bráně"
       },
       "question": {
         "en": "Which Copenhagen fortress has five grassy bastions surrounded by a moat?",
@@ -539,8 +539,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "By the moat beyond Churchillparken, you can see sloping green bastions, a broad moat and an entrance along an embankment.",
-        "cs": "U příkopu za Churchillparken je dobře vidět zelené šikmé bastiony, široký příkop a vstup podél náspu."
+        "en": "By the moat beyond Churchillparken, you can see sloping green bastions, a broad moat and a bridge across it to the gate.",
+        "cs": "U příkopu za Churchillparken vidíš zelené šikmé bastiony, široký příkop a most přes něj k bráně."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Kastellet,_Copenhagen"
@@ -550,7 +550,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Pět bastionů kolem vodního příkopu s trávou až k okraji a zemní přístup oddělují městskou pevnost od mořských pevností a ostrovů v nabídce."
+      "distinguishingFeature": "Pět bastionů kolem vodního příkopu s trávou až k okraji a přístup po mostě přes příkop oddělují městskou pevnost od mořských pevností a ostrovů v nabídce."
     },
     {
       "id": "CPH10",

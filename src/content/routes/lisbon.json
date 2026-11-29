@@ -376,8 +376,8 @@
     {
       "id": "LIS07",
       "place": {
-        "en": "Under the arch at Rua Augusta",
-        "cs": "Pod průjezdem u Rua Augusta"
+        "en": "In front of the arch on Rua Augusta",
+        "cs": "Před obloukem v Rua Augusta"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/LIS07.webp",
@@ -421,8 +421,8 @@
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "Under the arch at Rua Augusta, you can see a monumental arch with tall columns, a clock on the street side and figures on top.",
-        "cs": "Pod průjezdem u Rua Augusta je dobře vidět monumentální oblouk s vysokými sloupy, hodinami na uliční straně a sochami nahoře."
+        "en": "The Rua Augusta Arch has tall columns, a clock above the passage and a sculpture group on top.",
+        "cs": "Oblouk Rua Augusta má vysoké sloupy, hodiny nad průchodem a sousoší nahoře."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Rua_Augusta_Arch"
@@ -497,13 +497,13 @@
     {
       "id": "LIS09",
       "place": {
-        "en": "From the station side of Rossio",
-        "cs": "Od nádražní strany Rossia"
+        "en": "From the south edge of the square, between buildings",
+        "cs": "Z jižního okraje náměstí mezi domy"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/LIS09.webp",
       "sceneAlt": {
-        "en": "Black and white wave paving, two fountains and a high central column",
+        "en": "Black and white wave paving, two fountains and a tall central column",
         "cs": "Vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup"
       },
       "question": {
@@ -542,8 +542,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the station side of Rossio, you can see black and white wave paving, two fountains and a high central column.",
-        "cs": "Od nádražní strany Rossia je dobře vidět vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup."
+        "en": "From the south edge of Rossio, you can see black and white wave paving, two fountains and a tall column in front of the D. Maria II National Theatre.",
+        "cs": "Z jižního okraje Rossia vidíš černobílou vlnovkovou dlažbu, dvě fontány a vysoký sloup před Národním divadlem královny Marie II."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Rossio"
@@ -612,7 +612,7 @@
         "https://padraodosdescobrimentos.pt/en/sculpture/"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg"
+        "https://commons.wikimedia.org/wiki/File:Lado_Este_do_Padr%C3%A3o_dos_Descobrimentos,_Lisboa_01.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
