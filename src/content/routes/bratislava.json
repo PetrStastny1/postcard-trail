@@ -201,8 +201,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/BRA04.webp",
       "sceneAlt": {
-        "en": "One tall pylon, diagonal cables and a round structure on top of the pylon",
-        "cs": "Jeden vysoký pylon, šikmé kabely a kulatá stavba na vrcholu stožáru"
+        "en": "One tall pylon, diagonal cables and a round structure on its top",
+        "cs": "Jeden vysoký pylon, šikmé kabely a kulatá stavba na jeho vrcholu"
       },
       "question": {
         "en": "What is this Bratislava bridge called?",

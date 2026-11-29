@@ -41,7 +41,7 @@
 
 - **Místo CS / EN** — Na nábřeží u severního předmostí / On the quay at the north end of the bridge.
 - **Scéna** — Z nábřeží pod úrovní vozovky ukázat jediný vysoký ocelový pylon, šikmé kabely a talířovou vyhlídku s tenkým prstencem oken, bez nápisu.
-- **Popis scény CS / EN** — Jeden vysoký pylon, šikmé kabely a kulatá stavba na vrcholu stožáru / One tall pylon, diagonal cables and a round structure on top of the pylon.
+- **Popis scény CS / EN** — Jeden vysoký pylon, šikmé kabely a kulatá stavba na jeho vrcholu / One tall pylon, diagonal cables and a round structure on its top.
 - **CS** — Jak se jmenuje tento bratislavský most? **Most SNP** · Starý most · Most Apollo · Prístavný most.
 - **EN** — What is this Bratislava bridge called? **SNP Bridge** · Old Bridge · Apollo Bridge · Harbour Bridge.
 - **Po odpovědi CS** — Most SNP tu překračuje Dunaj a na vrcholu jeho pylonu je vyhlídka UFO.

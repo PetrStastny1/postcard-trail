@@ -8,7 +8,7 @@
 
 - **Místo CS / EN** — Na náměstí Syntagma / On Syntagma Square.
 - **Scéna** — Celá postava strážného u budky, skládaná bílá suknice a červené boty s černými bambulemi, za nimi světlé průčelí parlamentu.
-- **Popis scény CS / EN** — Strážný v bílé skládané suknici a červených botách u strážní budky / A guard in a pleated white kilt and red shoes, beside a sentry box.
+- **Popis scény CS / EN** — Strážný v bílé skládané suknici a červených botách u budky / A guard in a pleated white kilt and red shoes, beside a sentry box.
 - **CS** — Jak se jmenuje čestná stráž v záběru? **Evzoni** · Švýcarská garda · Carabinieri · Královská garda.
 - **EN** — What is the ceremonial guard in the image called? **Evzones** · Swiss Guard · Carabinieri · King’s Guard.
 - **Po odpovědi CS** — Před parlamentem stojí evzon v červených botách tsarouchia s černými bambulemi na špičkách.
@@ -51,8 +51,8 @@
 ## ATH05 · Těžká
 
 - **Místo CS / EN** — Z chodníku u západního rohu Olympieionu / From the pavement by the west corner of the Olympieion.
-- **Scéna** — Jediná brána s půlkruhovým otvorem a menším patrem se sloupy nahoře. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Jediná brána s půlkruhovým otvorem a menším patrem se sloupy nahoře / A single round-topped gateway with a smaller columned upper storey.
+- **Scéna** — Samostatně stojící brána s půlkruhovým otvorem a menším patrem se sloupy nahoře. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Samostatně stojící brána s půlkruhovým otvorem a menším patrem se sloupy nahoře / A free-standing round-topped gateway with a smaller columned upper storey.
 - **CS** — Kterou stavbu máš před sebou? Římská agora · Propylaje · Věž větrů · **Hadriánův oblouk**.
 - **EN** — Which building is in front of you? Roman Agora · Propylaea · Tower of the Winds · **Arch of Hadrian**.
 - **Po odpovědi CS** — Z chodníku u západního rohu Olympieionu je dobře vidět jediný obloukový průchod s menší sloupovou nástavbou nahoře.

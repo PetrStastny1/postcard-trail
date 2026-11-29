@@ -29,7 +29,7 @@
 ## AMS03 · Lehká
 
 - **Místo CS / EN** — Za palácem na Nieuwezijds Voorburgwal / Behind the palace on Nieuwezijds Voorburgwal.
-- **Scéna** — Atlas drží nad hlavou velký glóbus nad západním štítem rozsáhlého kamenného průčelí při pohledu z Nieuwezijds Voorburgwal. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Atlas s velkým glóbem nad hlavou stojí na vrcholu západního štítu rozsáhlého kamenného průčelí při pohledu z Nieuwezijds Voorburgwal. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Nad štítem rozsáhlého kamenného průčelí stojí postava, která nad hlavou drží velkou kouli / Above the pediment of a broad stone frontage, a figure holds a large globe over its head.
 - **CS** — Která amsterodamská dominanta má nad zadním průčelím sochu s velkou zeměkoulí? **Královský palác na Damu** · Rijksmuseum · Concertgebouw · Amsterdam Centraal.
 - **EN** — Which Amsterdam landmark has a globe-bearing statue above its rear façade? **Royal Palace at Dam Square** · Rijksmuseum · Concertgebouw · Amsterdam Centraal.
@@ -66,7 +66,7 @@
 - **Popis scény CS / EN** — Úzké staré domy nad kanálem, podél nich dlouhá fronta lidí a vpravo moderní prosklený vstup / Narrow old houses above a canal, a long queue of people along them and a modern glass entrance on the right.
 - **CS** — Kterou stavbu máš před sebou? Rembrandtův dům · Muzeum Van Gogha · Huis Marseille · **Dům Anne Frankové**.
 - **EN** — Which building is in front of you? Rembrandt House · Van Gogh Museum · Huis Marseille · **Anne Frank House**.
-- **Po odpovědi CS** — Na Prinsengrachtu jsi u domu Anne Frankové; jeho úzké staré průčelí je v jedné řadě s moderními budovami muzea.
+- **Po odpovědi CS** — Přes Prinsengracht vidíš dům Anne Frankové; jeho úzké staré průčelí je v jedné řadě s moderními budovami muzea.
 - **After answering EN** — On the Prinsengracht, the narrow old front of the Anne Frank House stands in the same row as the museum’s modern buildings.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Anne_Frank_House>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Anne-Frank-Huis_--_2015_--_7185.jpg>)
 

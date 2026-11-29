@@ -20,7 +20,7 @@
       "sceneAsset": "scenes/ATH01.webp",
       "sceneAlt": {
         "en": "A guard in a pleated white kilt and red shoes, beside a sentry box",
-        "cs": "Strážný v bílé skládané suknici a červených botách u strážní budky"
+        "cs": "Strážný v bílé skládané suknici a červených botách u budky"
       },
       "question": {
         "en": "What is the ceremonial guard in the image called?",
@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH05.webp",
       "sceneAlt": {
-        "en": "A single round-topped gateway with a smaller columned upper storey",
-        "cs": "Jediná brána s půlkruhovým otvorem a menším patrem se sloupy nahoře"
+        "en": "A free-standing round-topped gateway with a smaller columned upper storey",
+        "cs": "Samostatně stojící brána s půlkruhovým otvorem a menším patrem se sloupy nahoře"
       },
       "question": {
         "en": "Which building is in front of you?",
