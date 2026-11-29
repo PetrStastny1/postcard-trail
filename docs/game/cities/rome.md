@@ -110,9 +110,9 @@
 - **Místo CS / EN** — Z druhého břehu Tibery / From the far bank of the Tiber.
 - **Scéna** — Nízká válcová pevnost s nástavbou a andělem na vrcholu, vidět přes Tiberu z protějšího břehu s řekou v popředí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Nízká válcová pevnost s nástavbou a okřídlenou sochou na vrcholu / A low cylindrical fortress with an upper block and a winged statue on top.
-- **CS** — Kterou římskou dominantu vidíš na protějším břehu Tibery? **Andělský hrad** · Palazzo Farnese · Palazzo Venezia · Kapitolská muzea.
-- **EN** — Which Roman landmark can you see across the Tiber? **Castel Sant’Angelo** · Palazzo Farnese · Palazzo Venezia · Capitoline Museums.
+- **CS** — Kterou římskou dominantu vidíš na protějším břehu Tibery? **Andělský hrad** · Palazzo Farnese · Justiční palác · Marcellovo divadlo.
+- **EN** — Which Roman landmark can you see across the Tiber? **Castel Sant’Angelo** · Palazzo Farnese · Palazzo di Giustizia · Theatre of Marcellus.
 - **Po odpovědi CS** — Z druhého břehu Tibery je dobře vidět nízká válcová pevnost s nástavbou a andělem na vrcholu.
 - **After answering EN** — From the far bank of the Tiber, you can see a low cylindrical fortress with an upper block and an angel on top.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Castel_Sant%27Angelo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg>)
-- **Rozlišovací znak** — Nízký kamenný válec a anděl na vrcholu se liší od obdélnými palácovými průčelími.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Castel_Sant%27Angelo>), [Justiční palác u Tibery](<https://it.wikipedia.org/wiki/Palazzo_di_Giustizia_(Roma)>), [Marcellovo divadlo u Tibery](<https://it.wikipedia.org/wiki/Teatro_di_Marcello>), [Palazzo Farnese u Tibery](<https://en.wikipedia.org/wiki/Palazzo_Farnese>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg>)
+- **Rozlišovací znak** — Nízký kamenný válec s nástavbou a okřídlenou sochou na vrcholu. Palazzo Farnese a Justiční palác mají obdélná palácová průčelí, Marcellovo divadlo je nízký půlkruh antických arkád bez nástavby a sochy.

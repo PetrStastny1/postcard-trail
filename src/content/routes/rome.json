@@ -585,15 +585,15 @@
         {
           "id": "c",
           "label": {
-            "en": "Palazzo Venezia",
-            "cs": "Palazzo Venezia"
+            "en": "Palazzo di Giustizia",
+            "cs": "Justiční palác"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Capitoline Museums",
-            "cs": "Kapitolská muzea"
+            "en": "Theatre of Marcellus",
+            "cs": "Marcellovo divadlo"
           }
         }
       ],
@@ -603,14 +603,17 @@
         "cs": "Z druhého břehu Tibery je dobře vidět nízká válcová pevnost s nástavbou a andělem na vrcholu."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Castel_Sant%27Angelo"
+        "https://en.wikipedia.org/wiki/Castel_Sant%27Angelo",
+        "https://it.wikipedia.org/wiki/Palazzo_di_Giustizia_(Roma)",
+        "https://it.wikipedia.org/wiki/Teatro_di_Marcello",
+        "https://en.wikipedia.org/wiki/Palazzo_Farnese"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Nízký kamenný válec a anděl na vrcholu se liší od obdélnými palácovými průčelími."
+      "distinguishingFeature": "Nízký kamenný válec s nástavbou a okřídlenou sochou na vrcholu. Palazzo Farnese a Justiční palác mají obdélná palácová průčelí, Marcellovo divadlo je nízký půlkruh antických arkád bez nástavby a sochy."
     }
   ]
 }
