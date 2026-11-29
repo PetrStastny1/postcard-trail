@@ -56,7 +56,7 @@ Drobná rozhodnutí manažera a vývojářů (ve spec): volby `a`–`d` podle po
 # Návrhy změn kontraktů (pro ředitele)
 1. `src/content/types.ts`, `Stop.place`: doplnit komentář „Result text, shown only after the answer. It names the correct choice for 30 stops.“ a totéž pravidlo do `docs/plan/API.md` (sekce content → logic, app). Podmínka arbitra.
 2. Oblast app: přidat akceptační kritérium K7, že obrazovka otázky (i v denní výzvě a po obnovení uložené scény) neukazuje `place` v UI ani v přístupných názvech, s e2e nebo DOM testem. Podmínka arbitra, bez ní je rozhodnutí o `place` nesplněné.
-3. `docs/plan/PLAN.md` nebo BRIEF §5: uvést `tools/content/city-coordinates.json` jako zdroj souřadnic. Budoucí balíky měst musí doplnit řádek tabulky.
+3. `docs/plan/plan-v1.md` nebo BRIEF §5: uvést `tools/content/city-coordinates.json` jako zdroj souřadnic. Budoucí balíky měst musí doplnit řádek tabulky.
 
 # Otevřené body mimo rozsah
 - [minor, QA] Generátor scén při nečitelném vstupu (EISDIR, EACCES, např. `catalog.json` jako složka nebo `tokens.css` s `chmod 000`) skončí kódem 1 se stack trace místo řádku `cannot read (<kód>)`. Nic nezapíše. Je to ruční vývojový nástroj a spec R5 to nevyžaduje.

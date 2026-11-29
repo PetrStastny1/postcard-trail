@@ -1,101 +1,70 @@
-# Plán první verze – Postcard Trail
+# Plán: finální ilustrace 17 měst
+
+Plán první verze hry je v [plan-v1.md](plan-v1.md), jeho závěrečná zpráva v [report-v1.md](report-v1.md).
+
+## Zadání (Petr, 29. 11. 2026, doslova)
+
+> Další zadání po PR #7: nahraď zástupné scény finálními ilustracemi u 17 měst (všechna kromě Stockholmu, Vídně a Varšavy, ty dodám později). Hotové PNG jsou v ~/Documents/Projekty/hry/postcard-trail-obrazky/hotove/ (170 souborů, název = ID zastávky). Prompty a záměr scén jsou v prompty/<město>.md vedle.
+>
+> U každé zastávky porovnej obrázek s polem Scéna a Popis scény. Kde obrázek ukazuje jiný záběr, uprav texty podle obrázku stejně jako u ROM09. Otázky a volby neměň, kromě těchto dvou:
+> REY04: „What is the small lake in the centre of Reykjavík with swans, ducks and geese called?“ → Tjörnin
+> REY07: „Which Reykjavík square has a statue of the independence leader Jón Sigurðsson in the middle of its lawn?“ → Austurvöllur
+> Velikost: kvalita WebP 13 je moc nízká. Porovnej AVIF a vyšší limit na scénu a vyber řešení, u kterého jsou ilustrace ostré i ve zvětšení na desktopu. Ověř, že to sedí s limity CrazyGames a Poki. Rozhodnutí zapiš do BRIEF a LOG.
+> Popis scény ani alt text nesmí prozradit odpověď.
+> Stockholm, Vídeň a Varšava zůstávají zástupné.
+> Hotovo je, až se dá celá hra zahrát ve všech 17 městech s novými obrázky a CI je zelené. Nemerguj, PR mi pošli k vyzkoušení.
 
 ## Cíl
 
-Hratelná první verze HTML5 hry Postcard Trail podle [zadání](../game/BRIEF.md): 20 evropských metropolí, 200 zastávek a otázek v EN/CS, mapa, sbírka pohlednic, denní výzva, žolíky včetně přeskočení za video přes portálový adaptér a lokální uložení postupu. Hra běží jako statický web na GitHub Pages (`/postcard-trail/`) a v portálových buildech pro CrazyGames a Poki. Pro hráče od 12 let na desktopu i mobilu.
-
-Ilustrace jsou v této verzi zástupné (rozhodnutí Petra). Skutečné obrázky se dodají později výměnou souborů scén bez změny kódu ani obsahu.
+Ve hře je 170 finálních ilustrací pro Paříž, Londýn, Řím, Berlín, Madrid, Amsterdam, Atény, Bratislavu, Prahu, Lisabon, Dublin, Kodaň, Brusel, Budapešť, Oslo, Helsinky a Reykjavík. Texty scén odpovídají tomu, co obrázky skutečně ukazují. Scény jsou ve formátu a velikosti, které drží ostrost i ve zvětšení na desktopu a vejdou se do limitů portálů. Výsledkem je pull request z `release/final-scenes` do `main` se zeleným CI, nesloučený.
 
 ## Akceptační kritéria celku
 
-Vycházejí z §15 zadání. Kritéria 1–6 se ověřují v této verzi. Z kritéria 7 se ověřuje jen to, co nezávisí na finálních ilustracích.
+- [ ] **C1 Scény.** Pro 170 ID zastávek 17 měst je v `public/scenes/` finální scéna převedená z `hotove/<ID>.png` (u ROM02 a ROM09 ze zdroje, který Petr potvrdil 29. 11. 2026), 1280 × 1280, ve zvoleném formátu a pod zvoleným limitem. Tato ID nejsou v `public/scenes/placeholders.json`.
+- [ ] **C2 Zástupné zůstávají.** Projekt nemění soubory scén Stockholmu, Vídně a Varšavy ani jejich položky v `placeholders.json` (proti dnešnímu `main` 30 ID; PR #8 sám odebírá STO03, STO05, STO10). Pod zástupnými scénami se dál ukazuje popis scény, pod finálními ne. Kdo slučuje později, vyřeší konflikt v `placeholders.json`, `LOG.md` a `catalog.json` se zachováním obsahu druhé strany.
+- [ ] **C3 Texty podle obrázku.** U každé ze 170 zastávek je v `docs/game/scene-review/<město>.md` (jeden soubor na město, píše ho jen balíček toho města) zapsané porovnání obrázku s polem Scéna a Popis scény (sedí / přepsáno a proč). Kde obrázek ukazuje jiný záběr, jsou podle obrázku přepsaná pole Scéna a Popis scény CS/EN a podle potřeby Místo, Po odpovědi, Rozlišovací znak a fotopodklad, stejně jako u ROM09. Fotopodklad každé přepsané zastávky existuje na Wikimedia Commons (nebo jiném veřejném zdroji) a ukazuje stejný záběr.
+- [ ] **C4 Otázky a volby.** Proti `origin/main` se v `src/content/routes/*.json` nezměnila žádná otázka, volba ani správná odpověď kromě REY04 a REY07.
+- [ ] **C5 REY04 a REY07.** EN otázka REY04 je doslova „What is the small lake in the centre of Reykjavík with swans, ducks and geese called?“ se správnou volbou Tjörnin, EN otázka REY07 doslova „Which Reykjavík square has a statue of the independence leader Jón Sigurðsson in the middle of its lawn?“ se správnou volbou Austurvöllur. CS otázky jsou věrné překlady. Volby REY04 a REY07 jsou beze změny.
+- [ ] **C6 Bez prozrazení.** Popis scény (sceneAlt) ani otázka nejmenuje správnou volbu ani její jednoznačnou část či synonymum v žádném jazyce (validátor `validate:content` a redakční kontrola game-critic bez otevřeného zásadního nálezu).
+- [ ] **C7 Formát a velikost.** Existuje změřené srovnání AVIF a WebP s vyšším limitem: bajty, metrika kvality proti zdrojovému PNG převzorkovanému z 1254 na 1280 px, výřezy ve skutečné velikosti zvětšení při 1440 × 900 a 1920 × 1080 včetně DPR 2, podpora Safari a iOS. Rozhodnutí fixuje měřítko ostrosti (prahovou hodnotu metriky) a všech 170 scén ho splňuje. Validátor hlídá nový limit na scénu a rozměry ve zvoleném formátu, test velikosti buildu nový celkový rozpočet.
+- [ ] **C8 Portály.** Build pro CrazyGames i Poki vejde do limitů CrazyGames (celkem ≤ 250 MB, ≤ 1500 souborů, počáteční stažení ≤ 50 MB a pro mobilní úvod ≤ 20 MB) a odpovídá doporučení Poki k počátečnímu stažení (lazy-load scén, startovní payload ≤ 700 kB). BRIEF uvádí výpočet a výslovně, jak se vykládá výrok Poki „the initial download should not exceed 5MB and 8MB in total“ (Poki nemá tvrdý limit; žádný build s 200 scénami, ani dosavadní se 150 kB na scénu, se do 8 MB nevejde).
+- [ ] **C9 BRIEF a LOG.** Rozhodnutí o formátu a limitu je v BRIEF §9 a §14 a v `docs/decisions/LOG.md`, stejně jako všechna rozhodnutí arbitra v tomto projektu.
+- [ ] **C10 Hratelnost.** Každé ze 17 měst jde dohrát od první do desáté zastávky a každá z 170 scén se v prohlížeči načte a dekóduje (automatický test a QA).
+- [ ] **C11 ROM a STO.** Rozdíly mezi `hotove/` a scénami ROM02, ROM09 v `main` a STO03, STO05, STO10 v PR #8 jsou zjištěné a vrácené řediteli, ne rozhodnuté. Dopad zvoleného formátu na tyto už finální scény rozhodl arbitr.
+- [ ] **C12 Kontroly.** `lint`, `typecheck`, `test`, `build`, `build:poki`, `build:crazygames`, `test:e2e` prochází lokálně a v CI pull requestu.
 
-- [ ] **K1 Obsah.** `npm run validate:content` (součást `npm test` i `npm run build`) ověří 20 měst ve schváleném pořadí z §5, 200 stabilních jedinečných ID zastávek a scén, čtyři různé volby s jednou správnou ve stejném slotu v obou jazycích, fotopodklad, zdroj, datum ověření a stálost. B09 přesně zobrazuje „Na kterou linku metra právě čekáš?“ a M1 / M2 / M3 / M4. Otázky na stát nebo vlajku jsou jen PAR02 a P01. Neplatný záznam zastaví build.
-- [ ] **K2 Pravidla.** Unit testy pokryjí timeout, vstup na hranici odpočtu, dvojklik, skóre, sérii, restart, kombinaci žolíků, nečasovaný režim a stavy z tabulky v §3. Test s řízenou náhodou ověří různé permutace městské trasy, jejich zachování po obnově a v jiném jazyce, shodu denní permutace (FNV-1a) a pevné pořadí B09. Nulové skóre dokončí trasu, odemkne právě následující město a udělí právě jednu kartu. Obnovení, opakování a ukončení po posledním kliknutí odměnu neduplikují.
-- [ ] **K3 Celý tok v prohlížeči.** Playwright projde Paříž na desktopu i v mobilním zobrazení, odemkne Londýn, zobrazí uzamčený Řím, obnoví aktivní otázku i výsledek po reloadu, přepne jazyk a orientaci. Stav s 20 dohranými městy ukáže 20 pohlednic, nejvýš 60 hvězd a mapu jako další krok.
-- [ ] **K4 Denní výzva.** Testy ověří 20 různých měst za 20 dní, 8 různých počátečních pozic každého města za 160 dní, výpočet v UTC, zařazení zamčených měst, zachování uloženého průchodu přes půlnoc i aktualizaci katalogu, start nového katalogu ve stanovený den a pokrytí 8 začátků i pro katalogy s 30, 40 a 47 městy. Denní výsledek nemění sbírku ani hvězdy.
-- [ ] **K5 Reklama.** Lokální adaptér pokryje úspěch, odmítnutí, nedostupnost, přerušené video a duplicitní callback. Automatický spot se nespustí. Úspěšné přeskočení zachová sérii i skóre. Při předem známé nedostupnosti je žolík skrytý. Portálové adaptéry posílají signály načítání a hraní podle §12 bez zdvojení.
-- [ ] **K6 Ovládání a přístupnost.** Každé herní okno má funkční křížek a cestu na úvod. Klávesnice podle §4, kontrast WCAG AA, cíle 44 px, velikosti 320 × 568 a 568 × 320, Poki náhledy 640 × 360, 836 × 470 a 1031 × 580 bez posouvání rodiče, delší překlad nerozbije layout. Reduced motion a nastavení Bez animací.
-- [ ] **K7 Výkon a texty.** Startovní payload do 700 kB, build do 36 MB, lazy-load tras a přednačtení jedné další scény. Žádný text v UI, alt textu ani popisku před odpovědí neobsahuje název správné volby (automatická kontrola nad obsahem i i18n). Kontroly ilustrací proti fotografiím, překreslení P04 a čitelnost stopy na mobilu jsou odložené do dodání skutečných obrázků.
+## Schválení
 
-## Společný základ (dělá ředitel před paralelní prací)
+Arbitr plán schválil 29. 11. 2026 s podmínkami (kontrakt mění release větev, dopad AVIF na import a pořadí, C2 proti PR #8, `catalog.json` v textových balíčcích, místo zápisu porovnání, výklad Poki, měřítko ostrosti a Safari). Podmínky jsou zapracované výše.
 
-Na větvi `release/v1`:
+## Rozsah a hranice
 
-- Kostra z `create-vite` (vanilla-ts), skripty `lint`, `typecheck`, `test`, `build`, `test:e2e`, CI a Pages workflow podle parcel-pull, `docs/decisions/0001-stack.md`, `CLAUDE.md`, `AGENTS.md`, `README.md`.
-- Kontrakty (typy a podpisy funkcí, bez implementace):
-  - `src/content/types.ts` – město, zastávka, volby, katalog a verze katalogu,
-  - `src/platform/types.ts` – portálový adaptér (reklama, signály, události měření, ukládání),
-  - `docs/plan/API.md` – veřejné funkce každého modulu, které ostatní oblasti volají.
-- Design tokeny podle §9 (`src/styles/tokens.css`) a jedna schválená klíčová obrazovka (otázka zastávky na výšku i na šířku) ve `docs/design/`.
-- Skripty `validate:content` (součást `test` i `build`), `build:poki`, `build:crazygames`, `E2E_PORT` z prostředí, každá oblast má vlastní port. Hra nemá databázi ani backend.
-- Sdílené konfigurační soubory (`package.json`, `vite.config.ts`, `playwright.config.ts`, `tsconfig.json`, `.github/`) vlastní ředitel. Závislost nebo skript si oblast vyžádá.
+Projekt je malý ve smyslu orchestrace: jedna oblast (content) a 12 kritérií. Řídí se jako série balíčků bez dělení na oblasti.
 
-Kontrakty od této chvíle mění jen ředitel.
+- Mění se: `docs/game/cities/<17 měst>.md`, `src/content/routes/<17 měst>.json` a záznamy vlastních měst v `src/content/catalog.json` (obojí jen přes `npm run content:import`), nový `docs/game/scene-review/<město>.md`, `public/scenes/*` 17 měst a `placeholders.json`, `tools/content/*` podle rozhodnutí o formátu, BRIEF §9 a §14, nový e2e test načtení scén. Kontrakt (`src/content/types.ts`, `docs/plan/API.md`, doménové pravidlo v AGENTS.md) mění jen projektový manažer v roli ředitele na `release/final-scenes`, a to před odvětvením `wp/scenes`.
+- Nemění se: Stockholm, Vídeň, Varšava; otázky a volby mimo REY04 a REY07; logika, obrazovky, adaptéry; `package.json`, `vite.config.ts`, `playwright.config.ts`, `tsconfig.json`, `.github/`.
+- Převod PNG běží nástrojem (sharp) v dočasné složce mimo projekt jako u PR #7, bez nové závislosti projektu. Přesné parametry se zapíšou do BRIEF §9, aby šel převod zopakovat.
+- Kdyby zvolené řešení vyžadovalo změnu přípony scén (AVIF), rozhodnutí určí: že změna přijde až po sloučení všech WP-text a pak se znovu spustí `content:import`; co se stane se zástupnými scénami (smíšené přípony, nebo převod); kontrolu rozměrů nového formátu ve validátoru; a zda se přidá ověření ve WebKitu (sdílená konfigurace, mění ji jen release větev), nebo Safari zůstane výslovně neověřené. V takovém případě se tyto body doplní do rozsahu WP-scenes.
 
-## Oblasti
+## Pracovní balíčky
 
-### content
+| Balíček | Větev | Obsah | Závisí na | Kritéria |
+|---|---|---|---|---|
+| WP-format | `wp/scene-format` | Měření: vzorek 12 scén v WebP (několik kvalit včetně současné 13) a AVIF, bajty, SSIM/PSNR, výřezy ve zvětšení na desktopu, podpora prohlížečů, dopad na kontrakt, placeholdery a odhad buildu proti limitům portálů. V repozitáři nic nemění. Podklad pro arbitra. | — | podklad C7, C8 |
+| WP-text-1 | `wp/text-1` | Paříž, Londýn, Řím (8 nových a kontrola ROM02, ROM09), Berlín: porovnání a texty. | — | C3, C4, C6 |
+| WP-text-2 | `wp/text-2` | Madrid, Amsterdam, Atény, Bratislava. | — | C3, C4, C6 |
+| WP-text-3 | `wp/text-3` | Praha, Lisabon, Dublin, Kodaň. | — | C3, C4, C6 |
+| WP-text-4 | `wp/text-4` | Brusel, Budapešť, Oslo, Helsinky, Reykjavík včetně REY04 a REY07. | — | C3, C4, C5, C6 |
+| WP-scenes | `wp/scenes` | Převod 170 PNG podle rozhodnutí, případně ROM02 a ROM09 znovu, `placeholders.json`, limit a kontrola formátu ve validátoru, rozpočet buildu, BRIEF §9/§14, e2e test načtení všech scén. Jediný balíček, který smí měnit `tools/content/*` a `public/scenes/*`. Kontrakt předem upraví projektový manažer na release větvi. | rozhodnutí z WP-format; při změně přípony i sloučení WP-text | C1, C2, C7, C8, C9, C10 |
 
-- Odpovědnost: převod 20 městských souborů `docs/game/cities/*.md` do dat v `src/content`, katalog s pořadím a první verzí katalogu, načítání tras po částech, validátor obsahu (K1, automatická část K7), generátor zástupných scén.
-- Hranice: `src/content/` (kromě `types.ts`), `tools/content/`, `public/scenes/`, `docs/specs/content/`. Zástupné scény jsou WebP 1280 × 1280 na cestě `scenes/<id>.webp`, stejně jako budoucí finální.
-- Závisí na: `src/content/types.ts`.
-- Akceptační kritéria: K1, kontrola textových nápověd z K7, zástupná scéna pro každé ze 200 ID ve formátu 1:1 v paletě §9 bez názvu správné volby, velikost scény do 150 kB.
-- Pracovní balíčky:
-  1. Importér Markdown → JSON pro 20 měst včetně souřadnic, `postcardQuestionId`, zdrojů, data ověření a stálosti. Generovaná data se commitují.
-  2. Validátor (`npm run validate:content`) a jeho testy na záměrně poškozených datech.
-  3. Zástupné scény a katalog s lazy-loadem tras (`loadRoute(cityId)`), měření velikosti buildu.
+Textové balíčky mění jen soubory svých měst (včetně jejich záznamů v `catalog.json` přes import). Po každém sloučení textového balíčku projektový manažer na release větvi znovu spustí `content:import` a `validate:content` a ověří, že nevznikl rozdíl. `docs/decisions/LOG.md` a `docs/plan/STATUS.md` vede projektový manažer na integrační větvi; otázky a rozhodnutí vracejí vývojáři v předávací zprávě. Redakční kontrolu textů (game-critic, dvě kola) spouští projektový manažer nad diffem každého textového balíčku.
 
-### logic
+## Vlny a počet vývojářů
 
-- Odpovědnost: čistá deterministická pravidla bez DOM a bez skutečného času: průchod (fáze, odpočet v ms, žolíky, výsledky, série), skóre a hvězdy, odemykání a pohlednice, denní výzva (verze katalogu, rozvrh, FNV-1a permutace, série dnů), míchání voleb s předanou náhodou. Verzované uložení: schéma, validace po oddílech, migrace, slučování odměn, vlastnictví průchodu mezi kartami.
-- Hranice: `src/game/logic/`, `src/game/storage/`, `docs/specs/logic/`. Bez DOM, bez skutečného času a náhody. Události prohlížeče pro vlastnictví průchodu mezi kartami obsluhuje app přes funkce z `src/game/storage/`.
-- Závisí na: `src/content/types.ts`, `KeyValueStore` ze `src/platform/types.ts`.
-- Akceptační kritéria: K2, K4, logická část K5 (přeskočení jen po potvrzeném výsledku se správným ID pokusu, nejvýš jednou).
-- Pracovní balíčky:
-  1. Průchod trasou: reducer, odpočet, hranice času, dvojklik, žolíky, nečasovaný režim, skóre a série.
-  2. Postup hráče: hvězdy, odemykání, pohlednice, idempotentní dokončení.
-  3. Denní výzva: verze katalogu, rozvrh, permutace, série dnů, chování přes půlnoc.
-  4. Uložení: schéma v1, validace po oddílech, slučování, vlastnictví mezi kartami, paměťová náhrada.
+1. **Vlna 1, souběžně 5 vývojářů:** WP-format a WP-text-1 až 4. Jsou na sobě nezávislé: měření nemění repozitář a textové balíčky mají disjunktní soubory (každý jen svá města). Rozdělení textů do čtyř balíčků drží kontext jednoho vývojáře na 38–50 obrázcích, víc souběžných by jen přidalo režii.
+2. **Rozhodnutí o formátu** arbitrem nad výsledky WP-format, zápis do LOG.
+3. **Vlna 2, 1 vývojář:** WP-scenes. Převod všech scén najednou jedním postupem, aby měly stejné parametry. Když zůstane WebP, neprotíná se s textovými soubory a může běžet souběžně s opravami textů; při změně přípony až po sloučení všech WP-text.
+4. **Kontrola celku** na `release/final-scenes` skillem handoff (reviewer, QA s průchodem všech 17 měst, vizuální kontrola, Codex), opravy ve `wp/release-<popis>`.
+5. **Pull request a CI.**
 
-### platform
-
-- Odpovědnost: adaptéry `local`, `poki` a `crazygames` za jedním kontraktem: inicializace SDK, signály načítání a hraní se sloučením duplicit, reklama za odměnu s ID pokusu, hlášení předem známé nedostupnosti, události měření, lokální vývojový záznam s exportem. Zvuk (Web Audio syntéza) a vibrace.
-- Hranice: `src/platform/` (kromě `types.ts`), `src/game/feedback/`, `docs/specs/platform/`. Adaptér dává jen surové úložiště `KeyValueStore`, schéma a validace patří do logic.
-- Závisí na: `src/platform/types.ts`.
-- Akceptační kritéria: K5, zvukové a vibrační chování z §8 a §11.
-- Pracovní balíčky:
-  1. Lokální adaptér se simulací úspěchu, odmítnutí, nedostupnosti, přerušení a duplicitního callbacku. Výběr chování přes parametr adresy jen ve vývojovém a testovacím buildu.
-  2. Adaptéry Poki a CrazyGames podle aktuální dokumentace SDK, výběr adaptéru při buildu (`VITE_PLATFORM`).
-  3. Zvuk, vibrace a měření.
-
-### app
-
-- Odpovědnost: všechny obrazovky z §10 v DOM/CSS, aplikační vrstva (skutečný čas, viditelnost stránky, kontrolní body, přechody mezi obrazovkami), texty `src/i18n`, napojení na logiku, obsah a platformu, e2e testy, ověření přístupnosti, rozměrů a výkonu.
-- Hranice: `src/main.ts`, `src/app/`, `src/game/render/`, `src/ui/`, `src/i18n/`, `src/styles/` (tokeny jen čte), `e2e/`, `index.html`, `docs/specs/app/`. Validátor obsahu kontroluje i `src/i18n/*.json` a app ho drží zelený.
-- Závisí na: výsledcích oblastí content, logic a platform (vlna 1) a na schválené klíčové obrazovce.
-- Akceptační kritéria: K3, K6, K7 (výkon a lazy-load), UI část K5 (potvrzení videa, stav nedostupnosti, skrytý žolík). Navíc test, že obrazovka otázky neukazuje `Stop.place` v UI ani v přístupných názvech, i v denní výzvě a po obnovení scény. Implementace obrazovky otázky musí projít kontrolami `docs/design/check-layout.mjs`.
-- Pracovní balíčky:
-  1. Kostra aplikace: načítání, úvod s animací, nastavení, jazyk, navigace a křížky, potvrzení změny průchodu.
-  2. Hra: otázka, výsledek, odpočet, žolíky, pauza, zvětšení scény, potvrzení videa, chyba načtení, kontrolní body.
-  3. Mapa, souhrn města, sbírka a detail karty, denní výzva a její souhrn.
-  4. E2E toky, klávesnice, kontrast, minimální velikosti, Poki rozměry, měření payloadu.
-
-## Vlny
-
-1. `content`, `logic`, `platform` souběžně.
-2. `app` po integraci vlny 1 do `release/v1`.
-
-## Rozhodnutí ke schválení plánu
-
-Arbitr plán schválil s podmínkami, které jsou zapracované výše a v [API.md](API.md). Záznam je v [LOG.md](../decisions/LOG.md).
-
-- **Datum účinnosti první verze katalogu** je pevné a zapsané jen v `src/content/catalog.json`. Před vydáním se ověří proti skutečnému dni vydání. **K potvrzení Petrem.**
-- **Zástupná scéna** je abstraktní obraz v paletě §9 s ID zastávky. Pod ní se viditelně zobrazí `sceneAlt` v aktuálním jazyce, jen u scén uvedených v `public/scenes/placeholders.json`. Čtečka popis nečte dvakrát a layout projde kontrolami K6 s popiskem i bez něj. **K potvrzení Petrem.**
-
-## Mimo tuto verzi nebo jen částečně
-
-- **Měnící se fakta (§5).** Validátor ověří u `changeable` záznamů `stability`, `changeableFact`, `verifiedOn` a zdroj. Ruční kontrola B09 proti GTFS BKK a LIS03 proti trase Carris 28E je krok kontrolního seznamu vydání v `README.md`.
-- **Publikační miniatury (§12)** se připraví až se skutečnými ilustracemi.
-- **Redakční části K7** (strop jednoho chrámu, vhodnost pro děti, samostatnost otázek) ověřil game critic podle [LOG.md](../decisions/LOG.md). Platí, protože importér přenáší obsah z `docs/game/cities/*.md` 1:1. Validátor navíc hlídá limit otázek na stát a vlajku.
-- **Test s lidmi (§18)** dělá Petr.
+Každý vývojář má vlastní worktree `.worktrees/<balíček>` a vlastní `E2E_PORT` (43311–43316). Databázi projekt nemá.

@@ -1,6 +1,6 @@
 # Specifikace oblasti app
 
-Obrazovky hry v DOM/CSS, aplikační vrstva (skutečný čas, viditelnost stránky, kontrolní body, přechody), texty `src/i18n` a napojení na obsah, logiku a platformu. Zdroj pravidel je [BRIEF.md](../../game/BRIEF.md) (§2–§4, §6–§14), plán [PLAN.md](../../plan/PLAN.md) (oblast app, K3, K5, K6, K7), rozhraní [API.md](../../plan/API.md), [spec logic](../logic/spec.md) (Rozhraní), [spec platform](../platform/spec.md) (Veřejné rozhraní pro oblast app), [spec content](../content/spec.md) (R3, R6) a rozhodnutí [LOG.md](../../decisions/LOG.md). Schválený vzhled je [docs/design/README.md](../../design/README.md).
+Obrazovky hry v DOM/CSS, aplikační vrstva (skutečný čas, viditelnost stránky, kontrolní body, přechody), texty `src/i18n` a napojení na obsah, logiku a platformu. Zdroj pravidel je [BRIEF.md](../../game/BRIEF.md) (§2–§4, §6–§14), plán [plan-v1.md](../../plan/plan-v1.md) (oblast app, K3, K5, K6, K7), rozhraní [API.md](../../plan/API.md), [spec logic](../logic/spec.md) (Rozhraní), [spec platform](../platform/spec.md) (Veřejné rozhraní pro oblast app), [spec content](../content/spec.md) (R3, R6) a rozhodnutí [LOG.md](../../decisions/LOG.md). Schválený vzhled je [docs/design/README.md](../../design/README.md).
 
 ## Soubory
 
