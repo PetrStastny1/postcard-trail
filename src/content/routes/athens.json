@@ -20,7 +20,7 @@
       "sceneAsset": "scenes/ATH01.webp",
       "sceneAlt": {
         "en": "A guard in a pleated white kilt and red shoes, beside a sentry box",
-        "cs": "Stráž v bílé skládané suknici, červené boty a strážnice"
+        "cs": "Strážný v bílé skládané suknici a červených botách u strážní budky"
       },
       "question": {
         "en": "What is the ceremonial guard in the image called?",
@@ -58,8 +58,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Syntagma Square, you can see red tsarouchia shoes with black pom-poms on their toes during the changing of the guard.",
-        "cs": "Na náměstí Syntagma je dobře vidět červená obuv tsarouchia s černou bambulí na špičce při výměně stráže."
+        "en": "In front of the Parliament, an Evzone stands guard in red tsarouchia shoes with black pom-poms on the toes.",
+        "cs": "Před parlamentem stojí evzon v červených botách tsarouchia s černými bambulemi na špičkách."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Evzones"
@@ -139,8 +139,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/ATH03.webp",
       "sceneAlt": {
-        "en": "Two long banks of pale stone seating along a track that curves round in the foreground and opens towards the city at the far end",
-        "cs": "Dvě dlouhé řady světlých kamenných tribun podél dráhy, která se v popředí stáčí do půlkruhu a vzadu se otevírá k městu"
+        "en": "Two long banks of pale stone seating line a track that curves round in the foreground; at the far end the stadium opens towards the city",
+        "cs": "Dvě dlouhé řady světlých kamenných tribun podél dráhy, která se v popředí stáčí do půlkruhu; vzadu je stadion otevřený k městu"
       },
       "question": {
         "en": "Which Greek stadium can you see?",
@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH05.webp",
       "sceneAlt": {
-        "en": "A single vaulted passage with a smaller columned upper storey",
-        "cs": "Jediný klenutý průchod s menší sloupovou nástavbou nahoře"
+        "en": "A single round-topped gateway with a smaller columned upper storey",
+        "cs": "Jediná brána s půlkruhovým otvorem a menším patrem se sloupy nahoře"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -379,8 +379,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH07.webp",
       "sceneAlt": {
-        "en": "A massive rectangle ringed by columns and partly open to the sky",
-        "cs": "Masivní obdélník se sloupy po obvodu a částečně otevřenou střechou"
+        "en": "A massive rectangle ringed by columns and open to the sky",
+        "cs": "Masivní obdélník se sloupy po obvodu, bez střechy"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -418,8 +418,8 @@
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "At the top of the Acropolis, you can see a massive rectangle ringed by columns and partly open to the sky.",
-        "cs": "Na vrcholu Akropole je dobře vidět masivní obdélník se sloupy po obvodu a částečně otevřenou střechou."
+        "en": "At the top of the Acropolis, you can see a massive rectangle ringed by columns and open to the sky.",
+        "cs": "Na vrcholu Akropole je dobře vidět masivní obdélník se sloupy po obvodu, bez střechy."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Parthenon"

@@ -8,7 +8,7 @@
 
 - **Místo CS / EN** — Při příchodu na Hradní vrch / Approaching Castle Hill.
 - **Scéna** — Z jižního svahu ukázat celý světlý objem hradu s červenými střechami a čtyřmi věžemi, jihozápadní věž je mohutnější.
-- **Popis scény CS / EN** — Bílý hrad ve tvaru kvádru, červené střechy a čtyři nárožní věže / A block-shaped white castle with red roofs and four corner towers.
+- **Popis scény CS / EN** — Bílý hrad ve tvaru kvádru s červenou střechou a věžemi v rozích / A block-shaped white castle with a red roof and towers at its corners.
 - **CS** — Která slovenská dominanta má čtyři nárožní věže na bílém hradu nad městem? **Bratislavský hrad** · Hrad Devín · Bojnický zámek · Spišský hrad.
 - **EN** — Which Slovak landmark has four corner towers on a white castle above a city? **Bratislava Castle** · Devín Castle · Bojnice Castle · Spiš Castle.
 - **Po odpovědi CS** — Na Hradním vrchu stojí Bratislavský hrad, který poznáš podle čtyř nárožních věží.
@@ -41,7 +41,7 @@
 
 - **Místo CS / EN** — Na nábřeží u severního předmostí / On the quay at the north end of the bridge.
 - **Scéna** — Z nábřeží pod úrovní vozovky ukázat jediný vysoký ocelový pylon, šikmé kabely a talířovou vyhlídku s tenkým prstencem oken, bez nápisu.
-- **Popis scény CS / EN** — Jeden vysoký pylon, šikmé kabely a kulatá stavba na vrcholu stožáru / One tall pylon, diagonal cables and a round structure above the tower.
+- **Popis scény CS / EN** — Jeden vysoký pylon, šikmé kabely a kulatá stavba na vrcholu stožáru / One tall pylon, diagonal cables and a round structure on top of the pylon.
 - **CS** — Jak se jmenuje tento bratislavský most? **Most SNP** · Starý most · Most Apollo · Prístavný most.
 - **EN** — What is this Bratislava bridge called? **SNP Bridge** · Old Bridge · Apollo Bridge · Harbour Bridge.
 - **Po odpovědi CS** — Most SNP tu překračuje Dunaj a na vrcholu jeho pylonu je vyhlídka UFO.
@@ -96,7 +96,7 @@
 
 - **Místo CS / EN** — V Michalské ulici při pohledu k severu / On Michalská Street looking north.
 - **Scéna** — Z úzké ulice ukázat jediný obloukový průchod přímo v patě štíhlé několikapatrové věže a celou vrstvenou měděnou báň. Znak nad průchodem ani názvy nemají být čitelné.
-- **Popis scény CS / EN** — Celá úzká věž nad průchozím obloukem, na vrcholu vysoká měděná cibulová báň / A slender tower above a passage arch, topped by a tall copper onion roof.
+- **Popis scény CS / EN** — Úzká věž s průchozím obloukem v patě, nahoře vysoká měděná cibulová báň / A slender tower above a passage arch, topped by a tall copper onion roof.
 - **CS** — Kterou bratislavskou stavbu vidíš v ose ulice? **Michalská brána** · Žigmundova brána · Věž Staré radnice · Vídeňská brána Bratislavského hradu.
 - **EN** — Which Bratislava landmark stands in line with the street? **Michael’s Gate** · Sigismund Gate · Old Town Hall Tower · Vienna Gate of Bratislava Castle.
 - **Po odpovědi CS** — Na severním konci Michalské ulice vede pod věží průchod Michalské brány.

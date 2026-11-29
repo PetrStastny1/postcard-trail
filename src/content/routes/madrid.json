@@ -139,8 +139,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/MAD03.webp",
       "sceneAlt": {
-        "en": "A regular row of piers and columns along a covered walk",
-        "cs": "Pravidelné pilíře a sloupy před souvislým podloubím"
+        "en": "A regular row of columns along a covered arcade",
+        "cs": "Pravidelná řada sloupů podél krytého podloubí"
       },
       "question": {
         "en": "Which Madrid square is enclosed by arcades below red façades?",
@@ -178,8 +178,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Under the arcades of Plaza Mayor, you can see a regular row of piers and columns along a covered walk.",
-        "cs": "Pod arkádami Plaza Mayor je dobře vidět pravidelné pilíře a sloupy před souvislým podloubím."
+        "en": "Under the arcades of Plaza Mayor, you can see a regular row of columns along the covered walk.",
+        "cs": "Pod arkádami Plaza Mayor je dobře vidět pravidelnou řadu sloupů podél krytého podloubí."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Plaza_Mayor,_Madrid"
@@ -380,8 +380,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/MAD07.webp",
       "sceneAlt": {
-        "en": "A figure with a trident above the water and horses drawing the chariot",
-        "cs": "Postava s trojzubcem nad vodou a tažní koně místo lvů"
+        "en": "A figure with a trident on a chariot drawn by two horses above the water",
+        "cs": "Postava s trojzubcem na voze taženém dvěma koňmi nad vodou"
       },
       "question": {
         "en": "What is the name of this fountain?",
@@ -419,8 +419,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "On Paseo del Prado beside the roundabout, you can see a figure with a trident above the water and horses drawing the chariot.",
-        "cs": "Na Paseo del Prado u kruhového objezdu je dobře vidět postava s trojzubcem nad vodou a tažní koně místo lvů."
+        "en": "On Paseo del Prado beside the roundabout, you can see a figure with a trident on a chariot drawn by two horses.",
+        "cs": "Na Paseo del Prado u kruhového objezdu je dobře vidět postavu s trojzubcem na voze taženém dvěma koňmi."
       },
       "sourceUrls": [
         "https://www.esmadrid.com/en/tourist-information/fuente-de-neptuno",
@@ -495,8 +495,8 @@
     {
       "id": "MAD09",
       "place": {
-        "en": "Out on the large lake in El Retiro",
-        "cs": "Na hladině velkého jezera v Retiru"
+        "en": "In a rowing boat on the large lake in El Retiro",
+        "cs": "Na loďce na velkém jezeře v Retiru"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/MAD09.webp",
@@ -540,8 +540,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Out on the large lake in El Retiro, you can see rowing boats and a semicircular colonnade beneath an equestrian monument.",
-        "cs": "Z hladiny velkého jezera v Retiru je dobře vidět veslice a půlkruhová kolonáda pod jezdeckým pomníkem."
+        "en": "From a rowing boat on the large lake in El Retiro, you can see other boats and a semicircular colonnade beneath an equestrian monument.",
+        "cs": "Z loďky na velkém jezeře v Retiru je dobře vidět další veslice a půlkruhovou kolonádu pod jezdeckým pomníkem."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Buen_Retiro_Park"
@@ -551,7 +551,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Jezírko s veslicemi, kolonáda se stáčí do půlkruhu a nad ní je jezdecká socha. Ostatní nábřeží a parky nemají tuto trojici v témže záběru."
+      "distinguishingFeature": "Jezero s veslicemi, kolonáda se stáčí do půlkruhu a nad ní je jezdecká socha. Ostatní nábřeží a parky nemají tuto trojici v témže záběru."
     },
     {
       "id": "MAD10",

@@ -19,8 +19,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/BRA01.webp",
       "sceneAlt": {
-        "en": "A block-shaped white castle with red roofs and four corner towers",
-        "cs": "Bílý hrad ve tvaru kvádru, červené střechy a čtyři nárožní věže"
+        "en": "A block-shaped white castle with a red roof and towers at its corners",
+        "cs": "Bílý hrad ve tvaru kvádru s červenou střechou a věžemi v rozích"
       },
       "question": {
         "en": "Which Slovak landmark has four corner towers on a white castle above a city?",
@@ -201,7 +201,7 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/BRA04.webp",
       "sceneAlt": {
-        "en": "One tall pylon, diagonal cables and a round structure above the tower",
+        "en": "One tall pylon, diagonal cables and a round structure on top of the pylon",
         "cs": "Jeden vysoký pylon, šikmé kabely a kulatá stavba na vrcholu stožáru"
       },
       "question": {
@@ -504,7 +504,7 @@
       "sceneAsset": "scenes/BRA09.webp",
       "sceneAlt": {
         "en": "A slender tower above a passage arch, topped by a tall copper onion roof",
-        "cs": "Celá úzká věž nad průchozím obloukem, na vrcholu vysoká měděná cibulová báň"
+        "cs": "Úzká věž s průchozím obloukem v patě, nahoře vysoká měděná cibulová báň"
       },
       "question": {
         "en": "Which Bratislava landmark stands in line with the street?",

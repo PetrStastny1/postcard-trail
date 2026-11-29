@@ -79,8 +79,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/AMS02.webp",
       "sceneAlt": {
-        "en": "A row of slightly leaning houses with decorative gables meets the water, with no pavement in front",
-        "cs": "Řada mírně nakloněných domů s ozdobnými štíty stojí přímo ve vodě, aniž by před nimi vedl chodník"
+        "en": "A row of narrow houses with decorative gables rises straight from the water, with no pavement in front",
+        "cs": "Řada úzkých domů s ozdobnými štíty vyrůstá přímo z vody, bez chodníku před nimi"
       },
       "question": {
         "en": "Which Amsterdam waterfront is in the scene?",
@@ -139,8 +139,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/AMS03.webp",
       "sceneAlt": {
-        "en": "A broad stone frontage has a figure bearing a globe above its pediment",
-        "cs": "Figuru s koulí na ramenou nese štít rozsáhlého kamenného průčelí"
+        "en": "Above the pediment of a broad stone frontage, a figure holds a large globe over its head",
+        "cs": "Nad štítem rozsáhlého kamenného průčelí stojí postava, která nad hlavou drží velkou kouli"
       },
       "question": {
         "en": "Which Amsterdam landmark has a globe-bearing statue above its rear façade?",
@@ -178,8 +178,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Behind the palace on Nieuwezijds Voorburgwal, you can see Atlas holding a large globe over the palace’s west pediment from Nieuwezijds Voorburgwal.",
-        "cs": "Za palácem na Nieuwezijds Voorburgwal je dobře vidět Atlas nese velký glóbus na západním tympanonu paláce při pohledu z Nieuwezijds Voorburgwal."
+        "en": "Behind the palace on Nieuwezijds Voorburgwal, you can see Atlas holding a large globe above the west pediment.",
+        "cs": "Za palácem na Nieuwezijds Voorburgwal je dobře vidět Atlase, který nad západním štítem nese velký glóbus."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Royal_Palace_of_Amsterdam"
@@ -358,8 +358,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "On the Prinsengracht, the narrow front of the Anne Frank House stands next to the museum’s glass entrance.",
-        "cs": "Na Prinsengrachtu stojíš u domu Anne Frankové, jehož úzké průčelí je vedle proskleného vstupu do muzea."
+        "en": "On the Prinsengracht, the narrow old front of the Anne Frank House stands in the same row as the museum’s modern buildings.",
+        "cs": "Na Prinsengrachtu jsi u domu Anne Frankové; jeho úzké staré průčelí je v jedné řadě s moderními budovami muzea."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Anne_Frank_House"
@@ -560,8 +560,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/AMS10.webp",
       "sceneAlt": {
-        "en": "A pale front with a triangular pediment and a lyre on its roofline",
-        "cs": "Světlé průčelí s trojúhelným štítem a lyrou ve střešní siluetě"
+        "en": "A red-brick and pale stone front with a triangular pediment and a lyre on its roofline",
+        "cs": "Průčelí z červených cihel a světlého kamene s trojúhelným štítem a lyrou ve střešní siluetě"
       },
       "question": {
         "en": "Which concert hall above Museumplein has this classical front and a lyre on its roof?",
@@ -599,8 +599,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At the south end of Museumplein, you can see a pale concert hall with a triangular pediment and a lyre on its roofline.",
-        "cs": "Na jižním konci Museumplein je dobře vidět světlý koncertní sál s trojúhelným štítem a lyrou ve střešní siluetě."
+        "en": "At the south end of Museumplein, you can see a concert hall with a triangular pediment and a lyre on its roofline.",
+        "cs": "Na jižním konci Museumplein je dobře vidět koncertní sál s trojúhelným štítem a lyrou ve střešní siluetě."
       },
       "sourceUrls": [
         "https://www.concertgebouw.nl/ontdek/tip-loop-een-rondje-om-het-concertgebouw",
@@ -611,7 +611,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Konzervativní světle kamenné průčelí s trojúhelným štítem, lyrou na střeše a otevřený Museumplein. Divadlo Carré stojí na nábřeží, Muziekgebouw je moderní prosklený hranol a opera má jiné průčelí."
+      "distinguishingFeature": "Průčelí z červených cihel a světlého kamene s trojúhelným štítem, lyrou na střeše a otevřený Museumplein. Divadlo Carré stojí na nábřeží, Muziekgebouw je moderní prosklený hranol a opera má jiné průčelí."
     }
   ]
 }
