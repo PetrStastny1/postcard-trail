@@ -147,7 +147,8 @@ Fáze: `loading` (scéna se načítá, čas neběží; zbývající čas je limi
 ### Scénáře
 
 - Prázdné úložiště → výchozí nastavení, prázdný postup, prázdné denní výsledky, žádný aktivní průchod, žádné upozornění.
-- Poškozený JSON v postupu, validní nastavení → nastavení zachované, postup výchozí. Neznámý jazyk, hlasitost 1,5 a nebooleovské vibrace → tato pole výchozí, ostatní zachovaná.
+- Poškozený JSON v postupu, validní nastavení → nastavení zachované, postup výchozí. Neznámý jazyk, hlasitost 1,5, nebooleovská hudba a vibrace → tato pole výchozí, ostatní zachovaná.
+- Nastavení uložené před přidáním hudby (bez `musicEnabled`) → `musicEnabled: true`, ostatní pole zachovaná, bez migrace a se stejnou verzí schématu 1.
 - Postup s jedním městem s hvězdami 7 a jedním validním → validní město zachované. Denní výsledky s neplatným datem nebo počtem mimo 0–3 → zahozené jen tyto záznamy.
 - Nevalidní tvar aktivního průchodu → žádný aktivní průchod, odměny zůstanou.
 - Oddíl postupu s verzí 2 → nepoužit, po zápisu jiného oddílu i po dokončení města zůstane uložená hodnota beze změny, v relaci se čte dokončené město, upozornění jednou. Verze `0`, `"1"`, `1.5` → postup výchozí a přepsatelný, bez upozornění.
@@ -278,13 +279,14 @@ export type StorageKey = (typeof storageKeys)[keyof typeof storageKeys]
 export interface Settings {
   locale: Locale // ze src/content/types.ts
   soundEnabled: boolean
+  musicEnabled: boolean
   volume: number // 0–1
   vibrationEnabled: boolean
   reducedMotion: boolean
   untimed: boolean
   shownHintIds: string[]
 }
-export const defaultSettings: Settings // en, zvuk ano, 0.6, vibrace ano, bez animací ne, nečasovaný ne, []
+export const defaultSettings: Settings // en, zvuk ano, hudba ano, 0.6, vibrace ano, bez animací ne, nečasovaný ne, []
 export interface ActiveRun { ownerTabId: string; run: RunState }
 export type DecodedSection = { status: 'usable'; data: unknown } | { status: 'newer' } | { status: 'damaged' }
 export function encodeSection(data: unknown): string // {"version":1,"data":…}

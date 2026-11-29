@@ -161,6 +161,9 @@ for (const locale of ['en', 'cs'] as const) {
 
       await continueToSummary(page)
       await expect(page.locator('.summary-postcard')).toBeVisible()
+      // The texts are located on the page but read from a screenshot that jumps animations to their end, so the new
+      // postcard must have finished sliding in; on a busy machine it may still be moving when the summary shows.
+      await page.locator('.summary-postcard').evaluate((postcard) => Promise.all(postcard.getAnimations().map((animation) => animation.finished)))
       await measure(page, 'city summary')
 
       await page.evaluate((run) => localStorage.setItem('postcard-trail:active-run', JSON.stringify({ version: 1, data: { ownerTabId: 'closed-tab', run } })), dailyRunBeforeLastNext('2026-12-05', 2))

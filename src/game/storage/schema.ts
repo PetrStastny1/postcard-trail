@@ -23,6 +23,7 @@ export type StorageKey = (typeof storageKeys)[keyof typeof storageKeys]
 export interface Settings {
   locale: Locale
   soundEnabled: boolean
+  musicEnabled: boolean
   /** 0–1 */
   volume: number
   vibrationEnabled: boolean
@@ -35,6 +36,7 @@ export interface Settings {
 export const defaultSettings: Settings = {
   locale: 'en',
   soundEnabled: true,
+  musicEnabled: true,
   volume: 0.6,
   vibrationEnabled: true,
   reducedMotion: false,
@@ -75,10 +77,11 @@ export function decodeSection(stored: string | null): DecodedSection {
 /** Each field falls back to its default on its own, so one bad field keeps the others. */
 export function parseSettings(data: unknown): Settings {
   const fields = isRecord(data) ? data : {}
-  const { locale, soundEnabled, volume, vibrationEnabled, reducedMotion, untimed, shownHintIds } = fields
+  const { locale, soundEnabled, musicEnabled, volume, vibrationEnabled, reducedMotion, untimed, shownHintIds } = fields
   return {
     locale: locale === 'en' || locale === 'cs' ? locale : defaultSettings.locale,
     soundEnabled: typeof soundEnabled === 'boolean' ? soundEnabled : defaultSettings.soundEnabled,
+    musicEnabled: typeof musicEnabled === 'boolean' ? musicEnabled : defaultSettings.musicEnabled,
     volume: typeof volume === 'number' && volume >= 0 && volume <= 1 ? volume : defaultSettings.volume,
     vibrationEnabled: typeof vibrationEnabled === 'boolean' ? vibrationEnabled : defaultSettings.vibrationEnabled,
     reducedMotion: typeof reducedMotion === 'boolean' ? reducedMotion : defaultSettings.reducedMotion,

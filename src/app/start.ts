@@ -41,7 +41,7 @@ async function launch({ createAdapter, createTabId, createFeedback, showTitle }:
   const tabId = createTabId()
   const storage = new GameStorage(adapter.store, tabId)
   const settings = storage.loadSettings()
-  const feedback = createFeedback({ sound: settings.soundEnabled, vibration: settings.vibrationEnabled })
+  const feedback = createFeedback({ sound: settings.soundEnabled, music: settings.musicEnabled, vibration: settings.vibrationEnabled })
   feedback.setPortalMuted(adapter.portalAudioMuted())
   adapter.onPortalAudioMutedChange((muted) => feedback.setPortalMuted(muted))
   const session: GameSession = { adapter, storage, tabId, feedback, settings }

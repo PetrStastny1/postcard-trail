@@ -13,10 +13,12 @@ export interface SettingsOptions {
   onHome(): void
 }
 
-type SwitchSetting = 'soundEnabled' | 'vibrationEnabled' | 'reducedMotion' | 'untimed'
+type SwitchSetting = 'soundEnabled' | 'musicEnabled' | 'vibrationEnabled' | 'reducedMotion' | 'untimed'
 
-const switches: { setting: SwitchSetting; label: MessageKey; note?: MessageKey }[] = [
-  { setting: 'soundEnabled', label: 'settings.sound' },
+// Sound and music form the audio pair, which short landscape screens set side by side.
+const switches: { setting: SwitchSetting; label: MessageKey; note?: MessageKey; audio?: true }[] = [
+  { setting: 'soundEnabled', label: 'settings.sound', audio: true },
+  { setting: 'musicEnabled', label: 'settings.music', audio: true },
   { setting: 'vibrationEnabled', label: 'settings.vibration' },
   { setting: 'reducedMotion', label: 'settings.reducedMotion' },
   { setting: 'untimed', label: 'settings.untimed', note: 'settings.untimedNote' },
@@ -47,7 +49,7 @@ export function settingsWindow({ settings, onChange, onClose, onHome }: Settings
     element('div', { class: 'setting-choices' }, ...languageButtons),
   )
 
-  const switchRows = switches.map(({ setting, label, note }) => {
+  const switchRows = switches.map(({ setting, label, note, audio }) => {
     const noteId = note && `settings-${setting}-note`
     const toggle = element(
       'button',
@@ -56,7 +58,7 @@ export function settingsWindow({ settings, onChange, onClose, onHome }: Settings
       element('span', { class: 'switch-track', 'aria-hidden': 'true' }, element('span', { class: 'switch-thumb' })),
     )
     toggle.addEventListener('click', () => onChange({ [setting]: !settings[setting] }))
-    return element('li', {}, toggle, ...(note && noteId ? [element('p', { id: noteId, class: 'setting-note' }, t(note))] : []))
+    return element('li', { class: audio ? 'setting-audio' : undefined }, toggle, ...(note && noteId ? [element('p', { id: noteId, class: 'setting-note' }, t(note))] : []))
   })
 
   const body = element('div', { class: 'window-body' }, element('div', { class: 'settings' }, language, element('ul', { class: 'setting-list' }, ...switchRows)))

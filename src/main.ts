@@ -1,7 +1,7 @@
 import { mountApp } from './app/app.ts'
 import { startGame } from './app/start.ts'
 import { catalog } from './content/catalog.ts'
-import { createFeedback } from './game/feedback/index.ts'
+import { createFeedback, type MusicTrack } from './game/feedback/index.ts'
 import type { AnalyticsEvent } from './platform/types.ts'
 import { createPlatform } from './platform/index.ts'
 
@@ -10,6 +10,12 @@ declare global {
     /** Development builds only: lets Playwright read the tracked events. */
     __postcardTrail?: { recordedEvents(): readonly AnalyticsEvent[] }
   }
+}
+
+// Only the approved v2 loops of public/music/; see README.md for their source and licence.
+const musicUrls: Record<MusicTrack, string> = {
+  menu: `${import.meta.env.BASE_URL}music/menu-loop-v2.mp3`,
+  game: `${import.meta.env.BASE_URL}music/window-seat-loop-v2.mp3`,
 }
 
 // A rejected start stays unhandled on purpose: the player sees the error state, the console and portals get the error.
@@ -21,7 +27,7 @@ void startGame({
     return adapter
   },
   createTabId: () => crypto.randomUUID(),
-  createFeedback,
+  createFeedback: (settings) => createFeedback(settings, musicUrls),
   showTitle: (session) => {
     const root = document.querySelector<HTMLElement>('#app')
     if (!root) throw new Error('The page has no #app element.')
