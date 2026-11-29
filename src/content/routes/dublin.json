@@ -118,8 +118,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In the middle of Grafton Street, you can see people walking across the full width between shopfronts on a central pedestrian street.",
-        "cs": "Uprostřed Grafton Street je dobře vidět chodci mezi výlohami po celé šířce centrální pěší ulice."
+        "en": "In the middle of Grafton Street, shoppers fill the whole width of the pedestrian street, with a guitar busker and a flower stall along the way.",
+        "cs": "Uprostřed Grafton Street vidíš chodce po celé šířce pěší ulice mezi výlohami, pouličního muzikanta s kytarou a stánek s květinami."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Grafton_Street"
@@ -313,8 +313,8 @@
     {
       "id": "DUB06",
       "place": {
-        "en": "Outside the museum entrance on Kildare Street",
-        "cs": "Před vchodem do muzea na Kildare Street"
+        "en": "At the threshold of the museum rotunda on Kildare Street",
+        "cs": "Na prahu rotundy muzea na Kildare Street"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/DUB06.webp",
@@ -358,8 +358,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Outside the museum entrance on Kildare Street, you can see a view from the threshold into a circular hall with a dome and arches.",
-        "cs": "Před vchodem do muzea na Kildare Street je dobře vidět pohled z prahu rotundy do kruhového sálu s kupolí a oblouky."
+        "en": "At the National Museum of Ireland on Kildare Street, you stand at the threshold of the round hall with its dome and gallery.",
+        "cs": "V Irském národním muzeu na Kildare Street stojíš na prahu kruhové haly s kupolí a galerií."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/National_Museum_of_Ireland_%E2%80%93_Archaeology"
@@ -499,8 +499,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/DUB09.webp",
       "sceneAlt": {
-        "en": "Separate posts supporting umbrella-like roofs over a Temple Bar square",
-        "cs": "Samostatné sloupy se střechami ve tvaru rozevřených deštníků nad náměstím v Temple Bar"
+        "en": "Four tall metal posts with fabric roofs like open umbrellas over a small paved square between brick buildings",
+        "cs": "Čtyři vysoké kovové sloupy s textilními střechami jako rozevřené deštníky nad malým dlážděným náměstím mezi cihlovými domy"
       },
       "question": {
         "en": "Which Dublin square can you see?",

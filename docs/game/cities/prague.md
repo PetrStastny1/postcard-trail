@@ -2,7 +2,7 @@
 
 **Trasa** — Prašná brána → Staroměstské náměstí → Karlův most → Kampa → Valdštejnská zahrada → Hrad.
 **Pohlednice** — scéna P04.
-**Ověřeno** — 26. 11. 2026. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací a ze Scény P01, P08 a P09 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## P01 · Lehká
 
@@ -19,11 +19,11 @@
 
 - **Místo CS / EN** — Z podloubí na protější straně náměstí / From an arcade across the square.
 - **Scéna** — Pohled z úrovně dlažby mezi pilíři podloubí přes prázdné dlážděné náměstí: dvě hlavní věže Týnského chrámu celé nad řadou barevných štítových domů s podloubím a slunečníky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dvě celé vysoké kostelní věže nad štíty domů za dlážděným náměstím, po stranách oblouky podloubí / Two tall church towers fully visible above house gables beyond a paved square, framed by arcade arches.
+- **Popis scény CS / EN** — Dvě vysoké kostelní věže v celé výšce nad štíty domů za dlážděným náměstím, po stranách oblouky podloubí / Two tall church towers fully visible above house gables beyond a paved square, framed by arcade arches.
 - **CS** — Které pražské náměstí poznáš podle dvou věží vyčnívajících za řadou domovních štítů? **Staroměstské náměstí** · Václavské náměstí · Malostranské náměstí · Náměstí Republiky.
 - **EN** — Which Prague square has these two church towers rising behind a row of house gables? **Old Town Square** · Wenceslas Square · Lesser Town Square · Republic Square.
-- **Po odpovědi CS** — Z podloubí přes Staroměstské náměstí jsou vidět dvě hlavní věže Týnského chrámu celé nad štíty domů.
-- **After answering EN** — From an arcade across Old Town Square, you can see the two main towers of the Church of Our Lady before Týn in full above the gables.
+- **Po odpovědi CS** — Z podloubí přes Staroměstské náměstí vidíš nad štíty domů obě hlavní věže Týnského chrámu v celé výšce.
+- **After answering EN** — From an arcade across Old Town Square, you can see both main towers of the Church of Our Lady before Týn rising in full above the gables.
 - **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Church_of_Our_Lady_before_T%C3%BDn>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_in_front_of_T%C3%BDn,_Prague,_June_2024.jpg>)
 
 ## P03 · Lehká
@@ -51,12 +51,12 @@
 ## P05 · Těžká
 
 - **Místo CS / EN** — Uprostřed mostu u sochy se svatozáří z hvězd / In the middle of the bridge by the statue with a halo of stars.
-- **Scéna** — Pohled po vydlážděné pěší palubě k východnímu konci mostu: vlevo v popředí bronzová socha světce se svatozáří z pěti hvězd na kamenném soklu, podél obou zábradlí řady soch na soklech, na konci mostu vysoká věž s průjezdem a vlevo za ní zelená kupole. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vydlážděná pěší paluba s řadami soch na kamenných soklech, v popředí socha se svatozáří z hvězd a na konci vysoká věž s průjezdem / A paved pedestrian deck with rows of statues on stone plinths, a statue with a halo of stars in front and a tall gate tower at the far end.
+- **Scéna** — Pohled po dlážděné pěší mostovce k východnímu konci mostu: vlevo v popředí bronzová socha světce se svatozáří z pěti hvězd na kamenném soklu, podél obou zábradlí řady soch na soklech, na konci mostu vysoká věž s průjezdem a vlevo za ní zelená kupole. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlážděná pěší mostovka s řadami soch na kamenných soklech, v popředí socha se svatozáří z hvězd, na konci vysoká věž s průjezdem / A paved pedestrian deck with rows of statues on stone plinths, a statue with a halo of stars in the foreground and a tall gate tower at the far end.
 - **CS** — Jak se jmenuje most v záběru? Mánesův most · Most Legií · **Karlův most** · Čechův most.
 - **EN** — What is the name of the bridge in view? Mánes Bridge · Legion Bridge · **Charles Bridge** · Čech Bridge.
 - **Po odpovědi CS** — Na Karlově mostě míjíš sochu svatého Jana Nepomuckého se svatozáří z hvězd a díváš se ke Starému Městu.
-- **After answering EN** — On Charles Bridge, you pass the statue of St John of Nepomuk with its halo of stars, looking towards Old Town.
+- **After answering EN** — On Charles Bridge, you pass the statue of St John of Nepomuk with its halo of stars, looking towards the Old Town.
 - **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:7_of_10_-_Charles_Bridge,_PRAGUE.jpg>)
 
 ## P06 · Těžká
@@ -96,7 +96,7 @@
 
 - **Místo CS / EN** — Na třetím nádvoří Pražského hradu / In the Third Courtyard of Prague Castle.
 - **Scéna** — Jižní hlavní věž, trojitý portál s mozaikou a opěrné oblouky skutečného jižního průčelí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vysoká věž, portál s třpytivou mozaikou a opěrné oblouky / A tall tower, a gateway with a glittering mosaic and flying buttresses.
+- **Popis scény CS / EN** — Vysoká věž, portál se zlatou mozaikou a opěrné oblouky / A tall tower, a gateway with a gold mosaic and flying buttresses.
 - **CS** — Kterou pražskou stavbu poznáš podle trojitého portálu se zlatou mozaikou a vysoké jižní věže? **Katedrála svatého Víta** · Bazilika svatého Jiří · Týnský chrám · Chrám sv. Mikuláše.
 - **EN** — Which Prague building has a triple entrance with a gold mosaic and a tall south tower? **St Vitus Cathedral** · St George’s Basilica · Church of Our Lady before Týn · St Nicholas Church.
 - **Po odpovědi CS** — Ze třetího nádvoří Pražského hradu vidíš jižní věž a Zlatou bránu katedrály svatého Víta.
@@ -115,4 +115,4 @@
 - **Po odpovědi CS** — Ve Zlaté uličce stojíš u nízkých barevných domků vestavěných těsně pod hradbu.
 - **After answering EN** — In Golden Lane, you are beside the tiny colourful houses built against the rampart.
 - **Stabilní** · [Prague City Tourism – Zlatá ulička](<https://prague.eu/cs/objevujte/prazsky-hrad-zlata-ulicka/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/Category:Zlat%C3%A1_uli%C4%8Dka_u_Daliborky>)
-- **Rozlišovací znak** — Barevné nízké domky stojí v řadě přímo pod obrannou zdí, s prostorem pro pěší užším než běžná ulice. Nový Svět, Nerudova a Jánský vršek nemají tuto řadu pod hradbou.
+- **Rozlišovací znak** — Barevné nízké domky stojí v řadě přímo pod obrannou zdí v úzké dlážděné uličce. Nový Svět, Nerudova a Jánský vršek nemají tuto řadu pod hradbou.

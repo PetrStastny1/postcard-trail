@@ -2,7 +2,7 @@
 
 **Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Torre de Belém → Rossio → Padrão dos Descobrimentos.
 **Pohlednice** — scéna LIS07.
-**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede; týž den upraveny záběry LIS08, LIS09 a LIS10 podle finálních ilustrací. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede; týž den upraveny záběry LIS07, LIS08, LIS09 a LIS10 podle finálních ilustrací a ze Scény LIS01 a LIS02 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LIS01 · Lehká
 
@@ -72,19 +72,19 @@
 
 ## LIS07 · Těžká
 
-- **Místo CS / EN** — Pod průjezdem u Rua Augusta / Under the arch at Rua Augusta.
+- **Místo CS / EN** — Před obloukem v Rua Augusta / In front of the arch on Rua Augusta.
 - **Scéna** — Monumentální oblouk s vysokými sloupy, hodinami na uliční straně a sochami nahoře. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Velký oblouk přes ulici a hodiny vysoko nad průchodem / A large arch spanning the street with a clock high above the passage.
 - **CS** — Kterou stavbu máš před sebou? Arco de Santo André · **Oblouk Rua Augusta** · Arco do Triunfo v Paříži · Vstup do hradu São Jorge.
 - **EN** — Which building is in front of you? Santo André Arch · **Rua Augusta Arch** · Arc de Triomphe in Paris · São Jorge Castle Gate.
-- **Po odpovědi CS** — Pod průjezdem u Rua Augusta je dobře vidět monumentální oblouk s vysokými sloupy, hodinami na uliční straně a sochami nahoře.
-- **After answering EN** — Under the arch at Rua Augusta, you can see a monumental arch with tall columns, a clock on the street side and figures on top.
+- **Po odpovědi CS** — Oblouk Rua Augusta má vysoké sloupy, hodiny nad průchodem a sousoší nahoře.
+- **After answering EN** — The Rua Augusta Arch has tall columns, a clock above the passage and a sculpture group on top.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Rua_Augusta_Arch>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Arco_Triunfal_da_Rua_Augusta_from_Rua_Augusta_55.jpg>)
 
 ## LIS08 · Těžká
 
 - **Místo CS / EN** — Na nábřeží Teja na západním okraji města / On the Tagus waterfront at the western edge of the city.
-- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu, od okraje dlážděného nábřeží: čtyřhranná kamenná věž s balkony, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, vlevo před ní nízká bašta s kopulovitými věžičkami, obě stavby stojí přímo ve vodě, bez lávky z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
+- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu, od okraje dlážděného nábřeží: čtyřhranná kamenná věž s balkony, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, vlevo vedle ní nízká bašta s kopulovitými věžičkami, obě stavby stojí přímo ve vodě, bez lávky z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě / A square stone tower with domed corner turrets and a low battlemented bastion standing in the water.
 - **CS** — Kterou lisabonskou dominantu máš před sebou? **Belémská věž** · Klášter Jeronymitů · Věž Vasco da Gama · Pevnost Bugio.
 - **EN** — Which Lisbon landmark is in front of you? **Belém Tower** · Jerónimos Monastery · Vasco da Gama Tower · Bugio Fort.
@@ -99,8 +99,8 @@
 - **Popis scény CS / EN** — Vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup / Black and white wave paving, two fountains and a high central column.
 - **CS** — Které lisabonské náměstí poznáš podle černobílé vlnovkové dlažby, dvou fontán a sloupu uprostřed? **Rossio** · Praça do Comércio · Praça da Figueira · Praça dos Restauradores.
 - **EN** — Which Lisbon square has black-and-white wave paving, two fountains and a tall central column? **Rossio** · Praça do Comércio · Praça da Figueira · Praça dos Restauradores.
-- **Po odpovědi CS** — Z jižního okraje Rossia je dobře vidět vlnovka v černobílé dlažbě, dvě fontány a vysoký středový sloup před Národním divadlem.
-- **After answering EN** — From the south edge of Rossio, you can see black and white wave paving, two fountains and a high central column in front of the National Theatre.
+- **Po odpovědi CS** — Z jižního okraje Rossia vidíš černobílou vlnovkovou dlažbu, dvě fontány a vysoký sloup před Národním divadlem královny Marie II.
+- **After answering EN** — From the south edge of Rossio, you can see black and white wave paving, two fountains and a tall column in front of the D. Maria II National Theatre.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Rossio>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Praça_de_D._Pedro_IV.jpg>)
 - **Rozlišovací znak** — Na zvlněné černobílé dlažbě jsou dvě fontány a mezi nimi štíhlý sloup. Náměstí u řeky má obchodní arkády do U, Figueira jezdeckou sochu a Restauradores obelisk.
 

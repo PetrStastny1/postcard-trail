@@ -81,7 +81,7 @@
       "sceneAsset": "scenes/P02.webp",
       "sceneAlt": {
         "en": "Two tall church towers fully visible above house gables beyond a paved square, framed by arcade arches",
-        "cs": "Dvě celé vysoké kostelní věže nad štíty domů za dlážděným náměstím, po stranách oblouky podloubí"
+        "cs": "Dvě vysoké kostelní věže v celé výšce nad štíty domů za dlážděným náměstím, po stranách oblouky podloubí"
       },
       "question": {
         "en": "Which Prague square has these two church towers rising behind a row of house gables?",
@@ -119,8 +119,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From an arcade across Old Town Square, you can see the two main towers of the Church of Our Lady before Týn in full above the gables.",
-        "cs": "Z podloubí přes Staroměstské náměstí jsou vidět dvě hlavní věže Týnského chrámu celé nad štíty domů."
+        "en": "From an arcade across Old Town Square, you can see both main towers of the Church of Our Lady before Týn rising in full above the gables.",
+        "cs": "Z podloubí přes Staroměstské náměstí vidíš nad štíty domů obě hlavní věže Týnského chrámu v celé výšce."
       },
       "sourceUrls": [
         "https://prague.eu/en/objevujte/church-of-our-lady-before-tyn-chram-matky-bozi-pred-tynem",
@@ -263,8 +263,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/P05.webp",
       "sceneAlt": {
-        "en": "A paved pedestrian deck with rows of statues on stone plinths, a statue with a halo of stars in front and a tall gate tower at the far end",
-        "cs": "Vydlážděná pěší paluba s řadami soch na kamenných soklech, v popředí socha se svatozáří z hvězd a na konci vysoká věž s průjezdem"
+        "en": "A paved pedestrian deck with rows of statues on stone plinths, a statue with a halo of stars in the foreground and a tall gate tower at the far end",
+        "cs": "Dlážděná pěší mostovka s řadami soch na kamenných soklech, v popředí socha se svatozáří z hvězd, na konci vysoká věž s průjezdem"
       },
       "question": {
         "en": "What is the name of the bridge in view?",
@@ -302,7 +302,7 @@
       ],
       "correctChoiceId": "c",
       "feedback": {
-        "en": "On Charles Bridge, you pass the statue of St John of Nepomuk with its halo of stars, looking towards Old Town.",
+        "en": "On Charles Bridge, you pass the statue of St John of Nepomuk with its halo of stars, looking towards the Old Town.",
         "cs": "Na Karlově mostě míjíš sochu svatého Jana Nepomuckého se svatozáří z hvězd a díváš se ke Starému Městu."
       },
       "sourceUrls": [
@@ -506,8 +506,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/P09.webp",
       "sceneAlt": {
-        "en": "A tall tower, a gateway with a glittering mosaic and flying buttresses",
-        "cs": "Vysoká věž, portál s třpytivou mozaikou a opěrné oblouky"
+        "en": "A tall tower, a gateway with a gold mosaic and flying buttresses",
+        "cs": "Vysoká věž, portál se zlatou mozaikou a opěrné oblouky"
       },
       "question": {
         "en": "Which Prague building has a triple entrance with a gold mosaic and a tall south tower?",
@@ -618,7 +618,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Barevné nízké domky stojí v řadě přímo pod obrannou zdí, s prostorem pro pěší užším než běžná ulice. Nový Svět, Nerudova a Jánský vršek nemají tuto řadu pod hradbou."
+      "distinguishingFeature": "Barevné nízké domky stojí v řadě přímo pod obrannou zdí v úzké dlážděné uličce. Nový Svět, Nerudova a Jánský vršek nemají tuto řadu pod hradbou."
     }
   ]
 }

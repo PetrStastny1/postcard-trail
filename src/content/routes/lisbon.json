@@ -376,8 +376,8 @@
     {
       "id": "LIS07",
       "place": {
-        "en": "Under the arch at Rua Augusta",
-        "cs": "Pod průjezdem u Rua Augusta"
+        "en": "In front of the arch on Rua Augusta",
+        "cs": "Před obloukem v Rua Augusta"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/LIS07.webp",
@@ -421,8 +421,8 @@
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "Under the arch at Rua Augusta, you can see a monumental arch with tall columns, a clock on the street side and figures on top.",
-        "cs": "Pod průjezdem u Rua Augusta je dobře vidět monumentální oblouk s vysokými sloupy, hodinami na uliční straně a sochami nahoře."
+        "en": "The Rua Augusta Arch has tall columns, a clock above the passage and a sculpture group on top.",
+        "cs": "Oblouk Rua Augusta má vysoké sloupy, hodiny nad průchodem a sousoší nahoře."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Rua_Augusta_Arch"
@@ -542,8 +542,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the south edge of Rossio, you can see black and white wave paving, two fountains and a high central column in front of the National Theatre.",
-        "cs": "Z jižního okraje Rossia je dobře vidět vlnovka v černobílé dlažbě, dvě fontány a vysoký středový sloup před Národním divadlem."
+        "en": "From the south edge of Rossio, you can see black and white wave paving, two fountains and a tall column in front of the D. Maria II National Theatre.",
+        "cs": "Z jižního okraje Rossia vidíš černobílou vlnovkovou dlažbu, dvě fontány a vysoký sloup před Národním divadlem královny Marie II."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Rossio"
