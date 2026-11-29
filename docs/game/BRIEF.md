@@ -152,7 +152,7 @@ V měřítku 1280 px má silueta popředí 4–6 px, architektonické dělení 2
 - kvalita po scénách: nejnižší celé q v rozsahu 50–100, při kterém má výsledný soubor S2 ≥ 80,0; hledá se půlením a ověřuje se výsledné q i q − 1, protože křivka nemusí být monotónní;
 - limit finální scény 1 000 000 B. Scéna, která S2 ≥ 80 do 1 MB nesplní, zůstává zástupná; kvalita ani práh se nesnižují.
 
-Zástupné scény (seznam `public/scenes/placeholders.json`) kreslí generátor `npm run content:placeholders` s limitem 150 000 B a jen pod nimi se ukazuje popis scény. Validátor (`npm run validate:content`) hlídá u každé scény WebP 1280 × 1280 a limit podle druhu. První dodávka (29. 11. 2026): 170 scén 17 měst, q 78–89 (medián 83), 236 470–576 558 B na scénu (největší HEL05), celkem 64 820 722 B; Stockholm, Vídeň a Varšava zatím zástupné. WebP je ověřené v Chromiu (Playwright), Safari a iOS jen podporou formátu (WebP od Safari 14 a iOS 14), ne během na zařízení.
+Zástupné scény (seznam `public/scenes/placeholders.json`) kreslí generátor `npm run content:placeholders` s limitem 150 000 B a jen pod nimi se ukazuje popis scény. Validátor (`npm run validate:content`) hlídá u každé scény WebP 1280 × 1280 a limit podle druhu. První dodávka (29. 11. 2026): 170 scén 17 měst, q 78–89 (medián 83), 236 470–576 558 B na scénu (největší HEL05), celkem 64 820 722 B. Stejným postupem STO03 (q 81, 273 310 B) a STO05 (q 87, 466 630 B) ze složky stockholm-nove. Ostatní scény Stockholmu, Vídeň a Varšava zatím zástupné. WebP je ověřené v Chromiu (Playwright), Safari a iOS jen podporou formátu (WebP od Safari 14 a iOS 14), ne během na zařízení.
 
 **Opakovatelný prompt pro generování**
 
