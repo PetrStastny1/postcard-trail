@@ -2,7 +2,7 @@
 
 **Trasa** — Norrmalm → most Norrbro → Královský palác → Skeppsbron → Gamla stan → Riddarholmen → Slussen → Södermalm.
 **Pohlednice** — scéna STO10.
-**Ověřeno** — 26. 11. 2026. Otázky STO03 a STO10 a ilustrace STO03 a STO05 upraveny a ověřeny 29. 11. 2026, STO10 čeká na novou ilustraci. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Otázky STO03 a STO10 a ilustrace STO03, STO05 a STO10 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## STO01 · Lehká
 
@@ -116,5 +116,5 @@
 - **EN** — Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
 - **Po odpovědi CS** — Monteliusvägen vede po skalách Södermalmu a z pěšiny je vidět na západ přes Riddarfjärden až k mostu Västerbron.
 - **After answering EN** — Monteliusvägen runs along Södermalm’s cliffs, with a view west across Riddarfjärden to the Västerbron bridge.
-- **Stabilní** · [Místní či oficiální zdroj](<https://www.visitstockholm.com/o/monteliusvagen/>), [fotografický podklad](<https://www.visitstockholm.com/o/monteliusvagen/>)
+- **Stabilní** · [Místní či oficiální zdroj](<https://www.visitstockholm.com/o/monteliusvagen/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Monteliusv%C3%A4gen_Stockholm_2025-06-05.jpg>)
 - **Rozlišovací znak** — Úzká pěšina s nízkým zábradlím na skalní stěně vysoko nad Riddarfjärdenem s výhledem na západ k obloukovému mostu Västerbron. Katarinahissen je výtah s lávkou, Fjällgatan je ulička nad Saltsjönem na východní straně Södermalmu a Skinnarviksberget je holá skála bez pěšiny.
