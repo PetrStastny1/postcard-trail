@@ -112,7 +112,7 @@
 - **Místo CS / EN** — Z vyhlídky Monteliusvägen / From the Monteliusvägen overlook.
 - **Scéna** — Úzká pěšina se zábradlím podél skalní stěny vysoko nad vodou, za vodou vpravo cihlová radnice s vysokou věží, vlevo most a vzdálený břeh. Nezabírat výtah ani ulici.
 - **Popis scény CS / EN** — Úzká pěšina se zábradlím podél skalní stěny vysoko nad vodou, vpravo za vodou cihlová budova s vysokou věží / A narrow railed path along a rock face high above the water, with a brick hall and tall tower across the water on the right.
-- **CS** — Která stockholmská vyhlídka vede po úzké pěšině vysoko ve skalách Södermalmu nad Riddarfjärdenem? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
+- **CS** — Kterou stockholmskou vyhlídkou vede úzká pěšina vysoko ve skalách Södermalmu nad Riddarfjärdenem? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
 - **EN** — Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
 - **Po odpovědi CS** — Monteliusvägen vede po skalách Södermalmu a z pěšiny vidíš přes Riddarfjärden až ke Stockholmské radnici.
 - **After answering EN** — Monteliusvägen runs along Södermalm’s cliffs, with a view across Riddarfjärden to Stockholm City Hall.
