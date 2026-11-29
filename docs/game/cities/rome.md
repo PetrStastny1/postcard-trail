@@ -94,15 +94,15 @@
 
 ## ROM09 · Expert
 
-- **Místo CS / EN** — Z říčního chodníku pod mostem u hradu / From the riverside walk below the castle bridge.
-- **Scéna** — Kamenné oblouky pod řadou andělů zábradlí a kruhová pevnost na konci. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Kamenné oblouky pod řadou okřídlených soch zábradlí a kruhová pevnost na konci / Stone arches below a row of winged statues, with a round fortress at the end.
+- **Místo CS / EN** — Na pěší mostovce mezi sochami / On the pedestrian deck between the statues.
+- **Scéna** — Pohled po dlážděné mostovce k městu mezi dvěma řadami okřídlených soch s nástroji umučení na zábradlí, na konci dvě sochy světců a okrová zástavba. Obě řady soch držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlážděná mostovka mezi dvěma řadami okřídlených soch na zábradlí, na konci okrové domy / A paved deck between two rows of winged statues on the parapets, with ochre houses at the end.
 - **CS** — Jak se jmenuje most v záběru? **Andělský most** · Ponte Sisto · Ponte Milvio · Ponte Fabricio.
 - **EN** — What is the bridge in view called? **Ponte Sant’Angelo** · Ponte Sisto · Ponte Milvio · Ponte Fabricio.
-- **Po odpovědi CS** — Z říčního chodníku pod mostem u hradu je dobře vidět kamenné oblouky pod řadou andělů zábradlí a kruhová pevnost na konci.
-- **After answering EN** — From the riverside walk below the castle bridge, you can see stone arches below a row of angels, with a round fortress at the end.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Sant'Angelo_bridge,_dusk,_Rome,_Italy.jpg>)
-- **Rozlišovací znak** — Sochy andělů vedou přímo k válcové pevnosti. Ostatní mosty nemají tuto řadu soch a pevnost v ose.
+- **Po odpovědi CS** — Na Andělském mostě lemují obě zábradlí sochy andělů s nástroji umučení a na konci k městu stojí svatý Petr a svatý Pavel.
+- **After answering EN** — On Ponte Sant’Angelo, angels holding symbols of the Passion line both parapets, and Saints Peter and Paul stand at the city end.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Ponte_Sant%27Angelo,_alla_fine_del_lockdown.jpg>)
+- **Rozlišovací znak** — Dvě řady okřídlených soch s nástroji umučení podél obou zábradlí. Ponte Sisto, Ponte Milvio ani Ponte Fabricio takovou řadu soch nemají.
 
 
 ## ROM10 · Expert
