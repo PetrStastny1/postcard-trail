@@ -912,19 +912,20 @@ test('M1 the other track is only kept compressed: it is not decoded until it pla
   assert.deepEqual(playingUrls(context), [MENU_URL])
 })
 
-test('M1 a change of track aborts the download of a track that no longer plays and fetches the current one', async () => {
+test('M1 a change of track fetches the current one at once beside the download of the other, which goes on', async () => {
   const feedback = createFeedback(allOn, musicUrls)
   feedback.setMusicTrack('menu')
   feedback.unlock()
   await elapse()
   const context = onlyContext()
   feedback.setMusicTrack('game')
-  assert.equal(fetchCalls[0]?.aborted, true, 'the menu download is aborted')
+  assert.equal(fetchCalls[0]?.aborted, false, 'the menu download is not aborted')
   assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
-  await answerFetch()
+  fetchCalls[1]?.succeed()
+  await elapse()
   assert.deepEqual(playingUrls(context), [GAME_URL], 'the game track plays without waiting for the menu')
-  assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL, MENU_URL], 'the menu is fetched again afterwards, compressed')
   await answerFetch()
+  assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL], 'the menu is not fetched again')
   assert.deepEqual(decodedUrls(context), [GAME_URL])
 })
 
@@ -1183,7 +1184,7 @@ test('M4 music off fades the track out and lets its decoded audio go; on decodes
   assert.equal(await liveDecodedBuffers(context), 1)
 })
 
-test('M4 music saved off downloads nothing until it is switched on, and switching it off aborts a download', async () => {
+test('M4 music saved off downloads nothing until it is switched on, and switching it off lets a download finish once', async () => {
   const feedback = createFeedback({ sound: true, music: false, vibration: true }, musicUrls)
   feedback.setMusicTrack('menu')
   feedback.unlock()
@@ -1197,10 +1198,14 @@ test('M4 music saved off downloads nothing until it is switched on, and switchin
   assert.deepEqual(requestedUrls(), [MENU_URL])
   assert.equal(context.musicLevel().gain.lastValue(), 0.25)
   feedback.setMusicEnabled(false)
-  assert.equal(fetchCalls[0]?.aborted, true)
-  feedback.setMusicEnabled(true)
+  assert.equal(fetchCalls[0]?.aborted, false)
   await answerFetch()
+  assert.deepEqual(playingUrls(context), [], 'a track downloaded with music off does not play')
+  assert.deepEqual(requestedUrls(), [MENU_URL], 'music off starts no further download')
+  feedback.setMusicEnabled(true)
+  await elapse()
   assert.deepEqual(playingUrls(context), [MENU_URL])
+  assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL], 'the kept menu is not fetched again')
 })
 
 test('M5 an ad silences the music and restore brings it back', async () => {
