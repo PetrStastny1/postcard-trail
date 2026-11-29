@@ -79,8 +79,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/ROM02.webp",
       "sceneAlt": {
-        "en": "Three openings of different sizes with round reliefs above them and part of an oval amphitheatre behind",
-        "cs": "Tři průchody různé velikosti, kruhové reliéfy a za nimi část oválného amfiteátru"
+        "en": "Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind",
+        "cs": "Tři průchody různé velikosti, kruhové reliéfy nad bočními průchody a v pozadí zelený kopec s piniemi"
       },
       "question": {
         "en": "Which Roman arch can you see?",
@@ -125,7 +125,7 @@
         "https://www.turismoroma.it/en/node/1025"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg"
+        "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_and_Palatine_Hill_(32467143678).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -493,14 +493,14 @@
     {
       "id": "ROM09",
       "place": {
-        "en": "From the riverside walk below the castle bridge",
-        "cs": "Z říčního chodníku pod mostem u hradu"
+        "en": "On the pedestrian deck between the statues",
+        "cs": "Na pěší mostovce mezi sochami"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/ROM09.webp",
       "sceneAlt": {
-        "en": "Stone arches below a row of angels, with a round fortress at the end",
-        "cs": "Kamenné oblouky pod řadou andělů zábradlí a kruhová pevnost na konci"
+        "en": "A paved deck between two rows of winged statues on the parapets, with ochre houses at the end",
+        "cs": "Dlážděná mostovka mezi dvěma řadami okřídlených soch na zábradlí, na konci okrové domy"
       },
       "question": {
         "en": "What is the bridge in view called?",
@@ -538,18 +538,18 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the riverside walk below the castle bridge, you can see stone arches below a row of angels, with a round fortress at the end.",
-        "cs": "Z říčního chodníku pod mostem u hradu je dobře vidět kamenné oblouky pod řadou andělů zábradlí a kruhová pevnost na konci."
+        "en": "On Ponte Sant’Angelo, angels holding symbols of the Passion line both parapets, and Saints Peter and Paul stand at the city end.",
+        "cs": "Na Andělském mostě lemují obě zábradlí sochy andělů s nástroji umučení a na konci k městu stojí svatý Petr a svatý Pavel."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Sant'Angelo_bridge,_dusk,_Rome,_Italy.jpg"
+        "https://commons.wikimedia.org/wiki/File:Ponte_Sant%27Angelo,_alla_fine_del_lockdown.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Sochy andělů vedou přímo k válcové pevnosti. Ostatní mosty nemají tuto řadu soch a pevnost v ose."
+      "distinguishingFeature": "Dvě řady okřídlených soch s nástroji umučení podél obou zábradlí. Ponte Sisto, Ponte Milvio ani Ponte Fabricio takovou řadu soch nemají."
     },
     {
       "id": "ROM10",
@@ -560,12 +560,12 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/ROM10.webp",
       "sceneAlt": {
-        "en": "A low cylindrical fortress with an upper block and an angel on top",
-        "cs": "Nízká válcová pevnost s nástavbou a andělem na vrcholu"
+        "en": "A low cylindrical fortress with an upper block and a winged statue on top",
+        "cs": "Nízká válcová pevnost s nástavbou a okřídlenou sochou na vrcholu"
       },
       "question": {
-        "en": "Which Roman landmark can you see across the bridge?",
-        "cs": "Kterou římskou dominantu vidíš naproti mostu?"
+        "en": "Which Roman landmark can you see across the Tiber?",
+        "cs": "Kterou římskou dominantu vidíš na protějším břehu Tibery?"
       },
       "choices": [
         {
@@ -585,15 +585,15 @@
         {
           "id": "c",
           "label": {
-            "en": "Palazzo Venezia",
-            "cs": "Palazzo Venezia"
+            "en": "Palazzo di Giustizia",
+            "cs": "Justiční palác"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Capitoline Museums",
-            "cs": "Kapitolská muzea"
+            "en": "Theatre of Marcellus",
+            "cs": "Marcellovo divadlo"
           }
         }
       ],
@@ -603,14 +603,17 @@
         "cs": "Z druhého břehu Tibery je dobře vidět nízká válcová pevnost s nástavbou a andělem na vrcholu."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Castel_Sant%27Angelo"
+        "https://en.wikipedia.org/wiki/Castel_Sant%27Angelo",
+        "https://it.wikipedia.org/wiki/Palazzo_di_Giustizia_(Roma)",
+        "https://it.wikipedia.org/wiki/Teatro_di_Marcello",
+        "https://en.wikipedia.org/wiki/Palazzo_Farnese"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Nízký kamenný válec a anděl na vrcholu se liší od obdélnými palácovými průčelími."
+      "distinguishingFeature": "Nízký kamenný válec s nástavbou a okřídlenou sochou na vrcholu. Palazzo Farnese a Justiční palác mají obdélná palácová průčelí, Marcellovo divadlo je nízký půlkruh antických arkád bez nástavby a sochy."
     }
   ]
 }
