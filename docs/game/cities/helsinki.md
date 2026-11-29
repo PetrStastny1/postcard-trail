@@ -39,8 +39,8 @@
 
 ## HEL04 · Lehká
 
-- **Místo CS / EN** — Nad přístavem u nástupu na Katajanokku / Above the harbour by the approach to Katajanokka.
-- **Scéna** — Šikmý pohled k nábřeží ze směru Katajanokky. Řady stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody, v popředí kavárenský stolek s proutěnými židlemi.
+- **Místo CS / EN** — Na nábřeží s výhledem ke Katajanokce / On the quay looking towards Katajanokka.
+- **Scéna** — Z dlážděného nábřeží šikmý pohled podél mola směrem ke Katajanokce. Řady stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody. V popředí kavárenský stolek s proutěnými židlemi.
 - **Popis scény CS / EN** — Dlážděné prostranství se stánky a moly hned u moře / A paved space beside the sea, lined with stalls and ferry quays.
 - **CS** — Které helsinské náměstí máš před sebou? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
 - **EN** — Which Helsinki square is in front of you? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.

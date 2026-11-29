@@ -53,11 +53,11 @@
 
 - **Místo CS / EN** — Po nábřeží pod zelenými valy / Along the waterfront below the green ramparts.
 - **Scéna** — Z dlážděného nábřeží s pacholaty dlouhá kamenná hradba nad vodou, nad ní cihlové a kamenné budovy se zelenými špičatými věžemi. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dlouhá kamenná hradba nad vodou, nad ní cihlové a kamenné budovy se zelenými špičatými věžemi / A long stone rampart above the water, with brick and stone buildings with green spires above it.
+- **Popis scény CS / EN** — Dlouhá kamenná hradba nad vodou, na ní cihlové a kamenné budovy se zelenými špičatými věžemi / A long stone rampart above the water, topped by brick and stone buildings with green spires.
 - **CS** — Kterou stavbu máš před sebou? Oscarshall · Královský palác · **Pevnost Akershus** · Pevnost Oscarsborg.
 - **EN** — Which building is in front of you? Oscarshall · Royal Palace · **Akershus Fortress** · Oscarsborg Fortress.
-- **Po odpovědi CS** — Po nábřeží pod zelenými valy je dobře vidět dlouhý obranný val se stavbami hradu nad přístavem.
-- **After answering EN** — Along the waterfront below the green ramparts, you can see a long defensive embankment with castle buildings overlooking the harbour.
+- **Po odpovědi CS** — Po nábřeží pod zelenými valy je dobře vidět dlouhá kamenná hradba pevnosti Akershus nad vodou a na ní hradní budovy se zelenými věžemi.
+- **After answering EN** — Along the waterfront below the green ramparts, you can see the long stone wall of Akershus Fortress above the water, topped by castle buildings with green spires.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Akershus_Fortress>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:14-09-02-oslo-RalfR-370.jpg>)
 
 ## OSL06 · Těžká

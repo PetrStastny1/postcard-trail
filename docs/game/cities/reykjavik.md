@@ -19,7 +19,7 @@
 
 - **Místo CS / EN** — U pomníku před Hallgrímskirkjou / By the monument outside Hallgrímskirkja.
 - **Scéna** — Detail sochy zespodu proti modré obloze: bronzová postava bez přilby s dlouhými vlasy, v plášti a kroužkové zbroji, v jedné ruce sekera, druhá ruka na jílci meče, pod ní horní část vysokého žulového podstavce. Kostel ani jméno na soklu nejsou v záběru.
-- **Popis scény CS / EN** — Bronzová postava s dlouhými vlasy v plášti a kroužkové zbroji, se sekerou a s rukou na jílci meče, na vysokém podstavci proti modré obloze / A long-haired bronze figure in a cloak and mail shirt, holding an axe with a hand on the sword hilt, on a tall plinth against a blue sky.
+- **Popis scény CS / EN** — Bronzová postava s dlouhými vlasy, v plášti a kroužkové zbroji, v jedné ruce sekera, druhou rukou na jílci meče, na vysokém podstavci proti modré obloze / A long-haired bronze figure in a cloak and mail shirt, an axe in one hand and the other on a sword hilt, on a tall plinth against a blue sky.
 - **CS** — Koho představuje tato reykjavická socha? Ingólfur Arnarson · Jón Sigurðsson · **Leif Eriksson** · Snorri Sturluson.
 - **EN** — Who does this Reykjavík statue depict? Ingólfur Arnarson · Jón Sigurðsson · **Leif Erikson** · Snorri Sturluson.
 - **Po odpovědi CS** — Před Hallgrímskirkjou stojí na podstavci socha mořeplavce Leifa Erikssona.
@@ -44,7 +44,7 @@
 - **Popis scény CS / EN** — Labutě a kachny na klidné vodě, husy na travnatém břehu a za vodou bílý kostel se zelenou věží mezi barevnými domy / Swans and ducks on calm water, geese on a grassy bank and a white church with a green spire among colourful houses across the water.
 - **CS** — Jak se jmenuje malé jezero v centru Reykjavíku s labutěmi, kachnami a husami? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
 - **EN** — What is the small lake in the centre of Reykjavík with swans, ducks and geese called? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
-- **Po odpovědi CS** — Na Tjörnin plavou labutě a kachny a za vodou stojí bílý kostel Fríkirkjan se zelenou věží.
+- **Po odpovědi CS** — Na jezírku Tjörnin plavou labutě a kachny a za vodou stojí bílý kostel Fríkirkjan se zelenou věží.
 - **After answering EN** — Swans and ducks swim on Tjörnin, with the white Fríkirkjan church and its green spire across the water.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tj%C3%B6rnin>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fr%C3%ADkirkjan_and_Tj%C3%B6rnin_lake.jpg>)
 
