@@ -2,7 +2,7 @@
 
 **Trasa** — Braniborská brána → Reichstag → Unter den Linden → Muzejní ostrov → Alexanderplatz → Marienkirche.
 **Pohlednice** — scéna BER01.
-**Ověřeno** — 26. 11. 2026. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u BER08 odstraněn únik odpovědi z polí Scéna a Popis scény. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## BER01 · Lehká
 
@@ -51,8 +51,8 @@
 ## BER05 · Těžká
 
 - **Místo CS / EN** — Před Státní operou na Bebelplatz / Outside the State Opera on Bebelplatz.
-- **Scéna** — Pohled přes dlážděné náměstí na jemně růžové a bílé průčelí se sloupovým portikem, sochami ve výklencích a v trojúhelném štítu, dvojím venkovním schodištěm a bílou vlajkou nad střechou, vpravo v dálce dlouhá osvětlená budova. Portik držet čitelný v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Jemně růžové a bílé průčelí se sloupovým portikem, sochami ve výklencích a dvojím schodištěm / A pale pink and white façade with a columned portico, statues in niches and twin outside stairs.
+- **Scéna** — Pohled přes dlážděné náměstí na jemně růžové a bílé průčelí se sloupovým portikem, sochami ve výklencích, reliéfem v trojúhelném štítu, dvojím venkovním schodištěm a bílou vlajkou nad střechou, vpravo v dálce dlouhá osvětlená budova. Portik držet čitelný v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Jemně růžové a bílé průčelí se sloupovým portikem, sochami ve výklencích a dvojím schodištěm / A pale pink and white façade with a columned portico, statues in niches and twin outdoor staircases.
 - **CS** — Kterou stavbu máš před sebou? **Státní opera Unter den Linden** · Konzerthaus Berlin · Německá opera · Komická opera.
 - **EN** — Which building is in front of you? **Berlin State Opera** · Konzerthaus Berlin · Deutsche Oper · Komische Oper.
 - **Po odpovědi CS** — Státní opera Unter den Linden má jemně růžové průčelí se sloupovým portikem a sochami ve výklencích.
@@ -61,23 +61,23 @@
 
 ## BER06 · Těžká
 
-- **Místo CS / EN** — Na nábřeží u špice Muzejního ostrova / On the riverside walk by the tip of Museum Island.
+- **Místo CS / EN** — Na nábřeží u špičky Muzejního ostrova / On the riverside walk by the tip of Museum Island.
 - **Scéna** — Pohled z nábřeží se stromy a zábradlím po rameni řeky ke kamennému obloukovému mostu a k zaoblenému nárožnímu průčelí muzea s tmavou kupolí a sochami na balustrádě, na řece bílá vyhlídková loď. Řeku, most a kupoli držet čitelné v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Rameno řeky s vyhlídkovou lodí, kamenný most a zaoblená budova s tmavou kupolí na špici ostrova / A river channel with a tour boat, a stone bridge and a rounded building with a dark dome at the tip of an island.
+- **Popis scény CS / EN** — Rameno řeky s vyhlídkovou lodí, kamenný obloukový most a zaoblená budova s tmavou kupolí a sochami na balustrádě / A river channel with a tour boat, a stone arch bridge and a rounded building with a dark dome and statues along its balustrade.
 - **CS** — Kterou řeku máš před sebou? Havola · **Spréva** · Labe · Odra.
 - **EN** — Which river is in front of you? Havel · **Spree** · Elbe · Oder.
-- **Po odpovědi CS** — Na špici Muzejního ostrova teče Spréva kolem Bodeho muzea a pod mostem Monbijou.
+- **Po odpovědi CS** — Na špičce Muzejního ostrova teče Spréva kolem Bodeho muzea a pod mostem Monbijou.
 - **After answering EN** — At the tip of Museum Island, the Spree flows past the Bode Museum and under the Monbijou Bridge.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Museum_Island>), [Bodeho muzeum](<https://en.wikipedia.org/wiki/Bode_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:2018-08-04_DE_Berlin-Mitte,_Spree,_Bode-Museum,_Monbijoubr%C3%BCcke,_Berliner_Fernsehturm_(49555802977).jpg>)
 
 ## BER07 · Těžká
 
 - **Místo CS / EN** — Na Lustgartenu / In the Lustgarten.
-- **Scéna** — Velká zelená kupole s menšími kupolemi před rozlehlým trávníkem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Velká zelená kupole s menšími kupolemi před rozlehlým trávníkem / A large green dome with smaller domes beyond a wide lawn.
+- **Scéna** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem / A large green dome with smaller domes beyond a wide lawn.
 - **CS** — Který chrám vidíš? Kostel Panny Marie · Katedrála sv. Hedviky · **Berlínský dóm** · Francouzský dóm.
 - **EN** — Which church can you see? St Mary’s Church · St Hedwig’s Cathedral · **Berlin Cathedral** · French Cathedral.
-- **Po odpovědi CS** — Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi před rozlehlým trávníkem.
+- **Po odpovědi CS** — Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem.
 - **After answering EN** — In the Lustgarten, you can see a large green dome with smaller domes beyond a wide lawn.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Berlin_Cathedral>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg>)
 

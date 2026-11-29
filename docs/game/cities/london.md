@@ -2,7 +2,7 @@
 
 **Trasa** — Westminster → Victoria Tower Gardens → Westminster Bridge → South Bank → Bankside → City → Tower Bridge.
 **Pohlednice** — scéna LON10.
-**Ověřeno** — 26. 11. 2026. Záběry LON01, LON03 a LON07 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběry LON01, LON03 a LON07 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u LON02 odstraněn únik odpovědi z pole Scéna. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LON01 · Lehká
 
@@ -33,8 +33,8 @@
 - **Popis scény CS / EN** — Široká řeka s loďmi za zeleným zábradlím a v dálce nízký červený obloukový most / A broad river with boats beyond a green parapet and a low red arch bridge in the distance.
 - **CS** — Kterou řeku máš před sebou? **Temže** · Seina · Tiber · Liffey.
 - **EN** — Which river is in front of you? **Thames** · Seine · Tiber · Liffey.
-- **Po odpovědi CS** — Ze zeleného zábradlí Westminster Bridge se díváš po Temži proti proudu k červenému Lambeth Bridge.
-- **After answering EN** — From the green parapet of Westminster Bridge, you look up the Thames to the red Lambeth Bridge.
+- **Po odpovědi CS** — Od zeleného zábradlí Westminster Bridge se díváš proti proudu Temže k červenému Lambeth Bridge.
+- **After answering EN** — From the green parapet of Westminster Bridge, you look upstream along the Thames to the red Lambeth Bridge.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/River_Thames>), [Lambeth Bridge](<https://en.wikipedia.org/wiki/Lambeth_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:View_of_Lambeth_Bridge_from_Westminster_Bridge_-_geograph.org.uk_-_2126551.jpg>)
 
 ## LON04 · Lehká
@@ -74,11 +74,11 @@
 
 - **Místo CS / EN** — Na pěší lávce z Bankside / On the footbridge from Bankside.
 - **Scéna** — Pohled po mokré dlážděné mostovce úzké ocelové lávky s nízkými lanovými zábradlími a rozevřenými vidlicovými rameny k cihlové a kamenné zástavbě na protějším nábřeží, vpravo řeka a v dálce štíhlá kostelní věž. Mostovku a vidlicová ramena držet čitelné v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Úzká ocelová lávka s nízkými lanovými zábradlími a vidlicovými rameny vede k cihlovým domům na druhém břehu / A narrow steel footbridge with low cable rails and forked arms leading to brick buildings on the far bank.
+- **Popis scény CS / EN** — Úzká ocelová lávka s nízkými lanovými zábradlími a vidlicovými rameny vede k cihlovým domům na druhém břehu / A narrow steel footbridge with low cable rails and Y-shaped arms leading to brick buildings on the far bank.
 - **CS** — Jak se jmenuje most v záběru? **Millennium Bridge** · Waterloo Bridge · London Bridge · Blackfriars Bridge.
 - **EN** — What is the name of the bridge in view? **Millennium Bridge** · Waterloo Bridge · London Bridge · Blackfriars Bridge.
-- **Po odpovědi CS** — Millennium Bridge vede z Bankside na severní břeh řeky a nosná lana vedou nízko podél mostovky, ne vysoko nad ní, proto má velmi plochý profil.
-- **After answering EN** — Millennium Bridge runs from Bankside to the north bank, with its supporting cables running low alongside the deck rather than high above it, which gives it a very shallow profile.
+- **Po odpovědi CS** — Millennium Bridge spojuje Bankside se severním břehem. Nosná lana se táhnou nízko podél mostovky, ne vysoko nad ní, a most má proto velmi plochý profil.
+- **After answering EN** — Millennium Bridge links Bankside with the north bank. Its supporting cables run low beside the deck rather than high above it, which gives it a very shallow profile.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Millennium_Bridge,_London>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Millennium_Bridge_London_River_7324.jpg>)
 
 ## LON08 · Těžká

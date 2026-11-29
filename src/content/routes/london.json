@@ -178,8 +178,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the green parapet of Westminster Bridge, you look up the Thames to the red Lambeth Bridge.",
-        "cs": "Ze zeleného zábradlí Westminster Bridge se díváš po Temži proti proudu k červenému Lambeth Bridge."
+        "en": "From the green parapet of Westminster Bridge, you look upstream along the Thames to the red Lambeth Bridge.",
+        "cs": "Od zeleného zábradlí Westminster Bridge se díváš proti proudu Temže k červenému Lambeth Bridge."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/River_Thames",
@@ -380,7 +380,7 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/LON07.webp",
       "sceneAlt": {
-        "en": "A narrow steel footbridge with low cable rails and forked arms leading to brick buildings on the far bank",
+        "en": "A narrow steel footbridge with low cable rails and Y-shaped arms leading to brick buildings on the far bank",
         "cs": "Úzká ocelová lávka s nízkými lanovými zábradlími a vidlicovými rameny vede k cihlovým domům na druhém břehu"
       },
       "question": {
@@ -419,8 +419,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Millennium Bridge runs from Bankside to the north bank, with its supporting cables running low alongside the deck rather than high above it, which gives it a very shallow profile.",
-        "cs": "Millennium Bridge vede z Bankside na severní břeh řeky a nosná lana vedou nízko podél mostovky, ne vysoko nad ní, proto má velmi plochý profil."
+        "en": "Millennium Bridge links Bankside with the north bank. Its supporting cables run low beside the deck rather than high above it, which gives it a very shallow profile.",
+        "cs": "Millennium Bridge spojuje Bankside se severním břehem. Nosná lana se táhnou nízko podél mostovky, ne vysoko nad ní, a most má proto velmi plochý profil."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Millennium_Bridge,_London"

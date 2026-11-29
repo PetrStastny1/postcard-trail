@@ -195,8 +195,8 @@
     {
       "id": "PAR04",
       "place": {
-        "en": "Outside Les Invalides",
-        "cs": "Před Invalidovnou"
+        "en": "On the approach to Les Invalides",
+        "cs": "Na příjezdové cestě k Invalidovně"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/PAR04.webp",
@@ -240,14 +240,14 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the forecourt of Les Invalides, the gilded church dome dominates the view.",
-        "cs": "Ve dvoře před Invalidovnou dominuje výhledu zlatá kupole kostela."
+        "en": "From the approach to Les Invalides, the gilded church dome dominates the view.",
+        "cs": "Z příjezdové cesty k Invalidovně dominuje výhledu zlatá kupole kostela."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Les_Invalides"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Hôtel_des_Invalides_from_the_Eiffel_Tower,_23_July_2009.jpg"
+        "https://commons.wikimedia.org/wiki/File:Paris_7e_-_Place_Vauban,_vue_sur_l%27H%C3%B4tel_des_Invalides.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -502,8 +502,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/PAR09.webp",
       "sceneAlt": {
-        "en": "A night view through a stone archway of a low green island tip and a stone bridge with semicircular bays on both sides",
-        "cs": "Noční výhled kamenným obloukem na nízký zelený cíp ostrova a kamenný most s polokruhovými výstupky po obou stranách"
+        "en": "A night view through a stone archway of a low, tree-covered island tip and a bridge with semicircular bays crossing both arms of the river",
+        "cs": "Noční výhled kamenným obloukem na nízký zelený cíp ostrova a most s polokruhovými výstupky, který přechází obě ramena řeky"
       },
       "question": {
         "en": "Which Paris bridge has these semicircular bays by the tip of an island?",
@@ -541,8 +541,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the quay facing the tip of the Île de la Cité, you can see Pont Neuf crossing both arms of the river by the island’s point.",
-        "cs": "Z nábřeží naproti cípu Île de la Cité vidíš Pont Neuf, jak přes obě ramena řeky přechází u špičky ostrova."
+        "en": "From the quay facing the Île de la Cité, you can see Pont Neuf crossing both arms of the Seine at the island’s western tip.",
+        "cs": "Z nábřeží naproti cípu Île de la Cité vidíš Pont Neuf, který u západní špičky ostrova překračuje obě ramena Seiny."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Pont_Neuf"
@@ -563,8 +563,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/PAR10.webp",
       "sceneAlt": {
-        "en": "Flying buttresses around the east end of a cathedral beside a river island",
-        "cs": "Opěrné oblouky okolo východního závěru katedrály vedle říčního ostrova"
+        "en": "Flying buttresses around the east end of a Gothic church on a river island, with two square towers on the left",
+        "cs": "Opěrné oblouky kolem východního závěru gotického chrámu na říčním ostrově, vlevo dvě hranaté věže"
       },
       "question": {
         "en": "Which Paris landmark can you see across the river?",
@@ -602,8 +602,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the south bank of the Seine, you can see flying buttresses around the east end of a cathedral beside a river island.",
-        "cs": "Z jižního břehu Seiny je dobře vidět opěrné oblouky okolo východního závěru katedrály vedle říčního ostrova."
+        "en": "From the south bank of the Seine, you can see the flying buttresses around the east end of Notre-Dame on the Île de la Cité.",
+        "cs": "Z jižního břehu Seiny vidíš opěrné oblouky kolem východního závěru Notre-Dame, která stojí na ostrově Île de la Cité."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"

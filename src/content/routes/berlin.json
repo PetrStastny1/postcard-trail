@@ -259,7 +259,7 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/BER05.webp",
       "sceneAlt": {
-        "en": "A pale pink and white façade with a columned portico, statues in niches and twin outside stairs",
+        "en": "A pale pink and white façade with a columned portico, statues in niches and twin outdoor staircases",
         "cs": "Jemně růžové a bílé průčelí se sloupovým portikem, sochami ve výklencích a dvojím schodištěm"
       },
       "question": {
@@ -314,13 +314,13 @@
       "id": "BER06",
       "place": {
         "en": "On the riverside walk by the tip of Museum Island",
-        "cs": "Na nábřeží u špice Muzejního ostrova"
+        "cs": "Na nábřeží u špičky Muzejního ostrova"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/BER06.webp",
       "sceneAlt": {
-        "en": "A river channel with a tour boat, a stone bridge and a rounded building with a dark dome at the tip of an island",
-        "cs": "Rameno řeky s vyhlídkovou lodí, kamenný most a zaoblená budova s tmavou kupolí na špici ostrova"
+        "en": "A river channel with a tour boat, a stone arch bridge and a rounded building with a dark dome and statues along its balustrade",
+        "cs": "Rameno řeky s vyhlídkovou lodí, kamenný obloukový most a zaoblená budova s tmavou kupolí a sochami na balustrádě"
       },
       "question": {
         "en": "Which river is in front of you?",
@@ -359,7 +359,7 @@
       "correctChoiceId": "b",
       "feedback": {
         "en": "At the tip of Museum Island, the Spree flows past the Bode Museum and under the Monbijou Bridge.",
-        "cs": "Na špici Muzejního ostrova teče Spréva kolem Bodeho muzea a pod mostem Monbijou."
+        "cs": "Na špičce Muzejního ostrova teče Spréva kolem Bodeho muzea a pod mostem Monbijou."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Museum_Island",
@@ -381,7 +381,7 @@
       "sceneAsset": "scenes/BER07.webp",
       "sceneAlt": {
         "en": "A large green dome with smaller domes beyond a wide lawn",
-        "cs": "Velká zelená kupole s menšími kupolemi před rozlehlým trávníkem"
+        "cs": "Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem"
       },
       "question": {
         "en": "Which church can you see?",
@@ -420,7 +420,7 @@
       "correctChoiceId": "c",
       "feedback": {
         "en": "In the Lustgarten, you can see a large green dome with smaller domes beyond a wide lawn.",
-        "cs": "Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi před rozlehlým trávníkem."
+        "cs": "Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Berlin_Cathedral"
