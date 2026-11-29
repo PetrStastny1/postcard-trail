@@ -134,14 +134,14 @@
     {
       "id": "PAR03",
       "place": {
-        "en": "From the Trocadéro terrace",
-        "cs": "Z terasy Trocadéra"
+        "en": "On the lower quay under the plane trees",
+        "cs": "Na dolním nábřeží pod platany"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/PAR03.webp",
       "sceneAlt": {
-        "en": "A broad river with a boat between the terrace and the iron tower",
-        "cs": "Široká řeka s lodí mezi terasou a železnou věží"
+        "en": "A broad river with a glass-roofed tour boat and a stone arch bridge with a metro train running on top",
+        "cs": "Široká řeka s prosklenou vyhlídkovou lodí a kamenný obloukový most, po kterém nahoře jede metro"
       },
       "question": {
         "en": "Which river is in front of you?",
@@ -179,14 +179,15 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "From the Trocadéro terrace, the Seine lies between you and the Eiffel Tower.",
-        "cs": "Z terasy Trocadéra máš Seinu mezi sebou a Eiffelovou věží."
+        "en": "From the lower quay, you can see the Seine with a tour boat and Pont de Bercy, which carries a metro line as well as the road.",
+        "cs": "Z dolního nábřeží vidíš Seinu s vyhlídkovou lodí a Pont de Bercy, který kromě silnice nese i linku metra."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Seine"
+        "https://en.wikipedia.org/wiki/Seine",
+        "https://en.wikipedia.org/wiki/Pont_de_Bercy"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Seine_by_Eiffel.jpg"
+        "https://commons.wikimedia.org/wiki/File:Pont_de_Bercy,_Paris_(48395374872).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -495,14 +496,14 @@
     {
       "id": "PAR09",
       "place": {
-        "en": "On the Île de la Cité",
-        "cs": "Na ostrově Île de la Cité"
+        "en": "From an archway on the quay facing the island tip",
+        "cs": "Z podloubí na nábřeží naproti cípu ostrova"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/PAR09.webp",
       "sceneAlt": {
-        "en": "Stone arches, semicircular pedestrian bays and a low island tip",
-        "cs": "Kamenné oblouky, polokruhové výstupky pro chodce a nízký cíp ostrova"
+        "en": "A night view through a stone archway of a low green island tip and a stone bridge with semicircular bays on both sides",
+        "cs": "Noční výhled kamenným obloukem na nízký zelený cíp ostrova a kamenný most s polokruhovými výstupky po obou stranách"
       },
       "question": {
         "en": "Which Paris bridge has these semicircular bays by the tip of an island?",
@@ -540,8 +541,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the Île de la Cité, you can see stone arches, semicircular pedestrian bays and a low island tip.",
-        "cs": "Na ostrově Île de la Cité je dobře vidět kamenné oblouky, polokruhové výstupky pro chodce a nízký cíp ostrova."
+        "en": "From the quay facing the tip of the Île de la Cité, you can see Pont Neuf crossing both arms of the river by the island’s point.",
+        "cs": "Z nábřeží naproti cípu Île de la Cité vidíš Pont Neuf, jak přes obě ramena řeky přechází u špičky ostrova."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Pont_Neuf"

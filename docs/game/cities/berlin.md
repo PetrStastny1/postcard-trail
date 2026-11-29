@@ -2,7 +2,7 @@
 
 **Trasa** — Braniborská brána → Reichstag → Unter den Linden → Muzejní ostrov → Alexanderplatz → Marienkirche.
 **Pohlednice** — scéna BER01.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## BER01 · Lehká
 
@@ -51,24 +51,24 @@
 ## BER05 · Těžká
 
 - **Místo CS / EN** — Před Státní operou na Bebelplatz / Outside the State Opera on Bebelplatz.
-- **Scéna** — Jemně růžové a bílé průčelí s portikem naproti oblé budově přes náměstí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Jemně růžové a bílé průčelí s portikem naproti oblé budově přes náměstí / A pale pink and white portico opposite a curved building across the square.
+- **Scéna** — Pohled přes dlážděné náměstí na jemně růžové a bílé průčelí se sloupovým portikem, sochami ve výklencích a v trojúhelném štítu, dvojím venkovním schodištěm a bílou vlajkou nad střechou, vpravo v dálce dlouhá osvětlená budova. Portik držet čitelný v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Jemně růžové a bílé průčelí se sloupovým portikem, sochami ve výklencích a dvojím schodištěm / A pale pink and white façade with a columned portico, statues in niches and twin outside stairs.
 - **CS** — Kterou stavbu máš před sebou? **Státní opera Unter den Linden** · Konzerthaus Berlin · Německá opera · Komická opera.
 - **EN** — Which building is in front of you? **Berlin State Opera** · Konzerthaus Berlin · Deutsche Oper · Komische Oper.
-- **Po odpovědi CS** — Před Státní operou na Bebelplatz je dobře vidět jemně růžové a bílé průčelí s portikem naproti oblé budově přes náměstí.
-- **After answering EN** — Outside the State Opera on Bebelplatz, you can see a pale pink and white portico opposite a curved building across the square.
+- **Po odpovědi CS** — Státní opera Unter den Linden má jemně růžové průčelí se sloupovým portikem a sochami ve výklencích.
+- **After answering EN** — The Berlin State Opera has a pale pink façade with a columned portico and statues in niches.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Berlin_State_Opera>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Berlin_-_Staatsoper_Unter_den_Linden.jpg>)
 
 ## BER06 · Těžká
 
-- **Místo CS / EN** — Na mostě do Muzejního ostrova / On the bridge into Museum Island.
-- **Scéna** — Rameno řeky u ostrova, nad nímž vystupuje zelená kupole berlínského dómu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Rameno řeky u ostrova, nad nímž vystupuje zelená kupole berlínského dómu / A river channel by the island under the cathedral’s green dome.
+- **Místo CS / EN** — Na nábřeží u špice Muzejního ostrova / On the riverside walk by the tip of Museum Island.
+- **Scéna** — Pohled z nábřeží se stromy a zábradlím po rameni řeky ke kamennému obloukovému mostu a k zaoblenému nárožnímu průčelí muzea s tmavou kupolí a sochami na balustrádě, na řece bílá vyhlídková loď. Řeku, most a kupoli držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Rameno řeky s vyhlídkovou lodí, kamenný most a zaoblená budova s tmavou kupolí na špici ostrova / A river channel with a tour boat, a stone bridge and a rounded building with a dark dome at the tip of an island.
 - **CS** — Kterou řeku máš před sebou? Havola · **Spréva** · Labe · Odra.
 - **EN** — Which river is in front of you? Havel · **Spree** · Elbe · Oder.
-- **Po odpovědi CS** — Na mostě do Muzejního ostrova je dobře vidět rameno řeky u ostrova, nad nímž vystupuje zelená kupole berlínského dómu.
-- **After answering EN** — On the bridge into Museum Island, you can see a river channel by the island under the cathedral’s green dome.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Museum_Island>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Berlin_Museumsinsel_Fernsehturm.jpg>)
+- **Po odpovědi CS** — Na špici Muzejního ostrova teče Spréva kolem Bodeho muzea a pod mostem Monbijou.
+- **After answering EN** — At the tip of Museum Island, the Spree flows past the Bode Museum and under the Monbijou Bridge.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Museum_Island>), [Bodeho muzeum](<https://en.wikipedia.org/wiki/Bode_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:2018-08-04_DE_Berlin-Mitte,_Spree,_Bode-Museum,_Monbijoubr%C3%BCcke,_Berliner_Fernsehturm_(49555802977).jpg>)
 
 ## BER07 · Těžká
 
@@ -108,11 +108,11 @@
 ## BER10 · Expert
 
 - **Místo CS / EN** — U fontány mezi Rudou radnicí a Marienkirche / By the fountain between the Red Town Hall and St Mary’s Church.
-- **Scéna** — Kruhová kašna u Marienkirche, ústřední postava s trojzubcem a čtyři postavy u okraje, část Rudé radnice v pozadí.
-- **Popis scény CS / EN** — Postava s trojzubcem nad kruhovou mísou, u okraje čtyři další postavy a v dálce červená radniční věž / A figure with a trident above a round basin, four figures around the rim and a red tower in the distance.
+- **Scéna** — Kruhová kašna s vodotrysky, ústřední bronzová postava s trojzubcem nad skalní skupinou a čtyři sedící postavy na okraji mísy, v pozadí za stromy cihlový gotický kostel se zelenou špičatou věží. Postavu s trojzubcem a mísu držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Postava s trojzubcem nad kruhovou mísou, u okraje čtyři další postavy a za stromy cihlový kostel se zelenou věží / A figure with a trident above a round basin, four figures around the rim and a brick church with a green spire beyond the trees.
 - **CS** — Která fontána stojí mezi Rudou radnicí a televizní věží a má čtyři postavy u okraje velké mísy? **Neptunova fontána** · Fontána pohádek · Fontána světové koule · Fontána na Strausberger Platz.
 - **EN** — Which fountain lies between the Red Town Hall and the TV tower, with four figures around a wide basin? **Neptune Fountain** · Fairy Tale Fountain · World Fountain · Fountain at Strausberger Platz.
 - **Po odpovědi CS** — Na volném prostranství u Rudé radnice poznáš Neptunovu fontánu podle boha s trojzubcem a čtyř říčních postav.
 - **After answering EN** — On the open space by the Red Town Hall, the Neptune Fountain has a trident-bearing figure and four river figures.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Neptunbrunnen_(Berlin)>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Neptunbrunnen_B-Mitte_06-2017.jpg>)
-- **Rozlišovací znak** — Trojzubec uprostřed a čtyři postavy na okraji mísy, s Rudou radnicí v dohledu. Ostatní kašny postrádají tuto kombinaci figury, mísy a náměstí.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Neptunbrunnen_(Berlin)>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Mitte,_Neptunbrunnen,_St._Marienkirche_Berlin_20060828_004.jpg>)
+- **Rozlišovací znak** — Trojzubec uprostřed a čtyři postavy na okraji mísy, za nimi cihlová Marienkirche. Ostatní kašny postrádají tuto kombinaci figury, mísy a náměstí.

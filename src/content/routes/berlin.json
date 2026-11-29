@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/BER05.webp",
       "sceneAlt": {
-        "en": "A pale pink and white portico opposite a curved building across the square",
-        "cs": "Jemně růžové a bílé průčelí s portikem naproti oblé budově přes náměstí"
+        "en": "A pale pink and white façade with a columned portico, statues in niches and twin outside stairs",
+        "cs": "Jemně růžové a bílé průčelí se sloupovým portikem, sochami ve výklencích a dvojím schodištěm"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -298,8 +298,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Outside the State Opera on Bebelplatz, you can see a pale pink and white portico opposite a curved building across the square.",
-        "cs": "Před Státní operou na Bebelplatz je dobře vidět jemně růžové a bílé průčelí s portikem naproti oblé budově přes náměstí."
+        "en": "The Berlin State Opera has a pale pink façade with a columned portico and statues in niches.",
+        "cs": "Státní opera Unter den Linden má jemně růžové průčelí se sloupovým portikem a sochami ve výklencích."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Berlin_State_Opera"
@@ -313,14 +313,14 @@
     {
       "id": "BER06",
       "place": {
-        "en": "On the bridge into Museum Island",
-        "cs": "Na mostě do Muzejního ostrova"
+        "en": "On the riverside walk by the tip of Museum Island",
+        "cs": "Na nábřeží u špice Muzejního ostrova"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/BER06.webp",
       "sceneAlt": {
-        "en": "A river channel by the island under the cathedral’s green dome",
-        "cs": "Rameno řeky u ostrova, nad nímž vystupuje zelená kupole berlínského dómu"
+        "en": "A river channel with a tour boat, a stone bridge and a rounded building with a dark dome at the tip of an island",
+        "cs": "Rameno řeky s vyhlídkovou lodí, kamenný most a zaoblená budova s tmavou kupolí na špici ostrova"
       },
       "question": {
         "en": "Which river is in front of you?",
@@ -358,14 +358,15 @@
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "On the bridge into Museum Island, you can see a river channel by the island under the cathedral’s green dome.",
-        "cs": "Na mostě do Muzejního ostrova je dobře vidět rameno řeky u ostrova, nad nímž vystupuje zelená kupole berlínského dómu."
+        "en": "At the tip of Museum Island, the Spree flows past the Bode Museum and under the Monbijou Bridge.",
+        "cs": "Na špici Muzejního ostrova teče Spréva kolem Bodeho muzea a pod mostem Monbijou."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Museum_Island"
+        "https://en.wikipedia.org/wiki/Museum_Island",
+        "https://en.wikipedia.org/wiki/Bode_Museum"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Berlin_Museumsinsel_Fernsehturm.jpg"
+        "https://commons.wikimedia.org/wiki/File:2018-08-04_DE_Berlin-Mitte,_Spree,_Bode-Museum,_Monbijoubr%C3%BCcke,_Berliner_Fernsehturm_(49555802977).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -560,8 +561,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/BER10.webp",
       "sceneAlt": {
-        "en": "A figure with a trident above a round basin, four figures around the rim and a red tower in the distance",
-        "cs": "Postava s trojzubcem nad kruhovou mísou, u okraje čtyři další postavy a v dálce červená radniční věž"
+        "en": "A figure with a trident above a round basin, four figures around the rim and a brick church with a green spire beyond the trees",
+        "cs": "Postava s trojzubcem nad kruhovou mísou, u okraje čtyři další postavy a za stromy cihlový kostel se zelenou věží"
       },
       "question": {
         "en": "Which fountain lies between the Red Town Hall and the TV tower, with four figures around a wide basin?",
@@ -606,11 +607,11 @@
         "https://en.wikipedia.org/wiki/Neptunbrunnen_(Berlin)"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Neptunbrunnen_B-Mitte_06-2017.jpg"
+        "https://commons.wikimedia.org/wiki/File:Mitte,_Neptunbrunnen,_St._Marienkirche_Berlin_20060828_004.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Trojzubec uprostřed a čtyři postavy na okraji mísy, s Rudou radnicí v dohledu. Ostatní kašny postrádají tuto kombinaci figury, mísy a náměstí."
+      "distinguishingFeature": "Trojzubec uprostřed a čtyři postavy na okraji mísy, za nimi cihlová Marienkirche. Ostatní kašny postrádají tuto kombinaci figury, mísy a náměstí."
     }
   ]
 }

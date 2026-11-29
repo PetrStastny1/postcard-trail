@@ -2,7 +2,7 @@
 
 **Trasa** — Martovo pole → Trocadéro → Invalidovna → Place de la Concorde → Tuilerie → Île de la Cité → levý břeh.
 **Pohlednice** — scéna PAR01.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběry PAR03 a PAR09 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## PAR01 · Lehká
 
@@ -28,14 +28,14 @@
 
 ## PAR03 · Lehká
 
-- **Místo CS / EN** — Z terasy Trocadéra / From the Trocadéro terrace.
-- **Scéna** — Široká řeka s lodí mezi terasou a železnou věží. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Široká řeka s lodí mezi terasou a železnou věží / A broad river with a boat between the terrace and the iron tower.
+- **Místo CS / EN** — Na dolním nábřeží pod platany / On the lower quay under the plane trees.
+- **Scéna** — Pohled z dlážděného dolního nábřeží s lucernami a lavičkou po široké řece k nízkému kamennému mostu s oblouky a medailony, po jehož horním patře jede souprava metra; uprostřed řeky prosklená vyhlídková loď. Řeku, loď a most držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Široká řeka s prosklenou vyhlídkovou lodí a kamenný obloukový most, po kterém nahoře jede metro / A broad river with a glass-roofed tour boat and a stone arch bridge with a metro train running on top.
 - **CS** — Kterou řeku máš před sebou? Loira · Temže · Rýn · **Seina**.
 - **EN** — Which river is in front of you? Loire · Thames · Rhine · **Seine**.
-- **Po odpovědi CS** — Z terasy Trocadéra máš Seinu mezi sebou a Eiffelovou věží.
-- **After answering EN** — From the Trocadéro terrace, the Seine lies between you and the Eiffel Tower.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Seine>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Seine_by_Eiffel.jpg>)
+- **Po odpovědi CS** — Z dolního nábřeží vidíš Seinu s vyhlídkovou lodí a Pont de Bercy, který kromě silnice nese i linku metra.
+- **After answering EN** — From the lower quay, you can see the Seine with a tour boat and Pont de Bercy, which carries a metro line as well as the road.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Seine>), [Pont de Bercy s metrem](<https://en.wikipedia.org/wiki/Pont_de_Bercy>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Pont_de_Bercy,_Paris_(48395374872).jpg>)
 
 ## PAR04 · Lehká
 
@@ -94,13 +94,13 @@
 
 ## PAR09 · Expert
 
-- **Místo CS / EN** — Na ostrově Île de la Cité / On the Île de la Cité.
-- **Scéna** — Kamenné oblouky, polokruhové výstupky pro chodce a nízký cíp ostrova. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Kamenné oblouky, polokruhové výstupky pro chodce a nízký cíp ostrova / Stone arches, semicircular pedestrian bays and a low island tip.
+- **Místo CS / EN** — Z podloubí na nábřeží naproti cípu ostrova / From an archway on the quay facing the island tip.
+- **Scéna** — Noční pohled kamenným obloukem podloubí přes řeku na nízký cíp ostrova se stromy a lucernami a na kamenný obloukový most s polokruhovými výstupky pro chodce, který vede přes obě ramena řeky. Most i cíp ostrova držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Noční výhled kamenným obloukem na nízký zelený cíp ostrova a kamenný most s polokruhovými výstupky po obou stranách / A night view through a stone archway of a low green island tip and a stone bridge with semicircular bays on both sides.
 - **CS** — Který pařížský most poznáš podle půlkruhových výstupků a cípu ostrova? **Pont Neuf** · Pont des Arts · Most Alexandra III. · Pont d’Iéna.
 - **EN** — Which Paris bridge has these semicircular bays by the tip of an island? **Pont Neuf** · Pont des Arts · Pont Alexandre III · Pont d’Iéna.
-- **Po odpovědi CS** — Na ostrově Île de la Cité je dobře vidět kamenné oblouky, polokruhové výstupky pro chodce a nízký cíp ostrova.
-- **After answering EN** — On the Île de la Cité, you can see stone arches, semicircular pedestrian bays and a low island tip.
+- **Po odpovědi CS** — Z nábřeží naproti cípu Île de la Cité vidíš Pont Neuf, jak přes obě ramena řeky přechází u špičky ostrova.
+- **After answering EN** — From the quay facing the tip of the Île de la Cité, you can see Pont Neuf crossing both arms of the river by the island’s point.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Pont_Neuf>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_western_sides_of_the_Île_de_la_Cité_and_the_Pont_Neuf,_14_July_2008.jpg>)
 - **Rozlišovací znak** — Kamenné půlkruhové výstupky přímo u cípu ostrova odliší Pont Neuf od ploché lávky, vysokých zlatých pilířů i mostu u Eiffelovy věže.
 
