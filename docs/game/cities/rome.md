@@ -2,7 +2,7 @@
 
 **Trasa** — Koloseum → Forum → Vittoriano a Kapitol → Fontána di Trevi → Pantheon → Navona → Tiber a Andělský hrad.
 **Pohlednice** — scéna ROM01.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Otázka ROM10, záběr ROM02 a ilustrace ROM09 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## ROM01 · Lehká
 
@@ -18,13 +18,13 @@
 ## ROM02 · Lehká
 
 - **Místo CS / EN** — Na prostranství vedle Kolosea / On the forecourt beside the Colosseum.
-- **Scéna** — Z veřejného prostoru ukázat široké průčelí s jedním vysokým a dvěma menšími průchody, kulatými reliéfy nad bočními otvory a Koloseem v pozadí. Pozor na skutečný pohled z jihu.
-- **Popis scény CS / EN** — Tři průchody různé velikosti, kruhové reliéfy a za nimi část oválného amfiteátru / Three openings of different sizes with round reliefs above them and part of an oval amphitheatre behind.
+- **Scéna** — Pohled od Kolosea na severní stranu oblouku: široké průčelí s jedním vysokým a dvěma menšími průchody, kulatými reliéfy nad bočními otvory a zeleným Palatinem s piniemi v pozadí.
+- **Popis scény CS / EN** — Tři průchody různé velikosti, kruhové reliéfy nad bočními průchody a v pozadí zelený kopec s piniemi / Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind.
 - **CS** — Který římský oblouk vidíš? **Konstantinův oblouk** · Titův oblouk · Oblouk Septimia Severa · Janův oblouk.
 - **EN** — Which Roman arch can you see? **Arch of Constantine** · Arch of Titus · Arch of Septimius Severus · Arch of Janus.
 - **Po odpovědi CS** — Konstantinův oblouk stojí u Kolosea a má nad bočními průchody kulaté reliéfy.
 - **After answering EN** — The Arch of Constantine stands by the Colosseum, with round reliefs above its side openings.
-- **Stabilní** · [Zdroj](<https://www.turismoroma.it/en/node/1025>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg>).
+- **Stabilní** · [Zdroj](<https://www.turismoroma.it/en/node/1025>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_and_Palatine_Hill_(32467143678).jpg>).
 
 ## ROM03 · Lehká
 
@@ -94,25 +94,25 @@
 
 ## ROM09 · Expert
 
-- **Místo CS / EN** — Z říčního chodníku pod mostem u hradu / From the riverside walk below the castle bridge.
-- **Scéna** — Kamenné oblouky pod řadou andělů zábradlí a kruhová pevnost na konci. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Kamenné oblouky pod řadou andělů zábradlí a kruhová pevnost na konci / Stone arches below a row of angels, with a round fortress at the end.
+- **Místo CS / EN** — Na pěší mostovce mezi sochami / On the pedestrian deck between the statues.
+- **Scéna** — Pohled po dlážděné mostovce k městu mezi dvěma řadami okřídlených soch s nástroji umučení na zábradlí, na konci dvě sochy světců a okrová zástavba. Obě řady soch držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlážděná mostovka mezi dvěma řadami okřídlených soch na zábradlí, na konci okrové domy / A paved deck between two rows of winged statues on the parapets, with ochre houses at the end.
 - **CS** — Jak se jmenuje most v záběru? **Andělský most** · Ponte Sisto · Ponte Milvio · Ponte Fabricio.
 - **EN** — What is the bridge in view called? **Ponte Sant’Angelo** · Ponte Sisto · Ponte Milvio · Ponte Fabricio.
-- **Po odpovědi CS** — Z říčního chodníku pod mostem u hradu je dobře vidět kamenné oblouky pod řadou andělů zábradlí a kruhová pevnost na konci.
-- **After answering EN** — From the riverside walk below the castle bridge, you can see stone arches below a row of angels, with a round fortress at the end.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Sant'Angelo_bridge,_dusk,_Rome,_Italy.jpg>)
-- **Rozlišovací znak** — Sochy andělů vedou přímo k válcové pevnosti. Ostatní mosty nemají tuto řadu soch a pevnost v ose.
+- **Po odpovědi CS** — Na Andělském mostě lemují obě zábradlí sochy andělů s nástroji umučení a na konci k městu stojí svatý Petr a svatý Pavel.
+- **After answering EN** — On Ponte Sant’Angelo, angels holding symbols of the Passion line both parapets, and Saints Peter and Paul stand at the city end.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Ponte_Sant%27Angelo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Ponte_Sant%27Angelo,_alla_fine_del_lockdown.jpg>)
+- **Rozlišovací znak** — Dvě řady okřídlených soch s nástroji umučení podél obou zábradlí. Ponte Sisto, Ponte Milvio ani Ponte Fabricio takovou řadu soch nemají.
 
 
 ## ROM10 · Expert
 
 - **Místo CS / EN** — Z druhého břehu Tibery / From the far bank of the Tiber.
-- **Scéna** — Nízká válcová pevnost s nástavbou a andělem na vrcholu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Nízká válcová pevnost s nástavbou a andělem na vrcholu / A low cylindrical fortress with an upper block and an angel on top.
-- **CS** — Kterou římskou dominantu vidíš naproti mostu? **Andělský hrad** · Palazzo Farnese · Palazzo Venezia · Kapitolská muzea.
-- **EN** — Which Roman landmark can you see across the bridge? **Castel Sant’Angelo** · Palazzo Farnese · Palazzo Venezia · Capitoline Museums.
+- **Scéna** — Nízká válcová pevnost s nástavbou a andělem na vrcholu, vidět přes Tiberu z protějšího břehu s řekou v popředí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Nízká válcová pevnost s nástavbou a okřídlenou sochou na vrcholu / A low cylindrical fortress with an upper block and a winged statue on top.
+- **CS** — Kterou římskou dominantu vidíš na protějším břehu Tibery? **Andělský hrad** · Palazzo Farnese · Justiční palác · Marcellovo divadlo.
+- **EN** — Which Roman landmark can you see across the Tiber? **Castel Sant’Angelo** · Palazzo Farnese · Palazzo di Giustizia · Theatre of Marcellus.
 - **Po odpovědi CS** — Z druhého břehu Tibery je dobře vidět nízká válcová pevnost s nástavbou a andělem na vrcholu.
 - **After answering EN** — From the far bank of the Tiber, you can see a low cylindrical fortress with an upper block and an angel on top.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Castel_Sant%27Angelo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg>)
-- **Rozlišovací znak** — Nízký kamenný válec a anděl na vrcholu se liší od obdélnými palácovými průčelími.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Castel_Sant%27Angelo>), [Justiční palác u Tibery](<https://it.wikipedia.org/wiki/Palazzo_di_Giustizia_(Roma)>), [Marcellovo divadlo u Tibery](<https://it.wikipedia.org/wiki/Teatro_di_Marcello>), [Palazzo Farnese u Tibery](<https://en.wikipedia.org/wiki/Palazzo_Farnese>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg>)
+- **Rozlišovací znak** — Nízký kamenný válec s nástavbou a okřídlenou sochou na vrcholu. Palazzo Farnese a Justiční palác mají obdélná palácová průčelí, Marcellovo divadlo je nízký půlkruh antických arkád bez nástavby a sochy.
