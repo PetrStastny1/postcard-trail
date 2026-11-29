@@ -2,7 +2,7 @@
 
 **Trasa** — Norrmalm → most Norrbro → Královský palác → Skeppsbron → Gamla stan → Riddarholmen → Slussen → Södermalm.
 **Pohlednice** — scéna STO10.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Otázky STO03 a STO10 a ilustrace STO03, STO05 a STO10 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## STO01 · Lehká
 
@@ -29,10 +29,10 @@
 ## STO03 · Lehká
 
 - **Místo CS / EN** — Z mostu Norrbro / From Norrbro.
-- **Scéna** — Při pohledu přes Norrbro na ostrovní uliční síť má vyniknout úzký průliv, zástavba historického centra a okraj paláce v reálné ose pohledu.
-- **Popis scény CS / EN** — Most a průliv před hustou starou zástavbou a masivním palácem / A bridge and water channel leading towards old houses and a massive palace.
-- **CS** — Jak se jmenuje historická část města za mostem? **Gamla stan** · Djurgården · Östermalm · Södermalm.
-- **EN** — What is the historic district across the bridge called? **Gamla stan** · Djurgården · Östermalm · Södermalm.
+- **Scéna** — Pohled od Norrbro podél masivního paláce přes vodu na hustou zástavbu historického centra se štíhlými zelenými věžemi, v popředí chodník a zábradlí nábřeží.
+- **Popis scény CS / EN** — Masivní palác vlevo a za vodou hustá stará zástavba se štíhlými zelenými věžemi / A massive palace on the left and, across the water, dense old houses with slender green spires.
+- **CS** — Jak se jmenuje historická ostrovní čtvrť za vodou? **Gamla stan** · Djurgården · Östermalm · Södermalm.
+- **EN** — What is the historic island district across the water called? **Gamla stan** · Djurgården · Östermalm · Södermalm.
 - **Po odpovědi CS** — Z Norrbro přecházíš směrem ke Gamla stan, historickému centru Stockholmu.
 - **After answering EN** — Norrbro leads you towards Gamla stan, the old centre of Stockholm.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Gamla_stan>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Norrbro_Stockholm_July_2006.jpg>)
@@ -112,8 +112,8 @@
 - **Místo CS / EN** — Z vyhlídky Monteliusvägen / From the Monteliusvägen overlook.
 - **Scéna** — Pěšina s nízkým zábradlím v původním skalním svahu, v záběru zároveň radnice přes jezero a několik ostrovů. Nezabírat výtah ani širokou ulici.
 - **Popis scény CS / EN** — Úzká pěšina se zábradlím pod skálou a radniční věž za vodou v ose pohledu / A narrow railed path against the rocks, aligned with the city hall tower across the water.
-- **CS** — Kterou stockholmskou vyhlídku poznáš podle úzké pěšiny po skalním svahu naproti radnici a Gamla stan? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
-- **EN** — Which Stockholm viewpoint follows a narrow path high on the rocky slope opposite City Hall and Gamla stan? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
+- **CS** — Která stockholmská vyhlídka vede po úzké pěšině vysoko ve skalách Södermalmu nad Riddarfjärdenem? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
+- **EN** — Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
 - **Po odpovědi CS** — Z vyhlídky Monteliusvägen je dobře vidět vyvýšený pohled přes jezero na oddělené zastavěné ostrovy s mosty.
 - **After answering EN** — From the Monteliusvägen overlook, you can see an elevated view across the lake to separate built-up islands linked by bridges.
 - **Stabilní** · [Místní či oficiální zdroj](<https://www.visitstockholm.com/o/monteliusvagen/>), [fotografický podklad](<https://www.visitstockholm.com/o/monteliusvagen/>)

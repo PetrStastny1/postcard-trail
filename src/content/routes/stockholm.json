@@ -139,12 +139,12 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/STO03.webp",
       "sceneAlt": {
-        "en": "A bridge and water channel leading towards old houses and a massive palace",
-        "cs": "Most a průliv před hustou starou zástavbou a masivním palácem"
+        "en": "A massive palace on the left and, across the water, dense old houses with slender green spires",
+        "cs": "Masivní palác vlevo a za vodou hustá stará zástavba se štíhlými zelenými věžemi"
       },
       "question": {
-        "en": "What is the historic district across the bridge called?",
-        "cs": "Jak se jmenuje historická část města za mostem?"
+        "en": "What is the historic island district across the water called?",
+        "cs": "Jak se jmenuje historická ostrovní čtvrť za vodou?"
       },
       "choices": [
         {
@@ -564,8 +564,8 @@
         "cs": "Úzká pěšina se zábradlím pod skálou a radniční věž za vodou v ose pohledu"
       },
       "question": {
-        "en": "Which Stockholm viewpoint follows a narrow path high on the rocky slope opposite City Hall and Gamla stan?",
-        "cs": "Kterou stockholmskou vyhlídku poznáš podle úzké pěšiny po skalním svahu naproti radnici a Gamla stan?"
+        "en": "Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden?",
+        "cs": "Která stockholmská vyhlídka vede po úzké pěšině vysoko ve skalách Södermalmu nad Riddarfjärdenem?"
       },
       "choices": [
         {
