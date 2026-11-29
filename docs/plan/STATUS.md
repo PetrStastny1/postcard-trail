@@ -1,20 +1,21 @@
 # Stav: finální ilustrace 17 měst
 
-Plán: [PLAN.md](PLAN.md). Integrační větev `release/final-scenes` (worktree `.worktrees/release-scenes`), z `origin/main` 22c5257.
+Plán: [PLAN.md](PLAN.md). Integrační větev `release/final-scenes` (worktree `.worktrees/release-scenes`), z `origin/main` 22c5257, později sloučený `origin/main` s PR #8 (dfef0e4).
 
 ## Hotovo
 
-- Plán schválený arbitrem s podmínkami (LOG 29. 11. 2026), podmínky zapracované.
-- Limity portálů zjištěné z oficiální dokumentace (CrazyGames 250 MB / 1500 souborů / počáteční ≤ 50 MB, mobilní úvod ≤ 20 MB; Poki bez tvrdého limitu, doporučení 5 MB počátečně a „8MB in total“).
-- ROM01–ROM10 v `hotove/` mají stejné SHA-1 jako `Atlas-Rome-v2.zip`; ROM02 a ROM09 v `main` jsou z týchž souborů (SSIM 0,83 a 0,80 při kvalitě 13). `hotove/` neobsahuje žádné STO, takže STO03, STO05, STO10 z PR #8 nejde porovnat.
+- Plán schválený arbitrem s podmínkami (LOG 29. 11. 2026).
+- WP-format: měření WebP a AVIF (16 vzorků, všech 170 scén); arbitr zvolil WebP, SSIMULACRA 2 ≥ 80 po scénách, limit 1 MB; Petr potvrdil.
+- WP-scenes: 170 scén převedeno, `placeholders.json`, oddělené limity ve validátoru, rozpočet buildu 250 MB / 1500 souborů / < 8 MB do první otázky, BRIEF §9 a §14, `e2e/scenes.spec.ts`, oprava fokusu tlačítka zvětšení a zaoblení rámečku finální scény.
+- WP-text-1 až 4: porovnání 170 obrázků s texty (`docs/game/scene-review/<město>.md`), přepsané texty, REY04 a REY07, otevřené otázky pro Petra; dvě kola game-critic bez zásadních nálezů, reviewer bez blockerů a majorů.
+- WP-sto-scenes: STO03 a STO05 převedeny stejným postupem (Petrův pokyn).
+- Všechny balíčky sloučené do `release/final-scenes`, worktree balíčků odstraněné. Na 59a1c5e prošly lint, typecheck, test (485), build, build:poki, build:crazygames, test:e2e (531).
 
 ## Běží
 
-- Vlna 1: WP-format, WP-text-1 až WP-text-4.
+- Kontrola celku (reviewer, QA, vizuální kontrola, Codex).
 
 ## Čeká
 
-- Rozhodnutí o formátu (arbitr) na výsledky WP-format.
-- WP-scenes na rozhodnutí o formátu.
-- Redakční kontrola textů (game-critic, dvě kola) na textové balíčky.
-- Kontrola celku, PR, CI.
+- Pull request do `main` a CI.
+- `docs/plan/REPORT.md`.
