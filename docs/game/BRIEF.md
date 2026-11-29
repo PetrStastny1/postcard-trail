@@ -124,7 +124,7 @@ Na začátku je dostupná Paříž. Dokončení v libovolném skóre odemkne ná
 | Správně / chybně | 220 ms, ease-out, symbol a změna rámečku | dva tóny / jeden měkký tón | 25 ms jen správně, pokud podporováno a povoleno |
 | Další scéna | 250 ms opacity ease-in-out, značka trasy o krok | žádný | žádná |
 | Získání pohlednice | 550 ms, ease-out, pohlednice se vysune | krátký akord | 35 ms podle nastavení |
-| Úvod | smyčka 8 000 ms, odlesky a loď se vrátí přes okraj | ticho | žádná |
+| Úvod | smyčka 8 000 ms, odlesky a loď se vrátí přes okraj | bez zvukových podnětů, po prvním vstupu hudba úvodu (§11) | žádná |
 
 Při `prefers-reduced-motion` a v herním nastavení Bez animací nahradí pohyb statický obraz nebo změna stavu do 100 ms.
 
@@ -186,7 +186,7 @@ V ostatních oknech je nahoře viditelný **×** a odkaz **Úvod / Home**. Kří
 | Načítání | Logo, stav načítání a při chybě opakování. Úvod se zobrazí po načtení jeho základního rozhraní, scéna hry se řeší zvlášť. |
 | Mapa | Vlastní schéma Evropy s 20 vydanými body při startu a s dalšími body při aktualizacích podle §5. Pořadí je zřetelné v seznamu pod mapou. Blízké body tvoří skupiny s počtem, kliknutí mapu přiblíží a seznam pod ní stále umožní aktivovat konkrétní město. Detail zamčeného města ukáže podmínku a detail vydané trasy ukáže scénu, hvězdy a „Hrát“ nebo „Znovu“. |
 | Otázka a výsledek zastávky | Název města, počet 1–10 (v denní 1–3), čára trasy, scéna, obtížnost, otázka, čtyři volby, čas a žolíky. Výsledek přidá větu a Další, žolíky zmizí. Křížek ukládá a vrací na úvod. |
-| Pauza a nastavení | Pauza: Pokračovat, Nastavení, Úvod a Přeskočit za video, pokud je tento žolík dostupný. Nastavení: jazyk, zvuk, vibrace, omezení pohybu a režim bez časového limitu s termínem účinku. Křížek pauzy pokračuje, křížek nastavení vrátí do rodiče. |
+| Pauza a nastavení | Pauza: Pokračovat, Nastavení, Úvod a Přeskočit za video, pokud je tento žolík dostupný. Nastavení: jazyk, zvuk, hudba, vibrace, omezení pohybu a režim bez časového limitu s termínem účinku. Křížek pauzy pokračuje, křížek nastavení vrátí do rodiče. |
 | Souhrn města | Skóre z 10, série, hvězdy z 3, běžná pohlednice a nově odemčené město. Primární „Další město“, po posledním „Mapa“, vedlejší „Hrát znovu“. Při nízkém skóre nabídne stejný souhrn s dosaženými 0–3 hvězdami. Křížek vede na úvod. |
 | Potvrzení změny průchodu | Dvě volby „Ponechat průchod“ a „Zahodit a začít“. Křížek i první volba vracejí do původního okna výběru, Úvod zachová rozehraný postup. |
 | Sbírka a detail karty | Jedna pozice za každé vydané město. U získané karty je detail s ilustrací, městem a krátkou větou ze zastávky. Detail × vrací do sbírky. |
@@ -196,7 +196,9 @@ V ostatních oknech je nahoře viditelný **×** a odkaz **Úvod / Home**. Kří
 
 ## 11. Zvuk
 
-Web Audio syntéza pro kliknutí, správnou/chybnou odpověď a dokončení města. Výchozí hlasitost 60 % po prvním vstupu. Úvod je tichý. Vypnutí zvuku platí ihned a uloží se. Reklama ztlumí zvuk po dobu přehrávání, pak se obnoví uložená úroveň. Každá zvuková odezva má viditelný ekvivalent.
+Web Audio syntéza pro kliknutí, správnou/chybnou odpověď a dokončení města. Výchozí hlasitost 60 % po prvním vstupu. Úvod nemá zvukové podněty. Vypnutí zvuku platí ihned a uloží se. Reklama ztlumí zvuk po dobu přehrávání, pak se obnoví uložená úroveň. Každá zvuková odezva má viditelný ekvivalent.
+
+Hudba (Petr, 28. 11. 2026): dvě smyčky ze Suno (placený plán, komerční použití), schválené jen ve verzi v2. `menu-loop-v2.mp3` hraje na úvodu, mapě, sbírce, denním přehledu a souhrnech, `window-seat-loop-v2.mp3` ve hře (otázka, výsledek, pauza, zvětšení, okna přeskočení). Při přechodu úvod ↔ hra se skladby prolnou zhruba za 1 s. Hraje přes Web Audio ve smyčce bez mezery a je zřetelně tišší než zvukové podněty. Nastavení má samostatný přepínač Hudba (výchozí zapnutý), nezávislý na zvuku; změna platí ihned a uloží se. Hudba mlčí během reklamy, při ztlumení z portálu (to nemění uložené nastavení) a ve skryté stránce. Načítá se líně až po prvním vstupu hráče, takže není ve startovním payloadu, a nejdřív skladba aktuální obrazovky. V paměti je rozbalená jen skladba, která hraje; druhá zůstává jen komprimovaná a rozbalí se až při přechodu, kvůli slabším mobilům. Hudba je doplněk: když se nenačte, hra pokračuje bez ní a bez chybové hlášky. Viditelný ekvivalent nemá, nenese žádnou informaci.
 
 ## 12. Portál a monetizace
 
