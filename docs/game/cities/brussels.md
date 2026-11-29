@@ -7,7 +7,7 @@
 ## BRU01 · Lehká
 
 - **Místo CS / EN** — Na plošině Heysel / On the Heysel plateau.
-- **Scéna** — Z Esplanade de l’Atomium zobrazit ocelové koule a spojovací trubky v úplné sestavě, bez písma na podstavci.
+- **Scéna** — Průhled kamenným obloukem mezi cihlovou a kamennou zdí: ocelové koule a spojovací trubky v úplné sestavě, u paty nízký pavilon a dlážděná cesta mezi živými ploty, bez písma na podstavci.
 - **Popis scény CS / EN** — Velké kovové koule spojené šikmými i svislými trubkami / Large metal spheres joined by diagonal and upright tubes.
 - **CS** — Kterou bruselskou dominantu máš před sebou? **Atomium** · Evropský parlament · Bazilika v Koekelbergu · Vítězný oblouk v Cinquantenaire.
 - **EN** — Which Brussels landmark can you see? **Atomium** · European Parliament · Basilica of Koekelberg · Cinquantenaire Arch.
@@ -18,7 +18,7 @@
 ## BRU02 · Lehká
 
 - **Místo CS / EN** — Pod věží na Grand-Place / Under the tower on the Grand-Place.
-- **Scéna** — Dvě křídla radnice rozdílné délky s věží mezi nimi. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Z kavárenské terasy pod markýzou: vysoká štíhlá gotická věž mezi dvěma bohatě zdobenými křídly rozdílné délky, v popředí kavárenský stolek. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoká štíhlá věž stojí mezi dvěma bohatě členěnými křídly rozdílné délky / A tall slender tower separates two ornate wings of unequal length.
 - **CS** — Která známá bruselská budova má na rozdíl od sousedních cechovních domů vysokou štíhlou věž posunutou mezi křídly? **Bruselská radnice** · Královský palác · Bruselská burza · Královský dům.
 - **EN** — Which prominent Brussels building has a tall slender tower set slightly off-centre between its wings? **Brussels Town Hall** · Royal Palace · Brussels Stock Exchange · King’s House.
@@ -84,8 +84,8 @@
 ## BRU08 · Těžká
 
 - **Místo CS / EN** — Z horní hrany schodů nad zahradou / From the top of the steps above the garden.
-- **Scéna** — Terasové schody a pravidelná zahrada pod pohledovou osou na špičku radnice. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Terasové schody a pravidelná zahrada pod pohledovou osou na špičku radnice / Terraced steps and a formal garden aligned with the city hall spire in the distance.
+- **Scéna** — Z horní hrany schodů terasové schody a pravidelná zahrada se stříhanými keři, v ose jezdecká socha a v dálce nad střechami štíhlá gotická věž. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Terasové schody a pravidelná zahrada s jezdeckou sochou v ose, v dálce štíhlá gotická věž / Terraced steps and a formal garden with an equestrian statue on its axis and a slender Gothic spire in the distance.
 - **CS** — Který bruselský prostor má tento výhled přes pravidelné záhony dolů k městu? Parc de Bruxelles · Cinquantenaire · **Mont des Arts** · Place Flagey.
 - **EN** — Which Brussels space looks down over formal beds towards the city centre? Parc de Bruxelles · Cinquantenaire · **Mont des Arts** · Place Flagey.
 - **Po odpovědi CS** — Z horní hrany schodů nad zahradou je dobře vidět terasové schody a pravidelná zahrada pod pohledovou osou na špičku radnice.
@@ -108,7 +108,7 @@
 ## BRU10 · Expert
 
 - **Místo CS / EN** — Na Place Royale ve směru parku / On Place Royale facing the park.
-- **Scéna** — Úplný pohled na Place Royale s jezdeckou sochou, symetrickou řadou světlých průčelí a průčelím sv. Jakuba v ose; bez názvů.
+- **Scéna** — Úplný pohled na náměstí s jezdeckou sochou s praporem vpravo, symetrickou řadou světlých průčelí a sloupovým portikem kostela se zvonicí v ose; bez názvů.
 - **Popis scény CS / EN** — Jezdecká socha na prostranství mezi pravidelnými světlými průčelími a portikus v její ose / An equestrian statue on an open square between regular pale façades, aligned with a portico.
 - **CS** — Které bruselské náměstí má v ose řad světlých palácových průčelí malý kostel s portikem a jezdeckou sochu? **Place Royale** · Grand-Place · Place du Grand Sablon · Place de la Monnaie.
 - **EN** — Which Brussels square has a porch-fronted church and an equestrian statue on an axis of pale palace façades? **Place Royale** · Grand-Place · Place du Grand Sablon · Place de la Monnaie.

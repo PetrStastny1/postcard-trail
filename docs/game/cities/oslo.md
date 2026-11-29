@@ -63,8 +63,8 @@
 ## OSL06 · Těžká
 
 - **Místo CS / EN** — Na Akershusstrand / On Akershusstrand.
-- **Scéna** — Od Akershusstranda vykreslit nábřežní výběžek, nízké provozní budovy u terminálu a zelený val pevnosti za ním, bez nápisů.
-- **Popis scény CS / EN** — Široké molo s nízkými budovami v místě, kde se zelené hradby dotýkají přístavu / A broad quay with low buildings below green fortress ramparts.
+- **Scéna** — Z nábřeží: žlutá budova se stupňovitým štítem a nízké provozní budovy podél širokého mola, za nimi zelený skalnatý svah s hradbami a stromy, u mola trajekt; bez nápisů.
+- **Popis scény CS / EN** — Široké molo s nízkými budovami v místě, kde se zelené hradby dotýkají přístavu / A broad quay with low buildings below green ramparts.
 - **CS** — Který přístavní výběžek leží přímo pod hradem Akershus vedle trajektového mola? **Vippetangen** · Tjuvholmen · Sørenga · Bygdøy.
 - **EN** — Which harbour point lies directly below Akershus Fortress beside a ferry quay? **Vippetangen** · Tjuvholmen · Sørenga · Bygdøy.
 - **Po odpovědi CS** — Pod valy Akershusu leží přístavní výběžek Vippetangen s trajektovými moly.
@@ -96,8 +96,8 @@
 ## OSL09 · Expert
 
 - **Místo CS / EN** — Z mostku k Tjuvholmenu při pohledu zpět / From the footbridge to Tjuvholmen looking back.
-- **Scéna** — Kryté průčelí podél dlouhého mola s plachetnicemi a dvě radniční věže za přístavem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Kryté průčelí podél dlouhého mola s plachetnicemi a dvě radniční věže za přístavem / A long row of quayside buildings next to sailing boats with both city hall towers beyond the marina.
+- **Scéna** — Z lávky se zakřiveným zábradlím: cihlové a prosklené domy s markýzami podél dlouhého mola, plachetnice v přístavu a za ním dvě hranaté cihlové věže. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Řada budov podél dlouhého mola s plachetnicemi a dvě cihlové věže za přístavem / A long row of quayside buildings next to sailing boats with two brick towers beyond the marina.
 - **CS** — Kterou část osloského nábřeží poznáš podle dlouhého mola, přístavu pro jachty a dvojité věže radnice v pozadí? Bjørvika · Sørenga · **Aker Brygge** · Vippetangen.
 - **EN** — Which Oslo waterfront area can you recognise by the long quay, marina and twin city hall towers in the background? Bjørvika · Sørenga · **Aker Brygge** · Vippetangen.
 - **Po odpovědi CS** — Z mostku do Tjuvholmenu máš za plachetnicemi dlouhé molo Aker Brygge a věže radnice.

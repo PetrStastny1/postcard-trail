@@ -79,8 +79,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/REY02.webp",
       "sceneAlt": {
-        "en": "A standing bronze figure in a long cloak with a hand by the sword hilt, set against a stepped church front",
-        "cs": "Stojící bronzová postava v dlouhém plášti s rukou u jílce a stupňovité kostelní čelo za ní"
+        "en": "A long-haired bronze figure in a cloak and mail shirt, holding an axe with a hand on the sword hilt, on a tall plinth against a blue sky",
+        "cs": "Bronzová postava s dlouhými vlasy v plášti a kroužkové zbroji, se sekerou a s rukou na jílci meče, na vysokém podstavci proti modré obloze"
       },
       "question": {
         "en": "Who does this Reykjavík statue depict?",
@@ -125,7 +125,7 @@
         "https://www.hallgrimskirkja.is/en-gb/new-page"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Reykjavik-32-Hallgrimskirche-Leifur_Eiriksson-2018-gje.jpg"
+        "https://commons.wikimedia.org/wiki/File:Leif_Erikson_(2753572880).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -193,18 +193,18 @@
     {
       "id": "REY04",
       "place": {
-        "en": "On the bank by city hall",
-        "cs": "Na břehu u městské radnice"
+        "en": "On the lakeside path by Tjörnin",
+        "cs": "Na stezce u břehu Tjörnin"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/REY04.webp",
       "sceneAlt": {
-        "en": "Still water with green banks, waterfowl and city hall right at the edge",
-        "cs": "Klidná plocha se zelenými břehy, vodními ptáky a budovou radnice přímo u hladiny"
+        "en": "Swans and ducks on calm water, geese on a grassy bank and a white church with a green spire among colourful houses across the water",
+        "cs": "Labutě a kachny na klidné vodě, husy na travnatém břehu a za vodou bílý kostel se zelenou věží mezi barevnými domy"
       },
       "question": {
-        "en": "What is the Reykjavík lake with city hall right on its bank called?",
-        "cs": "Jak se jmenuje reykjavické jezero s radnicí přímo na břehu?"
+        "en": "What is the small lake in the centre of Reykjavík with swans, ducks and geese called?",
+        "cs": "Jak se jmenuje malé jezero v centru Reykjavíku s labutěmi, kachnami a husami?"
       },
       "choices": [
         {
@@ -238,14 +238,14 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the bank by city hall, you can see still water with green banks, waterfowl and city hall right at the edge.",
-        "cs": "Na břehu u městské radnice je dobře vidět klidná plocha se zelenými břehy, vodními ptáky a budovou radnice přímo u hladiny."
+        "en": "Swans and ducks swim on Tjörnin, with the white Fríkirkjan church and its green spire across the water.",
+        "cs": "Na Tjörnin plavou labutě a kachny a za vodou stojí bílý kostel Fríkirkjan se zelenou věží."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Tj%C3%B6rnin"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Tjörnin,_Reykjavik.jpg"
+        "https://commons.wikimedia.org/wiki/File:Fr%C3%ADkirkjan_and_Tj%C3%B6rnin_lake.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -373,18 +373,18 @@
     {
       "id": "REY07",
       "place": {
-        "en": "Beside Parliament on Austurvöllur",
-        "cs": "Vedle parlamentu na Austurvölluru"
+        "en": "On the lawn of Austurvöllur",
+        "cs": "Na trávníku Austurvölluru"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/REY07.webp",
       "sceneAlt": {
-        "en": "A square with a lawn, bordered by a dark stone building and a low pale church",
-        "cs": "Travnaté prostranství, vedle sebe tmavý kamenný dům a nízký světlý kostel"
+        "en": "A bronze statue of a man in a long coat on a tall plinth in the middle of a lawn, with people on the grass and benches and colourful houses with cafés around it",
+        "cs": "Bronzová socha muže v dlouhém kabátě na vysokém podstavci uprostřed trávníku, kolem lidé na trávě a lavičkách a barevné domy s kavárnami"
       },
       "question": {
-        "en": "Which Reykjavík square has the dark parliament house next to a low white cathedral?",
-        "cs": "Které reykjavické náměstí poznáš podle tmavého domu parlamentu a nízké bílé katedrály vedle něj?"
+        "en": "Which Reykjavík square has a statue of the independence leader Jón Sigurðsson in the middle of its lawn?",
+        "cs": "Které reykjavické náměstí má uprostřed trávníku sochu vůdce hnutí za nezávislost Jóna Sigurðssona?"
       },
       "choices": [
         {
@@ -418,14 +418,14 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Parliament and the cathedral sit side by side on Austurvöllur.",
-        "cs": "Na Austurvölluru stojí parlament a katedrála vedle sebe."
+        "en": "A statue of Jón Sigurðsson, leader of Iceland’s independence movement, stands in the middle of the Austurvöllur lawn.",
+        "cs": "Uprostřed trávníku na Austurvölluru stojí socha Jóna Sigurðssona, vůdce islandského hnutí za nezávislost."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Austurv%C3%B6llur"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Austurv%C3%B6llur_2023.jpg"
+        "https://commons.wikimedia.org/wiki/File:Austurv%C3%B6llur_-_a_sunny_day.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

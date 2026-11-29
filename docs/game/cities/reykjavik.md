@@ -18,18 +18,18 @@
 ## REY02 · Lehká
 
 - **Místo CS / EN** — U pomníku před Hallgrímskirkjou / By the monument outside Hallgrímskirkja.
-- **Scéna** — Portrét celé bronzové postavy stojící na vysokém štíhlém podstavci, s pláštěm, přilbicí a rukou na jílci, pod basaltovými tvary průčelí v pozadí. Jméno na soklu skrýt perspektivou.
-- **Popis scény CS / EN** — Stojící bronzová postava v dlouhém plášti s rukou u jílce a stupňovité kostelní čelo za ní / A standing bronze figure in a long cloak with a hand by the sword hilt, set against a stepped church front.
+- **Scéna** — Detail sochy zespodu proti modré obloze: bronzová postava bez přilby s dlouhými vlasy, v plášti a kroužkové zbroji, v jedné ruce sekera, druhá ruka na jílci meče, pod ní horní část vysokého žulového podstavce. Kostel ani jméno na soklu nejsou v záběru.
+- **Popis scény CS / EN** — Bronzová postava s dlouhými vlasy v plášti a kroužkové zbroji, se sekerou a s rukou na jílci meče, na vysokém podstavci proti modré obloze / A long-haired bronze figure in a cloak and mail shirt, holding an axe with a hand on the sword hilt, on a tall plinth against a blue sky.
 - **CS** — Koho představuje tato reykjavická socha? Ingólfur Arnarson · Jón Sigurðsson · **Leif Eriksson** · Snorri Sturluson.
 - **EN** — Who does this Reykjavík statue depict? Ingólfur Arnarson · Jón Sigurðsson · **Leif Erikson** · Snorri Sturluson.
 - **Po odpovědi CS** — Před Hallgrímskirkjou stojí na podstavci socha mořeplavce Leifa Erikssona.
 - **After answering EN** — A statue of the explorer Leif Erikson stands on a tall plinth outside Hallgrímskirkja.
-- **Stabilní** · [Zdroj](<https://www.hallgrimskirkja.is/en-gb/new-page>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Reykjavik-32-Hallgrimskirche-Leifur_Eiriksson-2018-gje.jpg>).
+- **Stabilní** · [Zdroj](<https://www.hallgrimskirkja.is/en-gb/new-page>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Leif_Erikson_(2753572880).jpg>).
 
 ## REY03 · Lehká
 
 - **Místo CS / EN** — U skleněné budovy u přístavu / By the glass building at the harbour.
-- **Scéna** — Po přechodu z centra k přístavu šikmo vyfotit skleněná mnohoúhelníková pole Harpy, několik odlišných odrazů a moře po straně.
+- **Scéna** — Šikmý pohled z dlážděného nábřeží s pacholaty na stavbu se skleněným pláštěm z vystupujících mnohoúhelníků s několika barevnými odlesky, prosklené přízemí a moře po straně.
 - **Popis scény CS / EN** — Rozsáhlá stěna z vystupujících skleněných mnohoúhelníků přímo u vody / A broad wall of projecting polygonal glass modules beside the sea.
 - **CS** — Kterou stavbu v Reykjavíku poznáš podle skleněného pláště z prostorových mnohoúhelníků u moře? **Harpa** · Perlan · Islandské národní muzeum · Severský dům.
 - **EN** — Which Reykjavík landmark has a waterfront skin of three-dimensional glass polygons? **Harpa** · Perlan · National Museum of Iceland · Nordic House.
@@ -39,14 +39,14 @@
 
 ## REY04 · Lehká
 
-- **Místo CS / EN** — Na břehu u městské radnice / On the bank by city hall.
-- **Scéna** — Klidná plocha se zelenými břehy, vodními ptáky a budovou radnice přímo u hladiny. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Klidná plocha se zelenými břehy, vodními ptáky a budovou radnice přímo u hladiny / Still water with green banks, waterfowl and city hall right at the edge.
-- **CS** — Jak se jmenuje reykjavické jezero s radnicí přímo na břehu? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
-- **EN** — What is the Reykjavík lake with city hall right on its bank called? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
-- **Po odpovědi CS** — Na břehu u městské radnice je dobře vidět klidná plocha se zelenými břehy, vodními ptáky a budovou radnice přímo u hladiny.
-- **After answering EN** — On the bank by city hall, you can see still water with green banks, waterfowl and city hall right at the edge.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tj%C3%B6rnin>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Tjörnin,_Reykjavik.jpg>)
+- **Místo CS / EN** — Na stezce u břehu Tjörnin / On the lakeside path by Tjörnin.
+- **Scéna** — Klidná hladina s labutěmi a kachnami, na travnatém břehu v popředí husy a mokrá dlážděná cesta, za vodou bílý kostel se zelenou střechou a štíhlou zelenou věží a řada barevných domů. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Labutě a kachny na klidné vodě, husy na travnatém břehu a za vodou bílý kostel se zelenou věží mezi barevnými domy / Swans and ducks on calm water, geese on a grassy bank and a white church with a green spire among colourful houses across the water.
+- **CS** — Jak se jmenuje malé jezero v centru Reykjavíku s labutěmi, kachnami a husami? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
+- **EN** — What is the small lake in the centre of Reykjavík with swans, ducks and geese called? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
+- **Po odpovědi CS** — Na Tjörnin plavou labutě a kachny a za vodou stojí bílý kostel Fríkirkjan se zelenou věží.
+- **After answering EN** — Swans and ducks swim on Tjörnin, with the white Fríkirkjan church and its green spire across the water.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tj%C3%B6rnin>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fr%C3%ADkirkjan_and_Tj%C3%B6rnin_lake.jpg>)
 
 ## REY05 · Těžká
 
@@ -72,14 +72,14 @@
 
 ## REY07 · Těžká
 
-- **Místo CS / EN** — Vedle parlamentu na Austurvölluru / Beside Parliament on Austurvöllur.
-- **Scéna** — Rozšířit výřez na travnaté náměstí, tmavé průčelí parlamentu a světlou nízkou katedrálu na stejné hraně, bez uvedení názvu.
-- **Popis scény CS / EN** — Travnaté prostranství, vedle sebe tmavý kamenný dům a nízký světlý kostel / A square with a lawn, bordered by a dark stone building and a low pale church.
-- **CS** — Které reykjavické náměstí poznáš podle tmavého domu parlamentu a nízké bílé katedrály vedle něj? **Austurvöllur** · Ingólfstorg · Lækjartorg · Hlemmur.
-- **EN** — Which Reykjavík square has the dark parliament house next to a low white cathedral? **Austurvöllur** · Ingólfstorg · Lækjartorg · Hlemmur.
-- **Po odpovědi CS** — Na Austurvölluru stojí parlament a katedrála vedle sebe.
-- **After answering EN** — Parliament and the cathedral sit side by side on Austurvöllur.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Austurv%C3%B6llur>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Austurv%C3%B6llur_2023.jpg>)
+- **Místo CS / EN** — Na trávníku Austurvölluru / On the lawn of Austurvöllur.
+- **Scéna** — Z lavičky na okraji trávníku čelní pohled na bronzovou sochu muže v dlouhém kabátě na vysokém kamenném podstavci uprostřed travnatého náměstí, lidé sedí na trávě a na lavičkách, po stranách barevné domy s kavárnami a slunečníky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Bronzová socha muže v dlouhém kabátě na vysokém podstavci uprostřed trávníku, kolem lidé na trávě a lavičkách a barevné domy s kavárnami / A bronze statue of a man in a long coat on a tall plinth in the middle of a lawn, with people on the grass and benches and colourful houses with cafés around it.
+- **CS** — Které reykjavické náměstí má uprostřed trávníku sochu vůdce hnutí za nezávislost Jóna Sigurðssona? **Austurvöllur** · Ingólfstorg · Lækjartorg · Hlemmur.
+- **EN** — Which Reykjavík square has a statue of the independence leader Jón Sigurðsson in the middle of its lawn? **Austurvöllur** · Ingólfstorg · Lækjartorg · Hlemmur.
+- **Po odpovědi CS** — Uprostřed trávníku na Austurvölluru stojí socha Jóna Sigurðssona, vůdce islandského hnutí za nezávislost.
+- **After answering EN** — A statue of Jón Sigurðsson, leader of Iceland’s independence movement, stands in the middle of the Austurvöllur lawn.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Austurv%C3%B6llur>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Austurv%C3%B6llur_-_a_sunny_day.jpg>)
 
 ## REY08 · Těžká
 
@@ -108,7 +108,7 @@
 ## REY10 · Expert
 
 - **Místo CS / EN** — Při pohledu přes moře ze Sæbraut / Looking across the water from Sæbraut.
-- **Scéna** — Široký členěný horský masiv Esja přes záliv, bez záměny s odděleným ostrovem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Široký členitý horský masiv se sněhem na vrcholcích přes záliv, pod ním úzký pás zástavby na protějším břehu, v popředí pobřežní promenáda s lavičkou, chodci a cyklostezkou podél kamenného náspu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Široký členitý horský hřeben na protějším břehu / A broad mountain ridge with several peaks on the far shore.
 - **CS** — Který dlouhý horský masiv stojí naproti Reykjavíku za otevřenou vodou Faxaflói? **Esja** · Hekla · Kirkjufell · Snæfellsjökull.
 - **EN** — Which long mountain massif stands opposite Reykjavík across the waters of Faxaflói? **Esja** · Hekla · Kirkjufell · Snæfellsjökull.

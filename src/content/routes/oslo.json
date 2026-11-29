@@ -319,7 +319,7 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/OSL06.webp",
       "sceneAlt": {
-        "en": "A broad quay with low buildings below green fortress ramparts",
+        "en": "A broad quay with low buildings below green ramparts",
         "cs": "Široké molo s nízkými budovami v místě, kde se zelené hradby dotýkají přístavu"
       },
       "question": {
@@ -499,8 +499,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/OSL09.webp",
       "sceneAlt": {
-        "en": "A long row of quayside buildings next to sailing boats with both city hall towers beyond the marina",
-        "cs": "Kryté průčelí podél dlouhého mola s plachetnicemi a dvě radniční věže za přístavem"
+        "en": "A long row of quayside buildings next to sailing boats with two brick towers beyond the marina",
+        "cs": "Řada budov podél dlouhého mola s plachetnicemi a dvě cihlové věže za přístavem"
       },
       "question": {
         "en": "Which Oslo waterfront area can you recognise by the long quay, marina and twin city hall towers in the background?",
