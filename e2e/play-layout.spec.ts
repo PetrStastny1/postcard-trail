@@ -88,6 +88,19 @@ for (const { lang, size, scene, states } of runs) {
       const shownStop = paris.stops[state === 'result-skipped' ? 2 : 0]
       if (scene === 'final') await expect(page.locator('.scene-caption')).toHaveCount(0)
       else if (state !== 'error') await expect(page.locator('.scene-caption')).toHaveText(shownStop.sceneAlt[lang])
+      // The scene is rounded in all four corners: by the frame itself, or below by the description band under it.
+      const corners = await page.evaluate(() => {
+        const radius = (selector: string) => {
+          const node = document.querySelector(selector)
+          if (!node || getComputedStyle(node).display === 'none') return null
+          const style = getComputedStyle(node)
+          return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius, style.borderBottomLeftRadius]
+        }
+        return { frame: radius('.scene-frame'), caption: radius('.scene-caption') }
+      })
+      const round = ['12px', '12px', '12px', '12px']
+      if (scene === 'placeholder' && state !== 'error') expect(corners, `${state} corners`).toEqual({ frame: ['12px', '12px', '0px', '0px'], caption: ['0px', '0px', '12px', '12px'] })
+      else expect(corners.frame, `${state} corners`).toEqual(round)
       const layout = await inspectPlayLayout(page)
       expect(layout.problems, `${state} ${lang} ${size.width}x${size.height} ${scene}`).toEqual([])
       if (state !== 'error') sceneSizes.add(layout.scene)
