@@ -125,7 +125,7 @@
         "https://en.wikipedia.org/wiki/Royal_Swedish_Opera"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Kungliga_operan,_20230423.jpg"
+        "https://commons.wikimedia.org/wiki/File:Rider_and_Opera_-_panoramio.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -199,8 +199,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/STO04.webp",
       "sceneAlt": {
-        "en": "A long pale stone front with regular rows of windows and a stone ramp by the waterfront crossing",
-        "cs": "Dlouhé světlé kamenné průčelí, pravidelné řady oken a kamenná rampa u přechodu z nábřeží"
+        "en": "A long ochre front with regular rows of windows above a curving stone ramp with a balustrade by the water",
+        "cs": "Dlouhé okrové průčelí s pravidelnými řadami oken nad zaoblenou kamennou rampou s balustrádou u vody"
       },
       "question": {
         "en": "Which Stockholm landmark can you see?",
@@ -439,8 +439,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/STO08.webp",
       "sceneAlt": {
-        "en": "A brick hall on the far bank with three crowns topping its tower",
-        "cs": "Cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu"
+        "en": "Through an archway and across the water, a long brick building on the far bank and a tall tower topped with three gold crowns",
+        "cs": "Pohled obloukovým průchodem přes vodu na dlouhou cihlovou stavbu na protějším břehu a vysokou věž se třemi zlatými korunami na vrcholu"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -499,8 +499,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/STO09.webp",
       "sceneAlt": {
-        "en": "An openwork metal spire with sky visible through its lattice",
-        "cs": "Kovová prolamovaná špice, skrze jejíž mříž je vidět obloha"
+        "en": "From a café table, a brick church with a gilded chapel dome and a tall tower whose openwork metal spire shows the sky through its lattice",
+        "cs": "Od kavárenského stolku pohled na cihlový kostel s kaplí s pozlacenou kupolí a vysokou věží, jejíž prolamovanou kovovou špicí prosvítá obloha"
       },
       "question": {
         "en": "Which Stockholm church has an openwork metal spire and stands on a small island beside Gamla stan?",
@@ -545,7 +545,7 @@
         "https://en.wikipedia.org/wiki/Riddarholmen_Church"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Rhkyrkan_fr_staden.jpg"
+        "https://commons.wikimedia.org/wiki/File:Riddarholm_Church_2007_Stockholm.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",

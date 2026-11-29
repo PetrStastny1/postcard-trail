@@ -3,14 +3,13 @@ import { readFileSync } from 'node:fs'
 import { catalog, correctChoice, expectState, readRoute, seedStorage } from './game.ts'
 import { progressWith } from './screens.ts'
 
-// Brief §9: every stop of the 17 cities with delivered illustrations shows its final scene, decoded at full size and
-// without the description a placeholder carries. Vienna and Warsaw keep their placeholders for now, Stockholm all but
-// STO03 and STO05, which Petr delivered with PR #8, and STO10, its postcard scene, delivered after it.
+// Brief §9: every stop of the 18 cities with delivered illustrations shows its final scene, decoded at full size and
+// without the description a placeholder carries. Vienna and Warsaw keep their placeholders for now. Stockholm, whose
+// scenes Petr delivered last, is checked on its own together with its postcard scene STO10.
 
 const placeholderStopIds: string[] = JSON.parse(readFileSync(new URL('../public/scenes/placeholders.json', import.meta.url), 'utf8')).stopIds
-const placeholderCityIds = ['stockholm', 'vienna', 'warsaw']
+const placeholderCityIds = ['vienna', 'warsaw']
 const finalCities = catalog.cities.filter((city) => !placeholderCityIds.includes(city.id))
-const finalStockholmStopIds = ['STO03', 'STO05', 'STO10']
 
 /** Opens the run of the catalog city at `index`: Play starts the first city not yet completed. */
 async function startCity(page: Page, index: number) {
@@ -28,16 +27,15 @@ const decodedImage = (image: Locator) =>
 
 const shownScene = (page: Page) => decodedImage(page.locator('.scene-art'))
 
-test('17 cities are final and only Stockholm without STO03, STO05 and STO10, Vienna and Warsaw stay listed as placeholders', () => {
-  expect(finalCities).toHaveLength(17)
+test('18 cities are final and only Vienna and Warsaw stay listed as placeholders', () => {
+  expect(finalCities).toHaveLength(18)
   const placeholderStops = catalog.cities
     .filter((city) => placeholderCityIds.includes(city.id))
     .flatMap((city) => readRoute(city.id).stops.map((stop) => stop.id))
-    .filter((stopId) => !finalStockholmStopIds.includes(stopId))
   expect(placeholderStopIds).toEqual(placeholderStops)
 })
 
-for (const city of finalCities) {
+for (const city of finalCities.filter((city) => city.id !== 'stockholm')) {
   test(`every stop of ${city.name.en} shows its final 1280 px scene without a description, up to the summary`, async ({ page }) => {
     const route = readRoute(city.id)
     await startCity(page, catalog.cities.indexOf(city))
@@ -54,29 +52,29 @@ for (const city of finalCities) {
   })
 }
 
-test('a Stockholm placeholder scene still shows its description under the image', async ({ page }) => {
-  const stockholm = catalog.cities.find((city) => city.id === 'stockholm')
-  if (!stockholm) throw new Error('The catalog has no Stockholm.')
-  const stop = readRoute('stockholm').stops[0]
-  await startCity(page, catalog.cities.indexOf(stockholm))
+test('a Warsaw placeholder scene still shows its description under the image', async ({ page }) => {
+  const warsaw = catalog.cities.find((city) => city.id === 'warsaw')
+  if (!warsaw) throw new Error('The catalog has no Warsaw.')
+  const stop = readRoute('warsaw').stops[0]
+  expect(placeholderStopIds).toContain(stop.id)
+  await startCity(page, catalog.cities.indexOf(warsaw))
   await expectState(page, 'question')
   expect(await shownScene(page)).toEqual({ file: `${stop.id}.webp`, width: 1280, height: 1280 })
   await expect(page.locator('.scene-caption')).toHaveText(stop.sceneAlt.en)
 })
 
-test('Stockholm shows STO03, STO05 and STO10 as final 1280 px scenes without a description, the rest as placeholders, and STO10 as its postcard in the summary, the collection and on the map', async ({ page }) => {
+test('every stop of Stockholm shows its final 1280 px scene without a description, and STO10 as its postcard in the summary, the collection and on the map', async ({ page }) => {
   const stockholm = catalog.cities.find((city) => city.id === 'stockholm')
   if (!stockholm) throw new Error('The catalog has no Stockholm.')
   expect(stockholm.postcard.sceneAsset).toBe('scenes/STO10.webp')
   const finalPostcard = { file: 'STO10.webp', width: 1280, height: 1280 }
   const route = readRoute('stockholm')
-  expect(route.stops.map((stop) => stop.id)).toEqual(expect.arrayContaining(finalStockholmStopIds))
   await startCity(page, catalog.cities.indexOf(stockholm))
-  for (const stop of route.stops) {
+  for (const [index, stop] of route.stops.entries()) {
     await expectState(page, 'question')
+    await expect(page.locator('.play-title')).toHaveText(`${stockholm.name.en} · ${index + 1}/10`)
     expect(await shownScene(page)).toEqual({ file: `${stop.id}.webp`, width: 1280, height: 1280 })
-    if (finalStockholmStopIds.includes(stop.id)) await expect(page.locator('.scene-caption')).toHaveCount(0)
-    else await expect(page.locator('.scene-caption')).toHaveText(stop.sceneAlt.en)
+    await expect(page.locator('.scene-caption')).toHaveCount(0)
     await correctChoice(page, stop).click()
     await expectState(page, 'result')
     await page.locator('.next').click()

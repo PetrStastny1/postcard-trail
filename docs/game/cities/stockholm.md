@@ -2,7 +2,7 @@
 
 **Trasa** — Norrmalm → most Norrbro → Královský palác → Skeppsbron → Gamla stan → Riddarholmen → Slussen → Södermalm.
 **Pohlednice** — scéna STO10.
-**Ověřeno** — 26. 11. 2026. Otázky STO03 a STO10 a ilustrace STO03, STO05 a STO10 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Otázky STO03 a STO10 upraveny a ověřeny 29. 11. 2026, ilustrace všech deseti zastávek porovnány s texty 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## STO01 · Lehká
 
@@ -18,18 +18,18 @@
 ## STO02 · Lehká
 
 - **Místo CS / EN** — Na Gustav Adolfs torg / On Gustav Adolfs torg.
-- **Scéna** — Celek operního průčelí z Gustav Adolfs torg, jezdec v popředí a tmavé římsy nad řadou vstupních otvorů.
+- **Scéna** — Šikmý pohled přes Gustav Adolfs torg na celé světlé průčelí se sloupy v patře nad vstupem, tmavou zdobenou stříškou nad řadou obloukových vchodů a sochami na atice; vlevo v popředí jezdecká socha na vysokém podstavci, kolem chodci.
 - **Popis scény CS / EN** — Dlouhé světlé průčelí se sloupy nad vstupem a jezdeckou sochou v popředí / A broad pale façade with columns above the entrance and an equestrian statue in front.
 - **CS** — Kterou stockholmskou kulturní stavbu poznáš podle vysokých sloupů nad vchody u jezdecké sochy? **Královská opera** · Královské dramatické divadlo · Koncertní dům · Národní muzeum.
 - **EN** — Which Stockholm arts venue has these tall columns above the doors by the equestrian statue? **Royal Swedish Opera** · Royal Dramatic Theatre · Stockholm Concert Hall · Nationalmuseum.
 - **Po odpovědi CS** — Na Gustav Adolfs torg stojíš před Královskou operou.
 - **After answering EN** — On Gustav Adolfs torg, you are outside the Royal Swedish Opera.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Royal_Swedish_Opera>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kungliga_operan,_20230423.jpg>)
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Royal_Swedish_Opera>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Rider_and_Opera_-_panoramio.jpg>)
 
 ## STO03 · Lehká
 
 - **Místo CS / EN** — Z protějšího nábřeží / From the opposite quay.
-- **Scéna** — Pohled ze Söder Mälarstrand přes vodu na západní stranu Gamla stan u Kornhamnstorg: souvislá řada vysokých úzkých starých domů v okrové, červené a žluté se strmými měděnými a taškovými střechami a kamenným nábřežím. Palác, kostelní věže ani radnici nezabírat.
+- **Scéna** — Pohled ze Söder Mälarstrand přes vodu na protější ostrov u Kornhamnstorg: souvislá řada vysokých úzkých starých domů v okrové, červené a žluté se strmými měděnými a taškovými střechami a kamenným nábřežím. Palác, kostelní věže ani radnici nezabírat.
 - **Popis scény CS / EN** — Za vodou souvislá řada vysokých úzkých barevných domů se strmými střechami nad kamenným nábřežím / Across the water, a continuous row of tall narrow colourful houses with steep roofs above a stone quay.
 - **CS** — Jak se jmenuje historická ostrovní čtvrť za vodou? **Gamla stan** · Djurgården · Östermalm · Södermalm.
 - **EN** — What is the historic island district across the water called? **Gamla stan** · Djurgården · Östermalm · Södermalm.
@@ -40,8 +40,8 @@
 ## STO04 · Lehká
 
 - **Místo CS / EN** — U kamenné rampy na konci Norrbro / By the stone ramp beyond Norrbro.
-- **Scéna** — Pohled ze severu na masivní palác s nízkou jednolitou střechou, pravidelnými okny, zaoblenou rampou a pruhem vody na okraji. Vstupní označení je mimo obraz.
-- **Popis scény CS / EN** — Dlouhé světlé kamenné průčelí, pravidelné řady oken a kamenná rampa u přechodu z nábřeží / A long pale stone front with regular rows of windows and a stone ramp by the waterfront crossing.
+- **Scéna** — Pohled ze severu na masivní stavbu s nízkou jednolitou střechou s balustrádou, okrovými horními patry s pravidelnými okny a světlým kamenným přízemím; v popředí mokrá dlažba a zaoblená kamenná rampa s balustrádou, vpravo pruh vody. Vstupní označení je mimo obraz.
+- **Popis scény CS / EN** — Dlouhé okrové průčelí s pravidelnými řadami oken nad zaoblenou kamennou rampou s balustrádou u vody / A long ochre front with regular rows of windows above a curving stone ramp with a balustrade by the water.
 - **CS** — Kterou stockholmskou stavbu vidíš? **Královský palác** · Stockholmská radnice · Národní muzeum · Budova švédského parlamentu.
 - **EN** — Which Stockholm landmark can you see? **Royal Palace** · Stockholm City Hall · Nationalmuseum · Swedish Parliament House.
 - **Po odpovědi CS** — Na konci mostu Norrbro se u vstupu do Gamla stan zvedá Královský palác.
@@ -75,7 +75,7 @@
 ## STO07 · Těžká
 
 - **Místo CS / EN** — U úpatí ulice ze směru Västerlånggatan / At the foot of the lane off Västerlånggatan.
-- **Scéna** — Od křižovatky s Västerlånggatan vystavět vzestupnou osu Tyska Brinken s německým kostelem nahoře; ověřit přesný pohled z dolního konce ulice.
+- **Scéna** — Z dolního konce ulice u Västerlånggatan pohled vzhůru úzkou dlážděnou uličkou s nízkými schody mezi okrovými a červenými domy k cihlové kostelní věži se zelenou měděnou lucernou a štíhlou tmavou špicí.
 - **Popis scény CS / EN** — Úzká dlážděná ulice stoupá mezi starými domy ke štíhlé tmavé věži / A narrow paved lane rises between old buildings towards a slim dark spire.
 - **CS** — Kterou pěší ulici ve starém Stockholmu poznáš podle úzkého svažitého pohledu mezi domy k tmavé špici Německého kostela? **Tyska Brinken** · Drottninggatan · Västerlånggatan · Strandvägen.
 - **EN** — Which old Stockholm pedestrian street gives this narrow uphill view to the German Church’s dark spire? **Tyska Brinken** · Drottninggatan · Västerlånggatan · Strandvägen.
@@ -86,8 +86,8 @@
 ## STO08 · Těžká
 
 - **Místo CS / EN** — Z Evert Taubes terrass na Riddarholmenu / From Evert Taubes terrass on Riddarholmen.
-- **Scéna** — Cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu / A brick hall on the far bank with three crowns topping its tower.
+- **Scéna** — Obloukovým průchodem mezi domy a přes kamennou balustrádu terasy pohled přes vodu na protější břeh: dlouhá cihlová stavba se zelenou střechou a arkádami u vody, na jejím pravém konci vysoká hranatá cihlová věž se třemi zlatými korunami na vrcholu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Pohled obloukovým průchodem přes vodu na dlouhou cihlovou stavbu na protějším břehu a vysokou věž se třemi zlatými korunami na vrcholu / Through an archway and across the water, a long brick building on the far bank and a tall tower topped with three gold crowns.
 - **CS** — Kterou stavbu máš před sebou? Stockholmský palác · **Stockholmská radnice** · Švédský parlament · Nordické muzeum.
 - **EN** — Which building is in front of you? Stockholm Palace · **Stockholm City Hall** · Swedish Parliament House · Nordic Museum.
 - **Po odpovědi CS** — Z Evert Taubes terrass na Riddarholmenu je dobře vidět cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu.
@@ -97,13 +97,13 @@
 ## STO09 · Expert
 
 - **Místo CS / EN** — Při návratu kolem náměstí Birger Jarls torg / On the way back past Birger Jarls torg.
-- **Scéna** — Kovová prolamovaná špice, skrze jejíž mříž je vidět obloha. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Kovová prolamovaná špice, skrze jejíž mříž je vidět obloha / An openwork metal spire with sky visible through its lattice.
+- **Scéna** — Od kavárenského stolku s kávou pod zelenou markýzou pohled přes dlážděné náměstí s patníky a řetězy na cihlový kostel: uprostřed kaple s pozlacenou kupolí, vlevo menší kaple s kupolí, vpravo vysoká cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; ranní opar. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Od kavárenského stolku pohled na cihlový kostel s kaplí s pozlacenou kupolí a vysokou věží, jejíž prolamovanou kovovou špicí prosvítá obloha / From a café table, a brick church with a gilded chapel dome and a tall tower whose openwork metal spire shows the sky through its lattice.
 - **CS** — Který stockholmský kostel má prolamovanou kovovou špici a stojí na samostatném ostrůvku u Gamla stan? **Kostel na Riddarholmenu** · Německý kostel · Storkyrkan · Kostel sv. Kláry.
 - **EN** — Which Stockholm church has an openwork metal spire and stands on a small island beside Gamla stan? **Riddarholmen Church** · German Church · Storkyrkan · Klara Church.
 - **Po odpovědi CS** — Při návratu kolem náměstí Birger Jarls torg je dobře vidět kovová prolamovaná špice, skrze jejíž mříž je vidět obloha.
 - **After answering EN** — On the way back past Birger Jarls torg, you can see an openwork metal spire with sky visible through its lattice.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Riddarholmen_Church>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Rhkyrkan_fr_staden.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Riddarholmen_Church>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Riddarholm_Church_2007_Stockholm.jpg>)
 - **Rozlišovací znak** — Prolamovaná kovová špice, kterou prosvítá obloha, a samostatný ostrov. Tři ostatní kostely mají plnější špice a jiné umístění.
 
 
