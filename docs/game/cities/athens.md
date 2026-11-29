@@ -7,7 +7,7 @@
 ## ATH01 · Lehká
 
 - **Místo CS / EN** — Na náměstí Syntagma / On Syntagma Square.
-- **Scéna** — Celá postava Evzona u budky, skládaná bílá suknice a červené boty s černými bambulemi, za nimi světlé průčelí parlamentu.
+- **Scéna** — Celá postava strážného u budky, skládaná bílá suknice a červené boty s černými bambulemi, za nimi světlé průčelí parlamentu.
 - **Popis scény CS / EN** — Stráž v bílé skládané suknici, červené boty a strážnice / A guard in a pleated white kilt and red shoes, beside a sentry box.
 - **CS** — Jak se jmenuje čestná stráž v záběru? **Evzoni** · Švýcarská garda · Carabinieri · Královská garda.
 - **EN** — What is the ceremonial guard in the image called? **Evzones** · Swiss Guard · Carabinieri · King’s Guard.
@@ -51,8 +51,8 @@
 ## ATH05 · Těžká
 
 - **Místo CS / EN** — Z chodníku u západního rohu Olympieionu / From the pavement by the west corner of the Olympieion.
-- **Scéna** — Jediný obloukový průchod s menší sloupovou nástavbou nahoře. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Jediný obloukový průchod s menší sloupovou nástavbou nahoře / A single arched opening with a smaller columned upper storey.
+- **Scéna** — Jediný klenutý průchod s menší sloupovou nástavbou nahoře. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Jediný klenutý průchod s menší sloupovou nástavbou nahoře / A single vaulted passage with a smaller columned upper storey.
 - **CS** — Kterou stavbu máš před sebou? Římská agora · Propylaje · Věž větrů · **Hadriánův oblouk**.
 - **EN** — Which building is in front of you? Roman Agora · Propylaea · Tower of the Winds · **Arch of Hadrian**.
 - **Po odpovědi CS** — Z chodníku u západního rohu Olympieionu je dobře vidět jediný obloukový průchod s menší sloupovou nástavbou nahoře.

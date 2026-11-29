@@ -62,7 +62,7 @@
 ## BRA06 · Těžká
 
 - **Místo CS / EN** — Na východním konci Hviezdoslavova náměstí / At the east end of Hviezdoslav Square.
-- **Scéna** — Z náměstí ukázat průčelí historického divadla se zdobeným štítem, v popředí Ganymédova fontána s orlem nahoře.
+- **Scéna** — Z náměstí ukázat široké průčelí se zdobeným štítem, v popředí Ganymédova fontána s orlem nahoře.
 - **Popis scény CS / EN** — Zdobené široké průčelí za kašnou zakončenou sochou chlapce a orla / An ornate broad façade behind a fountain topped by a boy and an eagle.
 - **CS** — Která budova uzavírá východní konec Hviezdoslavova náměstí za fontánou s chlapcem a orlem? **Historická budova Slovenského národního divadla** · Nová budova Slovenského národního divadla · Reduta · Stará radnice.
 - **EN** — Which building closes the east end of Hviezdoslav Square behind a fountain with a boy and an eagle? **Historic Slovak National Theatre** · New Slovak National Theatre · Reduta · Old Town Hall.
@@ -73,7 +73,7 @@
 ## BRA07 · Těžká
 
 - **Místo CS / EN** — Na otevřeném náměstí u Staré radnice / In the open square by the Old Town Hall.
-- **Scéna** — Na Hlavném námestí v popředí Rolandova kašna se lvími hlavami a rytířem s halapartnou a štítem na sloupu, za ní Stará radnice s hranatou hodinovou věží a zelenou bání a po stranách barevné fasády.
+- **Scéna** — Na otevřeném dlážděném náměstí v popředí kamenná kašna se lvími hlavami a rytířem s halapartnou a štítem na sloupu, za ní budova s pestrými vikýři a hranatou hodinovou věží se zelenou bání a po stranách barevné fasády.
 - **Popis scény CS / EN** — Kamenná kašna se lvími hlavami a rytířem na sloupu, za ní hranatá hodinová věž a barevné domy / A stone fountain with lion heads and a knight on a column, with a square clock tower and colourful houses behind.
 - **CS** — Které bratislavské náměstí poznáš podle Rolandovy fontány a hodinové věže Staré radnice v jednom záběru? **Hlavné námestie** · Hviezdoslavovo námestie · Primaciálne námestie · Námestie SNP.
 - **EN** — Which Bratislava square puts Roland’s Fountain and the Old Town Hall clock tower in the same view? **Hlavné námestie** · Hviezdoslavovo námestie · Primaciálne námestie · Námestie SNP.
@@ -84,7 +84,7 @@
 ## BRA08 · Těžká
 
 - **Místo CS / EN** — Za Starou radnicí / Behind the Old Town Hall.
-- **Scéna** — Zblízka z Primaciálneho námestia horní část průčelí: růžová omítková pole se světlými pilastry a balkonem, štít s malovaným tympanonem a sochami po stranách a nad jeho vrcholem plastický červený kardinálský klobouk se střapci. Jméno na uliční ceduli vynechat.
+- **Scéna** — Zblízka z malého náměstí horní část průčelí: růžová omítková pole se světlými pilastry a balkonem, štít s malovaným tympanonem a sochami po stranách a nad jeho vrcholem plastický červený kardinálský klobouk se střapci. Jméno na uliční ceduli vynechat.
 - **Popis scény CS / EN** — Světle růžové průčelí, středový štít a nad ním červený klobouk se střapci / A pale pink façade, a central pediment and a red tasselled hat above it.
 - **CS** — Který bratislavský palác má růžové průčelí a vysoko na štítu kardinálský klobouk? **Primaciální palác** · Grassalkovichův palác · Pálffyho palác · Mirbachův palác.
 - **EN** — Which Bratislava palace has a pink front and a cardinal’s hat high on its pediment? **Primate’s Palace** · Grassalkovich Palace · Pálffy Palace · Mirbach Palace.
@@ -95,7 +95,7 @@
 ## BRA09 · Expert
 
 - **Místo CS / EN** — V Michalské ulici při pohledu k severu / On Michalská Street looking north.
-- **Scéna** — Od Michalské ulice ukázat jediný obloukový průchod přímo v patě štíhlé několikapatrové věže a celou vrstvenou měděnou báň. Znak brány ani názvy nemají být čitelné.
+- **Scéna** — Z úzké ulice ukázat jediný obloukový průchod přímo v patě štíhlé několikapatrové věže a celou vrstvenou měděnou báň. Znak nad průchodem ani názvy nemají být čitelné.
 - **Popis scény CS / EN** — Celá úzká věž nad průchozím obloukem, na vrcholu vysoká měděná cibulová báň / A slender tower above a passage arch, topped by a tall copper onion roof.
 - **CS** — Kterou bratislavskou stavbu vidíš v ose ulice? **Michalská brána** · Žigmundova brána · Věž Staré radnice · Vídeňská brána Bratislavského hradu.
 - **EN** — Which Bratislava landmark stands in line with the street? **Michael’s Gate** · Sigismund Gate · Old Town Hall Tower · Vienna Gate of Bratislava Castle.

@@ -199,7 +199,7 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/AMS04.webp",
       "sceneAlt": {
-        "en": "A high view of several concentric canal curves and rows of bridges, with houses between the canals",
+        "en": "A high view of several concentric curves of water and rows of bridges, with houses between them",
         "cs": "Zvýšený pohled na několik soustředných vodních oblouků a řady mostů s domy mezi nimi"
       },
       "question": {
@@ -499,8 +499,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/AMS09.webp",
       "sceneAlt": {
-        "en": "Two towers with ornamental gables above a central arched entrance",
-        "cs": "Dvojice věží s ozdobnými štíty nad klenutým středním vstupem"
+        "en": "Two towers with ornamental gables above an arched entrance in the middle",
+        "cs": "Dvojice věží s ozdobnými štíty nad klenutým vstupem uprostřed"
       },
       "question": {
         "en": "Which museum has two gabled towers on the square and a vaulted cycle passage through its centre?",
@@ -560,8 +560,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/AMS10.webp",
       "sceneAlt": {
-        "en": "A pale concert hall with a triangular pediment and a lyre on its roofline",
-        "cs": "Světlý koncertní sál s trojúhelným štítem a lyrou ve střešní siluetě"
+        "en": "A pale front with a triangular pediment and a lyre on its roofline",
+        "cs": "Světlé průčelí s trojúhelným štítem a lyrou ve střešní siluetě"
       },
       "question": {
         "en": "Which concert hall above Museumplein has this classical front and a lyre on its roof?",

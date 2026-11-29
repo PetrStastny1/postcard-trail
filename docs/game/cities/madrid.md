@@ -18,7 +18,7 @@
 ## MAD02 · Lehká
 
 - **Místo CS / EN** — Na jižní straně náměstí u paláce / On the south side of the square by the palace.
-- **Scéna** — Z Plaza de la Armería zachytit průčelí naproti královskému paláci se dvěma hranatými věžemi, středovými sloupy a velkým štítem. Bez vlajek jako ústřední stopy.
+- **Scéna** — Z Plaza de la Armería zachytit průčelí na protější straně náměstí se dvěma hranatými věžemi, středovými sloupy a velkým štítem. Bez vlajek jako ústřední stopy.
 - **Popis scény CS / EN** — Světlé průčelí se sloupy a trojúhelníkovým štítem mezi dvěma hranatými věžemi / A pale columned façade with a triangular pediment framed by two square towers.
 - **CS** — Kterou madridskou stavbu poznáváš? **Katedrála Almudena** · Bazilika sv. Františka Velikého · Palacio de Cibeles · Klášter El Escorial.
 - **EN** — Which Madrid landmark can you recognise? **Almudena Cathedral** · San Francisco el Grande · Palacio de Cibeles · El Escorial.
@@ -94,13 +94,13 @@
 
 ## MAD09 · Expert
 
-- **Místo CS / EN** — Na břehu velkého jezera v Retiru / On the bank of the large lake in El Retiro.
+- **Místo CS / EN** — Na hladině velkého jezera v Retiru / Out on the large lake in El Retiro.
 - **Scéna** — Veslice a půlkruhová kolonáda pod jezdeckým pomníkem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Veslice a půlkruhová kolonáda pod jezdeckým pomníkem / Rowing boats and a semicircular colonnade beneath an equestrian monument.
 - **CS** — Který madridský park poznáš podle jezera s veslicemi a půlkruhové kolonády? **El Retiro** · Casa de Campo · Madrid Río · Parque del Oeste.
 - **EN** — Which Madrid park has a rowing lake bordered by a semicircular colonnade? **El Retiro** · Casa de Campo · Madrid Río · Parque del Oeste.
-- **Po odpovědi CS** — Na břehu velkého jezera v Retiru je dobře vidět veslice a půlkruhová kolonáda pod jezdeckým pomníkem.
-- **After answering EN** — On the bank of the large lake in El Retiro, you can see rowing boats and a semicircular colonnade beneath an equestrian monument.
+- **Po odpovědi CS** — Z hladiny velkého jezera v Retiru je dobře vidět veslice a půlkruhová kolonáda pod jezdeckým pomníkem.
+- **After answering EN** — Out on the large lake in El Retiro, you can see rowing boats and a semicircular colonnade beneath an equestrian monument.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Buen_Retiro_Park>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:MADRID_051116_MXALX_041.jpg>)
 - **Rozlišovací znak** — Jezírko s veslicemi, kolonáda se stáčí do půlkruhu a nad ní je jezdecká socha. Ostatní nábřeží a parky nemají tuto trojici v témže záběru.
 

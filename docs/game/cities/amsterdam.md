@@ -7,7 +7,7 @@
 ## AMS01 · Lehká
 
 - **Místo CS / EN** — Před nádražím Centraal / Outside Centraal station.
-- **Scéna** — Čelní pohled na nádraží od města přes dlážděnou plochu se zahnutými tramvajovými kolejemi, vpravo zaoblené nábřeží s vodou, dvě věže a dlouhá cihlová křídla bez čitelného názvu.
+- **Scéna** — Čelní pohled od města přes dlážděnou plochu se zahnutými tramvajovými kolejemi, vpravo zaoblené nábřeží s vodou, dvě věže a dlouhá cihlová křídla bez čitelného názvu.
 - **Popis scény CS / EN** — Dlouhé cihlové průčelí se dvěma věžemi a tramvajové koleje v popředí / A long brick façade with two towers and tram tracks in the foreground.
 - **CS** — Kterou amsterodamskou stavbu vidíš v pozadí? **Amsterdam Centraal** · Rijksmuseum · Královský palác · Beurs van Berlage.
 - **EN** — Which Amsterdam landmark do you see in the background? **Amsterdam Centraal** · Rijksmuseum · Royal Palace · Beurs van Berlage.
@@ -29,7 +29,7 @@
 ## AMS03 · Lehká
 
 - **Místo CS / EN** — Za palácem na Nieuwezijds Voorburgwal / Behind the palace on Nieuwezijds Voorburgwal.
-- **Scéna** — Atlas nese velký glóbus na západním tympanonu paláce při pohledu z Nieuwezijds Voorburgwal. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Atlas nese velký glóbus nad západním tympanonem rozsáhlého kamenného průčelí při pohledu z Nieuwezijds Voorburgwal. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Figuru s koulí na ramenou nese štít rozsáhlého kamenného průčelí / A broad stone frontage has a figure bearing a globe above its pediment.
 - **CS** — Která amsterodamská dominanta má nad zadním průčelím sochu s velkou zeměkoulí? **Královský palác na Damu** · Rijksmuseum · Concertgebouw · Amsterdam Centraal.
 - **EN** — Which Amsterdam landmark has a globe-bearing statue above its rear façade? **Royal Palace at Dam Square** · Rijksmuseum · Concertgebouw · Amsterdam Centraal.
@@ -40,8 +40,8 @@
 ## AMS04 · Lehká
 
 - **Místo CS / EN** — Při přechodu ze středu města k západním kanálům / Heading from the centre towards the west canals.
-- **Scéna** — Použít doložený vyvýšený orientační pohled na souvislé oblouky několika kanálů s řadami mostů, navazující na příchod pěší trasy k západní vodě.
-- **Popis scény CS / EN** — Zvýšený pohled na několik soustředných vodních oblouků a řady mostů s domy mezi nimi / A high view of several concentric canal curves and rows of bridges, with houses between the canals.
+- **Scéna** — Použít doložený vyvýšený orientační pohled na několik souvislých soustředných vodních oblouků s řadami mostů, navazující na příchod pěší trasy k západní vodě.
+- **Popis scény CS / EN** — Zvýšený pohled na několik soustředných vodních oblouků a řady mostů s domy mezi nimi / A high view of several concentric curves of water and rows of bridges, with houses between them.
 - **CS** — Jak se jmenuje pás soustředných kanálů kolem starého Amsterdamu? **Grachtengordel** · Jordaan · De Pijp · Museumkwartier.
 - **EN** — What is the ring of canals around old Amsterdam called? **Grachtengordel** · Jordaan · De Pijp · Museumkwartier.
 - **Po odpovědi CS** — Kolem starého Amsterdamu se kanály Grachtengordelu skládají do soustředných oblouků.
@@ -73,7 +73,7 @@
 ## AMS07 · Těžká
 
 - **Místo CS / EN** — V klidném dvoře poblíž Spui / In a quiet courtyard near Spui.
-- **Scéna** — Mírně zvýšený pohled na domy se štíty kolem nepravidelného oploceného trávníku, uprostřed trávníku kamenná socha ženy v dlouhém plášti se závojem, vzadu anglický reformovaný kostel s věžičkou a vpravo tmavý dřevěný štít domu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Mírně zvýšený pohled na domy se štíty kolem nepravidelného oploceného trávníku, uprostřed trávníku kamenná socha ženy v dlouhém plášti se závojem, vzadu kostel s věžičkou a vpravo tmavý dřevěný štít domu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Domy se štíty kolem oploceného trávníku s kamennou sochou ženy v plášti, vzadu kostel s věžičkou a vpravo tmavý dřevěný štít / Gabled houses around a fenced lawn with a stone statue of a cloaked woman, a church with a small tower behind and a dark timber gable on the right.
 - **CS** — Který uzavřený dvůr vidíš? **Begijnhof** · Van Brienenhofje · Karthuizerhof · Occohofje.
 - **EN** — Which enclosed courtyard can you see? **Begijnhof** · Van Brienenhofje · Karthuizerhof · Occohofje.
@@ -95,8 +95,8 @@
 ## AMS09 · Expert
 
 - **Místo CS / EN** — Z trávníku Museumplein / From the lawn on Museumplein.
-- **Scéna** — Dvojice věží s ozdobnými štíty nad klenutým středním vstupem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dvojice věží s ozdobnými štíty nad klenutým středním vstupem / Two towers with ornamental gables above a central arched entrance.
+- **Scéna** — Dvojice věží s ozdobnými štíty nad klenutým vstupem uprostřed. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dvojice věží s ozdobnými štíty nad klenutým vstupem uprostřed / Two towers with ornamental gables above an arched entrance in the middle.
 - **CS** — Které muzeum má na straně náměstí dvě věže se štíty a klenutý průjezd pro kola středem budovy? **Rijksmuseum** · Stedelijk Museum · Muzeum Van Gogha · Amsterdamské muzeum.
 - **EN** — Which museum has two gabled towers on the square and a vaulted cycle passage through its centre? **Rijksmuseum** · Stedelijk Museum · Van Gogh Museum · Amsterdam Museum.
 - **Po odpovědi CS** — Z trávníku Museumplein je dobře vidět dvojice věží s ozdobnými štíty nad klenutým středním vstupem.
@@ -108,8 +108,8 @@
 ## AMS10 · Expert
 
 - **Místo CS / EN** — Na jižním konci Museumplein / At the south end of Museumplein.
-- **Scéna** — Světlý koncertní sál s trojúhelným štítem a lyrou ve střešní siluetě. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Světlý koncertní sál s trojúhelným štítem a lyrou ve střešní siluetě / A pale concert hall with a triangular pediment and a lyre on its roofline.
+- **Scéna** — Světlé průčelí s trojúhelným štítem a lyrou ve střešní siluetě. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Světlé průčelí s trojúhelným štítem a lyrou ve střešní siluetě / A pale front with a triangular pediment and a lyre on its roofline.
 - **CS** — Který koncertní sál nad Museumplein poznáš podle klasicistního průčelí s lyrou na střeše? **Concertgebouw** · Carré · Muziekgebouw · Nizozemská národní opera.
 - **EN** — Which concert hall above Museumplein has this classical front and a lyre on its roof? **Concertgebouw** · Carré · Muziekgebouw · Dutch National Opera.
 - **Po odpovědi CS** — Na jižním konci Museumplein je dobře vidět světlý koncertní sál s trojúhelným štítem a lyrou ve střešní siluetě.
