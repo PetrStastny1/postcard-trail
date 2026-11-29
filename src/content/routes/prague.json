@@ -439,60 +439,60 @@
     {
       "id": "P08",
       "place": {
-        "en": "On Grand Priory Square",
-        "cs": "Na Velkopřevorském náměstí"
+        "en": "On the main path of a baroque garden in Lesser Town",
+        "cs": "Na hlavní cestě barokní zahrady na Malé Straně"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/P08.webp",
       "sceneAlt": {
-        "en": "A low wall round an open square, densely covered with colourful shapes",
-        "cs": "Nízká zeď otevřeného náměstí, hustě pokrytá různobarevnými tvary"
+        "en": "A large open hall with three arches at the end of a path lined with bronze statues, a pool in front and peacocks strolling along the path",
+        "cs": "Velká otevřená stavba se třemi oblouky na konci cesty s bronzovými sochami, před ní vodní nádrž a po cestě se procházejí pávi"
       },
       "question": {
-        "en": "What is this painted wall in Lesser Town called?",
-        "cs": "Jak se jmenuje tato malovaná zeď na Malé Straně?"
+        "en": "Which Prague garden are you walking through?",
+        "cs": "Kterou pražskou zahradou se procházíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Hunger Wall",
-            "cs": "Hladová zeď"
+            "en": "Wallenstein Garden",
+            "cs": "Valdštejnská zahrada"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Lennon Wall",
-            "cs": "Lennonova zeď"
+            "en": "Vrtba Garden",
+            "cs": "Vrtbovská zahrada"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Vyšehrad ramparts",
-            "cs": "Hradby Vyšehradu"
+            "en": "Royal Garden",
+            "cs": "Královská zahrada"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Wallenstein Garden walls",
-            "cs": "Zdi Valdštejnské zahrady"
+            "en": "Kampa Park",
+            "cs": "Park Kampa"
           }
         }
       ],
-      "correctChoiceId": "b",
+      "correctChoiceId": "a",
       "feedback": {
-        "en": "On Grand Priory Square, you are looking at the colourful layers of the Lennon Wall.",
-        "cs": "Na Velkopřevorském náměstí stojíš před barevnými vrstvami Lennonovy zdi."
+        "en": "In Wallenstein Garden, a path lined with bronze statues leads to the great sala terrena, and peacocks stroll among the flower beds.",
+        "cs": "Ve Valdštejnské zahradě vede cesta s bronzovými sochami k velké sala terreně a mezi záhony se procházejí pávi."
       },
       "sourceUrls": [
-        "https://prague.eu/en/objevujte/john-lennon-wall-zed-johna-lennona/",
-        "https://en.wikipedia.org/wiki/Lennon_Wall"
+        "https://www.senat.cz/informace/pro_verejnost/valdstejnska_zahrada/",
+        "https://en.wikipedia.org/wiki/Wallenstein_Palace"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Lennon_Wall,_August_2014.jpg"
+        "https://commons.wikimedia.org/wiki/File:Mal%C3%A1_Strana_Vald%C5%A1tejnsk%C3%A1_zahrada_a_font%C3%A1na_2.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

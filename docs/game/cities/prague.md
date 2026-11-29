@@ -1,8 +1,8 @@
 # Praha / Prague
 
-**Trasa** — Prašná brána → Staroměstské náměstí → Karlův most → Kampa → Malá Strana → Hrad.
+**Trasa** — Prašná brána → Staroměstské náměstí → Karlův most → Kampa → Valdštejnská zahrada → Hrad.
 **Pohlednice** — scéna P04.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávka P08 nahrazena a ověřena 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## P01 · Lehká
 
@@ -83,14 +83,14 @@
 
 ## P08 · Těžká
 
-- **Místo CS / EN** — Na Velkopřevorském náměstí / On Grand Priory Square.
-- **Scéna** — Skutečně umístěná nízká zeď ve stínu na otevřeném náměstí, s hustými originálními barevnými tvary bez kopií graffiti, portrétů a log. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Nízká zeď otevřeného náměstí, hustě pokrytá různobarevnými tvary / A low wall round an open square, densely covered with colourful shapes.
-- **CS** — Jak se jmenuje tato malovaná zeď na Malé Straně? Hladová zeď · **Lennonova zeď** · Hradby Vyšehradu · Zdi Valdštejnské zahrady.
-- **EN** — What is this painted wall in Lesser Town called? Hunger Wall · **Lennon Wall** · Vyšehrad ramparts · Wallenstein Garden walls.
-- **Po odpovědi CS** — Na Velkopřevorském náměstí stojíš před barevnými vrstvami Lennonovy zdi.
-- **After answering EN** — On Grand Priory Square, you are looking at the colourful layers of the Lennon Wall.
-- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/john-lennon-wall-zed-johna-lennona/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Lennon_Wall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lennon_Wall,_August_2014.jpg>)
+- **Místo CS / EN** — Na hlavní cestě barokní zahrady na Malé Straně / On the main path of a baroque garden in Lesser Town.
+- **Scéna** — Doložený pohled podle fotopodkladu od konce hlavní cesty: v popředí kulatá kamenná vodní nádrž s vodotryskem, za ní cesta lemovaná tmavými bronzovými sochami na podstavcích a stříhanými živými ploty, na jejím konci velká sala terrena otevřená do zahrady třemi vysokými oblouky na zdvojených sloupech. Na cestu a trávník doplnit dva nebo tři pávy, kteří se po zahradě volně procházejí. Věže katedrály v pozadí a informační ceduli vynechat. Sala terrenu se všemi třemi oblouky, sochy a nádrž držet v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Velká otevřená stavba se třemi oblouky na konci cesty s bronzovými sochami, před ní vodní nádrž a po cestě se procházejí pávi / A large open hall with three arches at the end of a path lined with bronze statues, a pool in front and peacocks strolling along the path.
+- **CS** — Kterou pražskou zahradou se procházíš? **Valdštejnská zahrada** · Vrtbovská zahrada · Královská zahrada · Park Kampa.
+- **EN** — Which Prague garden are you walking through? **Wallenstein Garden** · Vrtba Garden · Royal Garden · Kampa Park.
+- **Po odpovědi CS** — Ve Valdštejnské zahradě vede cesta s bronzovými sochami k velké sala terreně a mezi záhony se procházejí pávi.
+- **After answering EN** — In Wallenstein Garden, a path lined with bronze statues leads to the great sala terrena, and peacocks stroll among the flower beds.
+- **Stabilní** · [Místní či oficiální zdroj](<https://www.senat.cz/informace/pro_verejnost/valdstejnska_zahrada/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Wallenstein_Palace>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Mal%C3%A1_Strana_Vald%C5%A1tejnsk%C3%A1_zahrada_a_font%C3%A1na_2.jpg>)
 
 ## P09 · Expert
 

@@ -118,31 +118,39 @@ for (const lang of ['en', 'cs'] as const) {
 // result band holds the zoom, so it stays in view after the screen scrolls to the end of the result.
 // B08 is checked as well because its content was replaced after the measurement and has one of the longest English results.
 const tallResults = { en: ['AMS03', 'OSL09', 'STO10', 'BER10', 'B08'], cs: ['HEL10', 'AMS08', 'STO10', 'PAR10', 'B08'] } as const
-for (const size of [{ width: 320, height: 568 }, { width: 375, height: 812 }]) {
-  for (const lang of ['en', 'cs'] as const) {
-    for (const stopId of tallResults[lang]) {
-      const cityIndex = catalog.cities.findIndex((city) => readRoute(city.id).stops.some((stop) => stop.id === stopId))
-      const route = readRoute(catalog.cities[cityIndex].id)
-      test(`the wrong-answer result of ${stopId} keeps the layout at ${size.width} × ${size.height} in ${lang}`, async ({ page }) => {
-        await page.setViewportSize(size)
-        // The cities before it are completed, so Play opens its city.
-        await seedStorage(page, { settings: { locale: lang }, progress: progressWith(cityIndex, 0) })
-        await installClock(page)
-        await page.goto('/')
-        await pauseClock(page)
-        await page.getByRole('button', { name: lang === 'en' ? 'Play' : 'Hrát', exact: true }).click()
-        await expect(page.locator('.play-title')).toContainText(route.name[lang])
-        const stopIndex = route.stops.findIndex((stop) => stop.id === stopId)
-        for (const stop of route.stops.slice(0, stopIndex)) {
-          await expectState(page, 'question')
-          await correctChoice(page, stop, lang).click()
-          await page.locator('.next').click()
-        }
-        await expectState(page, 'question')
-        await (await wrongChoice(page, route.stops[stopIndex], lang)).click()
-        await expectState(page, 'result')
-        expect((await inspectPlayLayout(page)).problems, `${stopId} result`).toEqual([])
-      })
+// P08 was replaced after the measurement, so its question is checked too and also in landscape.
+const replacedStops = ['P08'] as const
+const layoutRuns = [
+  ...[{ width: 320, height: 568 }, { width: 375, height: 812 }].flatMap((size) =>
+    (['en', 'cs'] as const).flatMap((lang) => tallResults[lang].map((stopId) => ({ size, lang, stopId, question: false }))),
+  ),
+  ...[{ width: 320, height: 568 }, { width: 568, height: 320 }, { width: 375, height: 812 }].flatMap((size) =>
+    (['en', 'cs'] as const).flatMap((lang) => replacedStops.map((stopId) => ({ size, lang, stopId, question: true }))),
+  ),
+]
+for (const { size, lang, stopId, question } of layoutRuns) {
+  const cityIndex = catalog.cities.findIndex((city) => readRoute(city.id).stops.some((stop) => stop.id === stopId))
+  const route = readRoute(catalog.cities[cityIndex].id)
+  const checked = question ? `question and wrong-answer result of ${stopId} keep` : `wrong-answer result of ${stopId} keeps`
+  test(`the ${checked} the layout at ${size.width} × ${size.height} in ${lang}`, async ({ page }) => {
+    await page.setViewportSize(size)
+    // The cities before it are completed, so Play opens its city.
+    await seedStorage(page, { settings: { locale: lang }, progress: progressWith(cityIndex, 0) })
+    await installClock(page)
+    await page.goto('/')
+    await pauseClock(page)
+    await page.getByRole('button', { name: lang === 'en' ? 'Play' : 'Hrát', exact: true }).click()
+    await expect(page.locator('.play-title')).toContainText(route.name[lang])
+    const stopIndex = route.stops.findIndex((stop) => stop.id === stopId)
+    for (const stop of route.stops.slice(0, stopIndex)) {
+      await expectState(page, 'question')
+      await correctChoice(page, stop, lang).click()
+      await page.locator('.next').click()
     }
-  }
+    await expectState(page, 'question')
+    if (question) expect((await inspectPlayLayout(page)).problems, `${stopId} question`).toEqual([])
+    await (await wrongChoice(page, route.stops[stopIndex], lang)).click()
+    await expectState(page, 'result')
+    expect((await inspectPlayLayout(page)).problems, `${stopId} result`).toEqual([])
+  })
 }
