@@ -3,7 +3,7 @@ import path from 'node:path'
 import { isDeepStrictEqual, parseArgs } from 'node:util'
 import type { Catalog, Locale, Route, Stop } from '../../src/content/types.ts'
 import { ContentImportError, readContent } from './import.ts'
-import { maxSceneBytes, sceneSize } from './scene-limits.ts'
+import { maxFinalSceneBytes, maxPlaceholderSceneBytes, sceneSize } from './scene-limits.ts'
 import { WebpHeaderError, readWebpDimensions } from './webp-header.ts'
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
@@ -446,7 +446,7 @@ function i18nProblems(root: string, routes: Route[]): Problems {
   return problems
 }
 
-function sceneFileProblems(root: string, relativePath: string, scenePrefix: string): Problems {
+function sceneFileProblems(root: string, relativePath: string, scenePrefix: string, maxBytes: number): Problems {
   let scene: Buffer
   try {
     scene = readFileSync(path.join(root, relativePath))
@@ -464,28 +464,34 @@ function sceneFileProblems(root: string, relativePath: string, scenePrefix: stri
     if (!(error instanceof WebpHeaderError)) throw error
     problems.push(`${scenePrefix} is not a valid WebP (${error.message})`)
   }
-  if (scene.length > maxSceneBytes) problems.push(`${scenePrefix} has ${scene.length} bytes, at most ${maxSceneBytes} allowed`)
+  if (scene.length > maxBytes) problems.push(`${scenePrefix} has ${scene.length} bytes, at most ${maxBytes} allowed`)
   return problems
 }
 
-function placeholderListProblems(root: string, stopIds: Set<string>): Problems {
-  if (!existsSync(path.join(root, placeholdersPath))) return [`${placeholdersPath}: file not found`]
+interface PlaceholderList {
+  /** Empty when the list cannot be read; every scene then gets the final limit. */
+  listed: Set<string>
+  problems: Problems
+}
+
+function readPlaceholderList(root: string, stopIds: Set<string>): PlaceholderList {
+  if (!existsSync(path.join(root, placeholdersPath))) return { listed: new Set(), problems: [`${placeholdersPath}: file not found`] }
   const problems: Problems = []
   const listing = readJson(root, placeholdersPath, problems)
-  if (problems.length > 0) return problems
-  if (!isObject(listing)) return [`${placeholdersPath}: must be an object with "stopIds"`]
+  if (problems.length > 0) return { listed: new Set(), problems }
+  if (!isObject(listing)) return { listed: new Set(), problems: [`${placeholdersPath}: must be an object with "stopIds"`] }
   checkStringArray(listing.stopIds, 'stopIds', problems)
-  if (problems.length > 0) return problems.map((problem) => `${placeholdersPath}: ${problem}`)
+  if (problems.length > 0) return { listed: new Set(), problems: problems.map((problem) => `${placeholdersPath}: ${problem}`) }
   const listed = listing.stopIds as string[]
   const duplicates = new Set(listed.filter((stopId, index) => listed.indexOf(stopId) !== index))
   for (const stopId of duplicates) problems.push(`${placeholdersPath}: ${stopId} is listed more than once`)
   for (const stopId of new Set(listed.filter((candidate) => !stopIds.has(candidate)))) {
     problems.push(`${placeholdersPath}: ${stopId} is not a catalog stop`)
   }
-  return problems
+  return { listed: new Set(listed), problems }
 }
 
-/** Check 11: a valid scene file for every stop, nothing else in the folder and a valid placeholder list. */
+/** Check 11: a valid scene file for every stop within its limit, nothing else in the folder and a valid placeholder list. */
 function sceneProblems(root: string, routes: Route[]): Problems {
   if (!existsSync(path.join(root, scenesDir))) return [`${scenesDir}: directory not found`]
   let directoryFiles: string[]
@@ -496,6 +502,7 @@ function sceneProblems(root: string, routes: Route[]): Problems {
     return [`${scenesDir}: cannot read (${error.code})`]
   }
   const routeIdByStop = new Map(routes.flatMap((route) => route.stops.map((stop) => [stop.id, route.id])))
+  const placeholders = readPlaceholderList(root, new Set(routeIdByStop.keys()))
   const problems: Problems = []
   // Only names from the listing are read, so a malformed stop ID can never point outside the folder.
   const sceneFiles = new Set(directoryFiles)
@@ -503,7 +510,10 @@ function sceneProblems(root: string, routes: Route[]): Problems {
     const relativePath = `${scenesDir}/${stopId}.webp`
     const scenePrefix = `${routeId} ${stopId}: scene ${relativePath}`
     if (!sceneFiles.has(`${stopId}.webp`)) problems.push(`${scenePrefix} not found`)
-    else problems.push(...sceneFileProblems(root, relativePath, scenePrefix))
+    else {
+      const maxBytes = placeholders.listed.has(stopId) ? maxPlaceholderSceneBytes : maxFinalSceneBytes
+      problems.push(...sceneFileProblems(root, relativePath, scenePrefix, maxBytes))
+    }
   }
   // Hidden files such as .DS_Store come from the file manager; the generator ignores them too.
   const strayFiles = directoryFiles
@@ -511,7 +521,7 @@ function sceneProblems(root: string, routes: Route[]): Problems {
     .filter((file) => !(file.endsWith('.webp') && routeIdByStop.has(file.slice(0, -'.webp'.length))))
     .sort()
   for (const file of strayFiles) problems.push(`${scenesDir}/${file}: not the scene of a catalog stop`)
-  problems.push(...placeholderListProblems(root, new Set(routeIdByStop.keys())))
+  problems.push(...placeholders.problems)
   return problems
 }
 

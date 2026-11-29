@@ -132,7 +132,7 @@ Při `prefers-reduced-motion` a v herním nastavení Bez animací nahradí pohyb
 
 ### Ilustrace
 
-Tři [budapešťské reference](reference/STYLE.md) určují styl. Horní ilustrace v referenčních obrazovkách jsou přibližně čtvercové a odlišené od ovládání. Vyrábí se samostatná scéna **1:1, 1280 × 1280 px**, export AVIF/WebP, bez ovládacích prvků. Dominanta a otázková stopa mají být v centrálních 80 % šířky a 80 % výšky, silueta má zůstat čitelná při 304 px. Zobrazit s `contain`, detail lze otevřít do dostupné plochy, při zvětšení se čas pozastaví a odpovědi zakryje. Křížek vrací stejnou otázku. Klamné prvky smějí být jen v možnostech, samotná scéna má věrně zobrazit místo.
+Tři [budapešťské reference](reference/STYLE.md) určují styl. Horní ilustrace v referenčních obrazovkách jsou přibližně čtvercové a odlišené od ovládání. Vyrábí se samostatná scéna **1:1, 1280 × 1280 px**, ve hře jako WebP `public/scenes/<ID>.webp`, bez ovládacích prvků. Dominanta a otázková stopa mají být v centrálních 80 % šířky a 80 % výšky, silueta má zůstat čitelná při 304 px. Zobrazit s `contain`, detail lze otevřít do dostupné plochy, při zvětšení se čas pozastaví a odpovědi zakryje. Křížek vrací stejnou otázku. Klamné prvky smějí být jen v možnostech, samotná scéna má věrně zobrazit místo.
 
 | Vrstva | Barvy a provedení |
 |---|---|
@@ -142,6 +142,17 @@ Tři [budapešťské reference](reference/STYLE.md) určují styl. Horní ilustr
 | Podzemí | teplá žluť `#F3AD18` proti patinované zeleni `#3E5B46` a lesklé slonovině `#F0DEC0`; konkrétní materiály podle stanice |
 
 V měřítku 1280 px má silueta popředí 4–6 px, architektonické dělení 2–3 px a vzdálené detaily 1–2 px nebo barevnou hranu. Kontura má odstín podle materiálu a světla. Budovy mají čitelné římsy, okna a střechy, stíny mají viditelné hrany i měkčí odražené světlo. Pouliční scénu kreslit ve výšce očí (cca 1,6 m), běžná perspektiva s dojmem 30–40 mm, široké panoráma jen pokud pomáhá stopě. V ulici zachovat směr stínů, monumentální měřítko a sousedství průčelí. Západ a pouliční světla zdůrazní odrazy v řece, otevřené náměstí může být v ostrém slunci a podzemí pod žárovkami. Detaily a sytost ubývají směrem do dálky. Jediná hlavní stopa má lokální kontrast jasem a tvarem.
+
+**Převod finálních scén.** Hotové PNG (název = ID zastávky) se převádějí jedním postupem, aby šel zopakovat:
+
+- nástroj sharp 0.34.5 (libvips 8.17.3, libwebp 1.6.0) v dočasné složce mimo projekt, projekt ho nemá v závislostech;
+- reference: `sharp(png).resize(1280, 1280, { kernel: 'lanczos3' })`;
+- kódování: `webp({ quality: q, effort: 6, smartSubsample: true })`, bez alfa kanálu a metadat;
+- metrika: SSIMULACRA 2 (Python port `ssimulacra2` 0.3.0) dekódovaného výsledného souboru proti referenci 1280 px;
+- kvalita po scénách: nejnižší celé q v rozsahu 50–100, při kterém má výsledný soubor S2 ≥ 80,0; hledá se půlením a ověřuje se výsledné q i q − 1, protože křivka nemusí být monotónní;
+- limit finální scény 1 000 000 B. Scéna, která S2 ≥ 80 do 1 MB nesplní, zůstává zástupná; kvalita ani práh se nesnižují.
+
+Zástupné scény (seznam `public/scenes/placeholders.json`) kreslí generátor `npm run content:placeholders` s limitem 150 000 B a jen pod nimi se ukazuje popis scény. Validátor (`npm run validate:content`) hlídá u každé scény WebP 1280 × 1280 a limit podle druhu. První dodávka (29. 11. 2026): 170 scén 17 měst, q 78–89 (medián 83), 236 470–576 558 B na scénu (největší HEL05), celkem 64 820 722 B; Stockholm, Vídeň a Varšava zatím zástupné. WebP je ověřené v Chromiu (Playwright), Safari a iOS jen podporou formátu (WebP od Safari 14 a iOS 14), ne během na zařízení.
 
 **Opakovatelný prompt pro generování**
 
@@ -212,7 +223,17 @@ Vývojový lokální záznam a portálové standardní události přes adaptér.
 
 ## 14. Technické zadání
 
-TypeScript + Vite, statický build bez backendu a účtů. Čistý deterministický modul ve `src/game/logic`, čas přijímá od rozhraní v ms a browserové stavy řeší vrstva aplikace. DOM/CSS v `src/game/render` pro přístupné ovládání a statické ilustrace, bez herního enginu. Volbu stacku zaznamenat při stavbě. `src/platform` pro obě portálová SDK a lokální adaptér, `src/content` pro otázky, `src/i18n/en.json` a `cs.json` pro ostatní texty. Build servíruje vlastní assety ze stejného původu a za běhu odkazuje jen na potřebné SDK. Lazy-load dalších tras, přednačtení jedné další scény. Cíl 60 fps u animací na středním mobilu, při laboratorním připojení 5 Mb/s a RTT 100 ms interaktivní úvod do 3 s. Přenesený startovní payload do 700 kB a celý build první verze do 36 MB včetně 200 ilustrací, cílově do 150 kB na scénu, měřeno bez SDK. Lint, typecheck, test, build a test:e2e jsou samostatné příkazy.
+TypeScript + Vite, statický build bez backendu a účtů. Čistý deterministický modul ve `src/game/logic`, čas přijímá od rozhraní v ms a browserové stavy řeší vrstva aplikace. DOM/CSS v `src/game/render` pro přístupné ovládání a statické ilustrace, bez herního enginu. Volbu stacku zaznamenat při stavbě. `src/platform` pro obě portálová SDK a lokální adaptér, `src/content` pro otázky, `src/i18n/en.json` a `cs.json` pro ostatní texty. Build servíruje vlastní assety ze stejného původu a za běhu odkazuje jen na potřebné SDK. Lazy-load dalších tras, přednačtení jedné další scény. Cíl 60 fps u animací na středním mobilu, při laboratorním připojení 5 Mb/s a RTT 100 ms interaktivní úvod do 3 s. Přenesený startovní payload úvodu do 700 kB, měřeno bez SDK.
+
+**Velikost a portály.** Poki podle aktuálních požadavků (sdk.poki.com/new-requirements) hlídá jen počáteční stažení pod 8 MB, celkový limit nemá; „8 MB in total“ pochází ze starší příručky. CrazyGames povoluje build nejvýš 250 MB a 1500 souborů, počáteční stažení nejvýš 50 MB a mobilní úvod nejvýš 20 MB. Scény se načítají až u zastávky (aktuální a jedna přednačtená), proto se kvalita ilustrací kvůli celkové velikosti nesnižuje a hlídá se:
+
+- celý build ≤ 250 000 000 B a ≤ 1500 souborů;
+- stažení do první otázky < 8 000 000 B: vše přenesené od načtení stránky po zobrazení první otázky, včetně hudby a přednačtené scény;
+- finální scéna ≤ 1 000 000 B, zástupná ≤ 150 000 B (§9).
+
+Naměřeno 29. 11. 2026 na produkčním buildu přes `vite preview`, Chromium, bez SDK, první otázka Paříže po ustálení sítě: `build:poki` 4 708 136 B v 9 požadavcích, `build:crazygames` 4 708 076 B v 9 požadavcích (HTML, CSS a vstupní JS 41 kB, trasa 3,7 kB, `placeholders.json`, obě hudební smyčky 4 050 975 B, PAR01 a PAR02 611 666 B). Celý build `build:poki` 69 948 541 B a 227 souborů, `build:crazygames` 69 948 275 B a 227 souborů.
+
+Nejhorší případ pro libovolnou trasu i denní výzvu: obojí stáhne do první otázky start, svou trasu, `placeholders.json`, hudbu a dvě scény (první a přednačtenou). Horní mez = naměřený start bez scén 4 096 470 B − trasa Paříže 3 674 B + největší trasa (Praha, ≈ 4,4 kB gzip) + dvě největší scény celého katalogu (HEL05 576 558 B a CPH10 574 502 B, 1 151 060 B) ≈ 5,25 MB < 8 MB; zůstává i pod mobilním úvodem CrazyGames 20 MB. `tools/content/build-size.test.ts` počítá totéž ještě přísněji s celým rozpočtem startu 700 kB (5,9 MB), `e2e/performance.spec.ts` měří skutečné stažení do první otázky. Lint, typecheck, test, build a test:e2e jsou samostatné příkazy.
 
 ## 15. Akceptační kritéria
 

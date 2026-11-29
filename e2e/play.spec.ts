@@ -111,6 +111,8 @@ test('while the scene loads the choices and lifelines are off and the time stand
     await released
     await route.continue()
   })
+  // Paris has its final scenes, so the list names PAR01 here to keep the caption band this test measures.
+  await page.route('**/scenes/placeholders.json', (route) => route.fulfill({ json: { stopIds: [paris.stops[0].id] } }))
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
   await pauseClock(page)
@@ -179,6 +181,8 @@ test('a scene that fails offers the route, the stop sentence, Try again, × and 
 
 test('a placeholder scene shows its description under the image once for screen readers', async ({ page }) => {
   const stop = paris.stops[0]
+  // Paris has its final scenes, so the list names PAR01 here to keep it the placeholder this test needs.
+  await page.route('**/scenes/placeholders.json', (route) => route.fulfill({ json: { stopIds: [stop.id] } }))
   await startParis(page)
   const caption = page.locator('.scene-caption')
   await expect(caption).toHaveText(stop.sceneAlt.en)
@@ -195,6 +199,9 @@ test('a final scene, not listed in placeholders.json, has no description under i
   await startParis(page)
   await expect(page.locator('.scene-art')).toHaveAttribute('alt', paris.stops[0].sceneAlt.en)
   await expect(page.locator('.scene-caption')).toHaveCount(0)
+  await page.locator('.scene-frame .zoom-button').click()
+  await expect(page.locator('dialog[open] .zoom-art')).toHaveCSS('border-radius', '12px')
+  await expect(page.locator('dialog[open] .scene-caption')).toHaveCount(0)
 })
 
 test('a choice locks the question and the result shows the verdict, the sentence and only Next', async ({ page }) => {
