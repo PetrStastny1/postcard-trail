@@ -96,7 +96,7 @@
 
 - **Místo CS / EN** — U příkopu za Churchillparken / By the moat beyond Churchillparken.
 - **Scéna** — Doložený nadhled jako na fotopodkladu. Ukázat všech pět zemních bastionů jako jeden hvězdicový celek, včetně vodního příkopu a přístupové cesty.
-- **Popis scény CS / EN** — Pět travnatých bastionů s ostrými špičkami do hvězdy, kolem nich vodní příkop a přes něj most k bráně / Five grassy star-shaped bastions with a moat around them and a bridge across it to a gate.
+- **Popis scény CS / EN** — Pět travnatých bastionů s ostrými špičkami uspořádaných do hvězdy, kolem nich vodní příkop a přes něj most k bráně / Five pointed grassy bastions forming a star, with a moat around them and a bridge across it to a gate.
 - **CS** — Která kodaňská pevnost má pět travnatých bastionů obklopených příkopem? **Kastellet** · Trekroner · Fort Charlottenlund · Christiansø.
 - **EN** — Which Copenhagen fortress has five grassy bastions surrounded by a moat? **Kastellet** · Trekroner · Fort Charlottenlund · Christiansø.
 - **Po odpovědi CS** — U příkopu za Churchillparken vidíš zelené šikmé bastiony, široký příkop a most přes něj k bráně.

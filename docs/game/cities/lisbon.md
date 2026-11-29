@@ -96,7 +96,7 @@
 
 - **Místo CS / EN** — Z jižního okraje náměstí mezi domy / From the south edge of the square, between buildings.
 - **Scéna** — Pohled mezi dvěma domy přes náměstí k severu: vlnovka v černobílé dlažbě, vlevo v popředí a vpravo v pozadí dvě bronzové fontány, uprostřed vysoký sloup se sochou a za ním budova se sloupovým portikem a trojúhelníkovým štítem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup / Black and white wave paving, two fountains and a high central column.
+- **Popis scény CS / EN** — Vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup / Black and white wave paving, two fountains and a tall central column.
 - **CS** — Které lisabonské náměstí poznáš podle černobílé vlnovkové dlažby, dvou fontán a sloupu uprostřed? **Rossio** · Praça do Comércio · Praça da Figueira · Praça dos Restauradores.
 - **EN** — Which Lisbon square has black-and-white wave paving, two fountains and a tall central column? **Rossio** · Praça do Comércio · Praça da Figueira · Praça dos Restauradores.
 - **Po odpovědi CS** — Z jižního okraje Rossia vidíš černobílou vlnovkovou dlažbu, dvě fontány a vysoký sloup před Národním divadlem královny Marie II.
@@ -108,7 +108,7 @@
 ## LIS10 · Expert
 
 - **Místo CS / EN** — Na nábřeží v Belému / On the Belém waterfront.
-- **Scéna** — Doložený pohled z východu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a s křížem z erbových štítů, příď mířící vlevo k řece, po šikmé rampě stoupá řada kamenných postav k té v čele, která drží model lodi; vlevo za přídí voda řeky a protější břeh. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
+- **Scéna** — Doložený pohled z východu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a s křížem z erbovních štítů, příď mířící vlevo k řece, po šikmé rampě stoupá řada kamenných postav k té v čele, která drží model lodi; vlevo za přídí voda řeky a protější břeh. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoký kamenný blok na břehu řeky, po jehož šikmém boku stoupá řada kamenných postav až k té na špici / A tall stone block on the riverbank, with a row of stone figures climbing its sloping side up to the one at the tip.
 - **CS** — Kterou lisabonskou dominantu vidíš na scéně? **Památník objevitelů** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze z Pombalu.
 - **EN** — Which Lisbon landmark is shown in the scene? **Padrão dos Descobrimentos** · Cristo Rei · Águas Livres Aqueduct · Marquis of Pombal Monument.
