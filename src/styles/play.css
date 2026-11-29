@@ -194,6 +194,17 @@
   color: var(--color-ink);
 }
 
+/*
+ * Over the picture the ring is drawn inside the button, over its navy edge and its cream face up to just around the
+ * icon, so wherever the ring is looked at across it changes cream to navy, whatever the scene behind. The cream halo
+ * outside parts the button from a dark picture.
+ */
+.scene-frame .zoom-button:focus-visible {
+  outline-width: calc(var(--focus-ring) * 2 + var(--border));
+  outline-offset: calc((var(--focus-ring) * 2 + var(--border)) * -1);
+  box-shadow: 0 0 0 var(--focus-ring) var(--color-paper);
+}
+
 .scene-loading,
 .scene-error {
   position: absolute;
