@@ -52,19 +52,19 @@
 ## OSL05 · Těžká
 
 - **Místo CS / EN** — Po nábřeží pod zelenými valy / Along the waterfront below the green ramparts.
-- **Scéna** — Dlouhý obranný val se stavbami hradu nad přístavem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dlouhý obranný val se stavbami hradu nad přístavem / A long defensive embankment with castle buildings overlooking the harbour.
+- **Scéna** — Z dlážděného nábřeží s pacholaty dlouhá kamenná hradba nad vodou, nad ní cihlové a kamenné budovy se zelenými špičatými věžemi. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlouhá kamenná hradba nad vodou, na ní cihlové a kamenné budovy se zelenými špičatými věžemi / A long stone rampart above the water, topped by brick and stone buildings with green spires.
 - **CS** — Kterou stavbu máš před sebou? Oscarshall · Královský palác · **Pevnost Akershus** · Pevnost Oscarsborg.
 - **EN** — Which building is in front of you? Oscarshall · Royal Palace · **Akershus Fortress** · Oscarsborg Fortress.
-- **Po odpovědi CS** — Po nábřeží pod zelenými valy je dobře vidět dlouhý obranný val se stavbami hradu nad přístavem.
-- **After answering EN** — Along the waterfront below the green ramparts, you can see a long defensive embankment with castle buildings overlooking the harbour.
+- **Po odpovědi CS** — Po nábřeží pod zelenými valy je dobře vidět dlouhá kamenná hradba pevnosti Akershus nad vodou a na ní hradní budovy se zelenými věžemi.
+- **After answering EN** — Along the waterfront below the green ramparts, you can see the long stone wall of Akershus Fortress above the water, topped by castle buildings with green spires.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Akershus_Fortress>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:14-09-02-oslo-RalfR-370.jpg>)
 
 ## OSL06 · Těžká
 
 - **Místo CS / EN** — Na Akershusstrand / On Akershusstrand.
-- **Scéna** — Od Akershusstranda vykreslit nábřežní výběžek, nízké provozní budovy u terminálu a zelený val pevnosti za ním, bez nápisů.
-- **Popis scény CS / EN** — Široké molo s nízkými budovami v místě, kde se zelené hradby dotýkají přístavu / A broad quay with low buildings below green fortress ramparts.
+- **Scéna** — Z nábřeží: žlutá budova se stupňovitým štítem a nízké provozní budovy podél širokého mola, za nimi zelený skalnatý svah s hradbami a stromy, u mola trajekt; bez nápisů.
+- **Popis scény CS / EN** — Široké molo s nízkými budovami v místě, kde se zelené hradby dotýkají přístavu / A broad quay with low buildings below green ramparts.
 - **CS** — Který přístavní výběžek leží přímo pod hradem Akershus vedle trajektového mola? **Vippetangen** · Tjuvholmen · Sørenga · Bygdøy.
 - **EN** — Which harbour point lies directly below Akershus Fortress beside a ferry quay? **Vippetangen** · Tjuvholmen · Sørenga · Bygdøy.
 - **Po odpovědi CS** — Pod valy Akershusu leží přístavní výběžek Vippetangen s trajektovými moly.
@@ -96,8 +96,8 @@
 ## OSL09 · Expert
 
 - **Místo CS / EN** — Z mostku k Tjuvholmenu při pohledu zpět / From the footbridge to Tjuvholmen looking back.
-- **Scéna** — Kryté průčelí podél dlouhého mola s plachetnicemi a dvě radniční věže za přístavem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Kryté průčelí podél dlouhého mola s plachetnicemi a dvě radniční věže za přístavem / A long row of quayside buildings next to sailing boats with both city hall towers beyond the marina.
+- **Scéna** — Z lávky se zakřiveným zábradlím: cihlové a prosklené domy s markýzami podél dlouhého mola, plachetnice v přístavu a za ním dvě hranaté cihlové věže. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Řada budov podél dlouhého mola s plachetnicemi a dvě cihlové věže za přístavem / A long row of quayside buildings next to sailing boats with two brick towers beyond the marina.
 - **CS** — Kterou část osloského nábřeží poznáš podle dlouhého mola, přístavu pro jachty a dvojité věže radnice v pozadí? Bjørvika · Sørenga · **Aker Brygge** · Vippetangen.
 - **EN** — Which Oslo waterfront area can you recognise by the long quay, marina and twin city hall towers in the background? Bjørvika · Sørenga · **Aker Brygge** · Vippetangen.
 - **Po odpovědi CS** — Z mostku do Tjuvholmenu máš za plachetnicemi dlouhé molo Aker Brygge a věže radnice.

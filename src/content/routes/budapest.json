@@ -19,8 +19,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/B01.webp",
       "sceneAlt": {
-        "en": "A pale palace with long wings and a tall green dome rises above stone terraces on the hill across the valley",
-        "cs": "Na protějším kopci stojí světlý palác s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami"
+        "en": "A large pale building with long wings and a tall green dome rises above stone terraces on the hill across the valley",
+        "cs": "Na protějším kopci stojí rozlehlá světlá budova s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami"
       },
       "question": {
         "en": "Which Budapest landmark can you see on the hill across from you?",
@@ -73,14 +73,14 @@
     {
       "id": "B02",
       "place": {
-        "en": "From the upper Sikló platform",
-        "cs": "Od horního nástupiště Sikló"
+        "en": "Below the upper Sikló station",
+        "cs": "Pod horní stanicí Sikló"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/B02.webp",
       "sceneAlt": {
-        "en": "A stepped car on a steep track between the upper station and the river",
-        "cs": "Stupňovitý vůz na prudkém sklonu kolejí mezi horní stanicí a řekou"
+        "en": "A stepped wooden car on a steep track between brick walls, with a glazed upper station above",
+        "cs": "Stupňovitý dřevěný vůz na strmé trati mezi cihlovými zdmi a nad ním prosklená horní stanice"
       },
       "question": {
         "en": "Which Budapest attraction can you see?",
@@ -126,7 +126,7 @@
         "https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Budapest_Funicular_R01.jpg"
+        "https://commons.wikimedia.org/wiki/File:The_funicular_to_the_top_of_the_Castle_Hill,_Budapest,_Hungary.JPG"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -200,8 +200,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/B04.webp",
       "sceneAlt": {
-        "en": "A broad river beneath the bridge and a tall dome between spires on the east bank",
-        "cs": "Široká řeka pod mostem a vysoká kupole mezi věžemi na východním břehu"
+        "en": "A broad choppy river with a white sightseeing boat and a long row of houses on the far bank",
+        "cs": "Široká rozvlněná řeka s bílou výletní lodí a dlouhou řadou domů na protějším břehu"
       },
       "question": {
         "en": "Which river flows through Budapest?",
@@ -239,15 +239,15 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "From the north pavement of the Chain Bridge, you can see the Danube and Parliament’s dome on the Pest bank.",
-        "cs": "Ze severního chodníku Řetězového mostu vidíš Dunaj a pešťský břeh s kupolí Parlamentu."
+        "en": "From the north pavement of the Chain Bridge, you can see the broad Danube with a sightseeing boat and a long row of houses on the Pest bank.",
+        "cs": "Ze severního chodníku Řetězového mostu vidíš široký Dunaj s výletní lodí a na pešťském břehu dlouhou řadu domů."
       },
       "sourceUrls": [
         "https://whc.unesco.org/en/list/400/",
         "https://en.wikipedia.org/wiki/Budapest#Cityscape"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_(5995523311).jpg"
+        "https://commons.wikimedia.org/wiki/File:Budapest_Pest_von_der_Kettenbr%C3%BCcke_1.JPG"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -437,14 +437,14 @@
     {
       "id": "B08",
       "place": {
-        "en": "In the courtyard below the main tower of Fisherman’s Bastion",
-        "cs": "Na nádvoří pod hlavní věží Rybářské bašty"
+        "en": "At the foot of the Fisherman’s Bastion stairs",
+        "cs": "Na úpatí schodiště Rybářské bašty"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/B08.webp",
       "sceneAlt": {
-        "en": "A white stone tower with a conical roof, a smaller turret and stairs up to arcaded terraces",
-        "cs": "Bílá kamenná věž s kuželovou střechou, menší věžička a schodiště k terasám s arkádami"
+        "en": "A broad staircase up to an archway, with a row of white turrets with conical roofs and arcades above",
+        "cs": "Široké schodiště k obloukovému průchodu, nad ním řada bílých věžiček s kuželovými střechami a arkády"
       },
       "question": {
         "en": "Which Budapest landmark is in front of you?",
@@ -482,15 +482,15 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Below the main tower of Fisherman’s Bastion on Castle Hill, you can see white towers with conical roofs and stairs up to the lookout terraces.",
-        "cs": "Pod hlavní věží Rybářské bašty na Hradním kopci vidíš bílé věže s kuželovými střechami a schodiště k vyhlídkovým terasám."
+        "en": "On the steps of Fisherman’s Bastion on Castle Hill, you can see a row of white towers with conical roofs and Matthias Church behind them.",
+        "cs": "Na schodišti Rybářské bašty na Hradním kopci vidíš řadu bílých věží s kuželovými střechami a za nimi Matyášův chrám."
       },
       "sourceUrls": [
         "https://budavar.abtk.hu/en/streets-squares-buildings/fishermen-s-bastion.html",
         "https://en.wikipedia.org/wiki/Fisherman%27s_Bastion"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:2022-03_Budapest_-_Fisherman%27s_Bastion_%284%29.jpg"
+        "https://commons.wikimedia.org/wiki/File:Fisherman%27s_Bastion,_Budapest,_Hungary.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -567,7 +567,7 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/B10.webp",
       "sceneAlt": {
-        "en": "Turrets and prominent castle gables right above park water",
+        "en": "Turrets and prominent gables of a building right above park water",
         "cs": "Věžičky a výrazné štíty budovy přímo nad parkovou vodou"
       },
       "question": {
