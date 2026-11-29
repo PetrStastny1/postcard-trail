@@ -124,8 +124,9 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   // Compressed MP3 bytes (about 2 MB a track) stay, so a change of track never waits for the network; decoded audio
   // (about 50 MB a track) is held only for the track that plays.
   const compressedMusic: Partial<Record<MusicTrack, ArrayBuffer>> = {}
-  // One download at a time, so the second track never competes with the first.
-  let download: { track: MusicTrack; controller: AbortController } | undefined
+  // A started download is never aborted: its bytes would be thrown away and fetched again, which the size limit of the
+  // first download (docs/game/BRIEF.md §14) does not allow for.
+  const downloadingTracks = new Set<MusicTrack>()
   let decodingTrack: MusicTrack | undefined
   // A failed track is tried again only on the next player input, so a missing file or no network is not hammered.
   let musicLoadFailed = false
@@ -168,38 +169,30 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   }
 
   /**
-   * Downloads the compressed files, one at a time and the current track first. A download of the other track is
-   * aborted when the current one is still missing, so the player never waits for a track that does not play.
+   * Downloads the compressed files, the current track first and the other one after it. A current track still missing
+   * when the player moves on downloads at once beside the other one, so the player never waits for a track that does
+   * not play to finish.
    */
   function loadMusic(): void {
     if (!audio || !musicEnabled || musicLoadFailed) return
     const current = prefetchTrack ?? musicTrack ?? 'menu'
-    if (download) {
-      if (download.track === current || compressedMusic[current]) return
-      download.controller.abort()
-      download = undefined
-    }
     const track = [current, otherTrack(current)].find((candidate) => !compressedMusic[candidate])
-    if (!track) return
-    const controller = new AbortController()
-    download = { track, controller }
-    fetch(musicUrls[track], { signal: controller.signal })
+    if (!track || downloadingTracks.has(track)) return
+    downloadingTracks.add(track)
+    fetch(musicUrls[track])
       .then((response) => {
         if (!response.ok) throw new Error(`${musicUrls[track]} answered ${response.status}`)
         return response.arrayBuffer()
       })
       .then(
         (bytes) => {
-          if (download?.controller !== controller) return
-          download = undefined
+          downloadingTracks.delete(track)
           compressedMusic[track] = bytes
           updateMusic()
         },
         () => {
-          // A download this feedback aborted itself is no failure.
-          if (download?.controller !== controller) return
           // Music is optional: a failed download leaves the game playing without it.
-          download = undefined
+          downloadingTracks.delete(track)
           musicLoadFailed = true
         },
       )
@@ -238,10 +231,6 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   function updateMusic(): void {
     if (!audio) return
     const wanted = wantedTrack()
-    if (!musicEnabled) {
-      download?.controller.abort()
-      download = undefined
-    }
     if (playingMusic?.track === wanted) return loadMusic()
     const bytes = wanted && compressedMusic[wanted]
     if (playingMusic && !bytes) {
