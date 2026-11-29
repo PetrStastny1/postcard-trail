@@ -178,8 +178,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Across the water stands a row of old merchant houses in Gamla stan, the historic centre of Stockholm.",
-        "cs": "Za vodou se táhne řada starých kupeckých domů Gamla stan, historického centra Stockholmu."
+        "en": "Across the water stands a row of old houses in Gamla stan, the historic centre of Stockholm.",
+        "cs": "Za vodou se táhne řada starých domů Gamla stan, historického centra Stockholmu."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Gamla_stan"

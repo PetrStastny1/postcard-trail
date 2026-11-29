@@ -33,8 +33,8 @@
 - **Popis scény CS / EN** — Za vodou souvislá řada vysokých úzkých barevných domů se strmými střechami nad kamenným nábřežím / Across the water, a continuous row of tall narrow colourful houses with steep roofs above a stone quay.
 - **CS** — Jak se jmenuje historická ostrovní čtvrť za vodou? **Gamla stan** · Djurgården · Östermalm · Södermalm.
 - **EN** — What is the historic island district across the water called? **Gamla stan** · Djurgården · Östermalm · Södermalm.
-- **Po odpovědi CS** — Za vodou se táhne řada starých kupeckých domů Gamla stan, historického centra Stockholmu.
-- **After answering EN** — Across the water stands a row of old merchant houses in Gamla stan, the historic centre of Stockholm.
+- **Po odpovědi CS** — Za vodou se táhne řada starých domů Gamla stan, historického centra Stockholmu.
+- **After answering EN** — Across the water stands a row of old houses in Gamla stan, the historic centre of Stockholm.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Gamla_stan>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Gamla_stan_von_S%C3%B6dermalm.JPG>)
 
 ## STO04 · Lehká
