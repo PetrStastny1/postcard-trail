@@ -7,7 +7,7 @@
 ## AMS01 · Lehká
 
 - **Místo CS / EN** — Před nádražím Centraal / Outside Centraal station.
-- **Scéna** — Čelní mírně šikmý pohled na nádraží od města přes zastávku tramvaje, dvě věže a dlouhá cihlová křídla bez čitelného názvu.
+- **Scéna** — Čelní pohled na nádraží od města přes dlážděnou plochu se zahnutými tramvajovými kolejemi, vpravo zaoblené nábřeží s vodou, dvě věže a dlouhá cihlová křídla bez čitelného názvu.
 - **Popis scény CS / EN** — Dlouhé cihlové průčelí se dvěma věžemi a tramvajové koleje v popředí / A long brick façade with two towers and tram tracks in the foreground.
 - **CS** — Kterou amsterodamskou stavbu vidíš v pozadí? **Amsterdam Centraal** · Rijksmuseum · Královský palác · Beurs van Berlage.
 - **EN** — Which Amsterdam landmark do you see in the background? **Amsterdam Centraal** · Rijksmuseum · Royal Palace · Beurs van Berlage.
@@ -62,8 +62,8 @@
 ## AMS06 · Těžká
 
 - **Místo CS / EN** — Na protější straně Prinsengrachtu / Across the Prinsengracht.
-- **Scéna** — Původní úzké průčelí s adresou 263 a současný prosklený vstup vedle něj, bez názvu muzea. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Úzké staré průčelí s domovním číslem 263 a nový prosklený vstup vedle něj / A narrow old frontage at number 263 beside a modern glass entrance.
+- **Scéna** — Přes kanál řada úzkých starých cihlových domů, podél nich na nábřeží dlouhá fronta návštěvníků, vpravo moderní budovy s proskleným vstupem, u nábřeží dvě loďky. Bez názvu muzea a bez čitelného domovního čísla. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Úzké staré domy nad kanálem, podél nich dlouhá fronta lidí a vpravo moderní prosklený vstup / Narrow old houses above a canal, a long queue of people along them and a modern glass entrance on the right.
 - **CS** — Kterou stavbu máš před sebou? Rembrandtův dům · Muzeum Van Gogha · Huis Marseille · **Dům Anne Frankové**.
 - **EN** — Which building is in front of you? Rembrandt House · Van Gogh Museum · Huis Marseille · **Anne Frank House**.
 - **Po odpovědi CS** — Na Prinsengrachtu stojíš u domu Anne Frankové, jehož úzké průčelí je vedle proskleného vstupu do muzea.
@@ -73,8 +73,8 @@
 ## AMS07 · Těžká
 
 - **Místo CS / EN** — V klidném dvoře poblíž Spui / In a quiet courtyard near Spui.
-- **Scéna** — Domy kolem nepravidelného trávníku s anglickým reformovaným kostelem a tmavým dřevěným štítem domu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Domy kolem nepravidelného trávníku s anglickým reformovaným kostelem a tmavým dřevěným štítem domu / Houses around a lawn with the English Reformed Church and a dark timber gable.
+- **Scéna** — Mírně zvýšený pohled na domy se štíty kolem nepravidelného oploceného trávníku, uprostřed trávníku kamenná socha ženy v dlouhém plášti se závojem, vzadu anglický reformovaný kostel s věžičkou a vpravo tmavý dřevěný štít domu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Domy se štíty kolem oploceného trávníku s kamennou sochou ženy v plášti, vzadu kostel s věžičkou a vpravo tmavý dřevěný štít / Gabled houses around a fenced lawn with a stone statue of a cloaked woman, a church with a small tower behind and a dark timber gable on the right.
 - **CS** — Který uzavřený dvůr vidíš? **Begijnhof** · Van Brienenhofje · Karthuizerhof · Occohofje.
 - **EN** — Which enclosed courtyard can you see? **Begijnhof** · Van Brienenhofje · Karthuizerhof · Occohofje.
 - **Po odpovědi CS** — V klidném dvoře poblíž Spui je dobře vidět domy kolem nepravidelného trávníku s anglickým reformovaným kostelem a tmavým dřevěným štítem domu.
@@ -84,8 +84,8 @@
 ## AMS08 · Těžká
 
 - **Místo CS / EN** — Na Museumplein před vstupem do muzea / On Museumplein by the museum entrance.
-- **Scéna** — Současný prosklený zaoblený vstup a sousední nízké Rietveldovo křídlo Muzea Van Gogha z Museumplein, názvy mimo záběr.
-- **Popis scény CS / EN** — Zaoblený prosklený vstup a sousední nízký světlý hranol / A curved glass entrance beside a low pale rectangular wing.
+- **Scéna** — Z cesty přes trávník Museumplein vlevo nízké oválné kamenné křídlo s plochou převislou střechou, mezi ním a světlou hranatou budovou vpravo zaoblený prosklený vstup, názvy mimo záběr.
+- **Popis scény CS / EN** — Nízké oválné kamenné křídlo, vedle něj zaoblený prosklený vstup a vpravo světlá hranatá budova / A low oval stone wing, a curved glass entrance beside it and a pale rectangular building on the right.
 - **CS** — Kterou amsterodamskou kulturní stavbu poznáš podle plochého křídla s velkými bílými panely a proskleného zaobleného vstupu na Museumplein? **Muzeum Van Gogha** · Rijksmuseum · Concertgebouw · Muzeum Nemo.
 - **EN** — Which Amsterdam cultural landmark has a low white wing and a curved glass entrance on Museumplein? **Van Gogh Museum** · Rijksmuseum · Concertgebouw · NEMO Science Museum.
 - **Po odpovědi CS** — Na Museumplein vstoupíš do Muzea Van Gogha proskleným oblým vstupem vedle Rietveldova křídla.

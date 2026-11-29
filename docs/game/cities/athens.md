@@ -17,25 +17,25 @@
 
 ## ATH02 · Lehká
 
-- **Místo CS / EN** — Na spodní terase u fontány v centru / On the lower terrace by the fountain in central Athens.
-- **Scéna** — Z dolní terasy ukázat velkou okrouhlou fontánu, stoupající schody mezi stromy a řecký parlament v ose nad nimi. Vynechat tabule metra a názvy.
-- **Popis scény CS / EN** — Kulatá fontána na dolní terase a široké schody ke světlému parlamentnímu paláci nad stromy / A round fountain on a lower terrace with broad steps up to a pale parliament building behind trees.
+- **Místo CS / EN** — Na horních schodech náměstí v centru / On the upper steps of a square in central Athens.
+- **Scéna** — Z horní hrany širokých kamenných schodů pohled dolů po ose dlážděného náměstí ke kulaté fontáně, po stranách stromy, lampy, kavárenské slunečníky a světlé domy, v dálce špičatý kopec nad městem. Vynechat tabule metra a názvy.
+- **Popis scény CS / EN** — Ze širokých schodů pohled přes dlážděné náměstí ke kulaté fontáně mezi stromy a kavárnami / From broad steps, a view across a paved square to a round fountain among trees and cafés.
 - **CS** — Které aténské náměstí máš před sebou? Monastiraki · Omonia · Kotzia · **Syntagma**.
 - **EN** — Which Athens square is in front of you? Monastiraki · Omonia · Kotzia · **Syntagma**.
-- **Po odpovědi CS** — Náměstí Syntagma stoupá od fontány k budově řeckého parlamentu.
-- **After answering EN** — Syntagma Square rises from the fountain towards the Greek Parliament.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Syntagma_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Greek_Parliament_and_fountain.jpg>).
+- **Po odpovědi CS** — Z horních schodů náměstí Syntagma se díváš dolů k fontáně a budova řeckého parlamentu stojí za tvými zády.
+- **After answering EN** — From the upper steps of Syntagma Square, you look down to the fountain, with the Greek Parliament behind you.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Syntagma_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Syntagma_Square_at_night_on_August_6,_2020.jpg>).
 
 ## ATH03 · Lehká
 
-- **Místo CS / EN** — Před otevřeným koncem stadionu / At the stadium’s open end.
-- **Scéna** — Pohled od otevřeného konce na bílé mramorové tribuny v dlouhé podkově a oválné zakončení dráhy.
-- **Popis scény CS / EN** — Dlouhá podkovovitá tribuna ze světlého kamene nad oválem dráhy / A long horseshoe of pale stone seating around the end of a track.
+- **Místo CS / EN** — Nad oblým koncem stadionu / Above the stadium’s curved end.
+- **Scéna** — Z dlážděné plochy nad oblým koncem dráhy pohled podél ní mezi dvěma dlouhými řadami bílých mramorových tribun, které se v popředí stáčejí do podkovy, k otevřenému konci se stromy, městem a horami za ním.
+- **Popis scény CS / EN** — Dvě dlouhé řady světlých kamenných tribun podél dráhy, která se v popředí stáčí do půlkruhu a vzadu se otevírá k městu / Two long banks of pale stone seating along a track that curves round in the foreground and opens towards the city at the far end.
 - **CS** — Který řecký stadion vidíš? **Panathénský stadion** · Olympijský stadion v Aténách · Stadion Karaiskakis · Stadion míru a přátelství.
 - **EN** — Which Greek stadium can you see? **Panathenaic Stadium** · Athens Olympic Stadium · Karaiskakis Stadium · Peace and Friendship Stadium.
-- **Po odpovědi CS** — Uprostřed Atén stojíš na otevřeném konci mramorového Panathénského stadionu.
-- **After answering EN** — In Athens, you are at the open end of the marble Panathenaic Stadium.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Panathenaic_Stadium>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Panathenaic_Stadium_-_panoramio_(1).jpg>)
+- **Po odpovědi CS** — Uprostřed Atén se díváš od oblého konce mramorového Panathénského stadionu k jeho otevřenému vstupu.
+- **After answering EN** — In Athens, you look from the curved end of the marble Panathenaic Stadium towards its open entrance.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Panathenaic_Stadium>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:20140410_71_Athens_Panathinaikon_Stadium_(13824732953).jpg>)
 
 ## ATH04 · Lehká
 
@@ -84,13 +84,13 @@
 ## ATH08 · Těžká
 
 - **Místo CS / EN** — Pod Akropolí na Dionysiou Areopagitou / Below the Acropolis on Dionysiou Areopagitou.
-- **Scéna** — Po sestupu z Akropole zachytit muzeum z Dionysiou Areopagitou, prosklené horní patro pootočené vůči spodnímu objemu.
-- **Popis scény CS / EN** — Prosklené hranaté horní patro natočené jiným směrem než nižší část budovy / A rectangular glazed upper floor rotated out of alignment with the lower floors.
+- **Scéna** — Večer od kavárenského stolku přes ulici a kovaný plot: hranaté prosklené horní patro se sochami za sklem vyčnívá nad nižšími patry na hranolových sloupech, vlevo nízký starší dům s červenou střechou a obloukovými okny.
+- **Popis scény CS / EN** — Hranaté prosklené horní patro se sochami za sklem vyčnívá nad nižšími patry na sloupech, vlevo nízký dům s červenou střechou / A rectangular glazed top floor with statues behind the glass overhangs the lower floors on pillars, beside a low red-roofed house.
 - **CS** — Které athénské muzeum má prosklené horní patro pootočené tak, že míří k chrámům na skále? **Muzeum Akropole** · Národní archeologické muzeum · Benaki Museum · Muzeum kykladského umění.
 - **EN** — Which Athens museum has a rotated glazed upper gallery facing the temples on the rock? **Acropolis Museum** · National Archaeological Museum · Benaki Museum · Museum of Cycladic Art.
 - **Po odpovědi CS** — Pod Akropolí stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále.
 - **After answering EN** — Below the Acropolis, the Acropolis Museum has its highest gallery turned towards the rock.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Acropolis_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:New_Acropolis_Museum_5.jpg>)
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Acropolis_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:20090802_athina62.jpg>)
 
 ## ATH09 · Expert
 

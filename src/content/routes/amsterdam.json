@@ -319,8 +319,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/AMS06.webp",
       "sceneAlt": {
-        "en": "A narrow old frontage at number 263 beside a modern glass entrance",
-        "cs": "Úzké staré průčelí s domovním číslem 263 a nový prosklený vstup vedle něj"
+        "en": "Narrow old houses above a canal, a long queue of people along them and a modern glass entrance on the right",
+        "cs": "Úzké staré domy nad kanálem, podél nich dlouhá fronta lidí a vpravo moderní prosklený vstup"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -379,8 +379,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/AMS07.webp",
       "sceneAlt": {
-        "en": "Houses around a lawn with the English Reformed Church and a dark timber gable",
-        "cs": "Domy kolem nepravidelného trávníku s anglickým reformovaným kostelem a tmavým dřevěným štítem domu"
+        "en": "Gabled houses around a fenced lawn with a stone statue of a cloaked woman, a church with a small tower behind and a dark timber gable on the right",
+        "cs": "Domy se štíty kolem oploceného trávníku s kamennou sochou ženy v plášti, vzadu kostel s věžičkou a vpravo tmavý dřevěný štít"
       },
       "question": {
         "en": "Which enclosed courtyard can you see?",
@@ -439,8 +439,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/AMS08.webp",
       "sceneAlt": {
-        "en": "A curved glass entrance beside a low pale rectangular wing",
-        "cs": "Zaoblený prosklený vstup a sousední nízký světlý hranol"
+        "en": "A low oval stone wing, a curved glass entrance beside it and a pale rectangular building on the right",
+        "cs": "Nízké oválné kamenné křídlo, vedle něj zaoblený prosklený vstup a vpravo světlá hranatá budova"
       },
       "question": {
         "en": "Which Amsterdam cultural landmark has a low white wing and a curved glass entrance on Museumplein?",

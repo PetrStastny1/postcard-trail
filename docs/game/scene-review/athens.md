@@ -1,0 +1,24 @@
+# Atény: porovnání finálních ilustrací s texty
+
+Zdroj: `postcard-trail-obrazky/hotove/<ID>.png` (1254 × 1254, prohlíženo ve zmenšeném náhledu 768 px a ve výřezech), 29. 11. 2026. Porovnáno s poli Scéna a Popis scény v `docs/game/cities/athens.md`. U verdiktu „sedí“ se texty nemění.
+
+| ID | Co obrázek ukazuje | Verdikt | Proč / co se změnilo |
+| --- | --- | --- | --- |
+| ATH01 | Celá postava strážného u modrobílé budky: bílá skládaná suknice, červené boty s černými bambulemi, puška; za ním světlá budova parlamentu s reliéfem hrobu neznámého vojína a turisté. | sedí | Odpovídá. |
+| ATH02 | Pohled z horní hrany širokých kamenných schodů dolů po ose dlážděného náměstí ke kulaté fontáně; po stranách stromy, lampy, kavárenské slunečníky, světlé domy, v dálce špičatý kopec nad městem. Chybí proti poli Scéna: řecký parlament (je za zády diváka), pohled není z dolní terasy nahoru, ale shora dolů. | přepsáno | Opačný směr pohledu. Místo, Scéna, Popis scény, věta po odpovědi a fotopodklad přepsány podle obrázku (bez parlamentu, bez názvu kopce). Nový fotopodklad viz níže. |
+| ATH03 | Z dlážděné plochy se zábradlím a brankou nad oblým koncem dráhy pohled podél dráhy mezi dvěma dlouhými řadami bílých mramorových tribun, které se v popředí stáčejí do podkovy; vzadu otevřený konec se stromy, městem a horami. Proti poli Scéna: divák stojí na opačném, oblém konci, ne na otevřeném. | přepsáno | Opačné stanoviště. Místo, Scéna, Popis scény, věta po odpovědi a fotopodklad přepsány. Český popis nepoužívá slovo „oblouk“, aby neopakoval odpověď ATH05 („Hadriánův oblouk“). |
+| ATH04 | Strmá světlá skála s hradbami, na vrcholu dlouhý sloupový chrám a další stavby, řecká vlajka; v popředí pěšina, kameny antických zbytků, palma, oleandr. Sloupy Olympieionu v záběru nejsou (pole Scéna je uvádí jen jako možnost). | sedí | Odpovídá. |
+| ATH05 | Čelní pohled z chodníku přes silnici na jediný obloukový průchod s menší sloupovou nástavbou se štítem, za ním stromy a město. | sedí | Odpovídá. |
+| ATH06 | Z horních řad sedadel pohled na půlkruh hlediště s šachovnicovou orchestrou a vysokou kamennou stěnou se dvěma patry oblouků, za ní město a hory. | sedí | Odpovídá. |
+| ATH07 | Po kamenné cestě mezi bloky zdí pohled na mohutný obdélníkový chrám se sloupy po obvodu a částečně chybějící střechou, kolem rozházené kameny. | sedí | Odpovídá. |
+| ATH08 | Večer od kavárenského stolku přes ulici a kovaný plot: hranaté prosklené horní patro se sochami za sklem vyčnívá nad nižšími patry na hranolových sloupech; vlevo nízký starší dům s červenou střechou a obloukovými okny. Pootočení horního patra vůči spodnímu na obrázku patrné není (horní patro je jen vysunuté), skála s chrámy v záběru není. | přepsáno | Pole Scéna a Popis scény stavěly na pootočení horního patra, které obrázek neukazuje. Nově: vysunuté prosklené horní patro se sochami, sloupy a starší dům vlevo. Místo a věta po odpovědi (pohlednice města) ponechány, protože věta popisuje skutečné natočení galerie, ne záběr. Nový fotopodklad viz níže. Otázku na pootočené patro viz předávací zpráva. |
+| ATH09 | Osmiboká kamenná věž s pásem reliéfních okřídlených postav pod střechou a slunečními hodinami, mřížové dveře, kolem sloupy a zbytky zdí. | sedí | Odpovídá. |
+| ATH10 | Na dlážděném náměstí s trhovými stánky stavba s velkou kupolí na čtvercovém tělese a obloukovým ochozem se třemi malými kupolemi nad schody; v pozadí skála s chrámem. | sedí | Odpovídá (jedna velká kupole, ochoz nad náměstím). Malé kupole ochozu pole Scéna nezmiňuje, popisu ale neodporují. |
+
+## Nové fotografické podklady
+
+Všechny stránky otevřeny 29. 11. 2026 (Wikimedia Commons, stránka souboru i náhled snímku).
+
+- **ATH02** — [Syntagma Square at night on August 6, 2020](https://commons.wikimedia.org/wiki/File:Syntagma_Square_at_night_on_August_6,_2020.jpg). George E. Koronaios, CC BY-SA 4.0, kategorie Syntagma a Fountains in Athens, poloha kamery 37.975470, 23.735452 (horní, východní okraj náměstí). Snímek ukazuje pohled shora po ose náměstí k osvětlené kulaté fontáně mezi stromy a lampami, po stranách domy, tedy stejné stanoviště a směr jako ilustrace.
+- **ATH03** — [20140410 71 Athens Panathinaikon Stadium](https://commons.wikimedia.org/wiki/File:20140410_71_Athens_Panathinaikon_Stadium_(13824732953).jpg). Sjaak Kempe, CC BY 2.0, kategorie Panathenaic Stadium, poloha kamery 37.967435, 23.742023 (jižní, oblý konec). Snímek ukazuje pohled od oblého konce podél dráhy mezi tribunami k otevřenému konci se stromy a městem, stejně jako ilustrace.
+- **ATH08** — [20090802 athina62](https://commons.wikimedia.org/wiki/File:20090802_athina62.jpg). Jean Housen, CC BY-SA 4.0, kategorie Weiler Building (Athens) a Acropolis New Museum Building. Snímek ukazuje vlevo nízký neoklasicistní dům s červenou střechou a obloukovými okny a vpravo prosklené horní patro muzea nad nižšími patry, tedy stejnou dvojici budov jako ilustrace. Původní podklad „New Acropolis Museum 5“ ukazuje jen vykopávky u vstupu.

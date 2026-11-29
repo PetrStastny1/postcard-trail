@@ -17,14 +17,14 @@
 
 ## BRA02 · Lehká
 
-- **Místo CS / EN** — Na terase pod hradem / On the terrace below the castle.
-- **Scéna** — Z dostupné hradní terasy směrem k Petržalce zachytit širokou řeku pod městem a Most SNP se zavěšenou kruhovou vyhlídkou.
-- **Popis scény CS / EN** — Široká řeka mezi dvěma městskými břehy, nad pravým břehem plošina na vysokém pilíři / A broad river between urban banks, with a round platform on a tall support by the far bank.
+- **Místo CS / EN** — Na terase nad nábřežím / On a terrace above the riverside.
+- **Scéna** — Od kamenného zábradlí terasy pohled po proudu široké řeky: vlevo nábřeží s promenádou a moderními domy, vpravo zalesněný břeh, uprostřed vyhlídková loď, v dálce nízké kopce. Bez mostů.
+- **Popis scény CS / EN** — Široká řeka s vyhlídkovou lodí, vlevo nábřeží s moderními domy a vpravo zalesněný břeh / A broad river with a sightseeing boat, modern buildings along the left bank and woods on the right.
 - **CS** — Která řeka protéká Bratislavou pod Hradním vrchem? **Dunaj** · Morava · Váh · Hron.
 - **EN** — Which river runs through Bratislava below Castle Hill? **Danube** · Morava · Váh · Hron.
-- **Po odpovědi CS** — Z hradní vyhlídky vidíš Dunaj a most vedoucí do Petržalky.
-- **After answering EN** — From the castle lookout, you can see the Danube and the bridge towards Petržalka.
-- **Stabilní** · [Zdroj](<https://www.visitbratislava.com/exercise-and-sport/danube-promenade/>), [další podklad](<https://en.wikipedia.org/wiki/Danube>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Panoramic_view_from_Bratislava_castle.jpg>)
+- **Po odpovědi CS** — Pod Hradním vrchem protéká Bratislavou Dunaj a podél jeho nábřeží vede promenáda.
+- **After answering EN** — The Danube flows through Bratislava below Castle Hill, with a promenade along its bank.
+- **Stabilní** · [Zdroj](<https://www.visitbratislava.com/exercise-and-sport/danube-promenade/>), [další podklad](<https://en.wikipedia.org/wiki/Danube>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Promenada_Eurovea_Bratislava.JPG>)
 
 ## BRA03 · Lehká
 
@@ -73,8 +73,8 @@
 ## BRA07 · Těžká
 
 - **Místo CS / EN** — Na otevřeném náměstí u Staré radnice / In the open square by the Old Town Hall.
-- **Scéna** — Širší pohled na otevřené Hlavné námestie s nízkou Rolandovou kašnou, věží Staré radnice a skutečnými barevnými fasádami.
-- **Popis scény CS / EN** — Stará dlažba mezi barevnými domy, malá kašna s rytířem a vedle ní hranatá hodinová věž / Old paving between colourful houses, a small fountain with a knight and a square clock tower nearby.
+- **Scéna** — Na Hlavném námestí v popředí Rolandova kašna se lvími hlavami a rytířem s halapartnou a štítem na sloupu, za ní Stará radnice s hranatou hodinovou věží a zelenou bání a po stranách barevné fasády.
+- **Popis scény CS / EN** — Kamenná kašna se lvími hlavami a rytířem na sloupu, za ní hranatá hodinová věž a barevné domy / A stone fountain with lion heads and a knight on a column, with a square clock tower and colourful houses behind.
 - **CS** — Které bratislavské náměstí poznáš podle Rolandovy fontány a hodinové věže Staré radnice v jednom záběru? **Hlavné námestie** · Hviezdoslavovo námestie · Primaciálne námestie · Námestie SNP.
 - **EN** — Which Bratislava square puts Roland’s Fountain and the Old Town Hall clock tower in the same view? **Hlavné námestie** · Hviezdoslavovo námestie · Primaciálne námestie · Námestie SNP.
 - **Po odpovědi CS** — U Staré radnice na Hlavném námestí stojí Rolandova fontána.
@@ -84,8 +84,8 @@
 ## BRA08 · Těžká
 
 - **Místo CS / EN** — Za Starou radnicí / Behind the Old Town Hall.
-- **Scéna** — Z Primaciálneho námestia rozeznat růžová omítková pole se světlými pilastry a na ose štítu kardinálský klobouk se střapci. Jméno na uliční ceduli vynechat.
-- **Popis scény CS / EN** — Světle růžové průčelí, středový štít a reliéf klobouku se střapci / A pale pink façade, central pediment and a hat with tassels in relief.
+- **Scéna** — Zblízka z Primaciálneho námestia horní část průčelí: růžová omítková pole se světlými pilastry a balkonem, štít s malovaným tympanonem a sochami po stranách a nad jeho vrcholem plastický červený kardinálský klobouk se střapci. Jméno na uliční ceduli vynechat.
+- **Popis scény CS / EN** — Světle růžové průčelí, středový štít a nad ním červený klobouk se střapci / A pale pink façade, a central pediment and a red tasselled hat above it.
 - **CS** — Který bratislavský palác má růžové průčelí a vysoko na štítu kardinálský klobouk? **Primaciální palác** · Grassalkovichův palác · Pálffyho palác · Mirbachův palác.
 - **EN** — Which Bratislava palace has a pink front and a cardinal’s hat high on its pediment? **Primate’s Palace** · Grassalkovich Palace · Pálffy Palace · Mirbach Palace.
 - **Po odpovědi CS** — Na malém náměstí za Starou radnicí poznáš Primaciální palác podle růžové fasády a kardinálského klobouku.
