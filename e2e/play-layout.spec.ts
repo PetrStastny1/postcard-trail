@@ -152,8 +152,8 @@ for (const { scene, lang, size } of everyStopRuns) {
 // result band holds the zoom, so it stays in view after the screen scrolls to the end of the result.
 // B08 is checked as well because its content was replaced after the measurement and has one of the longest English results.
 const tallResults = { en: ['AMS03', 'OSL09', 'STO10', 'BER10', 'B08'], cs: ['HEL10', 'AMS08', 'STO10', 'PAR10', 'B08'] } as const
-// LIS03, LIS08, LIS10, P08, ROM02, ROM09 and ROM10 changed after the measurement, so their question is checked too and also in landscape.
-const replacedStops = ['LIS03', 'LIS08', 'LIS10', 'P08', 'ROM02', 'ROM09', 'ROM10'] as const
+// LIS03, LIS08, LIS10, P08, ROM02, ROM09, ROM10, STO03, STO05 and STO10 changed after the measurement, so their question is checked too and also in landscape.
+const replacedStops = ['LIS03', 'LIS08', 'LIS10', 'P08', 'ROM02', 'ROM09', 'ROM10', 'STO03', 'STO05', 'STO10'] as const
 // WAW02 and STO01 are placeholders with the longest scene descriptions of all stops, so the description band is checked
 // at its tallest the same way.
 const longestDescriptions = ['WAW02', 'STO01'] as const

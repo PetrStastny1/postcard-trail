@@ -261,8 +261,8 @@
         "stopId": "STO10",
         "sceneAsset": "scenes/STO10.webp",
         "sentence": {
-          "en": "From the Monteliusvägen overlook, you can see an elevated view across the lake to separate built-up islands linked by bridges.",
-          "cs": "Z vyhlídky Monteliusvägen je dobře vidět vyvýšený pohled přes jezero na oddělené zastavěné ostrovy s mosty."
+          "en": "Monteliusvägen runs along Södermalm’s cliffs, with a view west across Riddarfjärden to the Västerbron bridge.",
+          "cs": "Monteliusvägen vede po skalách Södermalmu a z pěšiny je vidět na západ přes Riddarfjärden až k mostu Västerbron."
         }
       }
     },
