@@ -84,8 +84,8 @@
 ## BER08 · Těžká
 
 - **Místo CS / EN** — Před radnicí v historickém centru / Outside the city hall in the old centre.
-- **Scéna** — Rozsáhlý červený cihlový blok s vysokou střední hodinovou věží. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Rozsáhlý červený cihlový blok s vysokou střední hodinovou věží / A broad red-brick block with a tall central clock tower.
+- **Scéna** — Rozsáhlý cihlový blok s vysokou střední hodinovou věží. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Rozsáhlý cihlový blok s vysokou střední hodinovou věží / A broad brick block with a tall central clock tower.
 - **CS** — Kterou stavbu máš před sebou? Stará radnice ve Spandau · Radnice Schöneberg · Radnice Köpenick · **Rudá radnice**.
 - **EN** — Which building is in front of you? Spandau Town Hall · Schöneberg Town Hall · Köpenick Town Hall · **Red City Hall**.
 - **Po odpovědi CS** — Před radnicí v historickém centru je dobře vidět rozsáhlý červený cihlový blok s vysokou střední hodinovou věží.

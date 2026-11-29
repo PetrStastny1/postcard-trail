@@ -18,7 +18,7 @@
 ## LON02 · Lehká
 
 - **Místo CS / EN** — Z veřejné zahrady u jižního konce paláce / From the public garden at the south end of the palace.
-- **Scéna** — Pohled od Victoria Tower Gardens na vysokou hranolovou Victoria Tower s rohovými věžicemi a dlouhé zdobené křídlo na nábřeží. Big Ben se v tomto výřezu neuplatní.
+- **Scéna** — Pohled od Victoria Tower Gardens na vysokou hranolovou Victoria Tower s rohovými věžicemi a dlouhé zdobené křídlo na nábřeží. Hodinová věž na opačném konci budovy se v tomto výřezu neuplatní.
 - **Popis scény CS / EN** — Hranolová věž s rohovými věžicemi u podlouhlého ozdobného nábřežního křídla / A square tower with corner turrets beside an ornate wing running along the river.
 - **CS** — Kterou londýnskou stavbu vidíš podél řeky? Buckinghamský palác · Hampton Court · Kensingtonský palác · **Westminsterský palác**.
 - **EN** — Which London landmark do you see along the river? Buckingham Palace · Hampton Court · Kensington Palace · **Palace of Westminster**.
@@ -77,8 +77,8 @@
 - **Popis scény CS / EN** — Úzká ocelová lávka s nízkými lanovými zábradlími a vidlicovými rameny vede k cihlovým domům na druhém břehu / A narrow steel footbridge with low cable rails and forked arms leading to brick buildings on the far bank.
 - **CS** — Jak se jmenuje most v záběru? **Millennium Bridge** · Waterloo Bridge · London Bridge · Blackfriars Bridge.
 - **EN** — What is the name of the bridge in view? **Millennium Bridge** · Waterloo Bridge · London Bridge · Blackfriars Bridge.
-- **Po odpovědi CS** — Millennium Bridge vede z Bankside na severní břeh řeky a nosná lana má pod úrovní mostovky, proto má velmi plochý profil.
-- **After answering EN** — Millennium Bridge runs from Bankside to the north bank, with its supporting cables below deck level, which gives it a very shallow profile.
+- **Po odpovědi CS** — Millennium Bridge vede z Bankside na severní břeh řeky a nosná lana vedou nízko podél mostovky, ne vysoko nad ní, proto má velmi plochý profil.
+- **After answering EN** — Millennium Bridge runs from Bankside to the north bank, with its supporting cables running low alongside the deck rather than high above it, which gives it a very shallow profile.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Millennium_Bridge,_London>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Millennium_Bridge_London_River_7324.jpg>)
 
 ## LON08 · Těžká

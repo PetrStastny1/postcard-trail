@@ -419,8 +419,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Millennium Bridge runs from Bankside to the north bank, with its supporting cables below deck level, which gives it a very shallow profile.",
-        "cs": "Millennium Bridge vede z Bankside na severní břeh řeky a nosná lana má pod úrovní mostovky, proto má velmi plochý profil."
+        "en": "Millennium Bridge runs from Bankside to the north bank, with its supporting cables running low alongside the deck rather than high above it, which gives it a very shallow profile.",
+        "cs": "Millennium Bridge vede z Bankside na severní břeh řeky a nosná lana vedou nízko podél mostovky, ne vysoko nad ní, proto má velmi plochý profil."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Millennium_Bridge,_London"

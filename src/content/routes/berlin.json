@@ -440,8 +440,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/BER08.webp",
       "sceneAlt": {
-        "en": "A broad red-brick block with a tall central clock tower",
-        "cs": "Rozsáhlý červený cihlový blok s vysokou střední hodinovou věží"
+        "en": "A broad brick block with a tall central clock tower",
+        "cs": "Rozsáhlý cihlový blok s vysokou střední hodinovou věží"
       },
       "question": {
         "en": "Which building is in front of you?",

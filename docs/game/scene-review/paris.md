@@ -18,3 +18,9 @@ Porovnáno 29. 11. 2026. Zdroj: `postcard-trail-obrazky/hotove/PAR01.png` až `P
 ## Kontrola prozrazení
 
 Popis scény, otázka i Scéna nových textů PAR03 a PAR09 neobsahují v češtině ani angličtině název správné volby žádné pařížské zastávky (Eiffelova věž, Francie, Seina, Invalidovna, Most Alexandra III., Place de la Concorde, Tuilerijská zahrada, Louvre, Pont Neuf, Notre-Dame), jeho část ani překlad. Ověřeno skriptem nad `src/content/routes/paris.json` a čtením.
+
+Doplňková kontrola všech 10 zastávek (pole Scéna a Popis scény CS/EN, včetně zastávek se záběrem „sedí“) proti správným volbám všech pařížských zastávek, jejich jednoznačným částem, synonymům a překladům: únik nenalezen, nic se nemění. Obecná slova, která používá i otázka nebo volby („věž“, „vlajka“, „řeka“, „kupole“, „most“, „zahrada“), se za únik nepovažují. Hraniční případ: PAR10 „katedrály“ / „a cathedral“ — slovo není v názvu volby „Notre-Dame“, proto ponecháno. Pole Místo se nehodnotí (v UI se nevykresluje).
+
+## Otevřené otázky pro Petra
+
+- **PAR04, otázka „nad velkým nádvořím“ / „above a broad courtyard“.** Obrázek ukazuje dlážděnou cestu mezi živými ploty k jižnímu průčelí se zlatou kupolí, velké nádvoří (Cour d’honneur) v záběru není a fotopodklad je letecký snímek. Návrh: CS „Který pařížský komplex poznáš podle pozlacené kupole nad světlým průčelím?“ / EN „Which Paris complex has this gilded dome above a pale façade?“, případně fotopodklad nahradit pohledem od jihu (Place Vauban). Otázka se v tomto balíčku nemění.

@@ -18,7 +18,7 @@
 ## ROM02 · Lehká
 
 - **Místo CS / EN** — Na prostranství vedle Kolosea / On the forecourt beside the Colosseum.
-- **Scéna** — Pohled od Kolosea na severní stranu oblouku: široké průčelí s jedním vysokým a dvěma menšími průchody, kulatými reliéfy nad bočními otvory a zeleným Palatinem s piniemi v pozadí.
+- **Scéna** — Čelní pohled na severní stranu oblouku: široké průčelí s jedním vysokým a dvěma menšími průchody, kulatými reliéfy nad bočními otvory a zeleným Palatinem s piniemi v pozadí.
 - **Popis scény CS / EN** — Tři průchody různé velikosti, kruhové reliéfy nad bočními průchody a v pozadí zelený kopec s piniemi / Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind.
 - **CS** — Který římský oblouk vidíš? **Konstantinův oblouk** · Titův oblouk · Oblouk Septimia Severa · Janův oblouk.
 - **EN** — Which Roman arch can you see? **Arch of Constantine** · Arch of Titus · Arch of Septimius Severus · Arch of Janus.
@@ -108,7 +108,7 @@
 ## ROM10 · Expert
 
 - **Místo CS / EN** — Z druhého břehu Tibery / From the far bank of the Tiber.
-- **Scéna** — Nízká válcová pevnost s nástavbou a andělem na vrcholu, vidět přes Tiberu z protějšího břehu s řekou v popředí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Nízká válcová pevnost s nástavbou a okřídlenou sochou na vrcholu, vidět přes Tiberu z protějšího břehu s řekou v popředí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Nízká válcová pevnost s nástavbou a okřídlenou sochou na vrcholu / A low cylindrical fortress with an upper block and a winged statue on top.
 - **CS** — Kterou římskou dominantu vidíš na protějším břehu Tibery? **Andělský hrad** · Palazzo Farnese · Justiční palác · Marcellovo divadlo.
 - **EN** — Which Roman landmark can you see across the Tiber? **Castel Sant’Angelo** · Palazzo Farnese · Palazzo di Giustizia · Theatre of Marcellus.
