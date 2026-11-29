@@ -6,14 +6,14 @@ Porovnáno 29. 11. 2026: `hotove/<ID>.png` (1254 × 1254) proti polím Scéna a 
 | --- | --- | --- | --- |
 | CPH01 | Z dlážděného náměstí: červené cihlové průčelí s cimbuřím a arkýři, vlevo vysoká hodinová věž se zelenou špicí, na střeše dánská vlajka, večer. | sedí | Odpovídá Scéně i Popisu. Vlajka prozrazuje zemi, ne odpověď. |
 | CPH02 | Z mokrého chodníku: vstupní brána se dvěma nízkými věžičkami s lucernami, oblouk se zelenou střechou a maskarony, kovaná vrata, za nimi zahrada s pavilonem. Název atrakce není vidět. | sedí | Odpovídá Scéně i Popisu. |
-| CPH03 | Z dlážděné ulice mezi domy: vysoká válcová cihlová věž s pravidelnými okny a kovovým ochozem nahoře, vlevo navazující červené kostelní křídlo. Uliční tabule nejsou. | sedí | Odpovídá Scéně i Popisu. |
-| CPH04 | Z nábřeží u kanálu s řetězy: dlouhá cihlová budova se štíty a zelenou střechou, uprostřed věž ze čtyř spletených dračích ocasů, večer. Stav před požárem. | sedí | Odpovídá Scéně i Popisu. |
+| CPH03 | Z dlážděné ulice mezi domy: vysoká válcová cihlová věž s pravidelnými okny a kovovým ochozem nahoře, vlevo navazující červené kostelní křídlo. Uliční tabule nejsou. | přepsáno (únik odpovědi) | Záběr odpovídá Scéně i Popisu. „Válcová / cylindrical“ ve Scéně i Popisu CS/EN je synonymum názvu odpovědi (Kulatá věž / Round Tower), vypuštěno. |
+| CPH04 | Z nábřeží u kanálu s řetězy: dlouhá cihlová budova se štíty a zelenou střechou, uprostřed věž ze čtyř spletených dračích ocasů, večer. Stav před požárem. | přepsáno (únik odpovědi) | Záběr odpovídá Scéně i Popisu. Scéna jmenovala odpověď („nad Børsenem“), nahrazeno „nad dlouhou cihlovou budovou se zelenou střechou“. |
 | CPH05 | Z průjezdu (oblouk rámuje obraz): přes písčitou jízdárnu s patníky a řetězy velký palác s vysokou střední věží, před ním jezdecká socha. | sedí | Palác s vysokou střední věží za jízdárnou odpovídá. Rámující průjezd je navíc, Místo „na nádvoří“ tomu odpovídá. |
 | CPH06 | Z nábřeží s kavárenským stolkem a slunečníkem v popředí: řada barevných úzkých domů s kavárnami, vpravo historické plachetnice s dánskými vlajkami u rovné hrany mola. | sedí | Odpovídá Scéně i Popisu. |
 | CPH07 | V ose dlážděné ulice mezi světlými paláci: obrovská měděná kupole kostela s portikem uzavírá průhled, západ slunce. | sedí | Odpovídá Scéně i Popisu. |
 | CPH08 | Vysoký nadhled nad osmibokým dlážděným náměstím: čtyři stejné paláce v jeho šikmých stranách, uprostřed jezdecká socha za nízkým zábradlím, vzadu v ose ulice mizející do oparu. | přepsáno | Místo „uprostřed palácového náměstí“ neodpovídá: obrázek je nadhled shora, ne pohled ze středu náměstí. Změněno Místo, Scéna, Popis scény a Po odpovědi. Fotopodklad zůstává: je to také nadhled nad náměstím se sochou. |
 | CPH09 | Z travnatého návrší nad příkopem: pevnost s pěti travnatými bastiony do hvězdy, kolem vodní příkop, most k bráně, uvnitř červené budovy a dánská vlajka, v popředí cesta s chodci a cyklistou. | sedí | Všech pět bastionů, příkop i přístup odpovídají Scéně i Popisu (bastiony spočítány ve výřezu). |
-| CPH10 | Čtyři rohatí bronzoví voli táhnou pluh vedený ženskou postavou, pod nimi stupňovitá kaskáda, vpravo kamenné schody, stromy. | sedí | Odpovídá Scéně i Popisu. |
+| CPH10 | Z okraje dolní nádrže vlevo od kamenných schodů, pohled zepředu šikmo vzhůru na sousoší (voli vlevo, žena vpravo), za ním stromy: čtyři rohatí bronzoví voli táhnou pluh vedený ženskou postavou, pod nimi stupňovitá kaskáda, vpravo kamenné schody, stromy. | sedí | Odpovídá Scéně i Popisu. |
 
 ## Nové fotografické podklady
 

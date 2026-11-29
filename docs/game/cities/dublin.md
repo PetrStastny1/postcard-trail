@@ -17,13 +17,13 @@
 
 ## DUB02 · Lehká
 
-- **Místo CS / EN** — Na kraji Grafton Street / At the edge of Grafton Street.
-- **Scéna** — Dlážděný pěší prostor mezi cihelnými a světlými domy s výlohami, plný chodců; vlevo pouliční hudebník s kytarou, vpravo stánek s květinami pod zeleným slunečníkem, konec ulice se ztrácí v oparu. Názvy obchodů vynechat. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Místo CS / EN** — Uprostřed Grafton Street / In the middle of Grafton Street.
+- **Scéna** — Pohled z úrovně dlažby uprostřed pěší ulice podél její osy do dálky: dlážděný pěší prostor mezi cihelnými a světlými domy s výlohami, plný chodců; vlevo pouliční hudebník s kytarou, vpravo stánek s květinami pod zeleným slunečníkem, konec ulice se ztrácí v oparu. Názvy obchodů vynechat. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Dlážděná nákupní ulice plná chodců mezi cihelnými domy, vpravo stánek s květinami a vlevo hudebník s kytarou / A busy paved shopping street between brick buildings, with a flower stall on the right and a guitar busker on the left.
 - **CS** — Která dublinská ulice vede mezi Trinity College a bránou do St Stephen’s Green? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
 - **EN** — Which Dublin street runs between Trinity College and the gate to St Stephen’s Green? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
-- **Po odpovědi CS** — Na kraji Grafton Street je dobře vidět chodci mezi výlohami po celé šířce centrální pěší ulice.
-- **After answering EN** — At the edge of Grafton Street, you can see people walking across the full width between shopfronts on a central pedestrian street.
+- **Po odpovědi CS** — Uprostřed Grafton Street je dobře vidět chodci mezi výlohami po celé šířce centrální pěší ulice.
+- **After answering EN** — In the middle of Grafton Street, you can see people walking across the full width between shopfronts on a central pedestrian street.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Grafton_Street>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Grafton_St,_Dublin.jpg>)
 
 ## DUB03 · Lehká

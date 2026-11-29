@@ -29,8 +29,8 @@
 ## CPH03 · Lehká
 
 - **Místo CS / EN** — Na Købmagergade mezi starými domy / On Købmagergade among the old buildings.
-- **Scéna** — Z doloženého pohledu u Købmagergade ukázat samostatně čitelnou válcovou věž, její pravidelná okna, horní kovový ochoz a navazující červené křídlo. Vynechat název z uličních tabulí.
-- **Popis scény CS / EN** — Vysoká válcová cihlová věž s řadami oken a vyhlídkovým ochozem na okraji dlážděné ulice / A tall cylindrical brick tower with rows of windows and a viewing balustrade on a paved street.
+- **Scéna** — Z doloženého pohledu u Købmagergade ukázat samostatně čitelnou cihlovou věž, její pravidelná okna, horní kovový ochoz a navazující červené křídlo. Vynechat název z uličních tabulí.
+- **Popis scény CS / EN** — Vysoká cihlová věž s řadami oken a vyhlídkovým ochozem na okraji dlážděné ulice / A tall brick tower with rows of windows and a viewing balustrade on a paved street.
 - **CS** — Kterou kodaňskou dominantu vidíš v ulici? **Rundetaarn** · Christiansborg · Rosenborg · Marmorkirken.
 - **EN** — Which Copenhagen landmark can you see from the street? **Rundetaarn** · Christiansborg · Rosenborg · Marmorkirken.
 - **Po odpovědi CS** — U Købmagergade stojí Rundetaarn, kodaňská Kulatá věž s vyhlídkou nahoře.
@@ -40,7 +40,7 @@
 ## CPH04 · Lehká
 
 - **Místo CS / EN** — U průplavu k Slotsholmenu / At the canal by Slotsholmen.
-- **Scéna** — Datovaný stav před požárem roku 2024 se čtyřmi zapletenými dračími ocasy nad Børsenem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Datovaný stav před požárem roku 2024 se čtyřmi zapletenými dračími ocasy nad dlouhou cihlovou budovou se zelenou střechou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Čtyři propletené dračí ocasy na špičce střechy / Four dragon tails entwined at the tip of the roof.
 - **CS** — Která kodaňská budova je na dobovém pohledu poznat podle věže ze čtyř spletených dračích ocasů? **Stará burza Børsen** · Radnice · Christiansborg · Kulatá věž.
 - **EN** — Which Copenhagen building is known in this historical view for its spire of four entwined dragon tails? **Old Stock Exchange, Børsen** · City Hall · Christiansborg · Round Tower.

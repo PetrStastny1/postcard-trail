@@ -73,8 +73,8 @@
     {
       "id": "DUB02",
       "place": {
-        "en": "At the edge of Grafton Street",
-        "cs": "Na kraji Grafton Street"
+        "en": "In the middle of Grafton Street",
+        "cs": "Uprostřed Grafton Street"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/DUB02.webp",
@@ -118,8 +118,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At the edge of Grafton Street, you can see people walking across the full width between shopfronts on a central pedestrian street.",
-        "cs": "Na kraji Grafton Street je dobře vidět chodci mezi výlohami po celé šířce centrální pěší ulice."
+        "en": "In the middle of Grafton Street, you can see people walking across the full width between shopfronts on a central pedestrian street.",
+        "cs": "Uprostřed Grafton Street je dobře vidět chodci mezi výlohami po celé šířce centrální pěší ulice."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Grafton_Street"

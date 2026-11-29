@@ -7,7 +7,7 @@
 ## P01 · Lehká
 
 - **Místo CS / EN** — Před Prašnou bránou / Outside the Powder Gate.
-- **Scéna** — Česká vlajka s bílým a červeným polem a modrým klínem na přenosném praporu před branou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Vlajka s bílým a červeným polem a modrým klínem na přenosném praporu před branou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vlajka s bílým a červeným pásem a modrým klínem / A flag with white and red bands and a blue wedge.
 - **CS** — Ve které zemi právě stojíš? Polsko · Slovinsko · **Česko** · Rakousko.
 - **EN** — Which country are you standing in? Poland · Slovenia · **Czechia** · Austria.
@@ -40,7 +40,7 @@
 ## P04 · Lehká
 
 - **Místo CS / EN** — Z pravého břehu jižně od mostu / From the right bank south of the bridge.
-- **Scéna** — Pohled přes řeku s odlesky slunce na kamenné oblouky mostu se sochami na zábradlí, nad nimi Malá Strana s kupolí kostela a silueta Hradu s katedrálou, v popředí okraj kamenného nábřeží. Věž na staroměstském konci mostu je mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Pohled přes řeku s odlesky slunce na kamenné oblouky mostu se sochami na zábradlí, nad nimi domy na svahu s kupolí kostela a silueta Hradu s vysokou věží, v popředí okraj kamenného nábřeží. Věž na bližším konci mostu je mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem / A river with an arched stone bridge below a castle hill.
 - **CS** — Která řeka protéká Prahou? Labe · **Vltava** · Morava · Ohře.
 - **EN** — Which river flows through Prague? Elbe · **Vltava** · Morava · Ohře.
@@ -51,7 +51,7 @@
 ## P05 · Těžká
 
 - **Místo CS / EN** — Uprostřed mostu u sochy se svatozáří z hvězd / In the middle of the bridge by the statue with a halo of stars.
-- **Scéna** — Pohled po vydlážděné pěší palubě ke Starému Městu: vlevo v popředí bronzová socha světce se svatozáří z pěti hvězd na kamenném soklu, podél obou zábradlí řady soch na soklech, na konci mostu vysoká věž s průjezdem a vlevo za ní zelená kupole. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Pohled po vydlážděné pěší palubě k východnímu konci mostu: vlevo v popředí bronzová socha světce se svatozáří z pěti hvězd na kamenném soklu, podél obou zábradlí řady soch na soklech, na konci mostu vysoká věž s průjezdem a vlevo za ní zelená kupole. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vydlážděná pěší paluba s řadami soch na kamenných soklech, v popředí socha se svatozáří z hvězd a na konci vysoká věž s průjezdem / A paved pedestrian deck with rows of statues on stone plinths, a statue with a halo of stars in front and a tall gate tower at the far end.
 - **CS** — Jak se jmenuje most v záběru? Mánesův most · Most Legií · **Karlův most** · Čechův most.
 - **EN** — What is the name of the bridge in view? Mánes Bridge · Legion Bridge · **Charles Bridge** · Čech Bridge.
@@ -84,7 +84,7 @@
 ## P08 · Těžká
 
 - **Místo CS / EN** — Na hlavní zahradní cestě / On the main garden path.
-- **Scéna** — Doložený pohled podle fotopodkladu od konce hlavní cesty: v popředí kulatá kamenná vodní nádrž s vodotryskem, za ní cesta lemovaná tmavými bronzovými sochami na podstavcích a stříhanými živými ploty, na jejím konci velká sala terrena otevřená do zahrady třemi vysokými oblouky na zdvojených sloupech. Na cestu a trávník doplnit dva nebo tři pávy, kteří se po zahradě volně procházejí. Věže katedrály v pozadí a informační ceduli vynechat. Zahrada je rovná, bez teras a schodišť; sochy kreslit jako tmavé bronzové siluety bez anatomických detailů a bez zápasu s hady. Pávy kreslit modrozelené s dlouhými ocasy, případně jednoho bílého. Salu terrenu se všemi třemi oblouky, sochy, kašnu a aspoň jednoho páva držet v centrálních 80 % obrazu.
+- **Scéna** — Doložený pohled podle fotopodkladu od konce hlavní cesty: v popředí kulatá kamenná vodní nádrž s vodotryskem, za ní cesta lemovaná tmavými bronzovými sochami na podstavcích a stříhanými živými ploty, na jejím konci velká sala terrena otevřená do zahrady třemi vysokými oblouky na zdvojených sloupech. Na cestu a trávník doplnit dva nebo tři pávy, kteří se po zahradě volně procházejí. Věže v pozadí a informační ceduli vynechat. Zahrada je rovná, bez teras a schodišť; sochy kreslit jako tmavé bronzové siluety bez anatomických detailů a bez zápasu s hady. Pávy kreslit modrozelené s dlouhými ocasy, případně jednoho bílého. Salu terrenu se všemi třemi oblouky, sochy, kašnu a aspoň jednoho páva držet v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Velká otevřená stavba se třemi oblouky na konci cesty s bronzovými sochami, v popředí kašna a po cestě se procházejí pávi / A large open hall with three arches at the end of a path lined with bronze statues, a fountain in the foreground and peacocks strolling along the path.
 - **CS** — Kterou pražskou zahradou se procházíš? **Valdštejnská zahrada** · Vrtbovská zahrada · Královská zahrada · Františkánská zahrada.
 - **EN** — Which Prague garden are you walking through? **Wallenstein Garden** · Vrtba Garden · Royal Garden · Franciscan Garden.
@@ -95,8 +95,8 @@
 ## P09 · Expert
 
 - **Místo CS / EN** — Na třetím nádvoří Pražského hradu / In the Third Courtyard of Prague Castle.
-- **Scéna** — Jižní hlavní věž, Zlatá brána a opěrné oblouky skutečného jižního průčelí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vysoká věž, portál se zlatou mozaikou a opěrné oblouky / A tall tower, a gateway with a gold mosaic and flying buttresses.
+- **Scéna** — Jižní hlavní věž, trojitý portál s mozaikou a opěrné oblouky skutečného jižního průčelí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Vysoká věž, portál s třpytivou mozaikou a opěrné oblouky / A tall tower, a gateway with a glittering mosaic and flying buttresses.
 - **CS** — Kterou pražskou stavbu poznáš podle trojitého portálu se zlatou mozaikou a vysoké jižní věže? **Katedrála svatého Víta** · Bazilika svatého Jiří · Týnský chrám · Chrám sv. Mikuláše.
 - **EN** — Which Prague building has a triple entrance with a gold mosaic and a tall south tower? **St Vitus Cathedral** · St George’s Basilica · Church of Our Lady before Týn · St Nicholas Church.
 - **Po odpovědi CS** — Ze třetího nádvoří Pražského hradu vidíš jižní věž a Zlatou bránu katedrály svatého Víta.

@@ -7,7 +7,7 @@
 ## LIS01 · Lehká
 
 - **Místo CS / EN** — Z vyhlídky u hradu / From the castle viewpoint.
-- **Scéna** — Terakotové střechy Alfamy před širokou vodní plochou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Husté terakotové střechy na příkrém svahu před širokou vodní plochou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Husté oranžové střechy na příkrém svahu mezi kamennou zdí a širokou vodou / Closely packed terracotta roofs on a steep slope between stone walls and broad water.
 - **CS** — Kterou část Lisabonu poznáš podle hustých střech pod hradem a příkrého svahu k řece? **Alfama** · Belém · Parque das Nações · Baixa.
 - **EN** — Which part of Lisbon has these closely packed roofs on a steep slope below the castle? **Alfama** · Belém · Parque das Nações · Baixa.
@@ -18,7 +18,7 @@
 ## LIS02 · Lehká
 
 - **Místo CS / EN** — Na bočním svahu s výhledem na hradní vrch / On a side slope overlooking the castle hill.
-- **Scéna** — Široký celek hradu od západu podle fotografie se skalnatým hřebenem, členitou řadou ochozů a obdélníkovými věžemi nad lisabonskými střechami. Cimbuří je jen jeden ze znaků.
+- **Scéna** — Široký celek opevnění od západu podle fotografie se skalnatým hřebenem, členitou řadou ochozů a obdélníkovými věžemi nad lisabonskými střechami. Cimbuří je jen jeden ze znaků.
 - **Popis scény CS / EN** — Dlouhé kamenné zdi s několika hranatými věžemi na zalesněném skalnatém hřebeni nad hustými střechami / Long stone walls with several square towers on a wooded rocky ridge above densely packed roofs.
 - **CS** — Která lisabonská dominanta je v záběru? **Hrad São Jorge** · Belémská věž · Klášter Jeronymitů · Palác Ajuda.
 - **EN** — Which Lisbon landmark can you see? **São Jorge Castle** · Belém Tower · Jerónimos Monastery · Ajuda Palace.
@@ -84,7 +84,7 @@
 ## LIS08 · Těžká
 
 - **Místo CS / EN** — Na nábřeží Teja na západním okraji města / On the Tagus waterfront at the western edge of the city.
-- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu, od okraje dlážděného nábřeží: čtyřhranná kamenná věž s balkony, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, vlevo před ní nízká bašta s kopulovitými věžičkami, obě stavby stojí přímo ve vodě Teja, bez lávky z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
+- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu, od okraje dlážděného nábřeží: čtyřhranná kamenná věž s balkony, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, vlevo před ní nízká bašta s kopulovitými věžičkami, obě stavby stojí přímo ve vodě, bez lávky z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě / A square stone tower with domed corner turrets and a low battlemented bastion standing in the water.
 - **CS** — Kterou lisabonskou dominantu máš před sebou? **Belémská věž** · Klášter Jeronymitů · Věž Vasco da Gama · Pevnost Bugio.
 - **EN** — Which Lisbon landmark is in front of you? **Belém Tower** · Jerónimos Monastery · Vasco da Gama Tower · Bugio Fort.
@@ -108,7 +108,7 @@
 ## LIS10 · Expert
 
 - **Místo CS / EN** — Na nábřeží v Belému / On the Belém waterfront.
-- **Scéna** — Doložený pohled z východu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a s křížem z erbových štítů, příď mířící vlevo k řece, po šikmé rampě stoupá řada kamenných postav k té v čele, která drží model lodi; vlevo za přídí voda Teja a protější břeh. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
+- **Scéna** — Doložený pohled z východu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a s křížem z erbových štítů, příď mířící vlevo k řece, po šikmé rampě stoupá řada kamenných postav k té v čele, která drží model lodi; vlevo za přídí voda řeky a protější břeh. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoký kamenný blok na břehu řeky, po jehož šikmém boku stoupá řada kamenných postav až k té na špici / A tall stone block on the riverbank, with a row of stone figures climbing its sloping side up to the one at the tip.
 - **CS** — Kterou lisabonskou dominantu vidíš na scéně? **Památník objevitelů** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze z Pombalu.
 - **EN** — Which Lisbon landmark is shown in the scene? **Padrão dos Descobrimentos** · Cristo Rei · Águas Livres Aqueduct · Marquis of Pombal Monument.

@@ -139,8 +139,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/CPH03.webp",
       "sceneAlt": {
-        "en": "A tall cylindrical brick tower with rows of windows and a viewing balustrade on a paved street",
-        "cs": "Vysoká válcová cihlová věž s řadami oken a vyhlídkovým ochozem na okraji dlážděné ulice"
+        "en": "A tall brick tower with rows of windows and a viewing balustrade on a paved street",
+        "cs": "Vysoká cihlová věž s řadami oken a vyhlídkovým ochozem na okraji dlážděné ulice"
       },
       "question": {
         "en": "Which Copenhagen landmark can you see from the street?",
