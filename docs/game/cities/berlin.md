@@ -66,7 +66,7 @@
 - **Popis scény CS / EN** — Rameno řeky s vyhlídkovou lodí, kamenný obloukový most a zaoblená budova s tmavou kupolí a sochami na balustrádě / A river channel with a tour boat, a stone arch bridge and a rounded building with a dark dome and statues along its balustrade.
 - **CS** — Kterou řeku máš před sebou? Havola · **Spréva** · Labe · Odra.
 - **EN** — Which river is in front of you? Havel · **Spree** · Elbe · Oder.
-- **Po odpovědi CS** — Na špičce Muzejního ostrova teče Spréva kolem Bodeho muzea a pod mostem Monbijou.
+- **Po odpovědi CS** — U špičky Muzejního ostrova teče Spréva kolem Bodeho muzea a pod mostem Monbijou.
 - **After answering EN** — At the tip of Museum Island, the Spree flows past the Bode Museum and under the Monbijou Bridge.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Museum_Island>), [Bodeho muzeum](<https://en.wikipedia.org/wiki/Bode_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:2018-08-04_DE_Berlin-Mitte,_Spree,_Bode-Museum,_Monbijoubr%C3%BCcke,_Berliner_Fernsehturm_(49555802977).jpg>)
 

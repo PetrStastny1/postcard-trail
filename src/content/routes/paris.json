@@ -502,8 +502,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/PAR09.webp",
       "sceneAlt": {
-        "en": "A night view through a stone archway of a low, tree-covered island tip and a bridge with semicircular bays crossing both arms of the river",
-        "cs": "Noční výhled kamenným obloukem na nízký zelený cíp ostrova a most s polokruhovými výstupky, který přechází obě ramena řeky"
+        "en": "A night view through a stone archway of a low, tree-covered island tip and a bridge with semicircular bays that crosses both arms of the river",
+        "cs": "Noční výhled kamenným obloukem na nízký zelený cíp ostrova a most s polokruhovými výstupky, který vede přes obě ramena řeky"
       },
       "question": {
         "en": "Which Paris bridge has these semicircular bays by the tip of an island?",
@@ -542,7 +542,7 @@
       "correctChoiceId": "a",
       "feedback": {
         "en": "From the quay facing the Île de la Cité, you can see Pont Neuf crossing both arms of the Seine at the island’s western tip.",
-        "cs": "Z nábřeží naproti cípu Île de la Cité vidíš Pont Neuf, který u západní špičky ostrova překračuje obě ramena Seiny."
+        "cs": "Z nábřeží naproti ostrovu Île de la Cité vidíš Pont Neuf, který u jeho západní špičky překračuje obě ramena Seiny."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Pont_Neuf"
@@ -613,7 +613,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Východní závěr Notre-Dame s opěrnými oblouky stojí přímo nad špičkou říčního ostrova. Sainte-Chapelle má štíhlou nástavbu a stojí uvnitř ostrova, Saint-Eustache je mezi ulicemi a Invalidovna má pozlacenou kupoli na souši."
+      "distinguishingFeature": "Dvě hranaté západní věže a opěrné oblouky kolem východního závěru nad nábřežní zdí ostrova odliší Notre-Dame. Sainte-Chapelle západní věže nemá a stojí skrytá mezi budovami uvnitř ostrova, Saint-Eustache je na pravém břehu mezi ulicemi a Invalidovna má pozlacenou kupoli na souši."
     }
   ]
 }

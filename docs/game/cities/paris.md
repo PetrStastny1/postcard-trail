@@ -2,7 +2,7 @@
 
 **Trasa** — Martovo pole → Trocadéro → Invalidovna → Place de la Concorde → Tuilerie → Île de la Cité → levý břeh.
 **Pohlednice** — scéna PAR01.
-**Ověřeno** — 26. 11. 2026. Záběry PAR03 a PAR09 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběry PAR03, PAR04, PAR09 a PAR10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## PAR01 · Lehká
 
@@ -96,10 +96,10 @@
 
 - **Místo CS / EN** — Z podloubí na nábřeží naproti cípu ostrova / From an archway on the quay facing the island tip.
 - **Scéna** — Noční pohled kamenným obloukem podloubí přes řeku na nízký cíp ostrova se stromy a lucernami a na kamenný obloukový most s polokruhovými výstupky pro chodce, který vede přes obě ramena řeky. Most i cíp ostrova držet čitelné v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Noční výhled kamenným obloukem na nízký zelený cíp ostrova a most s polokruhovými výstupky, který přechází obě ramena řeky / A night view through a stone archway of a low, tree-covered island tip and a bridge with semicircular bays crossing both arms of the river.
+- **Popis scény CS / EN** — Noční výhled kamenným obloukem na nízký zelený cíp ostrova a most s polokruhovými výstupky, který vede přes obě ramena řeky / A night view through a stone archway of a low, tree-covered island tip and a bridge with semicircular bays that crosses both arms of the river.
 - **CS** — Který pařížský most poznáš podle půlkruhových výstupků a cípu ostrova? **Pont Neuf** · Pont des Arts · Most Alexandra III. · Pont d’Iéna.
 - **EN** — Which Paris bridge has these semicircular bays by the tip of an island? **Pont Neuf** · Pont des Arts · Pont Alexandre III · Pont d’Iéna.
-- **Po odpovědi CS** — Z nábřeží naproti cípu Île de la Cité vidíš Pont Neuf, který u západní špičky ostrova překračuje obě ramena Seiny.
+- **Po odpovědi CS** — Z nábřeží naproti ostrovu Île de la Cité vidíš Pont Neuf, který u jeho západní špičky překračuje obě ramena Seiny.
 - **After answering EN** — From the quay facing the Île de la Cité, you can see Pont Neuf crossing both arms of the Seine at the island’s western tip.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Pont_Neuf>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_western_sides_of_the_Île_de_la_Cité_and_the_Pont_Neuf,_14_July_2008.jpg>)
 - **Rozlišovací znak** — Kamenné půlkruhové výstupky přímo u cípu ostrova odliší Pont Neuf od ploché lávky, vysokých zlatých pilířů i mostu u Eiffelovy věže.
@@ -108,11 +108,11 @@
 ## PAR10 · Expert
 
 - **Místo CS / EN** — Z jižního břehu Seiny / From the south bank of the Seine.
-- **Scéna** — Pohled z kavárenské terasy na jižním nábřeží přes řeku na gotický chrám na říčním ostrově: opěrné oblouky kolem východního závěru, štíhlá věžička nad křížením a vlevo dvě hranaté věže, pod chrámem nábřežní zeď ostrova. Opěrné oblouky a ostrov držet čitelné v centrálních 80 % obrazu.
+- **Scéna** — Pohled z kavárenské terasy na jižním nábřeží přes řeku na gotický chrám na říčním ostrově: opěrné oblouky kolem východního závěru, štíhlá špičatá věž nad křížením a vlevo dvě hranaté věže, pod chrámem nábřežní zeď ostrova. Opěrné oblouky a ostrov držet čitelné v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Opěrné oblouky kolem východního závěru gotického chrámu na říčním ostrově, vlevo dvě hranaté věže / Flying buttresses around the east end of a Gothic church on a river island, with two square towers on the left.
 - **CS** — Kterou pařížskou stavbu vidíš na protějším břehu? **Notre-Dame** · Sainte-Chapelle · Saint-Eustache · Dóm Invalidovny.
 - **EN** — Which Paris landmark can you see across the river? **Notre-Dame** · Sainte-Chapelle · Saint-Eustache · Dôme des Invalides.
 - **Po odpovědi CS** — Z jižního břehu Seiny vidíš opěrné oblouky kolem východního závěru Notre-Dame, která stojí na ostrově Île de la Cité.
 - **After answering EN** — From the south bank of the Seine, you can see the flying buttresses around the east end of Notre-Dame on the Île de la Cité.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Notre-Dame_de_Paris>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris,_4_October_2017.jpg>)
-- **Rozlišovací znak** — Východní závěr Notre-Dame s opěrnými oblouky stojí přímo nad špičkou říčního ostrova. Sainte-Chapelle má štíhlou nástavbu a stojí uvnitř ostrova, Saint-Eustache je mezi ulicemi a Invalidovna má pozlacenou kupoli na souši.
+- **Rozlišovací znak** — Dvě hranaté západní věže a opěrné oblouky kolem východního závěru nad nábřežní zdí ostrova odliší Notre-Dame. Sainte-Chapelle západní věže nemá a stojí skrytá mezi budovami uvnitř ostrova, Saint-Eustache je na pravém břehu mezi ulicemi a Invalidovna má pozlacenou kupoli na souši.
