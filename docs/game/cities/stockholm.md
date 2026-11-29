@@ -29,13 +29,13 @@
 ## STO03 · Lehká
 
 - **Místo CS / EN** — Z mostu Norrbro / From Norrbro.
-- **Scéna** — Pohled od Norrbro podél masivního paláce přes vodu na hustou zástavbu historického centra se štíhlými zelenými věžemi, v popředí chodník a zábradlí nábřeží.
-- **Popis scény CS / EN** — Masivní palác vlevo a za vodou hustá stará zástavba se štíhlými zelenými věžemi / A massive palace on the left and, across the water, dense old houses with slender green spires.
+- **Scéna** — Pohled z Norrbro podél severní strany paláce a rampy přes kanál Stallkanalen na zástavbu historického centra pod štíhlou věží kostela, v popředí chodník a zábradlí mostu.
+- **Popis scény CS / EN** — Mohutná světlá kamenná budova vlevo a za vodou staré domy pod štíhlou zelenou věží / A massive pale stone building on the left and, across the water, old buildings below a slender green spire.
 - **CS** — Jak se jmenuje historická ostrovní čtvrť za vodou? **Gamla stan** · Djurgården · Östermalm · Södermalm.
 - **EN** — What is the historic island district across the water called? **Gamla stan** · Djurgården · Östermalm · Södermalm.
 - **Po odpovědi CS** — Z Norrbro přecházíš směrem ke Gamla stan, historickému centru Stockholmu.
 - **After answering EN** — Norrbro leads you towards Gamla stan, the old centre of Stockholm.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Gamla_stan>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Norrbro_Stockholm_July_2006.jpg>)
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Gamla_stan>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Stallkanalen_Norrbro_March_2007.jpg>)
 
 ## STO04 · Lehká
 
@@ -110,11 +110,11 @@
 ## STO10 · Expert
 
 - **Místo CS / EN** — Z vyhlídky Monteliusvägen / From the Monteliusvägen overlook.
-- **Scéna** — Pěšina s nízkým zábradlím v původním skalním svahu, v záběru zároveň radnice přes jezero a několik ostrovů. Nezabírat výtah ani širokou ulici.
-- **Popis scény CS / EN** — Úzká pěšina se zábradlím pod skálou a radniční věž za vodou v ose pohledu / A narrow railed path against the rocks, aligned with the city hall tower across the water.
+- **Scéna** — Úzká pěšina se zábradlím podél skalní stěny vysoko nad vodou, za vodou vpravo cihlová radnice s vysokou věží, vlevo most a vzdálený břeh. Nezabírat výtah ani ulici.
+- **Popis scény CS / EN** — Úzká pěšina se zábradlím podél skalní stěny vysoko nad vodou, vpravo za vodou cihlová budova s vysokou věží / A narrow railed path along a rock face high above the water, with a brick hall and tall tower across the water on the right.
 - **CS** — Která stockholmská vyhlídka vede po úzké pěšině vysoko ve skalách Södermalmu nad Riddarfjärdenem? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
 - **EN** — Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
-- **Po odpovědi CS** — Z vyhlídky Monteliusvägen je dobře vidět vyvýšený pohled přes jezero na oddělené zastavěné ostrovy s mosty.
-- **After answering EN** — From the Monteliusvägen overlook, you can see an elevated view across the lake to separate built-up islands linked by bridges.
+- **Po odpovědi CS** — Monteliusvägen vede po skalách Södermalmu a z pěšiny vidíš přes Riddarfjärden až ke Stockholmské radnici.
+- **After answering EN** — Monteliusvägen runs along Södermalm’s cliffs, with a view across Riddarfjärden to Stockholm City Hall.
 - **Stabilní** · [Místní či oficiální zdroj](<https://www.visitstockholm.com/o/monteliusvagen/>), [fotografický podklad](<https://www.visitstockholm.com/o/monteliusvagen/>)
-- **Rozlišovací znak** — Úzké zábradlí na skalní pěšině a osa napříč jezerem přímo k radniční věži. Katarinahissen je výtah, Fjällgatan široká ulice a Skinnarviksberget otevřená holá skála.
+- **Rozlišovací znak** — Úzká pěšina se zábradlím na skalní stěně vysoko nad Riddarfjärdenem s výhledem na radniční věž. Katarinahissen je výtah s lávkou, Fjällgatan je ulička nad Saltsjönem na východní straně Södermalmu, odkud radnice vidět není, a Skinnarviksberget je holá skála bez pěšiny.

@@ -139,8 +139,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/STO03.webp",
       "sceneAlt": {
-        "en": "A massive palace on the left and, across the water, dense old houses with slender green spires",
-        "cs": "Masivní palác vlevo a za vodou hustá stará zástavba se štíhlými zelenými věžemi"
+        "en": "A massive pale stone building on the left and, across the water, old buildings below a slender green spire",
+        "cs": "Mohutná světlá kamenná budova vlevo a za vodou staré domy pod štíhlou zelenou věží"
       },
       "question": {
         "en": "What is the historic island district across the water called?",
@@ -185,7 +185,7 @@
         "https://en.wikipedia.org/wiki/Gamla_stan"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Norrbro_Stockholm_July_2006.jpg"
+        "https://commons.wikimedia.org/wiki/File:Stallkanalen_Norrbro_March_2007.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -560,8 +560,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/STO10.webp",
       "sceneAlt": {
-        "en": "A narrow railed path against the rocks, aligned with the city hall tower across the water",
-        "cs": "Úzká pěšina se zábradlím pod skálou a radniční věž za vodou v ose pohledu"
+        "en": "A narrow railed path along a rock face high above the water, with a brick hall and tall tower across the water on the right",
+        "cs": "Úzká pěšina se zábradlím podél skalní stěny vysoko nad vodou, vpravo za vodou cihlová budova s vysokou věží"
       },
       "question": {
         "en": "Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden?",
@@ -599,8 +599,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the Monteliusvägen overlook, you can see an elevated view across the lake to separate built-up islands linked by bridges.",
-        "cs": "Z vyhlídky Monteliusvägen je dobře vidět vyvýšený pohled přes jezero na oddělené zastavěné ostrovy s mosty."
+        "en": "Monteliusvägen runs along Södermalm’s cliffs, with a view across Riddarfjärden to Stockholm City Hall.",
+        "cs": "Monteliusvägen vede po skalách Södermalmu a z pěšiny vidíš přes Riddarfjärden až ke Stockholmské radnici."
       },
       "sourceUrls": [
         "https://www.visitstockholm.com/o/monteliusvagen/"
@@ -610,7 +610,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Úzké zábradlí na skalní pěšině a osa napříč jezerem přímo k radniční věži. Katarinahissen je výtah, Fjällgatan široká ulice a Skinnarviksberget otevřená holá skála."
+      "distinguishingFeature": "Úzká pěšina se zábradlím na skalní stěně vysoko nad Riddarfjärdenem s výhledem na radniční věž. Katarinahissen je výtah s lávkou, Fjällgatan je ulička nad Saltsjönem na východní straně Södermalmu, odkud radnice vidět není, a Skinnarviksberget je holá skála bez pěšiny."
     }
   ]
 }
