@@ -564,6 +564,11 @@ svg {
   display: flex;
 }
 
+/* The enlarged scene takes the whole width under the bar, not the 40rem column of the other windows. */
+.sheet-layer.is-zoom .window-body > .zoom-scene {
+  max-width: none;
+}
+
 /* ------------------------------------------------------------------ title */
 
 .logo {

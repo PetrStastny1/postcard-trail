@@ -959,6 +959,94 @@ function pinnedRowProblems() {
 }
 
 /**
+ * Review round 8: the enlarged scene, as in the game, is centred under the bar both ways and as large as the area
+ * allows. The drawn square (object-fit: contain) together with the caption of a placeholder scene sits in the middle of
+ * the area under the bar, and its longer side reaches the area's width less the side margins or its height less the
+ * top and bottom margins (--side and --space-2 from the tokens). Measured in page pixels, so the margins are scaled
+ * with the panel's frame.
+ */
+function zoomProblems() {
+  const problems = []
+  const body = document.querySelector('.sheet-layer.is-zoom .window-body')
+  const art = body.querySelector('.zoom-art')
+  const caption = body.querySelector('.scene-caption')
+  const scale = body.getBoundingClientRect().width / body.offsetWidth
+  const style = getComputedStyle(body.querySelector('.zoom-scene'))
+  const side = parseFloat(style.getPropertyValue('--side')) * scale
+  const edge = parseFloat(style.getPropertyValue('--space-2')) * scale
+  const area = body.getBoundingClientRect()
+  const box = art.getBoundingClientRect()
+  const drawn = Math.min(box.width, box.height)
+  const square = { left: box.left + (box.width - drawn) / 2, right: box.right - (box.width - drawn) / 2, top: box.top + (box.height - drawn) / 2 }
+  const bottom = caption ? caption.getBoundingClientRect().bottom : square.top + drawn
+  const round = (value) => Math.round(value)
+  if (Math.abs((square.left + square.right) / 2 - (area.left + area.right) / 2) > 1.5) problems.push(`scene not centred across (${round(square.left)}–${round(square.right)} in ${round(area.left)}–${round(area.right)})`)
+  if (Math.abs((square.top + bottom) / 2 - (area.top + area.bottom) / 2) > 1.5) problems.push(`scene not centred down (${round(square.top)}–${round(bottom)} in ${round(area.top)}–${round(area.bottom)})`)
+  if (square.left < area.left + side - 1 || square.right > area.right - side + 1 || square.top < area.top + edge - 1 || bottom > area.bottom - edge + 1) problems.push('scene runs into the margins')
+  const fillsWidth = drawn >= area.width - 2 * side - 2
+  const fillsHeight = bottom - square.top >= area.height - 2 * edge - 2
+  if (!fillsWidth && !fillsHeight) problems.push(`scene ${round(drawn)} px does not fill the area ${round(area.width)} × ${round(area.height)}`)
+  if (body.scrollHeight > body.clientHeight + 1) problems.push('area under the bar scrolls')
+  return problems
+}
+
+/**
+ * Review round 8: the enlarged scene from the question, from the result and of a placeholder scene with its caption,
+ * in the full frame at every checked size and in each of the panel's previews.
+ */
+async function zoomedScenes(browser, name) {
+  const frames = [
+    ...[...viewports, [640, 360], [844, 390]].map(([width, height]) => ({ width, height, url: fullUrl })),
+    ...['phone', 'landscape', 'desktop'].flatMap((preview) => [
+      { width: 1280, height: 720, url: pageUrl, preview },
+      { width: 1440, height: 900, url: pageUrl, preview },
+    ]),
+  ]
+  const openZoom = async (page) => {
+    await page.click('#game [data-action="zoom"]:visible')
+    await page.waitForSelector('.zoom-art')
+    await page.evaluate(() => document.querySelector('.zoom-art').decode())
+  }
+  const closeZoom = async (page) => {
+    await page.click('.sheet [data-focus-id="bar-close"]')
+    await page.waitForSelector('.zoom-art', { state: 'detached' })
+  }
+  for (const frame of frames) {
+    const { width, height } = frame
+    const { context, page, errors } = await openPage(browser, frame.url, { width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    let size = `${width}×${height}`
+    if (frame.preview) {
+      await page.click(`[data-preview="${frame.preview}"]`)
+      await twoFrames(page)
+      size += ` ${frame.preview} preview`
+    }
+    await stopClock(page)
+    const failing = []
+    const look = async (where) => {
+      await openZoom(page)
+      const problems = await page.evaluate(zoomProblems)
+      if (problems.length) failing.push(`${where}: ${problems.join('; ')}`)
+      await closeZoom(page)
+    }
+    await jump(page, 'question')
+    await look('question')
+    await answer(page, false)
+    await look('result')
+    await jump(page, 'dailyPlay')
+    for (let step = 0; step < 2; step++) {
+      await answer(page, true)
+      await next(page)
+    }
+    expect(await page.$('.scene-caption'), `${name} ${size}: the third daily question is a placeholder scene`)
+    await look('placeholder question')
+    expect(failing.length === 0, `${name} ${size} enlarged scene: ${failing.join(' | ')}`)
+    expect(errors.length === 0, `${name} ${size}: errors ${errors.join(' | ')}`)
+    await context.close()
+  }
+}
+
+/**
  * Review round 5: in the panel's frame scaled to fit a laptop window, in Chromium and WebKit, for each preview: the
  * pinned rows on every question and result of a new player's Lehká game (all wrong, 50:50 on the first) and of the
  * returning player's Těžká game after Pokračovat, the result conditions (resultInView), the pinned Další hra of the
@@ -1117,6 +1205,7 @@ for (const [name, type] of [
   await previewSwitch(browser, name)
   await scaledFrames(browser, name)
   await windowsOverScreens(browser, name)
+  await zoomedScenes(browser, name)
   await interactions(browser, name, { clock: name === 'chromium' })
   for (const viewport of name === 'chromium' ? viewports : [[568, 320]]) await allResults(browser, name, viewport)
   await flightNames(browser, name, takeScreens && name === 'chromium')
