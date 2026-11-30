@@ -22,6 +22,29 @@
   let toastTimer = 0
   const options = { reducedMotion: false, clockStopped: false }
 
+  /**
+   * The cut of Europe around the 20 cities with a margin, in the whole outline's aspect ratio: without the empty
+   * Atlantic and Russia the map and the flight have more room for the cities. The same cut for every flight, so it
+   * never hints where a flag question's city lies.
+   */
+  const overviewView = (() => {
+    const full = Europe.fullMapView
+    const points = data.cities.map((city) => Europe.project(city))
+    const margin = 16
+    const xs = points.map((point) => point.x)
+    const ys = points.map((point) => point.y)
+    const aspect = full.width / full.height
+    const height = Math.max((Math.max(...xs) - Math.min(...xs) + 2 * margin) / aspect, Math.max(...ys) - Math.min(...ys) + 2 * margin)
+    const width = height * aspect
+    const clamp = (value, size, limit) => Math.min(Math.max(value, 0), limit - size)
+    return {
+      x: clamp((Math.max(...xs) + Math.min(...xs)) / 2 - width / 2, width, full.width),
+      y: clamp((Math.max(...ys) + Math.min(...ys)) / 2 - height / 2, height, full.height),
+      width,
+      height,
+    }
+  })()
+
   const icons = {
     close: '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>',
     pause: '<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" /></svg>',
@@ -51,6 +74,23 @@
     return count === 1 ? one : count >= 2 && count <= 4 ? few : many
   }
 
+  /** Pohlednice and the two stamps with their conditions and state, the same in the city detail and the card detail. */
+  function stampLines(progress) {
+    const lines = M.stampOrder.map((stamp) => {
+      const status = progress[stamp] ? 'získáno' : `${progress.count(stamp)}/2`
+      return `<li class="stamp-line" data-earned="${progress[stamp]}">${stampBadge(stamp, progress[stamp])}<span class="stamp-line-text"><span class="stamp-line-name">${stampNames[stamp]}</span><span class="stamp-line-condition">${stampCondition[stamp]} · <span class="stamp-line-count">${status}</span></span></span></li>`
+    })
+    return `<ul class="stamp-lines">${lines.join('')}</ul>`
+  }
+
+  /** Title and level screens offer the same next game: the saved one, else the last played level, else Lehká. */
+  function playButton(focusId, className = 'primary') {
+    const game = state.game
+    return game
+      ? `<button class="${className}" type="button" data-action="continue" data-focus-id="${focusId}">Pokračovat · ${levelName(game.level)} ${game.index + 1}/${game.items.length}</button>`
+      : `<button class="${className}" type="button" data-action="play" data-focus-id="${focusId}">Hrát · ${levelName(state.lastLevel ?? 'L')}</button>`
+  }
+
   function stampBadge(stamp, earned) {
     return `<span class="stamp" data-stamp="${stamp}" data-earned="${earned}">${icon(stamp === 'bronze' ? 'postcard' : 'seal')}</span>`
   }
@@ -61,11 +101,12 @@
     return `<span class="stamp-row"><span class="stamp-row-icons" aria-hidden="true">${M.stampOrder.map((stamp) => stampBadge(stamp, progress[stamp])).join('')}</span>${hidden(spoken.length ? `má: ${spoken.join(', ')}` : 'zatím bez pohlednice a razítek')}</span>`
   }
 
+  /** The approved frame: one way out on the left, the name in the middle, a contextual action or nothing on the right. */
   function windowBar(title, { closeAction = 'home', closeLabel = 'Zavřít', titleId = 'window-title', back = null } = {}) {
     const leading = back
       ? `<button class="icon-button" type="button" data-action="${closeAction}" aria-label="${escapeHtml(back)}" data-focus-id="bar-close">${icons.back}</button>`
       : `<button class="icon-button" type="button" data-action="${closeAction}" aria-label="${escapeHtml(closeLabel)}" data-focus-id="bar-close">${icons.close}</button>`
-    return `<header class="window-bar">${leading}<h2 class="window-title" id="${titleId}" tabindex="-1">${escapeHtml(title)}</h2><button class="window-home" type="button" data-action="home" data-focus-id="bar-home">Úvod</button></header>`
+    return `<header class="window-bar">${leading}<h2 class="window-title" id="${titleId}" tabindex="-1">${escapeHtml(title)}</h2><div class="window-bar-end"></div></header>`
   }
 
   function windowScreen(className, title, content) {
@@ -109,10 +150,7 @@
 
   function titleScreen() {
     const totals = M.totals(state)
-    const game = state.game
-    const play = game
-      ? `<button class="primary title-play" type="button" data-action="continue" data-focus-id="title-play">Pokračovat · ${levelName(game.level)} ${game.index + 1}/${game.items.length}</button>`
-      : `<button class="primary title-play" type="button" data-action="play" data-focus-id="title-play">Hrát · ${levelName(state.lastLevel ?? 'L')}</button>`
+    const play = playButton('title-play', 'primary title-play')
     const tile = (action, label) => `<button class="secondary" type="button" data-action="${action}" data-focus-id="title-${action}">${label}</button>`
     const days = plural(totals.streak, 'den', 'dny', 'dní')
     return `<main class="title">
@@ -218,7 +256,7 @@
           <button class="result-zoom" type="button" data-action="zoom" aria-label="Zvětšit scénu">${icons.enlarge}</button>
           <button class="primary next" type="button" data-action="next" data-focus-id="next">Další</button>
         </div>`
-      : `<div class="timer" role="timer" aria-label="Zbývající čas">${icon('clock', 'timer-icon')}<span class="timer-track" aria-hidden="true"><span class="timer-fill" style="width:${Math.min(100, (game.timeLeft / time) * 100)}%"></span></span><span class="timer-seconds">${Math.ceil(game.timeLeft)} s</span></div>
+      : `<div class="timer" role="timer" aria-label="Zbývající čas">${icon('clock', 'timer-icon')}<span class="timer-seconds">${Math.ceil(game.timeLeft)} s</span><span class="timer-track" aria-hidden="true"><span class="timer-fill" style="width:${Math.min(100, (game.timeLeft / time) * 100)}%"></span></span></div>
          <div class="lifelines" role="group" aria-label="Žolíky">
            <button class="lifeline${game.fiftyUsed ? ' is-used' : ''}" type="button" data-action="fifty" aria-label="50:50, odebere dvě volby"${game.fiftyUsed ? ' disabled' : ''}>50:50</button>
            <button class="lifeline${game.extraTimeUsed ? ' is-used' : ''}" type="button" data-action="extra" aria-label="Plus 10 sekund"${game.extraTimeUsed ? ' disabled' : ''}>+10 s</button>
@@ -256,24 +294,39 @@
     </div>`
   }
 
+  /**
+   * The flight always shows the same cut of Europe, the one around all 20 cities, so the cut never hints where a flag
+   * question's city lies. Marks and names are drawn in user units with `data-r` and `data-dy` in screen pixels;
+   * sizeFlight converts them once the map has its size, so names keep --text-small at every frame size.
+   */
   function flightLayer() {
-    const view = Europe.fullMapView
+    const view = overviewView
     const from = Europe.project(cityById.get(flight.from))
-    const to = flight.to ? Europe.project(cityById.get(flight.to)) : { x: view.width / 2, y: view.height / 2 }
+    const to = flight.to ? Europe.project(cityById.get(flight.to)) : { x: Europe.fullMapView.width / 2, y: Europe.fullMapView.height / 2 }
     const land = Europe.landPaths.map((path) => `<path class="map-land" d="${path}" />`).join('')
+    const name = (point, dy, text) => `<text class="flight-name" x="${point.x}" y="${point.y}" data-y="${point.y}" data-dy="${dy}" text-anchor="middle">${escapeHtml(text)}</text>`
     const target = flight.to
-      ? `<circle class="flight-city" cx="${to.x}" cy="${to.y}" r="6" /><text class="flight-name" x="${to.x}" y="${to.y - 12}" text-anchor="middle">${escapeHtml(cityName(flight.to))}</text>`
-      : `<g class="flight-unknown"><circle cx="${to.x}" cy="${to.y}" r="16" /><text x="${to.x}" y="${to.y + 7}" text-anchor="middle">?</text></g>`
+      ? `<circle class="flight-city" cx="${to.x}" cy="${to.y}" r="6" data-r="6" />${name(to, -12, cityName(flight.to))}`
+      : `<g class="flight-unknown"><circle cx="${to.x}" cy="${to.y}" r="16" data-r="16" /><text x="${to.x}" y="${to.y}" data-y="${to.y}" data-dy="8" text-anchor="middle">?</text></g>`
     return `<div class="flight" aria-hidden="true">
-      <svg viewBox="0 0 ${view.width} ${view.height}" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox="${view.x} ${view.y} ${view.width} ${view.height}" preserveAspectRatio="xMidYMid meet">
         ${land}
         <path class="flight-line" d="M${from.x} ${from.y}L${to.x} ${to.y}" />
-        <circle class="flight-city" cx="${from.x}" cy="${from.y}" r="6" />
-        <text class="flight-name" x="${from.x}" y="${from.y + 24}" text-anchor="middle">${escapeHtml(cityName(flight.from))}</text>
+        <circle class="flight-city" cx="${from.x}" cy="${from.y}" r="6" data-r="6" />
+        ${name(from, 24, cityName(flight.from))}
         ${target}
-        <circle class="flight-dot" cx="${from.x}" cy="${from.y}" r="9" data-from="${from.x} ${from.y}" data-to="${to.x} ${to.y}" />
+        <circle class="flight-dot" cx="${from.x}" cy="${from.y}" r="9" data-r="9" data-from="${from.x} ${from.y}" data-to="${to.x} ${to.y}" />
       </svg>
     </div>`
+  }
+
+  function sizeFlight() {
+    const svg = gameRoot.querySelector('.flight svg')
+    if (!svg || svg.clientWidth === 0) return
+    const unit = 1 / Math.min(svg.clientWidth / overviewView.width, svg.clientHeight / overviewView.height)
+    svg.style.setProperty('--unit', String(unit))
+    for (const mark of svg.querySelectorAll('[data-r]')) mark.setAttribute('r', String(Number(mark.dataset.r) * unit))
+    for (const text of svg.querySelectorAll('[data-dy]')) text.setAttribute('y', String(Number(text.dataset.y) + Number(text.dataset.dy) * unit))
   }
 
   function runFlight() {
@@ -307,11 +360,12 @@
       .join('')
   }
 
+  /** New pieces as a row of thumbnails under the score, so the score stays the largest thing on the screen. */
   function newItemsBlock(summary) {
     if (summary.newItems.length === 0) return '<p class="summary-nothing">Tentokrát nic nového do sbírky.</p>'
     const items = summary.newItems.map(({ cityId, stamp }) => {
       const art = stamp === 'bronze' ? `<img class="postcard-art" src="${sceneSrc(cityById.get(cityId).postcard)}" alt="" />` : stampBadge(stamp, true)
-      return `<li class="new-item" data-stamp="${stamp}">${art}<span class="new-item-text"><span class="new-item-kind">${stampNew[stamp]}</span><span class="new-item-city">${escapeHtml(cityName(cityId))}</span></span></li>`
+      return `<li class="new-item" data-stamp="${stamp}">${art}<span class="new-item-city">${escapeHtml(cityName(cityId))}</span><span class="new-item-kind"><span aria-hidden="true">${stampShort[stamp]}</span>${hidden(stampNew[stamp])}</span></li>`
     })
     return `<ul class="new-items">${items.join('')}</ul>`
   }
@@ -324,25 +378,25 @@
 
   function summaryScreen() {
     const summary = state.lastSummary
-    const unlocked = summary.unlocked ? `<p class="summary-unlocked">${icon('check', 'summary-unlocked-icon')}Odemčeno: ${levelName(summary.unlocked)} (${levels[summary.unlocked].time} s na otázku)</p>` : ''
+    const unlocked = summary.unlocked
+      ? `<p class="summary-unlocked">${icon('check', 'summary-unlocked-icon')}<span class="summary-unlocked-text"><span>Odemčeno: ${levelName(summary.unlocked)}</span> <span>(${levels[summary.unlocked].time} s na otázku)</span></span></p>`
+      : ''
     const content = `<div class="summary">
       <div class="summary-result">
         <p class="summary-score"><span class="summary-score-value">${summary.score}/10</span> ${stars(summary.stars)}</p>
-        <dl class="summary-stats"><div><dt>Nejlepší série</dt><dd>${summary.bestStreak}</dd></div><div><dt>Hvězdy</dt><dd>${summary.stars}/3</dd></div></dl>
+        <dl class="summary-stats"><div><dt>Nejlepší série odpovědí</dt><dd>${summary.bestStreak}</dd></div></dl>
         ${unlocked}
       </div>
       <ol class="result-cities" aria-label="Města této hry">${cityResults(summary)}</ol>
       <div class="summary-news"><h3 class="section-title">Nově ve sbírce</h3>${newItemsBlock(summary)}</div>
       ${goalsBlock(summary)}
-      <div class="window-actions">
+      <div class="window-actions is-pinned">
         <button class="primary" type="button" data-action="next-game" data-focus-id="summary-next">Další hra</button>
-        <div class="window-actions-row">
-          <button class="secondary" type="button" data-action="levels" data-focus-id="summary-levels">Jiná úroveň</button>
-          <button class="secondary" type="button" data-action="collection" data-focus-id="summary-collection">Sbírka</button>
-        </div>
+        <button class="secondary" type="button" data-action="levels" data-focus-id="summary-levels">Jiná úroveň</button>
+        <button class="secondary" type="button" data-action="collection" data-focus-id="summary-collection">Sbírka</button>
       </div>
     </div>`
-    return windowScreen('summary-screen', `${levelName(summary.level)} hra dokončena`, content)
+    return windowScreen('summary-screen', `${levels[summary.level].game} hra dokončena`, content)
   }
 
   function dailySummaryScreen() {
@@ -351,14 +405,14 @@
     const content = `<div class="summary">
       <div class="summary-result">
         <p class="summary-score"><span class="summary-score-value">${summary.score}/5</span></p>
-        <dl class="summary-stats"><div><dt>Série dnů</dt><dd>${days} ${plural(days, 'den', 'dny', 'dní')}</dd></div><div><dt>Nejlepší série</dt><dd>${summary.bestStreak}</dd></div></dl>
+        <dl class="summary-stats"><div><dt>Série dnů</dt><dd>${days} ${plural(days, 'den', 'dny', 'dní')}</dd></div><div><dt>Nejlepší série odpovědí</dt><dd>${summary.bestStreak}</dd></div></dl>
         <p class="summary-note">Denní výzva nepřidává hvězdy. Správné odpovědi se počítají do sbírky.</p>
       </div>
       <ol class="result-cities" aria-label="Města dnešní výzvy">${cityResults(summary)}</ol>
       <div class="summary-news"><h3 class="section-title">Nově ve sbírce</h3>${newItemsBlock(summary)}</div>
-      <div class="window-actions">
-        <button class="primary" type="button" data-action="daily" data-focus-id="daily-overview">Denní přehled</button>
-        <button class="secondary" type="button" data-action="home" data-focus-id="daily-home">Úvod</button>
+      <div class="window-actions is-pinned">
+        ${playButton('daily-play')}
+        <button class="secondary" type="button" data-action="collection" data-focus-id="daily-collection">Sbírka</button>
       </div>
     </div>`
     return windowScreen('summary-screen', 'Denní výzva hotová', content)
@@ -372,12 +426,14 @@
     const days = state.daily.streak
     const slots = M.dailySlots.map((code, index) => `<li><span class="slot-number" aria-hidden="true">${index + 1}</span><span class="slot-level">${levelName(code)}</span><span class="slot-time">${levels[code].time} s</span></li>`).join('')
     const status = done ? 'Dnešní výzva je hotová. Nová bude zítra.' : inProgress ? 'Denní výzvu máš rozehranou.' : 'Stejné otázky dnes dostanou všichni hráči.'
+    // Done today: the five cities with the answers given, and the way on to a game instead of a dead end.
     const action = done
-      ? ''
+      ? `<div class="window-actions">${playButton('daily-play')}</div>`
       : `<div class="window-actions"><button class="primary" type="button" data-action="daily-start" data-focus-id="daily-start">${inProgress ? `Pokračovat ${state.daily.game.index + 1}/5` : 'Start'}</button></div>`
+    const todayCities = done ? `<ol class="result-cities" aria-label="Města dnešní výzvy">${cityResults({ items: M.dailyToday, outcomes: state.daily.outcomes })}</ol>` : ''
     const content = `<div class="daily">
-      <div class="daily-head"><p class="daily-date">${M.today.label}, UTC</p><h3 class="daily-title">5 otázek · 5 měst</h3></div>
-      <ol class="daily-slots" aria-label="Pořadí otázek">${slots}</ol>
+      <div class="daily-head"><p class="daily-date">Dnes, ${M.today.label}</p><h3 class="daily-title">5 otázek · 5 měst</h3></div>
+      ${done ? todayCities : `<ol class="daily-slots" aria-label="Pořadí otázek">${slots}</ol>`}
       <p class="daily-state">${status}</p>
       <dl class="summary-stats">
         <div><dt>Dnešní skóre</dt><dd>${done ? `${state.daily.result}/5` : inProgress ? 'rozehráno' : 'zatím nehráno'}</dd></div>
@@ -401,16 +457,22 @@
         </button></li>`
       })
       .join('')
+    const pips = (earned) => `<span class="map-pips">${M.stampOrder.map((stamp, index) => `<span class="map-pip" data-stamp="${stamp}" data-earned="${index < earned}"></span>`).join('')}</span>`
+    const empty = state.played.size === 0 ? '<p class="map-empty">Zahraj první hru a města se začnou plnit.</p>' : ''
     const content = `<div class="map-layout">
       <div class="map-column">
         <div class="map-frame" id="map-frame">
-          <div class="map-art" role="img" aria-label="Mapa Evropy"><svg viewBox="0 0 ${Europe.fullMapView.width} ${Europe.fullMapView.height}" aria-hidden="true">${Europe.landPaths.map((path) => `<path class="map-land" d="${path}" />`).join('')}</svg></div>
+          <div class="map-art" role="img" aria-label="Mapa Evropy"><svg viewBox="${overviewView.x} ${overviewView.y} ${overviewView.width} ${overviewView.height}" aria-hidden="true">${Europe.landPaths.map((path) => `<path class="map-land" d="${path}" />`).join('')}</svg></div>
           <div class="map-points"></div>
         </div>
-        <div class="map-tools"></div>
       </div>
       <section class="map-list" aria-labelledby="map-list-title">
-        <p class="map-legend">Číslo je počet otázek města, které jsi někdy zodpověděl správně. Pod ním pohlednice, stříbrné a zlaté razítko. Tmavý čtverec je skupina blízkých měst, klepnutím se přiblíží.</p>
+        ${empty}
+        <ul class="map-key" aria-label="Legenda mapy">
+          <li><span class="map-key-mark" aria-hidden="true"><span class="map-dot">3</span></span><span>Otázky města, které jsi zodpověděl správně, z 10</span></li>
+          <li><span class="map-key-mark" aria-hidden="true">${pips(1)}</span><span>Pohlednice, stříbrné a zlaté razítko. Plná tečka je získaná.</span></li>
+          <li><span class="map-key-mark" aria-hidden="true"><span class="map-group">4 města</span></span><span>Blízká města pohromadě, klepnutím se přiblíží</span></li>
+        </ul>
         <h3 class="section-title" id="map-list-title">Města</h3>
         <ol class="city-list">${rows}</ol>
       </section>
@@ -418,36 +480,93 @@
     return windowScreen('map-screen', 'Mapa', content)
   }
 
-  let mapView = Europe.fullMapView
+  let mapView = overviewView
+
+  /** Visible marks in px, which the groups are made by: a city's number over its three stamp dots, a group in words. */
+  const cityMark = { width: 28, height: 34 }
+  const groupMark = { width: 72, height: 28 }
+  const markGap = 2
+  const hitTarget = 44
+
+  /**
+   * Cities whose visible marks would touch join into a group. Grouping by the small marks instead of the 44 px targets
+   * leaves most cities on their own; overlapping targets go to the mark nearest the tap (nearestMapPoint).
+   */
+  function clusterMap(view, frame) {
+    const scale = frame.width / view.width
+    const inView = data.cities
+      .map((city) => ({ cityId: city.id, ...Europe.project(city) }))
+      .filter(({ x, y }) => x >= view.x && x <= view.x + view.width && y >= view.y && y <= view.y + view.height)
+    const place = (group) => {
+      const mark = group.length > 1 ? groupMark : cityMark
+      const clamp = (value, size, room) => Math.min(Math.max(value, Math.max(size, hitTarget) / 2), room - Math.max(size, hitTarget) / 2)
+      const mean = (axis) => group.reduce((sum, city) => sum + city[axis], 0) / group.length
+      return { x: clamp((mean('x') - view.x) * scale, mark.width, frame.width), y: clamp((mean('y') - view.y) * scale, mark.height, frame.height), mark }
+    }
+    let groups = inView.map((city) => [city])
+    for (let merged = true; merged; ) {
+      merged = false
+      const places = groups.map(place)
+      search: for (let first = 0; first < groups.length; first++) {
+        for (let second = first + 1; second < groups.length; second++) {
+          const [a, b] = [places[first], places[second]]
+          if (Math.abs(a.x - b.x) < (a.mark.width + b.mark.width) / 2 + markGap && Math.abs(a.y - b.y) < (a.mark.height + b.mark.height) / 2 + markGap) {
+            const joined = [...groups[first], ...groups[second]]
+            groups = groups.filter((_group, index) => index !== second).map((group, index) => (index === first ? joined : group))
+            merged = true
+            break search
+          }
+        }
+      }
+    }
+    return groups.map((group) => {
+      const { x, y } = place(group)
+      return { x, y, cityIds: group.map((city) => city.cityId) }
+    })
+  }
 
   function drawMap(focusCityId) {
     const frame = gameRoot.querySelector('#map-frame')
     if (!frame || frame.clientWidth === 0) return
     const points = frame.querySelector('.map-points')
     const svg = frame.querySelector('svg')
-    const placed = data.cities.map((city) => ({ cityId: city.id, ...Europe.project(city) }))
-    const target = 44
-    const clusters = Europe.clusterCities(placed, mapView, { width: frame.clientWidth, height: frame.clientHeight, target })
+    const clusters = clusterMap(mapView, { width: frame.clientWidth, height: frame.clientHeight })
     svg.setAttribute('viewBox', `${mapView.x} ${mapView.y} ${mapView.width} ${mapView.height}`)
     points.innerHTML = clusters
       .map((cluster) => {
         const style = `left:${cluster.x}px;top:${cluster.y}px`
         if (cluster.cityIds.length > 1) {
+          const count = cluster.cityIds.length
+          const words = `${count} ${plural(count, 'město', 'města', 'měst')}`
           const names = cluster.cityIds.map(cityName).join(', ')
-          return `<button class="map-point map-cluster" type="button" data-action="zoom-map" data-cities="${cluster.cityIds.join(' ')}" style="${style}" aria-label="${cluster.cityIds.length} ${plural(cluster.cityIds.length, 'město', 'města', 'měst')}: ${escapeHtml(names)}. Přiblížit"><span class="map-dot" aria-hidden="true">${cluster.cityIds.length}</span></button>`
+          return `<button class="map-point map-cluster" type="button" data-action="zoom-map" data-cities="${cluster.cityIds.join(' ')}" style="${style}" aria-label="${words}: ${escapeHtml(names)}. Přiblížit"><span class="map-group" aria-hidden="true">${words}</span></button>`
         }
         const cityId = cluster.cityIds[0]
         const progress = M.cityProgress(state, cityId)
         const owned = M.stampOrder.filter((stamp) => progress[stamp]).map((stamp) => stampShort[stamp])
         const label = `${cityName(cityId)}: ${progress.correct} z 10 správně, ${owned.length ? owned.join(', ') : 'bez pohlednice'}`
         const pips = M.stampOrder.map((stamp) => `<span class="map-pip" data-stamp="${stamp}" data-earned="${progress[stamp]}"></span>`).join('')
-        return `<button class="map-point" type="button" data-action="city" data-city="${cityId}" data-focus-id="point-${cityId}" data-postcard="${progress.bronze}" style="${style}" aria-label="${escapeHtml(label)}"><span class="map-dot" aria-hidden="true">${progress.correct}</span><span class="map-pips" aria-hidden="true">${pips}</span></button>`
+        return `<button class="map-point" type="button" data-action="city" data-city="${cityId}" data-focus-id="point-${cityId}" style="${style}" aria-label="${escapeHtml(label)}"><span class="map-dot" aria-hidden="true">${progress.correct}</span><span class="map-pips" aria-hidden="true">${pips}</span></button>`
       })
       .join('')
-    const zoomed = mapView !== Europe.fullMapView
+    const zoomed = mapView !== overviewView
     if (zoomed) labelMap(points, clusters)
-    gameRoot.querySelector('.map-tools').innerHTML = zoomed ? '<button class="secondary map-zoom-out" type="button" data-action="zoom-out" data-focus-id="map-zoom-out">Oddálit</button>' : ''
+    gameRoot.querySelector('.map-screen .window-bar-end').innerHTML = zoomed
+      ? '<button class="window-bar-action map-zoom-out" type="button" data-action="zoom-out" data-focus-id="map-zoom-out">Oddálit</button>'
+      : ''
     if (focusCityId) points.querySelector(`[data-city="${focusCityId}"], [data-cities~="${focusCityId}"]`)?.focus()
+  }
+
+  /** The 44 px targets of close cities overlap; a tap goes to the city whose mark is nearest to it. */
+  function nearestMapPoint(event) {
+    let nearest = null
+    let distance = Infinity
+    for (const point of gameRoot.querySelectorAll('.map-point')) {
+      const mark = point.firstElementChild.getBoundingClientRect()
+      const away = Math.hypot(event.clientX - (mark.left + mark.width / 2), event.clientY - (mark.top + mark.height / 2))
+      if (away < distance) [nearest, distance] = [point, away]
+    }
+    return nearest
   }
 
   /** Zoomed in, each single city gets its name beside its point where it fits, as on today's map. */
@@ -455,7 +574,7 @@
     const origin = points.getBoundingClientRect()
     const scale = origin.width / points.offsetWidth
     const relative = (rect) => ({ left: (rect.left - origin.left) / scale, top: (rect.top - origin.top) / scale, right: (rect.right - origin.left) / scale, bottom: (rect.bottom - origin.top) / scale })
-    const taken = [...points.querySelectorAll('.map-dot')].map((dot) => relative(dot.getBoundingClientRect()))
+    const taken = [...points.querySelectorAll('.map-dot, .map-pips, .map-group')].map((mark) => relative(mark.getBoundingClientRect()))
     for (const cluster of clusters) {
       if (cluster.cityIds.length > 1) continue
       const label = document.createElement('span')
@@ -499,9 +618,6 @@
     const art = progress.bronze
       ? `<img class="postcard-art" src="${sceneSrc(city.postcard)}" alt="Pohlednice ${escapeHtml(city.name)}" />`
       : `<span class="postcard-blank-large">${icon('postcard', 'postcard-blank-icon')}<span>Pohlednice zatím chybí</span></span>`
-    const stampList = M.stampOrder
-      .map((stamp) => `<li class="stamp-line" data-earned="${progress[stamp]}">${stampBadge(stamp, progress[stamp])}<span class="stamp-line-name">${stampNames[stamp]}</span><span class="stamp-line-count">${progress[stamp] ? 'získáno' : `${progress.count(stamp)}/2`}</span></li>`)
-      .join('')
     const tiles = M.levelOrder
       .map((code) => {
         const ids = city.stops.filter((id) => stop(id).level === code)
@@ -517,7 +633,7 @@
       })
       .join('')
     const body = `<div class="city-detail">
-      <div class="city-detail-card">${art}<ul class="stamp-lines">${stampList}</ul></div>
+      <div class="city-detail-card">${art}${stampLines(progress)}</div>
       <div class="city-detail-info">
         <p class="city-score"><strong>${progress.correct}/10</strong> správně</p>
         <div class="tiles">${tiles}</div>
@@ -557,7 +673,7 @@
           ${art}
           <span class="postcard-name">${escapeHtml(city.name)}${hidden(`, ${cardState}`)}</span>
           ${stampRow(progress)}
-          ${waiting ? '<span class="card-tag" aria-hidden="true">čeká na bronz</span>' : ''}
+          ${waiting ? `<span class="card-tag" aria-hidden="true">čeká na ${stampBadge('bronze', false)}</span>` : ''}
           ${fresh ? '<span class="fresh-tag" aria-hidden="true">nové</span>' : ''}
         </button></li>`
       })
@@ -586,35 +702,30 @@
     } else if (progress.silver || progress.gold) {
       sentence = '<p class="postcard-sentence is-waiting">Razítko je otištěné. Karta čeká na pohlednici za 2 lehké otázky.</p>'
     }
-    const stampList = M.stampOrder
-      .map(
-        (stamp) => `<li class="stamp-line" data-earned="${progress[stamp]}">${stampBadge(stamp, progress[stamp])}<span class="stamp-line-name">${stampNames[stamp]}<span class="stamp-line-condition">${stampCondition[stamp]}</span></span><span class="stamp-line-count">${progress[stamp] ? 'získáno' : `${progress.count(stamp)}/2`}</span></li>`,
-      )
-      .join('')
-    const body = `<div class="card-detail"><figure class="card-figure">${art}${sentence}</figure><ul class="stamp-lines">${stampList}</ul></div>`
+    const body = `<div class="card-detail"><figure class="card-figure">${art}${sentence}</figure>${stampLines(progress)}</div>`
     return { title: city.name, back: 'Zpět do sbírky', body }
   }
 
   function pauseWindow() {
     const game = activeGame()
-    const kind = game.kind === 'daily' ? 'Denní výzva' : `${levelName(game.level)} hra`
+    const kind = game.kind === 'daily' ? 'Denní výzva' : `${levels[game.level].game} hra`
     const body = `<div class="pause-actions">
       <p class="pause-position">${kind} · otázka ${game.index + 1} z ${game.items.length}</p>
       <button class="primary" type="button" data-action="close-window" data-focus-id="pause-continue">Pokračovat</button>
       <button class="secondary" type="button" data-action="settings" data-focus-id="pause-settings">Nastavení</button>
-      <button class="secondary" type="button" data-action="leave" data-focus-id="pause-leave">Uložit a přejít na úvod</button>
     </div>`
-    return { title: 'Pauza', body, narrow: true }
+    // The bar's × is the one way out of the paused game: it saves the game and goes to the title (M4).
+    return { title: 'Pauza', body, narrow: true, closeAction: 'leave', closeLabel: 'Uložit a přejít na úvod' }
   }
 
   function discardWindow({ level }) {
     const game = state.game
     const body = `<div class="confirm">
       <p class="confirm-title">Zahodit rozehranou hru?</p>
-      <p>Máš rozehranou ${levelName(game.level).toLowerCase()} hru na otázce ${game.index + 1} z 10. Odpovědi, které už padly, se počítají. Nezodpovězené otázky se vrátí do kola.</p>
+      <p>Máš rozehranou ${levels[game.level].gameAccusative} hru na otázce ${game.index + 1} z 10. Odpovědi, které už padly, se počítají. Nezodpovězené otázky se vrátí do kola.</p>
       <div class="window-actions">
         <button class="primary" type="button" data-action="close-window" data-focus-id="confirm-keep">Ponechat rozehranou hru</button>
-        <button class="secondary" type="button" data-action="discard-start" data-level="${level}" data-focus-id="confirm-discard">Zahodit a začít ${levelName(level).toLowerCase()} hru</button>
+        <button class="secondary" type="button" data-action="discard-start" data-level="${level}" data-focus-id="confirm-discard">Zahodit a začít ${levels[level].gameAccusative} hru</button>
       </div>
     </div>`
     return { title: 'Nová hra', body, narrow: true }
@@ -629,10 +740,10 @@
   const windowKinds = { city: cityDetailWindow, review: reviewWindow, card: cardWindow, pause: pauseWindow, discard: discardWindow, zoom: zoomWindow }
 
   function windowMarkup(entry, index) {
-    const { title, back, body, narrow, zoom } = windowKinds[entry.kind](entry)
+    const { title, back, body, narrow, zoom, closeAction = 'close-window', closeLabel = 'Zavřít' } = windowKinds[entry.kind](entry)
     const top = index === windows.length - 1
     const titleId = `window-title-${index}`
-    const bar = windowBar(title, { closeAction: 'close-window', closeLabel: 'Zavřít', titleId, back })
+    const bar = windowBar(title, { closeAction, closeLabel, titleId, back })
     return `<div class="sheet-layer${zoom ? ' is-zoom' : ''}"${top ? '' : ' inert'}><div class="sheet${narrow ? ' is-narrow' : ''}" role="dialog" aria-modal="true" aria-labelledby="${titleId}">${bar}<div class="window-body">${body}</div></div></div>`
   }
 
@@ -644,12 +755,34 @@
     const covered = windows.length > 0
     gameRoot.innerHTML = `<div class="screen"${covered ? ' inert' : ''}>${screens[screen.name]()}</div>${windows.map(windowMarkup).join('')}`
     if (screen.name === 'map') drawMap()
-    if (screen.name === 'play') stackChoices()
-    if (flight) runFlight()
+    if (screen.name === 'play') {
+      stackChoices()
+      showResult()
+    }
+    if (flight) {
+      sizeFlight()
+      runFlight()
+    }
     const target = focusAfterRender
     focusAfterRender = null
     if (target) (gameRoot.querySelector(target) ?? gameRoot.querySelector('h2'))?.focus()
+    markPinnedRows()
     syncPanel()
+  }
+
+  /** As in the game, the scrollers end with the result, so after an answer it comes into view whole under the choices. */
+  function showResult() {
+    if (activeGame()?.phase !== 'result') return
+    for (const scroller of gameRoot.querySelectorAll('.play-main, .panel')) scroller.scrollTo(0, scroller.scrollHeight)
+  }
+
+  /** A shadow above a pinned row of actions while the content continues below the bottom edge, as in the game. */
+  function markPinnedRows() {
+    for (const row of gameRoot.querySelectorAll('.action-row, .window-actions.is-pinned')) {
+      let scroller = row.parentElement
+      while (scroller !== gameRoot && !(['auto', 'scroll'].includes(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight + 1)) scroller = scroller.parentElement
+      row.classList.toggle('has-more', scroller !== gameRoot && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1)
+    }
   }
 
   /** As in the game, the choices fall into one column when a name does not fit two columns. */
@@ -750,7 +883,7 @@
       go('play', { kind: 'daily' })
     },
     map: () => {
-      mapView = Europe.fullMapView
+      mapView = overviewView
       go('map')
     },
     collection: () => go('collection'),
@@ -767,7 +900,7 @@
     },
     'zoom-out': () => {
       const first = gameRoot.querySelector('.map-point')?.dataset.city ?? gameRoot.querySelector('.map-point')?.dataset.cities?.split(' ')[0]
-      mapView = Europe.fullMapView
+      mapView = overviewView
       drawMap(first)
     },
     choose: ({ choice }) => choose(Number(choice)),
@@ -788,8 +921,12 @@
     'next-game': () => startLevel(state.lastSummary.level),
   }
 
+  gameRoot.addEventListener('scroll', markPinnedRows, { capture: true, passive: true })
+
   gameRoot.addEventListener('click', (event) => {
-    const control = event.target.closest('[data-action]')
+    let control = event.target.closest('[data-action]')
+    // A pointer tap (not Enter or Space, which have no detail) on overlapping map targets goes to the nearest mark.
+    if (control?.classList.contains('map-point') && event.detail > 0) control = nearestMapPoint(event)
     if (!control || control.disabled) return
     actions[control.dataset.action](control.dataset, control.dataset.focusId)
   })
@@ -928,7 +1065,7 @@
   function setPreset(name) {
     preset = name
     state = name === 'new' ? M.newPlayer() : M.returningPlayer()
-    mapView = Europe.fullMapView
+    mapView = overviewView
     go('title')
   }
 
@@ -991,10 +1128,13 @@
   new ResizeObserver(() => {
     stackChoices()
     if (screen.name === 'map') drawMap()
+    sizeFlight()
+    markPinnedRows()
   }).observe(device)
   window.addEventListener('resize', fitDevice)
   wideLayout.addEventListener('change', fitDevice)
 
   fitDevice()
-  go('title')
+  // No focus on load: a ring on "Hrát" before any key is pressed reads as a selected button (:focus-visible).
+  render()
 })()

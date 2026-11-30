@@ -386,7 +386,7 @@ svg {
   line-height: var(--leading-tight);
 }
 
-/* Window: the navy bar with ×, the name and Home; the body scrolls under it. */
+/* Window: the navy bar with × (or back), the name and a contextual action; the body scrolls under it. */
 .window-screen,
 .sheet {
   display: flex;
@@ -397,7 +397,8 @@ svg {
 .window-bar {
   display: grid;
   flex: none;
-  grid-template-columns: var(--hit-target) minmax(0, 1fr) auto;
+  /* Equal side columns keep the name centred while the right one is empty. */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--side);
@@ -420,7 +421,13 @@ svg {
   outline: none;
 }
 
-.window-home {
+.window-bar-end {
+  display: flex;
+  justify-content: flex-end;
+  min-width: var(--hit-target);
+}
+
+.window-bar-action {
   min-width: var(--hit-target);
   min-height: var(--hit-target);
   padding: 0 var(--space-3);
@@ -460,10 +467,35 @@ svg {
   font-size: var(--text-question);
 }
 
-.window-actions-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+/*
+ * Pinned to the bottom of the window like the game's action row, so "Další hra" is in view without scrolling: the
+ * primary button over the secondary ones on a phone, all in one row on a wider frame.
+ */
+.window-actions.is-pinned {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: calc(var(--side) * -1);
+  padding: var(--space-2) var(--side) var(--space-3);
+  border-top: 1px solid var(--color-separator);
+  background: var(--color-paper);
+}
+
+.window-actions.is-pinned > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.window-actions.is-pinned > .primary {
+  flex-basis: 100%;
+}
+
+@container game (min-width: 30rem) {
+  .window-actions.is-pinned > .primary {
+    flex: 1.4 1 0;
+  }
 }
 
 /* Windows over a screen: full frame on a phone, a centred sheet over the dimmed screen on large frames. */
@@ -605,11 +637,12 @@ svg {
   grid-column: 1 / -1;
 }
 
+/* Two pairs per row, each kept whole, so "série 0 dní" never ends up alone on a line. */
 .title-progress {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
   justify-content: center;
-  gap: var(--space-1) var(--space-4);
+  gap: var(--space-1) var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -621,6 +654,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  white-space: nowrap;
 }
 
 @container game (orientation: portrait) and (max-height: 37.5rem) {
@@ -1221,24 +1255,33 @@ svg {
   font-size: var(--text-small);
 }
 
+/*
+ * As in the approved result: the number stays, the verdict symbol is a badge on the top corner. The inset keeps it
+ * inside the landscape panel, which clips at the width of the focus ring and its halo.
+ */
 .choice-mark {
   position: absolute;
-  top: 50%;
-  inset-inline-start: var(--space-2);
+  top: calc(var(--focus-ring) * -2);
+  inset-inline-end: calc(var(--focus-ring) * -2);
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border: var(--border) solid currentColor;
   border-radius: var(--radius-full);
   background: var(--color-on-ink);
-  transform: translateY(-50%);
 }
 
 .choice-mark svg {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   stroke-width: 3.5;
+}
+
+.choice.is-correct .choice-key,
+.choice.is-wrong .choice-key {
+  background: var(--color-on-ink);
+  color: var(--color-ink);
 }
 
 .choice.is-correct {
@@ -1356,6 +1399,12 @@ svg {
   width: 100%;
 }
 
+/* Has-more: the content continues under a pinned row of actions. */
+.action-row.has-more,
+.window-actions.is-pinned.has-more {
+  box-shadow: 0 -12px 12px -10px color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
 .result-verdict {
   display: flex;
   align-items: center;
@@ -1392,6 +1441,12 @@ svg {
   grid-column: 2;
   grid-row: 1 / span 2;
   min-width: 6rem;
+}
+
+/* The verdict and the sentence stay at the start of the row: 1440 px would otherwise stretch them under the choices. */
+.result-verdict,
+.result-sentence {
+  grid-column: 1;
 }
 
 /* Portrait result: the zoom moves from the scene corner into the band, in the row of the verdict above Next. */
@@ -1455,25 +1510,22 @@ svg {
     margin-inline: calc(var(--focus-ring) * -2);
     padding-inline: calc(var(--focus-ring) * 2);
     overflow-y: auto;
+    scroll-padding-bottom: 6.5rem;
   }
 
   .action-row {
-    position: static;
     margin: 0;
     padding: var(--space-2) 0 0;
     border-top: 0;
   }
 
+  /* After the answer the result scrolls with the choices, and the panel is scrolled to its end (showResult). */
+  [data-state='result'] .action-row {
+    position: static;
+  }
+
   .lifeline {
     padding-inline: var(--space-2);
-  }
-
-  .result-sentence {
-    grid-column: 1 / -1;
-  }
-
-  .next {
-    grid-row: 1;
   }
 }
 
@@ -1487,29 +1539,31 @@ svg {
     padding-inline: 6px;
   }
 
-  .choice-mark {
-    inset-inline-start: 6px;
-  }
-
   .lifeline {
     padding-inline: var(--space-2);
   }
 }
 
-/* The flight between two questions: 400 ms over the schematic Europe, in the place of the question. */
+/*
+ * The flight between two questions: 400 ms over the schematic Europe, in the place of the question. The map fits the
+ * area under the bar in both directions; --unit (set by sizeFlight) is one screen pixel in the map's units.
+ */
 .flight {
+  position: relative;
   grid-area: 2 / 1;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  padding: var(--space-4);
+  min-height: 0;
+  overflow: hidden;
   background: var(--color-paper);
 }
 
 .flight svg {
-  width: 100%;
-  height: 100%;
-  max-width: 40rem;
+  --unit: 1;
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  width: calc(100% - var(--space-8));
+  height: calc(100% - var(--space-8));
   overflow: visible;
 }
 
@@ -1537,9 +1591,9 @@ svg {
 .flight-name {
   fill: var(--color-ink);
   stroke: var(--color-paper);
-  stroke-width: 4;
+  stroke-width: calc(4px * var(--unit));
   paint-order: stroke;
-  font-size: 16px;
+  font-size: calc(var(--text-small) * var(--unit));
   font-weight: var(--weight-bold);
 }
 
@@ -1557,7 +1611,7 @@ svg {
 .flight-unknown text {
   fill: var(--color-on-ink);
   stroke: none;
-  font-size: 20px;
+  font-size: calc(var(--text-title) * var(--unit));
   font-weight: var(--weight-bold);
 }
 
@@ -1668,14 +1722,28 @@ svg {
   font-variant-numeric: tabular-nums;
 }
 
+/* The unlock is news, not one more row of the table: it gets the deeper paper under it. */
 .summary-unlocked {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   margin: 0;
-  padding-top: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-paper-deep);
   font-weight: var(--weight-bold);
+}
+
+.summary-unlocked-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.3em;
+}
+
+.summary-unlocked-text > span {
+  white-space: nowrap;
 }
 
 .summary-unlocked-icon {
@@ -1694,9 +1762,10 @@ svg {
   text-align: start;
 }
 
+/* Two columns at every size: ten cities, or the five of a daily challenge, never leave one alone in a row. */
 .result-cities {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-1) var(--space-3);
   margin: 0;
   padding: 0;
@@ -1737,54 +1806,50 @@ svg {
   gap: var(--space-2);
 }
 
+/* New pieces: a row of 60 px thumbnails, the city in control type under each, so the score stays the headline. */
 .new-items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--space-3) var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .new-item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2);
-  border: var(--border) solid var(--color-ink);
-  border-radius: var(--radius-md);
-  background: var(--color-on-ink);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-1);
+  text-align: center;
   animation: postcard-in var(--duration-postcard) var(--ease-out) both;
 }
 
+.new-item .postcard-art,
+.new-item .stamp {
+  width: 60px;
+  height: 60px;
+}
+
 .new-item .postcard-art {
-  width: 4rem;
   border-width: 1px;
   border-radius: var(--radius-sm);
 }
 
-.new-item .stamp {
-  width: 4rem;
-  height: 4rem;
-}
-
 .new-item .stamp svg {
-  width: var(--space-8);
-  height: var(--space-8);
-}
-
-.new-item-text {
-  display: grid;
-}
-
-.new-item-kind {
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
+  width: var(--space-6);
+  height: var(--space-6);
 }
 
 .new-item-city {
-  font-size: var(--text-title);
-  font-weight: var(--weight-bold);
+  font-size: var(--text-control);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.new-item-kind {
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
   line-height: var(--leading-tight);
 }
 
@@ -1882,34 +1947,34 @@ svg {
   list-style: none;
 }
 
+/* One look in the city detail and the card detail: the name, and under it the condition with the state. */
 .stamp-line {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: var(--space-3);
   padding-block: var(--space-1);
   border-bottom: 1px solid var(--color-separator);
 }
 
-.stamp-line-name {
+.stamp-line-text {
   display: grid;
-  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
+}
+
+.stamp-line-name {
+  font-weight: var(--weight-semibold);
 }
 
 .stamp-line-condition {
   color: var(--color-ink-soft);
   font-size: var(--text-small);
-  font-weight: var(--weight-regular);
 }
 
 .stamp-line-count {
+  color: var(--color-ink);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
-}
-
-.stamp-line[data-earned='false'] .stamp-line-count {
-  color: var(--color-ink-soft);
 }
 
 .fresh-tag,
@@ -1984,7 +2049,7 @@ svg {
   place-items: center;
   align-content: center;
   gap: 2px;
-  width: var(--hit-target);
+  min-width: var(--hit-target);
   height: var(--hit-target);
   padding: 0;
   border: 0;
@@ -2000,34 +2065,20 @@ svg {
   box-shadow: none;
 }
 
+/* A city: its number of right answers in a 24 px dot over its three stamp dots (28 × 34 px with them). */
 .map-dot {
   display: grid;
   place-items: center;
-  width: calc(var(--space-6) + var(--space-1));
-  height: calc(var(--space-6) + var(--space-1));
+  width: var(--space-6);
+  height: var(--space-6);
   border: var(--border) solid var(--color-ink);
   border-radius: var(--radius-full);
   background: var(--color-on-ink);
+  color: var(--color-ink);
   font-size: var(--text-small);
   font-weight: var(--weight-bold);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-.map-point[data-postcard='true'] .map-dot {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-.map-cluster .map-dot {
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-}
-
-.map-cluster .map-dot {
-  width: var(--space-8);
-  height: var(--space-8);
-  border-radius: var(--radius-sm);
 }
 
 .map-pips {
@@ -2036,8 +2087,8 @@ svg {
 }
 
 .map-pip {
-  width: 6px;
-  height: 6px;
+  width: var(--space-2);
+  height: var(--space-2);
   border: 1px solid var(--color-ink);
   border-radius: var(--radius-full);
   background: var(--color-on-ink);
@@ -2045,6 +2096,21 @@ svg {
 
 .map-pip[data-earned='true'] {
   background: var(--stamp-fill);
+}
+
+/* A group of close cities, named in words, so a number on the map always means right answers. */
+.map-group {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .map-label {
@@ -2059,23 +2125,32 @@ svg {
   pointer-events: none;
 }
 
-.map-tools:empty {
-  display: none;
-}
-
-.map-tools {
-  width: min(100%, 32rem);
-}
-
-.map-zoom-out {
-  width: 100%;
-}
-
-.map-legend {
-  max-width: 32rem;
+.map-empty {
   margin: 0;
+  font-weight: var(--weight-semibold);
+}
+
+.map-key {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--color-ink-soft);
   font-size: var(--text-small);
+  line-height: var(--leading-tight);
+}
+
+.map-key li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.map-key-mark {
+  display: flex;
+  justify-content: center;
 }
 
 .map-list {
@@ -2138,9 +2213,12 @@ svg {
     min-height: 0;
   }
 
-  /* Sized from the frame, not from the grid row, which WebKit resolves after the aspect ratio. */
+  /*
+   * The whole height under the bar (44 px) and the layout's padding goes to the map. Sized from the frame, not from
+   * the grid row, which WebKit resolves after the aspect ratio.
+   */
   .map-frame {
-    width: min(55cqw, 100cqh - 7.5rem);
+    width: min(55cqw, 100cqh - var(--hit-target) - 2 * var(--space-3));
   }
 
   .map-list {
@@ -2208,7 +2286,6 @@ svg {
 
 .tile-row {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -2374,11 +2451,26 @@ svg {
     padding-block: var(--space-3);
   }
 
+  /* The card column keeps the postcard's width; the stamp lines wrap in it and leave the tiles their four columns. */
+  .city-detail {
+    grid-template-columns: min(12rem, 100cqh - 7rem) minmax(0, 1fr);
+  }
+
   .city-detail-card .postcard-art,
   .postcard-blank-large,
   .review-scene .postcard-art,
   .review-scene .scene-caption {
     width: min(12rem, 100cqh - 7rem);
+  }
+
+  /* The four tiles of a level stay in one row beside its name. */
+  .tile {
+    width: var(--hit-target);
+    height: var(--hit-target);
+  }
+
+  .tile-group {
+    grid-template-columns: 4rem minmax(0, 1fr);
   }
 }
 
@@ -2504,8 +2596,28 @@ svg {
   margin: 0;
 }
 
+/*
+ * "čeká na" with the postcard symbol of the stamp row and of the rules above the grid: "čeká na pohlednici" in words
+ * does not fit one line of a card in three columns on a 375 px phone. Screen readers hear the words with the name.
+ */
 .postcard-card .card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: 2px;
   background: var(--color-paper);
+  white-space: nowrap;
+}
+
+.card-tag .stamp {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-width: 1px;
+}
+
+.card-tag .stamp svg {
+  width: 10px;
+  height: 10px;
 }
 
 @container game (min-width: 48rem) {
@@ -2602,6 +2714,21 @@ svg {
   font-size: var(--text-small);
   line-height: var(--leading-tight);
   text-align: center;
+}
+
+/* A 320 px phone fits "Expert" in a slot only with three slots in a row: three over two. */
+@container game (max-width: 359px) {
+  .daily-slots {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .daily-slots li {
+    grid-column: span 2;
+  }
+
+  .daily-slots li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
 }
 
 .slot-number {

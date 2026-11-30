@@ -128,6 +128,7 @@ async function openPage(browser, url, viewport, colorScheme = 'light') {
 /** M3, M4, M5, M6: a new player's first Lehká game with four right answers, the flag question third. */
 async function firstGame(browser, name) {
   const { context, page, outside, errors } = await openPage(browser, fullUrl, { width: 375, height: 812 })
+  expect(await page.evaluate(() => document.activeElement === document.body), `${name}: no focus ring on "Hrát" after load (V18)`)
   expect((await page.textContent('.title-play')).trim() === 'Hrát · Lehká', `${name}: title offers "Hrát · Lehká"`)
   expect((await page.textContent('.title-progress')).includes('0/20'), `${name}: title shows postcards 0/20`)
   await page.click('[data-action="levels"]')
@@ -152,6 +153,8 @@ async function firstGame(browser, name) {
       await page.click('[data-action="pause"]')
       const pauseText = await page.textContent('.sheet')
       expect(!pauseText.includes(cityName(current.city)), `${name}: pause names the city of the flag question`)
+      const pauseWays = await page.evaluate(() => [...document.querySelectorAll('.sheet button')].map((button) => button.getAttribute('aria-label') ?? button.textContent.trim()))
+      expect(pauseWays.join() === 'Uložit a přejít na úvod,Pokračovat,Nastavení', `${name}: pause has one way out, × in its bar (V8): ${pauseWays}`)
       await page.keyboard.press('Escape')
     }
     const right = index < 4
@@ -178,7 +181,8 @@ async function firstGame(browser, name) {
   expect(summary.includes(`${correctCount}/10`), `${name}: summary score ${correctCount}/10`)
   expect(summary.includes('1 ze 3 hvězd'), `${name}: four right answers give 1 ★`)
   expect(summary.includes('Odemčeno: Těžká'), `${name}: four right answers unlock Těžká`)
-  expect((await page.textContent('.summary-stats')).includes('Nejlepší série4'), `${name}: best streak 4`)
+  expect((await page.textContent('.summary-stats')).includes('Nejlepší série odpovědí4'), `${name}: best streak 4`)
+  expect(!(await page.textContent('.summary-stats')).includes('Hvězdy'), `${name}: the stars are not repeated as a row (V9)`)
   expect((await page.$$('.result-city')).length === 10, `${name}: ten cities in the summary`)
   await page.click('.window-bar [data-action="home"]')
   expect((await page.textContent('.title-progress')).includes('★ 1'), `${name}: the star shows on the title`)
@@ -225,13 +229,16 @@ async function returningPlayer(browser, name) {
   expect((await page.textContent('.title-play')).includes('Pokračovat'), `${name}: × saves the game`)
   const before = await page.textContent('.title-progress')
   await page.click('[data-action="collection"]')
-  expect((await page.textContent('.postcard-card[data-city="prague"]')).includes('čeká na bronz'), `${name}: Prague waits for its postcard`)
+  expect((await page.textContent('.postcard-card[data-city="prague"]')).includes('čeká na pohlednici'), `${name}: Prague waits for its postcard`)
+  expect(await page.isVisible('.postcard-card[data-city="prague"] .card-tag'), `${name}: the waiting card shows its tag`)
+  expect(!(await page.textContent('.collection')).includes('bronz'), `${name}: the collection does not speak of bronze (V19)`)
   await page.click('.postcard-card[data-city="london"]')
   expect((await page.textContent('.card-detail')).includes('Tahle zastávka tě ještě čeká.'), `${name}: London's Expert postcard keeps its sentence`)
   await page.keyboard.press('Escape')
   await page.click('.postcard-card[data-city="dublin"]')
   expect((await page.textContent('.card-detail')).includes(data.stops.DUB10.sentence), `${name}: Dublin's played Expert postcard shows its sentence`)
-  await page.click('.sheet .window-home')
+  await page.keyboard.press('Escape')
+  await page.click('.window-bar [data-action="home"]')
   await page.click('[data-action="map"]')
   const copenhagenBefore = await page.textContent('.city-row[data-city="copenhagen"] .city-count')
   await page.click('.window-bar [data-action="home"]')
@@ -251,8 +258,12 @@ async function returningPlayer(browser, name) {
   expect(slots.join() === 'Lehká,25 s,Lehká,25 s,Těžká,20 s,Těžká,20 s,Expert,18 s', `${name}: daily slots ${slots.join()}`)
   await page.click('[data-action="next"]')
   expect((await page.textContent('.summary')).includes('5/5') && (await page.textContent('.summary')).includes('4 dny'), `${name}: daily result with the streak`)
+  expect((await page.$$('.summary .primary')).length === 1 && (await page.textContent('.summary .primary')).trim() === 'Pokračovat · Těžká 4/10', `${name}: the daily result leads on to the saved game (V11)`)
+  await page.click('.window-bar [data-action="home"]')
   await page.click('[data-action="daily"]')
-  expect((await page.textContent('.daily')).includes('Dnešní výzva je hotová'), `${name}: daily done today`)
+  const done = await page.textContent('.daily')
+  expect(done.includes('Dnešní výzva je hotová') && done.includes('Dnes, 30. listopadu'), `${name}: daily done today`)
+  expect((await page.$$('.daily .result-city')).length === 5 && (await page.$$('.daily .primary')).length === 1, `${name}: done today shows the five cities and one way on (V11)`)
   await page.click('.window-bar [data-action="home"]')
   expect((await page.textContent('.title-progress')) !== before, `${name}: the title totals change after the daily challenge`)
   await page.click('[data-action="map"]')
@@ -305,8 +316,13 @@ async function interactions(browser, name, { clock }) {
 const screens = [
   ['title', async () => {}],
   ['levels', (page) => jump(page, 'levels')],
+  ['confirm', (page) => page.click('[data-action="level-play"][data-level="L"]')],
   ['question', (page) => jump(page, 'question')],
   ['result', (page) => jump(page, 'result')],
+  ['result-wrong', async (page) => {
+    await jump(page, 'question')
+    await answer(page, false)
+  }],
   ['flight-flag', async (page) => {
     await jump(page, 'flag')
     await page.evaluate(() => {
@@ -345,6 +361,94 @@ const screens = [
   }],
 ]
 
+/** Opens an element's box and the box it has to stay inside, both in page pixels. */
+const boxes = `
+  const box = (node) => node.getBoundingClientRect()
+  const inside = (inner, outer, slack = 1) => inner.left >= outer.left - slack && inner.right <= outer.right + slack && inner.top >= outer.top - slack && inner.bottom <= outer.bottom + slack
+  const view = { left: 0, top: 0, right: innerWidth, bottom: innerHeight }
+`
+
+/** What each screen must keep at every size, on top of layoutProblems: the fixes of the visual review (V1–V20b). */
+const screenChecks = {
+  // V17: each title total stays whole on its line.
+  title: () => `
+    const problems = []
+    const progress = [...document.querySelectorAll('.title-progress li')]
+    if (progress.some((item) => item.getClientRects().length > 1 || item.scrollWidth > item.clientWidth + 1)) problems.push('a title total breaks')
+    return problems`,
+  // V8: one way out on the left, nothing that duplicates it on the right.
+  levels: () => `${boxes}
+    return [...document.querySelectorAll('.window-bar button')].filter((button) => button.textContent.trim() === 'Úvod').map(() => 'Úvod in the bar')`,
+  // V5: the level declined with "hru".
+  confirm: () => `
+    const text = document.querySelector('.sheet').textContent
+    const problems = []
+    if (!text.includes('rozehranou těžkou hru') || !text.includes('začít lehkou hru')) problems.push('confirm text: ' + text.trim())
+    if (/(lehká|těžká|expert) hru/i.test(text)) problems.push('level not declined')
+    return problems`,
+  // V1, V13: the whole result in view: verdict, sentence and Next, the choice keeps its number.
+  result: () => resultInView,
+  'result-wrong': () => resultInView,
+  // V2, V14: the flight's map, line, marks and names inside the area under the bar; names at --text-small.
+  'flight-flag': () => `${boxes}
+    const area = box(document.querySelector('.flight'))
+    const problems = []
+    for (const mark of document.querySelectorAll('.flight-city, .flight-name, .flight-unknown, .flight-line')) if (!inside(box(mark), area, 2)) problems.push(mark.getAttribute('class') + ' outside the flight')
+    for (const name of document.querySelectorAll('.flight-name')) if (Math.abs(box(name).height - 17) > 4) problems.push('name ' + Math.round(box(name).height) + ' px high')
+    if (!document.querySelector('.flight-unknown')) problems.push('no question mark')
+    return problems`,
+  // V4: "Další hra" in view without scrolling, the new pieces as thumbnails smaller than the score.
+  summary: () => `${boxes}
+    const problems = []
+    const next = document.querySelector('[data-action="next-game"]')
+    if (!inside(box(next), view)) problems.push('Další hra below the fold')
+    const score = parseFloat(getComputedStyle(document.querySelector('.summary-score-value')).fontSize)
+    for (const city of document.querySelectorAll('.new-item-city')) if (parseFloat(getComputedStyle(city).fontSize) >= score / 1.4) problems.push('new piece as large as the score')
+    if (document.querySelector('.summary-stats').textContent.includes('Hvězdy')) problems.push('stars repeated as a row')
+    return problems`,
+  // V3, V15: most cities on their own, groups in words, marks inside the map.
+  map: () => `${boxes}
+    const problems = []
+    const frame = box(document.querySelector('#map-frame'))
+    const single = document.querySelectorAll('.map-point:not(.map-cluster)').length
+    const least = innerWidth >= 375 && innerHeight >= 568 ? 10 : 5
+    if (single < least) problems.push(single + ' cities on their own, expected ' + least)
+    for (const group of document.querySelectorAll('.map-group')) if (!/^[0-9]+ (města|měst)$/.test(group.textContent)) problems.push('group "' + group.textContent + '"')
+    for (const mark of document.querySelectorAll('#map-frame :is(.map-dot, .map-pips, .map-group)')) if (!inside(box(mark), frame)) problems.push('mark outside the map')
+    for (const pip of document.querySelectorAll('.map-pip')) if (box(pip).width < 7.5) problems.push('stamp dot ' + box(pip).width + ' px')
+    if (!document.querySelector('.map-key')) problems.push('no legend')
+    return [...new Set(problems)]`,
+  // V7: four tiles of a level in one row; V20b: the stamp lines with their conditions.
+  city: () => `
+    const problems = []
+    for (const row of document.querySelectorAll('.tile-row')) if (new Set([...row.querySelectorAll('.tile')].map((tile) => Math.round(tile.getBoundingClientRect().top))).size > 1) problems.push('tiles wrap')
+    if (document.querySelectorAll('.sheet .stamp-line-condition').length !== 3) problems.push('stamp lines without conditions')
+    return problems`,
+  // V6: every slot holds its level and time.
+  daily: () => `${boxes}
+    const problems = []
+    for (const slot of document.querySelectorAll('.daily-slots li')) {
+      if (slot.scrollWidth > slot.clientWidth + 1) problems.push('slot overflows')
+      for (const part of slot.children) if (!inside(box(part), box(slot), 0)) problems.push(part.textContent + ' sticks out of its slot')
+    }
+    if (!document.querySelector('.daily-date').textContent.startsWith('Dnes, ')) problems.push('date')
+    return problems`,
+}
+
+const resultInView = `${boxes}
+  const problems = []
+  const result = box(document.querySelector('.result'))
+  const scroller = [...document.querySelectorAll('.panel, .play-main')].find((node) => getComputedStyle(node).overflowY === 'auto' && node.scrollHeight > node.clientHeight + 1)
+  if (!inside(result, view)) problems.push('result outside the screen')
+  if (scroller && !inside(result, box(scroller), 2)) problems.push('result cut by its scroller')
+  for (const choice of document.querySelectorAll('.choice.is-correct, .choice.is-wrong')) {
+    if (!choice.querySelector('.choice-key') || getComputedStyle(choice.querySelector('.choice-key')).display === 'none') problems.push('choice lost its number')
+  }
+  const next = box(document.querySelector('.next'))
+  const verdict = box(document.querySelector('.result-verdict'))
+  if (next.left < verdict.right) problems.push('Next not beside the verdict')
+  return problems`
+
 const viewports = [
   [320, 568],
   [375, 812],
@@ -362,6 +466,7 @@ async function layouts(browser, name, save) {
       await open(page)
       await page.waitForTimeout(80)
       const problems = await layoutProblems(page)
+      if (screenChecks[screen]) problems.push(...(await page.evaluate(`(() => {${screenChecks[screen]()}})()`)))
       expect(problems.length === 0, `${name} ${width}×${height} ${screen}: ${problems.join('; ')}`)
       if (save) await page.screenshot({ path: join(screensDir, `${screen}.${width}x${height}.jpg`), quality: 85 })
     }
@@ -398,9 +503,13 @@ async function keyboard(browser, name) {
     return { tag: document.activeElement.tagName, outline: style.outlineStyle, width: style.outlineWidth }
   })
   expect(ring.tag === 'BUTTON' && ring.outline !== 'none', `${name}: focus ring on Tab (${JSON.stringify(ring)})`)
+  // Nothing has focus after load, so the first Tab lands on "Hrát" and the second on "Úrovně".
+  await page.keyboard.press(tab)
+  expect(await page.evaluate(() => document.activeElement.dataset.action === 'levels'), `${name}: the second Tab reaches Úrovně`)
   await page.keyboard.press('Enter')
   await page.waitForSelector('.levels-screen')
-  await page.keyboard.press(tab)
+  // Focus moves to the window's name; the × sits before it in the bar.
+  await page.keyboard.press(name === 'webkit' ? 'Alt+Shift+Tab' : 'Shift+Tab')
   await page.keyboard.press('Enter')
   expect(await page.isVisible('.title'), `${name}: × closes the levels by keyboard`)
   await context.close()

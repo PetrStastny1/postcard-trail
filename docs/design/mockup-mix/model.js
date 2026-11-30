@@ -7,9 +7,10 @@ window.MockupModel = (() => {
   const stop = (id) => data.stops[id]
 
   const levels = {
-    L: { name: 'Lehká', time: 25, total: 80, stamp: 'bronze' },
-    T: { name: 'Těžká', time: 20, total: 80, stamp: 'silver' },
-    E: { name: 'Expert', time: 18, total: 40, stamp: 'gold' },
+    // `game` and `gameAccusative` decline the level with "hra": "Expertní hra dokončena", "začít lehkou hru".
+    L: { name: 'Lehká', game: 'Lehká', gameAccusative: 'lehkou', time: 25, total: 80, stamp: 'bronze' },
+    T: { name: 'Těžká', game: 'Těžká', gameAccusative: 'těžkou', time: 20, total: 80, stamp: 'silver' },
+    E: { name: 'Expert', game: 'Expertní', gameAccusative: 'expertní', time: 18, total: 40, stamp: 'gold' },
   }
   const levelOrder = ['L', 'T', 'E']
   const stampOrder = ['bronze', 'silver', 'gold']
@@ -21,7 +22,7 @@ window.MockupModel = (() => {
   const unlockScore = { L: 4, T: 7 }
   const unlockNext = { L: 'T', T: 'E' }
 
-  const today = { label: '30. listopadu 2026' }
+  const today = { label: '30. listopadu' }
   /** Today's daily challenge, the same for every player: five cities in the slots Lehká, Lehká, Těžká, Těžká, Expert. */
   const dailyToday = ['CPH02', 'LIS03', 'VIE06', 'HEL07', 'MAD09']
   /** The first Lehká game of a new player, with the flag question PAR02 as the third. */
@@ -55,7 +56,7 @@ window.MockupModel = (() => {
       lastCityId: null,
       gamesStarted: 0,
       game: null,
-      daily: { streak: 0, result: null, game: null },
+      daily: { streak: 0, result: null, outcomes: null, game: null },
       lastSummary: null,
       /** "city:stamp" keys the last summary announced, marked as new on the map and in the collection. */
       fresh: new Set(),
@@ -238,6 +239,7 @@ window.MockupModel = (() => {
       state.game = null
     } else {
       state.daily.result = score
+      state.daily.outcomes = game.outcomes
       state.daily.streak += 1
       state.daily.game = null
     }
@@ -292,6 +294,7 @@ window.MockupModel = (() => {
       next(state, saved)
     }
     state.daily.result = null
+    state.daily.outcomes = null
     state.lastSummary = null
     state.fresh = new Set()
     return state
@@ -303,6 +306,7 @@ window.MockupModel = (() => {
     levelOrder,
     stampOrder,
     dailySlots,
+    dailyToday,
     today,
     cityById,
     stop,
