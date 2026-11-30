@@ -204,11 +204,31 @@ class FakeAudioContext {
   }
 }
 
-/** A fetch the test answers itself, so the order and number of requests can be checked. */
+/**
+ * A fetch the test answers itself, so the order and number of requests can be checked. The body of a file is its URL
+ * as text, which the fake decode turns back into the track, so bytes joined wrongly do not decode.
+ */
 interface FetchCall {
   url: string
+  /** The `Range` header asked for, e.g. `bytes=0-`. */
+  range: string | undefined
+  ifRange: string | undefined
   signal: AbortSignal | undefined
+  /** The headers, a failure or a network error has been sent. */
+  answered: boolean
+  /** Answers like a server that honours ranges (206 with `Content-Range`), the whole body at once. */
   succeed(): void
+  /** Answers 200 with the whole body, as a server that ignores the range. */
+  succeedIgnoringRange(body?: string): void
+  /**
+   * Sends the headers of a 206 answer; the body follows with `send` and `end`. The file is version `"v1"` of its size
+   * unless the test names another size or validator headers.
+   */
+  startPartial(answer?: { size?: number; validators?: Record<string, string> }): void
+  /** Sends the headers of a 200 answer; the body follows with `send` and `end`. */
+  startWhole(): void
+  send(byteCount: number): void
+  end(): void
   fail(status: number): void
   drop(): void
 }
@@ -216,19 +236,69 @@ interface FetchCall {
 let fetchCalls: FetchCall[] = []
 const originalFetch = Object.getOwnPropertyDescriptor(globalThis, 'fetch')
 
+function abortError() {
+  return new DOMException('The operation was aborted.', 'AbortError')
+}
+
 function installFetch() {
-  const fakeFetch = (url: string, init?: { signal?: AbortSignal }) =>
+  const fakeFetch = (url: string, init?: { signal?: AbortSignal; headers?: Record<string, string> }) =>
     new Promise((resolve, reject) => {
+      const range = init?.headers?.Range
+      const file = new TextEncoder().encode(url)
+      const start = Number(/^bytes=(\d+)-$/.exec(range ?? '')?.[1] ?? 0)
+      let body: ReadableStreamDefaultController<Uint8Array> | undefined
+      let sent = 0
+      let source: Uint8Array = file
+      const respond = (status: number, headers: Record<string, string>, bytes: Uint8Array) => {
+        if (init?.signal?.aborted) return
+        call.answered = true
+        source = bytes
+        const stream = new ReadableStream<Uint8Array>({
+          start(controller) {
+            body = controller
+          },
+        })
+        init?.signal?.addEventListener('abort', () => body?.error(abortError()))
+        resolve({ ok: true, status, headers: new Headers(headers), body: stream })
+      }
+      const partialHeaders = ({ size = file.byteLength, validators = { ETag: '"v1"' } }: { size?: number; validators?: Record<string, string> } = {}) => ({
+        'Content-Range': `bytes ${start}-${size - 1}/${size}`,
+        ...validators,
+      })
       const call: FetchCall = {
         url,
+        range,
+        ifRange: init?.headers?.['If-Range'],
         signal: init?.signal,
+        answered: false,
         succeed: () => {
-          const body = new TextEncoder().encode(url).buffer
-          resolve({ ok: true, status: 200, arrayBuffer: () => Promise.resolve(body) })
+          call.startPartial()
+          call.send(source.byteLength)
+          call.end()
         },
-        fail: (status) => resolve({ ok: false, status, arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)) }),
-        drop: () => reject(new TypeError('Failed to fetch')),
+        succeedIgnoringRange: (text = url) => {
+          call.startWhole()
+          source = new TextEncoder().encode(text)
+          call.send(source.byteLength)
+          call.end()
+        },
+        startPartial: (answer) => respond(206, partialHeaders(answer), file.subarray(start)),
+        startWhole: () => respond(200, {}, file),
+        send: (byteCount) => {
+          body?.enqueue(source.slice(sent, sent + byteCount))
+          sent += byteCount
+        },
+        end: () => body?.close(),
+        fail: (status) => {
+          call.answered = true
+          resolve({ ok: false, status, headers: new Headers(), body: null })
+        },
+        drop: () => {
+          call.answered = true
+          reject(new TypeError('Failed to fetch'))
+        },
       }
+      init?.signal?.addEventListener('abort', () => reject(abortError()))
       fetchCalls.push(call)
     })
   Object.defineProperty(globalThis, 'fetch', { value: fakeFetch, configurable: true, writable: true })
@@ -802,13 +872,10 @@ async function elapse(ms = 0) {
   }
 }
 
-const answered = new WeakSet<FetchCall>()
-
 /** Answers the oldest open request and lets the download and the decode finish. */
 async function answerFetch(answer: (call: FetchCall) => void = (call) => call.succeed()) {
-  const call = fetchCalls.find((each) => !answered.has(each))
+  const call = fetchCalls.find((each) => !each.answered && !each.signal?.aborted)
   assert.ok(call, 'a music request is open')
-  answered.add(call)
   answer(call)
   await elapse()
   return call
@@ -915,7 +982,7 @@ test('M1 a change of track fetches the current one at once beside the download o
   await elapse()
   const context = onlyContext()
   feedback.setMusicTrack('game')
-  assert.equal(fetchCalls[0]?.signal, undefined, 'the menu download cannot be aborted')
+  assert.equal(fetchCalls[0]?.signal?.aborted, false, 'a change of track does not stop the menu download')
   assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
   fetchCalls[1]?.succeed()
   await elapse()
@@ -934,7 +1001,7 @@ test('M1 the prefetch of the other track goes on when the player moves to it', a
   await answerFetch()
   feedback.setMusicTrack('game')
   assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
-  assert.equal(fetchCalls[1]?.signal, undefined)
+  assert.equal(fetchCalls[1]?.signal?.aborted, false)
   await answerFetch()
   assert.deepEqual(playingUrls(context), [GAME_URL])
 })
@@ -1194,7 +1261,7 @@ test('M4 music saved off downloads nothing until it is switched on, and switchin
   assert.deepEqual(requestedUrls(), [MENU_URL])
   assert.equal(context.musicLevel().gain.lastValue(), 0.25)
   feedback.setMusicEnabled(false)
-  assert.equal(fetchCalls[0]?.signal, undefined)
+  assert.equal(fetchCalls[0]?.signal?.aborted, false, 'music off does not stop the download')
   await answerFetch()
   assert.deepEqual(playingUrls(context), [], 'a track downloaded with music off does not play')
   assert.deepEqual(requestedUrls(), [MENU_URL], 'music off starts no further download')
@@ -1308,4 +1375,297 @@ test('M6 without Web Audio the music calls do not throw and nothing is downloade
   assert.doesNotThrow(() => feedback.setPageHidden(true))
   await elapse()
   assert.equal(fetchCalls.length, 0)
+})
+
+const requestedRanges = () => fetchCalls.map((call) => call.range)
+const MENU_BYTES = new TextEncoder().encode(MENU_URL).byteLength
+
+/** Unlocked on the title with the menu download open and nothing answered yet. */
+async function downloadingMenu() {
+  const feedback = createFeedback(allOn, musicUrls)
+  feedback.setMusicTrack('menu')
+  feedback.unlock()
+  await elapse()
+  const context = onlyContext()
+  const menu = fetchCalls[0]
+  assert.ok(menu)
+  return { feedback, context, menu }
+}
+
+test('M8 every track is first asked for from its first byte, so the server can say it answers ranges', async () => {
+  await playingMenu()
+  assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
+  assert.deepEqual(requestedRanges(), ['bytes=0-', 'bytes=0-'])
+})
+
+test('M8 while a hold lasts no music download starts; after the last release they start in the usual order', async () => {
+  const feedback = createFeedback(allOn, musicUrls)
+  feedback.setMusicTrack('menu')
+  const releaseRoute = feedback.holdMusicDownloads()
+  feedback.unlock()
+  feedback.prefetchMusicTrack('game')
+  const releaseScene = feedback.holdMusicDownloads()
+  feedback.setMusicTrack('game')
+  await elapse()
+  assert.equal(fetchCalls.length, 0)
+  releaseRoute()
+  releaseRoute()
+  await elapse()
+  assert.equal(fetchCalls.length, 0, 'a release called twice does not end the other hold')
+  releaseScene()
+  assert.deepEqual(requestedUrls(), [GAME_URL], 'the track of the game screen first')
+  await answerFetch()
+  assert.deepEqual(requestedUrls(), [GAME_URL, MENU_URL])
+})
+
+test('M8 a hold stops a resumable download at once and the release asks only for the bytes it lacks', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial()
+  menu.send(5)
+  await elapse()
+  const release = feedback.holdMusicDownloads()
+  assert.equal(menu.signal?.aborted, true, 'the scene gets the connection')
+  await elapse()
+  assert.equal(fetchCalls.length, 1, 'nothing is asked for during the hold')
+  release()
+  await elapse()
+  assert.deepEqual(requestedRanges(), ['bytes=0-', 'bytes=5-'])
+  assert.deepEqual(fetchCalls.map((call) => call.ifRange), [undefined, '"v1"'], 'the rest is asked for only from the same version')
+  await answerFetch()
+  assert.deepEqual(playingUrls(context), [MENU_URL], 'the two parts join into the whole track')
+  assert.deepEqual(decodedUrls(context), [MENU_URL])
+  assert.deepEqual(requestedUrls(), [MENU_URL, MENU_URL, GAME_URL])
+})
+
+test('M8 a hold taken before the first answer stops the download as soon as the server answers 206', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  const release = feedback.holdMusicDownloads()
+  assert.equal(menu.signal?.aborted, false, 'whether the server answers ranges is not known yet')
+  menu.startPartial()
+  await elapse()
+  assert.equal(menu.signal?.aborted, true)
+  release()
+  await elapse()
+  assert.deepEqual(requestedRanges(), ['bytes=0-', 'bytes=0-'], 'no byte had arrived')
+  await answerFetch()
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+})
+
+test('M8 a download from a server that ignores the range is never stopped and never fetched again', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startWhole()
+  menu.send(5)
+  await elapse()
+  const release = feedback.holdMusicDownloads()
+  assert.equal(menu.signal?.aborted, false)
+  menu.send(MENU_BYTES - 5)
+  menu.end()
+  await elapse()
+  assert.deepEqual(playingUrls(context), [MENU_URL], 'the track plays although the hold lasts')
+  assert.equal(fetchCalls.length, 1, 'the other track waits for the release')
+  release()
+  await elapse()
+  assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
+})
+
+test('M8 a request for the rest answered with the whole file uses that body alone and is not stopped again', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial()
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  const rest = fetchCalls[1]
+  assert.equal(rest?.range, 'bytes=5-')
+  rest.startWhole()
+  rest.send(3)
+  await elapse()
+  const release = feedback.holdMusicDownloads()
+  assert.equal(rest.signal?.aborted, false)
+  rest.send(MENU_BYTES - 3)
+  rest.end()
+  await elapse()
+  // Joined to the first five bytes, the body would read "music" twice and not decode.
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+  release()
+  await elapse()
+  assert.deepEqual(requestedUrls(), [MENU_URL, MENU_URL, GAME_URL])
+})
+
+test('M8 a rest from a file of another size is not joined: the game goes on without music and the next input fetches it whole', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial()
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  fetchCalls[1]?.startPartial({ size: MENU_BYTES + 100 })
+  await elapse()
+  assert.deepEqual(context.decodes, [], 'nothing joined is decoded')
+  assert.equal(fetchCalls.length, 2, 'no retry without an input')
+
+  feedback.unlock()
+  await elapse()
+  const whole = fetchCalls[2]
+  assert.equal(whole?.url, MENU_URL)
+  assert.equal(whole.range, undefined, 'the file is asked for whole')
+  whole.startWhole()
+  const release = feedback.holdMusicDownloads()
+  assert.equal(whole.signal?.aborted, false, 'and is not stopped again')
+  whole.send(MENU_BYTES)
+  whole.end()
+  await elapse()
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+  release()
+})
+
+test('M8 a resumable download cut by the network keeps its bytes and the next input asks only for the rest', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial()
+  menu.send(4)
+  menu.end()
+  await elapse()
+  assert.equal(fetchCalls.length, 1, 'a body that ends early waits for the next input')
+  feedback.unlock()
+  await elapse()
+  assert.deepEqual(requestedRanges(), ['bytes=0-', 'bytes=4-'])
+  await answerFetch()
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+})
+
+test('M8 a rest of a file of the same size but another version is not joined and the next input fetches it whole', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial()
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  fetchCalls[1]?.startPartial({ validators: { ETag: '"v2"' } })
+  await elapse()
+  assert.deepEqual(context.decodes, [], 'nothing joined is decoded')
+  assert.equal(fetchCalls.length, 2, 'no retry without an input')
+  feedback.unlock()
+  await elapse()
+  assert.equal(fetchCalls[2]?.range, undefined, 'the file is asked for whole')
+  await answerFetch((call) => call.succeedIgnoringRange())
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+})
+
+test('M8 a 206 answer without a validator is never stopped, since no rest could be proven to belong to it', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial({ validators: {} })
+  menu.send(5)
+  await elapse()
+  const release = feedback.holdMusicDownloads()
+  assert.equal(menu.signal?.aborted, false)
+  menu.send(MENU_BYTES - 5)
+  menu.end()
+  await elapse()
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+  release()
+  await elapse()
+  assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
+})
+
+test('M8 with only a weak ETag the rest is asked for with If-Range on Last-Modified', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  const lastModified = 'Sun, 29 Nov 2026 22:30:37 GMT'
+  menu.startPartial({ validators: { ETag: 'W/"14-1"', 'Last-Modified': lastModified } })
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  assert.equal(fetchCalls[1]?.ifRange, lastModified)
+  await answerFetch((call) => {
+    call.startPartial({ validators: { ETag: 'W/"14-1"', 'Last-Modified': lastModified } })
+    call.send(MENU_BYTES - 5)
+    call.end()
+  })
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+})
+
+test('M8 a hold after the last byte but before the stream reports its end plays the track from the bytes held', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial()
+  menu.send(MENU_BYTES)
+  await elapse()
+  const release = feedback.holdMusicDownloads()
+  await elapse()
+  assert.deepEqual(playingUrls(context), [MENU_URL], 'no empty rest is asked for')
+  release()
+  await elapse()
+  assert.deepEqual(requestedUrls(), [MENU_URL, GAME_URL])
+})
+
+test('M8 a hold while the request for the rest awaits its answer stops it and the release asks from the same byte again', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial()
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  const release = feedback.holdMusicDownloads()
+  assert.equal(fetchCalls[1]?.signal?.aborted, true, 'a resumable rest stops before its answer')
+  await elapse()
+  assert.equal(fetchCalls.length, 2)
+  release()
+  await elapse()
+  assert.deepEqual(requestedRanges(), ['bytes=0-', 'bytes=5-', 'bytes=5-'])
+  await answerFetch()
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+})
+
+test('M8 an error such as 416 answering the request for the rest drops the bytes kept and the next input fetches the file whole', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial()
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  fetchCalls[1]?.fail(416)
+  await elapse()
+  assert.deepEqual(context.decodes, [])
+  assert.equal(fetchCalls.length, 2, 'no retry without an input')
+  feedback.unlock()
+  await elapse()
+  assert.equal(fetchCalls[2]?.range, undefined, 'the same range is not asked for again')
+  await answerFetch((call) => call.succeedIgnoringRange())
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+})
+
+test('M8 with a weak ETag that changed under the same Last-Modified the rest is not joined', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  // Last-Modified counts whole seconds, so a file replaced within the same second keeps it; the weak ETag tells them apart.
+  const lastModified = 'Sun, 29 Nov 2026 22:30:37 GMT'
+  menu.startPartial({ validators: { ETag: 'W/"14-1"', 'Last-Modified': lastModified } })
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  assert.equal(fetchCalls[1]?.ifRange, lastModified, 'only Last-Modified goes into If-Range')
+  fetchCalls[1]?.startPartial({ validators: { ETag: 'W/"14-2"', 'Last-Modified': lastModified } })
+  await elapse()
+  assert.deepEqual(context.decodes, [], 'nothing joined is decoded')
+  feedback.unlock()
+  await elapse()
+  assert.equal(fetchCalls[2]?.range, undefined)
+  await answerFetch((call) => call.succeedIgnoringRange())
+  assert.deepEqual(playingUrls(context), [MENU_URL])
+})
+
+test('M8 a rest answered with the same strong ETag but no Last-Modified completes the track', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial({ validators: { ETag: '"v1"', 'Last-Modified': 'Sun, 29 Nov 2026 22:30:37 GMT' } })
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  assert.equal(fetchCalls[1]?.ifRange, '"v1"')
+  await answerFetch((call) => {
+    call.startPartial({ validators: { ETag: '"v1"' } })
+    call.send(MENU_BYTES - 5)
+    call.end()
+  })
+  assert.deepEqual(playingUrls(context), [MENU_URL], 'the server need not repeat Last-Modified beside a strong ETag')
+  assert.deepEqual(requestedUrls(), [MENU_URL, MENU_URL, GAME_URL])
 })

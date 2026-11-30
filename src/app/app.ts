@@ -493,43 +493,56 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     const shownBefore = shownScreens
     let route: Route
     let placeholderSceneIds: ReadonlySet<string>
-    // The title's music plays on while the route loads; its game track downloads first, in the same input as Play.
+    // The route and then the first scene come before any music. Unless the route fails or settings keep the start
+    // waiting, the hold ends only after the game screen has taken its own for the first scene, so no music request
+    // starts in between.
+    const releaseMusicDownloads = session.feedback.holdMusicDownloads()
+    // The title's music plays on while the route loads; the game track is the first to download after the scene.
     session.feedback.prefetchMusicTrack('game')
-    setRouteLoading(1)
     try {
-      ;[route, placeholderSceneIds] = await Promise.all([loadRoute(cityId), loadPlaceholderSceneIds()])
-    } catch {
-      // The error screen, like the game, waits for settings opened while the route loaded, so no window stays over it.
-      if (settingsDialog) await settingsClosed()
+      setRouteLoading(1)
+      try {
+        ;[route, placeholderSceneIds] = await Promise.all([loadRoute(cityId), loadPlaceholderSceneIds()])
+      } catch {
+        releaseMusicDownloads()
+        // The error screen, like the game, waits for settings opened while the route loaded, so no window stays over it.
+        if (settingsDialog) await settingsClosed()
+        setRouteLoading(-1)
+        if (shownScreens !== shownBefore) return
+        // The player sees the failure and can try again; the run, if any, stays saved as it was.
+        showScreen(() => routeErrorScreen({ onRetry: () => void openRoute(cityId, begin), onHome: goHome }))
+        screenSlot.querySelector<HTMLElement>('[data-focus-id="route-retry"]')?.focus()
+        return
+      }
+      // Settings opened over the title while the route loaded; Home there leaves the screen and so cancels the start.
+      // Nothing loads while they stay open, so the music may.
+      if (settingsDialog) {
+        releaseMusicDownloads()
+        await settingsClosed()
+      }
       setRouteLoading(-1)
       if (shownScreens !== shownBefore) return
-      // The player sees the failure and can try again; the run, if any, stays saved as it was.
-      showScreen(() => routeErrorScreen({ onRetry: () => void openRoute(cityId, begin), onHome: goHome }))
-      screenSlot.querySelector<HTMLElement>('[data-focus-id="route-retry"]')?.focus()
-      return
+      // Another tab may have left a finished run while the route loaded; it is completed, never discarded or continued.
+      completeRunFinishedElsewhere()
+      const start = begin(route)
+      showStorageNoticeOnce()
+      if (typeof start === 'function') return start()
+      activePlay = startPlay({
+        session,
+        catalog,
+        route,
+        placeholderSceneIds,
+        run: start,
+        mount: (screen) => showScreen(() => screen),
+        openSettings,
+        goHome,
+        finished: finishRun,
+      })
+      // Every screen of the run (question, result, scene loading and error, pause, zoom, skip) plays the game track.
+      session.feedback.setMusicTrack('game')
+    } finally {
+      releaseMusicDownloads()
     }
-    // Settings opened over the title while the route loaded; Home there leaves the screen and so cancels the start.
-    if (settingsDialog) await settingsClosed()
-    setRouteLoading(-1)
-    if (shownScreens !== shownBefore) return
-    // Another tab may have left a finished run while the route loaded; it is completed, never discarded or continued.
-    completeRunFinishedElsewhere()
-    const start = begin(route)
-    showStorageNoticeOnce()
-    if (typeof start === 'function') return start()
-    activePlay = startPlay({
-      session,
-      catalog,
-      route,
-      placeholderSceneIds,
-      run: start,
-      mount: (screen) => showScreen(() => screen),
-      openSettings,
-      goHome,
-      finished: finishRun,
-    })
-    // Every screen of the run (question, result, scene loading and error, pause, zoom, skip) plays the game track.
-    session.feedback.setMusicTrack('game')
   }
 
   /**

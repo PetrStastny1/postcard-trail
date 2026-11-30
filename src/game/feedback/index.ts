@@ -32,6 +32,12 @@ export interface Feedback {
    * Holds until the next `setMusicTrack`.
    */
   prefetchMusicTrack(track: MusicTrack): void
+  /**
+   * Keeps the connection for a scene the game waits for: until every hold is released, no music download starts, and
+   * one running on a server that answers ranges stops at once and later asks only for the bytes it lacks. Returns the
+   * release, which may be called more than once.
+   */
+  holdMusicDownloads(): () => void
   /** `document.visibilityState === 'hidden'`; a hidden page has no music. */
   setPageHidden(hidden: boolean): void
   /** Call from `RewardedAdRequest.onStart`. */
@@ -105,6 +111,55 @@ interface PlayingMusic {
   releaseTimer: ReturnType<typeof setTimeout> | undefined
 }
 
+interface PartialMusic {
+  chunks: Uint8Array[]
+  bytes: number
+  /** The file size from `Content-Range`; known only for a download that may stop for a hold and resume. */
+  size: number | undefined
+  /** The strong `ETag`, or else the `Last-Modified`, of the first answer; a request for the rest sends it as `If-Range`. */
+  validator: string | undefined
+  /** `ETag` (weak ones too) of the first answer, which the answer for the rest must repeat. */
+  version: string | null | undefined
+  request: AbortController | undefined
+}
+
+/** `bytes <start>-<end>/<size>` of an answer to an open range, or undefined for anything else. */
+function contentRange(header: string | null): { start: number; size: number } | undefined {
+  const match = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(header ?? '')
+  if (!match) return undefined
+  const [start, end, size] = [match[1], match[2], match[3]].map(Number)
+  return end === size - 1 ? { start, size } : undefined
+}
+
+/**
+ * What identifies this version of the file for `If-Range`. A weak `ETag` may not be used there, so `Last-Modified`
+ * stands in for it.
+ */
+function resumeValidator(headers: Headers): string | undefined {
+  const entityTag = headers.get('ETag')
+  if (entityTag && !entityTag.startsWith('W/')) return entityTag
+  return headers.get('Last-Modified') ?? undefined
+}
+
+/**
+ * Only compared, never sent: unlike `If-Range`, the check may use a weak `ETag`, which tells apart files that
+ * `Last-Modified` (whole seconds) does not. `Last-Modified` itself is checked only as the validator, since a server
+ * need not repeat it beside a strong `ETag`.
+ */
+function fileVersion(headers: Headers): string | null {
+  return headers.get('ETag')
+}
+
+function joinChunks({ chunks, bytes }: PartialMusic): ArrayBuffer {
+  const joined = new Uint8Array(bytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    joined.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return joined.buffer
+}
+
 /** `musicUrls` are fetched only after `unlock()`, so the music is never part of the start payload. */
 export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<Record<MusicTrack, string>>): Feedback {
   let soundEnabled = settings.sound
@@ -124,9 +179,17 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   // Compressed MP3 bytes (about 2 MB a track) stay, so a change of track never waits for the network; decoded audio
   // (about 50 MB a track) is held only for the track that plays.
   const compressedMusic: Partial<Record<MusicTrack, ArrayBuffer>> = {}
-  // A started download is never aborted: its bytes would be thrown away and fetched again, which the size limit of the
-  // first download (docs/game/BRIEF.md §14) does not allow for.
-  const downloadingTracks = new Set<MusicTrack>()
+  // A track not yet complete. The first request asks for `bytes=0-`; only an answer 206 with the size of the file in
+  // `Content-Range` and a validator (`ETag` or `Last-Modified`) makes the download resumable, so a hold may stop it and
+  // the next request asks for the rest with `If-Range`. A server whose file has changed answers that with the whole new
+  // file (200), and a rest whose start, size or validator differs is not used, so bytes are never joined from two
+  // versions of the file. Nor are they fetched twice, which the size limit of the first download
+  // (docs/game/BRIEF.md §14) does not allow for.
+  const partialMusic: Partial<Record<MusicTrack, PartialMusic>> = {}
+  // Tracks whose server ignored the range, gave no validator or sent another version: they download whole and are never
+  // stopped.
+  const wholeOnlyTracks = new Set<MusicTrack>()
+  let musicHolds = 0
   let decodingTrack: MusicTrack | undefined
   // A failed track is tried again only on the next player input, so a missing file or no network is not hammered.
   let musicLoadFailed = false
@@ -174,28 +237,83 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
    * not play to finish.
    */
   function loadMusic(): void {
-    if (!audio || !musicEnabled || musicLoadFailed) return
+    if (!audio || !musicEnabled || musicLoadFailed || musicHolds > 0) return
     const current = prefetchTrack ?? musicTrack ?? 'menu'
     const track = [current, otherTrack(current)].find((candidate) => !compressedMusic[candidate])
-    if (!track || downloadingTracks.has(track)) return
-    downloadingTracks.add(track)
-    fetch(musicUrls[track])
-      .then((response) => {
-        if (!response.ok) throw new Error(`${musicUrls[track]} answered ${response.status}`)
-        return response.arrayBuffer()
+    if (!track || partialMusic[track]?.request) return
+    void downloadMusic(track)
+  }
+
+  async function downloadMusic(track: MusicTrack): Promise<void> {
+    const partial = (partialMusic[track] ??= { chunks: [], bytes: 0, size: undefined, validator: undefined, version: undefined, request: undefined })
+    const request = new AbortController()
+    partial.request = request
+    try {
+      const response = await fetch(musicUrls[track], {
+        signal: request.signal,
+        headers: wholeOnlyTracks.has(track)
+          ? undefined
+          : { Range: `bytes=${partial.bytes}-`, ...(partial.validator ? { 'If-Range': partial.validator } : {}) },
       })
-      .then(
-        (bytes) => {
-          downloadingTracks.delete(track)
-          compressedMusic[track] = bytes
-          updateMusic()
-        },
-        () => {
-          // Music is optional: a failed download leaves the game playing without it.
-          downloadingTracks.delete(track)
-          musicLoadFailed = true
-        },
-      )
+      const resuming = partial.size !== undefined
+      const range = response.status === 206 ? contentRange(response.headers.get('Content-Range')) : undefined
+      const validator = resumeValidator(response.headers)
+      const sameFile =
+        range?.start === partial.bytes &&
+        (!resuming || (range.size === partial.size && validator === partial.validator && fileVersion(response.headers) === partial.version))
+      // Any error answering the request for the rest (416, 404, 5xx…) or the rest of another version cannot be joined to
+      // the bytes kept, and asking for the same range again would risk the same answer; the next input fetches the file
+      // whole, so those bytes are fetched a second time.
+      if ((resuming && !response.ok) || (response.status === 206 && !sameFile)) {
+        void response.body?.cancel()
+        partial.request = undefined
+        delete partialMusic[track]
+        wholeOnlyTracks.add(track)
+        musicLoadFailed = true
+        return
+      }
+      if (!response.ok || !response.body) throw new Error(`${musicUrls[track]} answered ${response.status}`)
+      if (range) {
+        if (!resuming && validator) {
+          partial.size = range.size
+          partial.validator = validator
+          partial.version = fileVersion(response.headers)
+        } else if (!resuming) {
+          // The whole file from its first byte, but no rest could be proven to belong to it, so it is never stopped.
+          wholeOnlyTracks.add(track)
+        }
+        if (partial.size !== undefined && musicHolds > 0) request.abort()
+      } else {
+        // The whole file, also when it answers a request for the rest: it replaces the bytes kept.
+        wholeOnlyTracks.add(track)
+        partial.chunks = []
+        partial.bytes = 0
+        partial.size = undefined
+        partial.validator = undefined
+        partial.version = undefined
+      }
+      const reader = response.body.getReader()
+      // A resumable download ends with its last byte, so a hold that comes before the stream reports its end does not
+      // ask for an empty rest.
+      while (partial.bytes !== partial.size) {
+        const read = await reader.read()
+        if (read.done) break
+        partial.chunks.push(read.value)
+        partial.bytes += read.value.byteLength
+      }
+      if (partial.size !== undefined && partial.bytes !== partial.size) throw new Error(`${musicUrls[track]} ended early`)
+    } catch {
+      partial.request = undefined
+      if (request.signal.aborted && partial.size !== undefined) return loadMusic()
+      // Music is optional: a failed download leaves the game playing without it. Bytes of a resumable download stay
+      // for the retry on the next input; a whole-file download starts again.
+      if (partial.size === undefined) delete partialMusic[track]
+      musicLoadFailed = true
+      return
+    }
+    delete partialMusic[track]
+    compressedMusic[track] = joinChunks(partial)
+    updateMusic()
   }
 
   /**
@@ -399,6 +517,18 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
     prefetchMusicTrack(track) {
       prefetchTrack = track
       loadMusic()
+    },
+
+    holdMusicDownloads() {
+      musicHolds++
+      for (const partial of Object.values(partialMusic)) if (partial.size !== undefined) partial.request?.abort()
+      let released = false
+      return () => {
+        if (released) return
+        released = true
+        musicHolds--
+        loadMusic()
+      }
     },
 
     setPageHidden(hidden) {
