@@ -7,7 +7,7 @@ window.MockupModel = (() => {
   const stop = (id) => data.stops[id]
 
   const levels = {
-    // `game` and `gameAccusative` decline the level with "hra": "Expertní hra dokončena", "začít lehkou hru".
+    // `game` and `gameAccusative` decline the level with "hra": "Expertní hra", "začít lehkou hru".
     L: { name: 'Lehká', game: 'Lehká', gameAccusative: 'lehkou', time: 25, total: 80, stamp: 'bronze' },
     T: { name: 'Těžká', game: 'Těžká', gameAccusative: 'těžkou', time: 20, total: 80, stamp: 'silver' },
     E: { name: 'Expert', game: 'Expertní', gameAccusative: 'expertní', time: 18, total: 40, stamp: 'gold' },

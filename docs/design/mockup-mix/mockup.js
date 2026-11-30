@@ -789,7 +789,7 @@
    * continue under the bottom edge, with the has-more shade (markPinnedRows).
    */
   function showResult() {
-    if (activeGame()?.phase !== 'result') return
+    if (screen.name !== 'play' || activeGame()?.phase !== 'result') return
     const choices = gameRoot.querySelector('.choices')
     const result = gameRoot.querySelector('.result')
     const pinned = getComputedStyle(gameRoot.querySelector('.action-row')).position === 'sticky'
@@ -837,9 +837,8 @@
     flight = null
     focusAfterRender = name === 'title' ? '[data-focus-id="title-play"]' : name === 'play' ? playFocus() : '.window-title'
     render()
-    gameRoot.querySelector('.window-body, .play-main, .title')?.scrollTo(0, 0)
-    // A game opened on an answered question (Pokračovat, the panel's jump) shows its result as after the answer.
-    if (name === 'play') showResult()
+    // A game opened on an answered question (Pokračovat, the panel's jump) keeps the result in view (render, showResult).
+    if (name !== 'play' || activeGame()?.phase !== 'result') gameRoot.querySelector('.window-body, .play-main, .title')?.scrollTo(0, 0)
   }
 
   function playFocus() {
@@ -1153,6 +1152,7 @@
       syncPanel()
       requestAnimationFrame(() => {
         stackChoices()
+        showResult()
         if (screen.name === 'map') drawMap()
       })
     }
@@ -1166,6 +1166,7 @@
 
   new ResizeObserver(() => {
     stackChoices()
+    showResult()
     if (screen.name === 'map') drawMap()
     sizeFlight()
     markPinnedRows()

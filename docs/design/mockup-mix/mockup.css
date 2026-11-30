@@ -1523,9 +1523,29 @@ svg {
 }
 
 @container game (orientation: landscape) and (max-height: 30rem) {
-  /* As in the approved result: the verdict on its own line; Next beside it, so both stay in view (showResult). */
+  /*
+   * As in the approved result: the verdict on its own line and Next beside it, so both stay in view (showResult).
+   * Next sits in a float-sized corner instead of a column of its own, so the sentence takes the whole width of the
+   * panel below it; Next stays after the sentence for Tab and screen readers.
+   */
+  .result {
+    display: block;
+    position: relative;
+  }
+
+  .result::before {
+    content: '';
+    float: right;
+    width: 6rem;
+    height: var(--hit-target);
+    margin: 0 0 var(--space-1) var(--space-3);
+  }
+
   .next {
-    align-self: start;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6rem;
   }
 
   /*
@@ -1538,7 +1558,7 @@ svg {
   }
 
   [data-state='result'] .choices.is-stacked .choice:not(.is-correct, .is-wrong) {
-    min-height: calc(var(--hit-target) - var(--space-3));
+    min-height: calc(var(--hit-target) - var(--space-4));
     padding-block: 0;
   }
 

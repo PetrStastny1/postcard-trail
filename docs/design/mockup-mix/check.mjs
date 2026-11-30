@@ -529,18 +529,35 @@ const stampStateOnItsLine = `
       if (count.getClientRects().length > 1 || state.height > name.height * 1.5 || state.top >= name.bottom || state.bottom <= name.top || state.left < name.right) problems.push('stamp state off its name line: ' + line.textContent.trim())
     }`
 
-/**
- * N1, review round 3: after an answer the marked choices whole with their ✓ and × badges, the verdict on its own line
- * and Next beside it, all in the visible part of the scroller (above a pinned result row in portrait). The sentence
- * may continue under the bottom edge only with the has-more shade over it.
- */
-const resultInView = `${boxes}
-  const problems = []
+/** The visible part of the scroller after an answer and the lines of the sentence after the answer. */
+const resultArea = `${boxes}
   const scroller = [...document.querySelectorAll('.panel, .play-main')].find((node) => ['auto', 'scroll'].includes(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight + 1)
   const row = document.querySelector('.action-row')
   const pinned = getComputedStyle(row).position === 'sticky'
   const frame = scroller ? box(scroller) : view
   const visible = { left: Math.max(0, frame.left), right: Math.min(innerWidth, frame.right), top: Math.max(0, frame.top), bottom: Math.min(innerHeight, frame.bottom) }
+  const range = document.createRange()
+  range.selectNodeContents(document.querySelector('.result-sentence'))
+  // One box per line of the sentence, so a line beside Next and a line under it are told apart.
+  const sentenceLines = [...range.getClientRects()].reduce((lines, rect) => {
+    const line = lines.find((other) => Math.abs(other.top - rect.top) < 2)
+    if (line) Object.assign(line, { left: Math.min(line.left, rect.left), right: Math.max(line.right, rect.right), bottom: Math.max(line.bottom, rect.bottom) })
+    else lines.push({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom })
+    return lines
+  }, [])
+`
+
+/** Review round 4: how many lines of the sentence after the answer are whole in view, out of how many. */
+const sentenceLinesInView = `${resultArea}
+  return { lines: sentenceLines.length, inView: sentenceLines.filter((line) => line.top >= visible.top - 1 && line.bottom <= visible.bottom + 1).length }`
+
+/**
+ * N1, review round 3: after an answer the marked choices whole with their ✓ and × badges, the verdict on its own line
+ * and Next beside it, all in the visible part of the scroller (above a pinned result row in portrait). The sentence
+ * may continue under the bottom edge only with the has-more shade over it.
+ */
+const resultInView = `${resultArea}
+  const problems = []
   const overChoices = pinned ? { ...visible, bottom: Math.min(visible.bottom, box(row).top) } : visible
   const marked = [...document.querySelectorAll('.choice.is-correct, .choice.is-wrong')]
   if (!marked.some((choice) => choice.classList.contains('is-correct'))) problems.push('no correct choice marked')
@@ -558,7 +575,7 @@ const resultInView = `${boxes}
   if (!inside(next, visible)) problems.push('Next not in view')
   if (next.left < verdict.right) problems.push('Next not beside the verdict')
   if (sentence.top < verdict.bottom - 1) problems.push('verdict not on its own line')
-  if (next.left < sentence.right) problems.push('sentence runs under Next')
+  if (sentenceLines.some((line) => line.right > next.left && line.bottom > next.top && line.top < next.bottom)) problems.push('sentence runs under Next')
   if (sentence.top < visible.top - 1) problems.push('sentence starts above the edge')
   const continues = scroller && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
   const shaded = pinned ? row.classList.contains('has-more') : document.querySelector('.panel').classList.contains('has-more')
@@ -595,6 +612,9 @@ async function allResults(browser, name, [width, height]) {
   const failing = new Set()
   let results = 0
   let fifties = 0
+  let sentenceWhole = 0
+  const sentenceCut = new Set()
+  const sentenceFirstLineOnly = []
   for (const level of ['L', 'T', 'E']) {
     const stops = Object.values(data.stops).filter((stop) => !stop.leftOut && stop.level === level)
     const done = () => stops.every((stop) => seen.get(stop.id)?.size === 3)
@@ -627,6 +647,14 @@ async function allResults(browser, name, [width, height]) {
         const problems = await page.evaluate(`(() => {${resultInView}})()`)
         problems.push(...(await layoutProblems(page)))
         results += 1
+        if (width === 568 && height === 320) {
+          const lines = await page.evaluate(`(() => {${sentenceLinesInView}})()`)
+          if (lines.inView === lines.lines) sentenceWhole += 1
+          else {
+            sentenceCut.add(current.id)
+            if (lines.inView <= 1) sentenceFirstLineOnly.push(`${current.id} ${mode} ${lines.inView}/${lines.lines}`)
+          }
+        }
         if (problems.length) {
           failing.add(current.id)
           expect(false, `${size} result of ${current.id} (${mode}): ${problems.join('; ')}`)
@@ -644,6 +672,10 @@ async function allResults(browser, name, [width, height]) {
   }
   expect(errors.length === 0, `${size}: errors ${errors.join(' | ')}`)
   notes.push(`${size}: ${results} results of ${seen.size} questions checked (${fifties} after 50:50), ${failing.size} questions failing`)
+  if (width === 568 && height === 320) {
+    expect(sentenceFirstLineOnly.length === 0, `${size}: at least two lines of a cut sentence after the answer in view: ${sentenceFirstLineOnly.join(', ')}`)
+    notes.push(`${size}: the sentence after the answer whole in view in ${sentenceWhole} of ${results} results (cut in some result of ${sentenceCut.size} questions), at most its first line in ${sentenceFirstLineOnly.length}${sentenceFirstLineOnly.length ? ': ' + sentenceFirstLineOnly.join(', ') : ''}`)
+  }
   await context.close()
 }
 
@@ -749,6 +781,33 @@ async function overview(browser, name) {
   await dark.context.close()
 }
 
+/**
+ * Review round 4: a result opened in the phone preview of the panel stays whole in view after the switch to the
+ * landscape preview and back, for each question of a game answered wrong.
+ */
+async function previewSwitch(browser, name) {
+  const { context, page, errors } = await openPage(browser, pageUrl, { width: 1600, height: 1000 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await stopClock(page)
+  await page.click('[data-action="play"]')
+  const failing = []
+  for (let index = 0; index < 10; index++) {
+    const current = await currentStop(page)
+    await page.click(`.choice[data-choice="${current.correct < 2 ? 3 : 0}"]`)
+    await page.waitForSelector('.play[data-state="result"]')
+    for (const preview of ['landscape', 'phone']) {
+      await page.click(`[data-preview="${preview}"]`)
+      await page.waitForTimeout(150)
+      const problems = await page.evaluate(`(() => {${resultInView}})()`)
+      if (problems.length) failing.push(`${current.id} in ${preview}: ${problems.join('; ')}`)
+    }
+    await page.click('[data-action="next"]')
+  }
+  expect(failing.length === 0, `${name}: the result after a preview switch: ${failing.join(' | ')}`)
+  expect(errors.length === 0, `${name}: preview switch errors ${errors.join(' | ')}`)
+  await context.close()
+}
+
 /** Keyboard: Tab reaches the controls with a visible focus ring, Escape closes a window. */
 async function keyboard(browser, name) {
   const { context, page } = await openPage(browser, fullUrl, { width: 375, height: 812 })
@@ -813,6 +872,7 @@ for (const [name, type] of [
   await weakGame(browser, name)
   await returningPlayer(browser, name)
   await keyboard(browser, name)
+  await previewSwitch(browser, name)
   await interactions(browser, name, { clock: name === 'chromium' })
   for (const viewport of name === 'chromium' ? viewports : [[568, 320]]) await allResults(browser, name, viewport)
   await flightNames(browser, name, takeScreens && name === 'chromium')
