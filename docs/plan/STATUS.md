@@ -16,12 +16,13 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/final-scenes` (worktree 
 
 - PR #9 otevřený, CI zelené na 22de54e; poté přidán STO10.
 
+- Petrovy pokyny z 29.–30. 11.: celý Stockholm finální (STO01–STO10), pořadí stahování scéna před hudbou (hold, přerušení s dožádáním přes Range s If-Range), pohlednice Budapešti B05, krok před vydáním (Range 206 na portálech) v BRIEF §12, kontrakt API.md doplněn o holdMusicDownloads. Vše sloučené do release/final-scenes; lint, typecheck, test, tři buildy a test:e2e (547) prošly.
+
 ## Běží
 
-- CI PR #9 po přidání STO10.
+- Push a CI PR #9.
 
 ## Čeká
 
-- Druhý názor Codexu (po 3. 12. 2026, příkaz v popisu PR).
-- Petrova potvrzení (seznam v popisu PR a v LOG, sloupec „K potvrzení“).
-- `docs/plan/REPORT.md` nešlo zapsat (harness subagentům zakazuje soubory se zprávou); obsah zprávy je v popisu PR.
+- Codex po 3. 12. 2026 (zařídí ředitel).
+- `docs/plan/REPORT.md` nejde zapsat (harness), obsah zprávy je v popisu PR.
