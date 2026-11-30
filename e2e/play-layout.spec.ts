@@ -154,9 +154,9 @@ for (const { scene, lang, size } of everyStopRuns) {
 const tallResults = { en: ['AMS03', 'OSL09', 'STO10', 'BER10', 'B08'], cs: ['HEL10', 'AMS08', 'STO10', 'PAR10', 'B08'] } as const
 // LIS03, LIS08, LIS10, P08, ROM02, ROM09, ROM10, STO03, STO05 and STO10 changed after the measurement, so their question is checked too and also in landscape.
 const replacedStops = ['LIS03', 'LIS08', 'LIS10', 'P08', 'ROM02', 'ROM09', 'ROM10', 'STO03', 'STO05', 'STO10'] as const
-// WAW02 and STO01 are placeholders with the longest scene descriptions of all stops, so the description band is checked
-// at its tallest the same way.
-const longestDescriptions = ['WAW02', 'STO01'] as const
+// WAW02 and VIE02 are the placeholders with the longest scene descriptions, so the description band is checked at its
+// tallest the same way.
+const longestDescriptions = ['WAW02', 'VIE02'] as const
 // STO10 was a placeholder when the results were measured and has its final scene now, so its runs are checked with the
 // final scene and again listed as a placeholder, which brings back the description band the measurement included.
 const finalSinceMeasurement = ['STO10']

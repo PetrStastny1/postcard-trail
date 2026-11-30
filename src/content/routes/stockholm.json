@@ -79,8 +79,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/STO02.webp",
       "sceneAlt": {
-        "en": "A broad pale façade with columns above the entrance and an equestrian statue in front",
-        "cs": "Dlouhé světlé průčelí se sloupy nad vstupem a jezdeckou sochou v popředí"
+        "en": "A pale façade with columns along the upper floor above the entrances and an equestrian statue on a tall plinth in front",
+        "cs": "Světlé průčelí se sloupy v patře nad vchody, v popředí jezdecká socha na vysokém podstavci"
       },
       "question": {
         "en": "Which Stockholm arts venue has these tall columns above the doors by the equestrian statue?",
@@ -125,7 +125,7 @@
         "https://en.wikipedia.org/wiki/Royal_Swedish_Opera"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Kungliga_operan,_20230423.jpg"
+        "https://commons.wikimedia.org/wiki/File:Rider_and_Opera_-_panoramio.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -199,8 +199,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/STO04.webp",
       "sceneAlt": {
-        "en": "A long pale stone front with regular rows of windows and a stone ramp by the waterfront crossing",
-        "cs": "Dlouhé světlé kamenné průčelí, pravidelné řady oken a kamenná rampa u přechodu z nábřeží"
+        "en": "A long ochre front with regular rows of windows above a curving stone ramp with a balustrade by the water",
+        "cs": "Dlouhé okrové průčelí s pravidelnými řadami oken nad zaoblenou kamennou rampou s balustrádou u vody"
       },
       "question": {
         "en": "Which Stockholm landmark can you see?",
@@ -379,8 +379,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/STO07.webp",
       "sceneAlt": {
-        "en": "A narrow paved lane rises between old buildings towards a slim dark spire",
-        "cs": "Úzká dlážděná ulice stoupá mezi starými domy ke štíhlé tmavé věži"
+        "en": "A narrow paved lane with low steps rises between old buildings towards a tower with a slim dark spire",
+        "cs": "Úzká dlážděná ulice se schůdky stoupá mezi starými domy k věži se štíhlou tmavou špicí"
       },
       "question": {
         "en": "Which old Stockholm pedestrian street gives this narrow uphill view to the German Church’s dark spire?",
@@ -439,8 +439,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/STO08.webp",
       "sceneAlt": {
-        "en": "A brick hall on the far bank with three crowns topping its tower",
-        "cs": "Cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu"
+        "en": "Through an archway and across the water, a long brick building on the far bank and a tall tower topped with three gold crowns",
+        "cs": "Pohled obloukovým průchodem přes vodu na dlouhou cihlovou stavbu na protějším břehu a vysokou věž se třemi zlatými korunami na vrcholu"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -499,8 +499,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/STO09.webp",
       "sceneAlt": {
-        "en": "An openwork metal spire with sky visible through its lattice",
-        "cs": "Kovová prolamovaná špice, skrze jejíž mříž je vidět obloha"
+        "en": "From a café table, a brick church across the square: a chapel under a dark, gold-trimmed dome and a tall tower whose openwork metal spire shows the sky through its lattice",
+        "cs": "Od kavárenského stolku pohled přes náměstí na cihlový kostel: uprostřed kaple pod tmavou kupolí se zlatými ozdobami, vpravo vysoká věž, jejíž prolamovanou kovovou špicí prosvítá obloha"
       },
       "question": {
         "en": "Which Stockholm church has an openwork metal spire and stands on a small island beside Gamla stan?",
@@ -545,11 +545,11 @@
         "https://en.wikipedia.org/wiki/Riddarholmen_Church"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Rhkyrkan_fr_staden.jpg"
+        "https://commons.wikimedia.org/wiki/File:Riddarholm_Church_2007_Stockholm.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Prolamovaná kovová špice, kterou prosvítá obloha, a samostatný ostrov. Tři ostatní kostely mají plnější špice a jiné umístění."
+      "distinguishingFeature": "Cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; samostatný ostrůvek uvádí otázka. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou."
     },
     {
       "id": "STO10",
