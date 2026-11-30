@@ -19,7 +19,7 @@
 
 - **Místo CS / EN** — Na Gustav Adolfs torg / On Gustav Adolfs torg.
 - **Scéna** — Šikmý pohled přes Gustav Adolfs torg na celé světlé průčelí se sloupy v patře nad vstupem, tmavou zdobenou stříškou nad řadou obloukových vchodů a sochami na atice; vlevo v popředí jezdecká socha na vysokém podstavci, kolem chodci.
-- **Popis scény CS / EN** — Dlouhé světlé průčelí se sloupy nad vstupem a jezdeckou sochou v popředí / A broad pale façade with columns above the entrance and an equestrian statue in front.
+- **Popis scény CS / EN** — Světlé průčelí se sloupy v patře nad vchody, v popředí jezdecká socha na vysokém podstavci / A pale façade with columns on the floor above the entrances and an equestrian statue on a tall plinth in front.
 - **CS** — Kterou stockholmskou kulturní stavbu poznáš podle vysokých sloupů nad vchody u jezdecké sochy? **Královská opera** · Královské dramatické divadlo · Koncertní dům · Národní muzeum.
 - **EN** — Which Stockholm arts venue has these tall columns above the doors by the equestrian statue? **Royal Swedish Opera** · Royal Dramatic Theatre · Stockholm Concert Hall · Nationalmuseum.
 - **Po odpovědi CS** — Na Gustav Adolfs torg stojíš před Královskou operou.
@@ -29,7 +29,7 @@
 ## STO03 · Lehká
 
 - **Místo CS / EN** — Z protějšího nábřeží / From the opposite quay.
-- **Scéna** — Pohled ze Söder Mälarstrand přes vodu na protější ostrov u Kornhamnstorg: souvislá řada vysokých úzkých starých domů v okrové, červené a žluté se strmými měděnými a taškovými střechami a kamenným nábřežím. Palác, kostelní věže ani radnici nezabírat.
+- **Scéna** — Pohled ze Söder Mälarstrand přes vodu na protější ostrov u Kornhamnstorg: souvislá řada vysokých úzkých starých domů v okrové, červené a žluté se strmými měděnými a taškovými střechami a kamenným nábřežím. Kromě řady domů žádnou dominantu, kostelní věže ani věž za vodou nezabírat.
 - **Popis scény CS / EN** — Za vodou souvislá řada vysokých úzkých barevných domů se strmými střechami nad kamenným nábřežím / Across the water, a continuous row of tall narrow colourful houses with steep roofs above a stone quay.
 - **CS** — Jak se jmenuje historická ostrovní čtvrť za vodou? **Gamla stan** · Djurgården · Östermalm · Södermalm.
 - **EN** — What is the historic island district across the water called? **Gamla stan** · Djurgården · Östermalm · Södermalm.
@@ -52,7 +52,7 @@
 ## STO05 · Těžká
 
 - **Místo CS / EN** — Na kamenném nábřeží / On the stone quay.
-- **Scéna** — Pohled podél nábřeží na úrovni chodníku od severu k jihu v noci: vpravo řada vysokých starých kupeckých domů různé výšky a barvy, vlevo přivázané bílé parníky a dlouhá rovná hrana mola. Palác je za divákem a není vidět; uliční cedule a jména lodí mimo obraz.
+- **Scéna** — Pohled podél nábřeží na úrovni chodníku od severu k jihu v noci: vpravo řada vysokých starých kupeckých domů různé výšky a barvy, vlevo přivázané bílé parníky a dlouhá rovná hrana mola. Velká stavba na konci nábřeží je za divákem a není vidět; uliční cedule a jména lodí mimo obraz.
 - **Popis scény CS / EN** — Dlouhé rovné kamenné molo v noci, vlevo bílé parníky a vpravo řada vysokých barevných starých domů pod lampami / A long straight stone quay at night, with white steamboats on the left and a row of tall colourful old houses under street lamps on the right.
 - **CS** — Které stockholmské nábřeží vidíš? **Skeppsbron** · Strandvägen · Söder Mälarstrand · Norr Mälarstrand.
 - **EN** — Which Stockholm waterfront can you see? **Skeppsbron** · Strandvägen · Söder Mälarstrand · Norr Mälarstrand.
@@ -76,7 +76,7 @@
 
 - **Místo CS / EN** — U úpatí ulice ze směru Västerlånggatan / At the foot of the lane off Västerlånggatan.
 - **Scéna** — Z dolního konce ulice u Västerlånggatan pohled vzhůru úzkou dlážděnou uličkou s nízkými schody mezi okrovými a červenými domy k cihlové kostelní věži se zelenou měděnou lucernou a štíhlou tmavou špicí.
-- **Popis scény CS / EN** — Úzká dlážděná ulice stoupá mezi starými domy ke štíhlé tmavé věži / A narrow paved lane rises between old buildings towards a slim dark spire.
+- **Popis scény CS / EN** — Úzká dlážděná ulice se schůdky stoupá mezi starými domy k věži se štíhlou tmavou špicí / A narrow paved lane with low steps rises between old buildings towards a tower with a slim dark spire.
 - **CS** — Kterou pěší ulici ve starém Stockholmu poznáš podle úzkého svažitého pohledu mezi domy k tmavé špici Německého kostela? **Tyska Brinken** · Drottninggatan · Västerlånggatan · Strandvägen.
 - **EN** — Which old Stockholm pedestrian street gives this narrow uphill view to the German Church’s dark spire? **Tyska Brinken** · Drottninggatan · Västerlånggatan · Strandvägen.
 - **Po odpovědi CS** — Z Västerlånggatan stoupá Tyska Brinken ke kostelu na vrcholu ulice.
@@ -97,20 +97,20 @@
 ## STO09 · Expert
 
 - **Místo CS / EN** — Při návratu kolem náměstí Birger Jarls torg / On the way back past Birger Jarls torg.
-- **Scéna** — Od kavárenského stolku s kávou pod zelenou markýzou pohled přes dlážděné náměstí s patníky a řetězy na cihlový kostel: uprostřed kaple s pozlacenou kupolí, vlevo menší kaple s kupolí, vpravo vysoká cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; ranní opar. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Od kavárenského stolku pohled na cihlový kostel s kaplí s pozlacenou kupolí a vysokou věží, jejíž prolamovanou kovovou špicí prosvítá obloha / From a café table, a brick church with a gilded chapel dome and a tall tower whose openwork metal spire shows the sky through its lattice.
+- **Scéna** — Od kavárenského stolku s kávou pod zelenou markýzou pohled přes dlážděné náměstí s patníky a řetězy na cihlový kostel: uprostřed světlá kaple pod tmavou kupolí se zlatými ozdobami, vlevo menší kaple s tmavou kupolí, vpravo vysoká cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; ranní opar. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Od kavárenského stolku pohled přes náměstí na cihlový kostel: uprostřed kaple pod tmavou kupolí se zlatými ozdobami, vpravo vysoká věž, jejíž prolamovanou kovovou špicí prosvítá obloha / From a café table, a brick church across the square: a chapel under a dark, gold-trimmed dome and a tall tower whose openwork metal spire shows the sky through its lattice.
 - **CS** — Který stockholmský kostel má prolamovanou kovovou špici a stojí na samostatném ostrůvku u Gamla stan? **Kostel na Riddarholmenu** · Německý kostel · Storkyrkan · Kostel sv. Kláry.
 - **EN** — Which Stockholm church has an openwork metal spire and stands on a small island beside Gamla stan? **Riddarholmen Church** · German Church · Storkyrkan · Klara Church.
 - **Po odpovědi CS** — Při návratu kolem náměstí Birger Jarls torg je dobře vidět kovová prolamovaná špice, skrze jejíž mříž je vidět obloha.
 - **After answering EN** — On the way back past Birger Jarls torg, you can see an openwork metal spire with sky visible through its lattice.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Riddarholmen_Church>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Riddarholm_Church_2007_Stockholm.jpg>)
-- **Rozlišovací znak** — Prolamovaná kovová špice, kterou prosvítá obloha, a samostatný ostrov. Tři ostatní kostely mají plnější špice a jiné umístění.
+- **Rozlišovací znak** — Prolamovaná kovová špice na cihlové věži, kterou prosvítá obloha; samostatný ostrůvek uvádí otázka. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou.
 
 
 ## STO10 · Expert
 
 - **Místo CS / EN** — Z vyhlídky Monteliusvägen / From the Monteliusvägen overlook.
-- **Scéna** — Úzká pěšina s nízkým zábradlím na skalním svahu porostlém keři, pohled na západ po Riddarfjärden k Långholmenu a vysokému obloukovému mostu Västerbron. Radnici ani Gamla stan nezabírat, nezabírat výtah ani ulici.
+- **Scéna** — Úzká pěšina s nízkým zábradlím na skalním svahu porostlém keři, pohled na západ po Riddarfjärden k Långholmenu a vysokému obloukovému mostu Västerbron. Věže a ostrovy centra na severu a východě nezabírat, výtah ani ulici také ne.
 - **Popis scény CS / EN** — Úzká pěšina s nízkým zábradlím na skalním svahu vysoko nad širokou zátokou, v dálce dlouhý vysoký obloukový most / A narrow path with a low railing on a rocky slope high above a wide bay, with a long high arched bridge in the distance.
 - **CS** — Kterou stockholmskou vyhlídkou vede úzká pěšina vysoko ve skalách Södermalmu nad Riddarfjärdenem? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.
 - **EN** — Which Stockholm viewpoint follows a narrow path high on the rocky cliffs of Södermalm above Riddarfjärden? **Monteliusvägen** · Katarinahissen · Fjällgatan · Skinnarviksberget.

@@ -79,8 +79,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/STO02.webp",
       "sceneAlt": {
-        "en": "A broad pale façade with columns above the entrance and an equestrian statue in front",
-        "cs": "Dlouhé světlé průčelí se sloupy nad vstupem a jezdeckou sochou v popředí"
+        "en": "A pale façade with columns on the floor above the entrances and an equestrian statue on a tall plinth in front",
+        "cs": "Světlé průčelí se sloupy v patře nad vchody, v popředí jezdecká socha na vysokém podstavci"
       },
       "question": {
         "en": "Which Stockholm arts venue has these tall columns above the doors by the equestrian statue?",
@@ -379,8 +379,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/STO07.webp",
       "sceneAlt": {
-        "en": "A narrow paved lane rises between old buildings towards a slim dark spire",
-        "cs": "Úzká dlážděná ulice stoupá mezi starými domy ke štíhlé tmavé věži"
+        "en": "A narrow paved lane with low steps rises between old buildings towards a tower with a slim dark spire",
+        "cs": "Úzká dlážděná ulice se schůdky stoupá mezi starými domy k věži se štíhlou tmavou špicí"
       },
       "question": {
         "en": "Which old Stockholm pedestrian street gives this narrow uphill view to the German Church’s dark spire?",
@@ -499,8 +499,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/STO09.webp",
       "sceneAlt": {
-        "en": "From a café table, a brick church with a gilded chapel dome and a tall tower whose openwork metal spire shows the sky through its lattice",
-        "cs": "Od kavárenského stolku pohled na cihlový kostel s kaplí s pozlacenou kupolí a vysokou věží, jejíž prolamovanou kovovou špicí prosvítá obloha"
+        "en": "From a café table, a brick church across the square: a chapel under a dark, gold-trimmed dome and a tall tower whose openwork metal spire shows the sky through its lattice",
+        "cs": "Od kavárenského stolku pohled přes náměstí na cihlový kostel: uprostřed kaple pod tmavou kupolí se zlatými ozdobami, vpravo vysoká věž, jejíž prolamovanou kovovou špicí prosvítá obloha"
       },
       "question": {
         "en": "Which Stockholm church has an openwork metal spire and stands on a small island beside Gamla stan?",
@@ -549,7 +549,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Prolamovaná kovová špice, kterou prosvítá obloha, a samostatný ostrov. Tři ostatní kostely mají plnější špice a jiné umístění."
+      "distinguishingFeature": "Prolamovaná kovová špice na cihlové věži, kterou prosvítá obloha; samostatný ostrůvek uvádí otázka. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou."
     },
     {
       "id": "STO10",
