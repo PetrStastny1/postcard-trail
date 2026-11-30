@@ -1523,56 +1523,44 @@ svg {
 }
 
 @container game (orientation: landscape) and (max-height: 30rem) {
-  /*
-   * The short frame has no height for the verdict's own line: the sentence runs on right after it, beside Next and then
-   * at the panel's full width under it, so the choices above stay whole with their marks (showResult). The float that
-   * keeps the text clear of Next is a pseudo-element, so Next stays after the sentence for Tab and the screen reader.
-   */
-  .result {
-    position: relative;
-    display: flow-root;
-    line-height: var(--leading-tight);
-  }
-
-  .result::before {
-    content: '';
-    float: right;
-    width: calc(6rem + var(--space-3));
-    height: calc(var(--hit-target) + var(--space-1));
-  }
-
-  .result-verdict,
-  .result-sentence {
-    display: inline;
-  }
-
-  .result-verdict {
-    margin-right: var(--space-1);
-  }
-
-  .result-verdict .icon {
-    display: inline;
-  }
-
-  .result-verdict .icon svg {
-    display: inline;
-    width: 1em;
-    height: 1em;
-    margin-right: var(--space-1);
-    vertical-align: -0.125em;
-  }
-
+  /* As in the approved result: the verdict on its own line; Next beside it, so both stay in view (showResult). */
   .next {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 6rem;
+    align-self: start;
+  }
+
+  /*
+   * Four choices in one column, the result under them and the badge above the first are taller than the panel of a
+   * 320 px high frame. After the answer the choices that are neither right nor chosen are no longer buttons anyone can press, so
+   * they and the gaps shrink, and the marked choices, the verdict and Next fit together.
+   */
+  [data-state='result'] .choices.is-stacked {
+    gap: var(--space-1);
+  }
+
+  [data-state='result'] .choices.is-stacked .choice:not(.is-correct, .is-wrong) {
+    min-height: calc(var(--hit-target) - var(--space-3));
+    padding-block: 0;
   }
 
   [data-state='result'] .action-row {
     margin-top: calc(var(--space-1) * -1);
     padding-top: 0;
   }
+}
+
+/*
+ * Has-more on the landscape panel after the answer: the end of the sentence may continue under the bottom edge when
+ * the marked choices above take the height (showResult), and a shade over the edge says so, as over a pinned row.
+ */
+.panel.has-more::after {
+  content: '';
+  position: sticky;
+  bottom: 0;
+  flex: none;
+  height: 12px;
+  margin: calc(-12px - var(--space-2)) calc(var(--focus-ring) * -2) 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-ink) 30%, transparent), transparent);
+  pointer-events: none;
 }
 
 @container game (max-width: 359px) {

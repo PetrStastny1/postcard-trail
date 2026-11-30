@@ -397,7 +397,7 @@
     const content = `<div class="summary">
       <div class="summary-result">
         <p class="summary-score"><span class="summary-score-value">${summary.score}/10</span> ${stars(summary.stars)}</p>
-        <dl class="summary-stats"><div><dt>Nejlepší série odpovědí</dt><dd>${summary.bestStreak}</dd></div></dl>
+        <dl class="summary-stats"><div><dt>Úroveň</dt><dd>${levelName(summary.level)}</dd></div><div><dt>Nejlepší série odpovědí</dt><dd>${summary.bestStreak}</dd></div></dl>
         ${unlocked}
       </div>
       <ol class="result-cities" aria-label="Města této hry">${cityResults(summary)}</ol>
@@ -409,7 +409,7 @@
         <button class="secondary" type="button" data-action="collection" data-focus-id="summary-collection">Sbírka</button>
       </div>
     </div>`
-    return windowScreen('summary-screen', `${levels[summary.level].game} hra dokončena`, content)
+    return windowScreen('summary-screen', 'Hra dokončena', content)
   }
 
   function dailySummaryScreen() {
@@ -782,19 +782,30 @@
   }
 
   /**
-   * As in the game, the scrollers end with the result, so after an answer it comes into view whole under the choices.
-   * They stop short of cutting into the choices, so the marked right answer stays whole above a long sentence.
+   * After an answer the marked choices (with their ✓ and × badges), the verdict and Next have to be in view together.
+   * Portrait pins the result in the row under the scroller, which stops at the top of the choices. Landscape scrolls
+   * the result with the choices: the panel goes to the end of the result, but never past the top of the highest marked
+   * choice, and never so little that the verdict or Next stay under the edge; the end of the sentence may then
+   * continue under the bottom edge, with the has-more shade (markPinnedRows).
    */
   function showResult() {
     if (activeGame()?.phase !== 'result') return
     const choices = gameRoot.querySelector('.choices')
     const result = gameRoot.querySelector('.result')
-    // The ✓ and × marks sit on the corner of a choice, up to 6 px above it.
+    const pinned = getComputedStyle(gameRoot.querySelector('.action-row')).position === 'sticky'
+    const marked = [...gameRoot.querySelectorAll('.choice.is-correct, .choice.is-wrong')]
+    // The ✓ and × badges sit on the corner of a choice, up to 6 px above it.
     const markRoom = 8
     for (const scroller of gameRoot.querySelectorAll('.play-main, .panel')) {
       const offset = (node) => node.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
-      const resultEnd = offset(result) + result.offsetHeight - scroller.clientHeight
-      scroller.scrollTo(0, Math.max(resultEnd, Math.min(scroller.scrollHeight, offset(choices) - markRoom)))
+      const end = (node) => offset(node) + node.offsetHeight - scroller.clientHeight
+      if (pinned) {
+        scroller.scrollTo(0, Math.max(end(result), Math.min(scroller.scrollHeight, offset(choices) - markRoom)))
+        continue
+      }
+      const actionsEnd = Math.max(end(result.querySelector('.result-verdict')), end(result.querySelector('.next')))
+      // Up to a whole pixel: WebKit rounds a fractional scroll position down and would leave the last line short.
+      scroller.scrollTo(0, Math.ceil(Math.max(actionsEnd, Math.min(end(result), Math.min(...marked.map(offset)) - markRoom))))
     }
   }
 
@@ -803,7 +814,11 @@
     for (const row of gameRoot.querySelectorAll('.action-row, .window-actions.is-pinned')) {
       let scroller = row.parentElement
       while (scroller !== gameRoot && !(['auto', 'scroll'].includes(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight + 1)) scroller = scroller.parentElement
-      row.classList.toggle('has-more', scroller !== gameRoot && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1)
+      const more = scroller !== gameRoot && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
+      const pinned = getComputedStyle(row).position === 'sticky'
+      row.classList.toggle('has-more', pinned && more)
+      // The landscape result scrolls with the panel, so the shade goes on the panel's bottom edge instead.
+      if (row.classList.contains('action-row')) row.closest('.panel').classList.toggle('has-more', !pinned && more)
     }
   }
 
@@ -823,6 +838,8 @@
     focusAfterRender = name === 'title' ? '[data-focus-id="title-play"]' : name === 'play' ? playFocus() : '.window-title'
     render()
     gameRoot.querySelector('.window-body, .play-main, .title')?.scrollTo(0, 0)
+    // A game opened on an answered question (Pokračovat, the panel's jump) shows its result as after the answer.
+    if (name === 'play') showResult()
   }
 
   function playFocus() {

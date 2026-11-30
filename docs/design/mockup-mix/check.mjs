@@ -118,6 +118,8 @@ async function layoutProblems(page) {
     }
     for (const control of document.querySelectorAll('#game button, #game a')) {
       if (control.closest('[inert]')) continue
+      // After the answer the choices are disabled, not targets; the short landscape frame shrinks the unmarked ones.
+      if (control.matches('[data-state="result"] .choice:disabled')) continue
       const rect = control.getBoundingClientRect()
       if (rect.width === 0) continue
       if (rect.width < 43.5 || rect.height < 43.5) problems.push(`target ${control.className || control.textContent.trim()} is ${Math.round(rect.width)} × ${Math.round(rect.height)}`)
@@ -527,23 +529,41 @@ const stampStateOnItsLine = `
       if (count.getClientRects().length > 1 || state.height > name.height * 1.5 || state.top >= name.bottom || state.bottom <= name.top || state.left < name.right) problems.push('stamp state off its name line: ' + line.textContent.trim())
     }`
 
+/**
+ * N1, review round 3: after an answer the marked choices whole with their ✓ and × badges, the verdict on its own line
+ * and Next beside it, all in the visible part of the scroller (above a pinned result row in portrait). The sentence
+ * may continue under the bottom edge only with the has-more shade over it.
+ */
 const resultInView = `${boxes}
   const problems = []
-  const result = box(document.querySelector('.result'))
-  const scroller = [...document.querySelectorAll('.panel, .play-main')].find((node) => getComputedStyle(node).overflowY === 'auto' && node.scrollHeight > node.clientHeight + 1)
-  if (!inside(result, view)) problems.push('result outside the screen')
-  if (scroller && !inside(result, box(scroller), 2)) problems.push('result cut by its scroller')
-  for (const choice of document.querySelectorAll('.choice.is-correct, .choice.is-wrong')) {
-    if (!choice.querySelector('.choice-key') || getComputedStyle(choice.querySelector('.choice-key')).display === 'none') problems.push('choice lost its number')
+  const scroller = [...document.querySelectorAll('.panel, .play-main')].find((node) => ['auto', 'scroll'].includes(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight + 1)
+  const row = document.querySelector('.action-row')
+  const pinned = getComputedStyle(row).position === 'sticky'
+  const frame = scroller ? box(scroller) : view
+  const visible = { left: Math.max(0, frame.left), right: Math.min(innerWidth, frame.right), top: Math.max(0, frame.top), bottom: Math.min(innerHeight, frame.bottom) }
+  const overChoices = pinned ? { ...visible, bottom: Math.min(visible.bottom, box(row).top) } : visible
+  const marked = [...document.querySelectorAll('.choice.is-correct, .choice.is-wrong')]
+  if (!marked.some((choice) => choice.classList.contains('is-correct'))) problems.push('no correct choice marked')
+  for (const choice of marked) {
+    const mark = choice.querySelector('.choice-mark')
+    const whole = [box(choice), box(mark)].reduce((all, part) => ({ left: Math.min(all.left, part.left), right: Math.max(all.right, part.right), top: Math.min(all.top, part.top), bottom: Math.max(all.bottom, part.bottom) }))
+    const label = (choice.classList.contains('is-correct') ? 'correct' : 'chosen') + ' choice ' + choice.querySelector('.choice-label').textContent
+    if (!inside(whole, overChoices)) problems.push(label + ' not whole in view (' + Math.round(whole.top) + '–' + Math.round(whole.bottom) + ' in ' + Math.round(overChoices.top) + '–' + Math.round(overChoices.bottom) + ')')
+    if (!choice.querySelector('.choice-key') || getComputedStyle(choice.querySelector('.choice-key')).display === 'none') problems.push(label + ' lost its number')
   }
-  const next = box(document.querySelector('.next'))
   const verdict = box(document.querySelector('.result-verdict'))
+  const next = box(document.querySelector('.next'))
+  const sentence = box(document.querySelector('.result-sentence'))
+  if (!inside(verdict, visible)) problems.push('verdict not in view')
+  if (!inside(next, visible)) problems.push('Next not in view')
   if (next.left < verdict.right) problems.push('Next not beside the verdict')
-  // N1: the choices in two columns stay whole from their top, the marks of the answer included.
-  const choices = document.querySelector('.choices')
-  const marks = [...document.querySelectorAll('.choice-mark')].map(box)
-  const top = Math.min(box(choices).top, ...marks.map((mark) => mark.top))
-  if (scroller && !choices.classList.contains('is-stacked') && top < box(scroller).top - 1) problems.push('choices cut at the top by ' + Math.round(box(scroller).top - top) + ' px')
+  if (sentence.top < verdict.bottom - 1) problems.push('verdict not on its own line')
+  if (next.left < sentence.right) problems.push('sentence runs under Next')
+  if (sentence.top < visible.top - 1) problems.push('sentence starts above the edge')
+  const continues = scroller && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1
+  const shaded = pinned ? row.classList.contains('has-more') : document.querySelector('.panel').classList.contains('has-more')
+  if (sentence.bottom > visible.bottom + 1 && !(continues && shaded)) problems.push('sentence cut without the has-more shade')
+  if (continues && !shaded) problems.push('panel continues without the has-more shade')
   return problems`
 
 const screensWithoutBar = new Set(['title', 'question', 'result', 'result-wrong', 'flight-flag', 'flag-question', 'daily-question', 'placeholder-question'])
@@ -556,27 +576,74 @@ const viewports = [
 ]
 
 /**
- * N1: every result of two Lehká games on the short landscape frame keeps the verdict, the sentence and Next in view
- * and, with the choices in two columns, the choices whole from their top. Choices in one column (a name too long for
- * two) cannot fit with the result in 320 px; those are counted and reported, the result still has to be whole.
+ * Review round 3: every result of every question the levels play, each answered right, wrong (the choice farthest from
+ * the correct one) and by the clock running out, with 50:50 on the first wrong answer of each game. A fake clock runs
+ * the time out. The bar of each level's summary is checked on the way. Daily questions are the same stops, on the
+ * same screen.
  */
-async function landscapeResults(browser, name) {
-  const { context, page } = await openPage(browser, fullUrl, { width: 568, height: 320 })
+async function allResults(browser, name, [width, height]) {
+  const context = await browser.newContext({ viewport: { width, height } })
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.click('[data-action="play"]')
-  await stopClock(page)
-  const stacked = []
-  for (let index = 0; index < 20; index++) {
-    const current = await answer(page, index % 3 !== 1)
-    const problems = await page.evaluate(`(() => {${resultInView}})()`)
-    if (await page.$('.choices.is-stacked')) {
-      stacked.push(current.id)
-      expect(problems.every((problem) => problem.startsWith('choices cut')), `${name} 568×320 result of ${current.id} (one column): ${problems.join('; ')}`)
-    } else expect(problems.length === 0, `${name} 568×320 result of ${current.id}: ${problems.join('; ')}`)
-    await page.click('[data-action="next"]')
-    if (index === 9) await page.click('[data-action="next-game"]')
+  await page.clock.install()
+  await page.goto(fullUrl)
+  const size = `${name} ${width}×${height}`
+  const modes = ['correct', 'wrong', 'timeout']
+  const seen = new Map()
+  const failing = new Set()
+  let results = 0
+  let fifties = 0
+  for (const level of ['L', 'T', 'E']) {
+    const stops = Object.values(data.stops).filter((stop) => !stop.leftOut && stop.level === level)
+    const done = () => stops.every((stop) => seen.get(stop.id)?.size === 3)
+    if (level === 'L') await page.click('[data-action="play"]')
+    else {
+      await page.click('[data-action="levels"]')
+      await page.click(`[data-action="level-play"][data-level="${level}"]`)
+    }
+    for (let games = 0; !done() && games < 40; games++) {
+      let fiftyUsed = false
+      for (let index = 0; index < 10; index++) {
+        const current = await currentStop(page)
+        const modesSeen = seen.get(current.id) ?? new Set()
+        seen.set(current.id, modesSeen)
+        const mode = modes.find((candidate) => !modesSeen.has(candidate)) ?? 'correct'
+        modesSeen.add(mode)
+        if (mode === 'timeout') await page.clock.runFor((current.level === 'L' ? 25 : current.level === 'T' ? 20 : 18) * 1000 + 300)
+        else {
+          let choice = mode === 'correct' ? current.correct : current.correct < 2 ? 3 : 0
+          if (mode === 'wrong' && !fiftyUsed) {
+            fiftyUsed = true
+            fifties += 1
+            await page.click('[data-action="fifty"]')
+            const left = await page.$$eval('.choice:not(.is-removed)', (nodes) => nodes.map((node) => Number(node.dataset.choice)))
+            choice = left.find((candidate) => candidate !== current.correct)
+          }
+          await page.click(`.choice[data-choice="${choice}"]`)
+        }
+        await page.waitForSelector('.play[data-state="result"]')
+        const problems = await page.evaluate(`(() => {${resultInView}})()`)
+        problems.push(...(await layoutProblems(page)))
+        results += 1
+        if (problems.length) {
+          failing.add(current.id)
+          expect(false, `${size} result of ${current.id} (${mode}): ${problems.join('; ')}`)
+        }
+        await page.click('[data-action="next"]')
+      }
+      await page.waitForSelector('.summary-screen')
+      const bar = await page.evaluate(barProblems)
+      expect(bar.length === 0, `${size} summary of ${level}: ${bar.join('; ')}`)
+      if (!done()) await page.click('[data-action="next-game"]')
+    }
+    const missing = stops.filter((stop) => seen.get(stop.id)?.size !== 3).map((stop) => stop.id)
+    expect(missing.length === 0, `${size}: ${level} questions without all three answers: ${missing.join(', ')}`)
+    await page.click('[data-action="home"]')
   }
-  if (stacked.length) notes.push(`${name} 568×320: choices in one column, top cut under the whole result: ${stacked.join(', ')}`)
+  expect(errors.length === 0, `${size}: errors ${errors.join(' | ')}`)
+  notes.push(`${size}: ${results} results of ${seen.size} questions checked (${fifties} after 50:50), ${failing.size} questions failing`)
   await context.close()
 }
 
@@ -747,7 +814,7 @@ for (const [name, type] of [
   await returningPlayer(browser, name)
   await keyboard(browser, name)
   await interactions(browser, name, { clock: name === 'chromium' })
-  await landscapeResults(browser, name)
+  for (const viewport of name === 'chromium' ? viewports : [[568, 320]]) await allResults(browser, name, viewport)
   await flightNames(browser, name, takeScreens && name === 'chromium')
   await layouts(browser, name, takeScreens && name === 'chromium')
   if (takeScreens) await overview(browser, name)
