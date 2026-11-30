@@ -622,6 +622,28 @@ describe('answer leaks (K7)', () => {
     ])
   })
 
+  test('the correct choice of another stop of the same city in the question or scene description is found, also in an inflected form', () => {
+    const root = copyContent()
+    editStop(root, 'vienna', 'VIE05', (stop) => {
+      stop.question.cs = 'Které náměstí leží před křídlem HOFBURGU?'
+      stop.sceneAlt.en = 'A curved wing of the hofburg beyond a lawn'
+    })
+    assert.deepEqual(factProblems(root), [
+      'vienna VIE05: sceneAlt.en reveals "Hofburg", the correct choice of stop VIE04',
+      'vienna VIE05: question.cs reveals "Hofburg", the correct choice of stop VIE04',
+    ])
+  })
+
+  test('the correct choice of a stop in another city, the place and the feedback are not checked against other stops', () => {
+    const root = copyContent()
+    editStop(root, 'vienna', 'VIE05', (stop) => {
+      stop.question.en = 'Which Vienna square is as busy as the Sikló?'
+      stop.place.en = 'Beside the Hofburg'
+      stop.feedback.cs = 'Před Hofburgem je dobře vidět prohnutá fasáda.'
+    })
+    assert.deepEqual(factProblems(root), [])
+  })
+
   test('the place caption is not checked', () => {
     const root = copyContent()
     editStop(root, 'budapest', 'B02', (stop) => {
