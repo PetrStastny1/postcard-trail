@@ -797,7 +797,7 @@
     // The ✓ and × badges sit on the corner of a choice, up to 6 px above it.
     const markRoom = 8
     for (const scroller of gameRoot.querySelectorAll('.play-main, .panel')) {
-      const offset = (node) => node.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
+      const offset = (node) => (node.getBoundingClientRect().top - scroller.getBoundingClientRect().top) / frameScale + scroller.scrollTop
       const end = (node) => offset(node) + node.offsetHeight - scroller.clientHeight
       if (pinned) {
         scroller.scrollTo(0, Math.max(end(result), Math.min(scroller.scrollHeight, offset(choices) - markRoom)))
@@ -1109,6 +1109,8 @@
 
   const previews = { phone: [375, 812], landscape: [812, 375], desktop: [1440, 900] }
   let preview = 'phone'
+  /** How much fitDevice shrinks the frame; rectangles on screen are this much smaller than the layout inside it. */
+  let frameScale = 1
   const wideLayout = matchMedia('(min-width: 60rem) and (min-height: 37.5rem)')
   /** `?frame=full` shows the game alone over the whole window, without the panel. */
   const fullFrame = new URLSearchParams(location.search).get('frame') === 'full'
@@ -1121,8 +1123,10 @@
       device.style.removeProperty('width')
       device.style.removeProperty('height')
       device.style.removeProperty('transform')
+      device.style.removeProperty('--sticky-shortfall')
       holder.style.removeProperty('width')
       holder.style.removeProperty('height')
+      frameScale = 1
       return
     }
     const [width, height] = previews[preview]
@@ -1134,7 +1138,24 @@
     device.style.transform = scale < 1 ? `scale(${scale})` : ''
     holder.style.width = `${width * scale}px`
     holder.style.height = `${height * scale}px`
+    frameScale = scale
+    device.style.setProperty('--sticky-shortfall', String(stickyShortfall()))
     document.getElementById('preview-scale').textContent = scale < 1 ? `Zmenšeno na ${Math.round(scale * 100)} %, aby se rám vešel do okna.` : 'Ve skutečné velikosti.'
+  }
+
+  /**
+   * How far short of a scroller's bottom edge a row pinned there stops in the scaled frame, as a share of the edges the
+   * browser keeps it to (mockup.css, .device). A hidden scroller of 100 px with a pinned line under taller content.
+   */
+  function stickyShortfall() {
+    const probe = document.createElement('div')
+    probe.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:100px;overflow:auto;visibility:hidden'
+    probe.innerHTML = '<div style="height:200px"></div><div style="position:sticky;bottom:0;height:1px"></div>'
+    device.append(probe)
+    const pinnedBottom = (probe.lastElementChild.getBoundingClientRect().bottom - probe.getBoundingClientRect().top) / frameScale
+    const shortfall = probe.clientHeight / pinnedBottom - 1
+    probe.remove()
+    return Math.abs(shortfall) < 0.001 ? 0 : shortfall
   }
 
   function syncPanel() {

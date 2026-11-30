@@ -84,6 +84,14 @@ svg {
 }
 
 .device {
+  /*
+   * WebKit measures the edges a sticky element keeps to in the scaled size of the frame (fitDevice), so a row pinned
+   * to the bottom stops short of it by the scaled-away share of the scroller. fitDevice measures that share
+   * (--sticky-shortfall, 0 where sticky is right) and the pinned rows reach that much further down; a percentage
+   * of a sticky inset is a share of the same measured edges.
+   */
+  --sticky-bottom: calc(var(--sticky-shortfall, 0) * -100%);
+
   position: relative;
   width: 100%;
   height: 100dvh;
@@ -466,7 +474,7 @@ svg {
  */
 .window-actions.is-pinned {
   position: sticky;
-  bottom: 0;
+  bottom: var(--sticky-bottom);
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
@@ -1315,7 +1323,7 @@ svg {
 
 .action-row {
   position: sticky;
-  bottom: 0;
+  bottom: var(--sticky-bottom);
   display: flex;
   flex: none;
   flex-wrap: wrap;
@@ -1526,10 +1534,11 @@ svg {
   /*
    * As in the approved result: the verdict on its own line and Next beside it, so both stay in view (showResult).
    * Next sits in a float-sized corner instead of a column of its own, so the sentence takes the whole width of the
-   * panel below it; Next stays after the sentence for Tab and screen readers.
+   * panel below it; Next stays after the sentence for Tab and screen readers. A block formatting context (flow-root)
+   * keeps the floated corner, as tall as Next, in the height of the result.
    */
   .result {
-    display: block;
+    display: flow-root;
     position: relative;
   }
 
@@ -1562,6 +1571,12 @@ svg {
     padding-block: 0;
   }
 
+  /* The number shrinks with the choice, so it keeps some air inside the border. */
+  [data-state='result'] .choices.is-stacked .choice:not(.is-correct, .is-wrong) .choice-key {
+    width: calc(var(--hit-target) - var(--space-6));
+    height: calc(var(--hit-target) - var(--space-6));
+  }
+
   [data-state='result'] .action-row {
     margin-top: calc(var(--space-1) * -1);
     padding-top: 0;
@@ -1570,16 +1585,18 @@ svg {
 
 /*
  * Has-more on the landscape panel after the answer: the end of the sentence may continue under the bottom edge when
- * the marked choices above take the height (showResult), and a shade over the edge says so, as over a pinned row.
+ * the marked choices above take the height (showResult), and a shade over the edge says so. It is the shape of the
+ * game's shadow above a pinned row (.action-row.has-more) cast inward from the bottom edge, in a lighter tone, since it
+ * lies over the last visible line of the sentence and would read as a grey band over the text at full strength.
  */
 .panel.has-more::after {
   content: '';
   position: sticky;
-  bottom: 0;
+  bottom: var(--sticky-bottom);
   flex: none;
   height: 12px;
   margin: calc(-12px - var(--space-2)) calc(var(--focus-ring) * -2) 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--color-ink) 30%, transparent), transparent);
+  box-shadow: inset 0 -12px 12px -10px color-mix(in srgb, var(--color-ink) 20%, transparent);
   pointer-events: none;
 }
 

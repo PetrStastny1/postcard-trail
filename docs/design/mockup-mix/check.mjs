@@ -781,6 +781,100 @@ async function overview(browser, name) {
   await dark.context.close()
 }
 
+/** The panel lays the frame out again on the next frame after a switch (requestAnimationFrame), and resize observers follow. */
+async function twoFrames(page) {
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+}
+
+/**
+ * Review round 5: every row pinned to the bottom of a scroller (the action row, Start, Další hra) sits where position:
+ * sticky puts it, at its own place in the content or on the scroller's bottom edge, whichever is higher. Measured
+ * against the row's place with sticky off, so a row lifted off the edge in a scaled frame shows.
+ */
+function pinnedRowProblems() {
+  const problems = []
+  for (const row of document.querySelectorAll('#game .action-row, #game .window-actions.is-pinned')) {
+    if (row.closest('[inert]') || getComputedStyle(row).position !== 'sticky') continue
+    let scroller = row.parentElement
+    while (!['auto', 'scroll'].includes(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement
+    const frame = scroller.getBoundingClientRect()
+    const scale = frame.height / scroller.offsetHeight
+    const edge = frame.top + (scroller.clientTop + scroller.clientHeight - parseFloat(getComputedStyle(scroller).paddingBottom)) * scale
+    const pinned = row.getBoundingClientRect().bottom
+    row.style.position = 'static'
+    const own = row.getBoundingClientRect().bottom
+    row.style.removeProperty('position')
+    const expected = Math.min(own, edge)
+    if (Math.abs(pinned - expected) > 1) problems.push(`${row.className} ends at ${Math.round(pinned)}, not at ${Math.round(expected)} (bottom edge ${Math.round(edge)})`)
+  }
+  return problems
+}
+
+/**
+ * Review round 5: in the panel's frame scaled to fit a laptop window, in Chromium and WebKit, for each preview: the
+ * pinned rows on every question and result of a new player's Lehká game (all wrong, 50:50 on the first) and of the
+ * returning player's Těžká game after Pokračovat, the result conditions (resultInView), the pinned Další hra of the
+ * summary and the rows of the screens the panel jumps to.
+ */
+async function scaledFrames(browser, name) {
+  const scaled = new Set()
+  for (const [width, height] of [
+    [1280, 720],
+    [1440, 900],
+    [1024, 768],
+  ]) {
+    for (const preview of ['phone', 'landscape', 'desktop']) {
+      const { context, page, errors } = await openPage(browser, pageUrl, { width, height })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await stopClock(page)
+      await page.click(`[data-preview="${preview}"]`)
+      await twoFrames(page)
+      const scale = await page.evaluate(() => document.getElementById('device').getBoundingClientRect().width / document.getElementById('device').offsetWidth)
+      if (scale < 0.999) scaled.add(preview)
+      const size = `${name} ${width}×${height} ${preview} at ${Math.round(scale * 100)} %`
+      const failing = []
+      const look = async (where, result) => {
+        const problems = await page.evaluate(pinnedRowProblems)
+        if (result) problems.push(...(await page.evaluate(`(() => {${resultInView}})()`)))
+        if (problems.length) failing.push(`${where}: ${problems.join('; ')}`)
+      }
+      const playOut = async (label) => {
+        let fiftyUsed = false
+        while (await page.$('.play')) {
+          const current = await currentStop(page)
+          await look(`${label} ${current.id} question`, false)
+          let choice = current.correct < 2 ? 3 : 0
+          if (!fiftyUsed) {
+            fiftyUsed = true
+            await page.click('[data-action="fifty"]')
+            const left = await page.$$eval('.choice:not(.is-removed)', (nodes) => nodes.map((node) => Number(node.dataset.choice)))
+            choice = left.find((candidate) => candidate !== current.correct)
+          }
+          await page.click(`.choice[data-choice="${choice}"]`)
+          await page.waitForSelector('.play[data-state="result"]')
+          await look(`${label} ${current.id} result`, true)
+          await page.click('[data-action="next"]')
+          await page.waitForSelector('.play[data-state="question"], .summary-screen')
+        }
+        await look(`${label} summary`, false)
+      }
+      await page.click('#game [data-action="play"]')
+      await playOut('Lehká')
+      await preset(page, 'returning')
+      await page.click('#game [data-action="continue"]')
+      await playOut('Těžká after Pokračovat')
+      for (const screen of ['result', 'summary', 'daily', 'dailyResult']) {
+        await jump(page, screen)
+        await look(`jump to ${screen}`, screen === 'result')
+      }
+      expect(failing.length === 0, `${size}: ${failing.join(' | ')}`)
+      expect(errors.length === 0, `${size}: errors ${errors.join(' | ')}`)
+      await context.close()
+    }
+  }
+  expect(scaled.size === 3, `${name}: every preview checked in a scaled frame (${[...scaled].join(', ')})`)
+}
+
 /**
  * Review round 4: a result opened in the phone preview of the panel stays whole in view after the switch to the
  * landscape preview and back, for each question of a game answered wrong.
@@ -797,7 +891,7 @@ async function previewSwitch(browser, name) {
     await page.waitForSelector('.play[data-state="result"]')
     for (const preview of ['landscape', 'phone']) {
       await page.click(`[data-preview="${preview}"]`)
-      await page.waitForTimeout(150)
+      await twoFrames(page)
       const problems = await page.evaluate(`(() => {${resultInView}})()`)
       if (problems.length) failing.push(`${current.id} in ${preview}: ${problems.join('; ')}`)
     }
@@ -873,6 +967,7 @@ for (const [name, type] of [
   await returningPlayer(browser, name)
   await keyboard(browser, name)
   await previewSwitch(browser, name)
+  if (name !== 'firefox') await scaledFrames(browser, name)
   await interactions(browser, name, { clock: name === 'chromium' })
   for (const viewport of name === 'chromium' ? viewports : [[568, 320]]) await allResults(browser, name, viewport)
   await flightNames(browser, name, takeScreens && name === 'chromium')
