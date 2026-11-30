@@ -129,7 +129,8 @@
         "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
       ],
       "verifiedOn": "2026-11-26",
-      "stability": "stable"
+      "stability": "stable",
+      "hidesCityBeforeAnswer": true
     },
     {
       "id": "PAR03",

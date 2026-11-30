@@ -46,6 +46,9 @@ const requiredStopFields: StopFieldLabel[] = [
 
 const photoReferenceLinkText = 'fotografický podklad'
 
+/** Questions about the country or its flag (BRIEF §5). Kept here, not in the city files, so an edit there cannot drop the flag. */
+const hiddenCityStopIds = ['P01', 'PAR02']
+
 /** Problems in the content sources. The CLI prints them without a stack trace. */
 export class ContentImportError extends Error {
   constructor(problems: string[]) {
@@ -264,6 +267,7 @@ function parseStop(file: string, section: string, verifiedOn: string, problems: 
   if (stability.changeableFact !== undefined) stop.changeableFact = stability.changeableFact
   const distinguishingFeature = fields.get('Rozlišovací znak')
   if (distinguishingFeature !== undefined) stop.distinguishingFeature = distinguishingFeature
+  if (hiddenCityStopIds.includes(stopId)) stop.hidesCityBeforeAnswer = true
   return stop
 }
 
@@ -304,6 +308,11 @@ function parseCity(
   return { id: cityId, name, coordinates: { lat: coordinates.lat, lon: coordinates.lon }, postcardQuestionId, stops }
 }
 
+function questionIdsByLevel(route: Route): Record<Difficulty, string[]> {
+  const idsAt = (difficulty: Difficulty) => route.stops.filter((stop) => stop.difficulty === difficulty).map((stop) => stop.id)
+  return { easy: idsAt('easy'), hard: idsAt('hard'), expert: idsAt('expert') }
+}
+
 /** Parses the released city files in memory. Nothing is written. */
 export function readContent(root: string = repoRoot): ImportedContent {
   const cityIds = readReleasedCityIds(root)
@@ -328,6 +337,7 @@ export function readContent(root: string = repoRoot): ImportedContent {
       name: route.name,
       coordinates: route.coordinates,
       postcard: { stopId: postcardStop.id, sceneAsset: postcardStop.sceneAsset, sentence: postcardStop.feedback },
+      questionIds: questionIdsByLevel(route),
     }
   })
   return { routes, cities }

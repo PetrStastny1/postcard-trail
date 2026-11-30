@@ -109,6 +109,30 @@ describe('real city files', () => {
     })
   })
 
+  test('catalog question IDs list 4 easy, 4 hard and 2 expert stops per city in city file order', () => {
+    assert.deepEqual(cities[0].questionIds, {
+      easy: ['PAR01', 'PAR02', 'PAR03', 'PAR04'],
+      hard: ['PAR05', 'PAR06', 'PAR07', 'PAR08'],
+      expert: ['PAR09', 'PAR10'],
+    })
+    for (const [index, city] of cities.entries()) {
+      const stopIds = (routes[index] as Route).stops.map((stop) => stop.id)
+      assert.deepEqual(city.questionIds, {
+        easy: stopIds.slice(0, 4),
+        hard: stopIds.slice(4, 8),
+        expert: stopIds.slice(8),
+      })
+    }
+  })
+
+  test('only P01 and PAR02 hide the city before the answer', () => {
+    const hiding = stops.filter((stop) => 'hidesCityBeforeAnswer' in stop)
+    assert.deepEqual(hiding.map((stop) => [stop.id, stop.hidesCityBeforeAnswer]), [
+      ['PAR02', true],
+      ['P01', true],
+    ])
+  })
+
   test('route names, postcard IDs, verification dates and expert notes come from the files', () => {
     const paris = routes[0]
     assert.deepEqual(paris.name, { en: 'Paris', cs: 'Paříž' })
@@ -146,6 +170,7 @@ describe('real city files', () => {
         name: route.name,
         coordinates: route.coordinates,
         postcard: { stopId: route.postcardQuestionId, sceneAsset: postcardStop?.sceneAsset, sentence: postcardStop?.feedback },
+        questionIds: city.questionIds,
       })
     }
   })

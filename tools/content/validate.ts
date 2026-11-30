@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { isDeepStrictEqual, parseArgs } from 'node:util'
-import type { Catalog, Locale, Route, Stop } from '../../src/content/types.ts'
+import type { Catalog, CatalogCity, Difficulty, Locale, Route, Stop } from '../../src/content/types.ts'
 import { ContentImportError, readContent } from './import.ts'
 import { maxFinalSceneBytes, maxPlaceholderSceneBytes, sceneSize } from './scene-limits.ts'
 import { WebpHeaderError, readWebpDimensions } from './webp-header.ts'
@@ -16,6 +16,7 @@ const scenesDir = 'public/scenes'
 const placeholdersPath = 'public/scenes/placeholders.json'
 
 const locales: Locale[] = ['en', 'cs']
+const difficulties: Difficulty[] = ['easy', 'hard', 'expert']
 const releasedCityCount = 20
 const stopsPerRoute = 10
 const stopIdPattern = /^[A-Z]+[0-9]{2}$/
@@ -106,6 +107,9 @@ function stopStructureProblems(stop: unknown): Problems {
   for (const field of ['changeableFact', 'distinguishingFeature']) {
     if (field in stop) checkString(stop[field], field, problems)
   }
+  if ('hidesCityBeforeAnswer' in stop && stop.hidesCityBeforeAnswer !== true) {
+    problems.push('"hidesCityBeforeAnswer" must be true when present')
+  }
   if (!Array.isArray(stop.choices) || stop.choices.length !== 4) {
     problems.push('"choices" must be an array of exactly 4 choices')
   } else {
@@ -157,6 +161,12 @@ function catalogStructureProblems(catalog: unknown): Problems {
         checkString(city.postcard.stopId, 'postcard.stopId', cityProblems)
         checkString(city.postcard.sceneAsset, 'postcard.sceneAsset', cityProblems)
         checkLocalized(city.postcard.sentence, 'postcard.sentence', cityProblems)
+      }
+      const { questionIds } = city
+      if (!isObject(questionIds) || Object.keys(questionIds).sort().join() !== [...difficulties].sort().join()) {
+        cityProblems.push(`"questionIds" must be an object with exactly the keys ${difficulties.join(', ')}`)
+      } else {
+        for (const difficulty of difficulties) checkStringArray(questionIds[difficulty], `questionIds.${difficulty}`, cityProblems)
       }
       problems.push(...cityProblems.map((problem) => `catalog ${cityLabel}: ${problem}`))
     })
@@ -250,6 +260,36 @@ function routeFileProblems({ catalog, routesByFile }: CommittedContent): Problem
   return problems
 }
 
+/** Each level list must hold exactly the route's stops of that level in route order. */
+function questionIdProblems(city: CatalogCity, route: Route): Problems {
+  const problems: Problems = []
+  const difficultyByStop = new Map(route.stops.map((stop) => [stop.id, stop.difficulty]))
+  for (const difficulty of difficulties) {
+    const field = `questionIds.${difficulty}`
+    const expected = route.stops.filter((stop) => stop.difficulty === difficulty).map((stop) => stop.id)
+    const listed = city.questionIds[difficulty]
+    if (isDeepStrictEqual(listed, expected)) continue
+    const levelProblems: Problems = []
+    for (const stopId of expected.filter((candidate) => !listed.includes(candidate))) {
+      levelProblems.push(`${field} is missing ${stopId}`)
+    }
+    for (const stopId of new Set(listed.filter((candidate) => !expected.includes(candidate)))) {
+      const otherDifficulty = difficultyByStop.get(stopId)
+      levelProblems.push(
+        otherDifficulty === undefined
+          ? `${field} lists ${stopId}, which is not a stop of the route`
+          : `${field} lists ${stopId}, which belongs to the ${otherDifficulty} level`,
+      )
+    }
+    // Same IDs, but out of route order or repeated.
+    if (levelProblems.length === 0) {
+      levelProblems.push(`${field} must be ${expected.join(', ')} in route order, found ${listed.join(', ')}`)
+    }
+    problems.push(...levelProblems.map((problem) => `catalog ${city.id}: ${problem}`))
+  }
+  return problems
+}
+
 function catalogProblems(catalog: Catalog, routesByFile: Map<string, Route>): Problems {
   const problems: Problems = []
   const cityIds = catalog.cities.map((city) => city.id)
@@ -264,6 +304,7 @@ function catalogProblems(catalog: Catalog, routesByFile: Map<string, Route>): Pr
     const route = routesByFile.get(city.id)
     if (!route) continue
     if (!isDeepStrictEqual(city.name, route.name)) problems.push(`catalog ${city.id}: name differs from the route`)
+    problems.push(...questionIdProblems(city, route))
     const postcardStop = route.stops.find((stop) => stop.id === route.postcardQuestionId)
     if (!postcardStop) continue
     if (city.postcard.stopId !== postcardStop.id) {
@@ -411,6 +452,27 @@ function countryQuestionProblems(routes: Route[]): Problems {
       (stopId) =>
         `${routeIdByStop.get(stopId)} ${stopId}: asks about a country or a flag, only ${countryQuestionStops.join(' and ')} may`,
     )
+}
+
+/** The flag that hides the city before the answer belongs exactly to the country and flag questions. */
+function hiddenCityProblems(routes: Route[]): Problems {
+  const problems: Problems = []
+  const stops = routes.flatMap((route) => route.stops.map((stop) => ({ routeId: route.id, stop })))
+  for (const { routeId, stop } of stops) {
+    const flagged = stop.hidesCityBeforeAnswer === true
+    const countryQuestion = countryQuestionStops.includes(stop.id)
+    if (countryQuestion && !flagged) {
+      problems.push(`${routeId} ${stop.id}: asks about a country or a flag, so it needs hidesCityBeforeAnswer`)
+    }
+    if (!countryQuestion && flagged) {
+      problems.push(`${routeId} ${stop.id}: hidesCityBeforeAnswer is allowed only on ${countryQuestionStops.join(' and ')}`)
+    }
+  }
+  const presentStopIds = new Set(stops.map(({ stop }) => stop.id))
+  for (const stopId of countryQuestionStops.filter((candidate) => !presentStopIds.has(candidate))) {
+    problems.push(`${stopId}: stop not found, it must carry hidesCityBeforeAnswer`)
+  }
+  return problems
 }
 
 function textStrings(value: unknown, keyPath: string): { keyPath: string; text: string }[] {
@@ -576,6 +638,7 @@ export function validateContent(root: string = repoRoot): string[] {
     ...routeProblems(routes),
     ...metroStopProblems(routes),
     ...countryQuestionProblems(routes),
+    ...hiddenCityProblems(routes),
     ...i18nProblems(root, routes),
     ...sceneProblems(root, routes),
     ...sourceProblems(root, content),
