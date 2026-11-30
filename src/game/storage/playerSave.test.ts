@@ -442,11 +442,15 @@ test('K11: a tab completing its game while another tab starts and plays a new on
   const gameB = levelGame('easy', 'gB', 2, { firstCity: 10 })
   let playedB: LevelGameState = gameB
   const tabB = new PlayerSave(store, 'tab-b', catalog)
-  // Tab B writes between tab A's ownership check and the merge of its sections, so A's loaded progress is stale.
+  // Between tab A's ownership check and the merge of its sections, tab B starts and plays a new game and a third tab
+  // has moved Hard on to round 2, so the progress A loaded is stale in every section.
   const shared = interleavingStore(store, playerSaveKeys.lastPlayedLevel, () => {
     tabB.startGame(gameB)
     playedB = playAndCheckpoint(tabB, gameB, ['correct', 'wrong', 'correct'])
-    store.write(playerSaveKeys.levelRounds, v1({ ...firstPlayerProgress(catalog).levelRounds, hard: { number: 2, cityIds: ['c00'], playedIds: [], nextRoundPlayedIds: [] }, easy: { number: 1, cityIds: catalog.cities.map((city) => city.id), playedIds: ['c10E2', 'c11E2', 'c12E2', 'c19E4'], nextRoundPlayedIds: [] } }))
+    const rounds = tabB.loadProgress().levelRounds
+    const easy = { ...rounds.easy, playedIds: [...rounds.easy.playedIds, 'c19E4'] }
+    const hard = { number: 2, cityIds: ['c00'], playedIds: [], nextRoundPlayedIds: [] }
+    store.write(playerSaveKeys.levelRounds, v1({ ...rounds, easy, hard }))
   })
   const tabA = new PlayerSave(shared, 'tab-a', catalog)
   tabA.startGame(gameA)
