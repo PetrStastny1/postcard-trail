@@ -10,8 +10,10 @@ import { dailyPlanOn, progressWith } from './screens.ts'
 const musicFiles = ['menu-loop-v2.mp3', 'window-seat-loop-v2.mp3'] as const
 const musicFileBytes = (file: string) => statSync(new URL(`../public/music/${file}`, import.meta.url)).size
 
-// A stopped request can have handed the network layer a last chunk the page never read, so that request's bytes
-// count again in the rest. Chromium reads a body in chunks of at most 64 KiB.
+// CDP's `dataReceived` reports only the bytes handed to the page, and in the measured runs a stopped request brought
+// none beyond them (0 B). The network layer may still have read one more chunk of at most 64 KiB from the socket when
+// the stop arrives; on another Chromium build or under load it could be reported, so each stopped request may bring
+// that much on top without the test calling it a second download.
 const bytesLostPerStoppedRequest = 64 * 1024
 
 const dailyDate = '2027-03-09'
@@ -159,3 +161,17 @@ test('a server that ignores the range sends each music file whole once, never st
   ).toEqual(expect.arrayContaining(musicFiles.map((file) => [file, 200, musicFileBytes(file)])))
   expect(musicTransfers(transfers)).toHaveLength(musicFiles.length)
 })
+
+for (const [failure, blocked] of [
+  ['a route that does not load', '**/src/content/routes/paris.json*'],
+  ['a first scene that does not load', `**/scenes/${paris.stops[0].id}.webp`],
+] as const) {
+  test(`after ${failure} the hold ends and both music files download whole`, async ({ page }) => {
+    await page.route(blocked, (route) => route.abort())
+    const { transfers } = await recordTransfers(page)
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Play' }).click()
+    await expect(page.locator(failure.includes('route') ? '.route-error' : '.play:not(.route-error-screen)[data-state="error"]')).toBeVisible()
+    await expectEachMusicFileOnce(page, transfers)
+  })
+}

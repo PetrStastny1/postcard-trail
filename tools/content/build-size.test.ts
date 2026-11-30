@@ -15,6 +15,12 @@ const maxBuildBytes = 250_000_000
 const maxBuildFiles = 1500
 const maxFirstQuestionBytes = 8_000_000
 const maxStartBytes = 700_000
+// BRIEF §14: a stopped music request loses only the bytes in flight, on the lab connection (5 Mb/s, RTT 100 ms) a
+// window of about 62.5 kB and one 64 KiB read block of the browser. Each hold stops each of the two tracks at most
+// once, and music runs between holds only before the route starts, while settings opened during the route load stay
+// open and after each failure until "Try again"; the reserve covers the start, the settings and three tries again.
+const bytesLostPerStoppedMusicRequest = 130_000
+const maxStoppedMusicRequests = 2 * (1 + 1 + 3)
 
 const catalog = JSON.parse(readFileSync(path.join(repoRoot, 'src/content/catalog.json'), 'utf8')) as Catalog
 const readRoute = (cityId: string) =>
@@ -94,7 +100,8 @@ test('the build splits every route into its own chunk, stays within the portal l
   assert.ok(buildFiles <= maxBuildFiles, `the build has ${buildFiles} files`)
 
   // The worst route up to its first question: the title's start payload, the largest route chunk and the placeholder
-  // list (gzip), both music tracks (MP3 does not compress) and the two largest scenes, the first and the preloaded one.
+  // list (gzip), both music tracks (MP3 does not compress), the two largest scenes, the first and the preloaded one, and
+  // the bytes lost by stopped music requests.
   const largestRouteGzipBytes = Math.max(
     ...routeChunks.map((fileName) => gzipSync(readFileSync(path.join(outDir, fileName))).length),
   )
@@ -105,9 +112,11 @@ test('the build splits every route into its own chunk, stays within the portal l
     .sort((a, b) => b - a)
     .slice(0, 2)
     .reduce((total, bytes) => total + bytes, 0)
-  const firstQuestionBytes = maxStartBytes + largestRouteGzipBytes + placeholderListGzipBytes + musicBytes + twoLargestSceneBytes
+  const stoppedMusicBytes = maxStoppedMusicRequests * bytesLostPerStoppedMusicRequest
+  const firstQuestionBytes =
+    maxStartBytes + largestRouteGzipBytes + placeholderListGzipBytes + musicBytes + twoLargestSceneBytes + stoppedMusicBytes
   t.diagnostic(
-    `first question, worst case: start budget ${kilobytes(maxStartBytes)} + route ${kilobytes(largestRouteGzipBytes)} + placeholder list ${kilobytes(placeholderListGzipBytes)} + music ${kilobytes(musicBytes)} + two largest scenes ${kilobytes(twoLargestSceneBytes)} = ${kilobytes(firstQuestionBytes)} of ${kilobytes(maxFirstQuestionBytes)}`,
+    `first question, worst case: start budget ${kilobytes(maxStartBytes)} + route ${kilobytes(largestRouteGzipBytes)} + placeholder list ${kilobytes(placeholderListGzipBytes)} + music ${kilobytes(musicBytes)} + two largest scenes ${kilobytes(twoLargestSceneBytes)} + stopped music requests ${kilobytes(stoppedMusicBytes)} = ${kilobytes(firstQuestionBytes)} of ${kilobytes(maxFirstQuestionBytes)}`,
   )
   assert.ok(firstQuestionBytes < maxFirstQuestionBytes, `the first question needs ${firstQuestionBytes} bytes`)
 })
