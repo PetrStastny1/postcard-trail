@@ -65,40 +65,17 @@
   padding: var(--space-2) var(--space-3);
 }
 
-/* Locked until the first city: drawn as unavailable (dashed edge, soft name, no fill) in its own place in the grid. */
-.title-daily[data-locked] {
-  border-style: dashed;
-  border-color: var(--color-ink-soft);
-  background: transparent;
-  color: var(--color-ink-soft);
+/* Five tiles: Settings, the last one, takes the whole row in two columns. */
+.title-menu .secondary:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
-/*
- * The condition stands right under the locked daily tile: the note repeats the columns of the menu and the condition
- * takes the last one, which is the tile's column in two columns and the whole width in one.
- */
-.title-daily-note {
-  display: grid;
-  grid-template-columns: var(--title-menu-columns);
-  column-gap: var(--title-menu-gap);
-  margin-top: calc(var(--space-1) - var(--title-gap));
-}
-
-.title-daily-condition {
-  grid-column: -2 / -1;
-  margin: 0;
-  color: var(--color-ink-soft);
-  font-size: var(--text-small);
-  line-height: var(--leading-tight);
-  text-align: center;
-  text-wrap: balance;
-}
-
+/* Two pairs per row, each kept whole, so "streak 0 days" never ends up alone on a line, down to 320 px. */
 .title-progress {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
   justify-content: center;
-  gap: var(--space-1) var(--space-4);
+  gap: var(--space-1) var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -201,7 +178,7 @@
    * size leaves room for a wider system font (DejaVu Sans on Linux).
    */
   .title-progress {
-    column-gap: var(--space-3);
+    column-gap: var(--space-4);
     font-size: var(--text-small);
   }
 }
@@ -358,4 +335,8 @@
 
 :root[data-reduced-motion='true'] .title-scene * {
   animation: none;
+}
+
+.title-progress li {
+  white-space: nowrap;
 }

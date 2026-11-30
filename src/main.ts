@@ -20,6 +20,7 @@ const musicUrls: Record<MusicTrack, string> = {
 
 // A rejected start stays unhandled on purpose: the player sees the error state, the console and portals get the error.
 void startGame({
+  catalog,
   createAdapter: () => {
     const adapter = createPlatform()
     // Vite replaces import.meta.env.DEV with false in production builds, so the export is dropped there.

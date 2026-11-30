@@ -1009,3 +1009,97 @@ dialog.window.zoom-window[open] {
   grid-template-columns: minmax(0, 1fr);
   min-height: var(--hit-target);
 }
+
+/* What the answer is worth for the collection, never with the city's name. */
+.stake {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.stake[data-done='true'] {
+  color: var(--color-ink-soft);
+}
+
+[data-state='result'] .stake[data-done='true'] {
+  color: var(--color-ink);
+}
+
+/*
+ * The flight between two questions: 400 ms over the schematic Europe, in the place of the game under the bar. The map
+ * fits the area in both directions; --unit (set by the screen) is one screen pixel in the map's units.
+ */
+.flight {
+  position: relative;
+  grid-area: 2 / 1;
+  z-index: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-paper);
+}
+
+.play-main {
+  grid-area: 2 / 1;
+}
+
+.flight svg {
+  --unit: 1;
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  width: calc(100% - var(--space-8));
+  height: calc(100% - var(--space-8));
+  overflow: visible;
+}
+
+.flight .map-land {
+  fill: var(--color-paper-deep);
+  stroke: var(--color-ink-soft);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.flight-line {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.flight-city {
+  fill: var(--color-on-ink);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.flight-name {
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
+  stroke-width: calc(4px * var(--unit));
+  paint-order: stroke;
+  font-size: calc(var(--text-small) * var(--unit));
+  font-weight: var(--weight-bold);
+}
+
+.flight-dot {
+  fill: var(--color-accent);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.flight-unknown circle {
+  fill: var(--color-ink);
+}
+
+.flight-unknown text {
+  fill: var(--color-on-ink);
+  font-size: calc(var(--text-title) * var(--unit));
+  font-weight: var(--weight-bold);
+}

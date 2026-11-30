@@ -25,6 +25,8 @@ export const icons = {
   clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M10 2h4" /></svg>',
   video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2" /><path d="m16 10 6-4v12l-6-4" /></svg>',
   skip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 9 7-9 7zM19 5v14" /></svg>',
+  postcard: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>',
+  seal: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" /><path d="m8.5 13.9-1.5 7.1 5-3 5 3-1.5-7.1" /></svg>',
 } as const
 
 /** A decorative icon inside a labelled control or text. */

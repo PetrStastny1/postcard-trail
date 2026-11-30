@@ -1,4 +1,4 @@
-import type { Settings } from '../game/storage/schema.ts'
+import type { Settings } from '../game/storage/playerSaveSchema.ts'
 import type { GameSession } from './start.ts'
 
 export type SettingsChange = Partial<Omit<Settings, 'shownHintIds' | 'volume'>>

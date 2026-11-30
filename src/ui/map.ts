@@ -1,38 +1,22 @@
 import type { Catalog, CatalogCity, Locale } from '../content/types.ts'
-import { unlockedCityIds, type Progress, type Stars } from '../game/logic/progress.ts'
+import { cityCard, collectionPieces, knowledgeMap, type CityCard, type CityKnowledge } from '../game/logic/collection.ts'
+import type { PlayerProgress } from '../game/logic/playerProgress.ts'
 import { plural, t } from '../i18n/index.ts'
 import { element, icon } from './element.ts'
 import { clusterCities, fullMapView, landPaths, project, zoomView, type MapCluster, type MapView, type PlacedCity } from './europeMap.ts'
 import { markMoreContent } from './moreContent.ts'
-import { starRating } from './stars.ts'
 import { windowBar, windowScreen } from './windowBar.ts'
-
-export type CityState = 'locked' | 'unlocked' | 'completed'
 
 export interface MapCity {
   city: CatalogCity
-  state: CityState
-  stars: Stars
-  /** The city whose completion unlocks this one; `null` for the first city. */
-  previous: CatalogCity | null
-  /** The active run is a city run of this city. */
-  inProgress: boolean
+  knowledge: CityKnowledge
+  card: CityCard
 }
 
-/**
- * Every released city in catalog order with its state for the map, the list and the detail. `activeCityId` is the city
- * of the active city run, `null` without one.
- */
-export function mapCities(progress: Progress, catalog: Catalog, activeCityId: string | null): MapCity[] {
-  const unlocked = new Set(unlockedCityIds(progress, catalog))
-  const completed = new Set(progress.completedCityIds)
-  return catalog.cities.map((city, index) => ({
-    city,
-    state: completed.has(city.id) ? 'completed' : unlocked.has(city.id) ? 'unlocked' : 'locked',
-    stars: progress.bestStars[city.id] ?? 0,
-    previous: index === 0 ? null : catalog.cities[index - 1],
-    inProgress: city.id === activeCityId,
-  }))
+/** Every released city in catalog order with its questions answered right and its collection card. */
+export function mapCities(progress: PlayerProgress, catalog: Catalog): MapCity[] {
+  const knowledge = knowledgeMap(progress, catalog)
+  return catalog.cities.map((city, index) => ({ city, knowledge: knowledge[index], card: cityCard(progress, city) }))
 }
 
 export interface MapOptions {
@@ -46,15 +30,13 @@ export interface MapOptions {
 
 export const mapTitleId = 'map-title'
 
-/** The state word of a list row and a point; a run in progress is the main state, as in the detail. */
-function stateWord({ state, inProgress }: MapCity): string {
-  return t(inProgress ? 'city.inProgress' : `city.${state}`)
+/** Questions of the city ever answered right, "x/10 right". */
+function stateWord({ knowledge }: MapCity): string {
+  return t('map.correct', { correct: knowledge.correct, total: knowledge.total })
 }
 
-function stateLabel(entry: MapCity): string {
-  if (entry.state === 'completed') return `${stateWord(entry)}, ${t('stars.spoken', { stars: entry.stars })}`
-  return stateWord(entry)
-}
+/** A city with its postcard shows a check on the map and in the list. */
+const cityState = ({ card }: MapCity) => (card.pieces.postcard.earned ? 'completed' : 'unlocked')
 
 /**
  * The city map: the schematic Europe with a target per city or per group of close cities, and below it (beside it in
@@ -97,11 +79,11 @@ export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOp
     const single = cluster.cityIds.length === 1
     const entries = cluster.cityIds.map((cityId) => byId.get(cityId) as MapCity)
     const label = single
-      ? t('map.point', { city: entries[0].city.name[locale], state: stateLabel(entries[0]) })
+      ? t('map.point', { city: entries[0].city.name[locale], state: stateWord(entries[0]) })
       : plural('map.cluster', entries.length, { cities: entries.map(({ city }) => city.name[locale]).join(', ') })
     const focusId = `map-point-${cluster.cityIds[0]}`
     const dot = single
-      ? element('span', { class: 'map-dot', 'aria-hidden': 'true' }, ...(entries[0].state === 'completed' ? [icon('check')] : []))
+      ? element('span', { class: 'map-dot', 'aria-hidden': 'true' }, ...(cityState(entries[0]) === 'completed' ? [icon('check')] : []))
       : element('span', { class: 'map-dot', 'aria-hidden': 'true' }, String(entries.length))
     const button = element(
       'button',
@@ -109,7 +91,7 @@ export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOp
         class: single ? 'map-point' : 'map-point map-cluster',
         type: 'button',
         'aria-label': label,
-        'data-state': single ? entries[0].state : undefined,
+        'data-state': single ? cityState(entries[0]) : undefined,
         'data-city-ids': cluster.cityIds.join(' '),
         'data-focus-id': focusId,
       },
@@ -186,15 +168,13 @@ export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOp
     const focusId = `map-city-${entry.city.id}`
     const row = element(
       'button',
-      { class: 'city-row', type: 'button', 'data-state': entry.state, 'data-focus-id': focusId },
+      { class: 'city-row', type: 'button', 'data-state': cityState(entry), 'data-focus-id': focusId },
       element('span', { class: 'city-number', 'aria-hidden': 'true' }, String(index + 1)),
       element('span', { class: 'city-name' }, entry.city.name[locale]),
       element(
         'span',
         { class: 'city-state' },
-        ...(entry.state === 'locked' ? [icon('lock', { class: 'city-state-icon' })] : []),
         element('span', {}, stateWord(entry)),
-        ...(entry.state === 'completed' ? [starRating(entry.stars)] : []),
       ),
     )
     row.addEventListener('click', () => onOpenCity(entry.city.id, focusId))
@@ -221,11 +201,8 @@ export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOp
 }
 
 export interface CityDetailOptions {
-  /** With a run in progress here the detail offers "Continue" instead. */
   entry: MapCity
   locale: Locale
-  onPlay(): void
-  onContinue(): void
   onClose(): void
   onHome(): void
 }
@@ -233,34 +210,32 @@ export interface CityDetailOptions {
 export const cityDetailTitleId = 'city-detail-title'
 
 /**
- * The modal detail of a city: the postcard scene (a dashed place with a lock while locked), the main state and the
- * play action, or the unlock condition without any action while locked.
+ * The modal detail of a city: its postcard scene, the questions answered right and the postcard and stamps with their
+ * progress. Nothing is played from the map.
  */
-export function cityDetailWindow({ entry, locale, onPlay, onContinue, onClose, onHome }: CityDetailOptions): HTMLElement[] {
-  const { city, state, stars, previous, inProgress: hasActiveRunHere } = entry
+export function cityDetailWindow({ entry, locale, onClose, onHome }: CityDetailOptions): HTMLElement[] {
+  const { city, card } = entry
   const bar = windowBar({ titleId: cityDetailTitleId, title: city.name[locale], onClose, onHome })
-  let art: HTMLElement
-  let info: HTMLElement[]
-  if (state === 'locked' && previous) {
-    art = element('span', { class: 'city-detail-blank', 'aria-hidden': 'true' }, icon('lock', { class: 'city-detail-lock' }))
-    info = [element('p', { class: 'city-condition' }, t('city.condition', { city: previous.name[locale] }))]
-  } else {
-    const action = hasActiveRunHere ? 'continue' : state === 'completed' ? 'playAgain' : 'play'
-    const play = element('button', { class: 'primary city-play', type: 'button', autofocus: true, 'data-focus-id': 'city-play' }, t(`city.${action}`))
-    play.addEventListener('click', hasActiveRunHere ? onContinue : onPlay)
-    art = element('img', { class: 'postcard-art', src: `${import.meta.env.BASE_URL}${city.postcard.sceneAsset}`, alt: city.name[locale] })
-    // A run in progress is the main state; the best stars of an earlier completion stay beside it.
-    info = [
-      ...(hasActiveRunHere ? [element('p', { class: 'city-status' }, t('city.inProgress'))] : []),
-      ...(state === 'completed' ? [element('p', { class: 'city-best' }, element('span', {}, t('city.best')), starRating(stars, { withCount: true }))] : []),
-      ...(!hasActiveRunHere && state !== 'completed' ? [element('p', { class: 'city-status' }, t('city.notPlayed'))] : []),
-      play,
-    ]
-  }
+  const art = element('img', { class: 'postcard-art', src: `${import.meta.env.BASE_URL}${city.postcard.sceneAsset}`, alt: '' })
+  const pieces = collectionPieces.map((piece) => {
+    const progress = card.pieces[piece]
+    return element(
+      'li',
+      { 'data-earned': String(progress.earned) },
+      t(`piece.${piece}`),
+      ': ',
+      progress.earned ? t('piece.earned') : t('result.outOf', { count: progress.correct, total: 2 }),
+    )
+  })
   const body = element(
     'div',
     { class: 'window-body' },
-    element('div', { class: state === 'locked' ? 'city-detail is-locked' : 'city-detail' }, art, element('div', { class: 'city-detail-info' }, ...info)),
+    element(
+      'div',
+      { class: 'city-detail' },
+      art,
+      element('div', { class: 'city-detail-info' }, element('p', { class: 'city-status' }, stateWord(entry)), element('ul', { class: 'city-pieces' }, ...pieces)),
+    ),
   )
   markMoreContent(body)
   return [bar, body]

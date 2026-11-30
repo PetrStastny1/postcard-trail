@@ -1,34 +1,37 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import type { Catalog, Route } from '../content/types.ts'
+import type { Catalog, Route, Stop } from '../content/types.ts'
 import type { Feedback } from '../game/feedback/index.ts'
-import { dailyPlan, startDailyRun } from '../game/logic/daily.ts'
-import { restoreRun, startCityRun, type RunState } from '../game/logic/run.ts'
-import { GameStorage } from '../game/storage/gameStorage.ts'
-import { storageKeys } from '../game/storage/schema.ts'
+import { dailyChallenge, startDailyGame } from '../game/logic/dailyChallenge.ts'
+import { startLevelGame, type GameState } from '../game/logic/game.ts'
+import { dealLevelGame } from '../game/logic/levelRounds.ts'
+import { firstPlayerProgress } from '../game/logic/playerProgress.ts'
+import { restoreRun } from '../game/logic/run.ts'
+import { PlayerSave } from '../game/storage/playerSave.ts'
+import { playerSaveKeys } from '../game/storage/playerSaveSchema.ts'
 import type { AnalyticsEvent, KeyValueStore, PlatformAdapter, RewardedAdOutcome, RewardedAdRequest } from '../platform/types.ts'
-import { createRunController, type RunCompletion, type RunListener, type SkipSpotListener } from './runController.ts'
-import { completeFinishedRun } from './runs.ts'
+import { createGameController, type GameCompletion, type GameListener, type SkipSpotListener } from './gameController.ts'
+import { completeFinishedGame } from './games.ts'
 
 // The adapter, the feedback and the clock are the boundary of the app; the storage and the rules are the real ones.
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const catalog = readJson('../content/catalog.json') as Catalog
-const paris = readJson('../content/routes/paris.json') as Route
+const stops: Stop[] = catalog.cities.flatMap((city) => (readJson(`../content/routes/${city.id}.json`) as Route).stops)
 
 function memoryStore(): KeyValueStore & { values: Map<string, string> } {
   const values = new Map<string, string>()
   return { values, read: (key) => values.get(key) ?? null, write: (key, value) => void values.set(key, value) }
 }
 
-function harness(run: RunState, options: { store?: KeyValueStore; tabId?: string; start?: boolean } = {}) {
+function harness(run: GameState, options: { store?: KeyValueStore; tabId?: string; start?: boolean } = {}) {
   const calls: string[] = []
   const events: AnalyticsEvent[] = []
   const adRequests: RewardedAdRequest[] = []
   const store = options.store ?? memoryStore()
-  const storage = new GameStorage(store, options.tabId ?? 'tab-1')
-  if (options.start ?? true) storage.startRun(run)
+  const storage = new PlayerSave(store, options.tabId ?? 'tab-1', catalog)
+  if (options.start ?? true) storage.startGame(run)
   let clock = 1_000
   const adapter: PlatformAdapter = {
     name: 'local',
@@ -66,8 +69,8 @@ function harness(run: RunState, options: { store?: KeyValueStore; tabId?: string
     setPortalMuted: () => undefined,
   }
   const listened: string[] = []
-  const completions: RunCompletion[] = []
-  const listener: RunListener = {
+  const completions: GameCompletion[] = []
+  const listener: GameListener = {
     changed: () => listened.push('changed'),
     finished: (completion) => {
       listened.push('finished')
@@ -75,7 +78,7 @@ function harness(run: RunState, options: { store?: KeyValueStore; tabId?: string
     },
     ownerLost: () => listened.push('ownerLost'),
   }
-  const controller = createRunController({ run, storage, adapter, feedback, catalog, now: () => clock, listener })
+  const controller = createGameController({ game: run, storage, adapter, feedback, catalog, now: () => clock, listener })
   return {
     controller,
     storage,
@@ -90,20 +93,25 @@ function harness(run: RunState, options: { store?: KeyValueStore; tabId?: string
   }
 }
 
-const newParisRun = () => startCityRun({ route: paris, runId: 'run-1', untimed: false, random: () => 0 })
-const correctChoiceId = (run: RunState) => run.stops[run.stopIndex].correctChoiceId
-const wrongChoiceId = (run: RunState) => run.stops[run.stopIndex].choiceIds.find((choiceId) => choiceId !== correctChoiceId(run)) ?? ''
-const savedRun = (store: KeyValueStore): RunState => JSON.parse(store.read(storageKeys.activeRun) ?? 'null').data.run
+/** An Easy game of a new player dealt with a fixed random source, so every run of the test plays the same questions. */
+function newLevelGame(): GameState {
+  const progress = firstPlayerProgress(catalog)
+  const deal = dealLevelGame({ level: 'easy', round: progress.levelRounds.easy, catalog, lastPlayedCityId: null, random: () => 0 })
+  return startLevelGame({ deal, stops, gameId: 'game-1', startedAtMs: 1_000, progress, catalog, untimed: false, random: () => 0 })
+}
+const correctChoiceId = (run: GameState) => run.stops[run.stopIndex].correctChoiceId
+const wrongChoiceId = (run: GameState) => run.stops[run.stopIndex].choiceIds.find((choiceId) => choiceId !== correctChoiceId(run)) ?? ''
+const savedGame = (store: KeyValueStore): GameState => JSON.parse(store.read(playerSaveKeys.activeGame) ?? 'null').data.game
 
 test('the countdown starts at sceneReady and counts the time between actions, never the pause', () => {
-  const { controller, advance, store } = harness(newParisRun())
+  const { controller, advance, store } = harness(newLevelGame())
   advance(5_000)
   assert.equal(controller.remainingMs(), 25_000, 'loading does not count')
   controller.sceneReady()
   advance(3_200)
   assert.equal(controller.remainingMs(), 21_800)
   controller.tick()
-  assert.equal(savedRun(store).remainingMs, 21_800, 'a tick saves a checkpoint')
+  assert.equal(savedGame(store).remainingMs, 21_800, 'a tick saves a checkpoint')
   controller.pause()
   advance(60_000)
   assert.equal(controller.remainingMs(), 21_800)
@@ -111,29 +119,29 @@ test('the countdown starts at sceneReady and counts the time between actions, ne
   advance(1_000)
   assert.equal(controller.remainingMs(), 20_800)
   controller.useExtraTime()
-  assert.equal(controller.run.remainingMs, 30_800)
+  assert.equal(controller.game.remainingMs, 30_800)
 })
 
 test('a choice just before zero is accepted and the deadline itself is a timeout', () => {
-  const early = harness(newParisRun())
+  const early = harness(newLevelGame())
   early.controller.sceneReady()
   early.advance(24_999)
-  early.controller.choose(correctChoiceId(early.controller.run))
-  assert.equal(early.controller.run.results[0].outcome, 'correct')
+  early.controller.choose(correctChoiceId(early.controller.game))
+  assert.equal(early.controller.game.results[0].outcome, 'correct')
 
-  const late = harness(newParisRun())
+  const late = harness(newLevelGame())
   late.controller.sceneReady()
   late.advance(25_000)
   late.controller.tick()
-  assert.equal(late.controller.run.results[0].outcome, 'timeout')
+  assert.equal(late.controller.game.results[0].outcome, 'timeout')
 })
 
 test('gameplay signals follow the question the player opened, pauses, zoom, hiding and leaving', () => {
-  const { controller, takeCalls, advance } = harness(newParisRun())
+  const { controller, takeCalls, advance } = harness(newLevelGame())
   const signals = () => takeCalls().filter((call) => call.startsWith('gameplay'))
   controller.sceneReady()
   assert.deepEqual(signals(), ['gameplayStart'])
-  controller.choose(correctChoiceId(controller.run))
+  controller.choose(correctChoiceId(controller.game))
   assert.deepEqual(signals(), [], 'the result keeps playing')
   controller.next()
   controller.sceneReady()
@@ -150,20 +158,20 @@ test('gameplay signals follow the question the player opened, pauses, zoom, hidi
   assert.equal(controller.remainingMs(), 25_000, 'the zoom held the time')
   controller.pageHidden()
   assert.deepEqual(signals(), ['gameplayStop'])
-  assert.equal(controller.run.paused, true)
+  assert.equal(controller.game.paused, true)
   controller.resume()
   signals()
   controller.leave()
   assert.deepEqual(signals(), ['gameplayStop'])
 })
 
-test('a restored run waits paused without gameplayStart until Continue', () => {
-  const first = harness(newParisRun())
+test('a restored game waits paused without gameplayStart until Continue', () => {
+  const first = harness(newLevelGame())
   first.controller.sceneReady()
   first.advance(2_000)
   first.controller.leave()
-  // A reload is a new tab, which takes the run over by resuming it.
-  const restored = new GameStorage(first.store, 'tab-2').resumeRun()
+  // A reload is a new tab, which takes the game over by resuming it.
+  const restored = new PlayerSave(first.store, 'tab-2', catalog).resumeGame()
   assert.ok(restored)
   const { controller, takeCalls } = harness(restored, { store: first.store, tabId: 'tab-2', start: false })
   controller.sceneReady()
@@ -174,129 +182,142 @@ test('a restored run waits paused without gameplayStart until Continue', () => {
 })
 
 test('a choice plays the click and then the verdict cue; a timeout plays the wrong cue', () => {
-  const right = harness(newParisRun())
+  const right = harness(newLevelGame())
   right.controller.sceneReady()
   right.takeCalls()
-  right.controller.choose(correctChoiceId(right.controller.run))
+  right.controller.choose(correctChoiceId(right.controller.game))
   assert.deepEqual(right.takeCalls().filter((call) => call.startsWith('play')), ['play choice', 'play correct'])
 
-  const wrong = harness(newParisRun())
+  const wrong = harness(newLevelGame())
   wrong.controller.sceneReady()
   wrong.takeCalls()
-  wrong.controller.choose(wrongChoiceId(wrong.controller.run))
-  wrong.controller.choose(correctChoiceId(wrong.controller.run))
+  wrong.controller.choose(wrongChoiceId(wrong.controller.game))
+  wrong.controller.choose(correctChoiceId(wrong.controller.game))
   assert.deepEqual(wrong.takeCalls().filter((call) => call.startsWith('play')), ['play choice', 'play wrong'], 'a second choice does nothing')
 })
 
 test('a hidden choice cannot be chosen and lifelines are tracked once', () => {
-  const { controller, events } = harness(newParisRun())
+  const { controller, events } = harness(newLevelGame())
   controller.sceneReady()
   controller.useFiftyFifty()
   controller.useFiftyFifty()
   controller.useExtraTime()
-  const hidden = controller.run.hiddenChoiceIds[0]
+  const hidden = controller.game.hiddenChoiceIds[0]
   controller.choose(hidden)
-  assert.equal(controller.run.phase, 'question')
+  assert.equal(controller.game.phase, 'question')
   assert.deepEqual(
     events.filter((event) => event.name === 'lifeline_used'),
     [
-      { name: 'lifeline_used', lifeline: 'fiftyFifty', mode: 'city' },
-      { name: 'lifeline_used', lifeline: 'extraTime', mode: 'city' },
+      { name: 'lifeline_used', lifeline: 'fiftyFifty', mode: 'easy' },
+      { name: 'lifeline_used', lifeline: 'extraTime', mode: 'easy' },
     ],
   )
 })
 
-test('a whole Paris run tracks each question once, completes with the rewards and the postcard cue, and stops play', () => {
-  const { controller, events, storage, takeCalls, listened, completions } = harness(newParisRun())
-  for (let stop = 0; stop < 10; stop++) {
+test('a whole Easy game tracks each question once, the pieces when earned, completes with the unlock, and stops play', () => {
+  const { controller, events, storage, takeCalls, listened, completions } = harness(newLevelGame())
+  for (let question = 0; question < 10; question++) {
     controller.sceneReady()
-    controller.choose(wrongChoiceId(controller.run))
+    controller.choose(correctChoiceId(controller.game))
     controller.next()
   }
+  const game = controller.game
   assert.deepEqual(
-    events.filter((event) => event.name === 'question_resolved').map((event) => event.name === 'question_resolved' && [event.index, event.outcome, event.mode]),
-    Array.from({ length: 10 }, (_unused, index) => [index + 1, 'wrong', 'city']),
+    events.filter((event) => event.name === 'question_resolved'),
+    game.stops.map((question, index) => ({ name: 'question_resolved', cityId: question.cityId, index: index + 1, mode: 'easy', outcome: 'correct' })),
   )
   assert.deepEqual(events.slice(-2), [
-    { name: 'route_completed', cityId: 'paris', mode: 'city', correct: 0, stars: 0 },
-    { name: 'postcard_unlocked', cityId: 'paris' },
+    { name: 'game_completed', mode: 'easy', correct: 10, stars: 3 },
+    { name: 'level_unlocked', level: 'hard' },
   ])
+  // One right answer per city earns no postcard yet: a postcard needs two Easy questions of the city.
+  assert.equal(events.some((event) => event.name === 'postcard_unlocked'), false)
   const calls = takeCalls()
-  assert.deepEqual(calls.slice(-4), ['gameplayStop', 'track route_completed', 'track postcard_unlocked', 'play postcard'])
+  assert.deepEqual(calls.slice(-3), ['gameplayStop', 'track game_completed', 'track level_unlocked'])
   assert.deepEqual(listened.at(-1), 'finished')
-  assert.deepEqual(completions, [
-    {
-      mode: 'city',
-      run: controller.run,
-      summary: {
-        progress: { completedCityIds: ['paris'], bestStars: { paris: 0 }, postcardCityIds: ['paris'] },
-        stars: 0,
-        postcardEarned: true,
-        newlyUnlockedCityId: 'london',
-      },
-    },
-  ])
-  assert.equal(storage.loadActiveRun(), null)
-  assert.deepEqual(storage.loadProgress(), { completedCityIds: ['paris'], bestStars: { paris: 0 }, postcardCityIds: ['paris'] })
+  assert.equal(completions.length, 1)
+  assert.equal(completions[0].game, game)
+  assert.deepEqual(completions[0].summary.newlyUnlockedLevel, 'hard')
+  assert.equal(storage.loadActiveGame(), null)
+  assert.deepEqual(storage.loadProgress().unlockedLevels, ['easy', 'hard'])
   controller.next()
   assert.equal(events.length, 12, 'nothing after the finish')
 })
 
-test('a daily run completes with the daily events', () => {
-  const plan = dailyPlan(catalog, '2026-12-05')
-  assert.ok(plan)
-  const route = readJson(`../content/routes/${plan.cityId}.json`) as Route
-  const { controller, events, storage, calls, completions } = harness(startDailyRun({ route, plan, runId: 'daily-1', untimed: false }))
-  for (let stop = 0; stop < 3; stop++) {
+test('the second right answer of a city tracks its postcard once and plays the postcard cue', () => {
+  const store = memoryStore()
+  const first = harness(newLevelGame(), { store })
+  first.controller.sceneReady()
+  const city = first.controller.game.stops[0].cityId
+  first.controller.choose(correctChoiceId(first.controller.game))
+  first.controller.leave()
+  const progress = new PlayerSave(store, 'tab-1', catalog).loadProgress()
+  const deal = { level: 'easy' as const, questions: [{ questionId: catalog.cities.find((candidate) => candidate.id === city)?.questionIds.easy.find((id) => !progress.playedQuestionIds.includes(id)) ?? '', cityId: city, levelRoundNumber: 1 }, ...dealLevelGame({ level: 'easy', round: progress.levelRounds.easy, catalog, lastPlayedCityId: city, random: () => 0 }).questions.filter((question) => question.cityId !== city).slice(0, 9)] }
+  const second = harness(startLevelGame({ deal, stops, gameId: 'game-2', startedAtMs: 2_000, progress, catalog, untimed: false, random: () => 0 }), { store })
+  second.controller.sceneReady()
+  second.takeCalls()
+  second.controller.choose(correctChoiceId(second.controller.game))
+  assert.deepEqual(second.events.filter((event) => event.name === 'postcard_unlocked'), [{ name: 'postcard_unlocked', cityId: city }])
+  assert.deepEqual(second.takeCalls().filter((call) => call.startsWith('play')), ['play choice', 'play correct', 'play postcard'])
+})
+
+test('a daily game completes with the daily events', () => {
+  const challenge = dailyChallenge(catalog, '2026-12-05')
+  assert.ok(challenge)
+  const daily = startDailyGame({ challenge, stops, gameId: 'daily-1', startedAtMs: 1_000, progress: firstPlayerProgress(catalog), catalog, untimed: false })
+  const { controller, events, storage, calls, completions } = harness(daily)
+  for (let question = 0; question < 5; question++) {
     controller.sceneReady()
-    controller.choose(correctChoiceId(controller.run))
+    controller.choose(correctChoiceId(controller.game))
     controller.next()
   }
+  assert.deepEqual(
+    events.filter((event) => event.name === 'question_resolved').map((event) => event.name === 'question_resolved' && [event.index, event.mode]),
+    [1, 2, 3, 4, 5].map((index) => [index, 'daily']),
+  )
   assert.deepEqual(events.slice(-2), [
-    { name: 'route_completed', cityId: plan.cityId, mode: 'daily', correct: 3, stars: 0 },
-    { name: 'daily_completed', utcDate: '2026-12-05', correct: 3 },
+    { name: 'game_completed', mode: 'daily', correct: 5, stars: 0 },
+    { name: 'daily_completed', utcDate: '2026-12-05', correct: 5 },
   ])
-  assert.deepEqual(storage.loadDailyResults(), { '2026-12-05': { cityId: plan.cityId, correct: 3 } })
+  assert.deepEqual(storage.loadDailyScores(), { '2026-12-05': { correct: 5, questionCount: 5 } })
   assert.ok(calls.lastIndexOf('gameplayStop') > calls.lastIndexOf('gameplayStart'), 'the summary stops play')
-  assert.deepEqual(completions, [
-    { mode: 'daily', run: controller.run, utcDate: '2026-12-05', dailyResults: { '2026-12-05': { cityId: plan.cityId, correct: 3 } } },
-  ])
+  assert.equal(completions[0].summary.kind, 'daily')
 })
 
-test('leaving saves the run paused and tracks route_left once', () => {
-  const { controller, events, store } = harness(newParisRun())
+test('leaving saves the game paused and tracks game_left once', () => {
+  const { controller, events, store } = harness(newLevelGame())
   controller.sceneReady()
-  controller.choose(correctChoiceId(controller.run))
+  controller.choose(correctChoiceId(controller.game))
   controller.leave()
   controller.leave()
-  assert.deepEqual(events.filter((event) => event.name === 'route_left'), [{ name: 'route_left', cityId: 'paris', mode: 'city', index: 1, reason: 'paused' }])
-  assert.equal(savedRun(store).phase, 'feedback')
-  assert.equal(restoreRun(savedRun(store)).paused, true)
+  assert.deepEqual(events.filter((event) => event.name === 'game_left'), [{ name: 'game_left', mode: 'easy', index: 1, reason: 'paused' }])
+  assert.equal(savedGame(store).phase, 'feedback')
+  assert.equal(restoreRun(savedGame(store)).paused, true)
 })
 
-test('when another tab resumes the run, the next action writes nothing and reports the lost ownership', () => {
-  const first = harness(newParisRun())
+test('when another tab resumes the game, the next action writes nothing and reports the lost ownership', () => {
+  const first = harness(newLevelGame())
   first.controller.sceneReady()
   first.advance(1_000)
   first.controller.tick()
-  new GameStorage(first.store, 'tab-2').resumeRun()
-  const takenOver = first.store.read(storageKeys.activeRun)
+  new PlayerSave(first.store, 'tab-2', catalog).resumeGame()
+  const takenOver = first.store.read(playerSaveKeys.activeGame)
   first.advance(1_000)
   first.controller.tick()
   assert.deepEqual(first.listened.at(-1), 'ownerLost')
   assert.equal(first.controller.stopped, true)
-  first.controller.choose(correctChoiceId(first.controller.run))
+  first.controller.choose(correctChoiceId(first.controller.game))
   first.controller.leave()
-  assert.equal(first.store.read(storageKeys.activeRun), takenOver)
+  assert.equal(first.store.read(playerSaveKeys.activeGame), takenOver)
 })
 
-test('a choice in a tab that lost the run tracks and plays no verdict, and the time stops', () => {
-  const first = harness(newParisRun())
+test('a choice in a tab that lost the game tracks and plays no verdict, and the time stops', () => {
+  const first = harness(newLevelGame())
   first.controller.sceneReady()
   first.advance(2_000)
-  new GameStorage(first.store, 'tab-2').resumeRun()
+  new PlayerSave(first.store, 'tab-2', catalog).resumeGame()
   first.takeCalls()
-  first.controller.choose(correctChoiceId(first.controller.run))
+  first.controller.choose(correctChoiceId(first.controller.game))
   assert.equal(first.events.some((event) => event.name === 'question_resolved'), false)
   assert.deepEqual(first.takeCalls(), ['play choice', 'gameplayStop'])
   assert.equal(first.listened.at(-1), 'ownerLost')
@@ -306,7 +327,7 @@ test('a choice in a tab that lost the run tracks and plays no verdict, and the t
 })
 
 test('the ownership check from a storage event stops the tab', () => {
-  const { controller, listened, takeCalls } = harness(newParisRun())
+  const { controller, listened, takeCalls } = harness(newLevelGame())
   controller.sceneReady()
   takeCalls()
   controller.ownershipChecked(true)
@@ -316,61 +337,57 @@ test('the ownership check from a storage event stops the tab', () => {
   assert.deepEqual(takeCalls(), ['gameplayStop'])
 })
 
-test('a run saved in its summary phase is completed at start once', () => {
+test('a game saved in its summary phase by another tab is completed once', () => {
   const store = memoryStore()
-  let run = newParisRun()
-  const storage = new GameStorage(store, 'old-tab')
-  storage.startRun(run)
-  const { controller } = harness(run, { store, tabId: 'old-tab', start: false })
-  for (let stop = 0; stop < 9; stop++) {
+  const { controller, storage } = harness(newLevelGame(), { store, tabId: 'old-tab' })
+  for (let question = 0; question < 9; question++) {
     controller.sceneReady()
-    controller.choose(wrongChoiceId(controller.run))
+    controller.choose(correctChoiceId(controller.game))
     controller.next()
   }
   controller.sceneReady()
-  controller.choose(wrongChoiceId(controller.run))
-  run = { ...controller.run, phase: 'summary' }
-  storage.saveRunCheckpoint(run)
+  controller.choose(correctChoiceId(controller.game))
+  storage.saveGameCheckpoint({ ...controller.game, phase: 'summary' })
 
-  completeFinishedRun(new GameStorage(store, 'tab-a'), catalog)
-  completeFinishedRun(new GameStorage(store, 'tab-b'), catalog)
-  const reloaded = new GameStorage(store, 'tab-c')
-  assert.equal(reloaded.loadActiveRun(), null)
-  assert.deepEqual(reloaded.loadProgress(), { completedCityIds: ['paris'], bestStars: { paris: 0 }, postcardCityIds: ['paris'] })
+  assert.equal(completeFinishedGame(new PlayerSave(store, 'tab-a', catalog)), false, 'opening the save already completed it')
+  storage.saveGameCheckpoint({ ...controller.game, phase: 'summary' })
+  assert.equal(completeFinishedGame(new PlayerSave(store, 'old-tab', catalog)), false)
+  const reloaded = new PlayerSave(store, 'tab-c', catalog)
+  assert.equal(reloaded.loadActiveGame(), null)
+  assert.deepEqual(Object.values(reloaded.loadProgress().games), [{ level: 'easy', correct: 10 }])
 })
 
-test('rewards that fail to reach the store leave the run saved in its summary phase, and a reload completes it', () => {
+test('rewards that fail to reach the store leave the game saved in its summary phase, and a reload completes it', () => {
   const store = memoryStore()
   const failingStore: KeyValueStore = {
     read: store.read,
     write: (key, value) => {
-      if (key === storageKeys.progress) throw new Error('QuotaExceededError')
+      if (key === playerSaveKeys.games) throw new Error('QuotaExceededError')
       store.write(key, value)
     },
   }
-  const { controller, events, completions, storage } = harness(newParisRun(), { store: failingStore })
-  for (let stop = 0; stop < 10; stop++) {
+  const { controller, events, completions, storage } = harness(newLevelGame(), { store: failingStore })
+  for (let question = 0; question < 10; question++) {
     controller.sceneReady()
-    controller.choose(wrongChoiceId(controller.run))
+    controller.choose(wrongChoiceId(controller.game))
     controller.next()
   }
   assert.equal(completions.length, 1, 'the summary still shows')
   assert.equal(storage.takeUnavailableNotice(), true)
-  assert.equal(savedRun(store).phase, 'summary')
-  assert.equal(events.filter((event) => event.name === 'route_completed').length, 1)
+  assert.equal(savedGame(store).phase, 'summary')
+  assert.equal(events.filter((event) => event.name === 'game_completed').length, 1)
 
-  completeFinishedRun(new GameStorage(store, 'tab-after-reload'), catalog)
-  const reloaded = new GameStorage(store, 'tab-after-reload')
-  assert.equal(reloaded.loadActiveRun(), null)
-  assert.deepEqual(reloaded.loadProgress(), { completedCityIds: ['paris'], bestStars: { paris: 0 }, postcardCityIds: ['paris'] })
+  const reloaded = new PlayerSave(store, 'tab-after-reload', catalog)
+  assert.equal(reloaded.loadActiveGame(), null)
+  assert.deepEqual(Object.values(reloaded.loadProgress().games), [{ level: 'easy', correct: 0 }])
 })
 
-/** A Paris run paused in the question of the third stop after two correct answers, so the skip is on offer. */
+/** An Easy game paused in the question of the third question after two correct answers, so the skip is on offer. */
 function pausedAtThirdStop() {
-  const setup = harness(newParisRun())
+  const setup = harness(newLevelGame())
   for (let stop = 0; stop < 2; stop++) {
     setup.controller.sceneReady()
-    setup.controller.choose(correctChoiceId(setup.controller.run))
+    setup.controller.choose(correctChoiceId(setup.controller.game))
     setup.controller.next()
   }
   setup.controller.sceneReady()
@@ -388,7 +405,7 @@ const answer = (request: RewardedAdRequest, outcome: RewardedAdOutcome) => reque
 test('a completed spot skips the question with the streak kept, once, and sends no gameplay signal', () => {
   const { controller, adRequests, takeCalls, events, spot, listener, store } = pausedAtThirdStop()
   assert.equal(controller.requestSkip('attempt-1', listener), true)
-  assert.equal(savedRun(store).skipAttemptId, 'attempt-1')
+  assert.equal(savedGame(store).skipAttemptId, 'attempt-1')
   assert.deepEqual(takeCalls(), ['requestRewardedAd attempt-1'])
   assert.equal(controller.requestSkip('attempt-2', listener), false, 'one attempt at a time')
   const [request] = adRequests
@@ -399,12 +416,12 @@ test('a completed spot skips the question with the streak kept, once, and sends 
   assert.deepEqual(spot, ['started', 'finished completed'])
   assert.deepEqual(events, [
     { name: 'rewarded_ad_outcome', outcome: 'completed' },
-    { name: 'question_resolved', cityId: 'paris', index: 3, mode: 'city', outcome: 'skipped' },
-    { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'city' },
+    { name: 'question_resolved', cityId: controller.game.stops[2].cityId, index: 3, mode: 'easy', outcome: 'skipped' },
+    { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'easy' },
   ])
-  assert.equal(controller.run.phase, 'feedback')
-  assert.equal(controller.run.streak, 2)
-  assert.equal(controller.run.correct, 2)
+  assert.equal(controller.game.phase, 'feedback')
+  assert.equal(controller.game.streak, 2)
+  assert.equal(controller.game.correct, 2)
   assert.equal(controller.requestSkip('attempt-3', listener), false, 'the lifeline is used')
 })
 
@@ -418,8 +435,8 @@ for (const outcome of ['cancelled', 'unavailable'] as const) {
     assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', outcome }])
     assert.ok(takeCalls().includes('restoreAfterAd'))
     assert.deepEqual(spot.at(-1), `finished ${outcome}`)
-    assert.equal(controller.run.paused, true)
-    assert.equal(controller.run.skipAttemptId, null)
+    assert.equal(controller.game.paused, true)
+    assert.equal(controller.game.skipAttemptId, null)
     advance(30_000)
     assert.equal(controller.remainingMs(), 21_000)
     controller.resume()
@@ -438,7 +455,7 @@ test('a late completed after a cancelled spot skips nothing and is not reported 
   answer(adRequests[0], 'cancelled')
   controller.resume()
   answer(adRequests[0], 'completed')
-  assert.equal(controller.run.phase, 'question')
+  assert.equal(controller.game.phase, 'question')
   assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', outcome: 'cancelled' }])
 })
 
@@ -446,7 +463,7 @@ test('a result with a foreign attempt ID changes nothing', () => {
   const { controller, adRequests, events, spot, listener } = pausedAtThirdStop()
   controller.requestSkip('attempt-1', listener)
   adRequests[0].onResult({ attemptId: 'other', outcome: 'completed' })
-  assert.equal(controller.run.skipAttemptId, 'attempt-1')
+  assert.equal(controller.game.skipAttemptId, 'attempt-1')
   assert.deepEqual(events, [])
   assert.deepEqual(spot, [])
 })
@@ -461,9 +478,9 @@ test('a hung spot given up restores the sound, runs the question from its time a
   assert.deepEqual(takeCalls(), ['restoreAfterAd', 'gameplayStart'])
   assert.equal(controller.remainingMs(), 21_000)
   answer(adRequests[0], 'completed')
-  assert.equal(controller.run.phase, 'question')
+  assert.equal(controller.game.phase, 'question')
   assert.deepEqual(events, [])
-  assert.equal(controller.run.usedLifelines.includes('skipVideo'), false)
+  assert.equal(controller.game.usedLifelines.includes('skipVideo'), false)
   assert.deepEqual(takeCalls(), ['gameplayStart'], 'the adapter dropped the first start while the portal had no result')
   answer(adRequests[0], 'completed')
   assert.deepEqual(takeCalls(), [], 'a repeated late result sends nothing')
@@ -487,11 +504,11 @@ test('hiding the page during a spot sends no gameplay signal', () => {
   takeCalls()
   controller.pageHidden()
   assert.deepEqual(takeCalls(), [])
-  assert.equal(controller.run.skipAttemptId, 'attempt-1')
+  assert.equal(controller.game.skipAttemptId, 'attempt-1')
 })
 
 test('the skip is not offered before the third stop or outside the pause', () => {
-  const early = harness(newParisRun())
+  const early = harness(newLevelGame())
   early.controller.sceneReady()
   early.controller.pause()
   assert.equal(early.controller.requestSkip('attempt-1', { started() {}, finished() {} }), false)
@@ -501,12 +518,12 @@ test('the skip is not offered before the third stop or outside the pause', () =>
   assert.equal(early.adRequests.length + adRequests.length, 0)
 })
 
-test('a tab that loses the run during a spot restores the sound and ignores the result', () => {
+test('a tab that loses the game during a spot restores the sound and ignores the result', () => {
   const { controller, adRequests, takeCalls, events, store, listener, spot } = pausedAtThirdStop()
   controller.requestSkip('attempt-1', listener)
   adRequests[0].onStart()
   takeCalls()
-  new GameStorage(store, 'tab-2').resumeRun()
+  new PlayerSave(store, 'tab-2', catalog).resumeGame()
   controller.ownershipChecked(false)
   assert.deepEqual(takeCalls(), ['restoreAfterAd', 'gameplayStop'])
   answer(adRequests[0], 'completed')

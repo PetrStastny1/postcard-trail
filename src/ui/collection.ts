@@ -66,8 +66,17 @@ export function collectionScreen({ catalog, postcardCityIds, locale, onOpenCard,
 
 export const postcardTitleId = 'postcard-title'
 
-/** The card detail: the illustration, the city and the sentence of the stop the illustration comes from. */
-export function postcardWindow({ city, locale, onClose, onHome }: { city: CatalogCity; locale: Locale; onClose(): void; onHome(): void }): HTMLElement[] {
+export interface PostcardOptions {
+  city: CatalogCity
+  /** The stop of the postcard was played, so its sentence gives nothing away. */
+  sentenceRevealed: boolean
+  locale: Locale
+  onClose(): void
+  onHome(): void
+}
+
+/** The card detail: the illustration, the city and the sentence of the stop the illustration comes from once played. */
+export function postcardWindow({ city, sentenceRevealed, locale, onClose, onHome }: PostcardOptions): HTMLElement[] {
   const body = element(
     'div',
     { class: 'window-body' },
@@ -75,7 +84,7 @@ export function postcardWindow({ city, locale, onClose, onHome }: { city: Catalo
       'figure',
       { class: 'postcard-detail' },
       element('img', { class: 'postcard-art', src: postcardSrc(city), alt: city.name[locale] }),
-      element('figcaption', { class: 'postcard-sentence' }, city.postcard.sentence[locale]),
+      element('figcaption', { class: 'postcard-sentence' }, sentenceRevealed ? city.postcard.sentence[locale] : t('collection.waiting')),
     ),
   )
   markMoreContent(body)

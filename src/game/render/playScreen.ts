@@ -1,8 +1,11 @@
-import type { Locale, Route, Stop } from '../../content/types.ts'
-import { t } from '../../i18n/index.ts'
+import type { Locale, Stop } from '../../content/types.ts'
+import { t, type MessageKey } from '../../i18n/index.ts'
 import { element, icon, iconButton, icons } from '../../ui/element.ts'
+import { fullMapView, landPaths, type MapPoint } from '../../ui/europeMap.ts'
 import { markMoreContent } from '../../ui/moreContent.ts'
-import { currentStop, type RunState } from '../logic/run.ts'
+import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
+import type { GameQuestion, GameState } from '../logic/game.ts'
+import { currentStop } from '../logic/run.ts'
 
 export type SceneStatus = 'loading' | 'ready' | 'error'
 
@@ -14,12 +17,24 @@ export interface PlayScene {
   placeholder: boolean
 }
 
+/** What the current answer is worth for the collection; never the city's name. */
+export interface PlayStake {
+  piece: CollectionPiece
+  /** `null` for a flag question, where even the count could hint at the city. */
+  progress: PieceProgress | null
+  /** This answer earned the piece. */
+  earnedNow: boolean
+}
+
 export interface PlayView {
   locale: Locale
-  route: Route
-  run: RunState
-  /** The route stop of the run's current stop. */
+  game: GameState
+  question: GameQuestion
+  /** The route stop of the current question. */
   stop: Stop
+  /** The city of the current question; shown only when the question may name it or once its result is shown. */
+  cityName: string
+  stake: PlayStake
   scene: PlayScene
   remainingMs: number
   /** The one-time "Removes two choices" label next to 50:50 (brief §6). */
@@ -40,9 +55,54 @@ export interface PlayHandlers {
   onNext(): void
 }
 
+/** One end of the flight between two questions: a city, or `null` for a flag question's hidden city. */
+export interface FlightCity {
+  name: string
+  point: MapPoint
+}
+
 export interface PlayScreen {
   element: HTMLElement
   show(view: PlayView): void
+  /** The dot flies from the last city to the next one over the schematic Europe; resolves when it has landed. */
+  fly(from: FlightCity, to: FlightCity | null): Promise<void>
+}
+
+const flightMs = 400
+
+/** Stake lines by piece: its name with the count, collected, newly earned, and the name alone for a flag question. */
+const stakeKeys = {
+  postcard: { count: 'stake.postcard', owned: 'stake.postcardOwned', earned: 'stake.postcardEarned', hidden: 'stake.postcardHidden' },
+  silver: { count: 'stake.silver', owned: 'stake.silverOwned', earned: 'stake.silverEarned', hidden: 'stake.silverHidden' },
+  gold: { count: 'stake.gold', owned: 'stake.goldOwned', earned: 'stake.goldEarned', hidden: 'stake.goldHidden' },
+} as const satisfies Record<CollectionPiece, Record<string, MessageKey>>
+
+function stakeText({ piece, progress, earnedNow }: PlayStake): string {
+  const keys = stakeKeys[piece]
+  if (progress === null) return t(keys.hidden)
+  if (earnedNow) return t(keys.earned)
+  if (progress.earned) return t(keys.owned)
+  return t(keys.count, { count: progress.correct })
+}
+
+/**
+ * The same cut of Europe for every flight, the one around all released cities with a margin in the outline's aspect
+ * ratio, so the cut never hints where a flag question's city lies.
+ */
+export function flightView(cityPoints: MapPoint[]): { x: number; y: number; width: number; height: number } {
+  const margin = 16
+  const xs = cityPoints.map((point) => point.x)
+  const ys = cityPoints.map((point) => point.y)
+  const aspect = fullMapView.width / fullMapView.height
+  const height = Math.max((Math.max(...xs) - Math.min(...xs) + 2 * margin) / aspect, Math.max(...ys) - Math.min(...ys) + 2 * margin)
+  const width = height * aspect
+  const clamp = (value: number, size: number, limit: number) => Math.min(Math.max(value, 0), limit - size)
+  return {
+    x: clamp((Math.max(...xs) + Math.min(...xs)) / 2 - width / 2, width, fullMapView.width),
+    y: clamp((Math.max(...ys) + Math.min(...ys)) / 2 - height / 2, height, fullMapView.height),
+    width,
+    height,
+  }
 }
 
 type PlayState = 'loading' | 'error' | 'question' | 'result'
@@ -52,7 +112,7 @@ type PlayState = 'loading' | 'error' | 'question' | 'result'
  * The skeleton stays for the whole run; a new stop or language rebuilds the parts with text, and every other
  * change only updates states in place, so a press on a choice is never lost to a re-render.
  */
-export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
+export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number; y: number; width: number; height: number }): PlayScreen {
   const leave = iconButton('close', '', { 'data-focus-id': 'play-leave' })
   leave.addEventListener('click', handlers.onLeave)
   const pause = iconButton('pause', '', { class: 'icon-button pause-button', 'data-focus-id': 'play-pause' })
@@ -92,6 +152,10 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
 
   // Focused when a new stop is drawn, so keyboard and screen reader users start at the new question.
   const question = element('h1', { id: 'question', class: 'question', tabindex: '-1' })
+  const stakeIcon = element('span', { class: 'stamp', 'aria-hidden': 'true' })
+  const stakeLabel = element('span', { class: 'visually-hidden' })
+  const stakeValue = element('span')
+  const stake = element('p', { class: 'stake' }, stakeIcon, element('span', {}, stakeLabel, stakeValue))
   const choices = element('ol', { class: 'choices' })
   const timerValue = element('span', { class: 'timer-value' })
   const timerFill = element('span', { class: 'timer-fill' })
@@ -111,10 +175,11 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
   const lifelines = element('div', { class: 'lifelines', role: 'group' }, fiftyFiftyHint, fiftyFifty, extraTime)
   const result = element('div', { class: 'result', role: 'status' })
   const actionRow = element('div', { class: 'action-row' }, timer, lifelines, result)
-  const panel = element('section', { class: 'panel' }, question, choices, actionRow)
+  const panel = element('section', { class: 'panel' }, question, stake, choices, actionRow)
 
   const main = element('main', { class: 'play-main', 'aria-labelledby': 'question' }, trailRow, scene, panel)
   const root = element('div', { class: 'play', 'data-state': 'loading' }, bar, main)
+  const svgNamespace = 'http://www.w3.org/2000/svg'
 
   let builtKey = ''
   let choiceButtons: { choiceId: string; button: HTMLButtonElement; mark: HTMLElement }[] = []
@@ -143,7 +208,7 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
   }
 
   function build(view: PlayView): void {
-    const { run, locale, route, stop } = view
+    const { game: run, locale, stop } = view
     // The previous stop's Next goes away with its result, so focus would otherwise fall back to the page.
     const focusWasOnScreen = document.activeElement === document.body || root.contains(document.activeElement)
     const stopNumber = run.stopIndex + 1
@@ -151,22 +216,21 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
     leave.setAttribute('aria-label', t('play.leave'))
     pause.setAttribute('aria-label', t('play.pause'))
     skipHint.textContent = t('play.skipHint')
-    title.textContent = t('play.position', { city: route.name[locale], stop: stopNumber, total })
-
     trail.setAttribute('aria-label', t('play.trail', { stop: stopNumber, total }))
     trail.replaceChildren(
       ...run.stops.map((_stop, index) =>
         element('li', { class: index < run.stopIndex ? 'done' : index === run.stopIndex ? 'current' : undefined, 'aria-current': index === run.stopIndex ? 'step' : undefined }),
       ),
     )
-    // Brief §6: the third stop shows how the marker moves along the route.
+    // Brief §6: the third question shows how the marker moves along the dots.
     trail.toggleAttribute('data-advance', run.stopIndex === 2)
-    difficulty.textContent = t(`play.difficulty.${stop.difficulty}`)
+    difficulty.textContent = t(`play.difficulty.${view.question.level}`)
     streakWord.textContent = t('play.streak')
 
     scene.setAttribute('aria-label', t('play.scene'))
     loadingText.textContent = t('play.sceneLoading')
     errorText.textContent = t('play.sceneError', { stop: stopNumber })
+    stakeLabel.textContent = t('stake.label')
     retry.textContent = t('play.retry')
     errorHome.textContent = t('window.home')
     zoom.setAttribute('aria-label', t('play.zoom'))
@@ -207,7 +271,7 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
   }
 
   function showResult(view: PlayView): void {
-    const { run, locale, stop } = view
+    const { game: run, locale, stop } = view
     const stopResult = run.results[run.stopIndex]
     const verdict = {
       correct: { icon: 'check', key: 'play.verdict.correct' },
@@ -228,7 +292,7 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
   }
 
   function markChoices(view: PlayView, state: PlayState): void {
-    const { run } = view
+    const { game: run } = view
     const runStop = currentStop(run)
     const stopResult = state === 'result' ? run.results[run.stopIndex] : undefined
     choiceButtons.forEach(({ choiceId, button, mark }, index) => {
@@ -257,8 +321,8 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
   }
 
   function show(view: PlayView): void {
-    const { run, stop, scene: sceneState } = view
-    const key = `${run.runId}:${run.round}:${view.locale}:${sceneState.placeholder}`
+    const { game: run, stop, scene: sceneState } = view
+    const key = `${run.gameId}:${run.round}:${view.locale}:${sceneState.placeholder}`
     const rebuilt = key !== builtKey
     if (rebuilt) {
       build(view)
@@ -270,6 +334,16 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
     const enteringResult = state === 'result' && (root.dataset.state !== 'result' || rebuilt)
     root.dataset.state = state
     root.dataset.untimed = String(run.untimed)
+    // A flag question names neither its city nor its count before the result (K9).
+    const cityShown = !view.question.hidesCityBeforeAnswer || state === 'result'
+    title.textContent = cityShown
+      ? t('play.position', { city: view.cityName, stop: run.stopIndex + 1, total: run.stops.length })
+      : t('play.positionHidden', { stop: run.stopIndex + 1, total: run.stops.length })
+    stakeIcon.dataset.piece = view.stake.piece
+    stakeIcon.dataset.earned = String(view.stake.progress?.earned ?? false)
+    stake.dataset.done = String(view.stake.progress?.earned ?? false)
+    stakeIcon.innerHTML = view.stake.piece === 'postcard' ? icons.postcard : icons.seal
+    stakeValue.textContent = stakeText(view.stake)
     if (state !== 'result') delete root.dataset.verdict
 
     if (!sceneState.image) {
@@ -327,7 +401,82 @@ export function createPlayScreen(handlers: PlayHandlers): PlayScreen {
     markActionRow()
   }
 
-  return { element: root, show }
+  function fly(from: FlightCity, to: FlightCity | null): Promise<void> {
+    const svg = document.createElementNS(svgNamespace, 'svg')
+    svg.setAttribute('viewBox', `${flightCut.x} ${flightCut.y} ${flightCut.width} ${flightCut.height}`)
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet')
+    const shape = (tag: string, attributes: Record<string, string | number>) => {
+      const node = document.createElementNS(svgNamespace, tag)
+      for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value))
+      svg.append(node)
+      return node
+    }
+    for (const path of landPaths) shape('path', { class: 'map-land', d: path })
+    // A flag question's city has no place yet: the flight ends at a question mark in the middle of the cut.
+    const target = to?.point ?? { x: flightCut.x + flightCut.width / 2, y: flightCut.y + flightCut.height / 2 }
+    shape('path', { class: 'flight-line', d: `M${from.point.x} ${from.point.y}L${target.x} ${target.y}` })
+    const marks: { node: SVGElement; radius?: number; point?: MapPoint; dy?: number }[] = []
+    marks.push({ node: shape('circle', { class: 'flight-city', cx: from.point.x, cy: from.point.y }), radius: 6 })
+    const name = (city: FlightCity, dy: number) => {
+      const text = shape('text', { class: 'flight-name', x: city.point.x, 'text-anchor': 'middle' })
+      text.textContent = city.name
+      marks.push({ node: text, point: city.point, dy })
+    }
+    name(from, 24)
+    if (to) {
+      marks.push({ node: shape('circle', { class: 'flight-city', cx: to.point.x, cy: to.point.y }), radius: 6 })
+      name(to, -12)
+    }
+    const dot = shape('circle', { class: 'flight-dot', cx: from.point.x, cy: from.point.y })
+    marks.push({ node: dot, radius: 9 })
+    if (!to) {
+      const unknown = document.createElementNS(svgNamespace, 'g')
+      unknown.setAttribute('class', 'flight-unknown')
+      const circle = document.createElementNS(svgNamespace, 'circle')
+      circle.setAttribute('cx', String(target.x))
+      circle.setAttribute('cy', String(target.y))
+      const mark = document.createElementNS(svgNamespace, 'text')
+      mark.setAttribute('x', String(target.x))
+      mark.setAttribute('text-anchor', 'middle')
+      mark.textContent = '?'
+      unknown.append(circle, mark)
+      svg.append(unknown)
+      marks.push({ node: circle, radius: 16 }, { node: mark, point: target, dy: 8 })
+    }
+    const layer = element('div', { class: 'flight', 'aria-hidden': 'true' }, svg)
+    root.append(layer)
+    main.inert = true
+    // Marks and names keep their screen size: one screen pixel in the cut's units, once the layer has its size.
+    const unit = 1 / Math.min(svg.clientWidth / flightCut.width, svg.clientHeight / flightCut.height)
+    svg.style.setProperty('--unit', String(unit))
+    for (const { node, radius, point, dy } of marks) {
+      if (radius !== undefined) node.setAttribute('r', String(radius * unit))
+      if (point && dy !== undefined) node.setAttribute('y', String(point.y + dy * unit))
+    }
+    // A name centred on a city at the edge of the cut moves inward to stay whole.
+    const area = svg.getBoundingClientRect()
+    for (const text of svg.querySelectorAll<SVGTextElement>('.flight-name')) {
+      const label = text.getBoundingClientRect()
+      const shift = Math.max(0, area.left - label.left) - Math.max(0, label.right - area.right)
+      text.setAttribute('x', String(Number(text.getAttribute('x')) + shift * unit))
+    }
+    return new Promise((landed) => {
+      const start = performance.now()
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - start) / flightMs)
+        const eased = 1 - (1 - progress) ** 3
+        dot.setAttribute('cx', String(from.point.x + (target.x - from.point.x) * eased))
+        dot.setAttribute('cy', String(from.point.y + (target.y - from.point.y) * eased))
+        if (progress < 1) return void requestAnimationFrame(step)
+        layer.remove()
+        main.inert = false
+        landed()
+      }
+      requestAnimationFrame(step)
+    })
+  }
+
+  return { element: root, show, fly }
 }
 
 /** Shown when the route itself could not load, before any stop exists. */

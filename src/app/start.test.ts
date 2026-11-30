@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Feedback, FeedbackSettings } from '../game/feedback/index.ts'
-import { createRun } from '../game/logic/run.ts'
-import { ownsActiveRun, storageKeys } from '../game/storage/schema.ts'
+import { readFileSync } from 'node:fs'
+import type { Catalog, Route, Stop } from '../content/types.ts'
+import { startLevelGame } from '../game/logic/game.ts'
+import { dealLevelGame } from '../game/logic/levelRounds.ts'
+import { firstPlayerProgress } from '../game/logic/playerProgress.ts'
+import { ownsActiveGame, playerSaveKeys as storageKeys } from '../game/storage/playerSaveSchema.ts'
 import { createCrazyGamesAdapter, type CrazyGamesSdk } from '../platform/crazygames.ts'
 import { createPokiAdapter, type PokiSdk } from '../platform/poki.ts'
 import type { KeyValueStore, PlatformAdapter } from '../platform/types.ts'
@@ -78,8 +82,12 @@ function fakeFeedback(calls: string[]) {
 
 const savedSettings = (fields: Record<string, unknown>) => JSON.stringify({ version: 1, data: fields })
 
+const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
+const catalog = readJson('../content/catalog.json') as Catalog
+
 function startOptions(calls: string[], adapter: PlatformAdapter, overrides: Partial<StartOptions> = {}): StartOptions {
   return {
+    catalog,
     createAdapter: () => adapter,
     createTabId: () => 'tab-1',
     createFeedback: fakeFeedback(calls).create,
@@ -159,12 +167,13 @@ test('the storage writes through the adapter store as the given tab', async () =
   const calls: string[] = []
   const store = memoryStore()
   const session = await startGame(startOptions(calls, fakeAdapter(calls, store).adapter, { createTabId: () => 'tab-7' }))
-  const stop = { stopId: 'PAR01', routeStopNumber: 1, timeLimitMs: 25_000, choiceIds: ['a', 'b', 'c', 'd'], correctChoiceId: 'a' }
-  const stops = Array.from({ length: 10 }, (_unused, index) => ({ ...stop, stopId: `PAR0${index}`, routeStopNumber: index + 1 }))
-  session.storage.startRun(createRun({ runId: 'run-1', mode: 'city', cityId: 'paris', untimed: false, stops }))
-  const storedRun = store.values.get(storageKeys.activeRun) ?? null
-  assert.ok(ownsActiveRun(storedRun, 'tab-7'))
-  assert.ok(!ownsActiveRun(storedRun, 'tab-1'))
+  const progress = firstPlayerProgress(catalog)
+  const deal = dealLevelGame({ level: 'easy', round: progress.levelRounds.easy, catalog, lastPlayedCityId: null, random: () => 0 })
+  const stops: Stop[] = deal.questions.flatMap(({ cityId }) => (readJson(`../content/routes/${cityId}.json`) as Route).stops)
+  session.storage.startGame(startLevelGame({ deal, stops, gameId: 'game-1', startedAtMs: 1, progress, catalog, untimed: false, random: () => 0 }))
+  const storedGame = store.values.get(storageKeys.activeGame) ?? null
+  assert.ok(ownsActiveGame(storedGame, 'tab-7'))
+  assert.ok(!ownsActiveGame(storedGame, 'tab-1'))
 })
 
 test('a settings change is saved at once and only changed sound, music or vibration reach the feedback', async () => {
