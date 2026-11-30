@@ -333,12 +333,13 @@
     for (const mark of svg.querySelectorAll('[data-r]')) mark.setAttribute('r', String(Number(mark.dataset.r) * unit))
     for (const text of svg.querySelectorAll('[data-dy]')) text.setAttribute('y', String(Number(text.dataset.y) + Number(text.dataset.dy) * unit))
     // A name centred on a city at the edge of the cut (Reykjavík, Helsinky) moves inward to stay whole with its halo.
+    // The rectangles are on screen, smaller than the layout by the frame's scale (fitDevice).
     const area = svg.getBoundingClientRect()
     for (const text of svg.querySelectorAll('.flight-name')) {
       text.setAttribute('x', text.dataset.x)
       const label = text.getBoundingClientRect()
       const shift = Math.max(0, area.left - label.left) - Math.max(0, label.right - area.right)
-      text.setAttribute('x', String(Number(text.dataset.x) + shift * unit))
+      text.setAttribute('x', String(Number(text.dataset.x) + (shift / frameScale) * unit))
     }
   }
 

@@ -102,11 +102,75 @@ function barProblems() {
   return problems
 }
 
+/**
+ * Review round 6: a window that leaves some of the screen under it in view dims that screen, like the game's dialog
+ * backdrop (src/styles/app.css), and a window over another window does not dim it a second time.
+ */
+function scrimProblems() {
+  const problems = []
+  const sample = document.createElement('div')
+  sample.style.background = 'var(--color-scrim)'
+  document.getElementById('game').append(sample)
+  const scrim = getComputedStyle(sample).backgroundColor
+  sample.remove()
+  for (const [index, layer] of document.querySelectorAll('#game .sheet-layer').entries()) {
+    if (layer.classList.contains('is-zoom')) continue
+    const background = getComputedStyle(layer).backgroundColor
+    if (index > 0) {
+      if (background !== 'rgba(0, 0, 0, 0)') problems.push(`window ${index + 1} dims the window under it again (${background})`)
+      continue
+    }
+    const frame = layer.getBoundingClientRect()
+    const sheet = layer.querySelector('.sheet').getBoundingClientRect()
+    const strips = [
+      { width: sheet.left - frame.left, x: (frame.left + sheet.left) / 2, y: frame.top + frame.height / 2 },
+      { width: frame.right - sheet.right, x: (sheet.right + frame.right) / 2, y: frame.top + frame.height / 2 },
+      { width: sheet.top - frame.top, x: frame.left + frame.width / 2, y: (frame.top + sheet.top) / 2 },
+      { width: frame.bottom - sheet.bottom, x: frame.left + frame.width / 2, y: (sheet.bottom + frame.bottom) / 2 },
+    ].filter((strip) => strip.width > 1)
+    if (!strips.length) continue
+    if (background !== scrim) problems.push(`the screen beside the window is not dimmed (${background})`)
+    for (const strip of strips) if (!document.elementFromPoint(strip.x, strip.y)?.matches('.sheet-layer')) problems.push(`the dimmed layer is not on top at ${Math.round(strip.x)}, ${Math.round(strip.y)}`)
+  }
+  return problems
+}
+
+/**
+ * Review round 6: no text of the open window runs into another text: every line of a text node, measured as the
+ * browser draws it, apart from the lines of every other text node.
+ */
+function textOverlapProblems() {
+  const problems = []
+  const lines = []
+  for (const body of document.querySelectorAll('#game .sheet-layer:not([inert]) .window-body')) {
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      const text = walker.currentNode
+      if (!text.textContent.trim() || text.parentElement.closest('.visually-hidden')) continue
+      if (getComputedStyle(text.parentElement).visibility === 'hidden') continue
+      const range = document.createRange()
+      range.selectNodeContents(text)
+      for (const rect of range.getClientRects()) if (rect.width > 0 && rect.height > 0) lines.push({ text, rect })
+    }
+  }
+  for (const [index, first] of lines.entries()) {
+    for (const second of lines.slice(index + 1)) {
+      if (first.text === second.text) continue
+      const across = Math.min(first.rect.right, second.rect.right) - Math.max(first.rect.left, second.rect.left)
+      const down = Math.min(first.rect.bottom, second.rect.bottom) - Math.max(first.rect.top, second.rect.top)
+      if (across > 1 && down > 1) problems.push(`"${first.text.textContent.trim()}" runs into "${second.text.textContent.trim()}" (${Math.round(across)} × ${Math.round(down)} px)`)
+    }
+  }
+  return [...new Set(problems)]
+}
+
 async function layoutProblems(page) {
   return page.evaluate(() => {
     const problems = []
     if (document.documentElement.scrollWidth > window.innerWidth + 1) problems.push(`page scrolls sideways (${document.documentElement.scrollWidth} > ${window.innerWidth})`)
     const game = document.getElementById('game').getBoundingClientRect()
+    // Targets in layout pixels: the panel scales the whole frame down to fit the window (fitDevice).
+    const scale = game.width / document.getElementById('game').offsetWidth
     for (const node of document.querySelectorAll('#game *')) {
       if (node instanceof SVGElement && node.tagName !== 'svg') continue
       if (node.closest('.visually-hidden')) continue
@@ -122,7 +186,7 @@ async function layoutProblems(page) {
       if (control.matches('[data-state="result"] .choice:disabled')) continue
       const rect = control.getBoundingClientRect()
       if (rect.width === 0) continue
-      if (rect.width < 43.5 || rect.height < 43.5) problems.push(`target ${control.className || control.textContent.trim()} is ${Math.round(rect.width)} × ${Math.round(rect.height)}`)
+      if (rect.width / scale < 43.5 || rect.height / scale < 43.5) problems.push(`target ${control.className || control.textContent.trim()} is ${Math.round(rect.width / scale)} × ${Math.round(rect.height / scale)}`)
     }
     return [...new Set(problems)]
   })
@@ -613,6 +677,7 @@ async function allResults(browser, name, [width, height]) {
   let results = 0
   let fifties = 0
   let sentenceWhole = 0
+  let shades = 0
   const sentenceCut = new Set()
   const sentenceFirstLineOnly = []
   for (const level of ['L', 'T', 'E']) {
@@ -646,6 +711,8 @@ async function allResults(browser, name, [width, height]) {
         await page.waitForSelector('.play[data-state="result"]')
         const problems = await page.evaluate(`(() => {${resultInView}})()`)
         problems.push(...(await layoutProblems(page)))
+        problems.push(...(await page.evaluate(pinnedRowProblems)))
+        if (await page.$('#game .panel.has-more')) shades += 1
         results += 1
         if (width === 568 && height === 320) {
           const lines = await page.evaluate(`(() => {${sentenceLinesInView}})()`)
@@ -673,6 +740,7 @@ async function allResults(browser, name, [width, height]) {
   expect(errors.length === 0, `${size}: errors ${errors.join(' | ')}`)
   notes.push(`${size}: ${results} results of ${seen.size} questions checked (${fifties} after 50:50), ${failing.size} questions failing`)
   if (width === 568 && height === 320) {
+    expect(shades > 0, `${size}: the has-more shade of the panel measured where the sentence is cut (${shades} results)`)
     expect(sentenceFirstLineOnly.length === 0, `${size}: at least two lines of a cut sentence after the answer in view: ${sentenceFirstLineOnly.join(', ')}`)
     notes.push(`${size}: the sentence after the answer whole in view in ${sentenceWhole} of ${results} results (cut in some result of ${sentenceCut.size} questions), at most its first line in ${sentenceFirstLineOnly.length}${sentenceFirstLineOnly.length ? ': ' + sentenceFirstLineOnly.join(', ') : ''}`)
   }
@@ -682,10 +750,21 @@ async function allResults(browser, name, [width, height]) {
 /**
  * R2, N2: the names of every flight in four Lehká games lie whole in the flight's area at every size, the flights to
  * and from Reykjavík and Helsinky among them; the flight to the flag question ends with the question mark on top.
+ * Review round 6: also in the panel's phone preview scaled to fit a 1024 × 768 window.
  */
 async function flightNames(browser, name, save) {
-  for (const [width, height] of viewports) {
-    const { context, page } = await openPage(browser, fullUrl, { width, height })
+  const frames = [...viewports.map(([width, height]) => ({ width, height, url: fullUrl, size: `${width}×${height}` })), { width: 1024, height: 768, url: pageUrl, preview: 'phone' }]
+  for (const frame of frames) {
+    const { width, height } = frame
+    const { context, page } = await openPage(browser, frame.url, { width, height })
+    let size = frame.size
+    if (frame.preview) {
+      await page.click(`[data-preview="${frame.preview}"]`)
+      await twoFrames(page)
+      const scale = await page.evaluate(() => document.getElementById('device').getBoundingClientRect().width / document.getElementById('device').offsetWidth)
+      size = `${width}×${height} ${frame.preview} preview at ${Math.round(scale * 100)} %`
+      expect(scale < 0.999, `${name} ${size}: the flight names are checked in a scaled frame`)
+    }
     await page.click('[data-action="play"]')
     await stopClock(page)
     const edges = new Set()
@@ -706,18 +785,18 @@ async function flightNames(browser, name, save) {
         const outside = names.filter(({ rect }) => rect.left < area.left - 1 || rect.right > area.right + 1 || rect.top < clip.top + 2 || rect.bottom > clip.bottom - 2)
         return { names: names.map(({ text }) => text), outside: outside.map(({ text, rect }) => `${text} ${Math.round(rect.left)}–${Math.round(rect.right)} in ${Math.round(area.left)}–${Math.round(area.right)}`) }
       })
-      expect(flight.outside.length === 0, `${name} ${width}×${height}: flight names cut: ${flight.outside.join('; ')}`)
+      expect(flight.outside.length === 0, `${name} ${size}: flight names cut: ${flight.outside.join('; ')}`)
       for (const [position, cityName] of flight.names.entries()) {
         for (const edge of ['Reykjavík', 'Helsinky']) {
           if (cityName !== edge) continue
           const key = `${position === 0 ? 'from' : 'to'} ${edge}`
-          if (save && !edges.has(key)) await page.screenshot({ path: join(screensDir, `flight-${position === 0 ? 'from' : 'to'}-${edge === 'Reykjavík' ? 'reykjavik' : 'helsinki'}.${width}x${height}.jpg`), quality: 85 })
+          if (save && !frame.preview && !edges.has(key)) await page.screenshot({ path: join(screensDir, `flight-${position === 0 ? 'from' : 'to'}-${edge === 'Reykjavík' ? 'reykjavik' : 'helsinki'}.${width}x${height}.jpg`), quality: 85 })
           edges.add(key)
         }
       }
       await page.waitForSelector('.flight', { state: 'detached' })
     }
-    for (const key of ['from Reykjavík', 'to Reykjavík', 'from Helsinky', 'to Helsinky']) expect(edges.has(key), `${name} ${width}×${height}: a flight ${key} was checked`)
+    for (const key of ['from Reykjavík', 'to Reykjavík', 'from Helsinky', 'to Helsinky']) expect(edges.has(key), `${name} ${size}: a flight ${key} was checked`)
     // The flag flight: on every frame the question mark is the topmost thing at its centre.
     await preset(page, 'returning')
     await jump(page, 'flag')
@@ -737,7 +816,7 @@ async function flightNames(browser, name, save) {
           requestAnimationFrame(look)
         }),
     )
-    expect(covered.length > 3 && covered.every(Boolean), `${name} ${width}×${height}: the question mark stays visible to the end of the flag flight (${covered.filter((seen) => !seen).length} of ${covered.length} frames covered)`)
+    expect(covered.length > 3 && covered.every(Boolean), `${name} ${size}: the question mark stays visible to the end of the flag flight (${covered.filter((seen) => !seen).length} of ${covered.length} frames covered)`)
     await context.close()
   }
 }
@@ -755,11 +834,57 @@ async function layouts(browser, name, save) {
       if (screenChecks[screen]) problems.push(...(await page.evaluate(`(() => {${screenChecks[screen]()}})()`)))
       // The arbiter's decision: every window has today's bar, at every size including the floating sheet.
       problems.push(...(await page.evaluate(barProblems)))
+      problems.push(...(await page.evaluate(scrimProblems)))
       if (!screensWithoutBar.has(screen) && !(await page.$('#game .window-bar'))) problems.push('no window bar')
       expect(problems.length === 0, `${name} ${width}×${height} ${screen}: ${problems.join('; ')}`)
       if (save) await page.screenshot({ path: join(screensDir, `${screen}.${width}x${height}.jpg`), quality: 85 })
     }
     expect(errors.length === 0, `${name} ${width}×${height}: errors ${errors.join(' | ')}`)
+    await context.close()
+  }
+}
+
+/**
+ * Review round 6: the windows over a screen in the short landscape frames from 640 px wide, where the city detail and
+ * the card detail lay the card beside the tiles, in the full frame and in the panel's previews, scaled or not. Every
+ * screen of the returning player: the layout as in layouts, the dimmed screen beside a window in every preview, and
+ * no text running into other text in the city detail, the review and the card details.
+ */
+async function windowsOverScreens(browser, name) {
+  const frames = [
+    { width: 640, height: 360, url: fullUrl },
+    { width: 844, height: 390, url: fullUrl },
+    ...['phone', 'landscape', 'desktop'].map((preview) => ({ width: 1280, height: 720, url: pageUrl, preview })),
+    { width: 1024, height: 768, url: pageUrl, preview: 'landscape' },
+  ]
+  const detailScreens = new Set(['city', 'review', 'card-waiting', 'card-expert', 'card-complete'])
+  for (const frame of frames) {
+    const { width, height } = frame
+    const { context, page, errors } = await openPage(browser, frame.url, { width, height })
+    let size = `${width}×${height}`
+    if (frame.preview) {
+      await page.click(`[data-preview="${frame.preview}"]`)
+      await twoFrames(page)
+      const scale = await page.evaluate(() => document.getElementById('device').getBoundingClientRect().width / document.getElementById('device').offsetWidth)
+      size += ` ${frame.preview} preview at ${Math.round(scale * 100)} %`
+    }
+    await preset(page, 'returning')
+    await stopClock(page)
+    let windowsSeen = 0
+    for (const [screen, open] of screens) {
+      await open(page)
+      await page.waitForTimeout(80)
+      const problems = await layoutProblems(page)
+      problems.push(...(await page.evaluate(scrimProblems)))
+      if (detailScreens.has(screen)) {
+        problems.push(...(await page.evaluate(textOverlapProblems)))
+        problems.push(...(await page.evaluate(`(() => {const problems = []; ${stampStateOnItsLine}; return problems})()`)))
+      }
+      if (await page.$('#game .sheet-layer')) windowsSeen += 1
+      expect(problems.length === 0, `${name} ${size} ${screen}: ${problems.join('; ')}`)
+    }
+    expect(windowsSeen >= 6, `${name} ${size}: windows over a screen checked (${windowsSeen})`)
+    expect(errors.length === 0, `${name} ${size}: errors ${errors.join(' | ')}`)
     await context.close()
   }
 }
@@ -790,22 +915,38 @@ async function twoFrames(page) {
  * Review round 5: every row pinned to the bottom of a scroller (the action row, Start, Další hra) sits where position:
  * sticky puts it, at its own place in the content or on the scroller's bottom edge, whichever is higher. Measured
  * against the row's place with sticky off, so a row lifted off the edge in a scaled frame shows.
+ * Review round 6: the landscape panel's has-more shade (.panel.has-more::after) is pinned the same way. A pseudo-element
+ * has no box a script can measure, so a stand-in with its computed position, inset, size and margins takes its place
+ * at the end of the panel for the measurement. The shade shows where the sentence after the answer is cut, which the
+ * games of scaledFrames do not reach in the 812 × 375 landscape preview, so allResults measures it at 568 × 320.
  */
 function pinnedRowProblems() {
   const problems = []
-  for (const row of document.querySelectorAll('#game .action-row, #game .window-actions.is-pinned')) {
-    if (row.closest('[inert]') || getComputedStyle(row).position !== 'sticky') continue
-    let scroller = row.parentElement
+  const pinnedBoxes = [...document.querySelectorAll('#game .action-row, #game .window-actions.is-pinned')].map((row) => ({ node: row, name: row.className }))
+  for (const panel of document.querySelectorAll('#game .panel.has-more')) {
+    const shade = getComputedStyle(panel, '::after')
+    const standIn = document.createElement('div')
+    for (const property of ['position', 'bottom', 'flex', 'height', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left']) standIn.style.setProperty(property, shade.getPropertyValue(property))
+    panel.append(standIn)
+    pinnedBoxes.push({ node: standIn, name: 'panel has-more shade', standIn: true })
+  }
+  for (const { node, name, standIn } of pinnedBoxes) {
+    if (node.closest('[inert]') || getComputedStyle(node).position !== 'sticky') continue
+    let scroller = node.parentElement
     while (!['auto', 'scroll'].includes(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement
     const frame = scroller.getBoundingClientRect()
     const scale = frame.height / scroller.offsetHeight
     const edge = frame.top + (scroller.clientTop + scroller.clientHeight - parseFloat(getComputedStyle(scroller).paddingBottom)) * scale
-    const pinned = row.getBoundingClientRect().bottom
-    row.style.position = 'static'
-    const own = row.getBoundingClientRect().bottom
-    row.style.removeProperty('position')
+    const pinned = node.getBoundingClientRect().bottom
+    node.style.position = 'static'
+    const own = node.getBoundingClientRect().bottom
+    if (standIn) node.style.position = 'sticky'
+    else node.style.removeProperty('position')
     const expected = Math.min(own, edge)
-    if (Math.abs(pinned - expected) > 1) problems.push(`${row.className} ends at ${Math.round(pinned)}, not at ${Math.round(expected)} (bottom edge ${Math.round(edge)})`)
+    if (Math.abs(pinned - expected) > 1) problems.push(`${name} ends at ${Math.round(pinned)}, not at ${Math.round(expected)} (bottom edge ${Math.round(edge)})`)
+  }
+  for (const { node, standIn } of pinnedBoxes) {
+    if (standIn) node.remove()
   }
   return problems
 }
@@ -967,7 +1108,8 @@ for (const [name, type] of [
   await returningPlayer(browser, name)
   await keyboard(browser, name)
   await previewSwitch(browser, name)
-  if (name !== 'firefox') await scaledFrames(browser, name)
+  await scaledFrames(browser, name)
+  await windowsOverScreens(browser, name)
   await interactions(browser, name, { clock: name === 'chromium' })
   for (const viewport of name === 'chromium' ? viewports : [[568, 320]]) await allResults(browser, name, viewport)
   await flightNames(browser, name, takeScreens && name === 'chromium')

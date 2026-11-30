@@ -91,6 +91,11 @@ svg {
    * of a sticky inset is a share of the same measured edges.
    */
   --sticky-bottom: calc(var(--sticky-shortfall, 0) * -100%);
+  /*
+   * In the scaled frame a pinned row and the scroller's bottom edge end inside the same screen pixel, and the content
+   * under the row blends into that pixel as a line; the row's background reaches one pixel further down.
+   */
+  --pinned-foot: 0 1px 0 var(--color-paper);
 
   position: relative;
   width: 100%;
@@ -482,6 +487,7 @@ svg {
   padding: var(--space-2) var(--side) var(--space-3);
   border-top: 1px solid var(--color-separator);
   background: var(--color-paper);
+  box-shadow: var(--pinned-foot);
 }
 
 .window-actions.is-pinned > * {
@@ -499,13 +505,22 @@ svg {
   }
 }
 
-/* Windows over a screen: full frame on a phone, a centred sheet over the dimmed screen on large frames. */
+/*
+ * Windows over a screen: full frame on a phone, a centred sheet over the dimmed screen on wider frames. The screen is
+ * dimmed whenever the sheet leaves some of it in view, like the game's dialog backdrop; a window over another window
+ * dims only once.
+ */
 .sheet-layer {
   position: absolute;
   inset: 0;
   z-index: 2;
   display: flex;
   justify-content: center;
+  background: var(--color-scrim);
+}
+
+.sheet-layer + .sheet-layer {
+  background: transparent;
 }
 
 .sheet {
@@ -518,7 +533,6 @@ svg {
   .sheet-layer {
     align-items: center;
     padding: var(--space-8);
-    background: var(--color-scrim);
   }
 
   .sheet {
@@ -530,11 +544,6 @@ svg {
 
   .sheet.is-narrow {
     max-width: 28rem;
-  }
-
-  /* A window over another window dims only once. */
-  .sheet-layer + .sheet-layer {
-    background: transparent;
   }
 }
 
@@ -1335,6 +1344,7 @@ svg {
   padding: var(--space-2) var(--side) var(--space-3);
   border-top: 1px solid var(--color-separator);
   background: var(--color-paper);
+  box-shadow: var(--pinned-foot);
 }
 
 .timer {
@@ -1403,7 +1413,9 @@ svg {
 /* Has-more: the content continues under a pinned row of actions. */
 .action-row.has-more,
 .window-actions.is-pinned.has-more {
-  box-shadow: 0 -12px 12px -10px color-mix(in srgb, var(--color-ink) 45%, transparent);
+  box-shadow:
+    var(--pinned-foot),
+    0 -12px 12px -10px color-mix(in srgb, var(--color-ink) 45%, transparent);
 }
 
 .result-verdict {
@@ -2542,6 +2554,11 @@ svg {
   /* The card column keeps the postcard's width; the stamp lines wrap in it and leave the tiles their four columns. */
   .city-detail {
     grid-template-columns: min(12rem, 100cqh - 7rem) minmax(0, 1fr);
+  }
+
+  /* Not the 14rem of a wide frame, which would run into the tiles beside the narrower column. */
+  .city-detail-card {
+    width: auto;
   }
 
   .city-detail-card .postcard-art,
