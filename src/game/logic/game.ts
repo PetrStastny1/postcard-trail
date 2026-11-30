@@ -15,14 +15,22 @@ export interface GameQuestion extends PlayStop {
   hidesCityBeforeAnswer: boolean
 }
 
-interface GameFields {
+interface GameStateBase extends PlayState {
   gameId: string
   stops: GameQuestion[]
 }
 
-export type LevelGameState = PlayState & GameFields & { kind: 'level'; level: Difficulty; daily: null }
+export interface LevelGameState extends GameStateBase {
+  kind: 'level'
+  level: Difficulty
+  daily: null
+}
 
-export type DailyGameState = PlayState & GameFields & { kind: 'daily'; level: null; daily: DailyRunInfo }
+export interface DailyGameState extends GameStateBase {
+  kind: 'daily'
+  level: null
+  daily: DailyRunInfo
+}
 
 export type GameState = LevelGameState | DailyGameState
 
