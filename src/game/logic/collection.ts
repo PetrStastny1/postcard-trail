@@ -3,8 +3,7 @@ import { dailyStreak } from './daily.ts'
 import type { DailyScores } from './dailyChallenge.ts'
 import type { GameKind, GameQuestion, GameState } from './game.ts'
 import { levels } from './levelRounds.ts'
-import { isLevelUnlocked, totalStars, type PlayerProgress } from './playerProgress.ts'
-import { starsFor, type Stars } from './progress.ts'
+import { isLevelUnlocked, starsFor, totalStars, type PlayerProgress, type Stars } from './playerProgress.ts'
 import type { StopOutcome } from './run.ts'
 
 /** Variant A: the postcard is the bronze stamp, then the silver and gold stamps. */

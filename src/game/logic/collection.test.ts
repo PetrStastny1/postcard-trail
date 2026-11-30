@@ -11,7 +11,7 @@ import {
   titleTotals,
   type PieceProgress,
 } from './collection.ts'
-import { mulberry32 } from './dailyChallenge.ts'
+import { dailyChallenge, mulberry32, startDailyGame } from './dailyChallenge.ts'
 import { startLevelGame, type LevelGameState } from './game.ts'
 import { cityId, mixedCatalog, mixedStops, playOutcomes } from './mixedCatalog.test.ts'
 import { applyGame, firstPlayerProgress, mergePlayerProgress, type PlayerProgress } from './playerProgress.ts'
@@ -173,6 +173,23 @@ test('the game summary: score, stars, best streak, cities ✓/✗, new pieces, n
   assert.equal(summary.newlyUnlockedLevel, 'hard')
   assert.deepEqual(summary.goals, ['c00', 'c03', 'c04'].map((city) => ({ cityId: city, piece: 'postcard' })))
   assert.deepEqual(summary.goals, nearestGoals(after, catalog))
+})
+
+test('the daily challenge summary has x/5, no stars and no unlocking, but its correct answers can earn pieces', () => {
+  const before = play(firstPlayerProgress(catalog), levelGame('easy', 'g1', 1))
+  // Slots on 2026-12-05: c14E1, c00E3, c03H1, c08H3, c05X1; c00E1 was right in g1, c14 has no easy answer yet.
+  const challenge = dailyChallenge(catalog, '2026-12-05')
+  assert.ok(challenge !== null)
+  const game = playOutcomes(startDailyGame({ challenge, stops: mixedStops(catalog), gameId: 'd', untimed: false }), outcomes(5, 'wrong').slice(0, 5))
+  const after = applyGame(before, game, catalog, 2000)
+  const summary = summarizeGame(before, after, game, catalog)
+  assert.equal(summary.kind, 'daily')
+  assert.equal(summary.level, null)
+  assert.equal(summary.stars, null)
+  assert.equal(summary.questionCount, 5)
+  assert.equal(summary.correct, 5)
+  assert.equal(summary.newlyUnlockedLevel, null)
+  assert.deepEqual(summary.newPieces, [{ cityId: 'c00', piece: 'postcard' }])
 })
 
 test('nearest goals: postcards first, then silver and gold, each in catalog order, at most three', () => {

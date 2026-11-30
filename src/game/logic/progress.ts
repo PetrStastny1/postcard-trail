@@ -1,6 +1,8 @@
 import type { Catalog } from '../../content/types.ts'
+import { starsFor, type Stars } from './playerProgress.ts'
 
-export type Stars = 0 | 1 | 2 | 3
+// The route era shares the star thresholds with the mixed format, which outlives this module.
+export { starsFor, type Stars }
 
 /** City IDs in both arrays and the `bestStars` keys are unique and sorted ascending, so equal progress has one JSON form. */
 export interface Progress {
@@ -30,13 +32,6 @@ export interface ProgressTotals {
 }
 
 export const emptyProgress: Progress = { completedCityIds: [], bestStars: {}, postcardCityIds: [] }
-
-export function starsFor(correct: number): Stars {
-  if (correct >= 9) return 3
-  if (correct >= 7) return 2
-  if (correct >= 4) return 1
-  return 0
-}
 
 // Completion is a merge with a one-city progress, so applying the same run twice changes nothing.
 export function applyCompletedCityRun(progress: Progress, run: CompletedCityRun, catalog: Catalog): CityRunSummary {

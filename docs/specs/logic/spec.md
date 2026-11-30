@@ -174,7 +174,7 @@ Pravidla jsou v [NAVRH-MIX.md](../../game/NAVRH-MIX.md) (oddíly „Co platí ve
 - **L2 Výběr hry.** `dealLevelGame` vybere 10 různých měst kola, kterým zbývá aspoň jedna neodehraná otázka úrovně. Přednost mají města s nejvíc zbývajícími otázkami, remízy rozhodne předaná náhoda (zamíchání a stabilní řazení). Z každého města vylosuje jednu zbývající otázku. Pořadí otázek ve hře vylosuje náhoda.
 - **L3 Konec kola.** Má-li zbývající otázku méně než 10 měst kola, hra vezme z každého z nich jednu a zbytek doplní z dalšího kola (všechna města dnešního katalogu kromě měst už ve hře, otázky mimo „předem odehrané“, opět nejplnější napřed). Každá otázka nese číslo kola, ze kterého je. Otázky běžícího kola jsou ve hře před doplněnými (každá skupina v pořadí z náhody), aby opakovaně zahazovaná hra nemohla vyčerpat další kolo. Rozhodnutí vývojáře, viz zpráva WP2.
 - **L4 Pojistka.** Kdyby ani další kolo nemělo dost měst (jen po mnohokrát zahozených hrách na přelomu kola; simulace s 90 % zahozených her ji nevyvolala), hra doplní otázky volných měst znovu, s číslem dalšího kola. Hra tak má vždy 10 různých měst; otázka se pak v kole může ukázat podruhé, započítá se jednou.
-- **L5 Navázání.** První město hry se liší od `lastPlayedCityId` (město poslední odehrané otázky v jakékoli hře včetně denní výzvy). Když vylosované pořadí začíná tímto městem, první dvě otázky se prohodí.
+- **L5 Navázání.** První město hry se liší od `lastPlayedCityId` (město poslední odehrané otázky v jakékoli hře včetně denní výzvy). Když vylosované pořadí začíná tímto městem, první dvě otázky se prohodí (i když tím na přelomu kola s jedinou otázkou běžícího kola půjde doplněná otázka první).
 - **L6 Započtení.** Otázka se započte, když hráč uvidí její výsledek (správně, špatně, vypršení, přeskočení): `countLevelQuestion` ji přidá do kola, ze kterého byla vzatá (běžící kolo → odehrané, další kolo → předem odehrané); otázka staršího kola se ignoruje. Opakované započtení nic nezmění. Zahozená hra se nezapisuje, takže její nezobrazené otázky zůstanou v kole, ze kterého byly vzaté.
 - **L7 Přechod.** Když jsou odehrané všechny otázky měst kola, začne další kolo: číslo + 1, města = dnešní katalog, odehrané = předem odehrané, předem odehrané prázdné.
 - **L8 Nové město** se do kola dostane až v dalším kole (města kola jsou pevná). V běžícím kole se jeho otázka může objevit jen jako doplněk z dalšího kola s číslem dalšího kola.
@@ -414,6 +414,8 @@ export function mergeDailyScores(stored: DailyScores, incoming: DailyScores): Da
 ### `src/game/logic/playerProgress.ts`
 
 ```ts
+export type Stars = 0 | 1 | 2 | 3 // progress.ts ho reexportuje
+export function starsFor(correct: number): Stars // P1, progress.ts ho reexportuje
 export interface GameRecord { level: Difficulty; correct: number }
 export interface LastPlayedCity { cityId: string; playedAtMs: number }
 /** ID arrays unique and sorted (`unlockedLevels` in level order), `games` keys sorted. */

@@ -1,7 +1,8 @@
 import type { Catalog, Difficulty } from '../../content/types.ts'
 import type { GameState } from './game.ts'
 import { countLevelQuestion, firstLevelRounds, levels, mergeLevelRounds, type LevelRounds } from './levelRounds.ts'
-import { starsFor } from './progress.ts'
+
+export type Stars = 0 | 1 | 2 | 3
 
 /** A finished level game; its stars, the level's best result and game count are derived from it. */
 export interface GameRecord {
@@ -101,6 +102,14 @@ export function applyGame(progress: PlayerProgress, game: GameState, catalog: Ca
     games: mergeGames(applied.games, { [game.gameId]: { level: game.level, correct: game.correct } }),
     unlockedLevels: mergeUnlockedLevels(applied.unlockedLevels, levelsUnlockedBy(game.level, game.correct)),
   }
+}
+
+/** 0–3 correct = 0 ★, 4–6 = 1 ★, 7–8 = 2 ★, 9–10 = 3 ★. */
+export function starsFor(correct: number): Stars {
+  if (correct >= 9) return 3
+  if (correct >= 7) return 2
+  if (correct >= 4) return 1
+  return 0
 }
 
 export function totalStars(progress: PlayerProgress): number {
