@@ -764,7 +764,7 @@ describe('city name only in the correct choice', () => {
     forms.atlantis = ['atlant']
     writeJson(root, 'tools/content/city-name-forms.json', forms)
     assert.deepEqual(validateContent(root), [
-      'tools/content/city-name-forms.json: vienna needs a non-empty list of lowercase forms without diacritics',
+      'tools/content/city-name-forms.json: vienna needs a non-empty list of lowercase folded forms (as fold returns them)',
       'tools/content/city-name-forms.json: atlantis is not a catalog city',
       'tools/content/city-name-forms.json: missing row for city oslo',
     ])

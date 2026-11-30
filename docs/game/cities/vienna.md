@@ -64,7 +64,7 @@
 - **Místo CS / EN** — Na náměstí před parlamentem / In the square by Parliament.
 - **Scéna** — Řecký portikus a vysoká socha s přilbou a kopím před ním. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Řecký portikus a vysoká socha s přilbou a kopím před ním / A Greek-style portico with a tall helmeted figure holding a spear in front.
-- **CS** — Kterou stavbu máš před sebou? Vídeňská radnice · Burzovní palác · **Rakouský parlament** · Muzeum dějin umění.
+- **CS** — Kterou stavbu máš před sebou? Vídeňská radnice · Burzovní palác · **Rakouský parlament** · Uměleckohistorické muzeum.
 - **EN** — Which building is in front of you? Vienna City Hall · Vienna Stock Exchange · **Austrian Parliament** · Kunsthistorisches Museum.
 - **Po odpovědi CS** — Na náměstí před parlamentem je dobře vidět řecký portikus a vysoká socha s přilbou a kopím před ním.
 - **After answering EN** — In the square by Parliament, you can see a Greek-style portico with a tall helmeted figure holding a spear in front.
@@ -110,9 +110,9 @@
 - **Místo CS / EN** — Před muzeem / Outside the museum.
 - **Scéna** — Z prostranství před muzeem zachytit původní nižší světlé průčelí a novou tmavou vodorovnou nástavbu nad ním, vstupní nápis je mimo obraz.
 - **Popis scény CS / EN** — Starší světlá fasáda pod širokým tmavým vodorovným přesahem a otevřený prostor před ní / An older pale façade below a broad dark overhang, with open space in front.
-- **CS** — Které muzeum ve Vídni má nad starším kamenným průčelím tmavou vysunutou nástavbu? **Vídeňské muzeum** · Muzeum MAK · Muzeum dějin umění · Technické muzeum Vídeň.
+- **CS** — Které muzeum ve Vídni má nad starším kamenným průčelím tmavou vysunutou nástavbu? **Vídeňské muzeum** · Muzeum MAK · Uměleckohistorické muzeum · Technické muzeum ve Vídni.
 - **EN** — Which museum in Vienna has a dark projecting extension above its older stone façade? **Wien Museum** · MAK Museum · Kunsthistorisches Museum · Technisches Museum Wien.
 - **Po odpovědi CS** — Vídeňské muzeum má tmavou nástavbu nad původním kamenným průčelím.
 - **After answering EN** — The Wien Museum has a dark extension above its older stone frontage.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Wien_Museum>), [Technisches Museum Wien](<https://en.wikipedia.org/wiki/Technisches_Museum_Wien>), [Muzeum dějin umění](<https://en.wikipedia.org/wiki/Kunsthistorisches_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Au%C3%9Fenansicht_des_Wien_Museums,_Karlsplatz,_Wien.jpg>)
-- **Rozlišovací znak** — Dvě vrstvy stavby jsou čitelné společně: původní nízká kamenná fasáda a moderní horní blok. MAK, Muzeum dějin umění a Technické muzeum nemají moderní přesah nad starší fasádou ani toto prostranství před vstupem.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Wien_Museum>), [Technisches Museum Wien](<https://en.wikipedia.org/wiki/Technisches_Museum_Wien>), [Uměleckohistorické muzeum](<https://www.wien.info/cs/um%C4%9Bleckohistorick%C3%A9-muzeum-155948>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Au%C3%9Fenansicht_des_Wien_Museums,_Karlsplatz,_Wien.jpg>)
+- **Rozlišovací znak** — Dvě vrstvy stavby jsou čitelné společně: původní nízká kamenná fasáda a moderní horní blok. MAK, Uměleckohistorické muzeum a Technické muzeum ve Vídni nemají moderní přesah nad starší fasádou ani toto prostranství před vstupem.

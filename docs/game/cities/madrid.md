@@ -113,6 +113,6 @@
 - **CS** — Která stavba s vysokými štíty stojí u malého jezírka ve velkém madridském parku? **Křišťálový palác** · Palacio de Velázquez · Královská observatoř · Palacio de Cibeles.
 - **EN** — Which building with tall gables stands by a small pond in a large Madrid park? **Crystal Palace** · Palacio de Velázquez · Royal Observatory · Palacio de Cibeles.
 - **Po odpovědi CS** — U malého parkového jezírka jsou dobře vidět skleněné stěny a železná konstrukce se třemi rameny.
-- **After answering EN** — By a small park pond, you can see glass walls and a three-armed iron framework beside a pond.
+- **After answering EN** — By a small park pond, you can see glass walls and a three-armed iron framework.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Palacio_de_Cristal_del_Retiro>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Palacio_de_Cristal,_Retiro,_Madrid.jpg>)
 - **Rozlišovací znak** — Křišťálový palác je skleněný pavilon s železným rámem a vysokými štíty u jezírka. Palác Velázquez má masivní zdi, hvězdárna a Cibeles jiné siluety.

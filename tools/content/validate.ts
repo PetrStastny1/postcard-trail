@@ -518,7 +518,7 @@ function cityNameProblems(root: string, routes: Route[]): Problems {
     Array.isArray(value) && value.length > 0 && value.every((form) => typeof form === 'string' && form !== '' && form === fold(form))
   if (!isObject(table)) return [`${cityNameFormsPath}: must be an object keyed by city ID`]
   for (const [cityId, forms] of Object.entries(table)) {
-    if (!isFormList(forms)) problems.push(`${cityNameFormsPath}: ${cityId} needs a non-empty list of lowercase forms without diacritics`)
+    if (!isFormList(forms)) problems.push(`${cityNameFormsPath}: ${cityId} needs a non-empty list of lowercase folded forms (as fold returns them)`)
     if (!routes.some((route) => route.id === cityId)) problems.push(`${cityNameFormsPath}: ${cityId} is not a catalog city`)
   }
   for (const route of routes) {

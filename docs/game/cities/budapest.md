@@ -2,18 +2,18 @@
 
 **Trasa** — Gellértův vrch → Hradní kopec → lanovka → Řetězový most → Parlament → Oktogon → Náměstí hrdinů → Rybářská bašta → M1 → Městský park.
 **Pohlednice** — scéna B05.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08, volby B08 a B10 a rozlišovací znak B10, česká otázka B10 se ptá na stavbu s věžičkami a český popis scény B10 hrad nejmenuje a v poli Scéna B08 zdůrazněna kuželová střecha jako znak proti rozhledně; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace), vzhled zámku podle fotografie https://commons.wikimedia.org/wiki/File:Volt_Rudny%C3%A1nszky-kast%C3%A9ly_(1296._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: B01. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08, volby B08 a B10 a rozlišovací znak B10, česká otázka B10 se ptá na stavbu s věžičkami a český popis scény B10 hrad nejmenuje a v poli Scéna B08 zdůrazněna kuželová střecha jako znak proti rozhledně; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace), vzhled zámku podle fotografie https://commons.wikimedia.org/wiki/File:Volt_Rudny%C3%A1nszky-kast%C3%A9ly_(1296._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## B01 · Lehká
 
 - **Místo CS / EN** — Na vyhlídce u Citadely na Gellértově vrchu / At the Citadella lookout on Gellért Hill.
 - **Scéna** — Doložený pohled od Citadely na dlouhá světlá křídla rozlehlé budovy s velkou zelenou kupolí nad kamennými terasami a hradbami, pod nimi zalesněný svah a v popředí listí.
 - **Popis scény CS / EN** — Na protějším kopci stojí rozlehlá světlá budova s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami / A large pale building with long wings and a tall green dome rises above stone terraces on the hill across the valley.
-- **CS** — Kterou budapešťskou dominantu vidíš na protějším kopci? Rybářská bašta · Maďarský parlament · Hrad Vajdahunyad · **Budínský hrad**.
-- **EN** — Which Budapest landmark can you see on the hill across from you? Fisherman’s Bastion · Hungarian Parliament · Vajdahunyad Castle · **Buda Castle**.
+- **CS** — Kterou budapešťskou dominantu vidíš na protějším kopci? Rybářská bašta · Budínská věž · Hrad Vajdahunyad · **Budínský hrad**.
+- **EN** — Which Budapest landmark can you see on the hill across from you? Fisherman’s Bastion · Buda Tower · Vajdahunyad Castle · **Buda Castle**.
 - **Po odpovědi CS** — Z Gellértova vrchu vidíš Budínský hrad nad kamennými terasami.
 - **After answering EN** — From Gellért Hill, you can see Buda Castle above its stone terraces.
-- **Stabilní** · [Zdroj](<https://whc.unesco.org/en/list/400/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Buda_Castle_from_Citadella_-_panoramio.jpg>).
+- **Stabilní** · [Zdroj](<https://whc.unesco.org/en/list/400/>), [Buda Tower, věž kostela Marie Magdaleny na Hradním vrchu](<https://www.lonelyplanet.com/hungary/budapest/attractions/magdalene-tower/a/poi-sig/1178255/359522>), [Kostel Marie Magdaleny](<https://en.wikipedia.org/wiki/Church_of_Mary_Magdalene,_Budapest>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Buda_Castle_from_Citadella_-_panoramio.jpg>).
 
 ## B02 · Lehká
 

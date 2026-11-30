@@ -352,7 +352,7 @@
           "id": "d",
           "label": {
             "en": "Kunsthistorisches Museum",
-            "cs": "Muzeum dějin umění"
+            "cs": "Uměleckohistorické muzeum"
           }
         }
       ],
@@ -586,14 +586,14 @@
           "id": "c",
           "label": {
             "en": "Kunsthistorisches Museum",
-            "cs": "Muzeum dějin umění"
+            "cs": "Uměleckohistorické muzeum"
           }
         },
         {
           "id": "d",
           "label": {
             "en": "Technisches Museum Wien",
-            "cs": "Technické muzeum Vídeň"
+            "cs": "Technické muzeum ve Vídni"
           }
         }
       ],
@@ -605,14 +605,14 @@
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Wien_Museum",
         "https://en.wikipedia.org/wiki/Technisches_Museum_Wien",
-        "https://en.wikipedia.org/wiki/Kunsthistorisches_Museum"
+        "https://www.wien.info/cs/um%C4%9Bleckohistorick%C3%A9-muzeum-155948"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Au%C3%9Fenansicht_des_Wien_Museums,_Karlsplatz,_Wien.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Dvě vrstvy stavby jsou čitelné společně: původní nízká kamenná fasáda a moderní horní blok. MAK, Muzeum dějin umění a Technické muzeum nemají moderní přesah nad starší fasádou ani toto prostranství před vstupem."
+      "distinguishingFeature": "Dvě vrstvy stavby jsou čitelné společně: původní nízká kamenná fasáda a moderní horní blok. MAK, Uměleckohistorické muzeum a Technické muzeum ve Vídni nemají moderní přesah nad starší fasádou ani toto prostranství před vstupem."
     }
   ]
 }

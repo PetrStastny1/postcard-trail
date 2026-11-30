@@ -11,7 +11,7 @@
 - **Popis scény CS / EN** — Strážný v bílé skládané suknici a červených botách u budky, za ním světlá budova se sloupovým středem a pod ní zeď s reliéfem ležícího vojáka / A guard in a pleated white kilt and red shoes beside a sentry box, in front of a pale building with a columned centre above a wall with a relief of a lying soldier.
 - **CS** — Před kterou budovou stojí stráž? **Řecký parlament** · Zappeion · Akademie v Aténách · Řecká národní knihovna.
 - **EN** — Which building is the guard standing in front of? **Hellenic Parliament** · Zappeion · Academy of Athens · National Library of Greece.
-- **Po odpovědi CS** — Před Řeckým parlamentem hlídá evzon v červených botách tsarouchia Hrob neznámého vojína.
+- **Po odpovědi CS** — Před řeckým parlamentem hlídá evzon v červených botách tsarouchia Hrob neznámého vojína.
 - **After answering EN** — In front of the Hellenic Parliament, an Evzone in red tsarouchia shoes guards the Tomb of the Unknown Soldier.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Evzones>), [Řecký parlament](<https://en.wikipedia.org/wiki/Hellenic_Parliament>), [Prezidentská garda a Hrob neznámého vojína](<https://en.wikipedia.org/wiki/Presidential_Guard_(Greece)>), [Zappeion](<https://en.wikipedia.org/wiki/Zappeion>), [Akademie v Aténách](<https://en.wikipedia.org/wiki/Academy_of_Athens_(modern)>), [Řecká národní knihovna](<https://en.wikipedia.org/wiki/National_Library_of_Greece>), [fotografický podklad](<https://en.wikipedia.org/wiki/Evzones#Uniform>)
 

@@ -102,7 +102,7 @@
 - **Po odpovědi CS** — U opevněného areálu nad řekou je dobře vidět čtvercová světlá pevnost se čtyřmi nárožními věžicemi za vnější zdí.
 - **After answering EN** — Beside the riverside fortress, you can see a square pale keep with four corner turrets behind an outer wall.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tower_of_London>), [London Bridge](<https://en.wikipedia.org/wiki/London_Bridge>), [Jewel Tower](<https://en.wikipedia.org/wiki/Jewel_Tower>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg>)
-- **Rozlišovací znak** — Čtvercový White Tower se čtyřmi nárožními věžicemi za vnější hradbou těsně u vody. Jewel Tower je malá samostatná kamenná věž bez nárožních věžic a vnější hradby, Buckinghamský palác má dlouhé obytné průčelí a London Bridge je nízký most bez věží.
+- **Rozlišovací znak** — Čtvercový White Tower se čtyřmi nárožními věžicemi za vnější hradbou s baštou a branou. Jewel Tower je malá samostatná kamenná věž bez nárožních věžic a vnější hradby, Buckinghamský palác má dlouhé obytné průčelí a London Bridge je nízký most bez věží.
 
 
 ## LON10 · Expert

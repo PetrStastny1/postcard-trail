@@ -37,8 +37,8 @@
         {
           "id": "b",
           "label": {
-            "en": "Hungarian Parliament",
-            "cs": "Maďarský parlament"
+            "en": "Buda Tower",
+            "cs": "Budínská věž"
           }
         },
         {
@@ -62,7 +62,9 @@
         "cs": "Z Gellértova vrchu vidíš Budínský hrad nad kamennými terasami."
       },
       "sourceUrls": [
-        "https://whc.unesco.org/en/list/400/"
+        "https://whc.unesco.org/en/list/400/",
+        "https://www.lonelyplanet.com/hungary/budapest/attractions/magdalene-tower/a/poi-sig/1178255/359522",
+        "https://en.wikipedia.org/wiki/Church_of_Mary_Magdalene,_Budapest"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Buda_Castle_from_Citadella_-_panoramio.jpg"
