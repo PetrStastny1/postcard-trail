@@ -116,6 +116,23 @@ test('development builds record every tracked event in order and hand out a copy
   assert.equal(JSON.stringify(adapter.recordedEvents()), JSON.stringify([started, unlocked, started]))
 })
 
+test('development builds record the game format events', () => {
+  const adapter = developmentAdapter('')
+  const events: AnalyticsEvent[] = [
+    { name: 'game_started', mode: 'expert', resumed: false },
+    { name: 'question_resolved', cityId: 'prague', index: 5, mode: 'daily', outcome: 'skipped' },
+    { name: 'lifeline_used', lifeline: 'fiftyFifty', mode: 'easy' },
+    { name: 'game_left', mode: 'expert', index: 6, reason: 'abandoned' },
+    { name: 'game_completed', mode: 'daily', correct: 4, stars: 0 },
+    { name: 'stamp_earned', cityId: 'prague', stamp: 'gold' },
+    { name: 'level_unlocked', level: 'expert' },
+  ]
+
+  for (const event of events) adapter.track(event)
+
+  assert.deepEqual(adapter.recordedEvents(), events)
+})
+
 test('production builds record no events', () => {
   const adapter = createLocalAdapter({ development: false, search: '', openStorage: () => new MemoryStorage() })
 

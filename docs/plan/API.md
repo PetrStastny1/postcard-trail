@@ -45,6 +45,28 @@ Logika je čistá: bez DOM, bez `Date.now()`, `Math.random()` a bez přístupu k
 - `src/platform/index.ts`: `createPlatform(): PlatformAdapter` podle `import.meta.env.VITE_PLATFORM` (`local` výchozí, `poki`, `crazygames`).
 - Lokální adaptér ve vývojovém režimu (`import.meta.env.DEV`, tedy i v e2e) čte chování reklamy z parametru adresy `?ad=completed|cancelled|unavailable|interrupted|duplicate|late` a `?ads=none` pro předem známou nedostupnost. V produkčním buildu bez SDK hlásí nedostupnost. Události měření drží v paměti a ve vývojovém režimu je vystaví pro export a testy.
 - `store` lokálního adaptéru je `localStorage` pod klíčem s prefixem `postcard-trail:`.
+- Měření nového formátu (`AnalyticsEvent` v `src/platform/types.ts`, krok C2): `GameMode = 'easy' | 'hard' | 'expert' | 'daily'` (hra úrovně nebo denní výzva).
+  - `game_started` (`mode`, `resumed`: nová hra, nebo obnovená),
+  - `question_resolved` (`cityId`, `index` 1–10 u hry úrovně a 1–5 u denní výzvy, `mode`, `outcome`),
+  - `game_completed` (`mode`, `correct`, `stars`; denní výzva posílá `stars: 0`),
+  - `game_left` (`mode`, `index` jako u `question_resolved`, `reason` `abandoned` | `paused`),
+  - `lifeline_used` (`lifeline`, `mode`),
+  - `stamp_earned` (`cityId`, `stamp` `silver` | `gold`),
+  - `level_unlocked` (`level` `hard` | `expert`).
+
+  `rewarded_ad_outcome`, `daily_completed` a `postcard_unlocked` zůstávají. `route_started`, `route_completed`, `route_left` a `RunMode` dosluhují: používá je dnešní app s trasami, proto `question_resolved` a `lifeline_used` zatím berou `mode: RunMode | GameMode`. Kontraktní krok po WP4 je odstraní a `mode` zúží na `GameMode`; WP4 posílá jen události nového formátu.
+
+  Lokální adaptér i oba portály události ve vývojovém buildu zaznamenají (`recordedEvents()`), CrazyGames vlastní události neposílá (S7.2). Poki je posílá přes `measure(category, what, action)` jako ostatní události v S7.1; signály `gameplayStart`/`gameplayStop` posílá app sama, události měření je nespouštějí:
+
+  | Událost | `measure` |
+  |---|---|
+  | `game_started`, `resumed: false` / `true` | `('game', mode, 'start')` / `('game', mode, 'resume')` |
+  | `game_completed` | `('game', mode, 'complete')` |
+  | `question_resolved` | `(\`${mode}-stop\`, String(index), outcome)` |
+  | `game_left` | `(\`${mode}-stop\`, String(index), \`left-${reason}\`)` |
+  | `lifeline_used` | `('lifeline', lifeline, 'used')` |
+  | `stamp_earned` | `('stamp', cityId, stamp)` |
+  | `level_unlocked` | `('level', level, 'unlocked')` |
 - `src/game/feedback/`: zvuk (Web Audio syntéza) a vibrace pro podněty `choice`, `correct`, `wrong`, `postcard` a hudba (dvě smyčky z `public/music/`). Hlasitost, ztlumení po dobu reklamy a respektování nastavení. Přesné rozhraní je v `docs/specs/platform/spec.md` (P8 až P11).
 - Feedback: `createFeedback(settings: { sound, music, vibration }, musicUrls: Record<MusicTrack, string>)`, kde `MusicTrack = 'menu' | 'game'`. Vedle `unlock`, `play`, `setSoundEnabled`, `setVibrationEnabled`, `muteForAd`, `restoreAfterAd` a `setPortalMuted` má `setMusicEnabled(enabled)`, `setMusicTrack(track)`, `prefetchMusicTrack(track)` (stáhne skladbu přednostně, nic nemění na tom, co hraje, platí do dalšího `setMusicTrack`), `setPageHidden(hidden)` a `holdMusicDownloads(): () => void` (dokud trvá aspoň jeden hold, hudba se nestahuje a rozběhnuté stažení s podporou `Range` se přeruší; vrácená funkce hold uvolní, opakované volání nic nedělá; app ho drží během načítání trasy, aktuální a přednačtené scény, přesná pravidla v `docs/specs/platform/spec.md` S11.7).
 - Hudba: hraje přes Web Audio ve stejném `AudioContext` jako podněty (`decodeAudioData`, `AudioBufferSourceNode` s `loop = true` přes celý buffer). Stahuje se až po prvním `unlock()`, nejdřív skladba aktuální obrazovky, a nikdy během načítání trasy nebo scény (scéna má přednost, viz `holdMusicDownloads`), takže není ve startovním payloadu. První stahování po `unlock()` počká na handler téhož vstupu, takže první klik na „Hrát“ stáhne rovnou herní skladbu. Obě skladby se drží jen komprimované; rozbalená je jen ta, která hraje (během prolnutí nebo rozbalování nejvýš ještě jedna), druhá se rozbalí až při přechodu a předchozí se po doznění prolnutí uvolní podle hodin stránky, i v pozastaveném kontextu. Vypnutí hudby rozbalenou skladbu uvolní. App volí skladbu: `menu` na úvodu, mapě, sbírce, denním přehledu a souhrnech, `game` na herní obrazovce včetně jejích oken. Na začátku načítání trasy app volá `prefetchMusicTrack('game')`: menu hraje dál a herní skladba se stahuje přednostně, takže první klik na „Hrát“ stáhne nejdřív ji; začne hrát až s herní obrazovkou. Chyba načtení trasy hudbu nemění. Hrající skladba hraje beze změny, dokud není nová rozbalená, pak se prolnou za 1 s; stejná skladba hraje dál. Hlasitost hudby je 0,25, nejvýš polovina hlasitosti podnětů 0,6. Hudba mlčí, když je vypnutá v nastavení, během reklamy, při portálovém ztlumení a ve skryté stránce (app volá `setPageHidden` při `visibilitychange`). Chyba stažení nebo dekódování hru nezastaví ani nic neukáže (po chybě rozbalení stará skladba ztichne), další pokus je při dalším `unlock()`.

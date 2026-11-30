@@ -549,6 +549,46 @@ test('poki: measure follows the S7.1 table and skips ad outcomes and daily compl
   ])
 })
 
+const gameEvents: AnalyticsEvent[] = [
+  { name: 'game_started', mode: 'easy', resumed: false },
+  { name: 'game_started', mode: 'daily', resumed: true },
+  { name: 'question_resolved', cityId: 'prague', index: 10, mode: 'expert', outcome: 'correct' },
+  { name: 'question_resolved', cityId: 'oslo', index: 5, mode: 'daily', outcome: 'wrong' },
+  { name: 'game_left', mode: 'hard', index: 4, reason: 'paused' },
+  { name: 'game_left', mode: 'daily', index: 2, reason: 'abandoned' },
+  { name: 'lifeline_used', lifeline: 'extraTime', mode: 'hard' },
+  { name: 'game_completed', mode: 'easy', correct: 7, stars: 2 },
+  { name: 'game_completed', mode: 'daily', correct: 3, stars: 0 },
+  { name: 'stamp_earned', cityId: 'prague', stamp: 'silver' },
+  { name: 'stamp_earned', cityId: 'oslo', stamp: 'gold' },
+  { name: 'level_unlocked', level: 'hard' },
+  { name: 'level_unlocked', level: 'expert' },
+]
+
+test('poki: measure maps the game format events', async () => {
+  const poki = fakePoki()
+  const adapter = createPokiAdapter({ development: false, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(poki.sdk) })
+  await adapter.init()
+
+  for (const event of gameEvents) adapter.track(event)
+
+  assert.deepEqual(poki.calls, [
+    'measure game easy start',
+    'measure game daily resume',
+    'measure expert-stop 10 correct',
+    'measure daily-stop 5 wrong',
+    'measure hard-stop 4 left-paused',
+    'measure daily-stop 2 left-abandoned',
+    'measure lifeline extraTime used',
+    'measure game easy complete',
+    'measure game daily complete',
+    'measure stamp prague silver',
+    'measure stamp oslo gold',
+    'measure level hard unlocked',
+    'measure level expert unlocked',
+  ])
+})
+
 test('poki: a whole session never calls commercialBreak', async () => {
   const poki = fakePoki()
   const adapter = createPokiAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(poki.sdk) })
@@ -868,6 +908,27 @@ test('crazygames: sends no custom events and never requests a midgame ad', async
   await settle()
 
   assert.deepEqual(crazyGames.calls, ['loadingStart', 'loadingStop', 'gameplayStart', 'gameplayStop', 'gameplayStart', 'gameplayStop', 'requestAd rewarded'])
+})
+
+for (const portal of portals) {
+  test(`${portal.name}: development builds record the game format events in order`, async () => {
+    const { adapter } = portal.create(true)
+    await adapter.init()
+
+    for (const event of gameEvents) adapter.track(event)
+
+    assert.deepEqual(adapter.recordedEvents(), gameEvents)
+  })
+}
+
+test('crazygames: sends no custom events for the game format', async () => {
+  const crazyGames = fakeCrazyGames()
+  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  await adapter.init()
+
+  for (const event of gameEvents) adapter.track(event)
+
+  assert.deepEqual(crazyGames.calls, [])
 })
 
 /** Lets promise reactions run while `setTimeout` is under the test's mocked clock. */

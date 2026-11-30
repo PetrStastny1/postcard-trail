@@ -2,7 +2,11 @@
 
 export type PlatformName = 'local' | 'poki' | 'crazygames'
 
+/** Retiring: the route format still used by today's app. The contract step after WP4 removes it with the `route_*` events. */
 export type RunMode = 'city' | 'daily'
+
+/** A level game or the daily challenge of the mixed format. */
+export type GameMode = 'easy' | 'hard' | 'expert' | 'daily'
 
 export type LifelineKind = 'fiftyFifty' | 'extraTime' | 'skipVideo'
 
@@ -26,15 +30,23 @@ export interface RewardedAdRequest {
   onResult(result: RewardedAdResult): void
 }
 
-/** Aggregated events without player identifiers (brief §13). */
+/**
+ * Aggregated events without player identifiers (brief §13).
+ * `route_*` events are retiring together with `RunMode`: the contract step after WP4 removes them and narrows `mode`
+ * of `question_resolved` and `lifeline_used` to `GameMode`.
+ */
 export type AnalyticsEvent =
   | { name: 'route_started'; cityId: string; mode: RunMode; resumed: boolean }
   | {
       name: 'question_resolved'
       cityId: string
-      /** Stop number within the run, 1–10 for a city route and 1–3 for the daily challenge. */
+      /**
+       * Question number within the run, 1-based: 1–10 for a level game and 1–5 for the daily challenge
+       * (retiring route format: 1–10 for a city route and 1–3 for its daily challenge).
+       */
       index: number
-      mode: RunMode
+      /** `RunMode` only while the route format is still played. */
+      mode: RunMode | GameMode
       outcome: 'correct' | 'wrong' | 'timeout' | 'skipped'
     }
   | { name: 'route_completed'; cityId: string; mode: RunMode; correct: number; stars: number }
@@ -46,10 +58,23 @@ export type AnalyticsEvent =
       index: number
       reason: 'abandoned' | 'paused'
     }
-  | { name: 'lifeline_used'; lifeline: LifelineKind; mode: RunMode }
+  /** `RunMode` only while the route format is still played. */
+  | { name: 'lifeline_used'; lifeline: LifelineKind; mode: RunMode | GameMode }
   | { name: 'rewarded_ad_outcome'; outcome: RewardedAdOutcome }
   | { name: 'daily_completed'; utcDate: string; correct: number }
   | { name: 'postcard_unlocked'; cityId: string }
+  | { name: 'game_started'; mode: GameMode; resumed: boolean }
+  /** The daily challenge awards no stars and reports `stars: 0`. */
+  | { name: 'game_completed'; mode: GameMode; correct: number; stars: number }
+  | {
+      name: 'game_left'
+      mode: GameMode
+      /** Question number within the run, 1-based like `question_resolved.index`. */
+      index: number
+      reason: 'abandoned' | 'paused'
+    }
+  | { name: 'stamp_earned'; cityId: string; stamp: 'silver' | 'gold' }
+  | { name: 'level_unlocked'; level: 'hard' | 'expert' }
 
 /**
  * Raw key-value persistence (localStorage or a portal data module).
