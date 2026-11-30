@@ -118,8 +118,8 @@ interface PartialMusic {
   size: number | undefined
   /** The strong `ETag`, or else the `Last-Modified`, of the first answer; a request for the rest sends it as `If-Range`. */
   validator: string | undefined
-  /** `ETag` (weak ones too) and `Last-Modified` of the first answer, which the answer for the rest must repeat. */
-  version: string | undefined
+  /** `ETag` (weak ones too) of the first answer, which the answer for the rest must repeat. */
+  version: string | null | undefined
   request: AbortController | undefined
 }
 
@@ -141,9 +141,13 @@ function resumeValidator(headers: Headers): string | undefined {
   return headers.get('Last-Modified') ?? undefined
 }
 
-/** Only compared, never sent: unlike `If-Range`, the check may use a weak `ETag` beside `Last-Modified`. */
-function fileVersion(headers: Headers): string {
-  return `${headers.get('ETag') ?? ''} ${headers.get('Last-Modified') ?? ''}`
+/**
+ * Only compared, never sent: unlike `If-Range`, the check may use a weak `ETag`, which tells apart files that
+ * `Last-Modified` (whole seconds) does not. `Last-Modified` itself is checked only as the validator, since a server
+ * need not repeat it beside a strong `ETag`.
+ */
+function fileVersion(headers: Headers): string | null {
+  return headers.get('ETag')
 }
 
 function joinChunks({ chunks, bytes }: PartialMusic): ArrayBuffer {
@@ -257,8 +261,9 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
       const sameFile =
         range?.start === partial.bytes &&
         (!resuming || (range.size === partial.size && validator === partial.validator && fileVersion(response.headers) === partial.version))
-      // An error such as 416 answering the request for the rest, or the rest of another version, cannot be joined to
-      // the bytes kept, and asking the same again would get the same answer; the next input fetches the file whole.
+      // Any error answering the request for the rest (416, 404, 5xx…) or the rest of another version cannot be joined to
+      // the bytes kept, and asking for the same range again would risk the same answer; the next input fetches the file
+      // whole, so those bytes are fetched a second time.
       if ((resuming && !response.ok) || (response.status === 206 && !sameFile)) {
         void response.body?.cancel()
         partial.request = undefined

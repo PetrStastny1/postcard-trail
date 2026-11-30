@@ -1652,3 +1652,20 @@ test('M8 with a weak ETag that changed under the same Last-Modified the rest is 
   await answerFetch((call) => call.succeedIgnoringRange())
   assert.deepEqual(playingUrls(context), [MENU_URL])
 })
+
+test('M8 a rest answered with the same strong ETag but no Last-Modified completes the track', async () => {
+  const { feedback, context, menu } = await downloadingMenu()
+  menu.startPartial({ validators: { ETag: '"v1"', 'Last-Modified': 'Sun, 29 Nov 2026 22:30:37 GMT' } })
+  menu.send(5)
+  await elapse()
+  feedback.holdMusicDownloads()()
+  await elapse()
+  assert.equal(fetchCalls[1]?.ifRange, '"v1"')
+  await answerFetch((call) => {
+    call.startPartial({ validators: { ETag: '"v1"' } })
+    call.send(MENU_BYTES - 5)
+    call.end()
+  })
+  assert.deepEqual(playingUrls(context), [MENU_URL], 'the server need not repeat Last-Modified beside a strong ETag')
+  assert.deepEqual(requestedUrls(), [MENU_URL, MENU_URL, GAME_URL])
+})
