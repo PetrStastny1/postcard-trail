@@ -2,18 +2,18 @@
 
 **Trasa** — Syntagma → Národní zahrada → Panathénský stadion → Olympieion → Akropole → Plaka a Monastiraki.
 **Pohlednice** — scéna ATH08.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ATH03 a ATH09 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ATH03 a ATH09 ověřeny týž den. Otázka a volby ATH01 upraveny a ověřeny 1. 12. 2026 podle rozhodnutí arbitra. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## ATH01 · Lehká
 
-- **Místo CS / EN** — Před parlamentem / In front of the Parliament.
-- **Scéna** — Celá postava strážného u budky, skládaná bílá suknice a červené boty s černými bambulemi, za nimi světlé průčelí parlamentu.
-- **Popis scény CS / EN** — Strážný v bílé skládané suknici a červených botách u budky / A guard in a pleated white kilt and red shoes, beside a sentry box.
-- **CS** — Jak se jmenuje čestná stráž v záběru? **Evzoni** · Švýcarská garda · Carabinieri · Královská garda.
-- **EN** — What is the ceremonial guard in the image called? **Evzones** · Swiss Guard · Carabinieri · King’s Guard.
-- **Po odpovědi CS** — Před parlamentem stojí evzon v červených botách tsarouchia s černými bambulemi na špičkách.
-- **After answering EN** — In front of the Parliament, an Evzone stands guard in red tsarouchia shoes with black pom-poms on the toes.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Evzones>), [fotografický podklad](<https://en.wikipedia.org/wiki/Evzones#Uniform>)
+- **Místo CS / EN** — U strážní budky / By a sentry box.
+- **Scéna** — Celá postava strážného u budky, skládaná bílá suknice a červené boty s černými bambulemi, za nimi světlá budova se sloupovým středem a vlajkou na střeše a pod ní zeď s reliéfem ležícího vojáka.
+- **Popis scény CS / EN** — Strážný v bílé skládané suknici a červených botách u budky, za ním světlá budova se sloupovým středem a pod ní zeď s reliéfem ležícího vojáka / A guard in a pleated white kilt and red shoes beside a sentry box, in front of a pale building with a columned centre above a wall with a relief of a lying soldier.
+- **CS** — Před kterou budovou stojí stráž? **Řecký parlament** · Zappeion · Akademie v Aténách · Řecká národní knihovna.
+- **EN** — Which building is the guard standing in front of? **Hellenic Parliament** · Zappeion · Academy of Athens · National Library of Greece.
+- **Po odpovědi CS** — Před Řeckým parlamentem hlídá evzon v červených botách tsarouchia Hrob neznámého vojína.
+- **After answering EN** — In front of the Hellenic Parliament, an Evzone in red tsarouchia shoes guards the Tomb of the Unknown Soldier.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Evzones>), [Řecký parlament](<https://en.wikipedia.org/wiki/Hellenic_Parliament>), [Prezidentská garda a Hrob neznámého vojína](<https://en.wikipedia.org/wiki/Presidential_Guard_(Greece)>), [Zappeion](<https://en.wikipedia.org/wiki/Zappeion>), [Akademie v Aténách](<https://en.wikipedia.org/wiki/Academy_of_Athens_(modern)>), [Řecká národní knihovna](<https://en.wikipedia.org/wiki/National_Library_of_Greece>), [fotografický podklad](<https://en.wikipedia.org/wiki/Evzones#Uniform>)
 
 ## ATH02 · Lehká
 
@@ -22,8 +22,8 @@
 - **Popis scény CS / EN** — Ze širokých schodů pohled přes dlážděné náměstí ke kulaté fontáně mezi stromy a kavárnami / From broad steps, a view across a paved square to a round fountain among trees and cafés.
 - **CS** — Které aténské náměstí máš před sebou? Monastiraki · Omonia · Kotzia · **Syntagma**.
 - **EN** — Which Athens square is in front of you? Monastiraki · Omonia · Kotzia · **Syntagma**.
-- **Po odpovědi CS** — Z horních schodů náměstí Syntagma se díváš dolů k fontáně a budova řeckého parlamentu stojí za tvými zády.
-- **After answering EN** — From the upper steps of Syntagma Square, you look down to the fountain, with the Greek Parliament behind you.
+- **Po odpovědi CS** — Z horních schodů náměstí Syntagma se díváš dolů po ose náměstí ke kulaté fontáně.
+- **After answering EN** — From the upper steps of Syntagma Square, you look down along the square to the round fountain.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Syntagma_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Syntagma_Square_at_night_on_August_6,_2020.jpg>).
 
 ## ATH03 · Lehká
@@ -97,8 +97,8 @@
 - **Místo CS / EN** — V římské agoře pod skálou s chrámy / In the Roman Agora below the ancient citadel rock.
 - **Scéna** — Osmiboká kamenná věž s reliéfními postavami vysoko pod střechou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Osmiboká kamenná věž s reliéfními postavami vysoko pod střechou / An octagonal stone tower with relief figures high beneath the roof.
-- **CS** — Kterou aténskou antickou památku vidíš? **Aerides** · Lysikratův pomník · Filopappův pomník · Hadriánův oblouk.
-- **EN** — Which ancient Athens monument can you see? **Aerides** · Lysicrates Monument · Philopappos Monument · Arch of Hadrian.
+- **CS** — Kterou aténskou antickou památku máš před sebou? **Aerides** · Lysikratův pomník · Filopappův pomník · Hadriánův oblouk.
+- **EN** — Which ancient Athens monument is in front of you? **Aerides** · Lysicrates Monument · Philopappos Monument · Arch of Hadrian.
 - **Po odpovědi CS** — V římské agoře pod skálou s chrámy stojí Aerides, osmiboká kamenná Věž větrů s reliéfními postavami vysoko pod střechou.
 - **After answering EN** — In the Roman Agora below the ancient citadel rock stands the Aerides, the octagonal stone Tower of the Winds with relief figures high beneath the roof.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tower_of_the_Winds>), [Lysikratův pomník](<https://en.wikipedia.org/wiki/Choragic_Monument_of_Lysicrates>), [Filopappův pomník](<https://en.wikipedia.org/wiki/Philopappos_Monument>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_Clocktower_of_Andronicus_Cyrrhestes_in_Athens_on_May_6,_2021.jpg>)

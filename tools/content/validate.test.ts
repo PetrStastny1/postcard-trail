@@ -703,7 +703,8 @@ describe('city name only in the correct choice', () => {
   test('a correct choice that alone names the city is reported per language, whatever the case, diacritics or word form', () => {
     const root = copyContent()
     editStop(root, 'amsterdam', 'AMS01', (stop) => {
-      stop.choices[2].label = { en: 'Royal Palace', cs: 'Královský palác' }
+      const correct = stop.choices.find((choice) => choice.id === stop.correctChoiceId)
+      if (correct) correct.label = { en: 'Amsterdam Centraal', cs: 'Amsterdam Centraal' }
     })
     editStop(root, 'vienna', 'VIE10', (stop) => {
       stop.choices[3].label = { en: 'Leopold Museum', cs: 'Muzeum Leopold' }
@@ -716,6 +717,23 @@ describe('city name only in the correct choice', () => {
         'amsterdam AMS01: only the correct cs choice "Amsterdam Centraal" names the city',
         'vienna VIE10: only the correct en choice "Wien Museum" names the city',
         'vienna VIE10: only the correct cs choice "VÍDEŇSKÉ MUZEUM" names the city',
+      ],
+    )
+  })
+
+  test('a local name with a letter such as ø that folding keeps is found too', () => {
+    const root = copyContent()
+    editStop(root, 'copenhagen', 'CPH01', (stop) => {
+      for (const choice of stop.choices) {
+        if (choice.id === stop.correctChoiceId) choice.label.en = 'Københavns Rådhus'
+        else if (choice.label.en === 'Copenhagen Opera House') choice.label = { en: 'Amalienborg', cs: 'Amalienborg' }
+      }
+    })
+    assert.deepEqual(
+      factProblems(root).filter((problem) => problem.includes('names the city')),
+      [
+        'copenhagen CPH01: only the correct en choice "Københavns Rådhus" names the city',
+        'copenhagen CPH01: only the correct cs choice "Kodaňská radnice" names the city',
       ],
     )
   })

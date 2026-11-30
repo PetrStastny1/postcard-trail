@@ -457,8 +457,8 @@
         {
           "id": "b",
           "label": {
-            "en": "Dublin Castle",
-            "cs": "Dublinský hrad"
+            "en": "Leinster House",
+            "cs": "Leinster House"
           }
         },
         {
@@ -471,8 +471,8 @@
         {
           "id": "d",
           "label": {
-            "en": "Dublin City Hall",
-            "cs": "Dublinská radnice"
+            "en": "City Hall",
+            "cs": "City Hall"
           }
         }
       ],
@@ -482,8 +482,7 @@
         "cs": "U City Hall na Dame Street je dobře vidět kamenný portikus na schodech těsně u uliční křižovatky."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/City_Hall,_Dublin",
-        "https://en.wikipedia.org/wiki/Dublin_Castle"
+        "https://en.wikipedia.org/wiki/City_Hall,_Dublin"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Dublin_City_Hall_2018a.jpg"

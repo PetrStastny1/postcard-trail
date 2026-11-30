@@ -2,7 +2,7 @@
 
 **Trasa** — Trinity College → Grafton Street → St Stephen’s Green → Merrion Square → Kildare Street → Temple Bar → Liffey.
 **Pohlednice** — scéna DUB10.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby DUB08 ověřeny týž den. Záběry DUB02 a DUB06 upraveny podle finálních ilustrací 29. 11. 2026, týž den z DUB09 odstraněn odkaz na chybnou volbu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, název správné volby DUB08 ověřen týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: DUB08. Záběry DUB02 a DUB06 upraveny podle finálních ilustrací 29. 11. 2026, týž den z DUB09 odstraněn odkaz na chybnou volbu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## DUB01 · Lehká
 
@@ -86,11 +86,11 @@
 - **Místo CS / EN** — U City Hall na Dame Street / Outside City Hall on Dame Street.
 - **Scéna** — Kamenný portikus na schodech těsně u uliční křižovatky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Kamenný portikus na schodech těsně u uliční křižovatky / A stone portico on steps close to the street corner.
-- **CS** — Kterou stavbu máš před sebou? General Post Office · Dublinský hrad · Four Courts · **Dublinská radnice**.
-- **EN** — Which building is in front of you? General Post Office · Dublin Castle · Four Courts · **Dublin City Hall**.
+- **CS** — Kterou stavbu máš před sebou? General Post Office · Leinster House · Four Courts · **City Hall**.
+- **EN** — Which building is in front of you? General Post Office · Leinster House · Four Courts · **City Hall**.
 - **Po odpovědi CS** — U City Hall na Dame Street je dobře vidět kamenný portikus na schodech těsně u uliční křižovatky.
 - **After answering EN** — Outside City Hall on Dame Street, you can see a stone portico on steps close to the street corner.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/City_Hall,_Dublin>), [Dublinský hrad](<https://en.wikipedia.org/wiki/Dublin_Castle>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Dublin_City_Hall_2018a.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/City_Hall,_Dublin>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Dublin_City_Hall_2018a.jpg>)
 
 ## DUB09 · Expert
 

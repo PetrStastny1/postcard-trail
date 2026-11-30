@@ -2,7 +2,7 @@
 
 **Trasa** — Braniborská brána → Reichstag → Unter den Linden → Muzejní ostrov → Alexanderplatz → Marienkirche.
 **Pohlednice** — scéna BER01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby BER01 a BER07 ověřeny týž den. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u BER08 odstraněn únik odpovědi z polí Scéna a Popis scény. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby BER01 a BER07 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: BER07. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u BER08 odstraněn únik odpovědi z polí Scéna a Popis scény. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## BER01 · Lehká
 
@@ -75,11 +75,11 @@
 - **Místo CS / EN** — Na Lustgartenu / In the Lustgarten.
 - **Scéna** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem / A large green dome with smaller domes beyond a wide lawn.
-- **CS** — Kterou stavbu s kupolemi vidíš? Neue Synagoge Berlin · Katedrála sv. Hedviky · **Berlínský dóm** · Francouzský dóm.
-- **EN** — Which domed building can you see? Neue Synagoge Berlin · St Hedwig’s Cathedral · **Berlin Cathedral** · French Cathedral.
+- **CS** — Kterou stavbu s kupolemi vidíš? Nová synagoga v Berlíně · Katedrála sv. Hedviky · **Berlínský dóm** · Francouzský dóm.
+- **EN** — Which domed building can you see? New Synagogue Berlin · St Hedwig’s Cathedral · **Berlin Cathedral** · French Cathedral.
 - **Po odpovědi CS** — Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem.
 - **After answering EN** — In the Lustgarten, you can see a large green dome with smaller domes beyond a wide lawn.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Berlin_Cathedral>), [Neue Synagoge Berlin](<https://www.berlin.de/en/attractions-and-sights/3560461-3104052-new-synagogue.en.html>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Berlin_Cathedral>), [Nová synagoga v Berlíně](<https://www.berlin.de/en/attractions-and-sights/3560461-3104052-new-synagogue.en.html>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg>)
 
 ## BER08 · Těžká
 

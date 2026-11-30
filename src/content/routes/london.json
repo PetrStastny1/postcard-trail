@@ -208,7 +208,7 @@
       },
       "question": {
         "en": "Which London landmark can you see on the waterfront?",
-        "cs": "Kterou londýnskou dominantu vidíš na protějším nábřeží?"
+        "cs": "Kterou londýnskou dominantu vidíš na nábřeží?"
       },
       "choices": [
         {
@@ -529,8 +529,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Kensington Palace",
-            "cs": "Kensingtonský palác"
+            "en": "Jewel Tower",
+            "cs": "Jewel Tower"
           }
         },
         {
@@ -548,14 +548,15 @@
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Tower_of_London",
-        "https://en.wikipedia.org/wiki/London_Bridge"
+        "https://en.wikipedia.org/wiki/London_Bridge",
+        "https://en.wikipedia.org/wiki/Jewel_Tower"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Čtvercový White Tower se čtyřmi nárožními věžicemi za vnější hradbou těsně u vody. Kensingtonský a Buckinghamský palác mají dlouhá obytná průčelí, London Bridge je nízký most bez věží."
+      "distinguishingFeature": "Čtvercový White Tower se čtyřmi nárožními věžicemi za vnější hradbou těsně u vody. Jewel Tower je malá samostatná kamenná věž bez nárožních věžic a vnější hradby, Buckinghamský palác má dlouhé obytné průčelí a London Bridge je nízký most bez věží."
     },
     {
       "id": "LON10",

@@ -503,8 +503,8 @@
         "cs": "Od kavárenského stolku pohled přes náměstí na cihlový kostel: uprostřed kaple pod tmavou kupolí se zlatými ozdobami, vpravo vysoká věž, jejíž prolamovanou kovovou špicí prosvítá obloha"
       },
       "question": {
-        "en": "Which Stockholm church has an openwork metal spire and stands on a small island at the western edge of the city centre?",
-        "cs": "Který stockholmský kostel má prolamovanou kovovou špici a stojí na malém ostrově na západním okraji centra?"
+        "en": "Which Stockholm church has an openwork metal spire?",
+        "cs": "Který stockholmský kostel má prolamovanou kovovou špici?"
       },
       "choices": [
         {
@@ -549,7 +549,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; samostatný ostrůvek uvádí otázka. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou."
+      "distinguishingFeature": "Cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou."
     },
     {
       "id": "STO10",

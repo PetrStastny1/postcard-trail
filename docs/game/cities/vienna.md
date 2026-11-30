@@ -2,7 +2,7 @@
 
 **Trasa** — Stephansplatz → Graben → Hofburg → Ringstraße → Karlovo náměstí.
 **Pohlednice** — scéna VIE01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby VIE10 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby VIE10 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: VIE10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## VIE01 · Lehká
 
@@ -110,9 +110,9 @@
 - **Místo CS / EN** — Před muzeem / Outside the museum.
 - **Scéna** — Z prostranství před muzeem zachytit původní nižší světlé průčelí a novou tmavou vodorovnou nástavbu nad ním, vstupní nápis je mimo obraz.
 - **Popis scény CS / EN** — Starší světlá fasáda pod širokým tmavým vodorovným přesahem a otevřený prostor před ní / An older pale façade below a broad dark overhang, with open space in front.
-- **CS** — Které muzeum ve Vídni má nad starším kamenným průčelím tmavou vysunutou nástavbu? **Vídeňské muzeum** · Muzeum MAK · Albertina · Technisches Museum Wien.
-- **EN** — Which museum in Vienna has a dark projecting extension above its older stone façade? **Wien Museum** · MAK Museum · Albertina · Technisches Museum Wien.
+- **CS** — Které muzeum ve Vídni má nad starším kamenným průčelím tmavou vysunutou nástavbu? **Vídeňské muzeum** · Muzeum MAK · Muzeum dějin umění · Technické muzeum Vídeň.
+- **EN** — Which museum in Vienna has a dark projecting extension above its older stone façade? **Wien Museum** · MAK Museum · Kunsthistorisches Museum · Technisches Museum Wien.
 - **Po odpovědi CS** — Vídeňské muzeum má tmavou nástavbu nad původním kamenným průčelím.
 - **After answering EN** — The Wien Museum has a dark extension above its older stone frontage.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Wien_Museum>), [Technisches Museum Wien](<https://en.wikipedia.org/wiki/Technisches_Museum_Wien>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Au%C3%9Fenansicht_des_Wien_Museums,_Karlsplatz,_Wien.jpg>)
-- **Rozlišovací znak** — Dvě vrstvy stavby jsou čitelné společně: původní nízká kamenná fasáda a moderní horní blok. MAK, Albertina a Technisches Museum Wien nemají stejnou přístavbu ani toto prostranství před vstupem.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Wien_Museum>), [Technisches Museum Wien](<https://en.wikipedia.org/wiki/Technisches_Museum_Wien>), [Muzeum dějin umění](<https://en.wikipedia.org/wiki/Kunsthistorisches_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Au%C3%9Fenansicht_des_Wien_Museums,_Karlsplatz,_Wien.jpg>)
+- **Rozlišovací znak** — Dvě vrstvy stavby jsou čitelné společně: původní nízká kamenná fasáda a moderní horní blok. MAK, Muzeum dějin umění a Technické muzeum nemají moderní přesah nad starší fasádou ani toto prostranství před vstupem.

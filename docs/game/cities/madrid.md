@@ -2,7 +2,7 @@
 
 **Trasa** — Královský palác → Almudena → Plaza Mayor → Sol → Gran Vía → Paseo del Prado → Retiro.
 **Pohlednice** — scéna MAD09.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: MAD10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## MAD01 · Lehká
 
@@ -112,7 +112,7 @@
 - **Popis scény CS / EN** — Skleněné stěny a železná konstrukce se třemi rameny u jezírka / Glass walls and a three-armed iron framework beside a pond.
 - **CS** — Která stavba s vysokými štíty stojí u malého jezírka ve velkém madridském parku? **Křišťálový palác** · Palacio de Velázquez · Královská observatoř · Palacio de Cibeles.
 - **EN** — Which building with tall gables stands by a small pond in a large Madrid park? **Crystal Palace** · Palacio de Velázquez · Royal Observatory · Palacio de Cibeles.
-- **Po odpovědi CS** — U malého parkového jezírka je dobře vidět skleněné stěny a železná konstrukce se třemi rameny u jezírka.
+- **Po odpovědi CS** — U malého parkového jezírka jsou dobře vidět skleněné stěny a železná konstrukce se třemi rameny.
 - **After answering EN** — By a small park pond, you can see glass walls and a three-armed iron framework beside a pond.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Palacio_de_Cristal_del_Retiro>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Palacio_de_Cristal,_Retiro,_Madrid.jpg>)
 - **Rozlišovací znak** — Křišťálový palác je skleněný pavilon s železným rámem a vysokými štíty u jezírka. Palác Velázquez má masivní zdi, hvězdárna a Cibeles jiné siluety.
