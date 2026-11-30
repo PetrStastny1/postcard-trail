@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Postcard Trail – klikací mockup nového formátu (varianta A)</title>
+    <link rel="stylesheet" href="../../../src/styles/tokens.css" />
+    <link rel="stylesheet" href="./mockup.css" />
+  </head>
+  <body>
+    <div class="mockup">
+      <div class="mockup-stage" id="mockup-stage">
+        <div class="device-holder" id="device-holder">
+          <div class="device" id="device">
+            <div class="game" id="game"></div>
+            <p class="visually-hidden" id="game-live" aria-live="polite"></p>
+            <p class="mockup-toast" id="mockup-toast" role="status" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="mockup-panel" id="mockup-panel" aria-labelledby="panel-title">
+        <header class="panel-head">
+          <p class="panel-badge">Mockup · není součást hry</p>
+          <h1 class="panel-title" id="panel-title">Nový formát hry: varianta A</h1>
+          <p>Klikej ve hře jako na telefonu. Všechny obrazovky sdílejí jeden stav: odpovědi ze hry i z denní výzvy se hned promítnou do úrovní, mapy, sbírky a úvodu. Po obnovení stránky začíná mockup znovu od výchozího stavu.</p>
+        </header>
+
+        <section class="panel-section" aria-labelledby="panel-preset">
+          <h2 class="panel-heading" id="panel-preset">Výchozí stav</h2>
+          <div class="panel-buttons">
+            <button type="button" data-preset="new" aria-pressed="true">Nový hráč</button>
+            <button type="button" data-preset="returning" aria-pressed="false">Rozehraný hráč</button>
+          </div>
+          <p class="panel-note">Rozehraný hráč má za sebou 4 lehké, 2 těžké a 2 expertní hry, 3 denní výzvy a těžkou hru uloženou na 4. otázce.</p>
+        </section>
+
+        <section class="panel-section panel-preview" aria-labelledby="panel-size">
+          <h2 class="panel-heading" id="panel-size">Náhled</h2>
+          <div class="panel-buttons">
+            <button type="button" data-preview="phone" aria-pressed="true">Telefon 375 × 812</button>
+            <button type="button" data-preview="landscape" aria-pressed="false">Na šířku 812 × 375</button>
+            <button type="button" data-preview="desktop" aria-pressed="false">Počítač 1440 × 900</button>
+          </div>
+          <p class="panel-note" id="preview-scale"></p>
+          <a class="panel-link" href="./index.html?frame=full">Hra přes celé okno bez panelu</a>
+          <p class="panel-note">Zpět na panel tlačítkem Zpět v prohlížeči.</p>
+        </section>
+
+        <section class="panel-section" aria-labelledby="panel-jumps">
+          <h2 class="panel-heading" id="panel-jumps">Skok na obrazovku</h2>
+          <p class="panel-note">Skok do hry, na souhrn nebo na výsledek doplní chybějící odpovědi a nahradí rozehranou hru.</p>
+          <ul class="panel-jumps">
+            <li><button type="button" data-jump="title">Úvod</button></li>
+            <li><button type="button" data-jump="levels">Úrovně</button></li>
+            <li><button type="button" data-jump="question">Hra · otázka</button></li>
+            <li><button type="button" data-jump="result">Hra · výsledek odpovědi</button></li>
+            <li><button type="button" data-jump="flag">Hra · přelet na otázku na vlajku</button></li>
+            <li><button type="button" data-jump="pause">Hra · pauza</button></li>
+            <li><button type="button" data-jump="summary">Souhrn hry</button></li>
+            <li><button type="button" data-jump="map">Mapa</button></li>
+            <li><button type="button" data-jump="city">Detail města</button></li>
+            <li><button type="button" data-jump="review">Detail odehrané otázky</button></li>
+            <li><button type="button" data-jump="collection">Sbírka</button></li>
+            <li><button type="button" data-jump="cardWaiting">Karta čeká na pohlednici</button></li>
+            <li><button type="button" data-jump="cardExpert">Pohlednice ze scény Expertu</button></li>
+            <li><button type="button" data-jump="cardComplete">Hotová karta</button></li>
+            <li><button type="button" data-jump="daily">Denní výzva</button></li>
+            <li><button type="button" data-jump="dailyPlay">Denní výzva · hra</button></li>
+            <li><button type="button" data-jump="dailyResult">Denní výzva · výsledek</button></li>
+          </ul>
+          <p class="panel-note">Poslední tři karty ukazuje rozehraný hráč. U nového hráče skok otevře nejbližší kartu.</p>
+        </section>
+
+        <section class="panel-section" aria-labelledby="panel-options">
+          <h2 class="panel-heading" id="panel-options">Možnosti</h2>
+          <label class="panel-check"><input type="checkbox" name="reduced-motion" /> Omezit pohyb (přelet se nahradí okamžitou změnou)</label>
+          <label class="panel-check"><input type="checkbox" name="clock-stopped" /> Zastavit čas na otázku</label>
+        </section>
+
+        <section class="panel-section" aria-labelledby="panel-rules">
+          <h2 class="panel-heading" id="panel-rules">Co mockup ukazuje</h2>
+          <ul class="panel-list">
+            <li>Hra má 10 otázek jedné úrovně z 10 různých měst. Čas na otázku: Lehká 25 s, Těžká 20 s, Expert 18 s.</li>
+            <li>Hvězdy: 0–3 správné 0 ★, 4–6 1 ★, 7–8 2 ★, 9–10 3 ★. Těžká se odemkne Lehkou hrou s 1 ★, Expert Těžkou hrou se 2 ★.</li>
+            <li>Pohlednice za 2 lehké otázky města správně, stříbrné razítko za 2 těžké, zlaté za obě expertní. Celkem 20 pohlednic a 60 kusů sbírky.</li>
+            <li>Denní výzva: 5 otázek z 5 měst (Lehká, Lehká, Těžká, Těžká, Expert), bez hvězd, správné odpovědi se počítají do sbírky.</li>
+            <li><strong>Nastavení:</strong> beze změny proti dnešní hře, mockup ho neukazuje.</li>
+            <li>Texty otázek jsou z <code>docs/game/cities/</code> s opravami z NAVRH-MIX-OTAZKY.md. Otázky BRA01, PAR01, BER01, LON03, PAR03, ATH03 a LIS07 čekají na ověření oprav, proto je mockup nehraje. Nehraje ani VIE10, protože navržená otázka „Které vídeňské muzeum…“ obsahuje název odpovědi „Vídeňské muzeum“.</li>
+            <li>Skutečná kola, seedy a ukládání mockup zjednodušuje: hry se vybírají pevně, aby každé načtení začínalo stejně.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./europe.js"></script>
+    <script src="./model.js"></script>
+    <script src="./mockup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,440 @@
+/**
+ * Checks the clickable mockup from file:// in Chromium, WebKit and Firefox and saves the screenshots for review
+ * (JPEG, since the real scenes make PNG screenshots about four times larger).
+ * Outside playwright.config.ts on purpose: the mockup is not part of the game build.
+ *
+ * Run from the repository root: node docs/design/mockup-mix/check.mjs [--no-screens]
+ * Needs the Playwright browsers: npx playwright install chromium webkit firefox
+ */
+import { chromium, firefox, webkit } from '@playwright/test'
+import { mkdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { dirname, join } from 'node:path'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const pageUrl = pathToFileURL(join(here, 'index.html')).href
+const fullUrl = `${pageUrl}?frame=full`
+const screensDir = join(here, 'screens')
+const takeScreens = !process.argv.includes('--no-screens')
+const data = (() => {
+  const window = {}
+  new Function('window', readFileSync(join(here, 'data.js'), 'utf8'))(window)
+  return window.MOCKUP_DATA
+})()
+
+const failures = []
+const notRun = []
+let checks = 0
+
+function expect(condition, message) {
+  checks += 1
+  if (!condition) failures.push(message)
+}
+
+async function jump(page, name) {
+  await page.evaluate((jumpName) => document.querySelector(`[data-jump="${jumpName}"]`).click(), name)
+  await page.waitForTimeout(120)
+}
+
+async function preset(page, name) {
+  await page.evaluate((presetName) => document.querySelector(`[data-preset="${presetName}"]`).click(), name)
+}
+
+async function stopClock(page) {
+  await page.evaluate(() => {
+    const box = document.querySelector('[name="clock-stopped"]')
+    if (!box.checked) box.click()
+  })
+}
+
+async function currentStop(page) {
+  const src = await page.getAttribute('.scene-art', 'src')
+  return data.stops[src.match(/(\w+)\.webp$/)[1]]
+}
+
+const cityName = (cityId) => data.cities.find((city) => city.id === cityId).name
+
+/** Everything a player can see or hear on the play screen outside the choices, including the pause window. */
+async function playTextOutsideChoices(page) {
+  return page.evaluate(() => {
+    const play = document.querySelector('.play').cloneNode(true)
+    play.querySelector('.choices').remove()
+    const attributes = [...play.querySelectorAll('[aria-label], [alt], [title]')].map((node) => `${node.getAttribute('aria-label') ?? ''} ${node.getAttribute('alt') ?? ''}`)
+    return `${play.textContent} ${attributes.join(' ')} ${document.getElementById('game-live').textContent}`
+  })
+}
+
+/** Answers the open question: by key for the first question, by click otherwise. */
+async function answer(page, correct, { useKey = false } = {}) {
+  const current = await currentStop(page)
+  const index = correct ? current.correct : (current.correct + 1) % 4
+  if (useKey) await page.keyboard.press(String(index + 1))
+  else await page.click(`.choice[data-choice="${index}"]`)
+  await page.waitForSelector('.play[data-state="result"]')
+  return current
+}
+
+/** Next, and how long the flight stays on screen; 0 when there is none. */
+async function next(page) {
+  const started = Date.now()
+  await page.click('[data-action="next"]')
+  const flew = await page.waitForSelector('.flight', { timeout: 150 }).then(() => true, () => false)
+  if (!flew) return 0
+  await page.waitForSelector('.flight', { state: 'detached' })
+  return Date.now() - started
+}
+
+async function layoutProblems(page) {
+  return page.evaluate(() => {
+    const problems = []
+    if (document.documentElement.scrollWidth > window.innerWidth + 1) problems.push(`page scrolls sideways (${document.documentElement.scrollWidth} > ${window.innerWidth})`)
+    const game = document.getElementById('game').getBoundingClientRect()
+    for (const node of document.querySelectorAll('#game *')) {
+      if (node instanceof SVGElement && node.tagName !== 'svg') continue
+      if (node.closest('.visually-hidden')) continue
+      const rect = node.getBoundingClientRect()
+      if (rect.width === 0 || rect.height === 0) continue
+      if (rect.right > game.right + 1 || rect.left < game.left - 1) problems.push(`${node.className || node.tagName} sticks out sideways`)
+      const style = getComputedStyle(node)
+      if (['auto', 'scroll'].includes(style.overflowX) && node.scrollWidth > node.clientWidth + 1) problems.push(`${node.className} scrolls sideways`)
+    }
+    for (const control of document.querySelectorAll('#game button, #game a')) {
+      if (control.closest('[inert]')) continue
+      const rect = control.getBoundingClientRect()
+      if (rect.width === 0) continue
+      if (rect.width < 43.5 || rect.height < 43.5) problems.push(`target ${control.className || control.textContent.trim()} is ${Math.round(rect.width)} × ${Math.round(rect.height)}`)
+    }
+    return [...new Set(problems)]
+  })
+}
+
+async function openPage(browser, url, viewport, colorScheme = 'light') {
+  const context = await browser.newContext({ viewport, colorScheme })
+  const page = await context.newPage()
+  const outside = []
+  const errors = []
+  page.on('request', (request) => {
+    if (!request.url().startsWith('file:') && !request.url().startsWith('data:')) outside.push(request.url())
+  })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  await page.goto(url)
+  await page.waitForLoadState('load')
+  return { context, page, outside, errors }
+}
+
+/** M3, M4, M5, M6: a new player's first Lehká game with four right answers, the flag question third. */
+async function firstGame(browser, name) {
+  const { context, page, outside, errors } = await openPage(browser, fullUrl, { width: 375, height: 812 })
+  expect((await page.textContent('.title-play')).trim() === 'Hrát · Lehká', `${name}: title offers "Hrát · Lehká"`)
+  expect((await page.textContent('.title-progress')).includes('0/20'), `${name}: title shows postcards 0/20`)
+  await page.click('[data-action="levels"]')
+  const levelsText = await page.textContent('.level-list')
+  expect(levelsText.includes('Odemkne se za Lehkou hru s 1 ★') && levelsText.includes('Odemkne se za Těžkou hru se 2 ★'), `${name}: locks with conditions on levels`)
+  expect(levelsText.includes('25 s na otázku · kolo 1 · 0 z 80'), `${name}: Lehká shows time and round progress`)
+  await page.click('.window-bar [data-action="home"]')
+  await page.click('[data-action="play"]')
+  await stopClock(page)
+  const flights = []
+  let correctCount = 0
+  for (let index = 0; index < 10; index++) {
+    const current = await currentStop(page)
+    const title = (await page.textContent('.play-title')).trim()
+    const hidden = current.id === 'PAR02' || current.id === 'P01'
+    expect(title === (hidden ? `${index + 1}/10` : `${cityName(current.city)} · ${index + 1}/10`), `${name}: header of question ${index + 1} is "${title}"`)
+    const visible = await playTextOutsideChoices(page)
+    expect(!visible.includes(current.choices[current.correct]), `${name}: ${current.id} names its answer before the result`)
+    if (hidden) {
+      expect(index === 2, `${name}: the flag question is third`)
+      expect(!visible.includes(cityName(current.city)), `${name}: ${current.id} names its city before the result`)
+      await page.click('[data-action="pause"]')
+      const pauseText = await page.textContent('.sheet')
+      expect(!pauseText.includes(cityName(current.city)), `${name}: pause names the city of the flag question`)
+      await page.keyboard.press('Escape')
+    }
+    const right = index < 4
+    await answer(page, right, { useKey: index === 0 })
+    if (right) correctCount += 1
+    if (hidden) expect((await page.textContent('.play-title')).includes(cityName(current.city)), `${name}: the city shows with the result of the flag question`)
+    const verdict = (await page.textContent('.result-verdict')).trim()
+    expect(verdict === (right ? 'Správně!' : 'Tentokrát ne'), `${name}: verdict "${verdict}"`)
+    expect((await page.textContent('.result-sentence')).trim() === current.sentence, `${name}: sentence after ${current.id}`)
+    if (index === 1) {
+      await page.click('[data-action="next"]')
+      await page.waitForSelector('.flight')
+      const flagFlight = await page.evaluate(() => ({ unknown: !!document.querySelector('.flight-unknown'), names: [...document.querySelectorAll('.flight-name')].map((node) => node.textContent) }))
+      expect(flagFlight.unknown && flagFlight.names.length === 1, `${name}: flight to the flag question ends at a question mark without a name (${flagFlight.names})`)
+      await page.waitForSelector('.flight', { state: 'detached' })
+      continue
+    }
+    if (index < 9) flights.push(await next(page))
+  }
+  expect(flights.every((time) => time >= 380 && time < 900), `${name}: flights take about 400 ms (${flights.join(', ')})`)
+  await page.click('[data-action="next"]')
+  await page.waitForSelector('.summary-screen')
+  const summary = await page.textContent('.summary')
+  expect(summary.includes(`${correctCount}/10`), `${name}: summary score ${correctCount}/10`)
+  expect(summary.includes('1 ze 3 hvězd'), `${name}: four right answers give 1 ★`)
+  expect(summary.includes('Odemčeno: Těžká'), `${name}: four right answers unlock Těžká`)
+  expect((await page.textContent('.summary-stats')).includes('Nejlepší série4'), `${name}: best streak 4`)
+  expect((await page.$$('.result-city')).length === 10, `${name}: ten cities in the summary`)
+  await page.click('.window-bar [data-action="home"]')
+  expect((await page.textContent('.title-progress')).includes('★ 1'), `${name}: the star shows on the title`)
+  await page.click('[data-action="map"]')
+  await page.click('.city-row[data-city="rome"]')
+  expect((await page.$$('.tile[data-tile="correct"]')).length === 1, `${name}: Rome's detail shows its one right answer`)
+  await page.click('.tile[data-tile="correct"]')
+  expect((await page.textContent('.review-answer')).includes('Koloseum'), `${name}: the played tile shows the answer`)
+  expect((await page.$$('span.tile[data-tile="unplayed"]')).length === 9, `${name}: unplayed tiles cannot be opened`)
+  expect(outside.length === 0, `${name}: requests outside the repository: ${outside.join(', ')}`)
+  expect(errors.length === 0, `${name}: errors ${errors.join(' | ')}`)
+  expect((await page.evaluate(() => localStorage.length)) === 0, `${name}: nothing in localStorage`)
+  await context.close()
+}
+
+/** M6: a first Lehká game with three right answers does not unlock Těžká. M4: reduced motion has no flight. */
+async function weakGame(browser, name) {
+  const { context, page } = await openPage(browser, fullUrl, { width: 375, height: 812 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.click('[data-action="play"]')
+  await stopClock(page)
+  let flights = 0
+  for (let index = 0; index < 10; index++) {
+    await answer(page, index < 3)
+    if (index < 9) flights += (await next(page)) > 0 ? 1 : 0
+  }
+  expect(flights === 0, `${name}: reduced motion replaces the flight`)
+  await page.click('[data-action="next"]')
+  const summary = await page.textContent('.summary')
+  expect(summary.includes('3/10') && !summary.includes('Odemčeno'), `${name}: three right answers do not unlock Těžká`)
+  await page.click('[data-action="levels"]')
+  expect((await page.textContent('.level-list')).includes('Odemkne se za Lehkou hru s 1 ★'), `${name}: Těžká stays locked`)
+  await context.close()
+}
+
+/** M2, M8, M9: the returning player continues a saved game, plays today's daily challenge and sees it everywhere. */
+async function returningPlayer(browser, name) {
+  const { context, page, errors } = await openPage(browser, fullUrl, { width: 375, height: 812 })
+  await preset(page, 'returning')
+  expect((await page.textContent('.title-play')).trim() === 'Pokračovat · Těžká 4/10', `${name}: title offers to continue the saved game`)
+  await page.click('[data-action="continue"]')
+  expect((await page.textContent('.play-title')).includes('4/10'), `${name}: the saved game continues at question 4`)
+  await page.click('[data-action="leave"]')
+  expect((await page.textContent('.title-play')).includes('Pokračovat'), `${name}: × saves the game`)
+  const before = await page.textContent('.title-progress')
+  await page.click('[data-action="collection"]')
+  expect((await page.textContent('.postcard-card[data-city="prague"]')).includes('čeká na bronz'), `${name}: Prague waits for its postcard`)
+  await page.click('.postcard-card[data-city="london"]')
+  expect((await page.textContent('.card-detail')).includes('Tahle zastávka tě ještě čeká.'), `${name}: London's Expert postcard keeps its sentence`)
+  await page.keyboard.press('Escape')
+  await page.click('.postcard-card[data-city="dublin"]')
+  expect((await page.textContent('.card-detail')).includes(data.stops.DUB10.sentence), `${name}: Dublin's played Expert postcard shows its sentence`)
+  await page.click('.sheet .window-home')
+  await page.click('[data-action="map"]')
+  const copenhagenBefore = await page.textContent('.city-row[data-city="copenhagen"] .city-count')
+  await page.click('.window-bar [data-action="home"]')
+  await page.click('[data-action="daily"]')
+  expect((await page.textContent('.daily')).includes('5 otázek · 5 měst'), `${name}: daily overview`)
+  await page.click('[data-action="daily-start"]')
+  await stopClock(page)
+  const slots = []
+  for (let index = 0; index < 5; index++) {
+    slots.push((await page.textContent('.difficulty')).trim())
+    const timer = (await page.textContent('.timer-seconds')).trim()
+    slots.push(timer)
+    const current = await answer(page, true)
+    expect(current.id === ['CPH02', 'LIS03', 'VIE06', 'HEL07', 'MAD09'][index], `${name}: daily question ${index + 1}`)
+    if (index < 4) await next(page)
+  }
+  expect(slots.join() === 'Lehká,25 s,Lehká,25 s,Těžká,20 s,Těžká,20 s,Expert,18 s', `${name}: daily slots ${slots.join()}`)
+  await page.click('[data-action="next"]')
+  expect((await page.textContent('.summary')).includes('5/5') && (await page.textContent('.summary')).includes('4 dny'), `${name}: daily result with the streak`)
+  await page.click('[data-action="daily"]')
+  expect((await page.textContent('.daily')).includes('Dnešní výzva je hotová'), `${name}: daily done today`)
+  await page.click('.window-bar [data-action="home"]')
+  expect((await page.textContent('.title-progress')) !== before, `${name}: the title totals change after the daily challenge`)
+  await page.click('[data-action="map"]')
+  const copenhagenAfter = await page.textContent('.city-row[data-city="copenhagen"] .city-count')
+  expect(Number.parseInt(copenhagenAfter) === Number.parseInt(copenhagenBefore) + 1, `${name}: the daily answer shows on the map (${copenhagenBefore} → ${copenhagenAfter})`)
+  expect(errors.length === 0, `${name}: errors ${errors.join(' | ')}`)
+  await context.close()
+}
+
+/** Windows, the map zoom, the confirmation before a new game and the clock running out. */
+async function interactions(browser, name, { clock }) {
+  const { context, page, errors } = await openPage(browser, fullUrl, { width: 375, height: 812 })
+  await preset(page, 'returning')
+  await page.click('[data-action="levels"]')
+  await page.click('[data-action="level-play"][data-level="L"]')
+  expect((await page.textContent('.sheet')).includes('Zahodit rozehranou hru?'), `${name}: a new game asks before it discards the saved one`)
+  await page.click('[data-focus-id="confirm-keep"]')
+  expect(await page.evaluate(() => document.activeElement.dataset.focusId === 'level-L'), `${name}: focus returns to the level after the window closes`)
+  await page.click('[data-action="level-play"][data-level="L"]')
+  await page.click('[data-action="discard-start"]')
+  expect((await page.textContent('.difficulty')).trim() === 'Lehká', `${name}: discard and start opens a Lehká game`)
+  await page.click('.zoom-button')
+  expect(await page.isVisible('.zoom-art'), `${name}: the scene enlarges`)
+  await page.keyboard.press('Escape')
+  expect(!(await page.isVisible('.zoom-art')), `${name}: Escape closes the enlarged scene`)
+  await page.click('[data-action="fifty"]')
+  expect((await page.$$('.choice.is-removed')).length === 2, `${name}: 50:50 takes away two choices`)
+  const before = Number.parseInt(await page.textContent('.timer-seconds'))
+  await page.click('[data-action="extra"]')
+  expect(Number.parseInt(await page.textContent('.timer-seconds')) >= before + 9, `${name}: +10 s adds time`)
+  await page.click('[data-action="leave"]')
+  await page.click('[data-action="map"]')
+  const cluster = await page.$('.map-cluster')
+  if (cluster) {
+    await cluster.click()
+    expect(await page.isVisible('.map-zoom-out'), `${name}: a group zooms the map in`)
+    expect((await page.$$('.map-label')).length > 0, `${name}: zoomed in, the cities have names`)
+    await page.click('.map-zoom-out')
+  }
+  if (clock) {
+    await page.click('.window-bar [data-action="home"]')
+    await page.click('[data-action="continue"]')
+    await page.waitForSelector('.play[data-state="result"]', { timeout: 45000 })
+    expect((await page.textContent('.result-verdict')).includes('Čas vypršel'), `${name}: the clock runs out to "Čas vypršel"`)
+  }
+  expect(errors.length === 0, `${name}: errors ${errors.join(' | ')}`)
+  await context.close()
+}
+
+const screens = [
+  ['title', async () => {}],
+  ['levels', (page) => jump(page, 'levels')],
+  ['question', (page) => jump(page, 'question')],
+  ['result', (page) => jump(page, 'result')],
+  ['flight-flag', async (page) => {
+    await jump(page, 'flag')
+    await page.evaluate(() => {
+      document.querySelector('[data-action="next"]').click()
+    })
+    await page.waitForSelector('.flight')
+    await page.waitForTimeout(250)
+  }],
+  ['flag-question', async (page) => {
+    await page.waitForSelector('.flight', { state: 'detached' })
+  }],
+  ['pause', (page) => jump(page, 'pause')],
+  ['summary', async (page) => {
+    await jump(page, 'summary')
+    await page.waitForTimeout(700)
+  }],
+  ['map', (page) => jump(page, 'map')],
+  ['city', (page) => jump(page, 'city')],
+  ['review', (page) => jump(page, 'review')],
+  ['collection', (page) => jump(page, 'collection')],
+  ['card-waiting', (page) => jump(page, 'cardWaiting')],
+  ['card-expert', (page) => jump(page, 'cardExpert')],
+  ['card-complete', (page) => jump(page, 'cardComplete')],
+  ['daily', (page) => jump(page, 'daily')],
+  ['daily-question', (page) => jump(page, 'dailyPlay')],
+  // The third daily question is VIE06, a placeholder scene with its description under it.
+  ['placeholder-question', async (page) => {
+    for (let step = 0; step < 2; step++) {
+      await answer(page, true)
+      await next(page)
+    }
+  }],
+  ['daily-result', async (page) => {
+    await jump(page, 'dailyResult')
+    await page.waitForTimeout(700)
+  }],
+]
+
+const viewports = [
+  [320, 568],
+  [375, 812],
+  [568, 320],
+  [1440, 900],
+]
+
+/** M11: every screen of the returning player at the four sizes, without sideways overflow and with 44 px targets. */
+async function layouts(browser, name, save) {
+  for (const [width, height] of viewports) {
+    const { context, page, errors } = await openPage(browser, fullUrl, { width, height })
+    await preset(page, 'returning')
+    await stopClock(page)
+    for (const [screen, open] of screens) {
+      await open(page)
+      await page.waitForTimeout(80)
+      const problems = await layoutProblems(page)
+      expect(problems.length === 0, `${name} ${width}×${height} ${screen}: ${problems.join('; ')}`)
+      if (save) await page.screenshot({ path: join(screensDir, `${screen}.${width}x${height}.jpg`), quality: 85 })
+    }
+    expect(errors.length === 0, `${name} ${width}×${height}: errors ${errors.join(' | ')}`)
+    await context.close()
+  }
+}
+
+/** The page as Petr opens it: the panel beside the phone frame, and the light palette under a dark system scheme. */
+async function overview(browser, name) {
+  const { context, page } = await openPage(browser, pageUrl, { width: 1440, height: 900 })
+  await page.screenshot({ path: join(screensDir, `mockup-panel.${name}.1440x900.jpg`), quality: 85 })
+  await page.click('[data-preview="desktop"]')
+  await page.screenshot({ path: join(screensDir, `mockup-desktop-preview.${name}.1440x900.jpg`), quality: 85 })
+  await context.close()
+  const dark = await openPage(browser, fullUrl, { width: 375, height: 812 }, 'dark')
+  await preset(dark.page, 'returning')
+  await stopClock(dark.page)
+  await jump(dark.page, 'question')
+  const background = await dark.page.evaluate(() => getComputedStyle(document.querySelector('.game')).backgroundColor)
+  expect(background === 'rgb(255, 244, 224)', `${name}: light paper under a dark system scheme (${background})`)
+  await dark.page.screenshot({ path: join(screensDir, `question.375x812.dark.${name}.jpg`), quality: 85 })
+  await dark.context.close()
+}
+
+/** Keyboard: Tab reaches the controls with a visible focus ring, Escape closes a window. */
+async function keyboard(browser, name) {
+  const { context, page } = await openPage(browser, fullUrl, { width: 375, height: 812 })
+  // Safari moves Tab between buttons only with Option, as its default setting.
+  const tab = name === 'webkit' ? 'Alt+Tab' : 'Tab'
+  await page.keyboard.press(tab)
+  const ring = await page.evaluate(() => {
+    const style = getComputedStyle(document.activeElement)
+    return { tag: document.activeElement.tagName, outline: style.outlineStyle, width: style.outlineWidth }
+  })
+  expect(ring.tag === 'BUTTON' && ring.outline !== 'none', `${name}: focus ring on Tab (${JSON.stringify(ring)})`)
+  await page.keyboard.press('Enter')
+  await page.waitForSelector('.levels-screen')
+  await page.keyboard.press(tab)
+  await page.keyboard.press('Enter')
+  expect(await page.isVisible('.title'), `${name}: × closes the levels by keyboard`)
+  await context.close()
+}
+
+// M10: no question the mockup plays names its answer in the question or in the scene description (alt text, caption).
+for (const stop of Object.values(data.stops)) {
+  if (stop.leftOut) continue
+  const answerText = stop.choices[stop.correct].toLowerCase()
+  expect(!stop.question.toLowerCase().includes(answerText) && !stop.scene.toLowerCase().includes(answerText), `${stop.id} names its answer before the result`)
+}
+
+if (takeScreens) mkdirSync(screensDir, { recursive: true })
+for (const [name, type] of [
+  ['chromium', chromium],
+  ['webkit', webkit],
+  ['firefox', firefox],
+]) {
+  const browser = await type.launch().catch((error) => {
+    notRun.push(`${name}: ${error.message.split('\n').find((line) => line.includes('[err]') && !line.includes('headless')) ?? error.message.split('\n')[0]}`)
+    return null
+  })
+  if (!browser) continue
+  await firstGame(browser, name)
+  await weakGame(browser, name)
+  await returningPlayer(browser, name)
+  await keyboard(browser, name)
+  await interactions(browser, name, { clock: name === 'chromium' })
+  await layouts(browser, name, takeScreens && name === 'chromium')
+  if (takeScreens) await overview(browser, name)
+  await browser.close()
+}
+
+console.log(`${checks} checks, ${failures.length} failed`)
+for (const line of notRun) console.log(`NOT RUN ${line}`)
+for (const failure of failures) console.log(`FAIL ${failure}`)
+process.exitCode = failures.length ? 1 : 0
