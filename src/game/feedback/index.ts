@@ -118,6 +118,8 @@ interface PartialMusic {
   size: number | undefined
   /** The strong `ETag`, or else the `Last-Modified`, of the first answer; a request for the rest sends it as `If-Range`. */
   validator: string | undefined
+  /** `ETag` (weak ones too) and `Last-Modified` of the first answer, which the answer for the rest must repeat. */
+  version: string | undefined
   request: AbortController | undefined
 }
 
@@ -137,6 +139,11 @@ function resumeValidator(headers: Headers): string | undefined {
   const entityTag = headers.get('ETag')
   if (entityTag && !entityTag.startsWith('W/')) return entityTag
   return headers.get('Last-Modified') ?? undefined
+}
+
+/** Only compared, never sent: unlike `If-Range`, the check may use a weak `ETag` beside `Last-Modified`. */
+function fileVersion(headers: Headers): string {
+  return `${headers.get('ETag') ?? ''} ${headers.get('Last-Modified') ?? ''}`
 }
 
 function joinChunks({ chunks, bytes }: PartialMusic): ArrayBuffer {
@@ -234,7 +241,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
   }
 
   async function downloadMusic(track: MusicTrack): Promise<void> {
-    const partial = (partialMusic[track] ??= { chunks: [], bytes: 0, size: undefined, validator: undefined, request: undefined })
+    const partial = (partialMusic[track] ??= { chunks: [], bytes: 0, size: undefined, validator: undefined, version: undefined, request: undefined })
     const request = new AbortController()
     partial.request = request
     try {
@@ -244,25 +251,28 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
           ? undefined
           : { Range: `bytes=${partial.bytes}-`, ...(partial.validator ? { 'If-Range': partial.validator } : {}) },
       })
+      const resuming = partial.size !== undefined
+      const range = response.status === 206 ? contentRange(response.headers.get('Content-Range')) : undefined
+      const validator = resumeValidator(response.headers)
+      const sameFile =
+        range?.start === partial.bytes &&
+        (!resuming || (range.size === partial.size && validator === partial.validator && fileVersion(response.headers) === partial.version))
+      // An error such as 416 answering the request for the rest, or the rest of another version, cannot be joined to
+      // the bytes kept, and asking the same again would get the same answer; the next input fetches the file whole.
+      if ((resuming && !response.ok) || (response.status === 206 && !sameFile)) {
+        void response.body?.cancel()
+        partial.request = undefined
+        delete partialMusic[track]
+        wholeOnlyTracks.add(track)
+        musicLoadFailed = true
+        return
+      }
       if (!response.ok || !response.body) throw new Error(`${musicUrls[track]} answered ${response.status}`)
-      if (response.status === 206) {
-        const range = contentRange(response.headers.get('Content-Range'))
-        const validator = resumeValidator(response.headers)
-        const resuming = partial.size !== undefined
-        const sameFile =
-          range?.start === partial.bytes && (!resuming || (range.size === partial.size && validator === partial.validator))
-        if (!range || !sameFile) {
-          // The rest of another version cannot be joined to the bytes kept; the next input fetches the file whole.
-          void response.body.cancel()
-          partial.request = undefined
-          delete partialMusic[track]
-          wholeOnlyTracks.add(track)
-          musicLoadFailed = true
-          return
-        }
+      if (range) {
         if (!resuming && validator) {
           partial.size = range.size
           partial.validator = validator
+          partial.version = fileVersion(response.headers)
         } else if (!resuming) {
           // The whole file from its first byte, but no rest could be proven to belong to it, so it is never stopped.
           wholeOnlyTracks.add(track)
@@ -275,6 +285,7 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
         partial.bytes = 0
         partial.size = undefined
         partial.validator = undefined
+        partial.version = undefined
       }
       const reader = response.body.getReader()
       // A resumable download ends with its last byte, so a hold that comes before the stream reports its end does not

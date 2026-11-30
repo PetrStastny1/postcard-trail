@@ -18,9 +18,10 @@ const maxStartBytes = 700_000
 // BRIEF §14: a stopped music request loses only the bytes in flight, on the lab connection (5 Mb/s, RTT 100 ms) a
 // window of about 62.5 kB and one 64 KiB read block of the browser. Each hold stops each of the two tracks at most
 // once, and music runs between holds only before the route starts, while settings opened during the route load stay
-// open and after each failure until "Try again"; the reserve covers the start, the settings and three tries again.
+// open, from a first scene decoded in a hidden page until it is shown (the preload starts only then) and after each
+// failure until "Try again"; the reserve covers the start, the settings, the hidden page and three tries again.
 const bytesLostPerStoppedMusicRequest = 130_000
-const maxStoppedMusicRequests = 2 * (1 + 1 + 3)
+const maxStoppedMusicRequests = 2 * (1 + 1 + 1 + 3)
 
 const catalog = JSON.parse(readFileSync(path.join(repoRoot, 'src/content/catalog.json'), 'utf8')) as Catalog
 const readRoute = (cityId: string) =>
