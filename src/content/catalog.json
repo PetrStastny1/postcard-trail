@@ -17,6 +17,24 @@
           "en": "From the Champ de Mars, you can see the four lattice legs of the Eiffel Tower.",
           "cs": "Z Martova pole se díváš na čtyři příhradové nohy Eiffelovy věže."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "PAR01",
+          "PAR02",
+          "PAR03",
+          "PAR04"
+        ],
+        "hard": [
+          "PAR05",
+          "PAR06",
+          "PAR07",
+          "PAR08"
+        ],
+        "expert": [
+          "PAR09",
+          "PAR10"
+        ]
       }
     },
     {
@@ -36,6 +54,24 @@
           "en": "From the promenade below the fortress, you can see two rising road spans below a pair of towers linked by high walkways.",
           "cs": "Z promenády pod pevností je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "LON01",
+          "LON02",
+          "LON03",
+          "LON04"
+        ],
+        "hard": [
+          "LON05",
+          "LON06",
+          "LON07",
+          "LON08"
+        ],
+        "expert": [
+          "LON09",
+          "LON10"
+        ]
       }
     },
     {
@@ -55,6 +91,24 @@
           "en": "On Piazza del Colosseo, you can see an oval amphitheatre with tiers of stone arches and a broken outer ring.",
           "cs": "Na náměstí Colosseo je dobře vidět oválný amfiteátr s vrstvami kamenných arkád a přerušeným obvodem."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "ROM01",
+          "ROM02",
+          "ROM03",
+          "ROM04"
+        ],
+        "hard": [
+          "ROM05",
+          "ROM06",
+          "ROM07",
+          "ROM08"
+        ],
+        "expert": [
+          "ROM09",
+          "ROM10"
+        ]
       }
     },
     {
@@ -74,6 +128,24 @@
           "en": "On Pariser Platz, you can see six tall columns at the front and a four-horse chariot on a flat roof.",
           "cs": "Na Pariser Platz je dobře vidět šest vysokých sloupů vpředu a čtyřspřeží na ploché střeše."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "BER01",
+          "BER02",
+          "BER03",
+          "BER04"
+        ],
+        "hard": [
+          "BER05",
+          "BER06",
+          "BER07",
+          "BER08"
+        ],
+        "expert": [
+          "BER09",
+          "BER10"
+        ]
       }
     },
     {
@@ -93,6 +165,24 @@
           "en": "From a rowing boat on the large lake in El Retiro, you can see other boats and a semicircular colonnade beneath an equestrian monument.",
           "cs": "Z loďky na velkém jezeře v Retiru je dobře vidět další veslice a půlkruhovou kolonádu pod jezdeckým pomníkem."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "MAD01",
+          "MAD02",
+          "MAD03",
+          "MAD04"
+        ],
+        "hard": [
+          "MAD05",
+          "MAD06",
+          "MAD07",
+          "MAD08"
+        ],
+        "expert": [
+          "MAD09",
+          "MAD10"
+        ]
       }
     },
     {
@@ -112,6 +202,24 @@
           "en": "On the Prinsengracht, the narrow old front of the Anne Frank House stands in the same row as the museum’s modern buildings.",
           "cs": "Přes Prinsengracht vidíš dům Anne Frankové; jeho úzké staré průčelí je v jedné řadě s moderními budovami muzea."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "AMS01",
+          "AMS02",
+          "AMS03",
+          "AMS04"
+        ],
+        "hard": [
+          "AMS05",
+          "AMS06",
+          "AMS07",
+          "AMS08"
+        ],
+        "expert": [
+          "AMS09",
+          "AMS10"
+        ]
       }
     },
     {
@@ -131,6 +239,24 @@
           "en": "Below the Acropolis, the Acropolis Museum has its highest gallery turned towards the rock.",
           "cs": "Pod Akropolí stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "ATH01",
+          "ATH02",
+          "ATH03",
+          "ATH04"
+        ],
+        "hard": [
+          "ATH05",
+          "ATH06",
+          "ATH07",
+          "ATH08"
+        ],
+        "expert": [
+          "ATH09",
+          "ATH10"
+        ]
       }
     },
     {
@@ -150,6 +276,24 @@
           "en": "The SNP Bridge crosses the Danube here with the UFO lookout on top of its pylon.",
           "cs": "Most SNP tu překračuje Dunaj a na vrcholu jeho pylonu je vyhlídka UFO."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "BRA01",
+          "BRA02",
+          "BRA03",
+          "BRA04"
+        ],
+        "hard": [
+          "BRA05",
+          "BRA06",
+          "BRA07",
+          "BRA08"
+        ],
+        "expert": [
+          "BRA09",
+          "BRA10"
+        ]
       }
     },
     {
@@ -169,6 +313,24 @@
           "en": "On Stephansplatz, you can see colourful zigzag bands of tiles below a tall narrow spire.",
           "cs": "Na Stephansplatzu je dobře vidět barevné lomené pásy keramických tašek pod štíhlou věží."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "VIE01",
+          "VIE02",
+          "VIE03",
+          "VIE04"
+        ],
+        "hard": [
+          "VIE05",
+          "VIE06",
+          "VIE07",
+          "VIE08"
+        ],
+        "expert": [
+          "VIE09",
+          "VIE10"
+        ]
       }
     },
     {
@@ -188,6 +350,24 @@
           "en": "On the Old Town bank, you are above the Vltava, with Charles Bridge spanning the river.",
           "cs": "Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene Karlův most."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "P01",
+          "P02",
+          "P03",
+          "P04"
+        ],
+        "hard": [
+          "P05",
+          "P06",
+          "P07",
+          "P08"
+        ],
+        "expert": [
+          "P09",
+          "P10"
+        ]
       }
     },
     {
@@ -207,6 +387,24 @@
           "en": "The Rua Augusta Arch has tall columns, a clock above the passage and a sculpture group on top.",
           "cs": "Oblouk Rua Augusta má vysoké sloupy, hodiny nad průchodem a sousoší nahoře."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "LIS01",
+          "LIS02",
+          "LIS03",
+          "LIS04"
+        ],
+        "hard": [
+          "LIS05",
+          "LIS06",
+          "LIS07",
+          "LIS08"
+        ],
+        "expert": [
+          "LIS09",
+          "LIS10"
+        ]
       }
     },
     {
@@ -226,6 +424,24 @@
           "en": "From the south bank of the Liffey, you can see a steep white cast-iron footbridge with a single arch and lamps.",
           "cs": "Z jižního nábřeží Liffey je dobře vidět strmá bílá litinová pěší lávka s jediným obloukem a lucernami."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "DUB01",
+          "DUB02",
+          "DUB03",
+          "DUB04"
+        ],
+        "hard": [
+          "DUB05",
+          "DUB06",
+          "DUB07",
+          "DUB08"
+        ],
+        "expert": [
+          "DUB09",
+          "DUB10"
+        ]
       }
     },
     {
@@ -245,6 +461,24 @@
           "en": "On the quay lined with colourful houses, you can see a row of narrow colourful houses beside historic boats on a long straight quay.",
           "cs": "Na nábřeží pod barevnými domy je dobře vidět řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "CPH01",
+          "CPH02",
+          "CPH03",
+          "CPH04"
+        ],
+        "hard": [
+          "CPH05",
+          "CPH06",
+          "CPH07",
+          "CPH08"
+        ],
+        "expert": [
+          "CPH09",
+          "CPH10"
+        ]
       }
     },
     {
@@ -264,6 +498,24 @@
           "en": "Monteliusvägen runs along Södermalm’s cliffs, with a view west across Riddarfjärden to the Västerbron bridge.",
           "cs": "Monteliusvägen vede po skalách Södermalmu a z pěšiny je vidět na západ přes Riddarfjärden až k mostu Västerbron."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "STO01",
+          "STO02",
+          "STO03",
+          "STO04"
+        ],
+        "hard": [
+          "STO05",
+          "STO06",
+          "STO07",
+          "STO08"
+        ],
+        "expert": [
+          "STO09",
+          "STO10"
+        ]
       }
     },
     {
@@ -283,6 +535,24 @@
           "en": "In the middle of the Grand-Place, you can see gilded ornaments on the guildhouse gables.",
           "cs": "Uprostřed Grand-Place je dobře vidět zlacené ornamenty na štítech cechovních domů."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "BRU01",
+          "BRU02",
+          "BRU03",
+          "BRU04"
+        ],
+        "hard": [
+          "BRU05",
+          "BRU06",
+          "BRU07",
+          "BRU08"
+        ],
+        "expert": [
+          "BRU09",
+          "BRU10"
+        ]
       }
     },
     {
@@ -302,6 +572,24 @@
           "en": "On Kossuth Square, you can see the land-facing front of Parliament with a large central dome flanked by pointed towers.",
           "cs": "Na Kossuthově náměstí je dobře vidět pešťské průčelí sídla Parlamentu s centrální vysokou kupolí a párem špičatých věží."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "B01",
+          "B02",
+          "B03",
+          "B04"
+        ],
+        "hard": [
+          "B05",
+          "B06",
+          "B07",
+          "B08"
+        ],
+        "expert": [
+          "B09",
+          "B10"
+        ]
       }
     },
     {
@@ -321,6 +609,24 @@
           "en": "In the Old Town Market Place, you can see a bronze mermaid with a sword and a round shield among gabled townhouses.",
           "cs": "Na Rynku Starého Města je dobře vidět bronzová mořská víla s mečem a kruhovým štítem mezi štíty měšťanských domů."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "WAW01",
+          "WAW02",
+          "WAW03",
+          "WAW04"
+        ],
+        "hard": [
+          "WAW05",
+          "WAW06",
+          "WAW07",
+          "WAW08"
+        ],
+        "expert": [
+          "WAW09",
+          "WAW10"
+        ]
       }
     },
     {
@@ -340,6 +646,24 @@
           "en": "On the sloping white roof by the fjord, you can see a white roof blending into a public ramp with people on foot.",
           "cs": "Na bílé šikmé střeše u fjordu je dobře vidět bílá střešní plocha přecházející do veřejné rampy s chodci."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "OSL01",
+          "OSL02",
+          "OSL03",
+          "OSL04"
+        ],
+        "hard": [
+          "OSL05",
+          "OSL06",
+          "OSL07",
+          "OSL08"
+        ],
+        "expert": [
+          "OSL09",
+          "OSL10"
+        ]
       }
     },
     {
@@ -359,6 +683,24 @@
           "en": "At the foot of the steps from Senate Square, you can see white walls above a long staircase beneath green domes.",
           "cs": "Na spodku schodiště Senátního náměstí je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "HEL01",
+          "HEL02",
+          "HEL03",
+          "HEL04"
+        ],
+        "hard": [
+          "HEL05",
+          "HEL06",
+          "HEL07",
+          "HEL08"
+        ],
+        "expert": [
+          "HEL09",
+          "HEL10"
+        ]
       }
     },
     {
@@ -378,6 +720,24 @@
           "en": "On the forecourt of Hallgrímskirkja, you can see stepped ranks resembling basalt columns on either side of a narrow tower.",
           "cs": "Na prostranství před Hallgrímskirkjou je dobře vidět stupňovité pruhy připomínající čedičové sloupce po obou stranách štíhlé věže."
         }
+      },
+      "questionIds": {
+        "easy": [
+          "REY01",
+          "REY02",
+          "REY03",
+          "REY04"
+        ],
+        "hard": [
+          "REY05",
+          "REY06",
+          "REY07",
+          "REY08"
+        ],
+        "expert": [
+          "REY09",
+          "REY10"
+        ]
       }
     }
   ],

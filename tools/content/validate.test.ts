@@ -4,7 +4,7 @@ import { constants, cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rm
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, describe, test } from 'node:test'
-import type { Catalog, Route, Stop } from '../../src/content/types.ts'
+import type { Catalog, CatalogCity, Route, Stop } from '../../src/content/types.ts'
 import { readContent } from './import.ts'
 import { countryQuestionStopIds, validateContent } from './validate.ts'
 
@@ -196,6 +196,23 @@ describe('structure', () => {
     assert.deepEqual(validateContent(root), ['src/content/routes: cannot read (ENOTDIR)'])
   })
 
+  test('question IDs that are not three string lists per level and a hidden-city flag that is not true are reported', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      const [paris, london, rome] = catalog.cities
+      Object.assign(paris, { questionIds: { ...paris.questionIds, medium: [] } })
+      Object.assign(london.questionIds, { hard: 'LON05' })
+      delete (rome as Partial<CatalogCity>).questionIds
+    })
+    editStop(root, 'paris', 'PAR02', (stop) => Object.assign(stop, { hidesCityBeforeAnswer: false }))
+    assert.deepEqual(validateContent(root), [
+      'catalog paris: "questionIds" must be an object with exactly the keys easy, hard, expert',
+      'catalog london: "questionIds.hard" must be an array of strings',
+      'catalog rome: "questionIds" must be an object with exactly the keys easy, hard, expert',
+      'paris PAR02: "hidesCityBeforeAnswer" must be true when present',
+    ])
+  })
+
   test('a catalog without cities is reported', () => {
     const root = copyContent()
     writeJson(root, catalogPath, { versions: [] })
@@ -320,6 +337,59 @@ describe('catalog', () => {
   })
 })
 
+describe('catalog question IDs', () => {
+  test('a missing level ID is reported', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      catalog.cities[0].questionIds.easy.splice(2, 1)
+    })
+    assert.deepEqual(factProblems(root), ['catalog paris: questionIds.easy is missing PAR03'])
+  })
+
+  test('an ID that is not a stop of the route is reported', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      catalog.cities[1].questionIds.expert.push('PAR10')
+    })
+    assert.deepEqual(factProblems(root), ['catalog london: questionIds.expert lists PAR10, which is not a stop of the route'])
+  })
+
+  test('IDs out of route order or repeated are reported with the expected order', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      catalog.cities[2].questionIds.hard.reverse()
+      catalog.cities[3].questionIds.expert.push('BER10')
+    })
+    assert.deepEqual(factProblems(root), [
+      'catalog rome: questionIds.hard must be ROM05, ROM06, ROM07, ROM08 in route order, found ROM08, ROM07, ROM06, ROM05',
+      'catalog berlin: questionIds.expert must be BER09, BER10 in route order, found BER09, BER10, BER10',
+    ])
+  })
+
+  test('an ID under another level is reported at both levels', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      const { questionIds } = catalog.cities[9]
+      questionIds.easy = ['P01', 'P02', 'P03', 'P05']
+      questionIds.hard = ['P04', 'P06', 'P07', 'P08']
+    })
+    assert.deepEqual(factProblems(root), [
+      'catalog prague: questionIds.easy is missing P04',
+      'catalog prague: questionIds.easy lists P05, which belongs to the hard level',
+      'catalog prague: questionIds.hard is missing P05',
+      'catalog prague: questionIds.hard lists P04, which belongs to the easy level',
+    ])
+  })
+
+  test('a catalog that differs from the city files is also reported with the import command', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      catalog.cities[0].questionIds.easy.reverse()
+    })
+    assert.ok(validateContent(root).includes('catalog paris: city differs from docs/game/cities/paris.md, run npm run content:import'))
+  })
+})
+
 describe('routes and stops', () => {
   test('a route without ten stops is reported', () => {
     const root = copyContent()
@@ -327,6 +397,7 @@ describe('routes and stops', () => {
       route.stops.pop()
     })
     assert.deepEqual(factProblems(root), [
+      'catalog rome: questionIds.expert lists ROM10, which is not a stop of the route',
       'rome: expected 10 stops, found 9',
       'public/scenes/ROM10.webp: not the scene of a catalog stop',
     ])
@@ -343,6 +414,10 @@ describe('routes and stops', () => {
       stop.sceneAsset = 'scenes/rom6.webp'
     })
     assert.deepEqual(factProblems(root), [
+      'catalog rome: questionIds.hard is missing PAR05',
+      'catalog rome: questionIds.hard is missing rom6',
+      'catalog rome: questionIds.hard lists ROM05, which is not a stop of the route',
+      'catalog rome: questionIds.hard lists ROM06, which is not a stop of the route',
       'rome PAR05: duplicate stop ID',
       'rome rom6: stop ID must match /^[A-Z]+[0-9]{2}$/',
       'rome rom6: scene public/scenes/rom6.webp not found',
@@ -371,6 +446,8 @@ describe('routes and stops', () => {
       delete stop.distinguishingFeature
     })
     assert.deepEqual(factProblems(root), [
+      'catalog rome: questionIds.easy lists ROM04, which belongs to the hard level',
+      'catalog rome: questionIds.hard is missing ROM04',
       'rome ROM04: stop 4 must be "easy", found "hard"',
       'rome ROM09: expert stop needs a non-empty distinguishingFeature',
       'rome ROM10: expert stop needs a non-empty distinguishingFeature',
@@ -448,6 +525,8 @@ describe('B09', () => {
       stop.sceneAsset = 'scenes/B11.webp'
     })
     assert.deepEqual(factProblems(root), [
+      'catalog budapest: questionIds.expert is missing B11',
+      'catalog budapest: questionIds.expert lists B09, which is not a stop of the route',
       'B09: stop not found',
       'budapest B11: scene public/scenes/B11.webp not found',
       'public/scenes/B09.webp: not the scene of a catalog stop',
@@ -488,6 +567,45 @@ describe('country and flag questions', () => {
       stop.question.cs = 'Kolik vlajek visí nad branou?'
     })
     assert.deepEqual(factProblems(root), ['rome ROM02: asks about a country or a flag, only PAR02 and P01 may'])
+  })
+})
+
+describe('hidden city before the answer', () => {
+  test('P01 and PAR02 without the flag are reported', () => {
+    const root = copyContent()
+    editStop(root, 'paris', 'PAR02', (stop) => {
+      delete stop.hidesCityBeforeAnswer
+    })
+    editStop(root, 'prague', 'P01', (stop) => {
+      delete stop.hidesCityBeforeAnswer
+    })
+    assert.deepEqual(factProblems(root), [
+      'paris PAR02: asks about a country or a flag, so it needs hidesCityBeforeAnswer',
+      'prague P01: asks about a country or a flag, so it needs hidesCityBeforeAnswer',
+    ])
+  })
+
+  test('the flag on any other stop is reported', () => {
+    const root = copyContent()
+    editStop(root, 'paris', 'PAR01', (stop) => {
+      stop.hidesCityBeforeAnswer = true
+    })
+    editStop(root, 'reykjavik', 'REY10', (stop) => {
+      stop.hidesCityBeforeAnswer = true
+    })
+    assert.deepEqual(factProblems(root), [
+      'paris PAR01: hidesCityBeforeAnswer is allowed only on PAR02 and P01',
+      'reykjavik REY10: hidesCityBeforeAnswer is allowed only on PAR02 and P01',
+    ])
+  })
+
+  test('a missing P01 is reported', () => {
+    const root = copyContent()
+    editStop(root, 'prague', 'P01', (stop) => {
+      stop.id = 'P11'
+      stop.sceneAsset = 'scenes/P11.webp'
+    })
+    assert.ok(factProblems(root).includes('P01: stop not found, it must carry hidesCityBeforeAnswer'))
   })
 })
 

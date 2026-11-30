@@ -69,7 +69,8 @@
         "https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg"
       ],
       "verifiedOn": "2026-11-26",
-      "stability": "stable"
+      "stability": "stable",
+      "hidesCityBeforeAnswer": true
     },
     {
       "id": "P02",
