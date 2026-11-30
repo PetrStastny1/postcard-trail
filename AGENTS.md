@@ -1,6 +1,6 @@
 # Postcard Trail
 
-Use the user's development rules. Standalone TypeScript + Vite HTML5 game without a backend, accounts or database. The rules of the game are in docs/game/BRIEF.md and the city routes in docs/game/cities/. The build plan, areas and their boundaries are in docs/plan/PLAN.md, the interfaces between areas in docs/plan/API.md.
+Use the user's development rules. Standalone TypeScript + Vite HTML5 game without a backend, accounts or database. The rules of the game are in docs/game/BRIEF.md and the city routes in docs/game/cities/. The first-version build plan, areas and their boundaries are in docs/plan/plan-v1.md, the interfaces between areas in docs/plan/API.md.
 
 ## Structure
 

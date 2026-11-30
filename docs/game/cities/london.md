@@ -2,23 +2,23 @@
 
 **Trasa** — Westminster → Victoria Tower Gardens → Westminster Bridge → South Bank → Bankside → City → Tower Bridge.
 **Pohlednice** — scéna LON10.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběry LON01, LON03 a LON07 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u LON02 odstraněn únik odpovědi z pole Scéna. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LON01 · Lehká
 
 - **Místo CS / EN** — Na Parliament Square / On Parliament Square.
-- **Scéna** — Obdélná zdobená hodinová věž na konci rozlehlého paláce. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Obdélná zdobená hodinová věž na konci rozlehlého paláce / An ornate rectangular clock tower at the end of a long palace.
+- **Scéna** — Detail horní části zdobené hranolové hodinové věže zespodu: dva velké ciferníky se zlatými rámy na dvou stěnách, nad nimi arkádová zvonice, jehlancová střecha a štíhlá špička proti večerní obloze. Oba ciferníky držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Horní část zdobené hranolové věže se dvěma velkými ciferníky a jehlancovou střechou / The top of an ornate square tower with two large clock faces and a pyramid roof.
 - **CS** — Pod jakým názvem se běžně pozná tato hodinová věž? Little Ben · Albert Memorial · **Big Ben** · Wellington Arch.
 - **EN** — What is this clock tower commonly known as? Little Ben · Albert Memorial · **Big Ben** · Wellington Arch.
 - **Po odpovědi CS** — Na Parliament Square je před tebou Elizabeth Tower, běžně nazývaná Big Ben podle zvonu uvnitř.
 - **After answering EN** — From Parliament Square, you can see Elizabeth Tower, commonly called Big Ben after the bell inside.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Big_Ben>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Big_Ben>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Big_Ben_Clock_Face_-_geograph.org.uk_-_305185.jpg>)
 
 ## LON02 · Lehká
 
 - **Místo CS / EN** — Z veřejné zahrady u jižního konce paláce / From the public garden at the south end of the palace.
-- **Scéna** — Pohled od Victoria Tower Gardens na vysokou hranolovou Victoria Tower s rohovými věžicemi a dlouhé zdobené křídlo na nábřeží. Big Ben se v tomto výřezu neuplatní.
+- **Scéna** — Pohled od Victoria Tower Gardens na vysokou hranolovou Victoria Tower s rohovými věžicemi a dlouhé zdobené křídlo na nábřeží. Hodinová věž na opačném konci budovy se v tomto výřezu neuplatní.
 - **Popis scény CS / EN** — Hranolová věž s rohovými věžicemi u podlouhlého ozdobného nábřežního křídla / A square tower with corner turrets beside an ornate wing running along the river.
 - **CS** — Kterou londýnskou stavbu vidíš podél řeky? Buckinghamský palác · Hampton Court · Kensingtonský palác · **Westminsterský palác**.
 - **EN** — Which London landmark do you see along the river? Buckingham Palace · Hampton Court · Kensington Palace · **Palace of Westminster**.
@@ -29,13 +29,13 @@
 ## LON03 · Lehká
 
 - **Místo CS / EN** — Na Westminster Bridge / On Westminster Bridge.
-- **Scéna** — Řeka mezi parlamentem a vyhlídkovým kolem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Řeka mezi parlamentem a vyhlídkovým kolem / The river between Parliament and an observation wheel.
+- **Scéna** — Pohled z mostu přes zelené zábradlí s kružbou po široké řece k nízkému červenému obloukovému mostu, na řece vyhlídková loď a dva nákladní čluny, po stranách nábřeží se stromy a v dálce výškové domy. Řeku a červený most držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Široká řeka s loďmi za zeleným zábradlím a v dálce nízký červený obloukový most / A broad river with boats beyond a green parapet and a low red arch bridge in the distance.
 - **CS** — Kterou řeku máš před sebou? **Temže** · Seina · Tiber · Liffey.
 - **EN** — Which river is in front of you? **Thames** · Seine · Tiber · Liffey.
-- **Po odpovědi CS** — Na Westminster Bridge je dobře vidět řeka mezi parlamentem a vyhlídkovým kolem.
-- **After answering EN** — On Westminster Bridge, you can see the river between Parliament and an observation wheel.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/River_Thames>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:London_Thames_Sunset_panorama_-_Feb_2008.jpg>)
+- **Po odpovědi CS** — Od zeleného zábradlí Westminster Bridge se díváš proti proudu Temže k červenému Lambeth Bridge.
+- **After answering EN** — From the green parapet of Westminster Bridge, you look upstream along the Thames to the red Lambeth Bridge.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/River_Thames>), [Lambeth Bridge](<https://en.wikipedia.org/wiki/Lambeth_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:View_of_Lambeth_Bridge_from_Westminster_Bridge_-_geograph.org.uk_-_2126551.jpg>)
 
 ## LON04 · Lehká
 
@@ -73,13 +73,13 @@
 ## LON07 · Těžká
 
 - **Místo CS / EN** — Na pěší lávce z Bankside / On the footbridge from Bankside.
-- **Scéna** — Úzká ocelová lávka s nízkými kabely směřuje ke kupoli. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Úzká ocelová lávka s nízkými kabely směřuje ke kupoli / A narrow steel footbridge with low cables pointing towards a dome.
+- **Scéna** — Pohled po mokré dlážděné mostovce úzké ocelové lávky s nízkými lanovými zábradlími a rozevřenými vidlicovými rameny k cihlové a kamenné zástavbě na protějším nábřeží, vpravo řeka a v dálce štíhlá kostelní věž. Mostovku a vidlicová ramena držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Úzká ocelová lávka s nízkými lanovými zábradlími a vidlicovými rameny vede k cihlovým domům na druhém břehu / A narrow steel footbridge with low cable rails and Y-shaped arms leading to brick buildings on the far bank.
 - **CS** — Jak se jmenuje most v záběru? **Millennium Bridge** · Waterloo Bridge · London Bridge · Blackfriars Bridge.
 - **EN** — What is the name of the bridge in view? **Millennium Bridge** · Waterloo Bridge · London Bridge · Blackfriars Bridge.
-- **Po odpovědi CS** — Na pěší lávce z Bankside je dobře vidět úzká ocelová lávka s nízkými kabely směřuje ke kupoli.
-- **After answering EN** — On the footbridge from Bankside, you can see a narrow steel footbridge with low cables pointing towards a dome.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Millennium_Bridge,_London>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Millenium_bridge_2015.jpg>)
+- **Po odpovědi CS** — Millennium Bridge spojuje Bankside se severním břehem. Nosná lana se táhnou nízko podél mostovky, ne vysoko nad ní, a most má proto velmi plochý profil.
+- **After answering EN** — Millennium Bridge links Bankside with the north bank. Its supporting cables run low beside the deck rather than high above it, which gives it a very shallow profile.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Millennium_Bridge,_London>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Millennium_Bridge_London_River_7324.jpg>)
 
 ## LON08 · Těžká
 

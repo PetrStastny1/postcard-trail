@@ -64,7 +64,7 @@ function recordMusicRequests(page: Page): string[] {
   return files
 }
 
-/** Music files the page has downloaded in full; a download aborted for the current track is not among them. */
+/** Music files the page has downloaded in full. */
 function recordFinishedMusic(page: Page): string[] {
   const files: string[] = []
   page.on('requestfinished', (request) => {

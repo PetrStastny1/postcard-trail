@@ -1,14 +1,14 @@
 # Budapešť / Budapest
 
 **Trasa** — Gellértův vrch → Hradní kopec → lanovka → Řetězový most → Parlament → Oktogon → Náměstí hrdinů → Rybářská bašta → M1 → Městský park.
-**Pohlednice** — scéna B04.
+**Pohlednice** — scéna B05.
 **Ověřeno** — 26. 11. 2026. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08, volby B08 a B10 a rozlišovací znak B10, česká otázka B10 se ptá na stavbu s věžičkami a český popis scény B10 hrad nejmenuje a v poli Scéna B08 zdůrazněna kuželová střecha jako znak proti rozhledně; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace), vzhled zámku podle fotografie https://commons.wikimedia.org/wiki/File:Volt_Rudny%C3%A1nszky-kast%C3%A9ly_(1296._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## B01 · Lehká
 
 - **Místo CS / EN** — Na vyhlídce u Citadely na Gellértově vrchu / At the Citadella lookout on Gellért Hill.
-- **Scéna** — Doložený pohled od Citadely na dlouhá světlá křídla královského paláce s velkou zelenou kupolí nad kamennými terasami. Nechat v záběru okolní svahy a okraj Dunaje pro měřítko.
-- **Popis scény CS / EN** — Na protějším kopci stojí světlý palác s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami / A pale palace with long wings and a tall green dome rises above stone terraces on the hill across the valley.
+- **Scéna** — Doložený pohled od Citadely na dlouhá světlá křídla rozlehlé budovy s velkou zelenou kupolí nad kamennými terasami a hradbami, pod nimi zalesněný svah a v popředí listí.
+- **Popis scény CS / EN** — Na protějším kopci stojí rozlehlá světlá budova s dlouhými křídly a velkou zelenou kupolí nad kamennými terasami / A large pale building with long wings and a tall green dome rises above stone terraces on the hill across the valley.
 - **CS** — Kterou budapešťskou dominantu vidíš na protějším kopci? Rybářská bašta · Maďarský parlament · Hrad Vajdahunyad · **Budínský hrad**.
 - **EN** — Which Budapest landmark can you see on the hill across from you? Fisherman’s Bastion · Hungarian Parliament · Vajdahunyad Castle · **Buda Castle**.
 - **Po odpovědi CS** — Z Gellértova vrchu vidíš Budínský hrad nad kamennými terasami.
@@ -17,14 +17,14 @@
 
 ## B02 · Lehká
 
-- **Místo CS / EN** — Od horního nástupiště Sikló / From the upper Sikló platform.
-- **Scéna** — Stupňovitý vůz na prudkém sklonu kolejí mezi horní stanicí a řekou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Stupňovitý vůz na prudkém sklonu kolejí mezi horní stanicí a řekou / A stepped car on a steep track between the upper station and the river.
+- **Místo CS / EN** — Pod horní stanicí Sikló / Below the upper Sikló station.
+- **Scéna** — Pohled vzhůru po strmé trati: stupňovitý dřevěný vůz s mosaznými lištami a kulatou lampou mezi cihlovými zdmi, nad ním prosklená zelená horní stanice. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Stupňovitý dřevěný vůz na strmé trati mezi cihlovými zdmi a nad ním prosklená horní stanice / A stepped wooden car on a steep track between brick walls, with a glazed upper station above.
 - **CS** — Kterou budapešťskou atrakci máš před sebou? **Sikló** · Libegő · Fogaskerekű · Gyermekvasút.
 - **EN** — Which Budapest attraction can you see? **Sikló** · Libegő · Fogaskerekű · Gyermekvasút.
 - **Po odpovědi CS** — Budínská hradní lanovka Sikló vede po strmých kolejích dolů k Řetězovému mostu.
 - **After answering EN** — The Buda Castle Hill Funicular, Sikló, takes these steep tracks down towards the Chain Bridge.
-- **Stabilní** · [Místní či oficiální zdroj](<https://bkk.hu/en/visiting-budapest/special-transport-services/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Budapest_Funicular_R01.jpg>)
+- **Stabilní** · [Místní či oficiální zdroj](<https://bkk.hu/en/visiting-budapest/special-transport-services/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_funicular_to_the_top_of_the_Castle_Hill,_Budapest,_Hungary.JPG>)
 
 ## B03 · Lehká
 
@@ -40,18 +40,18 @@
 ## B04 · Lehká
 
 - **Místo CS / EN** — Ze severního chodníku Řetězového mostu / From the north pavement of the Chain Bridge.
-- **Scéna** — Široký tok a pešťská silueta s kupolí Parlamentu, obrysy a odlesky z budapešťské reference v reálném šikmém pohledu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Široká řeka pod mostem a vysoká kupole mezi věžemi na východním břehu / A broad river beneath the bridge and a tall dome between spires on the east bank.
+- **Scéna** — Široký rozvlněný tok pod zataženou oblohou, uprostřed bílá výletní loď s vlajkou a na protějším břehu dlouhá řada vícepatrových domů za stromořadím, v dálce kopce. Řeku držet dominantní v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Široká rozvlněná řeka s bílou výletní lodí a dlouhou řadou domů na protějším břehu / A broad choppy river with a white sightseeing boat and a long row of houses on the far bank.
 - **CS** — Která řeka protéká Budapeští? Tisa · Dráva · Sáva · **Dunaj**.
 - **EN** — Which river flows through Budapest? Tisza · Drava · Sava · **Danube**.
-- **Po odpovědi CS** — Ze severního chodníku Řetězového mostu vidíš Dunaj a pešťský břeh s kupolí Parlamentu.
-- **After answering EN** — From the north pavement of the Chain Bridge, you can see the Danube and Parliament’s dome on the Pest bank.
-- **Stabilní** · [Místní či oficiální zdroj](<https://whc.unesco.org/en/list/400/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Budapest#Cityscape>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_(5995523311).jpg>)
+- **Po odpovědi CS** — Ze severního chodníku Řetězového mostu vidíš široký Dunaj s výletní lodí a na pešťském břehu dlouhou řadu domů.
+- **After answering EN** — From the north pavement of the Chain Bridge, you can see the broad Danube with a sightseeing boat and a long row of houses on the Pest bank.
+- **Stabilní** · [Místní či oficiální zdroj](<https://whc.unesco.org/en/list/400/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Budapest#Cityscape>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Budapest_Pest_von_der_Kettenbr%C3%BCcke_1.JPG>)
 
 ## B05 · Těžká
 
 - **Místo CS / EN** — Na Kossuthově náměstí / On Kossuth Square.
-- **Scéna** — Pešťské průčelí sídla Parlamentu s centrální vysokou kupolí a párem špičatých věží, záměrné srovnání siluet. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Průčelí z velkého dlážděného náměstí: vysoká centrální kupole s párem špičatých věží nad dlouhým novogotickým průčelím, v popředí lavička a kavárenský stolek na mokré dlažbě s odrazy. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoká střední kupole a dvě štíhlé věže nad dlouhým kamenným průčelím / A high central dome and two pointed towers above a long stone façade.
 - **CS** — Kterou stavbu máš před sebou? **Maďarský parlament** · Maďarská státní opera · Maďarská národní galerie · Etnografické muzeum.
 - **EN** — Which building is in front of you? **Hungarian Parliament** · Hungarian State Opera · Hungarian National Gallery · Museum of Ethnography.
@@ -83,19 +83,19 @@
 
 ## B08 · Těžká
 
-- **Místo CS / EN** — Na nádvoří pod hlavní věží Rybářské bašty / In the courtyard below the main tower of Fisherman’s Bastion.
-- **Scéna** — Doložený pohled z dlážděného nádvoří před hlavní věží: vysoká věž s kuželovou střechou, vedle ní menší věžička, dvě souměrná schodiště se zábradlím s kruhovými otvory a obloukové arkády ze světlého kamene. Kuželovou střechu hlavní věže a menší věžičku držet celé v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Bílá kamenná věž s kuželovou střechou, menší věžička a schodiště k terasám s arkádami / A white stone tower with a conical roof, a smaller turret and stairs up to arcaded terraces.
+- **Místo CS / EN** — Na úpatí schodiště Rybářské bašty / At the foot of the Fisherman’s Bastion stairs.
+- **Scéna** — Pohled zdola po širokém schodišti s plným zábradlím s kruhovými otvory k obloukovému průchodu, nad ním řada bílých kamenných věžiček s kuželovými střechami a arkády ze světlého kamene, v pozadí gotický kostel s pestrou taškovou střechou a štíhlou věží. Řadu kuželových střech držet celou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Široké schodiště k obloukovému průchodu, nad ním řada bílých věžiček s kuželovými střechami a arkády / A broad staircase up to an archway, with a row of white turrets with conical roofs and arcades above.
 - **CS** — Kterou budapešťskou památku máš před sebou? **Rybářská bašta** · Citadela · Bazar v Hradní zahradě · Alžbětina rozhledna.
 - **EN** — Which Budapest landmark is in front of you? **Fisherman’s Bastion** · Citadella · Castle Garden Bazaar · Elizabeth Lookout.
-- **Po odpovědi CS** — Pod hlavní věží Rybářské bašty na Hradním kopci vidíš bílé věže s kuželovými střechami a schodiště k vyhlídkovým terasám.
-- **After answering EN** — Below the main tower of Fisherman’s Bastion on Castle Hill, you can see white towers with conical roofs and stairs up to the lookout terraces.
-- **Stabilní** · [Místní či oficiální zdroj](<https://budavar.abtk.hu/en/streets-squares-buildings/fishermen-s-bastion.html>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Fisherman%27s_Bastion>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:2022-03_Budapest_-_Fisherman%27s_Bastion_%284%29.jpg>)
+- **Po odpovědi CS** — Na schodišti Rybářské bašty na Hradním kopci vidíš řadu bílých věží s kuželovými střechami a za nimi Matyášův chrám.
+- **After answering EN** — On the steps of Fisherman’s Bastion on Castle Hill, you can see a row of white towers with conical roofs and Matthias Church behind them.
+- **Stabilní** · [Místní či oficiální zdroj](<https://budavar.abtk.hu/en/streets-squares-buildings/fishermen-s-bastion.html>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Fisherman%27s_Bastion>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fisherman%27s_Bastion,_Budapest,_Hungary.jpg>)
 
 ## B09 · Expert
 
 - **Místo CS / EN** — Na nástupišti Hősök tere / On the Hősök tere platform.
-- **Scéna** — Skutečná žlutá souprava M1 u nízkého nástupiště s místním obkladem, nízkým stropem a ověřenými sloupy, bez viditelného čísla linky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Žlutá nízká souprava podzemní dráhy u nízkého nástupiště s bílým obkladem, nízkým stropem, zelenými nýtovanými litinovými sloupy a dřevěnou budkou, bez viditelného čísla ani označení linky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Žlutý vlak u nástupiště s nízkým stropem a sloupy / A yellow train by a low-ceilinged platform with columns.
 - **CS** — Na kterou linku metra právě čekáš? **M1** / M2 / M3 / M4
 - **EN** — Which metro line are you waiting for? **M1** / M2 / M3 / M4
@@ -108,8 +108,8 @@
 ## B10 · Expert
 
 - **Místo CS / EN** — U můstku přes vodu v Městském parku / By the bridge over the water in City Park.
-- **Scéna** — Gotizující štíty, věžičky a část paláce přímo nad parkovou vodou podle pohledu od mostku. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Věžičky a výrazné štíty budovy přímo nad parkovou vodou / Turrets and prominent castle gables right above park water.
+- **Scéna** — Gotizující štíty, věžičky a část hlavní budovy přímo nad parkovou vodou podle pohledu od mostku. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Věžičky a výrazné štíty budovy přímo nad parkovou vodou / Turrets and prominent gables of a building right above park water.
 - **CS** — Kterou budapešťskou stavbu s věžičkami poznáš těsně u vody v rovinatém městském parku? **Hrad Vajdahunyad** · Budínský hrad · Zámek Nagytétény · Citadela.
 - **EN** — Which Budapest castle has these turrets beside the water in a flat city park? **Vajdahunyad Castle** · Buda Castle · Nagytétény Castle · Citadella.
 - **Po odpovědi CS** — Zpátky na povrchu v Městském parku vidíš hrad Vajdahunyad a jeho věžičky nad vodou.

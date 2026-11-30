@@ -19,8 +19,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/LON01.webp",
       "sceneAlt": {
-        "en": "An ornate rectangular clock tower at the end of a long palace",
-        "cs": "Obdélná zdobená hodinová věž na konci rozlehlého paláce"
+        "en": "The top of an ornate square tower with two large clock faces and a pyramid roof",
+        "cs": "Horní část zdobené hranolové věže se dvěma velkými ciferníky a jehlancovou střechou"
       },
       "question": {
         "en": "What is this clock tower commonly known as?",
@@ -65,7 +65,7 @@
         "https://en.wikipedia.org/wiki/Big_Ben"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg"
+        "https://commons.wikimedia.org/wiki/File:Big_Ben_Clock_Face_-_geograph.org.uk_-_305185.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -139,8 +139,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/LON03.webp",
       "sceneAlt": {
-        "en": "The river between Parliament and an observation wheel",
-        "cs": "Řeka mezi parlamentem a vyhlídkovým kolem"
+        "en": "A broad river with boats beyond a green parapet and a low red arch bridge in the distance",
+        "cs": "Široká řeka s loďmi za zeleným zábradlím a v dálce nízký červený obloukový most"
       },
       "question": {
         "en": "Which river is in front of you?",
@@ -178,14 +178,15 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Westminster Bridge, you can see the river between Parliament and an observation wheel.",
-        "cs": "Na Westminster Bridge je dobře vidět řeka mezi parlamentem a vyhlídkovým kolem."
+        "en": "From the green parapet of Westminster Bridge, you look upstream along the Thames to the red Lambeth Bridge.",
+        "cs": "Od zeleného zábradlí Westminster Bridge se díváš proti proudu Temže k červenému Lambeth Bridge."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/River_Thames"
+        "https://en.wikipedia.org/wiki/River_Thames",
+        "https://en.wikipedia.org/wiki/Lambeth_Bridge"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:London_Thames_Sunset_panorama_-_Feb_2008.jpg"
+        "https://commons.wikimedia.org/wiki/File:View_of_Lambeth_Bridge_from_Westminster_Bridge_-_geograph.org.uk_-_2126551.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -379,8 +380,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/LON07.webp",
       "sceneAlt": {
-        "en": "A narrow steel footbridge with low cables pointing towards a dome",
-        "cs": "Úzká ocelová lávka s nízkými kabely směřuje ke kupoli"
+        "en": "A narrow steel footbridge with low cable rails and Y-shaped arms leading to brick buildings on the far bank",
+        "cs": "Úzká ocelová lávka s nízkými lanovými zábradlími a vidlicovými rameny vede k cihlovým domům na druhém břehu"
       },
       "question": {
         "en": "What is the name of the bridge in view?",
@@ -418,14 +419,14 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the footbridge from Bankside, you can see a narrow steel footbridge with low cables pointing towards a dome.",
-        "cs": "Na pěší lávce z Bankside je dobře vidět úzká ocelová lávka s nízkými kabely směřuje ke kupoli."
+        "en": "Millennium Bridge links Bankside with the north bank. Its supporting cables run low beside the deck rather than high above it, which gives it a very shallow profile.",
+        "cs": "Millennium Bridge spojuje Bankside se severním břehem. Nosná lana se táhnou nízko podél mostovky, ne vysoko nad ní, a most má proto velmi plochý profil."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Millennium_Bridge,_London"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Millenium_bridge_2015.jpg"
+        "https://commons.wikimedia.org/wiki/File:Millennium_Bridge_London_River_7324.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

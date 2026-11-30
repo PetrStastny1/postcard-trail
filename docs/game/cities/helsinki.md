@@ -18,7 +18,7 @@
 ## HEL02 · Lehká
 
 - **Místo CS / EN** — Při bočním pohledu na náměstí / Looking across the square from the side.
-- **Scéna** — Širší záběr z úhlu Senátního náměstí: ústřední pomník, dlážděná plocha a bílé průčelí kostela nad dlouhými schody.
+- **Scéna** — Širší záběr z rohu velkého dlážděného náměstí: ústřední pomník na stupňovitém podstavci se sochami, bílé průčelí kostela nad dlouhými schody a žluté budovy po straně.
 - **Popis scény CS / EN** — Dlážděná plocha s ústředním pomníkem pod širokými schody k bílému chrámu / A paved square with a central monument below broad stairs to a white church.
 - **CS** — Které helsinské náměstí poznáš podle bílého chrámu nad schody a památníku uprostřed velké dlážděné plochy? **Senátní náměstí** · Tržní náměstí Kauppatori · Nádražní náměstí Rautatientori · Kansalaistori.
 - **EN** — Which Helsinki square has a white church above steps and a monument in the centre of a large paved space? **Senate Square** · Market Square · Railway Square · Kansalaistori.
@@ -29,7 +29,7 @@
 ## HEL03 · Lehká
 
 - **Místo CS / EN** — Na nábřeží u Kauppatori / On the waterfront by Market Square.
-- **Scéna** — Z Kauppatori ukázat přístavní vodu, malé ostrovy, přístavní přívoz a protější okraj Katajanokky.
+- **Scéna** — Průhled klenutým průchodem na nábřeží s řetězovým zábradlím: přístavní voda s přívozem, malé ostrovy a protější břeh s cihlovou budovou se zelenou věžičkou.
 - **Popis scény CS / EN** — Přístavní voda s přívozem a malými ostrovy za městským molem / Harbour water with a ferry and small islands beyond a city quay.
 - **CS** — Ke kterému moři se otevírá přístav před Helsinkami? **Baltské moře** · Severní moře · Norské moře · Středozemní moře.
 - **EN** — Which sea does Helsinki’s harbour open onto? **Baltic Sea** · North Sea · Norwegian Sea · Mediterranean Sea.
@@ -39,9 +39,9 @@
 
 ## HEL04 · Lehká
 
-- **Místo CS / EN** — Nad přístavem u nástupu na Katajanokku / Above the harbour by the approach to Katajanokka.
-- **Scéna** — Šikmý pohled k nábřeží ze směru Katajanokky. Řady tržních stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody.
-- **Popis scény CS / EN** — Dlážděné náměstí s tržními stánky a moly hned u moře / A paved space beside the sea, lined with stalls and ferry quays.
+- **Místo CS / EN** — Na nábřeží s výhledem ke Katajanokce / On the quay looking towards Katajanokka.
+- **Scéna** — Z dlážděného nábřeží šikmý pohled podél mola směrem ke Katajanokce. Řady stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody. V popředí kavárenský stolek s proutěnými židlemi.
+- **Popis scény CS / EN** — Dlážděné prostranství se stánky a moly hned u moře / A paved space beside the sea, lined with stalls and ferry quays.
 - **CS** — Které helsinské náměstí máš před sebou? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
 - **EN** — Which Helsinki square is in front of you? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
 - **Po odpovědi CS** — Na Kauppatori končí řady stánků přímo u přístavních mol.
@@ -51,13 +51,13 @@
 ## HEL05 · Těžká
 
 - **Místo CS / EN** — Na okraji tržiště před parkem / At the edge of the market by the park.
-- **Scéna** — Postava uprostřed kruhu, po okraji bronzoví lachtani. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Postava uprostřed kruhu, po okraji bronzoví lachtani / A standing figure in the middle with bronze sea lions around the rim.
+- **Scéna** — Zblízka okraj kruhové nádrže z červené žuly: bronzoví lachtani na okraji chrlí vodu do nádrže, vpravo bronzový střed kašny s rybami a mušlí. Lachtany držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Bronzoví lachtani na okraji kruhové nádrže z červeného kamene chrlí vodu k bronzovému středu kašny / Bronze sea lions on the rim of a round red-stone basin spout water towards the bronze centre of the fountain.
 - **CS** — Jak se jmenuje tato fontána? Tři kováři · Socha Aleksise Kiviho · Pomník Sibeliovi · **Havis Amanda**.
 - **EN** — What is the name of this fountain? Three Smiths · Aleksis Kivi statue · Sibelius Monument · **Havis Amanda**.
-- **Po odpovědi CS** — Na okraji tržiště před parkem je dobře vidět postava uprostřed kruhu, po okraji bronzoví lachtani.
-- **After answering EN** — At the edge of the market by the park, you can see a standing figure in the middle with bronze sea lions around the rim.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Havis_Amanda>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_Havis_Amanda_Fountain.jpg>)
+- **Po odpovědi CS** — Na okraji tržiště před parkem chrlí bronzoví lachtani vodu do kašny Havis Amanda.
+- **After answering EN** — At the edge of the market by the park, bronze sea lions spout water into the Havis Amanda fountain.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Havis_Amanda>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Sea_lion_of_statue_Havis_Amanda_by_Ville_Vallgren_2024-08-30.jpg>)
 
 ## HEL06 · Těžká
 
@@ -73,8 +73,8 @@
 ## HEL07 · Těžká
 
 - **Místo CS / EN** — Při příchodu k nádraží / Approaching the railway station.
-- **Scéna** — Granitový nádražní vstup mezi páry mohutných soch s kulovými lampami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Granitový nádražní vstup mezi páry mohutných soch s kulovými lampami / A granite station entrance between pairs of large figures holding round lamps.
+- **Scéna** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle štíhlá věž s hodinami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle něj věž s hodinami / A granite entrance under a great arch between pairs of large figures holding round lamps, with a clock tower beside it.
 - **CS** — Kterou stavbu máš před sebou? Helsinská radnice · **Hlavní nádraží Helsinky** · Národní divadlo · Finská národní galerie.
 - **EN** — Which building is in front of you? Helsinki City Hall · **Helsinki Central Station** · Finnish National Theatre · Finnish National Gallery.
 - **Po odpovědi CS** — Při příchodu k nádraží je dobře vidět granitový nádražní vstup mezi páry mohutných soch s kulovými lampami.
@@ -108,8 +108,8 @@
 ## HEL10 · Expert
 
 - **Místo CS / EN** — Na chodníku u zátoky Töölönlahti / On the path by Töölönlahti bay.
-- **Scéna** — Nízké bílé mramorové bloky a výrazná vyšší část sálu obrácená k zálivu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Nízké bílé mramorové bloky a výrazná vyšší část sálu obrácená k zálivu / Low white marble volumes and a taller auditorium wing towards the bay.
+- **Scéna** — Nízké bílé mramorové bloky a výrazná vyšší bílá část obrácená k zálivu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Nízké bílé mramorové bloky a výrazná vyšší bílá část obrácená k zálivu / Low white marble volumes and a taller white block towards the bay.
 - **CS** — Který koncertní a kongresový dům u zátoky Töölönlahti poznáš podle světlého mramoru a vysokého bílého hranolu sálu? **Finlandia Hall** · Helsinki Music Centre · Národní opera · Budova parlamentu.
 - **EN** — Which hall on Töölönlahti bay has these white marble wings and a higher white auditorium block? **Finlandia Hall** · Helsinki Music Centre · Finnish National Opera · Parliament House.
 - **Po odpovědi CS** — Na chodníku u zátoky Töölönlahti je dobře vidět nízké bílé mramorové bloky a výrazná vyšší část sálu obrácená k zálivu.

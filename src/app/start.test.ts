@@ -65,6 +65,7 @@ function fakeFeedback(calls: string[]) {
       setMusicEnabled: (enabled) => calls.push(`setMusicEnabled ${enabled}`),
       setMusicTrack: (track) => calls.push(`setMusicTrack ${track}`),
       prefetchMusicTrack: (track) => calls.push(`prefetchMusicTrack ${track}`),
+      holdMusicDownloads: () => () => undefined,
       setPageHidden: (hidden) => calls.push(`setPageHidden ${hidden}`),
       setVibrationEnabled: (enabled) => calls.push(`setVibrationEnabled ${enabled}`),
       muteForAd: () => calls.push('muteForAd'),

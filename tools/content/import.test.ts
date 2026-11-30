@@ -129,7 +129,7 @@ describe('real city files', () => {
       'https://padraodosdescobrimentos.pt/en/sculpture/',
     ])
     assert.deepEqual(stop?.photoReferenceUrls, [
-      'https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg',
+      'https://commons.wikimedia.org/wiki/File:Lado_Este_do_Padr%C3%A3o_dos_Descobrimentos,_Lisboa_01.jpg',
     ])
   })
 

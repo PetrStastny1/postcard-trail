@@ -1,6 +1,6 @@
 # Postcard Trail
 
-HTML5 zeměpisně-kulturní kvíz: deset ilustrovaných zastávek evropské metropole, pohlednice za každé město, denní výzva. Zadání je v [docs/game/BRIEF.md](docs/game/BRIEF.md), plán stavby v [docs/plan/PLAN.md](docs/plan/PLAN.md).
+HTML5 zeměpisně-kulturní kvíz: deset ilustrovaných zastávek evropské metropole, pohlednice za každé město, denní výzva. Zadání je v [docs/game/BRIEF.md](docs/game/BRIEF.md), plán stavby první verze v [docs/plan/plan-v1.md](docs/plan/plan-v1.md).
 
 ## Spuštění
 

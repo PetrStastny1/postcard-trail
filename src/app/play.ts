@@ -182,7 +182,17 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
     skipHintVisible = false
   }
 
+  /** The music waits for the scene; the hold ends after `sceneShown()` has taken one for the next scene. */
   async function loadScene(): Promise<void> {
+    const releaseMusicDownloads = session.feedback.holdMusicDownloads()
+    try {
+      await showLoadedScene()
+    } finally {
+      releaseMusicDownloads()
+    }
+  }
+
+  async function showLoadedScene(): Promise<void> {
     const loadingRun = controller.run
     const stop = routeStop(currentStop(loadingRun))
     loadedRound = loadingRun.round
@@ -206,12 +216,21 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
     else sceneShown()
   }
 
+  /** The music waits for the preloaded scene as well, so the next stop does not wait for the music. */
+  function preloadScene(stop: Stop): void {
+    const releaseMusicDownloads = session.feedback.holdMusicDownloads()
+    const image = new Image()
+    image.addEventListener('load', releaseMusicDownloads)
+    image.addEventListener('error', releaseMusicDownloads)
+    image.src = sceneUrl(stop)
+  }
+
   /** The scene is decoded, the choices are drawn and the page is visible. */
   function sceneShown(): void {
     sceneWaitsForVisiblePage = false
     controller.sceneReady()
     const nextRunStop = controller.run.stops[controller.run.stopIndex + 1]
-    if (nextRunStop) new Image().src = sceneUrl(routeStop(nextRunStop))
+    if (nextRunStop) preloadScene(routeStop(nextRunStop))
     // A pause opened while the scene loaded offered no skip, since only a question can be skipped; now it can.
     if (pauseDialog) redrawPause()
     // A restored run comes back paused and waits in the pause window.

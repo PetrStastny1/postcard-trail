@@ -11,7 +11,7 @@ import {
   readStopIds,
   sceneComposition,
 } from './placeholders.ts'
-import { maxSceneBytes, sceneSize } from './scene-limits.ts'
+import { maxFinalSceneBytes, maxPlaceholderSceneBytes, sceneSize } from './scene-limits.ts'
 import { readWebpDimensions } from './webp-header.ts'
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
@@ -305,7 +305,7 @@ describe('committed scenes', () => {
     assert.ok(!listing.endsWith('\n\n'))
   })
 
-  test('are a 1280 × 1280 WebP of at most 150 kB for every stop and nothing else', () => {
+  test('are a 1280 × 1280 WebP for every stop and nothing else, at most 150 kB for a placeholder and 1 MB otherwise', () => {
     assert.deepEqual(
       readdirSync(scenesDirectory)
         .filter((file) => !file.startsWith('.'))
@@ -315,7 +315,8 @@ describe('committed scenes', () => {
     for (const stopId of stopIds) {
       const scene = readFileSync(path.join(scenesDirectory, `${stopId}.webp`))
       assert.deepEqual(readWebpDimensions(scene), { width: sceneSize, height: sceneSize }, stopId)
-      assert.ok(scene.length <= maxSceneBytes, `${stopId} has ${scene.length} bytes`)
+      const maxBytes = listed.includes(stopId) ? maxPlaceholderSceneBytes : maxFinalSceneBytes
+      assert.ok(scene.length <= maxBytes, `${stopId} has ${scene.length} bytes, at most ${maxBytes} allowed`)
     }
   })
 })

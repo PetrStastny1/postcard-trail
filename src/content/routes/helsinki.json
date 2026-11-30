@@ -193,14 +193,14 @@
     {
       "id": "HEL04",
       "place": {
-        "en": "Above the harbour by the approach to Katajanokka",
-        "cs": "Nad přístavem u nástupu na Katajanokku"
+        "en": "On the quay looking towards Katajanokka",
+        "cs": "Na nábřeží s výhledem ke Katajanokce"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/HEL04.webp",
       "sceneAlt": {
         "en": "A paved space beside the sea, lined with stalls and ferry quays",
-        "cs": "Dlážděné náměstí s tržními stánky a moly hned u moře"
+        "cs": "Dlážděné prostranství se stánky a moly hned u moře"
       },
       "question": {
         "en": "Which Helsinki square is in front of you?",
@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/HEL05.webp",
       "sceneAlt": {
-        "en": "A standing figure in the middle with bronze sea lions around the rim",
-        "cs": "Postava uprostřed kruhu, po okraji bronzoví lachtani"
+        "en": "Bronze sea lions on the rim of a round red-stone basin spout water towards the bronze centre of the fountain",
+        "cs": "Bronzoví lachtani na okraji kruhové nádrže z červeného kamene chrlí vodu k bronzovému středu kašny"
       },
       "question": {
         "en": "What is the name of this fountain?",
@@ -298,14 +298,14 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "At the edge of the market by the park, you can see a standing figure in the middle with bronze sea lions around the rim.",
-        "cs": "Na okraji tržiště před parkem je dobře vidět postava uprostřed kruhu, po okraji bronzoví lachtani."
+        "en": "At the edge of the market by the park, bronze sea lions spout water into the Havis Amanda fountain.",
+        "cs": "Na okraji tržiště před parkem chrlí bronzoví lachtani vodu do kašny Havis Amanda."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Havis_Amanda"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:The_Havis_Amanda_Fountain.jpg"
+        "https://commons.wikimedia.org/wiki/File:Sea_lion_of_statue_Havis_Amanda_by_Ville_Vallgren_2024-08-30.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -379,8 +379,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/HEL07.webp",
       "sceneAlt": {
-        "en": "A granite station entrance between pairs of large figures holding round lamps",
-        "cs": "Granitový nádražní vstup mezi páry mohutných soch s kulovými lampami"
+        "en": "A granite entrance under a great arch between pairs of large figures holding round lamps, with a clock tower beside it",
+        "cs": "Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle něj věž s hodinami"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -560,8 +560,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/HEL10.webp",
       "sceneAlt": {
-        "en": "Low white marble volumes and a taller auditorium wing towards the bay",
-        "cs": "Nízké bílé mramorové bloky a výrazná vyšší část sálu obrácená k zálivu"
+        "en": "Low white marble volumes and a taller white block towards the bay",
+        "cs": "Nízké bílé mramorové bloky a výrazná vyšší bílá část obrácená k zálivu"
       },
       "question": {
         "en": "Which hall on Töölönlahti bay has these white marble wings and a higher white auditorium block?",

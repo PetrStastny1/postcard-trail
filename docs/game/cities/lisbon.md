@@ -2,12 +2,12 @@
 
 **Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Torre de Belém → Rossio → Padrão dos Descobrimentos.
 **Pohlednice** — scéna LIS07.
-**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede; týž den upraveny záběry LIS07, LIS08, LIS09 a LIS10 podle finálních ilustrací a ze Scény LIS01 a LIS02 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LIS01 · Lehká
 
 - **Místo CS / EN** — Z vyhlídky u hradu / From the castle viewpoint.
-- **Scéna** — Terakotové střechy Alfamy před širokou vodní plochou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Husté terakotové střechy na příkrém svahu před širokou vodní plochou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Husté oranžové střechy na příkrém svahu mezi kamennou zdí a širokou vodou / Closely packed terracotta roofs on a steep slope between stone walls and broad water.
 - **CS** — Kterou část Lisabonu poznáš podle hustých střech pod hradem a příkrého svahu k řece? **Alfama** · Belém · Parque das Nações · Baixa.
 - **EN** — Which part of Lisbon has these closely packed roofs on a steep slope below the castle? **Alfama** · Belém · Parque das Nações · Baixa.
@@ -18,7 +18,7 @@
 ## LIS02 · Lehká
 
 - **Místo CS / EN** — Na bočním svahu s výhledem na hradní vrch / On a side slope overlooking the castle hill.
-- **Scéna** — Široký celek hradu od západu podle fotografie se skalnatým hřebenem, členitou řadou ochozů a obdélníkovými věžemi nad lisabonskými střechami. Cimbuří je jen jeden ze znaků.
+- **Scéna** — Široký celek opevnění od západu podle fotografie se skalnatým hřebenem, členitou řadou ochozů a obdélníkovými věžemi nad lisabonskými střechami. Cimbuří je jen jeden ze znaků.
 - **Popis scény CS / EN** — Dlouhé kamenné zdi s několika hranatými věžemi na zalesněném skalnatém hřebeni nad hustými střechami / Long stone walls with several square towers on a wooded rocky ridge above densely packed roofs.
 - **CS** — Která lisabonská dominanta je v záběru? **Hrad São Jorge** · Belémská věž · Klášter Jeronymitů · Palác Ajuda.
 - **EN** — Which Lisbon landmark can you see? **São Jorge Castle** · Belém Tower · Jerónimos Monastery · Ajuda Palace.
@@ -72,19 +72,19 @@
 
 ## LIS07 · Těžká
 
-- **Místo CS / EN** — Pod průjezdem u Rua Augusta / Under the arch at Rua Augusta.
+- **Místo CS / EN** — Před obloukem v Rua Augusta / In front of the arch on Rua Augusta.
 - **Scéna** — Monumentální oblouk s vysokými sloupy, hodinami na uliční straně a sochami nahoře. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Velký oblouk přes ulici a hodiny vysoko nad průchodem / A large arch spanning the street with a clock high above the passage.
 - **CS** — Kterou stavbu máš před sebou? Arco de Santo André · **Oblouk Rua Augusta** · Arco do Triunfo v Paříži · Vstup do hradu São Jorge.
 - **EN** — Which building is in front of you? Santo André Arch · **Rua Augusta Arch** · Arc de Triomphe in Paris · São Jorge Castle Gate.
-- **Po odpovědi CS** — Pod průjezdem u Rua Augusta je dobře vidět monumentální oblouk s vysokými sloupy, hodinami na uliční straně a sochami nahoře.
-- **After answering EN** — Under the arch at Rua Augusta, you can see a monumental arch with tall columns, a clock on the street side and figures on top.
+- **Po odpovědi CS** — Oblouk Rua Augusta má vysoké sloupy, hodiny nad průchodem a sousoší nahoře.
+- **After answering EN** — The Rua Augusta Arch has tall columns, a clock above the passage and a sculpture group on top.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Rua_Augusta_Arch>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Arco_Triunfal_da_Rua_Augusta_from_Rua_Augusta_55.jpg>)
 
 ## LIS08 · Těžká
 
 - **Místo CS / EN** — Na nábřeží Teja na západním okraji města / On the Tagus waterfront at the western edge of the city.
-- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu: čtyřhranná kamenná věž s balkonem, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, před ní nízká bašta s věžičkami, u její paty voda Teja a lávka z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
+- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu, od okraje dlážděného nábřeží: čtyřhranná kamenná věž s balkony, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, vlevo vedle ní nízká bašta s kopulovitými věžičkami, obě stavby stojí přímo ve vodě, bez lávky z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě / A square stone tower with domed corner turrets and a low battlemented bastion standing in the water.
 - **CS** — Kterou lisabonskou dominantu máš před sebou? **Belémská věž** · Klášter Jeronymitů · Věž Vasco da Gama · Pevnost Bugio.
 - **EN** — Which Lisbon landmark is in front of you? **Belém Tower** · Jerónimos Monastery · Vasco da Gama Tower · Bugio Fort.
@@ -94,13 +94,13 @@
 
 ## LIS09 · Expert
 
-- **Místo CS / EN** — Od nádražní strany Rossia / From the station side of Rossio.
-- **Scéna** — Vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup / Black and white wave paving, two fountains and a high central column.
+- **Místo CS / EN** — Z jižního okraje náměstí mezi domy / From the south edge of the square, between buildings.
+- **Scéna** — Pohled mezi dvěma domy přes náměstí k severu: vlnovka v černobílé dlažbě, vlevo v popředí a vpravo v pozadí dvě bronzové fontány, uprostřed vysoký sloup se sochou a za ním budova se sloupovým portikem a trojúhelníkovým štítem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup / Black and white wave paving, two fountains and a tall central column.
 - **CS** — Které lisabonské náměstí poznáš podle černobílé vlnovkové dlažby, dvou fontán a sloupu uprostřed? **Rossio** · Praça do Comércio · Praça da Figueira · Praça dos Restauradores.
 - **EN** — Which Lisbon square has black-and-white wave paving, two fountains and a tall central column? **Rossio** · Praça do Comércio · Praça da Figueira · Praça dos Restauradores.
-- **Po odpovědi CS** — Od nádražní strany Rossia je dobře vidět vlnovka v černobílé dlažbě, dva vodní prvky a vysoký středový sloup.
-- **After answering EN** — From the station side of Rossio, you can see black and white wave paving, two fountains and a high central column.
+- **Po odpovědi CS** — Z jižního okraje Rossia vidíš černobílou vlnovkovou dlažbu, dvě fontány a vysoký sloup před Národním divadlem královny Marie II.
+- **After answering EN** — From the south edge of Rossio, you can see black and white wave paving, two fountains and a tall column in front of the D. Maria II National Theatre.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Rossio>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Praça_de_D._Pedro_IV.jpg>)
 - **Rozlišovací znak** — Na zvlněné černobílé dlažbě jsou dvě fontány a mezi nimi štíhlý sloup. Náměstí u řeky má obchodní arkády do U, Figueira jezdeckou sochu a Restauradores obelisk.
 
@@ -108,12 +108,12 @@
 ## LIS10 · Expert
 
 - **Místo CS / EN** — Na nábřeží v Belému / On the Belém waterfront.
-- **Scéna** — Doložený pohled ze západu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a příď mířící k řece, po šikmé rampě stoupá řada kamenných postav k té v čele; vpravo voda Teja s plachetnicemi. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
+- **Scéna** — Doložený pohled z východu podle fotopodkladu: vysoká kamenná deska s oblými tvary jako plachty a s křížem z erbovních štítů, příď mířící vlevo k řece, po šikmé rampě stoupá řada kamenných postav k té v čele, která drží model lodi; vlevo za přídí voda řeky a protější břeh. Auta, dopravní značky a nápisy vynechat. Příď a celou řadu postav držet v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoký kamenný blok na břehu řeky, po jehož šikmém boku stoupá řada kamenných postav až k té na špici / A tall stone block on the riverbank, with a row of stone figures climbing its sloping side up to the one at the tip.
 - **CS** — Kterou lisabonskou dominantu vidíš na scéně? **Památník objevitelů** · Socha Krista Krále · Akvadukt Águas Livres · Pomník markýze z Pombalu.
 - **EN** — Which Lisbon landmark is shown in the scene? **Padrão dos Descobrimentos** · Cristo Rei · Águas Livres Aqueduct · Marquis of Pombal Monument.
 - **Po odpovědi CS** — Na nábřeží v Belému stoupají po obou bocích Památníku objevitelů (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi.
 - **After answering EN** — On the Belém waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.
-- **Stabilní** · [Místní či oficiální zdroj](<https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Monument_of_the_Discoveries>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Padr%C3%A3o_Descobrimentos_April_2009-3c.jpg>)
+- **Stabilní** · [Místní či oficiální zdroj](<https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Monument_of_the_Discoveries>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lado_Este_do_Padr%C3%A3o_dos_Descobrimentos,_Lisboa_01.jpg>)
 - [Padrão dos Descobrimentos – sochy na obou bocích](<https://padraodosdescobrimentos.pt/en/sculpture/>).
 - **Rozlišovací znak** — Kamenná příď lodi se stoupající řadou postav mořeplavců a dalších osobností doby objevů na břehu Teja. Socha Krista Krále stojí na vysokém podstavci s oblouky na útesu protějšího břehu, akvadukt Águas Livres je dlouhá řada vysokých oblouků přes údolí a pomník markýze z Pombalu je vysoký sloup se sochou a lvem uprostřed kruhového náměstí.

@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/OSL05.webp",
       "sceneAlt": {
-        "en": "A long defensive embankment with castle buildings overlooking the harbour",
-        "cs": "Dlouhý obranný val se stavbami hradu nad přístavem"
+        "en": "A long stone rampart above the water, topped by brick and stone buildings with green spires",
+        "cs": "Dlouhá kamenná hradba nad vodou, na ní cihlové a kamenné budovy se zelenými špičatými věžemi"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -298,8 +298,8 @@
       ],
       "correctChoiceId": "c",
       "feedback": {
-        "en": "Along the waterfront below the green ramparts, you can see a long defensive embankment with castle buildings overlooking the harbour.",
-        "cs": "Po nábřeží pod zelenými valy je dobře vidět dlouhý obranný val se stavbami hradu nad přístavem."
+        "en": "Along the waterfront below the green ramparts, you can see the long stone wall of Akershus Fortress above the water, topped by castle buildings with green spires.",
+        "cs": "Po nábřeží pod zelenými valy je dobře vidět dlouhá kamenná hradba pevnosti Akershus nad vodou a na ní hradní budovy se zelenými věžemi."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Akershus_Fortress"
@@ -319,7 +319,7 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/OSL06.webp",
       "sceneAlt": {
-        "en": "A broad quay with low buildings below green fortress ramparts",
+        "en": "A broad quay with low buildings below green ramparts",
         "cs": "Široké molo s nízkými budovami v místě, kde se zelené hradby dotýkají přístavu"
       },
       "question": {
@@ -499,8 +499,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/OSL09.webp",
       "sceneAlt": {
-        "en": "A long row of quayside buildings next to sailing boats with both city hall towers beyond the marina",
-        "cs": "Kryté průčelí podél dlouhého mola s plachetnicemi a dvě radniční věže za přístavem"
+        "en": "A long row of quayside buildings next to sailing boats with two brick towers beyond the marina",
+        "cs": "Řada budov podél dlouhého mola s plachetnicemi a dvě cihlové věže za přístavem"
       },
       "question": {
         "en": "Which Oslo waterfront area can you recognise by the long quay, marina and twin city hall towers in the background?",

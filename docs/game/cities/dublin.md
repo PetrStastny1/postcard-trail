@@ -2,7 +2,7 @@
 
 **Trasa** — Trinity College → Grafton Street → St Stephen’s Green → Merrion Square → Kildare Street → Temple Bar → Liffey.
 **Pohlednice** — scéna DUB10.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Záběry DUB02 a DUB06 upraveny podle finálních ilustrací 29. 11. 2026, týž den z DUB09 odstraněn odkaz na chybnou volbu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## DUB01 · Lehká
 
@@ -17,13 +17,13 @@
 
 ## DUB02 · Lehká
 
-- **Místo CS / EN** — Na kraji Grafton Street / At the edge of Grafton Street.
-- **Scéna** — Dlážděný pěší prostor mezi cihelnými výlohami, z jižního konce směrem k oblouku parku, názvy obchodů vynechat.
-- **Popis scény CS / EN** — Dlážděná nákupní ulice a za jejím koncem kamenná brána do zeleně / A paved shopping street with a stone gate to a park at its end.
+- **Místo CS / EN** — Uprostřed Grafton Street / In the middle of Grafton Street.
+- **Scéna** — Pohled z úrovně dlažby uprostřed pěší ulice podél její osy do dálky: dlážděný pěší prostor mezi cihlovými a světlými domy s výlohami, plný chodců; vlevo pouliční hudebník s kytarou, vpravo stánek s květinami pod zeleným slunečníkem, konec ulice se ztrácí v oparu. Názvy obchodů vynechat. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlážděná nákupní ulice plná chodců mezi cihlovými domy, vpravo stánek s květinami a vlevo hudebník s kytarou / A busy paved shopping street between brick buildings, with a flower stall on the right and a guitar busker on the left.
 - **CS** — Která dublinská ulice vede mezi Trinity College a bránou do St Stephen’s Green? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
 - **EN** — Which Dublin street runs between Trinity College and the gate to St Stephen’s Green? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
-- **Po odpovědi CS** — Na kraji Grafton Street je dobře vidět chodci mezi výlohami po celé šířce centrální pěší ulice.
-- **After answering EN** — At the edge of Grafton Street, you can see people walking across the full width between shopfronts on a central pedestrian street.
+- **Po odpovědi CS** — Uprostřed Grafton Street vidíš chodce po celé šířce pěší ulice mezi výlohami, pouličního muzikanta s kytarou a stánek s květinami.
+- **After answering EN** — In the middle of Grafton Street, shoppers fill the whole width of the pedestrian street, with a guitar busker and a flower stall along the way.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Grafton_Street>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Grafton_St,_Dublin.jpg>)
 
 ## DUB03 · Lehká
@@ -61,13 +61,13 @@
 
 ## DUB06 · Těžká
 
-- **Místo CS / EN** — Před vchodem do muzea na Kildare Street / Outside the museum entrance on Kildare Street.
+- **Místo CS / EN** — Na prahu rotundy muzea na Kildare Street / At the threshold of the museum rotunda on Kildare Street.
 - **Scéna** — Pohled z prahu rotundy do kruhového sálu s kupolí a oblouky. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Pohled z prahu rotundy do kruhového sálu s kupolí a oblouky / A view from the threshold into a circular hall with a dome and arches.
 - **CS** — Která dublinská instituce má po vstupu z Kildare Street takovou kruhovou rotundu s galerií kolem dokola? **Irské národní muzeum – archeologie** · Knihovna Trinity College · Národní galerie · Dublinská radnice.
 - **EN** — Which Dublin institution opens from Kildare Street into this round hall with a gallery running around it? **National Museum of Ireland – Archaeology** · Trinity College Library · National Gallery of Ireland · Dublin City Hall.
-- **Po odpovědi CS** — Před vchodem do muzea na Kildare Street je dobře vidět pohled z prahu rotundy do kruhového sálu s kupolí a oblouky.
-- **After answering EN** — Outside the museum entrance on Kildare Street, you can see a view from the threshold into a circular hall with a dome and arches.
+- **Po odpovědi CS** — V Irském národním muzeu na Kildare Street stojíš na prahu kruhové haly s kupolí a galerií.
+- **After answering EN** — At the National Museum of Ireland on Kildare Street, you stand at the threshold of the round hall with its dome and gallery.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/National_Museum_of_Ireland_%E2%80%93_Archaeology>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Interior_of_the_National_Museum_of_Ireland-Archaeology,_Dublin,_Ireland.jpg>)
 
 ## DUB07 · Těžká
@@ -95,8 +95,8 @@
 ## DUB09 · Expert
 
 - **Místo CS / EN** — Na Meeting House Square / In Meeting House Square.
-- **Scéna** — Samostatné sloupy se střechami ve tvaru rozevřených deštníků nad náměstím v Temple Bar. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Samostatné sloupy se střechami ve tvaru rozevřených deštníků nad náměstím v Temple Bar / Separate posts supporting umbrella-like roofs over a Temple Bar square.
+- **Scéna** — Čtyři vysoké kovové sloupy s textilními střechami jako rozevřené deštníky nad malým dlážděným náměstím mezi cihlovými domy. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Čtyři vysoké kovové sloupy s textilními střechami jako rozevřené deštníky nad malým dlážděným náměstím mezi cihlovými domy / Four tall metal posts with fabric roofs like open umbrellas over a small paved square between brick buildings.
 - **CS** — Které dublinské náměstí vidíš? **Meeting House Square** · Temple Bar Square · Smithfield Square · Merrion Square.
 - **EN** — Which Dublin square can you see? **Meeting House Square** · Temple Bar Square · Smithfield Square · Merrion Square.
 - **Po odpovědi CS** — Na Meeting House Square je dobře vidět samostatné sloupy se střechami ve tvaru rozevřených deštníků nad náměstím v Temple Bar.

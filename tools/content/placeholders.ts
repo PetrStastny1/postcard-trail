@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { chromium } from '@playwright/test'
-import { maxSceneBytes, sceneSize } from './scene-limits.ts'
+import { maxPlaceholderSceneBytes, sceneSize } from './scene-limits.ts'
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
 
@@ -429,13 +429,13 @@ async function renderScenes(compositions: Map<string, SceneComposition>): Promis
     const scenes = new Map<string, Buffer>()
     const problems: string[] = []
     for (const [stopId, composition] of compositions) {
-      const dataUrl = await page.evaluate(drawScene, [composition, webpQualities, maxSceneBytes] as [SceneComposition, number[], number])
+      const dataUrl = await page.evaluate(drawScene, [composition, webpQualities, maxPlaceholderSceneBytes] as [SceneComposition, number[], number])
       if (!dataUrl.startsWith('data:image/webp;base64,')) {
         throw new PlaceholderError(['Chromium did not encode the canvas as WebP'])
       }
       const scene = Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64')
-      if (scene.length <= maxSceneBytes) scenes.set(stopId, scene)
-      else problems.push(`${stopId}: scene stays above ${maxSceneBytes} bytes even at the lowest WebP quality`)
+      if (scene.length <= maxPlaceholderSceneBytes) scenes.set(stopId, scene)
+      else problems.push(`${stopId}: scene stays above ${maxPlaceholderSceneBytes} bytes even at the lowest WebP quality`)
     }
     if (problems.length > 0) throw new PlaceholderError(problems)
     return scenes
