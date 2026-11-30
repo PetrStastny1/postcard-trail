@@ -57,7 +57,8 @@ export function firstLevelRounds(catalog: Catalog): LevelRounds {
 /**
  * Picks ten different cities, the ones with the most questions left in the round first, one unplayed question each and
  * the play order, all from `random`. When fewer than ten cities have a question left, the rest comes from the next
- * round, skipping the cities already in the game. The first city differs from `lastPlayedCityId`.
+ * round, skipping the cities already in the game, and plays after the running round's questions. The first city differs
+ * from `lastPlayedCityId`.
  */
 export function dealLevelGame(options: {
   level: Difficulty
@@ -90,7 +91,11 @@ export function dealLevelGame(options: {
     dealt.push(...repeated.map((city) => dealOne(city, round.number + 1, random)))
   }
 
-  const questions = shuffled(dealt, random)
+  // Questions of the running round go first, so a game abandoned early cannot keep using up the next round.
+  const questions = [
+    ...shuffled(dealt.filter((question) => question.levelRoundNumber === round.number), random),
+    ...shuffled(dealt.filter((question) => question.levelRoundNumber !== round.number), random),
+  ]
   if (questions[0].cityId === options.lastPlayedCityId) [questions[0], questions[1]] = [questions[1], questions[0]]
   return { level, questions }
 }
