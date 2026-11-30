@@ -244,7 +244,7 @@ function installFetch() {
       const start = Number(/^bytes=(\d+)-$/.exec(range ?? '')?.[1] ?? 0)
       let body: ReadableStreamDefaultController<Uint8Array> | undefined
       let sent = 0
-      let source = file
+      let source: Uint8Array = file
       const respond = (status: number, headers: Record<string, string>, bytes: Uint8Array) => {
         if (init?.signal?.aborted) return
         call.answered = true
