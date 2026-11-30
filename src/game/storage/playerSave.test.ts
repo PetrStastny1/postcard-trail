@@ -473,6 +473,46 @@ test('K11: a tab completing its game while another tab starts and plays a new on
   assert.equal(tabB.isActiveGameOwner(), true)
 })
 
+test('a checkpoint or discard does not overwrite a game another tab starts or resumes while the results are merged', () => {
+  const takeovers: ((tabB: PlayerSave) => void)[] = [(tabB) => tabB.resumeGame(), (tabB) => tabB.startGame(levelGame('hard', 'gB', 1))]
+  for (const takeOver of takeovers) {
+    for (const write of ['checkpoint', 'discard'] as const) {
+      const store = memoryStore()
+      const tabB = new PlayerSave(store, 'tab-b', catalog)
+      const shared = interleavingStore(store, playerSaveKeys.lastPlayedLevel, () => takeOver(tabB))
+      const tabA = new PlayerSave(shared, 'tab-a', catalog)
+      const game = levelGame('easy', 'gA', 1)
+      tabA.startGame(game)
+      const answered = playOutcomes(game, ['correct'])
+      shared.armed = true
+      const result = write === 'checkpoint' ? tabA.saveGameCheckpoint(answered) : tabA.discardGame(answered)
+      assert.equal(shared.armed, false)
+      assert.equal(result, 'notOwner', write)
+      assert.equal(tabB.isActiveGameOwner(), true, write)
+      assert.equal(ownsActiveGame(store.values.get(playerSaveKeys.activeGame) ?? null, 'tab-b'), true, write)
+      assert.notDeepEqual(tabB.loadActiveGame(), answered)
+      // The result counted before the takeover stays counted; merging makes that safe.
+      assert.deepEqual(tabB.loadProgress().correctQuestionIds, ['c00E1'])
+    }
+  }
+})
+
+test('K10: a tab migrating at the same time as another keeps the notice the other tab already confirmed', () => {
+  const run = routeCityRun('c02', 'run-1')
+  const store = memoryStore({ progress: v1(routeProgress), 'active-run': v1({ ownerTabId: 'tab-old', run }) })
+  const shared = interleavingStore(store, playerSaveKeys.legacyStars, () => {
+    const tabB = new PlayerSave(store, 'tab-b', catalog)
+    assert.equal(tabB.formatNoticePending(), true)
+    tabB.confirmFormatNotice()
+  })
+  shared.armed = true
+  const tabA = new PlayerSave(shared, 'tab-a', catalog)
+  assert.equal(shared.armed, false)
+  assert.equal(tabA.formatNoticePending(), false)
+  assert.deepEqual(stored(store, playerSaveKeys.routeMigration), { formatNoticePending: false })
+  assert.equal(tabA.loadProgress().legacyStars, 3)
+})
+
 test('K11: two tabs saving a daily score of the same date keep the first saved one', () => {
   const store = memoryStore()
   const tabA = new PlayerSave(store, 'tab-a', catalog)

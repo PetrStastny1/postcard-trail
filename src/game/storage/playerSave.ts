@@ -39,7 +39,10 @@ import {
 import { parseActiveRun, parseDailyResults, parseProgress, storageKeys } from './schema.ts'
 import { SectionStore } from './sectionStore.ts'
 
-/** `notOwner`: another tab took the game over, or the game is no longer the active one. Nothing was written. */
+/**
+ * `notOwner`: another tab took the game over, or the game is no longer the active one; the stored game is untouched.
+ * When the takeover happened while the results were being counted, those results stay counted, which merging allows.
+ */
 export type GameWriteResult = 'written' | 'notOwner'
 
 /** `progress` is the merged stored progress after the game, `summary` what this game added to it. */
@@ -146,6 +149,8 @@ export class PlayerSave {
   saveGameCheckpoint(game: GameState): GameWriteResult {
     if (!this.#owns(game.gameId)) return 'notOwner'
     this.#record(game)
+    // Another tab may have started or resumed a game while the sections were merged.
+    if (!this.#owns(game.gameId)) return 'notOwner'
     this.#writeActiveGame(game)
     return 'written'
   }
@@ -154,6 +159,7 @@ export class PlayerSave {
   discardGame(game: GameState): GameWriteResult {
     if (!this.#owns(game.gameId)) return 'notOwner'
     this.#record(game)
+    if (!this.#owns(game.gameId)) return 'notOwner'
     this.#removeActiveGame(game.gameId)
     return 'written'
   }
@@ -216,6 +222,8 @@ export class PlayerSave {
     this.#merge(playerSaveKeys.unlockedLevels, parseUnlockedLevels, mergeUnlockedLevels, migrated.unlockedLevels)
     this.#merge(playerSaveKeys.legacyPostcards, parseIdSet, mergeIdSet, migrated.legacyPostcardCityIds)
     this.#merge(playerSaveKeys.dailyScores, parseDailyScores, mergeDailyScores, migrateRouteDailyResults(routeDailyResults))
+    // A tab that opened the save at the same time may have migrated and the player confirmed the notice meanwhile.
+    if (this.#routeMigration() !== null) return
     const migration: RouteMigration = { formatNoticePending: run !== null && run.phase !== 'summary' }
     this.#sections.write(playerSaveKeys.routeMigration, migration)
   }
