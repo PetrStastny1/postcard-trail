@@ -12,12 +12,17 @@ export function keepsSourceOrder(stopId: string): boolean {
 
 export function shuffledChoiceIds(stop: Stop, random: RandomSource): string[] {
   const choiceIds = stop.choices.map((choice) => choice.id)
-  if (keepsSourceOrder(stop.id)) return choiceIds
-  for (let index = choiceIds.length - 1; index > 0; index--) {
+  return keepsSourceOrder(stop.id) ? choiceIds : shuffled(choiceIds, random)
+}
+
+/** Fisher–Yates from the last index down, one call of `random` per index above 0; returns a new array. */
+export function shuffled<Entry>(entries: readonly Entry[], random: RandomSource): Entry[] {
+  const result = [...entries]
+  for (let index = result.length - 1; index > 0; index--) {
     const swapIndex = Math.floor(random() * (index + 1))
-    ;[choiceIds[index], choiceIds[swapIndex]] = [choiceIds[swapIndex], choiceIds[index]]
+    ;[result[index], result[swapIndex]] = [result[swapIndex], result[index]]
   }
-  return choiceIds
+  return result
 }
 
 /** `permutationNumber` 0–23 selects the permutation of source indexes in lexicographic order. */
