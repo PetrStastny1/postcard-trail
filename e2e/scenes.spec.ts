@@ -5,7 +5,8 @@ import { progressWith } from './screens.ts'
 
 // Brief §9: every stop of the 18 cities with delivered illustrations shows its final scene, decoded at full size and
 // without the description a placeholder carries. Vienna and Warsaw keep their placeholders for now. Stockholm, whose
-// scenes Petr delivered last, is checked on its own together with its postcard scene STO10.
+// scenes Petr delivered last, is checked on its own together with its postcard scene STO10. Budapest's postcard, B05
+// since 30 November 2026, is checked on its own in the summary, the collection and on the map.
 
 const placeholderStopIds: string[] = JSON.parse(readFileSync(new URL('../public/scenes/placeholders.json', import.meta.url), 'utf8')).stopIds
 const placeholderCityIds = ['vienna', 'warsaw']
@@ -95,7 +96,7 @@ test('every stop of Stockholm shows its final 1280 px scene without a descriptio
   expect(await decodedImage(page.getByRole('dialog', { name: 'Stockholm' }).getByRole('img', { name: 'Stockholm', exact: true }))).toEqual(finalPostcard)
 })
 
-test('Budapest shows B05 as its postcard with the B05 sentence in the summary, the collection card and detail, and on the map', async ({ page }) => {
+test('Budapest shows B05 as its postcard in the summary, the collection card and detail with the B05 sentence, and on the map', async ({ page }) => {
   const budapest = catalog.cities.find((city) => city.id === 'budapest')
   if (!budapest) throw new Error('The catalog has no Budapest.')
   const postcardStop = readRoute('budapest').stops.find((stop) => stop.id === 'B05')
