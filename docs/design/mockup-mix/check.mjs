@@ -103,8 +103,9 @@ function barProblems() {
 }
 
 /**
- * Review round 6: a window that leaves some of the screen under it in view dims that screen, like the game's dialog
- * backdrop (src/styles/app.css), and a window over another window does not dim it a second time.
+ * Review rounds 6 and 7: a window that leaves some of the screen under it in view dims that screen, like the game's
+ * dialog backdrop (src/styles/app.css). A window over another window dims both the screen and the window under it,
+ * once: only the top layer dims and every layer under it is clear (src/styles/screens.css).
  */
 function scrimProblems() {
   const problems = []
@@ -113,25 +114,27 @@ function scrimProblems() {
   document.getElementById('game').append(sample)
   const scrim = getComputedStyle(sample).backgroundColor
   sample.remove()
-  for (const [index, layer] of document.querySelectorAll('#game .sheet-layer').entries()) {
+  const layers = [...document.querySelectorAll('#game .sheet-layer')]
+  for (const [index, layer] of layers.slice(0, -1).entries()) {
     if (layer.classList.contains('is-zoom')) continue
     const background = getComputedStyle(layer).backgroundColor
-    if (index > 0) {
-      if (background !== 'rgba(0, 0, 0, 0)') problems.push(`window ${index + 1} dims the window under it again (${background})`)
-      continue
-    }
-    const frame = layer.getBoundingClientRect()
-    const sheet = layer.querySelector('.sheet').getBoundingClientRect()
-    const strips = [
-      { width: sheet.left - frame.left, x: (frame.left + sheet.left) / 2, y: frame.top + frame.height / 2 },
-      { width: frame.right - sheet.right, x: (sheet.right + frame.right) / 2, y: frame.top + frame.height / 2 },
-      { width: sheet.top - frame.top, x: frame.left + frame.width / 2, y: (frame.top + sheet.top) / 2 },
-      { width: frame.bottom - sheet.bottom, x: frame.left + frame.width / 2, y: (sheet.bottom + frame.bottom) / 2 },
-    ].filter((strip) => strip.width > 1)
-    if (!strips.length) continue
-    if (background !== scrim) problems.push(`the screen beside the window is not dimmed (${background})`)
-    for (const strip of strips) if (!document.elementFromPoint(strip.x, strip.y)?.matches('.sheet-layer')) problems.push(`the dimmed layer is not on top at ${Math.round(strip.x)}, ${Math.round(strip.y)}`)
+    if (background !== 'rgba(0, 0, 0, 0)') problems.push(`window ${index + 1} under window ${layers.length} dims (${background}): only the top layer dims, or the screen is dimmed twice`)
   }
+  const top = layers.at(-1)
+  if (!top || top.classList.contains('is-zoom')) return problems
+  const frame = top.getBoundingClientRect()
+  const sheet = top.querySelector('.sheet').getBoundingClientRect()
+  const strips = [
+    { width: sheet.left - frame.left, x: (frame.left + sheet.left) / 2, y: frame.top + frame.height / 2 },
+    { width: frame.right - sheet.right, x: (sheet.right + frame.right) / 2, y: frame.top + frame.height / 2 },
+    { width: sheet.top - frame.top, x: frame.left + frame.width / 2, y: (frame.top + sheet.top) / 2 },
+    { width: frame.bottom - sheet.bottom, x: frame.left + frame.width / 2, y: (sheet.bottom + frame.bottom) / 2 },
+  ].filter((strip) => strip.width > 1)
+  if (!strips.length) return problems
+  const background = getComputedStyle(top).backgroundColor
+  const what = layers.length > 1 ? 'the window under the top window' : 'the screen beside the window'
+  if (background !== scrim) problems.push(`${what} is not dimmed (${background})`)
+  for (const strip of strips) if (document.elementFromPoint(strip.x, strip.y) !== top) problems.push(`the dimming top layer is not on top at ${Math.round(strip.x)}, ${Math.round(strip.y)}`)
   return problems
 }
 
@@ -845,10 +848,11 @@ async function layouts(browser, name, save) {
 }
 
 /**
- * Review round 6: the windows over a screen in the short landscape frames from 640 px wide, where the city detail and
- * the card detail lay the card beside the tiles, in the full frame and in the panel's previews, scaled or not. Every
- * screen of the returning player: the layout as in layouts, the dimmed screen beside a window in every preview, and
- * no text running into other text in the city detail, the review and the card details.
+ * Review rounds 6 and 7: the windows over a screen in the short landscape frames from 640 px wide, where the city
+ * detail and the card detail lay the card beside the tiles, and in the desktop preview, in the full frame and in the
+ * panel's previews, scaled or not. Every screen of the returning player: the layout as in layouts, the dimmed screen
+ * beside a window in every preview, and no text running into other text in the city detail, the review and the card
+ * details.
  */
 async function windowsOverScreens(browser, name) {
   const frames = [
@@ -856,6 +860,9 @@ async function windowsOverScreens(browser, name) {
     { width: 844, height: 390, url: fullUrl },
     ...['phone', 'landscape', 'desktop'].map((preview) => ({ width: 1280, height: 720, url: pageUrl, preview })),
     { width: 1024, height: 768, url: pageUrl, preview: 'landscape' },
+    // Review round 7: the question detail over the city detail in the desktop preview, scaled and full size.
+    { width: 1024, height: 768, url: pageUrl, preview: 'desktop' },
+    { width: 1440, height: 900, url: pageUrl, preview: 'desktop' },
   ]
   const detailScreens = new Set(['city', 'review', 'card-waiting', 'card-expert', 'card-complete'])
   for (const frame of frames) {

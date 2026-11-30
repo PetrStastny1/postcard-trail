@@ -507,8 +507,8 @@ svg {
 
 /*
  * Windows over a screen: full frame on a phone, a centred sheet over the dimmed screen on wider frames. The screen is
- * dimmed whenever the sheet leaves some of it in view, like the game's dialog backdrop; a window over another window
- * dims only once.
+ * dimmed whenever the sheet leaves some of it in view, like the game's dialog backdrop. A window over another window
+ * dims only once and from the top, so the window under it is dimmed as well, as in the game (src/styles/screens.css).
  */
 .sheet-layer {
   position: absolute;
@@ -519,7 +519,7 @@ svg {
   background: var(--color-scrim);
 }
 
-.sheet-layer + .sheet-layer {
+.sheet-layer:has(+ .sheet-layer) {
   background: transparent;
 }
 
