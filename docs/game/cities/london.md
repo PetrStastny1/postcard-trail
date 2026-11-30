@@ -31,11 +31,11 @@
 - **Místo CS / EN** — Na Westminster Bridge / On Westminster Bridge.
 - **Scéna** — Pohled z mostu přes zelené zábradlí s kružbou po široké řece k nízkému červenému obloukovému mostu, na řece vyhlídková loď a dva nákladní čluny, po stranách nábřeží se stromy a v dálce výškové domy. Řeku a červený most držet čitelné v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Široká řeka s loďmi za zeleným zábradlím a v dálce nízký červený obloukový most / A broad river with boats beyond a green parapet and a low red arch bridge in the distance.
-- **CS** — Kterou řeku máš před sebou? **Temže** · Lea · Fleet · Wandle.
-- **EN** — Which river is in front of you? **Thames** · Lea · Fleet · Wandle.
+- **CS** — Kterou řeku máš před sebou? **Temže** · Brent · Fleet · Wandle.
+- **EN** — Which river is in front of you? **Thames** · Brent · Fleet · Wandle.
 - **Po odpovědi CS** — Od zeleného zábradlí Westminster Bridge se díváš proti proudu Temže k červenému Lambeth Bridge.
 - **After answering EN** — From the green parapet of Westminster Bridge, you look upstream along the Thames to the red Lambeth Bridge.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/River_Thames>), [Lea v Londýně](<https://en.wikipedia.org/wiki/River_Lea>), [Fleet v Londýně](<https://en.wikipedia.org/wiki/River_Fleet>), [Wandle v Londýně](<https://en.wikipedia.org/wiki/River_Wandle>), [Lambeth Bridge](<https://en.wikipedia.org/wiki/Lambeth_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:View_of_Lambeth_Bridge_from_Westminster_Bridge_-_geograph.org.uk_-_2126551.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/River_Thames>), [Brent v Londýně](<https://en.wikipedia.org/wiki/River_Brent>), [Fleet v Londýně](<https://en.wikipedia.org/wiki/River_Fleet>), [Wandle v Londýně](<https://en.wikipedia.org/wiki/River_Wandle>), [Lambeth Bridge](<https://en.wikipedia.org/wiki/Lambeth_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:View_of_Lambeth_Bridge_from_Westminster_Bridge_-_geograph.org.uk_-_2126551.jpg>)
 
 ## LON04 · Lehká
 
