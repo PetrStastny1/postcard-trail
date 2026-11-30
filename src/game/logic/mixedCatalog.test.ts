@@ -1,5 +1,7 @@
-// Shared test catalog of the mixed format: n cities with 4 easy, 4 hard and 2 expert questions each.
+// Shared test data of the mixed format: n cities with 4 easy, 4 hard and 2 expert questions each, and a way to play a game.
 import type { Catalog, CatalogCity, Difficulty, Stop } from '../../content/types.ts'
+import type { GameState } from './game.ts'
+import { currentStop, reduceRun, type StopOutcome } from './run.ts'
 
 const text = { en: 'x', cs: 'x' }
 
@@ -59,4 +61,32 @@ export function mixedStops(catalog: Catalog, flagStopIds: string[] = []): Stop[]
       city.questionIds[level].map((questionId) => mixedStop(questionId, level, flagStopIds.includes(questionId))),
     ),
   )
+}
+
+/**
+ * Plays the next questions of `game` through the reducer with the given outcomes and moves on after each, so the game
+ * reaches the summary after its last question. A skip pauses and completes an ad, so it needs the third question or later.
+ */
+export function playOutcomes<State extends GameState>(game: State, outcomes: StopOutcome[]): State {
+  let state = game
+  for (const outcome of outcomes) {
+    state = reduceRun(state, { type: 'sceneReady', round: state.round })
+    const question = currentStop(state)
+    if (outcome === 'skipped') {
+      state = reduceRun(state, { type: 'pause', round: state.round, elapsedMs: 0 })
+      state = reduceRun(state, { type: 'requestSkip', round: state.round, attemptId: `ad-${state.round}` })
+      state = reduceRun(state, { type: 'adResult', result: { attemptId: `ad-${state.round}`, outcome: 'completed' } })
+    } else if (outcome === 'timeout') {
+      state = reduceRun(state, { type: 'tick', round: state.round, elapsedMs: question.timeLimitMs })
+    } else {
+      const wrongChoiceId = question.choiceIds.find((choiceId) => choiceId !== question.correctChoiceId) ?? ''
+      const choiceId = outcome === 'correct' ? question.correctChoiceId : wrongChoiceId
+      state = reduceRun(state, { type: 'choose', round: state.round, choiceId, elapsedMs: 0 })
+    }
+    if (state.results.length === 0 || state.results[state.results.length - 1].outcome !== outcome) {
+      throw new Error(`The question did not end as ${outcome}.`)
+    }
+    state = reduceRun(state, { type: 'next', round: state.round })
+  }
+  return state
 }
