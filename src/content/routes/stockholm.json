@@ -79,7 +79,7 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/STO02.webp",
       "sceneAlt": {
-        "en": "A pale façade with columns on the floor above the entrances and an equestrian statue on a tall plinth in front",
+        "en": "A pale façade with columns along the upper floor above the entrances and an equestrian statue on a tall plinth in front",
         "cs": "Světlé průčelí se sloupy v patře nad vchody, v popředí jezdecká socha na vysokém podstavci"
       },
       "question": {
@@ -549,7 +549,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Prolamovaná kovová špice na cihlové věži, kterou prosvítá obloha; samostatný ostrůvek uvádí otázka. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou."
+      "distinguishingFeature": "Cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; samostatný ostrůvek uvádí otázka. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou."
     },
     {
       "id": "STO10",
