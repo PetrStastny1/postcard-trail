@@ -51,10 +51,6 @@ function runGenerator(root: string) {
   })
 }
 
-function textsOf(composition: SceneComposition): string[] {
-  return composition.shapes.flatMap((shape) => (shape.kind === 'text' ? [shape.text] : []))
-}
-
 function coloursOf(composition: SceneComposition): string[] {
   return composition.shapes.flatMap((shape) => (shape.kind === 'gradient' ? [shape.from, shape.to] : [shape.color]))
 }
@@ -77,17 +73,16 @@ describe('scene composition', () => {
     assert.deepEqual(new Set(Object.values(palette)), new Set(briefColours))
   })
 
-  test('draws only palette colours and only the stop ID as text, for every stop', () => {
+  // A stop ID such as VIE04 or any other text in the image would tell the player the city before the answer.
+  test('draws only palette colours and no text, for every stop', () => {
     const paletteColours = new Set(Object.values(palette))
     for (const stopId of stopIds) {
       const composition = sceneComposition(stopId, palette)
       assert.equal(composition.size, sceneSize)
-      assert.deepEqual(textsOf(composition), [stopId])
-      const strings = stringsOf(composition)
       assert.deepEqual(
-        strings.filter((value) => value !== stopId && !paletteColours.has(value)),
+        stringsOf(composition).filter((value) => !paletteColours.has(value)),
         [],
-        `${stopId} has a string that is neither its ID nor a palette colour`,
+        `${stopId} has a string that is not a palette colour`,
       )
       assert.ok(coloursOf(composition).every((colour) => paletteColours.has(colour)))
     }
@@ -96,23 +91,8 @@ describe('scene composition', () => {
   test('is the same for the same ID and different for every other ID', () => {
     assert.deepEqual(sceneComposition('PAR01', palette), sceneComposition('PAR01', palette))
     assert.notDeepEqual(sceneComposition('PAR01', palette), sceneComposition('PAR02', palette))
-    const distinct = new Set(stopIds.map((stopId) => JSON.stringify(sceneComposition(stopId, palette).shapes.slice(0, -1))))
-    assert.equal(distinct.size, stopIds.length, 'every stop has its own backdrop, not only its own label')
-  })
-
-  test('puts the label on a plate that stands out from the ground under it', () => {
-    for (const stopId of stopIds) {
-      const { shapes } = sceneComposition(stopId, palette)
-      const plateIndex = shapes.findIndex((shape) => shape.kind === 'roundedRect')
-      const plate = shapes[plateIndex]
-      const label = shapes[plateIndex + 1]
-      const ground = shapes
-        .slice(0, plateIndex)
-        .findLast((shape) => shape.kind === 'rect' && shape.x === 0 && shape.width === sceneSize && shape.y + shape.height === sceneSize)
-      assert.ok(plate.kind === 'roundedRect' && label.kind === 'text' && ground?.kind === 'rect', stopId)
-      assert.notEqual(plate.color, ground.color, `${stopId} plate blends into the ground`)
-      assert.notEqual(label.color, plate.color, stopId)
-    }
+    const distinct = new Set(stopIds.map((stopId) => JSON.stringify(sceneComposition(stopId, palette).shapes)))
+    assert.equal(distinct.size, stopIds.length, 'every stop has its own backdrop')
   })
 
   test('does not call Math.random', () => {
