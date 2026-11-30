@@ -57,6 +57,7 @@ function city(id: string): CatalogCity {
     name: text,
     coordinates: { lat: 0, lon: 0 },
     postcard: { stopId: `${id}-01`, sceneAsset: `scenes/${id}-01.webp`, sentence: text },
+    questionIds: { easy: [], hard: [], expert: [] },
   }
 }
 
