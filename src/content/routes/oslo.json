@@ -411,8 +411,8 @@
         {
           "id": "d",
           "label": {
-            "en": "National Theatre",
-            "cs": "Národní divadlo"
+            "en": "Oslo Opera House",
+            "cs": "Opera v Oslu"
           }
         }
       ],
@@ -422,7 +422,8 @@
         "cs": "Před radnicí při pohledu z Rådhusplassen je dobře vidět dvě masivní tmavě cihlové věže za nábřežím."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Oslo_City_Hall"
+        "https://en.wikipedia.org/wiki/Oslo_City_Hall",
+        "https://en.wikipedia.org/wiki/Oslo_Opera_House"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Lhôtel_de_ville_dOslo_(4854168964).jpg"

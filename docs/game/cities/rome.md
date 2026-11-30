@@ -2,7 +2,7 @@
 
 **Trasa** — Koloseum → Forum → Vittoriano a Kapitol → Fontána di Trevi → Pantheon → Navona → Tiber a Andělský hrad.
 **Pohlednice** — scéna ROM01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Otázka ROM10, záběr ROM02 a ilustrace ROM09 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ROM01 a ROM03 ověřeny týž den. Otázka ROM10, záběr ROM02 a ilustrace ROM09 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## ROM01 · Lehká
 
@@ -31,11 +31,11 @@
 - **Místo CS / EN** — Nad římským Fórem / Above the Roman Forum.
 - **Scéna** — Skupiny samostatně stojících antických sloupů mezi ruinami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Skupiny samostatně stojících antických sloupů mezi ruinami / Groups of freestanding ancient columns among the ruins.
-- **CS** — Které římské archeologické naleziště máš před sebou? **Forum Romanum** · Trajánovo fórum · Largo di Torre Argentina · Marcellovo divadlo.
-- **EN** — Which Roman archaeological site can you see? **Roman Forum** · Trajan’s Forum · Largo di Torre Argentina · Theatre of Marcellus.
+- **CS** — Které římské archeologické naleziště máš před sebou? **Forum Romanum** · Trajánovo fórum · Case Romane del Celio · Marcellovo divadlo.
+- **EN** — Which Roman archaeological site can you see? **Roman Forum** · Trajan’s Forum · Case Romane del Celio · Theatre of Marcellus.
 - **Po odpovědi CS** — Nad římským Fórem je dobře vidět skupiny samostatně stojících antických sloupů mezi ruinami.
 - **After answering EN** — Above the Roman Forum, you can see groups of freestanding ancient columns among the ruins.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Roman_Forum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Roman_Forum>), [Case Romane del Celio](<https://www.turismoroma.it/en/places/case-romane-del-celio-sotto-ss-giovanni-e-paolo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg>)
 
 ## ROM04 · Lehká
 

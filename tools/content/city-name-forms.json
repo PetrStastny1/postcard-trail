@@ -1,0 +1,22 @@
+{
+  "paris": ["paris", "pariz"],
+  "london": ["london", "londyn"],
+  "rome": ["rome", "roma", "rim"],
+  "berlin": ["berlin"],
+  "madrid": ["madrid"],
+  "amsterdam": ["amsterdam"],
+  "athens": ["athen", "aten", "athin"],
+  "bratislava": ["bratislav"],
+  "vienna": ["vienn", "wien", "viden", "vidn"],
+  "prague": ["prague", "praga", "prah", "praz"],
+  "lisbon": ["lisbo", "lisabon"],
+  "dublin": ["dublin"],
+  "copenhagen": ["copenhagen", "kobenhavn", "kodan"],
+  "stockholm": ["stockholm"],
+  "brussels": ["brussel", "bruxelles", "brusel"],
+  "budapest": ["budapest"],
+  "warsaw": ["warsaw", "warszaw", "varsav"],
+  "oslo": ["osl"],
+  "helsinki": ["helsin"],
+  "reykjavik": ["reykjav"]
+}

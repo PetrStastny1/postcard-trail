@@ -512,8 +512,8 @@
         {
           "id": "a",
           "label": {
-            "en": "Tower of the Winds",
-            "cs": "Věž větrů"
+            "en": "Aerides",
+            "cs": "Aerides"
           }
         },
         {
@@ -540,8 +540,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In the Roman Agora below the ancient citadel rock, you can see an octagonal stone tower with relief figures high beneath the roof.",
-        "cs": "V římské agoře pod skálou s chrámy je dobře vidět osmiboká kamenná věž s reliéfními postavami vysoko pod střechou."
+        "en": "In the Roman Agora below the ancient citadel rock stands the Aerides, the octagonal stone Tower of the Winds with relief figures high beneath the roof.",
+        "cs": "V římské agoře pod skálou s chrámy stojí Aerides, osmiboká kamenná Věž větrů s reliéfními postavami vysoko pod střechou."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Tower_of_the_Winds",
@@ -553,7 +553,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Nízko posazená osmiboká kamenná věž s pásem osmi reliéfů pod střechou. Lysikratův pomník je nízký kulatý sloupový válec na hranatém soklu, Filopappův pomník dvoupatrové mramorové průčelí na kopci a Hadriánův oblouk má otevřený průchod."
+      "distinguishingFeature": "Nízko posazená osmiboká kamenná věž s pásem osmi reliéfů pod střechou; Aerides je její místní řecký název (Věž větrů), takže žádná volba neobsahuje slovo věž. Lysikratův pomník je nízký kulatý sloupový válec na hranatém soklu, Filopappův pomník dvoupatrové mramorové průčelí na kopci a Hadriánův oblouk má otevřený průchod."
     },
     {
       "id": "ATH10",
@@ -569,7 +569,7 @@
       },
       "question": {
         "en": "Which Athens square has a domed building with an arched porch above the paving and the temple-topped rock behind it?",
-        "cs": "Které náměstí poznáš podle kupole a obloukového ochozu nad dlažbou se skalním vrchem s chrámy v pozadí?"
+        "cs": "Které aténské náměstí poznáš podle stavby s kupolí a obloukovým ochozem, za kterou se zvedá skalní vrch s chrámy?"
       },
       "choices": [
         {

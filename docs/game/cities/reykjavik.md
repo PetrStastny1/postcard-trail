@@ -2,7 +2,7 @@
 
 **Trasa** — Hallgrímskirkja → pěší centrum → Harpa → Tjörnin → Austurvöllur → Starý přístav → Sæbraut a Höfði.
 **Pohlednice** — scéna REY01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby REY05 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## REY01 · Lehká
 
@@ -53,11 +53,11 @@
 - **Místo CS / EN** — Ze severního břehu jezírka v centru / From the north shore of the city-centre lake.
 - **Scéna** — Nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem / Low horizontal volumes meeting the water with a narrow pedestrian entrance.
-- **CS** — Kterou stavbu máš před sebou? **Reykjavícká radnice** · Islandský parlament · Höfði · Severský dům.
-- **EN** — Which building is in front of you? **Reykjavík City Hall** · Parliament of Iceland · Höfði · Nordic House.
+- **CS** — Kterou stavbu máš před sebou? **Reykjavícká radnice** · Islandský parlament · Höfði · Reykjavícká katedrála.
+- **EN** — Which building is in front of you? **Reykjavík City Hall** · Parliament of Iceland · Höfði · Reykjavík Cathedral.
 - **Po odpovědi CS** — Ze severního břehu jezírka v centru je dobře vidět nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem.
 - **After answering EN** — From the north shore of the city-centre lake, you can see low horizontal volumes meeting the water with a narrow pedestrian entrance.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Hall>), [fotografický podklad](<https://visitreykjavik.is/city-hall>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Hall>), [Reykjavícká katedrála](<https://en.wikipedia.org/wiki/Reykjav%C3%ADk_Cathedral>), [fotografický podklad](<https://visitreykjavik.is/city-hall>)
 
 ## REY06 · Těžká
 

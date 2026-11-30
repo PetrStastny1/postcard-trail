@@ -51,8 +51,8 @@
         {
           "id": "d",
           "label": {
-            "en": "Parliament House",
-            "cs": "Budova parlamentu"
+            "en": "Helsinki City Hall",
+            "cs": "Helsinská radnice"
           }
         }
       ],
@@ -62,7 +62,8 @@
         "cs": "Pod schody katedrály je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Helsinki_Cathedral"
+        "https://en.wikipedia.org/wiki/Helsinki_Cathedral",
+        "https://en.wikipedia.org/wiki/Helsinki_City_Hall"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Kirkko3.png"
@@ -263,8 +264,8 @@
         "cs": "Bronzoví lachtani na okraji kruhové nádrže z červeného kamene chrlí vodu k bronzovému středu kašny"
       },
       "question": {
-        "en": "What is the name of this fountain?",
-        "cs": "Jak se jmenuje tato fontána?"
+        "en": "Which Helsinki monument can you see?",
+        "cs": "Kterou helsinskou památku vidíš?"
       },
       "choices": [
         {

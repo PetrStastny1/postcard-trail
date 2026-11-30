@@ -9,11 +9,11 @@
 - **Místo CS / EN** — Na Martově poli / On the Champ de Mars.
 - **Scéna** — Železná příhradová věž se čtyřmi rozkročenými nohami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Železná příhradová věž se čtyřmi rozkročenými nohami / An iron lattice tower with four splayed legs.
-- **CS** — Kterou věž máš před sebou? Tour Montparnasse · **Eiffelova věž** · Věž Saint-Jacques · Věž Jana Nebojácného.
+- **CS** — Kterou věž máš před sebou? Tour Montparnasse · **Eiffelova věž** · Tour Saint-Jacques · Tour Jean-sans-Peur.
 - **EN** — Which tower is in front of you? Tour Montparnasse · **Eiffel Tower** · Tour Saint-Jacques · Tour Jean-sans-Peur.
 - **Po odpovědi CS** — Z Martova pole se díváš na čtyři příhradové nohy Eiffelovy věže.
 - **After answering EN** — From the Champ de Mars, you can see the four lattice legs of the Eiffel Tower.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Eiffel_Tower>), [Tour Montparnasse](<https://en.wikipedia.org/wiki/Tour_Montparnasse>), [Věž Saint-Jacques](<https://en.wikipedia.org/wiki/Tour_Saint-Jacques>), [Věž Jana Nebojácného](<https://en.wikipedia.org/wiki/Tour_Jean-sans-Peur>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Eiffel_Tower>), [Tour Montparnasse](<https://en.wikipedia.org/wiki/Tour_Montparnasse>), [Tour Saint-Jacques](<https://en.wikipedia.org/wiki/Tour_Saint-Jacques>), [Tour Jean-sans-Peur](<https://en.wikipedia.org/wiki/Tour_Jean-sans-Peur>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg>)
 
 ## PAR02 · Lehká
 

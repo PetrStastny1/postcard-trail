@@ -94,8 +94,8 @@ describe('real city files', () => {
       choices: [
         { id: 'a', label: { en: 'Tour Montparnasse', cs: 'Tour Montparnasse' } },
         { id: 'b', label: { en: 'Eiffel Tower', cs: 'Eiffelova věž' } },
-        { id: 'c', label: { en: 'Tour Saint-Jacques', cs: 'Věž Saint-Jacques' } },
-        { id: 'd', label: { en: 'Tour Jean-sans-Peur', cs: 'Věž Jana Nebojácného' } },
+        { id: 'c', label: { en: 'Tour Saint-Jacques', cs: 'Tour Saint-Jacques' } },
+        { id: 'd', label: { en: 'Tour Jean-sans-Peur', cs: 'Tour Jean-sans-Peur' } },
       ],
       correctChoiceId: 'b',
       feedback: {
@@ -317,17 +317,17 @@ describe('content:import on a broken source', () => {
     },
     {
       name: 'two bold choices',
-      edit: (source) => source.replace('· Věž Saint-Jacques · Věž Jana', '· **Věž Saint-Jacques** · Věž Jana'),
+      edit: (source) => source.replace('· Tour Saint-Jacques · Tour Jean-sans-Peur.', '· **Tour Saint-Jacques** · Tour Jean-sans-Peur.'),
       message: /paris\.md PAR01: CS: found 2 bold choices, expected exactly 1/,
     },
     {
       name: 'three choices',
-      edit: (source) => source.replace(' · Tour Jean-sans-Peur.', '.'),
+      edit: (source) => source.replace('**Eiffel Tower** · Tour Saint-Jacques · Tour Jean-sans-Peur.', '**Eiffel Tower** · Tour Saint-Jacques.'),
       message: /paris\.md PAR01: EN: found 3 choices, expected 4/,
     },
     {
       name: 'five choices',
-      edit: (source) => source.replace('Tour Jean-sans-Peur.', 'Tour Jean-sans-Peur · Big Ben.'),
+      edit: (source) => source.replace('**Eiffel Tower** · Tour Saint-Jacques · Tour Jean-sans-Peur.', '**Eiffel Tower** · Tour Saint-Jacques · Tour Jean-sans-Peur · Big Ben.'),
       message: /paris\.md PAR01: EN: found 5 choices, expected 4/,
     },
     {

@@ -52,7 +52,7 @@
           "id": "d",
           "label": {
             "en": "Frankfurter Tor",
-            "cs": "Frankfurter Tor"
+            "cs": "Frankfurtská brána"
           }
         }
       ],
@@ -387,15 +387,15 @@
         "cs": "Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem"
       },
       "question": {
-        "en": "Which church can you see?",
-        "cs": "Který chrám vidíš?"
+        "en": "Which domed building can you see?",
+        "cs": "Kterou stavbu s kupolemi vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "St Mary’s Church",
-            "cs": "Kostel Panny Marie"
+            "en": "Neue Synagoge Berlin",
+            "cs": "Neue Synagoge Berlin"
           }
         },
         {
@@ -426,7 +426,8 @@
         "cs": "Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Berlin_Cathedral"
+        "https://en.wikipedia.org/wiki/Berlin_Cathedral",
+        "https://www.berlin.de/en/attractions-and-sights/3560461-3104052-new-synagogue.en.html"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg"
@@ -558,7 +559,7 @@
     {
       "id": "BER10",
       "place": {
-        "en": "By the fountain between a red-brick town hall and St Mary’s Church",
+        "en": "By the fountain between a brick town hall and St Mary’s Church",
         "cs": "U fontány mezi cihlovou radnicí a Marienkirche"
       },
       "difficulty": "expert",
@@ -568,7 +569,7 @@
         "cs": "Postava s trojzubcem nad kruhovou mísou, u okraje čtyři další postavy a za stromy cihlový kostel se zelenou věží"
       },
       "question": {
-        "en": "Which fountain lies between a red-brick town hall and the TV tower, with four figures around a wide basin?",
+        "en": "Which fountain lies between a brick town hall and the TV tower, with four figures around a wide basin?",
         "cs": "Která fontána stojí mezi cihlovou radnicí a televizní věží a má čtyři postavy u okraje velké mísy?"
       },
       "choices": [
@@ -603,7 +604,7 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the open space by a red-brick town hall, the Neptune Fountain has a trident-bearing figure and four river figures.",
+        "en": "On the open space by a brick town hall, the Neptune Fountain has a trident-bearing figure and four river figures.",
         "cs": "Na volném prostranství u cihlové radnice poznáš Neptunovu fontánu podle boha s trojzubcem a čtyř říčních postav."
       },
       "sourceUrls": [

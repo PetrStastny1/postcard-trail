@@ -9,11 +9,11 @@
 - **Místo CS / EN** — Při příchodu na Hradní vrch / Approaching Castle Hill.
 - **Scéna** — Z jižního svahu ukázat celý světlý objem hradu s červenými střechami a čtyřmi věžemi, jihozápadní věž je mohutnější.
 - **Popis scény CS / EN** — Bílý hrad ve tvaru kvádru s červenou střechou a věžemi v rozích / A block-shaped white castle with a red roof and towers at its corners.
-- **CS** — Která bratislavská dominanta má čtyři nárožní věže na bílé stavbě nad městem? **Bratislavský hrad** · Hrad Devín · Grassalkovichův palác · Primaciální palác.
-- **EN** — Which Bratislava landmark has four corner towers on a white building above the city? **Bratislava Castle** · Devín Castle · Grassalkovich Palace · Primate’s Palace.
+- **CS** — Která bratislavská památka má tyto čtyři nárožní věže? **Bratislavský hrad** · Hrad Devín · Grassalkovichův palác · Muzeum města Bratislavy.
+- **EN** — Which Bratislava sight has these four corner towers? **Bratislava Castle** · Devín Castle · Grassalkovich Palace · Bratislava City Museum.
 - **Po odpovědi CS** — Na Hradním vrchu stojí Bratislavský hrad, který poznáš podle čtyř nárožních věží.
 - **After answering EN** — On Castle Hill, Bratislava Castle is recognisable by its four corner towers.
-- **Stabilní** · [Zdroj](<https://www.visitbratislava.com/news/dont-know-bratislava-castle-yet/>), [další podklad](<https://en.wikipedia.org/wiki/Bratislava_Castle>), [Hrad Devín v Bratislavě](<https://en.wikipedia.org/wiki/Dev%C3%ADn_Castle>), [Grassalkovichův palác](<https://en.wikipedia.org/wiki/Grassalkovich_Palace>), [Primaciální palác](<https://en.wikipedia.org/wiki/Primate%27s_Palace,_Bratislava>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Bratislava_-_Burg_(b).JPG>)
+- **Stabilní** · [Zdroj](<https://www.visitbratislava.com/news/dont-know-bratislava-castle-yet/>), [další podklad](<https://en.wikipedia.org/wiki/Bratislava_Castle>), [Hrad Devín v Bratislavě](<https://en.wikipedia.org/wiki/Dev%C3%ADn_Castle>), [Grassalkovichův palác](<https://en.wikipedia.org/wiki/Grassalkovich_Palace>), [Muzeum města Bratislavy ve Staré radnici](<https://en.wikipedia.org/wiki/Bratislava_City_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Bratislava_-_Burg_(b).JPG>)
 
 ## BRA02 · Lehká
 

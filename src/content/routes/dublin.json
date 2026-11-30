@@ -83,8 +83,8 @@
         "cs": "Dlážděná nákupní ulice plná chodců mezi cihlovými domy, vpravo stánek s květinami a vlevo hudebník s kytarou"
       },
       "question": {
-        "en": "Which Dublin street is this, with a busker and flower stalls?",
-        "cs": "Kterou dublinskou ulici s pouličním muzikantem a stánky s květinami vidíš?"
+        "en": "Which Dublin street is this, with a busker and a flower stall?",
+        "cs": "Kterou dublinskou ulici s pouličním muzikantem a stánkem s květinami vidíš?"
       },
       "choices": [
         {
@@ -457,8 +457,8 @@
         {
           "id": "b",
           "label": {
-            "en": "Leinster House",
-            "cs": "Leinster House"
+            "en": "Dublin Castle",
+            "cs": "Dublinský hrad"
           }
         },
         {
@@ -482,7 +482,8 @@
         "cs": "U City Hall na Dame Street je dobře vidět kamenný portikus na schodech těsně u uliční křižovatky."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/City_Hall,_Dublin"
+        "https://en.wikipedia.org/wiki/City_Hall,_Dublin",
+        "https://en.wikipedia.org/wiki/Dublin_Castle"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Dublin_City_Hall_2018a.jpg"

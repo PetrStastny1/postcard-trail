@@ -64,8 +64,8 @@
 - **Místo CS / EN** — V Mostecké ulici pod mosteckými věžemi / In Mostecká Street below the bridge towers.
 - **Scéna** — Pohled dlážděnou ulicí mezi barevnými domy k bráně mezi dvěma různě vysokými věžemi: vyšší gotická se špičatou břidlicovou střechou a nárožními věžičkami vpravo, nižší se zelenou stanovou střechou vlevo, spojené obloukem s cimbuřím a erby; průjezdem jsou vidět sochy na mostě. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Dvě různě vysoké věže spojené obloukem brány na konci dlážděné ulice, vyšší se špičatou střechou vpravo, průjezdem jsou vidět sochy / Two unequal towers joined by a gateway arch at the end of a cobbled street, the tall pointed-roof tower on the right, with statues visible through the arch.
-- **CS** — Které věže stojí u této brány na konci pražského mostu? Staroměstská mostecká věž · Prašná brána · Vyšehradská Táborská brána · **Malostranské mostecké věže**.
-- **EN** — Which towers flank this gateway at the end of a Prague bridge? Old Town Bridge Tower · Powder Gate · Tábor Gate at Vyšehrad · **Lesser Town Bridge Towers**.
+- **CS** — Kterou pražskou stavbu s průjezdem máš před sebou? Staroměstská mostecká věž · Prašná brána · Vyšehradská Táborská brána · **Malostranské mostecké věže**.
+- **EN** — Which Prague structure with a gateway is in front of you? Old Town Bridge Tower · Powder Gate · Tábor Gate at Vyšehrad · **Lesser Town Bridge Towers**.
 - **Po odpovědi CS** — Na konci Mostecké ulice jsou dvě Malostranské mostecké věže spojené průchodem.
 - **After answering EN** — At the end of Mostecká Street, the two Lesser Town Bridge Towers are joined by a gateway.
 - **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:CZE_Prague,_Mostecka_002.jpg>)

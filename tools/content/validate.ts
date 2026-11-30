@@ -12,6 +12,7 @@ const routesDir = 'src/content/routes'
 const catalogPath = 'src/content/catalog.json'
 const i18nDir = 'src/i18n'
 const coordinatesPath = 'tools/content/city-coordinates.json'
+const cityNameFormsPath = 'tools/content/city-name-forms.json'
 const scenesDir = 'public/scenes'
 const placeholdersPath = 'public/scenes/placeholders.json'
 
@@ -504,6 +505,44 @@ function hiddenCityProblems(routes: Route[]): Problems {
   return problems
 }
 
+/**
+ * The mixed game shows the city above every question, so a choice that alone carries a form of the city name
+ * (Bratislava Castle, Wien Museum, římský) would be the answer without looking at the scene. The table lists, per
+ * city, folded word beginnings of its names and adjectives in English, Czech and the local language.
+ */
+function cityNameProblems(root: string, routes: Route[]): Problems {
+  const problems: Problems = []
+  const table = readJson(root, cityNameFormsPath, problems)
+  if (problems.length > 0) return problems
+  const isFormList = (value: unknown) =>
+    Array.isArray(value) && value.length > 0 && value.every((form) => typeof form === 'string' && form !== '' && form === fold(form))
+  if (!isObject(table)) return [`${cityNameFormsPath}: must be an object keyed by city ID`]
+  for (const [cityId, forms] of Object.entries(table)) {
+    if (!isFormList(forms)) problems.push(`${cityNameFormsPath}: ${cityId} needs a non-empty list of lowercase forms without diacritics`)
+    if (!routes.some((route) => route.id === cityId)) problems.push(`${cityNameFormsPath}: ${cityId} is not a catalog city`)
+  }
+  for (const route of routes) {
+    const forms = table[route.id]
+    if (forms === undefined) problems.push(`${cityNameFormsPath}: missing row for city ${route.id}`)
+    if (!isFormList(forms)) continue
+    const namesCity = (label: string) => {
+      const words = fold(label).split(/[^\p{L}\p{N}]+/u)
+      return (forms as string[]).some((form) => words.some((word) => word.startsWith(form)))
+    }
+    for (const stop of route.stops) {
+      const correct = stop.choices.find((choice) => choice.id === stop.correctChoiceId)
+      if (!correct) continue
+      const wrong = stop.choices.filter((choice) => choice !== correct)
+      for (const locale of locales) {
+        if (namesCity(correct.label[locale]) && !wrong.some((choice) => namesCity(choice.label[locale]))) {
+          problems.push(`${route.id} ${stop.id}: only the correct ${locale} choice "${correct.label[locale]}" names the city`)
+        }
+      }
+    }
+  }
+  return problems
+}
+
 function textStrings(value: unknown, keyPath: string): { keyPath: string; text: string }[] {
   if (typeof value === 'string') return [{ keyPath, text: value }]
   if (Array.isArray(value)) return value.flatMap((entry, index) => textStrings(entry, `${keyPath}[${index}]`))
@@ -669,6 +708,7 @@ export function validateContent(root: string = repoRoot): string[] {
     ...countryQuestionProblems(routes),
     ...hiddenCityProblems(routes),
     ...i18nProblems(root, routes),
+    ...cityNameProblems(root, routes),
     ...sceneProblems(root, routes),
     ...sourceProblems(root, content),
   ]

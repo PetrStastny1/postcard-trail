@@ -2,14 +2,14 @@
 
 **Trasa** — Braniborská brána → Reichstag → Unter den Linden → Muzejní ostrov → Alexanderplatz → Marienkirche.
 **Pohlednice** — scéna BER01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby BER01 ověřeny týž den. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u BER08 odstraněn únik odpovědi z polí Scéna a Popis scény. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby BER01 a BER07 ověřeny týž den. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u BER08 odstraněn únik odpovědi z polí Scéna a Popis scény. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## BER01 · Lehká
 
 - **Místo CS / EN** — Na Pariser Platz / On Pariser Platz.
 - **Scéna** — Šest vysokých sloupů vpředu a čtyřspřeží na ploché střeše. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Šest vysokých sloupů vpředu a čtyřspřeží na ploché střeše / Six tall columns at the front and a four-horse chariot on a flat roof.
-- **CS** — Kterou berlínskou bránu máš před sebou? **Braniborská brána** · Sloní brána · Ištařina brána · Frankfurter Tor.
+- **CS** — Kterou berlínskou bránu máš před sebou? **Braniborská brána** · Sloní brána · Ištařina brána · Frankfurtská brána.
 - **EN** — Which Berlin gate is in front of you? **Brandenburg Gate** · Elephant Gate · Ishtar Gate · Frankfurter Tor.
 - **Po odpovědi CS** — Na Pariser Platz je dobře vidět šest vysokých sloupů vpředu a čtyřspřeží na ploché střeše.
 - **After answering EN** — On Pariser Platz, you can see six tall columns at the front and a four-horse chariot on a flat roof.
@@ -75,11 +75,11 @@
 - **Místo CS / EN** — Na Lustgartenu / In the Lustgarten.
 - **Scéna** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem / A large green dome with smaller domes beyond a wide lawn.
-- **CS** — Který chrám vidíš? Kostel Panny Marie · Katedrála sv. Hedviky · **Berlínský dóm** · Francouzský dóm.
-- **EN** — Which church can you see? St Mary’s Church · St Hedwig’s Cathedral · **Berlin Cathedral** · French Cathedral.
+- **CS** — Kterou stavbu s kupolemi vidíš? Neue Synagoge Berlin · Katedrála sv. Hedviky · **Berlínský dóm** · Francouzský dóm.
+- **EN** — Which domed building can you see? Neue Synagoge Berlin · St Hedwig’s Cathedral · **Berlin Cathedral** · French Cathedral.
 - **Po odpovědi CS** — Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem.
 - **After answering EN** — In the Lustgarten, you can see a large green dome with smaller domes beyond a wide lawn.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Berlin_Cathedral>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Berlin_Cathedral>), [Neue Synagoge Berlin](<https://www.berlin.de/en/attractions-and-sights/3560461-3104052-new-synagogue.en.html>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg>)
 
 ## BER08 · Těžká
 
@@ -107,12 +107,12 @@
 
 ## BER10 · Expert
 
-- **Místo CS / EN** — U fontány mezi cihlovou radnicí a Marienkirche / By the fountain between a red-brick town hall and St Mary’s Church.
+- **Místo CS / EN** — U fontány mezi cihlovou radnicí a Marienkirche / By the fountain between a brick town hall and St Mary’s Church.
 - **Scéna** — Kruhová kašna s vodotrysky, ústřední bronzová postava s trojzubcem nad skalní skupinou a čtyři sedící postavy na okraji mísy, v pozadí za stromy cihlový gotický kostel se zelenou špičatou věží. Postavu s trojzubcem a mísu držet čitelné v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Postava s trojzubcem nad kruhovou mísou, u okraje čtyři další postavy a za stromy cihlový kostel se zelenou věží / A figure with a trident above a round basin, four figures around the rim and a brick church with a green spire beyond the trees.
 - **CS** — Která fontána stojí mezi cihlovou radnicí a televizní věží a má čtyři postavy u okraje velké mísy? **Neptunova fontána** · Fontána pohádek · Fontána světové koule · Fontána na Strausberger Platz.
-- **EN** — Which fountain lies between a red-brick town hall and the TV tower, with four figures around a wide basin? **Neptune Fountain** · Fairy Tale Fountain · World Fountain · Fountain at Strausberger Platz.
+- **EN** — Which fountain lies between a brick town hall and the TV tower, with four figures around a wide basin? **Neptune Fountain** · Fairy Tale Fountain · World Fountain · Fountain at Strausberger Platz.
 - **Po odpovědi CS** — Na volném prostranství u cihlové radnice poznáš Neptunovu fontánu podle boha s trojzubcem a čtyř říčních postav.
-- **After answering EN** — On the open space by a red-brick town hall, the Neptune Fountain has a trident-bearing figure and four river figures.
+- **After answering EN** — On the open space by a brick town hall, the Neptune Fountain has a trident-bearing figure and four river figures.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Neptunbrunnen_(Berlin)>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Mitte,_Neptunbrunnen,_St._Marienkirche_Berlin_20060828_004.jpg>)
 - **Rozlišovací znak** — Trojzubec uprostřed a čtyři postavy na okraji mísy, za nimi cihlová Marienkirche. Ostatní kašny postrádají tuto kombinaci figury, mísy a náměstí.

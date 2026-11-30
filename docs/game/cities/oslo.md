@@ -2,7 +2,7 @@
 
 **Trasa** — Lávka Akrobaten a Barcode → galerie MUNCH → opera a nábřeží Bjørvika → Akershus → radnice → Aker Brygge → Tjuvholmen.
 **Pohlednice** — scéna OSL03.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby OSL07 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## OSL01 · Lehká
 
@@ -76,11 +76,11 @@
 - **Místo CS / EN** — Před radnicí při pohledu z Rådhusplassen / Outside the city hall from Rådhusplassen.
 - **Scéna** — Dvě masivní tmavě cihlové věže za nábřežím. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Dvě masivní tmavě cihlové věže za nábřežím / Two massive dark-brick towers behind the harbourfront.
-- **CS** — Kterou stavbu máš před sebou? **Radnice v Oslu** · Norské národní muzeum · Norský parlament · Národní divadlo.
-- **EN** — Which building is in front of you? **Oslo City Hall** · National Museum of Norway · Parliament of Norway · National Theatre.
+- **CS** — Kterou stavbu máš před sebou? **Radnice v Oslu** · Norské národní muzeum · Norský parlament · Opera v Oslu.
+- **EN** — Which building is in front of you? **Oslo City Hall** · National Museum of Norway · Parliament of Norway · Oslo Opera House.
 - **Po odpovědi CS** — Před radnicí při pohledu z Rådhusplassen je dobře vidět dvě masivní tmavě cihlové věže za nábřežím.
 - **After answering EN** — Outside the city hall from Rådhusplassen, you can see two massive dark-brick towers behind the harbourfront.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Oslo_City_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lhôtel_de_ville_dOslo_(4854168964).jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Oslo_City_Hall>), [Opera v Oslu](<https://en.wikipedia.org/wiki/Oslo_Opera_House>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lhôtel_de_ville_dOslo_(4854168964).jpg>)
 
 ## OSL08 · Těžká
 

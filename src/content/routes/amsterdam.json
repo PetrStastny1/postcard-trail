@@ -44,8 +44,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Royal Palace",
-            "cs": "Královský palác"
+            "en": "Amsterdam Museum",
+            "cs": "Amsterdamské muzeum"
           }
         },
         {
@@ -62,7 +62,8 @@
         "cs": "Na nábřeží stojíš před nádražím Amsterdam Centraal, které z města poznáš podle dvojice věží."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station"
+        "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station",
+        "https://en.wikipedia.org/wiki/Amsterdam_Museum"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Amsterdam_Centraal_2016-09-13.jpg"

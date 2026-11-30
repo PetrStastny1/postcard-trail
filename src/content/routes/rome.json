@@ -165,8 +165,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Largo di Torre Argentina",
-            "cs": "Largo di Torre Argentina"
+            "en": "Case Romane del Celio",
+            "cs": "Case Romane del Celio"
           }
         },
         {
@@ -183,7 +183,8 @@
         "cs": "Nad římským Fórem je dobře vidět skupiny samostatně stojících antických sloupů mezi ruinami."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Roman_Forum"
+        "https://en.wikipedia.org/wiki/Roman_Forum",
+        "https://www.turismoroma.it/en/places/case-romane-del-celio-sotto-ss-giovanni-e-paolo"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg"

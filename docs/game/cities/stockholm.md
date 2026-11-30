@@ -99,8 +99,8 @@
 - **Místo CS / EN** — Na náměstí Birger Jarls torg / On Birger Jarls torg.
 - **Scéna** — Od kavárenského stolku s kávou pod zelenou markýzou pohled přes dlážděné náměstí s patníky a řetězy na cihlový kostel: uprostřed světlá kaple pod tmavou kupolí se zlatými ozdobami, vlevo menší kaple s tmavou kupolí, vpravo vysoká cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; ranní opar. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Od kavárenského stolku pohled přes náměstí na cihlový kostel: uprostřed kaple pod tmavou kupolí se zlatými ozdobami, vpravo vysoká věž, jejíž prolamovanou kovovou špicí prosvítá obloha / From a café table, a brick church across the square: a chapel under a dark, gold-trimmed dome and a tall tower whose openwork metal spire shows the sky through its lattice.
-- **CS** — Který stockholmský kostel má prolamovanou kovovou špici a stojí na samostatném ostrůvku u starého města? **Kostel na Riddarholmenu** · Německý kostel · Storkyrkan · Kostel sv. Kláry.
-- **EN** — Which Stockholm church has an openwork metal spire and stands on a small island beside the old town? **Riddarholmen Church** · German Church · Storkyrkan · Klara Church.
+- **CS** — Který stockholmský kostel má prolamovanou kovovou špici a stojí na malém ostrově na západním okraji centra? **Kostel na Riddarholmenu** · Německý kostel · Storkyrkan · Kostel sv. Kláry.
+- **EN** — Which Stockholm church has an openwork metal spire and stands on a small island at the western edge of the city centre? **Riddarholmen Church** · German Church · Storkyrkan · Klara Church.
 - **Po odpovědi CS** — Na náměstí Birger Jarls torg je dobře vidět kovová prolamovaná špice, skrze jejíž mříž je vidět obloha.
 - **After answering EN** — On Birger Jarls torg, you can see an openwork metal spire with sky visible through its lattice.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Riddarholmen_Church>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Riddarholm_Church_2007_Stockholm.jpg>)

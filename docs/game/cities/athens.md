@@ -97,12 +97,12 @@
 - **Místo CS / EN** — V římské agoře pod skálou s chrámy / In the Roman Agora below the ancient citadel rock.
 - **Scéna** — Osmiboká kamenná věž s reliéfními postavami vysoko pod střechou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Osmiboká kamenná věž s reliéfními postavami vysoko pod střechou / An octagonal stone tower with relief figures high beneath the roof.
-- **CS** — Kterou aténskou antickou památku vidíš? **Věž větrů** · Lysikratův pomník · Filopappův pomník · Hadriánův oblouk.
-- **EN** — Which ancient Athens monument can you see? **Tower of the Winds** · Lysicrates Monument · Philopappos Monument · Arch of Hadrian.
-- **Po odpovědi CS** — V římské agoře pod skálou s chrámy je dobře vidět osmiboká kamenná věž s reliéfními postavami vysoko pod střechou.
-- **After answering EN** — In the Roman Agora below the ancient citadel rock, you can see an octagonal stone tower with relief figures high beneath the roof.
+- **CS** — Kterou aténskou antickou památku vidíš? **Aerides** · Lysikratův pomník · Filopappův pomník · Hadriánův oblouk.
+- **EN** — Which ancient Athens monument can you see? **Aerides** · Lysicrates Monument · Philopappos Monument · Arch of Hadrian.
+- **Po odpovědi CS** — V římské agoře pod skálou s chrámy stojí Aerides, osmiboká kamenná Věž větrů s reliéfními postavami vysoko pod střechou.
+- **After answering EN** — In the Roman Agora below the ancient citadel rock stands the Aerides, the octagonal stone Tower of the Winds with relief figures high beneath the roof.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tower_of_the_Winds>), [Lysikratův pomník](<https://en.wikipedia.org/wiki/Choragic_Monument_of_Lysicrates>), [Filopappův pomník](<https://en.wikipedia.org/wiki/Philopappos_Monument>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_Clocktower_of_Andronicus_Cyrrhestes_in_Athens_on_May_6,_2021.jpg>)
-- **Rozlišovací znak** — Nízko posazená osmiboká kamenná věž s pásem osmi reliéfů pod střechou. Lysikratův pomník je nízký kulatý sloupový válec na hranatém soklu, Filopappův pomník dvoupatrové mramorové průčelí na kopci a Hadriánův oblouk má otevřený průchod.
+- **Rozlišovací znak** — Nízko posazená osmiboká kamenná věž s pásem osmi reliéfů pod střechou; Aerides je její místní řecký název (Věž větrů), takže žádná volba neobsahuje slovo věž. Lysikratův pomník je nízký kulatý sloupový válec na hranatém soklu, Filopappův pomník dvoupatrové mramorové průčelí na kopci a Hadriánův oblouk má otevřený průchod.
 
 
 ## ATH10 · Expert
@@ -110,7 +110,7 @@
 - **Místo CS / EN** — Na ploše Monastiraki / In Monastiraki Square.
 - **Scéna** — Jedna velká kupole na čtvercové stavbě s obloukovým ochozem nad náměstím. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Jedna velká kupole na čtvercové stavbě s obloukovým ochozem nad náměstím / A single large dome on a square building with an arched porch above the square.
-- **CS** — Které náměstí poznáš podle kupole a obloukového ochozu nad dlažbou se skalním vrchem s chrámy v pozadí? **Monastiraki** · Syntagma · Omonia · Kotzia.
+- **CS** — Které aténské náměstí poznáš podle stavby s kupolí a obloukovým ochozem, za kterou se zvedá skalní vrch s chrámy? **Monastiraki** · Syntagma · Omonia · Kotzia.
 - **EN** — Which Athens square has a domed building with an arched porch above the paving and the temple-topped rock behind it? **Monastiraki** · Syntagma · Omonia · Kotzia.
 - **Po odpovědi CS** — Na ploše Monastiraki je dobře vidět jedna velká kupole na čtvercové stavbě s obloukovým ochozem nad náměstím.
 - **After answering EN** — In Monastiraki Square, you can see a single large dome on a square building with an arched porch above the square.

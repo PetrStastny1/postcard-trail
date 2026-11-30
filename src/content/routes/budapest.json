@@ -195,7 +195,7 @@
       "id": "B04",
       "place": {
         "en": "From a bridge pavement",
-        "cs": "Z chodníku mostu"
+        "cs": "Z chodníku na mostě"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/B04.webp",
@@ -240,7 +240,7 @@
       "correctChoiceId": "d",
       "feedback": {
         "en": "From a bridge pavement, you can see the broad Danube with a sightseeing boat and a long row of houses on the Pest bank.",
-        "cs": "Z chodníku mostu vidíš široký Dunaj s výletní lodí a na pešťském břehu dlouhou řadu domů."
+        "cs": "Z chodníku na mostě vidíš široký Dunaj s výletní lodí a na pešťském břehu dlouhou řadu domů."
       },
       "sourceUrls": [
         "https://whc.unesco.org/en/list/400/",

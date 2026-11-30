@@ -2,18 +2,18 @@
 
 **Trasa** — Centraal → Damrak a Dam → západní kanály → Begijnhof → Museumplein.
 **Pohlednice** — scéna AMS06.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby AMS01 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## AMS01 · Lehká
 
 - **Místo CS / EN** — Před nádražím Centraal / Outside Centraal station.
 - **Scéna** — Čelní pohled od města přes dlážděnou plochu se zahnutými tramvajovými kolejemi, vpravo zaoblené nábřeží s vodou, dvě věže a dlouhá cihlová křídla bez čitelného názvu.
 - **Popis scény CS / EN** — Dlouhé cihlové průčelí se dvěma věžemi a tramvajové koleje v popředí / A long brick façade with two towers and tram tracks in the foreground.
-- **CS** — Kterou amsterodamskou stavbu vidíš v pozadí? **Amsterdam Centraal** · Rijksmuseum · Královský palác · Beurs van Berlage.
-- **EN** — Which Amsterdam landmark do you see in the background? **Amsterdam Centraal** · Rijksmuseum · Royal Palace · Beurs van Berlage.
+- **CS** — Kterou amsterodamskou stavbu vidíš v pozadí? **Amsterdam Centraal** · Rijksmuseum · Amsterdamské muzeum · Beurs van Berlage.
+- **EN** — Which Amsterdam landmark do you see in the background? **Amsterdam Centraal** · Rijksmuseum · Amsterdam Museum · Beurs van Berlage.
 - **Po odpovědi CS** — Na nábřeží stojíš před nádražím Amsterdam Centraal, které z města poznáš podle dvojice věží.
 - **After answering EN** — From the waterfront, Amsterdam Centraal is recognisable by its twin towers.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Amsterdam_Centraal_station>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Amsterdam_Centraal_2016-09-13.jpg>)
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Amsterdam_Centraal_station>), [Amsterdamské muzeum](<https://en.wikipedia.org/wiki/Amsterdam_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Amsterdam_Centraal_2016-09-13.jpg>)
 
 ## AMS02 · Lehká
 

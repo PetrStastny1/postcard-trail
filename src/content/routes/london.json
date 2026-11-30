@@ -221,8 +221,8 @@
         {
           "id": "b",
           "label": {
-            "en": "Millennium Dome",
-            "cs": "Millennium Dome"
+            "en": "Tower of London",
+            "cs": "Tower of London"
           }
         },
         {
@@ -246,7 +246,8 @@
         "cs": "Na promenádě South Bank je dobře vidět obří kolo s kapslemi podél obvodu."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/London_Eye"
+        "https://en.wikipedia.org/wiki/London_Eye",
+        "https://en.wikipedia.org/wiki/Tower_of_London"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG"
@@ -521,8 +522,8 @@
         {
           "id": "b",
           "label": {
-            "en": "Hampton Court Palace",
-            "cs": "Hampton Court Palace"
+            "en": "London Bridge",
+            "cs": "London Bridge"
           }
         },
         {
@@ -546,14 +547,15 @@
         "cs": "U opevněného areálu nad řekou je dobře vidět čtvercová světlá pevnost se čtyřmi nárožními věžicemi za vnější zdí."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Tower_of_London"
+        "https://en.wikipedia.org/wiki/Tower_of_London",
+        "https://en.wikipedia.org/wiki/London_Bridge"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Čtvercový White Tower se čtyřmi nárožními věžicemi za vnější hradbou těsně u vody. Ostatní možnosti jsou paláce s dlouhými obytnými průčelími."
+      "distinguishingFeature": "Čtvercový White Tower se čtyřmi nárožními věžicemi za vnější hradbou těsně u vody. Kensingtonský a Buckinghamský palác mají dlouhá obytná průčelí, London Bridge je nízký most bez věží."
     },
     {
       "id": "LON10",

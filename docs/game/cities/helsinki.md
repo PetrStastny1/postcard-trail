@@ -2,18 +2,18 @@
 
 **Trasa** — Senátní náměstí → tržiště → Katajanokka → Esplanadi → hlavní nádraží → Töölönlahti.
 **Pohlednice** — scéna HEL01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby HEL01 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## HEL01 · Lehká
 
 - **Místo CS / EN** — Pod schody katedrály / At the foot of the cathedral steps.
 - **Scéna** — Světlé stěny nad dlouhým schodištěm a zelené kupole. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Světlé stěny nad dlouhým schodištěm a zelené kupole / White walls above a long staircase beneath green domes.
-- **CS** — Která helsinská stavba stojí nad širokým schodištěm jako bílá dominanta se zelenými kupolemi? **Helsinská katedrála** · Uspenská katedrála · Chrám Temppeliaukio · Budova parlamentu.
-- **EN** — Which Helsinki landmark has white walls and green domes above this broad flight of steps? **Helsinki Cathedral** · Uspenski Cathedral · Temppeliaukio Church · Parliament House.
+- **CS** — Která helsinská stavba stojí nad širokým schodištěm jako bílá dominanta se zelenými kupolemi? **Helsinská katedrála** · Uspenská katedrála · Chrám Temppeliaukio · Helsinská radnice.
+- **EN** — Which Helsinki landmark has white walls and green domes above this broad flight of steps? **Helsinki Cathedral** · Uspenski Cathedral · Temppeliaukio Church · Helsinki City Hall.
 - **Po odpovědi CS** — Pod schody katedrály je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole.
 - **After answering EN** — At the foot of the cathedral steps, you can see white walls above a long staircase beneath green domes.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Helsinki_Cathedral>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kirkko3.png>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Helsinki_Cathedral>), [Helsinská radnice](<https://en.wikipedia.org/wiki/Helsinki_City_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kirkko3.png>)
 
 ## HEL02 · Lehká
 
@@ -53,8 +53,8 @@
 - **Místo CS / EN** — Na náměstí u přístavu na konci parku / On a square by the harbour, at the end of a park.
 - **Scéna** — Zblízka okraj kruhové nádrže z červené žuly: bronzoví lachtani na okraji chrlí vodu do nádrže, vpravo bronzový střed kašny s rybami a mušlí. Lachtany držet čitelné v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Bronzoví lachtani na okraji kruhové nádrže z červeného kamene chrlí vodu k bronzovému středu kašny / Bronze sea lions on the rim of a round red-stone basin spout water towards the bronze centre of the fountain.
-- **CS** — Jak se jmenuje tato fontána? Tři kováři · Socha Aleksise Kiviho · Pomník Sibeliovi · **Havis Amanda**.
-- **EN** — What is the name of this fountain? Three Smiths · Aleksis Kivi statue · Sibelius Monument · **Havis Amanda**.
+- **CS** — Kterou helsinskou památku vidíš? Tři kováři · Socha Aleksise Kiviho · Pomník Sibeliovi · **Havis Amanda**.
+- **EN** — Which Helsinki monument can you see? Three Smiths · Aleksis Kivi statue · Sibelius Monument · **Havis Amanda**.
 - **Po odpovědi CS** — Na náměstí u přístavu na konci parku chrlí bronzoví lachtani vodu do kašny Havis Amanda.
 - **After answering EN** — On a square by the harbour, at the end of a park, bronze sea lions spout water into the Havis Amanda fountain.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Havis_Amanda>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Sea_lion_of_statue_Havis_Amanda_by_Ville_Vallgren_2024-08-30.jpg>)

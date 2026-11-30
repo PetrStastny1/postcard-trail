@@ -291,8 +291,8 @@
         {
           "id": "d",
           "label": {
-            "en": "Nordic House",
-            "cs": "Severský dům"
+            "en": "Reykjavík Cathedral",
+            "cs": "Reykjavícká katedrála"
           }
         }
       ],
@@ -302,7 +302,8 @@
         "cs": "Ze severního břehu jezírka v centru je dobře vidět nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Hall"
+        "https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Hall",
+        "https://en.wikipedia.org/wiki/Reykjav%C3%ADk_Cathedral"
       ],
       "photoReferenceUrls": [
         "https://visitreykjavik.is/city-hall"

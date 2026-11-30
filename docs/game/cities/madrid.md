@@ -110,8 +110,8 @@
 - **Místo CS / EN** — U malého parkového jezírka / By a small park pond.
 - **Scéna** — Skleněné stěny a železná konstrukce se třemi rameny u jezírka. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Skleněné stěny a železná konstrukce se třemi rameny u jezírka / Glass walls and a three-armed iron framework beside a pond.
-- **CS** — Která stavba stojí u malého jezírka ve velkém madridském parku jako prosklený pavilon s vysokými štíty? **Křišťálový palác** · Palacio de Velázquez · Královská observatoř · Palacio de Cibeles.
-- **EN** — Which building by a small pond in a large Madrid park is a glazed pavilion with tall gables? **Crystal Palace** · Palacio de Velázquez · Royal Observatory · Palacio de Cibeles.
+- **CS** — Která stavba s vysokými štíty stojí u malého jezírka ve velkém madridském parku? **Křišťálový palác** · Palacio de Velázquez · Královská observatoř · Palacio de Cibeles.
+- **EN** — Which building with tall gables stands by a small pond in a large Madrid park? **Crystal Palace** · Palacio de Velázquez · Royal Observatory · Palacio de Cibeles.
 - **Po odpovědi CS** — U malého parkového jezírka je dobře vidět skleněné stěny a železná konstrukce se třemi rameny u jezírka.
 - **After answering EN** — By a small park pond, you can see glass walls and a three-armed iron framework beside a pond.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Palacio_de_Cristal_del_Retiro>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Palacio_de_Cristal,_Retiro,_Madrid.jpg>)
