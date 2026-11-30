@@ -38,6 +38,8 @@ Logika je čistá: bez DOM, bez `Date.now()`, `Math.random()` a bez přístupu k
 - **Denní výzva** (`src/game/logic/daily.ts`): volba verze katalogu, města a první zastávky, start denní výzvy z data UTC a katalogu (`startDailyRun`), FNV-1a 32bit, permutace voleb, série dnů.
 - **Uložení** (`src/game/storage/`): nad `KeyValueStore` z adaptéru. Verzované schéma, validace po oddílech, migrace, slučování odměn, paměťová náhrada s jednorázovým upozorněním. Vlastnictví průchodu mezi kartami řeší čistou funkcí nad uloženými daty a ID karty. Události prohlížeče (`storage`, `visibilitychange`) obsluhuje app a volá tyto funkce.
 
+- **Nový formát (varianta A)**: kola úrovní a výběr hry (`levelRounds.ts`), hra úrovně a denní výzvy (`game.ts`, `dailyChallenge.ts`, reducer `reduceRun` z `run.ts` generický nad `PlayState`), postup hráče, hvězdy, odemykání a slučování oddílů (`playerProgress.ts`), sbírka, sázka, mapa znalostí, údaje úvodu a souhrn hry (`collection.ts`) a migrace dnešního uložení (`migration.ts`). Pravidla a podpisy jsou v [`docs/specs/logic/spec.md`](../specs/logic/spec.md) §6. App volá `applyGame` hned po startu hry, po každém výsledku a v souhrnu; čas startu hry (`startedAtMs`) předává neklesající (nejméně o 1 ms vyšší než start poslední uložené hry), protože na něm stojí poslední město a poslední úroveň. Dnešní moduly tras (`progress.ts`, `daily.ts` pro trasy) zůstávají, dokud je app používá (WP4 je smaže).
+
 ## platform → app
 
 - `src/platform/index.ts`: `createPlatform(): PlatformAdapter` podle `import.meta.env.VITE_PLATFORM` (`local` výchozí, `poki`, `crazygames`).
