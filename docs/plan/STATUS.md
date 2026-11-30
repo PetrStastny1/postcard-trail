@@ -5,15 +5,14 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `design/mixed-difficulty-runs` (w
 ## Hotovo
 
 - Petrova rozhodnutí z 30. 11. 2026 zapsaná do NAVRH-MIX.md, NAVRH-MIX-OTAZKY.md a LOG.md.
-- PLAN.md napsaný.
+- PLAN.md napsaný a schválený arbitrem s podmínkami (zapracované).
 
 ## Běží
 
-- Schválení plánu arbitrem.
+- WP-mockup (vývojář, worktree `.worktrees/mix-mockup`, větev `wp/mix-mockup`).
 
 ## Čeká
 
-- WP-mockup (vývojář, worktree `.worktrees/mix-mockup`, větev `wp/mix-mockup`).
 - Kontrola balíčku, kontrola celku, draft PR do `release/final-scenes`, CI.
 - Codex: PR #9 i tento návrh po 3. 12. 2026 (zařídí ředitel).
 - Po mockupu: Petrovo schválení. Do té doby se nic nestaví.
