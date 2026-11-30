@@ -193,8 +193,8 @@
     {
       "id": "AMS04",
       "place": {
-        "en": "Heading from the centre towards the west canals",
-        "cs": "Při přechodu ze středu města k západním kanálům"
+        "en": "Above the canal ring west of the centre",
+        "cs": "Nad kanály západně od centra"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/AMS04.webp",

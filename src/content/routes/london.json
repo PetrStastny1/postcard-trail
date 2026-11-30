@@ -157,22 +157,22 @@
         {
           "id": "b",
           "label": {
-            "en": "Seine",
-            "cs": "Seina"
+            "en": "Lea",
+            "cs": "Lea"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Tiber",
-            "cs": "Tiber"
+            "en": "Fleet",
+            "cs": "Fleet"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Liffey",
-            "cs": "Liffey"
+            "en": "Wandle",
+            "cs": "Wandle"
           }
         }
       ],
@@ -183,6 +183,9 @@
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/River_Thames",
+        "https://en.wikipedia.org/wiki/River_Lea",
+        "https://en.wikipedia.org/wiki/River_Fleet",
+        "https://en.wikipedia.org/wiki/River_Wandle",
         "https://en.wikipedia.org/wiki/Lambeth_Bridge"
       ],
       "photoReferenceUrls": [
@@ -555,8 +558,8 @@
     {
       "id": "LON10",
       "place": {
-        "en": "From the promenade below the fortress",
-        "cs": "Z promenády pod pevností"
+        "en": "From the riverside promenade on the north bank",
+        "cs": "Z nábřežní promenády na severním břehu"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/LON10.webp",
@@ -600,8 +603,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the promenade below the fortress, you can see two rising road spans below a pair of towers linked by high walkways.",
-        "cs": "Z promenády pod pevností je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami."
+        "en": "From the riverside promenade on the north bank, you can see two rising road spans below a pair of towers linked by high walkways.",
+        "cs": "Z nábřežní promenády na severním břehu je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Tower_Bridge"

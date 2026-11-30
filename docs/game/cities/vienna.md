@@ -2,7 +2,7 @@
 
 **Trasa** — Stephansplatz → Graben → Hofburg → Ringstraße → Karlovo náměstí.
 **Pohlednice** — scéna VIE01.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## VIE01 · Lehká
 
@@ -17,7 +17,7 @@
 
 ## VIE02 · Lehká
 
-- **Místo CS / EN** — U stolku v tradiční vídeňské kavárně poblíž Grabenu / At a table in a traditional Viennese café near Graben.
+- **Místo CS / EN** — U stolku v tradiční vídeňské kavárně / At a table in a traditional Viennese café.
 - **Scéna** — Detail trojúhelníkového řezu čokoládového dortu s hladkou tmavou polevou a tenkou meruňkovou vrstvou mezi korpusy. Vedle porce neslazené šlehačky. Bez značek na čokoládové plaketě nebo nádobí.
 - **Popis scény CS / EN** — Trojúhelníkový řez čokoládového dortu s tenkým oranžovým proužkem uprostřed a šlehačkou vedle / A slice of chocolate cake with a thin orange layer through the middle and whipped cream on the side.
 - **CS** — Jak se jmenuje zákusek na obrázku? Linecký dort · Esterházyho dort · **Sachrův dort** · Dobosův dort.
@@ -53,8 +53,8 @@
 - **Místo CS / EN** — Na Heldenplatzu / On Heldenplatz.
 - **Scéna** — Prohnutá palácová fasáda za loukou a jezdeckou sochou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Prohnutá palácová fasáda za loukou a jezdeckou sochou / A curved palace façade beyond a lawn and equestrian statue.
-- **CS** — Které vídeňské náměstí má před zakřiveným křídlem Hofburgu velký trávník s jezdeckými sochami? **Heldenplatz** · Michaelerplatz · Schwarzenbergplatz · Karlsplatz.
-- **EN** — Which Vienna square has a broad lawn and equestrian statues in front of the curved wing of the Hofburg? **Heldenplatz** · Michaelerplatz · Schwarzenbergplatz · Karlsplatz.
+- **CS** — Které vídeňské náměstí má před zakřiveným palácovým křídlem velký trávník s jezdeckými sochami? **Heldenplatz** · Michaelerplatz · Schwarzenbergplatz · Karlsplatz.
+- **EN** — Which Vienna square has a broad lawn and equestrian statues in front of a curved palace wing? **Heldenplatz** · Michaelerplatz · Schwarzenbergplatz · Karlsplatz.
 - **Po odpovědi CS** — Na Heldenplatzu je dobře vidět prohnutá palácová fasáda za loukou a jezdeckou sochou.
 - **After answering EN** — On Heldenplatz, you can see a curved palace façade beyond a lawn and equestrian statue.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Hofburg>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Wien_-_Neue_Hofburg.JPG>)
@@ -107,12 +107,12 @@
 
 ## VIE10 · Expert
 
-- **Místo CS / EN** — Před muzeem na Karlově náměstí / Outside the museum on Karlsplatz.
-- **Scéna** — Z prostranství u Karlsplatzu zachytit původní nižší světlé průčelí a novou tmavou vodorovnou nástavbu nad ním, vstupní nápis je mimo obraz.
+- **Místo CS / EN** — Před muzeem / Outside the museum.
+- **Scéna** — Z prostranství před muzeem zachytit původní nižší světlé průčelí a novou tmavou vodorovnou nástavbu nad ním, vstupní nápis je mimo obraz.
 - **Popis scény CS / EN** — Starší světlá fasáda pod širokým tmavým vodorovným přesahem a otevřený prostor před ní / An older pale façade below a broad dark overhang, with open space in front.
-- **CS** — Které muzeum na Karlově náměstí má nad starším kamenným průčelím tmavou vysunutou nástavbu? **Vídeňské muzeum** · Muzeum MAK · Albertina · Muzeum Leopold.
-- **EN** — Which museum on Karlsplatz has a dark projecting extension above its older stone façade? **Wien Museum** · MAK Museum · Albertina · Leopold Museum.
-- **Po odpovědi CS** — Na Karlově náměstí má Vídeňské muzeum tmavou nástavbu nad původním kamenným průčelím.
-- **After answering EN** — On Karlsplatz the Wien Museum has a dark extension above its older stone frontage.
+- **CS** — Které muzeum ve Vídni má nad starším kamenným průčelím tmavou vysunutou nástavbu? **Vídeňské muzeum** · Muzeum MAK · Albertina · Muzeum Leopold.
+- **EN** — Which Vienna museum has a dark projecting extension above its older stone façade? **Wien Museum** · MAK Museum · Albertina · Leopold Museum.
+- **Po odpovědi CS** — Vídeňské muzeum má tmavou nástavbu nad původním kamenným průčelím.
+- **After answering EN** — The Wien Museum has a dark extension above its older stone frontage.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Wien_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Au%C3%9Fenansicht_des_Wien_Museums,_Karlsplatz,_Wien.jpg>)
 - **Rozlišovací znak** — Dvě vrstvy stavby jsou čitelné společně: původní nízká kamenná fasáda a moderní horní blok. MAK, Albertina a muzeum Leopold nemají stejnou přístavbu ani toto prostranství před vstupem.

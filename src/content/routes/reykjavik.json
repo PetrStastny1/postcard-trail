@@ -73,8 +73,8 @@
     {
       "id": "REY02",
       "place": {
-        "en": "By the monument outside Hallgrímskirkja",
-        "cs": "U pomníku před Hallgrímskirkjou"
+        "en": "By the monument outside the church",
+        "cs": "U pomníku před kostelem"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/REY02.webp",
@@ -118,8 +118,8 @@
       ],
       "correctChoiceId": "c",
       "feedback": {
-        "en": "A statue of the explorer Leif Erikson stands on a tall plinth outside Hallgrímskirkja.",
-        "cs": "Před Hallgrímskirkjou stojí na podstavci socha mořeplavce Leifa Erikssona."
+        "en": "A statue of the explorer Leif Erikson stands on a tall plinth outside the church.",
+        "cs": "Před kostelem stojí na podstavci socha mořeplavce Leifa Erikssona."
       },
       "sourceUrls": [
         "https://www.hallgrimskirkja.is/en-gb/new-page"
@@ -253,8 +253,8 @@
     {
       "id": "REY05",
       "place": {
-        "en": "From the north shore of Tjörnin",
-        "cs": "Ze severního břehu Tjörnin"
+        "en": "From the north shore of the city-centre lake",
+        "cs": "Ze severního břehu jezírka v centru"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/REY05.webp",
@@ -298,8 +298,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the north shore of Tjörnin, you can see low horizontal volumes meeting the water with a narrow pedestrian entrance.",
-        "cs": "Ze severního břehu Tjörnin je dobře vidět nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem."
+        "en": "From the north shore of the city-centre lake, you can see low horizontal volumes meeting the water with a narrow pedestrian entrance.",
+        "cs": "Ze severního břehu jezírka v centru je dobře vidět nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Hall"
@@ -313,8 +313,8 @@
     {
       "id": "REY06",
       "place": {
-        "en": "On Austurvöllur square",
-        "cs": "Na náměstí Austurvöllur"
+        "en": "On a square in the centre",
+        "cs": "Na náměstí v centru"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/REY06.webp",
@@ -358,8 +358,8 @@
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "On Austurvöllur square, you can see a dark stone building with rows of windows and a shallow central projection by the lawn.",
-        "cs": "Na náměstí Austurvöllur je dobře vidět tmavší kamenná budova s pravidelnými okny a nízkým středovým výstupkem vedle trávníku."
+        "en": "Alþingishúsið, the Parliament House, has a dark stone façade with rows of windows and a shallow central projection by the lawn.",
+        "cs": "Alþingishúsið, budova parlamentu, má tmavé kamenné průčelí s pravidelnými okny a nízkým středovým výstupkem vedle trávníku."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Al%C3%BEingish%C3%BAsi%C3%B0"

@@ -13,8 +13,8 @@
     {
       "id": "HEL01",
       "place": {
-        "en": "At the foot of the steps from Senate Square",
-        "cs": "Na spodku schodiště Senátního náměstí"
+        "en": "At the foot of the cathedral steps",
+        "cs": "Pod schody katedrály"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/HEL01.webp",
@@ -58,8 +58,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At the foot of the steps from Senate Square, you can see white walls above a long staircase beneath green domes.",
-        "cs": "Na spodku schodiště Senátního náměstí je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole."
+        "en": "At the foot of the cathedral steps, you can see white walls above a long staircase beneath green domes.",
+        "cs": "Pod schody katedrály je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Helsinki_Cathedral"
@@ -73,8 +73,8 @@
     {
       "id": "HEL02",
       "place": {
-        "en": "Looking across the square from the side",
-        "cs": "Při bočním pohledu na náměstí"
+        "en": "Looking across a large square from the side",
+        "cs": "Při bočním pohledu přes velké náměstí"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/HEL02.webp",
@@ -118,8 +118,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Looking across the square from the side, you can see a tiered monument with smaller figures around the pedestal.",
-        "cs": "Při bočním pohledu na náměstí je dobře vidět výškově odstupňovaný pomník s dalšími postavami kolem podstavce."
+        "en": "Looking across a large square from the side, you can see a tiered monument with smaller figures around the pedestal.",
+        "cs": "Při bočním pohledu přes velké náměstí je dobře vidět výškově odstupňovaný pomník s dalšími postavami kolem podstavce."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Helsinki_Senate_Square"
@@ -133,8 +133,8 @@
     {
       "id": "HEL03",
       "place": {
-        "en": "On the waterfront by Market Square",
-        "cs": "Na nábřeží u Kauppatori"
+        "en": "On the harbour waterfront",
+        "cs": "Na nábřeží u přístavu"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/HEL03.webp",
@@ -253,8 +253,8 @@
     {
       "id": "HEL05",
       "place": {
-        "en": "At the edge of the market by the park",
-        "cs": "Na okraji tržiště před parkem"
+        "en": "On a square by the harbour, at the end of a park",
+        "cs": "Na náměstí u přístavu na konci parku"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/HEL05.webp",
@@ -298,8 +298,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "At the edge of the market by the park, bronze sea lions spout water into the Havis Amanda fountain.",
-        "cs": "Na okraji tržiště před parkem chrlí bronzoví lachtani vodu do kašny Havis Amanda."
+        "en": "On a square by the harbour, at the end of a park, bronze sea lions spout water into the Havis Amanda fountain.",
+        "cs": "Na náměstí u přístavu na konci parku chrlí bronzoví lachtani vodu do kašny Havis Amanda."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Havis_Amanda"
@@ -323,8 +323,8 @@
         "cs": "Rovná pěší alej s vyvýšenými záhony a městskými domy po obou stranách"
       },
       "question": {
-        "en": "Which park fills the long strip between the two streets?",
-        "cs": "Který park zabírá podlouhlý pás mezi dvěma ulicemi?"
+        "en": "Which Helsinki park fills this long strip between two parallel streets?",
+        "cs": "Který helsinský park vyplňuje tento dlouhý pás mezi dvěma souběžnými ulicemi?"
       },
       "choices": [
         {

@@ -23,8 +23,8 @@
         "cs": "Šest vysokých sloupů vpředu a čtyřspřeží na ploché střeše"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Berlin gate is in front of you?",
+        "cs": "Kterou berlínskou bránu máš před sebou?"
       },
       "choices": [
         {
@@ -37,22 +37,22 @@
         {
           "id": "b",
           "label": {
-            "en": "Arc de Triomphe",
-            "cs": "Vítězný oblouk"
+            "en": "Elephant Gate",
+            "cs": "Sloní brána"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Powder Gate",
-            "cs": "Prašná brána"
+            "en": "Ishtar Gate",
+            "cs": "Ištařina brána"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "India Gate",
-            "cs": "India Gate"
+            "en": "Frankfurter Tor",
+            "cs": "Frankfurter Tor"
           }
         }
       ],
@@ -62,7 +62,10 @@
         "cs": "Na Pariser Platz je dobře vidět šest vysokých sloupů vpředu a čtyřspřeží na ploché střeše."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Brandenburg_Gate"
+        "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+        "https://www.zoo-berlin.de/en/latest/news/detail/180-jahre-berlin-elefantentor",
+        "https://en.wikipedia.org/wiki/Ishtar_Gate",
+        "https://en.wikipedia.org/wiki/Frankfurter_Tor"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg"
@@ -271,7 +274,7 @@
           "id": "a",
           "label": {
             "en": "Berlin State Opera",
-            "cs": "Státní opera Unter den Linden"
+            "cs": "Berlínská státní opera"
           }
         },
         {
@@ -299,7 +302,7 @@
       "correctChoiceId": "a",
       "feedback": {
         "en": "The Berlin State Opera has a pale pink façade with a columned portico and statues in niches.",
-        "cs": "Státní opera Unter den Linden má jemně růžové průčelí se sloupovým portikem a sochami ve výklencích."
+        "cs": "Berlínská státní opera má jemně růžové průčelí se sloupovým portikem a sochami ve výklencích."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Berlin_State_Opera"
@@ -555,8 +558,8 @@
     {
       "id": "BER10",
       "place": {
-        "en": "By the fountain between the Red Town Hall and St Mary’s Church",
-        "cs": "U fontány mezi Rudou radnicí a Marienkirche"
+        "en": "By the fountain between a red-brick town hall and St Mary’s Church",
+        "cs": "U fontány mezi cihlovou radnicí a Marienkirche"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/BER10.webp",
@@ -565,8 +568,8 @@
         "cs": "Postava s trojzubcem nad kruhovou mísou, u okraje čtyři další postavy a za stromy cihlový kostel se zelenou věží"
       },
       "question": {
-        "en": "Which fountain lies between the Red Town Hall and the TV tower, with four figures around a wide basin?",
-        "cs": "Která fontána stojí mezi Rudou radnicí a televizní věží a má čtyři postavy u okraje velké mísy?"
+        "en": "Which fountain lies between a red-brick town hall and the TV tower, with four figures around a wide basin?",
+        "cs": "Která fontána stojí mezi cihlovou radnicí a televizní věží a má čtyři postavy u okraje velké mísy?"
       },
       "choices": [
         {
@@ -600,8 +603,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the open space by the Red Town Hall, the Neptune Fountain has a trident-bearing figure and four river figures.",
-        "cs": "Na volném prostranství u Rudé radnice poznáš Neptunovu fontánu podle boha s trojzubcem a čtyř říčních postav."
+        "en": "On the open space by a red-brick town hall, the Neptune Fountain has a trident-bearing figure and four river figures.",
+        "cs": "Na volném prostranství u cihlové radnice poznáš Neptunovu fontánu podle boha s trojzubcem a čtyř říčních postav."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Neptunbrunnen_(Berlin)"

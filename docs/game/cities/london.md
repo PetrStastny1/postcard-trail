@@ -2,7 +2,7 @@
 
 **Trasa** — Westminster → Victoria Tower Gardens → Westminster Bridge → South Bank → Bankside → City → Tower Bridge.
 **Pohlednice** — scéna LON10.
-**Ověřeno** — 26. 11. 2026. Záběry LON01, LON03 a LON07 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u LON02 odstraněn únik odpovědi z pole Scéna. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby LON03 ověřeny týž den. Záběry LON01, LON03 a LON07 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u LON02 odstraněn únik odpovědi z pole Scéna. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LON01 · Lehká
 
@@ -31,11 +31,11 @@
 - **Místo CS / EN** — Na Westminster Bridge / On Westminster Bridge.
 - **Scéna** — Pohled z mostu přes zelené zábradlí s kružbou po široké řece k nízkému červenému obloukovému mostu, na řece vyhlídková loď a dva nákladní čluny, po stranách nábřeží se stromy a v dálce výškové domy. Řeku a červený most držet čitelné v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Široká řeka s loďmi za zeleným zábradlím a v dálce nízký červený obloukový most / A broad river with boats beyond a green parapet and a low red arch bridge in the distance.
-- **CS** — Kterou řeku máš před sebou? **Temže** · Seina · Tiber · Liffey.
-- **EN** — Which river is in front of you? **Thames** · Seine · Tiber · Liffey.
+- **CS** — Kterou řeku máš před sebou? **Temže** · Lea · Fleet · Wandle.
+- **EN** — Which river is in front of you? **Thames** · Lea · Fleet · Wandle.
 - **Po odpovědi CS** — Od zeleného zábradlí Westminster Bridge se díváš proti proudu Temže k červenému Lambeth Bridge.
 - **After answering EN** — From the green parapet of Westminster Bridge, you look upstream along the Thames to the red Lambeth Bridge.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/River_Thames>), [Lambeth Bridge](<https://en.wikipedia.org/wiki/Lambeth_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:View_of_Lambeth_Bridge_from_Westminster_Bridge_-_geograph.org.uk_-_2126551.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/River_Thames>), [Lea v Londýně](<https://en.wikipedia.org/wiki/River_Lea>), [Fleet v Londýně](<https://en.wikipedia.org/wiki/River_Fleet>), [Wandle v Londýně](<https://en.wikipedia.org/wiki/River_Wandle>), [Lambeth Bridge](<https://en.wikipedia.org/wiki/Lambeth_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:View_of_Lambeth_Bridge_from_Westminster_Bridge_-_geograph.org.uk_-_2126551.jpg>)
 
 ## LON04 · Lehká
 
@@ -107,12 +107,12 @@
 
 ## LON10 · Expert
 
-- **Místo CS / EN** — Z promenády pod pevností / From the promenade below the fortress.
+- **Místo CS / EN** — Z nábřežní promenády na severním břehu / From the riverside promenade on the north bank.
 - **Scéna** — Spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami / Two rising road spans below a pair of towers linked by high walkways.
 - **CS** — Který most má dvě věže spojené vysoko položenými lávkami? **Tower Bridge** · Millennium Bridge · Westminster Bridge · London Bridge.
 - **EN** — Which bridge has two towers joined by high walkways? **Tower Bridge** · Millennium Bridge · Westminster Bridge · London Bridge.
-- **Po odpovědi CS** — Z promenády pod pevností je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami.
-- **After answering EN** — From the promenade below the fortress, you can see two rising road spans below a pair of towers linked by high walkways.
+- **Po odpovědi CS** — Z nábřežní promenády na severním břehu je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami.
+- **After answering EN** — From the riverside promenade on the north bank, you can see two rising road spans below a pair of towers linked by high walkways.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tower_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg>)
 - **Rozlišovací znak** — Dvojice věží se dvěma horními vodorovnými lávkami a výklopnou vozovkou. Ostatní mosty nabídek takový profil nemají.

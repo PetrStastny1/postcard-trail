@@ -73,8 +73,8 @@
     {
       "id": "VIE02",
       "place": {
-        "en": "At a table in a traditional Viennese café near Graben",
-        "cs": "U stolku v tradiční vídeňské kavárně poblíž Grabenu"
+        "en": "At a table in a traditional Viennese café",
+        "cs": "U stolku v tradiční vídeňské kavárně"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/VIE02.webp",
@@ -263,8 +263,8 @@
         "cs": "Prohnutá palácová fasáda za loukou a jezdeckou sochou"
       },
       "question": {
-        "en": "Which Vienna square has a broad lawn and equestrian statues in front of the curved wing of the Hofburg?",
-        "cs": "Které vídeňské náměstí má před zakřiveným křídlem Hofburgu velký trávník s jezdeckými sochami?"
+        "en": "Which Vienna square has a broad lawn and equestrian statues in front of a curved palace wing?",
+        "cs": "Které vídeňské náměstí má před zakřiveným palácovým křídlem velký trávník s jezdeckými sochami?"
       },
       "choices": [
         {
@@ -554,8 +554,8 @@
     {
       "id": "VIE10",
       "place": {
-        "en": "Outside the museum on Karlsplatz",
-        "cs": "Před muzeem na Karlově náměstí"
+        "en": "Outside the museum",
+        "cs": "Před muzeem"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/VIE10.webp",
@@ -564,8 +564,8 @@
         "cs": "Starší světlá fasáda pod širokým tmavým vodorovným přesahem a otevřený prostor před ní"
       },
       "question": {
-        "en": "Which museum on Karlsplatz has a dark projecting extension above its older stone façade?",
-        "cs": "Které muzeum na Karlově náměstí má nad starším kamenným průčelím tmavou vysunutou nástavbu?"
+        "en": "Which Vienna museum has a dark projecting extension above its older stone façade?",
+        "cs": "Které muzeum ve Vídni má nad starším kamenným průčelím tmavou vysunutou nástavbu?"
       },
       "choices": [
         {
@@ -599,8 +599,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Karlsplatz the Wien Museum has a dark extension above its older stone frontage.",
-        "cs": "Na Karlově náměstí má Vídeňské muzeum tmavou nástavbu nad původním kamenným průčelím."
+        "en": "The Wien Museum has a dark extension above its older stone frontage.",
+        "cs": "Vídeňské muzeum má tmavou nástavbu nad původním kamenným průčelím."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Wien_Museum"

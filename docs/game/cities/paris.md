@@ -2,18 +2,18 @@
 
 **Trasa** — Martovo pole → Trocadéro → Invalidovna → Place de la Concorde → Tuilerie → Île de la Cité → levý břeh.
 **Pohlednice** — scéna PAR01.
-**Ověřeno** — 26. 11. 2026. Záběry PAR03, PAR04, PAR09 a PAR10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby PAR01 a PAR03 ověřeny týž den. Záběry PAR03, PAR04, PAR09 a PAR10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## PAR01 · Lehká
 
 - **Místo CS / EN** — Na Martově poli / On the Champ de Mars.
 - **Scéna** — Železná příhradová věž se čtyřmi rozkročenými nohami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Železná příhradová věž se čtyřmi rozkročenými nohami / An iron lattice tower with four splayed legs.
-- **CS** — Kterou věž máš před sebou? Pisa · **Eiffelova věž** · CN Tower · Petřínská rozhledna.
-- **EN** — Which tower is in front of you? Leaning Tower of Pisa · **Eiffel Tower** · CN Tower · Petřín Lookout Tower.
+- **CS** — Kterou věž máš před sebou? Tour Montparnasse · **Eiffelova věž** · Věž Saint-Jacques · Věž Jana Nebojácného.
+- **EN** — Which tower is in front of you? Tour Montparnasse · **Eiffel Tower** · Tour Saint-Jacques · Tour Jean-sans-Peur.
 - **Po odpovědi CS** — Z Martova pole se díváš na čtyři příhradové nohy Eiffelovy věže.
 - **After answering EN** — From the Champ de Mars, you can see the four lattice legs of the Eiffel Tower.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Eiffel_Tower>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Eiffel_Tower>), [Tour Montparnasse](<https://en.wikipedia.org/wiki/Tour_Montparnasse>), [Věž Saint-Jacques](<https://en.wikipedia.org/wiki/Tour_Saint-Jacques>), [Věž Jana Nebojácného](<https://en.wikipedia.org/wiki/Tour_Jean-sans-Peur>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg>)
 
 ## PAR02 · Lehká
 
@@ -31,11 +31,11 @@
 - **Místo CS / EN** — Na dolním nábřeží pod platany / On the lower quay under the plane trees.
 - **Scéna** — Pohled z dlážděného dolního nábřeží s lucernami a lavičkou po široké řece k nízkému kamennému mostu s oblouky a medailony, po jehož horním patře jede souprava metra; uprostřed řeky prosklená vyhlídková loď. Řeku, loď a most držet čitelné v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Široká řeka s prosklenou vyhlídkovou lodí a kamenný obloukový most, po kterém nahoře jede metro / A broad river with a glass-roofed tour boat and a stone arch bridge with a metro train running on top.
-- **CS** — Kterou řeku máš před sebou? Loira · Temže · Rýn · **Seina**.
-- **EN** — Which river is in front of you? Loire · Thames · Rhine · **Seine**.
+- **CS** — Kterou řeku máš před sebou? Marna · Bièvre · Oisa · **Seina**.
+- **EN** — Which river is in front of you? Marne · Bièvre · Oise · **Seine**.
 - **Po odpovědi CS** — Z dolního nábřeží vidíš Seinu s vyhlídkovou lodí a Pont de Bercy, který kromě silnice nese i linku metra.
 - **After answering EN** — From the lower quay, you can see the Seine with a tour boat and Pont de Bercy, which carries a metro line as well as the road.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Seine>), [Pont de Bercy s metrem](<https://en.wikipedia.org/wiki/Pont_de_Bercy>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Pont_de_Bercy,_Paris_(48395374872).jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Seine>), [Marna u Paříže](<https://en.wikipedia.org/wiki/Marne_(river)>), [Bièvre v Paříži](<https://en.wikipedia.org/wiki/Bi%C3%A8vre_(river)>), [Oisa u Paříže](<https://en.wikipedia.org/wiki/Oise_(river)>), [Pont de Bercy s metrem](<https://en.wikipedia.org/wiki/Pont_de_Bercy>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Pont_de_Bercy,_Paris_(48395374872).jpg>)
 
 ## PAR04 · Lehká
 
@@ -99,20 +99,20 @@
 - **Popis scény CS / EN** — Noční výhled kamenným obloukem na nízký zelený cíp ostrova a most s polokruhovými výstupky, který vede přes obě ramena řeky / A night view through a stone archway of a low, tree-covered island tip and a bridge with semicircular bays that crosses both arms of the river.
 - **CS** — Který pařížský most poznáš podle půlkruhových výstupků a cípu ostrova? **Pont Neuf** · Pont des Arts · Most Alexandra III. · Pont d’Iéna.
 - **EN** — Which Paris bridge has these semicircular bays by the tip of an island? **Pont Neuf** · Pont des Arts · Pont Alexandre III · Pont d’Iéna.
-- **Po odpovědi CS** — Z nábřeží naproti ostrovu Île de la Cité vidíš Pont Neuf, který u jeho západní špičky překračuje obě ramena Seiny.
-- **After answering EN** — From the quay facing the Île de la Cité, you can see Pont Neuf crossing both arms of the Seine at the island’s western tip.
+- **Po odpovědi CS** — Z nábřeží naproti ostrovu Île de la Cité vidíš Pont Neuf, který u jeho západní špičky překračuje obě ramena řeky.
+- **After answering EN** — From the quay facing the Île de la Cité, you can see Pont Neuf crossing both arms of the river at the island’s western tip.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Pont_Neuf>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_western_sides_of_the_Île_de_la_Cité_and_the_Pont_Neuf,_14_July_2008.jpg>)
 - **Rozlišovací znak** — Kamenné půlkruhové výstupky přímo u cípu ostrova odliší Pont Neuf od ploché lávky, vysokých zlatých pilířů i mostu u Eiffelovy věže.
 
 
 ## PAR10 · Expert
 
-- **Místo CS / EN** — Z jižního břehu Seiny / From the south bank of the Seine.
+- **Místo CS / EN** — Z jižního břehu řeky / From the south bank of the river.
 - **Scéna** — Pohled z kavárenské terasy na jižním nábřeží přes řeku na gotický chrám na říčním ostrově: opěrné oblouky kolem východního závěru, štíhlá špičatá věž nad křížením a vlevo dvě hranaté věže, pod chrámem nábřežní zeď ostrova. Opěrné oblouky a ostrov držet čitelné v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Opěrné oblouky kolem východního závěru gotického chrámu na říčním ostrově, vlevo dvě hranaté věže / Flying buttresses around the east end of a Gothic church on a river island, with two square towers on the left.
 - **CS** — Kterou pařížskou stavbu vidíš na protějším břehu? **Notre-Dame** · Sainte-Chapelle · Saint-Eustache · Dóm Invalidovny.
 - **EN** — Which Paris landmark can you see across the river? **Notre-Dame** · Sainte-Chapelle · Saint-Eustache · Dôme des Invalides.
-- **Po odpovědi CS** — Z jižního břehu Seiny vidíš opěrné oblouky kolem východního závěru Notre-Dame, která stojí na ostrově Île de la Cité.
-- **After answering EN** — From the south bank of the Seine, you can see the flying buttresses around the east end of Notre-Dame on the Île de la Cité.
+- **Po odpovědi CS** — Z jižního břehu řeky vidíš opěrné oblouky kolem východního závěru Notre-Dame, která stojí na ostrově Île de la Cité.
+- **After answering EN** — From the south bank of the river, you can see the flying buttresses around the east end of Notre-Dame on the Île de la Cité.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Notre-Dame_de_Paris>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris,_4_October_2017.jpg>)
 - **Rozlišovací znak** — Dvě hranaté západní věže a opěrné oblouky kolem východního závěru nad nábřežní zdí ostrova odliší Notre-Dame. Sainte-Chapelle západní věže nemá a stojí skrytá mezi budovami uvnitř ostrova, Saint-Eustache je na pravém břehu mezi ulicemi a Invalidovna má pozlacenou kupoli na souši.

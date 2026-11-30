@@ -2,7 +2,7 @@
 
 **Trasa** — Centraal → Damrak a Dam → západní kanály → Begijnhof → Museumplein.
 **Pohlednice** — scéna AMS06.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## AMS01 · Lehká
 
@@ -39,8 +39,8 @@
 
 ## AMS04 · Lehká
 
-- **Místo CS / EN** — Při přechodu ze středu města k západním kanálům / Heading from the centre towards the west canals.
-- **Scéna** — Použít doložený vyvýšený orientační pohled na několik souvislých soustředných vodních oblouků s řadami mostů, navazující na příchod pěší trasy k západní vodě.
+- **Místo CS / EN** — Nad kanály západně od centra / Above the canal ring west of the centre.
+- **Scéna** — Použít doložený vyvýšený orientační pohled na několik souvislých soustředných vodních oblouků s řadami mostů.
 - **Popis scény CS / EN** — Zvýšený pohled na několik soustředných vodních oblouků a řady mostů s domy mezi nimi / A high view of several concentric curves of water and rows of bridges, with houses between them.
 - **CS** — Jak se jmenuje pás soustředných kanálů kolem starého Amsterdamu? **Grachtengordel** · Jordaan · De Pijp · Museumkwartier.
 - **EN** — What is the ring of canals around old Amsterdam called? **Grachtengordel** · Jordaan · De Pijp · Museumkwartier.

@@ -2,7 +2,7 @@
 
 **Trasa** — Trinity College → Grafton Street → St Stephen’s Green → Merrion Square → Kildare Street → Temple Bar → Liffey.
 **Pohlednice** — scéna DUB10.
-**Ověřeno** — 26. 11. 2026. Záběry DUB02 a DUB06 upraveny podle finálních ilustrací 29. 11. 2026, týž den z DUB09 odstraněn odkaz na chybnou volbu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběry DUB02 a DUB06 upraveny podle finálních ilustrací 29. 11. 2026, týž den z DUB09 odstraněn odkaz na chybnou volbu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## DUB01 · Lehká
 
@@ -20,8 +20,8 @@
 - **Místo CS / EN** — Uprostřed Grafton Street / In the middle of Grafton Street.
 - **Scéna** — Pohled z úrovně dlažby uprostřed pěší ulice podél její osy do dálky: dlážděný pěší prostor mezi cihlovými a světlými domy s výlohami, plný chodců; vlevo pouliční hudebník s kytarou, vpravo stánek s květinami pod zeleným slunečníkem, konec ulice se ztrácí v oparu. Názvy obchodů vynechat. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Dlážděná nákupní ulice plná chodců mezi cihlovými domy, vpravo stánek s květinami a vlevo hudebník s kytarou / A busy paved shopping street between brick buildings, with a flower stall on the right and a guitar busker on the left.
-- **CS** — Která dublinská ulice vede mezi Trinity College a bránou do St Stephen’s Green? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
-- **EN** — Which Dublin street runs between Trinity College and the gate to St Stephen’s Green? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
+- **CS** — Kterou dublinskou ulici s pouličním muzikantem a stánky s květinami vidíš? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
+- **EN** — Which Dublin street is this, with a busker and flower stalls? **Grafton Street** · O’Connell Street · Dame Street · Kildare Street.
 - **Po odpovědi CS** — Uprostřed Grafton Street vidíš chodce po celé šířce pěší ulice mezi výlohami, pouličního muzikanta s kytarou a stánek s květinami.
 - **After answering EN** — In the middle of Grafton Street, shoppers fill the whole width of the pedestrian street, with a guitar busker and a flower stall along the way.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Grafton_Street>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Grafton_St,_Dublin.jpg>)

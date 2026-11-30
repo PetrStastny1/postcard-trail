@@ -2,7 +2,7 @@
 
 **Trasa** — Hallgrímskirkja → pěší centrum → Harpa → Tjörnin → Austurvöllur → Starý přístav → Sæbraut a Höfði.
 **Pohlednice** — scéna REY01.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## REY01 · Lehká
 
@@ -17,13 +17,13 @@
 
 ## REY02 · Lehká
 
-- **Místo CS / EN** — U pomníku před Hallgrímskirkjou / By the monument outside Hallgrímskirkja.
+- **Místo CS / EN** — U pomníku před kostelem / By the monument outside the church.
 - **Scéna** — Detail sochy zespodu proti modré obloze: bronzová postava bez přilby s dlouhými vlasy, v plášti a kroužkové zbroji, v jedné ruce sekera, druhá ruka na jílci meče, pod ní horní část vysokého žulového podstavce. Kostel ani jméno na soklu nejsou v záběru.
 - **Popis scény CS / EN** — Bronzová postava s dlouhými vlasy, v plášti a kroužkové zbroji, v jedné ruce sekera, druhou rukou na jílci meče, na vysokém podstavci proti modré obloze / A long-haired bronze figure in a cloak and mail shirt, an axe in one hand and the other on a sword hilt, on a tall plinth against a blue sky.
 - **CS** — Koho představuje tato reykjavická socha? Ingólfur Arnarson · Jón Sigurðsson · **Leif Eriksson** · Snorri Sturluson.
 - **EN** — Who does this Reykjavík statue depict? Ingólfur Arnarson · Jón Sigurðsson · **Leif Erikson** · Snorri Sturluson.
-- **Po odpovědi CS** — Před Hallgrímskirkjou stojí na podstavci socha mořeplavce Leifa Erikssona.
-- **After answering EN** — A statue of the explorer Leif Erikson stands on a tall plinth outside Hallgrímskirkja.
+- **Po odpovědi CS** — Před kostelem stojí na podstavci socha mořeplavce Leifa Erikssona.
+- **After answering EN** — A statue of the explorer Leif Erikson stands on a tall plinth outside the church.
 - **Stabilní** · [Zdroj](<https://www.hallgrimskirkja.is/en-gb/new-page>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Leif_Erikson_(2753572880).jpg>).
 
 ## REY03 · Lehká
@@ -50,24 +50,24 @@
 
 ## REY05 · Těžká
 
-- **Místo CS / EN** — Ze severního břehu Tjörnin / From the north shore of Tjörnin.
+- **Místo CS / EN** — Ze severního břehu jezírka v centru / From the north shore of the city-centre lake.
 - **Scéna** — Nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem / Low horizontal volumes meeting the water with a narrow pedestrian entrance.
 - **CS** — Kterou stavbu máš před sebou? **Reykjavícká radnice** · Islandský parlament · Höfði · Severský dům.
 - **EN** — Which building is in front of you? **Reykjavík City Hall** · Parliament of Iceland · Höfði · Nordic House.
-- **Po odpovědi CS** — Ze severního břehu Tjörnin je dobře vidět nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem.
-- **After answering EN** — From the north shore of Tjörnin, you can see low horizontal volumes meeting the water with a narrow pedestrian entrance.
+- **Po odpovědi CS** — Ze severního břehu jezírka v centru je dobře vidět nízké vodorovné stavby zasahující k hladině s úzkým lávkovým přístupem.
+- **After answering EN** — From the north shore of the city-centre lake, you can see low horizontal volumes meeting the water with a narrow pedestrian entrance.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Hall>), [fotografický podklad](<https://visitreykjavik.is/city-hall>)
 
 ## REY06 · Těžká
 
-- **Místo CS / EN** — Na náměstí Austurvöllur / On Austurvöllur square.
+- **Místo CS / EN** — Na náměstí v centru / On a square in the centre.
 - **Scéna** — Tmavší kamenná budova s pravidelnými okny a nízkým středovým výstupkem vedle trávníku. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Tmavší kamenná budova s pravidelnými okny a nízkým středovým výstupkem vedle trávníku / A dark stone building with rows of windows and a shallow central projection by the lawn.
 - **CS** — Kterou stavbu máš před sebou? Reykjavícká radnice · **Alþingishúsið** · Höfði · Národní divadlo.
 - **EN** — Which building is in front of you? Reykjavík City Hall · **Alþingishúsið** · Höfði · National Theatre.
-- **Po odpovědi CS** — Na náměstí Austurvöllur je dobře vidět tmavší kamenná budova s pravidelnými okny a nízkým středovým výstupkem vedle trávníku.
-- **After answering EN** — On Austurvöllur square, you can see a dark stone building with rows of windows and a shallow central projection by the lawn.
+- **Po odpovědi CS** — Alþingishúsið, budova parlamentu, má tmavé kamenné průčelí s pravidelnými okny a nízkým středovým výstupkem vedle trávníku.
+- **After answering EN** — Alþingishúsið, the Parliament House, has a dark stone façade with rows of windows and a shallow central projection by the lawn.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Al%C3%BEingish%C3%BAsi%C3%B0>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Alþingishúsið.jpg>)
 
 ## REY07 · Těžká

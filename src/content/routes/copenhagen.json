@@ -73,8 +73,8 @@
     {
       "id": "CPH02",
       "place": {
-        "en": "On Vesterbrogade near City Hall Square",
-        "cs": "Na Vesterbrogade u radničního náměstí"
+        "en": "On Vesterbrogade",
+        "cs": "Na Vesterbrogade"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/CPH02.webp",

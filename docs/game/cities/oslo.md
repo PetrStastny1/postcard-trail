@@ -2,7 +2,7 @@
 
 **Trasa** — Lávka Akrobaten a Barcode → galerie MUNCH → opera a nábřeží Bjørvika → Akershus → radnice → Aker Brygge → Tjuvholmen.
 **Pohlednice** — scéna OSL03.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## OSL01 · Lehká
 
@@ -17,13 +17,13 @@
 
 ## OSL02 · Lehká
 
-- **Místo CS / EN** — V galerii muzea MUNCH v Bjørvice / Inside the MUNCH Museum gallery in Bjørvika.
+- **Místo CS / EN** — V galerii muzea v Bjørvice / In a museum gallery in Bjørvika.
 - **Scéna** — V původní stylizované ilustraci otevřené vitríny zachytit malovanou verzi obrazu z roku 1910, bez štítku s názvem. Rozpoznatelná postava s rukama u tváře, diagonála zábradlí a zvlněná oranžová obloha jsou jasně čitelné. Zachytit doložený moment, kdy je v galerii otevřená tato verze.
 - **Popis scény CS / EN** — Malba osamělé postavy s rukama u tváře vedle šikmého zábradlí pod zvlněnou oranžovou oblohou / A painting of a solitary figure holding both hands to their face beside a diagonal railing under a wavy orange sky.
 - **CS** — Které Munchovo dílo je právě ve vitríně? **Výkřik** · Úzkost · Madonna · Večer na třídě Karla Johana.
 - **EN** — Which work by Munch is on view in the case? **The Scream** · Anxiety · Madonna · Evening on Karl Johan Street.
-- **Po odpovědi CS** — V Bjørvice vidíš v muzeu MUNCH malovanou verzi Výkřiku s osamělou postavou nad fjordem.
-- **After answering EN** — At MUNCH in Bjørvika, a painted version of The Scream shows a solitary figure above the fjord.
+- **Po odpovědi CS** — V muzeu v Bjørvice vidíš malovanou verzi Výkřiku s osamělou postavou nad fjordem.
+- **After answering EN** — In a Bjørvika museum, a painted version of The Scream shows a solitary figure above the fjord.
 - **Stabilní** (doložený galerijní výjev) · [Muzeum MUNCH – vystavené verze](<https://www.munch.no/en/The-Scream/where-can-i-see-the-scream/>), [fotografický podklad díla](<https://www.munch.no/en/The-Scream>).
 
 
@@ -65,10 +65,10 @@
 - **Místo CS / EN** — Na Akershusstrand / On Akershusstrand.
 - **Scéna** — Z nábřeží: žlutá budova se stupňovitým štítem a nízké provozní budovy podél širokého mola, za nimi zelený skalnatý svah s hradbami a stromy, u mola trajekt; bez nápisů.
 - **Popis scény CS / EN** — Široké molo s nízkými budovami v místě, kde se zelené hradby dotýkají přístavu / A broad quay with low buildings below green ramparts.
-- **CS** — Který přístavní výběžek leží přímo pod hradem Akershus vedle trajektového mola? **Vippetangen** · Tjuvholmen · Sørenga · Bygdøy.
-- **EN** — Which harbour point lies directly below Akershus Fortress beside a ferry quay? **Vippetangen** · Tjuvholmen · Sørenga · Bygdøy.
-- **Po odpovědi CS** — Pod valy Akershusu leží přístavní výběžek Vippetangen s trajektovými moly.
-- **After answering EN** — Below the Akershus ramparts is Vippetangen, a harbour point with ferry quays.
+- **CS** — Který přístavní výběžek leží přímo pod hradbami staré pevnosti vedle trajektového mola? **Vippetangen** · Tjuvholmen · Sørenga · Bygdøy.
+- **EN** — Which harbour point lies directly below old fortress walls beside a ferry quay? **Vippetangen** · Tjuvholmen · Sørenga · Bygdøy.
+- **Po odpovědi CS** — Pod valy pevnosti leží přístavní výběžek Vippetangen s trajektovými moly.
+- **After answering EN** — Below the fortress ramparts is Vippetangen, a harbour point with ferry quays.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Vippetangen>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Vippetangen.jpg>)
 
 ## OSL07 · Těžká
@@ -95,15 +95,15 @@
 
 ## OSL09 · Expert
 
-- **Místo CS / EN** — Z mostku k Tjuvholmenu při pohledu zpět / From the footbridge to Tjuvholmen looking back.
+- **Místo CS / EN** — Z mostku k Tjuvholmenu při pohledu k centru / From the footbridge to Tjuvholmen looking towards the city centre.
 - **Scéna** — Z lávky se zakřiveným zábradlím: cihlové a prosklené domy s markýzami podél dlouhého mola, plachetnice v přístavu a za ním dvě hranaté cihlové věže. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Řada budov podél dlouhého mola s plachetnicemi a dvě cihlové věže za přístavem / A long row of quayside buildings next to sailing boats with two brick towers beyond the marina.
-- **CS** — Kterou část osloského nábřeží poznáš podle dlouhého mola, přístavu pro jachty a dvojité věže radnice v pozadí? Bjørvika · Sørenga · **Aker Brygge** · Vippetangen.
-- **EN** — Which Oslo waterfront area can you recognise by the long quay, marina and twin city hall towers in the background? Bjørvika · Sørenga · **Aker Brygge** · Vippetangen.
-- **Po odpovědi CS** — Z mostku do Tjuvholmenu máš za plachetnicemi dlouhé molo Aker Brygge a věže radnice.
-- **After answering EN** — From the footbridge to Tjuvholmen, Aker Brygge’s long quay and the city hall towers rise behind the sailboats.
+- **CS** — Kterou část osloského nábřeží poznáš podle dlouhého mola, přístavu pro jachty a dvojité cihlové věže v pozadí? Bjørvika · Sørenga · **Aker Brygge** · Vippetangen.
+- **EN** — Which Oslo waterfront area can you recognise by the long quay, marina and twin brick towers in the background? Bjørvika · Sørenga · **Aker Brygge** · Vippetangen.
+- **Po odpovědi CS** — Z mostku do Tjuvholmenu máš za plachetnicemi dlouhé molo Aker Brygge a dvojité cihlové věže.
+- **After answering EN** — From the footbridge to Tjuvholmen, Aker Brygge’s long quay and twin brick towers rise behind the sailboats.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Aker_Brygge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Oslo_Aker_Brygge_2005_June_19.jpg>)
-- **Rozlišovací znak** — Zpětný výhled z Tjuvholmenu má dlouhé molo s plachetnicemi v popředí a dvě cihlové radniční věže v pozadí. Zbývající nábřeží jsou na jiné straně přístavu.
+- **Rozlišovací znak** — Výhled z Tjuvholmenu k centru má dlouhé molo s plachetnicemi v popředí a dvě cihlové věže v pozadí. Zbývající nábřeží jsou na jiné straně přístavu.
 
 
 ## OSL10 · Expert
