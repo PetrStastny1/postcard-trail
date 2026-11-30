@@ -5,14 +5,23 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 ## Hotovo
 
 - Integrační větev založená, návrh, mockup a plán v ní. PLAN.md schválený arbitrem s podmínkami (zapracované).
-- C1 kontrakt obsahu (0f6c688) a WP0 importér a validátor (`questionIds`, `hidesCityBeforeAnswer`) mergnuté do release větve.
+- C1 kontrakt obsahu a WP0 importér a validátor (`questionIds`, `hidesCityBeforeAnswer`) mergnuté.
+- WP2 logika nového formátu mergnutá (2 kola kontroly), spec `docs/specs/logic/spec.md` §6.
+- WP3 uložení `PlayerSave` mergnuté (2 kola kontroly), spec `docs/specs/storage/spec.md`.
+- C2 kontrakt událostí nového formátu (0e27980, aditivně; `route_*` odstraní C2b po WP5).
 
 ## Běží
 
-- WP1 obsah (`.worktrees/wp1`, `wp/wp1-content`): oprava po kontrole, kolo 1 (rozhodnutí arbitra o názvu města ve volbách, redakční nálezy).
-- WP2 logika (`.worktrees/wp2`, `wp/wp2-logic`): oprava po kontrole, kolo 1 (souhrn hry a nové kusy, poslední hraná úroveň).
+- WP1 obsah (`.worktrees/wp1`): závěrečné drobné opravy po 3. kole kontroly (B01, MAD10, ATH01, VIE10, LON09).
 
 ## Čeká
 
-- WP3 → C2 → WP4 → WP5 → WP6 → C3, kontrola celku, PR do `main`, CI.
+- Merge WP1 → WP4 hra (TASK připravený) → WP5 → C2b → WP6 → C3, kontrola celku, PR do `main`, CI.
 - Codex po 3. 12. 2026 (zařídí ředitel).
+
+## Otevřené body (minor, nečekají)
+
+- WP2: při shodě prvního města s posledním se prohodí jen otázky 1 a 2 (kosmetický dopad na kolo při zahození).
+- WP3: když se poškodí oddíl `route-migration`, migrace proběhne znovu a oznámení o novém formátu se může ukázat znovu; spec U6 zmiňuje dokončení hry nepřesně.
+- C2: tabulka S7.1 v `docs/specs/platform/spec.md` nemá nové události (jsou v API.md); `GameMode` opakuje hodnoty `Difficulty`.
+- WP1: DUB08 (Four Courts mají také kupoli), HEL05 (chybné volby nejsou kašny), ATH01 text otázky napovídá státní budovu, `verifiedOn` měst zůstává 26. 11.
