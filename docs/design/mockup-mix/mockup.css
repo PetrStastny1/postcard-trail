@@ -386,7 +386,7 @@ svg {
   line-height: var(--leading-tight);
 }
 
-/* Window: the navy bar with × (or back), the name and a contextual action; the body scrolls under it. */
+/* Window: today's navy bar with × on the left, the name and "Úvod" on the right; the body scrolls under it. */
 .window-screen,
 .sheet {
   display: flex;
@@ -397,8 +397,7 @@ svg {
 .window-bar {
   display: grid;
   flex: none;
-  /* Equal side columns keep the name centred while the right one is empty. */
-  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  grid-template-columns: var(--hit-target) minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--side);
@@ -421,13 +420,7 @@ svg {
   outline: none;
 }
 
-.window-bar-end {
-  display: flex;
-  justify-content: flex-end;
-  min-width: var(--hit-target);
-}
-
-.window-bar-action {
+.window-home {
   min-width: var(--hit-target);
   min-height: var(--hit-target);
   padding: 0 var(--space-3);
@@ -1519,13 +1512,66 @@ svg {
     border-top: 0;
   }
 
-  /* After the answer the result scrolls with the choices, and the panel is scrolled to its end (showResult). */
+  /* After the answer the result scrolls with the choices, and the panel is scrolled to the result (showResult). */
   [data-state='result'] .action-row {
     position: static;
   }
 
   .lifeline {
     padding-inline: var(--space-2);
+  }
+}
+
+@container game (orientation: landscape) and (max-height: 30rem) {
+  /*
+   * The short frame has no height for the verdict's own line: the sentence runs on right after it, beside Next and then
+   * at the panel's full width under it, so the choices above stay whole with their marks (showResult). The float that
+   * keeps the text clear of Next is a pseudo-element, so Next stays after the sentence for Tab and the screen reader.
+   */
+  .result {
+    position: relative;
+    display: flow-root;
+    line-height: var(--leading-tight);
+  }
+
+  .result::before {
+    content: '';
+    float: right;
+    width: calc(6rem + var(--space-3));
+    height: calc(var(--hit-target) + var(--space-1));
+  }
+
+  .result-verdict,
+  .result-sentence {
+    display: inline;
+  }
+
+  .result-verdict {
+    margin-right: var(--space-1);
+  }
+
+  .result-verdict .icon {
+    display: inline;
+  }
+
+  .result-verdict .icon svg {
+    display: inline;
+    width: 1em;
+    height: 1em;
+    margin-right: var(--space-1);
+    vertical-align: -0.125em;
+  }
+
+  .next {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6rem;
+  }
+
+  [data-state='result'] .action-row {
+    margin-top: calc(var(--space-1) * -1);
+    padding-top: 0;
   }
 }
 
@@ -1724,10 +1770,6 @@ svg {
 
 /* The unlock is news, not one more row of the table: it gets the deeper paper under it. */
 .summary-unlocked {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
   margin: 0;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
@@ -1735,11 +1777,10 @@ svg {
   font-weight: var(--weight-bold);
 }
 
+/* The icon runs in the first part of the text, so a broken line keeps the two together and both parts centred. */
 .summary-unlocked-text {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 0.3em;
+  display: block;
+  text-align: center;
 }
 
 .summary-unlocked-text > span {
@@ -1747,7 +1788,9 @@ svg {
 }
 
 .summary-unlocked-icon {
+  margin-right: var(--space-2);
   color: var(--color-correct);
+  vertical-align: middle;
 }
 
 .summary-note,
@@ -1860,10 +1903,10 @@ svg {
   }
 }
 
+/* One goal per line, so the list reads as a list at every width. */
 .goal-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
+  display: grid;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1947,32 +1990,44 @@ svg {
   list-style: none;
 }
 
-/* One look in the city detail and the card detail: the name, and under it the condition with the state. */
+/*
+ * One look in the city detail and the card detail: the name with the state at the end of its line, the condition under
+ * both at the full width, so the state never breaks off onto a line of its own.
+ */
 .stamp-line {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'badge name count' 'badge condition condition';
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-3);
+  gap: 0 var(--space-3);
   padding-block: var(--space-1);
   border-bottom: 1px solid var(--color-separator);
-}
-
-.stamp-line-text {
-  display: grid;
   line-height: var(--leading-tight);
 }
 
+.stamp-line > .stamp {
+  grid-area: badge;
+}
+
+.stamp-line-text {
+  display: contents;
+}
+
 .stamp-line-name {
+  grid-area: name;
   font-weight: var(--weight-semibold);
 }
 
 .stamp-line-condition {
+  grid-area: condition;
   color: var(--color-ink-soft);
   font-size: var(--text-small);
 }
 
 .stamp-line-count {
+  grid-area: count;
   color: var(--color-ink);
+  font-size: var(--text-small);
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
 }
@@ -2157,6 +2212,14 @@ svg {
   display: grid;
   align-content: start;
   gap: var(--space-2);
+}
+
+.map-tools:empty {
+  display: none;
+}
+
+.map-zoom-out {
+  width: 100%;
 }
 
 .city-list {

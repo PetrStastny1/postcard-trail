@@ -1,5 +1,6 @@
-// Schematic Europe for the mockup's map and flight. Copied from src/ui/europeMap.ts (projection, outline, clustering and
-// zoom) as plain JavaScript, so the page runs from file:// without a build. Keep in step with that file by hand.
+// Schematic Europe for the mockup's map and flight. The projection, outline and zoom are copied from src/ui/europeMap.ts
+// as plain JavaScript, so the page runs from file:// without a build. Keep them in step with that file by hand. The
+// mockup groups cities by its own marks (clusterMap in mockup.js), not by today's 44 px targets.
 window.MockupEurope = (() => {
   const west = -25
   const east = 36
@@ -69,35 +70,6 @@ window.MockupEurope = (() => {
 
   const landPaths = [mainland, ...islands].map(outlinePath)
 
-  function clusterCities(cities, view, frame) {
-    const pixelsPerUnit = frame.width / view.width
-    const half = frame.target / 2
-    const clamp = (value, size) => Math.min(Math.max(value, half), size - half)
-    const inView = cities.filter(({ x, y }) => x >= view.x && x <= view.x + view.width && y >= view.y && y <= view.y + view.height)
-    let groups = inView.map((city) => [city])
-    const centre = (group) => ({
-      x: clamp((group.reduce((sum, city) => sum + city.x, 0) / group.length - view.x) * pixelsPerUnit, frame.width),
-      y: clamp((group.reduce((sum, city) => sum + city.y, 0) / group.length - view.y) * pixelsPerUnit, frame.height),
-    })
-    for (let merged = true; merged; ) {
-      merged = false
-      const centres = groups.map(centre)
-      search: for (let first = 0; first < groups.length; first++) {
-        for (let second = first + 1; second < groups.length; second++) {
-          const dx = Math.abs(centres[first].x - centres[second].x)
-          const dy = Math.abs(centres[first].y - centres[second].y)
-          if (dx < frame.target && dy < frame.target) {
-            const joined = [...groups[first], ...groups[second]]
-            groups = groups.filter((_group, index) => index !== second).map((group, index) => (index === first ? joined : group))
-            merged = true
-            break search
-          }
-        }
-      }
-    }
-    return groups.map((group) => ({ ...centre(group), cityIds: group.map((city) => city.cityId) }))
-  }
-
   const maxZoomStep = 3
   const minZoomStep = 1.5
   const zoomMargin = 1.6
@@ -126,5 +98,5 @@ window.MockupEurope = (() => {
     }
   }
 
-  return { fullMapView, project, landPaths, clusterCities, zoomView }
+  return { fullMapView, project, landPaths, zoomView }
 })()

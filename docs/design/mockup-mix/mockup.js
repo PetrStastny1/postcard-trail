@@ -54,7 +54,6 @@
     clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M10 2h4" /></svg>',
     postcard: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>',
     seal: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" /><path d="m8.5 13.9-1.5 7.1 5-3 5 3-1.5-7.1" /></svg>',
-    back: '<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></svg>',
   }
 
   const stampNames = { bronze: 'Pohlednice', silver: 'Stříbrné razítko', gold: 'Zlaté razítko' }
@@ -78,7 +77,7 @@
   function stampLines(progress) {
     const lines = M.stampOrder.map((stamp) => {
       const status = progress[stamp] ? 'získáno' : `${progress.count(stamp)}/2`
-      return `<li class="stamp-line" data-earned="${progress[stamp]}">${stampBadge(stamp, progress[stamp])}<span class="stamp-line-text"><span class="stamp-line-name">${stampNames[stamp]}</span><span class="stamp-line-condition">${stampCondition[stamp]} · <span class="stamp-line-count">${status}</span></span></span></li>`
+      return `<li class="stamp-line" data-earned="${progress[stamp]}">${stampBadge(stamp, progress[stamp])}<span class="stamp-line-text"><span class="stamp-line-name">${stampNames[stamp]}</span><span class="stamp-line-condition">${stampCondition[stamp]}</span></span><span class="stamp-line-count">${hidden(', ')}${status}</span></li>`
     })
     return `<ul class="stamp-lines">${lines.join('')}</ul>`
   }
@@ -101,12 +100,15 @@
     return `<span class="stamp-row"><span class="stamp-row-icons" aria-hidden="true">${M.stampOrder.map((stamp) => stampBadge(stamp, progress[stamp])).join('')}</span>${hidden(spoken.length ? `má: ${spoken.join(', ')}` : 'zatím bez pohlednice a razítek')}</span>`
   }
 
-  /** The approved frame: one way out on the left, the name in the middle, a contextual action or nothing on the right. */
-  function windowBar(title, { closeAction = 'home', closeLabel = 'Zavřít', titleId = 'window-title', back = null } = {}) {
-    const leading = back
-      ? `<button class="icon-button" type="button" data-action="${closeAction}" aria-label="${escapeHtml(back)}" data-focus-id="bar-close">${icons.back}</button>`
-      : `<button class="icon-button" type="button" data-action="${closeAction}" aria-label="${escapeHtml(closeLabel)}" data-focus-id="bar-close">${icons.close}</button>`
-    return `<header class="window-bar">${leading}<h2 class="window-title" id="${titleId}" tabindex="-1">${escapeHtml(title)}</h2><div class="window-bar-end"></div></header>`
+  /**
+   * Today's bar on every window (src/ui/windowBar.ts): × on the left, the name, "Úvod" on the right. × goes back one
+   * level (to the title from a screen, to the screen under a window, to the question from the pause); "Úvod" always
+   * goes to the title, and from a game that keeps the game saved.
+   */
+  function windowBar(title, { closeAction = 'home', closeLabel = 'Zavřít', titleId = 'window-title' } = {}) {
+    const close = `<button class="icon-button" type="button" data-action="${closeAction}" aria-label="${escapeHtml(closeLabel)}" data-focus-id="bar-close">${icons.close}</button>`
+    const home = '<button class="window-home" type="button" data-action="home" data-focus-id="bar-home">Úvod</button>'
+    return `<header class="window-bar">${close}<h2 class="window-title" id="${titleId}" tabindex="-1">${escapeHtml(title)}</h2>${home}</header>`
   }
 
   function windowScreen(className, title, content) {
@@ -304,9 +306,11 @@
     const from = Europe.project(cityById.get(flight.from))
     const to = flight.to ? Europe.project(cityById.get(flight.to)) : { x: Europe.fullMapView.width / 2, y: Europe.fullMapView.height / 2 }
     const land = Europe.landPaths.map((path) => `<path class="map-land" d="${path}" />`).join('')
-    const name = (point, dy, text) => `<text class="flight-name" x="${point.x}" y="${point.y}" data-y="${point.y}" data-dy="${dy}" text-anchor="middle">${escapeHtml(text)}</text>`
-    const target = flight.to
-      ? `<circle class="flight-city" cx="${to.x}" cy="${to.y}" r="6" data-r="6" />${name(to, -12, cityName(flight.to))}`
+    const name = (point, dy, text) => `<text class="flight-name" x="${point.x}" y="${point.y}" data-x="${point.x}" data-y="${point.y}" data-dy="${dy}" text-anchor="middle">${escapeHtml(text)}</text>`
+    const target = flight.to ? `<circle class="flight-city" cx="${to.x}" cy="${to.y}" r="6" data-r="6" />${name(to, -12, cityName(flight.to))}` : ''
+    // Drawn over the dot, so the flight to a flag question ends at the question mark.
+    const unknown = flight.to
+      ? ''
       : `<g class="flight-unknown"><circle cx="${to.x}" cy="${to.y}" r="16" data-r="16" /><text x="${to.x}" y="${to.y}" data-y="${to.y}" data-dy="8" text-anchor="middle">?</text></g>`
     return `<div class="flight" aria-hidden="true">
       <svg viewBox="${view.x} ${view.y} ${view.width} ${view.height}" preserveAspectRatio="xMidYMid meet">
@@ -316,6 +320,7 @@
         ${name(from, 24, cityName(flight.from))}
         ${target}
         <circle class="flight-dot" cx="${from.x}" cy="${from.y}" r="9" data-r="9" data-from="${from.x} ${from.y}" data-to="${to.x} ${to.y}" />
+        ${unknown}
       </svg>
     </div>`
   }
@@ -327,6 +332,14 @@
     svg.style.setProperty('--unit', String(unit))
     for (const mark of svg.querySelectorAll('[data-r]')) mark.setAttribute('r', String(Number(mark.dataset.r) * unit))
     for (const text of svg.querySelectorAll('[data-dy]')) text.setAttribute('y', String(Number(text.dataset.y) + Number(text.dataset.dy) * unit))
+    // A name centred on a city at the edge of the cut (Reykjavík, Helsinky) moves inward to stay whole with its halo.
+    const area = svg.getBoundingClientRect()
+    for (const text of svg.querySelectorAll('.flight-name')) {
+      text.setAttribute('x', text.dataset.x)
+      const label = text.getBoundingClientRect()
+      const shift = Math.max(0, area.left - label.left) - Math.max(0, label.right - area.right)
+      text.setAttribute('x', String(Number(text.dataset.x) + shift * unit))
+    }
   }
 
   function runFlight() {
@@ -379,7 +392,7 @@
   function summaryScreen() {
     const summary = state.lastSummary
     const unlocked = summary.unlocked
-      ? `<p class="summary-unlocked">${icon('check', 'summary-unlocked-icon')}<span class="summary-unlocked-text"><span>Odemčeno: ${levelName(summary.unlocked)}</span> <span>(${levels[summary.unlocked].time} s na otázku)</span></span></p>`
+      ? `<p class="summary-unlocked"><span class="summary-unlocked-text"><span>${icon('check', 'summary-unlocked-icon')}Odemčeno: ${levelName(summary.unlocked)}</span> <span>(${levels[summary.unlocked].time} s na otázku)</span></span></p>`
       : ''
     const content = `<div class="summary">
       <div class="summary-result">
@@ -428,8 +441,8 @@
     const status = done ? 'Dnešní výzva je hotová. Nová bude zítra.' : inProgress ? 'Denní výzvu máš rozehranou.' : 'Stejné otázky dnes dostanou všichni hráči.'
     // Done today: the five cities with the answers given, and the way on to a game instead of a dead end.
     const action = done
-      ? `<div class="window-actions">${playButton('daily-play')}</div>`
-      : `<div class="window-actions"><button class="primary" type="button" data-action="daily-start" data-focus-id="daily-start">${inProgress ? `Pokračovat ${state.daily.game.index + 1}/5` : 'Start'}</button></div>`
+      ? `<div class="window-actions is-pinned">${playButton('daily-play')}</div>`
+      : `<div class="window-actions is-pinned"><button class="primary" type="button" data-action="daily-start" data-focus-id="daily-start">${inProgress ? `Pokračovat ${state.daily.game.index + 1}/5` : 'Start'}</button></div>`
     const todayCities = done ? `<ol class="result-cities" aria-label="Města dnešní výzvy">${cityResults({ items: M.dailyToday, outcomes: state.daily.outcomes })}</ol>` : ''
     const content = `<div class="daily">
       <div class="daily-head"><p class="daily-date">Dnes, ${M.today.label}</p><h3 class="daily-title">5 otázek · 5 měst</h3></div>
@@ -467,6 +480,7 @@
         </div>
       </div>
       <section class="map-list" aria-labelledby="map-list-title">
+        <div class="map-tools"></div>
         ${empty}
         <ul class="map-key" aria-label="Legenda mapy">
           <li><span class="map-key-mark" aria-hidden="true"><span class="map-dot">3</span></span><span>Otázky města, které jsi zodpověděl správně, z 10</span></li>
@@ -551,9 +565,7 @@
       .join('')
     const zoomed = mapView !== overviewView
     if (zoomed) labelMap(points, clusters)
-    gameRoot.querySelector('.map-screen .window-bar-end').innerHTML = zoomed
-      ? '<button class="window-bar-action map-zoom-out" type="button" data-action="zoom-out" data-focus-id="map-zoom-out">Oddálit</button>'
-      : ''
+    gameRoot.querySelector('.map-tools').innerHTML = zoomed ? '<button class="secondary map-zoom-out" type="button" data-action="zoom-out" data-focus-id="map-zoom-out">Oddálit</button>' : ''
     if (focusCityId) points.querySelector(`[data-city="${focusCityId}"], [data-cities~="${focusCityId}"]`)?.focus()
   }
 
@@ -641,7 +653,7 @@
         <p class="tile-hint">Klepnutím na odehranou otázku uvidíš scénu, otázku, správnou odpověď a větu po odpovědi. Z mapy se nehraje.</p>
       </div>
     </div>`
-    return { title: city.name, back: 'Zpět na mapu', body }
+    return { title: city.name, closeLabel: 'Zpět na mapu', body }
   }
 
   function reviewWindow({ stopId }) {
@@ -657,7 +669,7 @@
         <p class="review-sentence">${escapeHtml(current.sentence)}</p>
       </div>
     </div>`
-    return { title: `${cityName(current.city)} · ${levelName(current.level)}`, back: `Zpět na ${cityName(current.city)}`, body }
+    return { title: `${cityName(current.city)} · ${levelName(current.level)}`, closeLabel: `Zpět na ${cityName(current.city)}`, body }
   }
 
   function collectionScreen() {
@@ -703,7 +715,7 @@
       sentence = '<p class="postcard-sentence is-waiting">Razítko je otištěné. Karta čeká na pohlednici za 2 lehké otázky.</p>'
     }
     const body = `<div class="card-detail"><figure class="card-figure">${art}${sentence}</figure>${stampLines(progress)}</div>`
-    return { title: city.name, back: 'Zpět do sbírky', body }
+    return { title: city.name, closeLabel: 'Zpět do sbírky', body }
   }
 
   function pauseWindow() {
@@ -714,8 +726,8 @@
       <button class="primary" type="button" data-action="close-window" data-focus-id="pause-continue">Pokračovat</button>
       <button class="secondary" type="button" data-action="settings" data-focus-id="pause-settings">Nastavení</button>
     </div>`
-    // The bar's × is the one way out of the paused game: it saves the game and goes to the title (M4).
-    return { title: 'Pauza', body, narrow: true, closeAction: 'leave', closeLabel: 'Uložit a přejít na úvod' }
+    // As in today's game, × and Escape go back to the same question like "Pokračovat"; "Úvod" saves the game and leaves.
+    return { title: 'Pauza', body, narrow: true, closeLabel: 'Pokračovat ve hře' }
   }
 
   function discardWindow({ level }) {
@@ -740,10 +752,10 @@
   const windowKinds = { city: cityDetailWindow, review: reviewWindow, card: cardWindow, pause: pauseWindow, discard: discardWindow, zoom: zoomWindow }
 
   function windowMarkup(entry, index) {
-    const { title, back, body, narrow, zoom, closeAction = 'close-window', closeLabel = 'Zavřít' } = windowKinds[entry.kind](entry)
+    const { title, body, narrow, zoom, closeLabel = 'Zavřít' } = windowKinds[entry.kind](entry)
     const top = index === windows.length - 1
     const titleId = `window-title-${index}`
-    const bar = windowBar(title, { closeAction, closeLabel, titleId, back })
+    const bar = windowBar(title, { closeAction: 'close-window', closeLabel, titleId })
     return `<div class="sheet-layer${zoom ? ' is-zoom' : ''}"${top ? '' : ' inert'}><div class="sheet${narrow ? ' is-narrow' : ''}" role="dialog" aria-modal="true" aria-labelledby="${titleId}">${bar}<div class="window-body">${body}</div></div></div>`
   }
 
@@ -755,10 +767,7 @@
     const covered = windows.length > 0
     gameRoot.innerHTML = `<div class="screen"${covered ? ' inert' : ''}>${screens[screen.name]()}</div>${windows.map(windowMarkup).join('')}`
     if (screen.name === 'map') drawMap()
-    if (screen.name === 'play') {
-      stackChoices()
-      showResult()
-    }
+    if (screen.name === 'play') stackChoices()
     if (flight) {
       sizeFlight()
       runFlight()
@@ -766,14 +775,27 @@
     const target = focusAfterRender
     focusAfterRender = null
     if (target) (gameRoot.querySelector(target) ?? gameRoot.querySelector('h2'))?.focus()
+    // After the focus, which would otherwise scroll Next into view on its own terms.
+    if (screen.name === 'play') showResult()
     markPinnedRows()
     syncPanel()
   }
 
-  /** As in the game, the scrollers end with the result, so after an answer it comes into view whole under the choices. */
+  /**
+   * As in the game, the scrollers end with the result, so after an answer it comes into view whole under the choices.
+   * They stop short of cutting into the choices, so the marked right answer stays whole above a long sentence.
+   */
   function showResult() {
     if (activeGame()?.phase !== 'result') return
-    for (const scroller of gameRoot.querySelectorAll('.play-main, .panel')) scroller.scrollTo(0, scroller.scrollHeight)
+    const choices = gameRoot.querySelector('.choices')
+    const result = gameRoot.querySelector('.result')
+    // The ✓ and × marks sit on the corner of a choice, up to 6 px above it.
+    const markRoom = 8
+    for (const scroller of gameRoot.querySelectorAll('.play-main, .panel')) {
+      const offset = (node) => node.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
+      const resultEnd = offset(result) + result.offsetHeight - scroller.clientHeight
+      scroller.scrollTo(0, Math.max(resultEnd, Math.min(scroller.scrollHeight, offset(choices) - markRoom)))
+    }
   }
 
   /** A shadow above a pinned row of actions while the content continues below the bottom edge, as in the game. */
