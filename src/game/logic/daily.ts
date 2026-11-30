@@ -91,12 +91,13 @@ export function recordDailyRun(results: DailyResults, run: RunState): DailyResul
   return mergeDailyResults(results, { [run.daily.utcDate]: { cityId: run.cityId, correct: run.correct } })
 }
 
-export function hasDailyResult(results: DailyResults, utcDate: string): boolean {
+/** Takes the route-era `DailyResults` and the mixed-format `DailyScores` alike; only the dates count. */
+export function hasDailyResult(results: Readonly<Record<string, unknown>>, utcDate: string): boolean {
   return Object.hasOwn(results, utcDate)
 }
 
 /** Consecutive days with a result ending today, or yesterday when today has none yet. */
-export function dailyStreak(results: DailyResults, todayUtcDate: string): number {
+export function dailyStreak(results: Readonly<Record<string, unknown>>, todayUtcDate: string): number {
   const today = dayNumber(todayUtcDate)
   let day = hasDailyResult(results, todayUtcDate) ? today : today - 1
   let streak = 0
@@ -121,7 +122,8 @@ export function dailyUnlocked(progress: Progress): boolean {
   return progress.completedCityIds.length > 0
 }
 
-function dayNumber(utcDate: string): number {
+/** Whole days since the epoch of a `YYYY-MM-DD` UTC date. */
+export function dayNumber(utcDate: string): number {
   const [year, month, day] = utcDate.split('-').map(Number)
   return Date.UTC(year, month - 1, day) / dayMs
 }
