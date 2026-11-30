@@ -9,14 +9,15 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 - WP2 logika nového formátu mergnutá (2 kola kontroly), spec `docs/specs/logic/spec.md` §6.
 - WP3 uložení `PlayerSave` mergnuté (2 kola kontroly), spec `docs/specs/storage/spec.md`.
 - C2 kontrakt událostí nového formátu (0e27980, aditivně; `route_*` odstraní C2b po WP5).
+- WP1 obsah mergnutý (3 kola kontroly a redakční kontroly, závěrečné drobné opravy ověřené manažerem); release větev: test 609, e2e 547 zelené.
 
 ## Běží
 
-- WP1 obsah (`.worktrees/wp1`): závěrečné drobné opravy po 3. kole kontroly (B01, MAD10, ATH01, VIE10, LON09).
+- WP4 hra (`.worktrees/wp4`, `wp/wp4-game`, E2E_PORT 43441).
 
 ## Čeká
 
-- Merge WP1 → WP4 hra (TASK připravený) → WP5 → C2b → WP6 → C3, kontrola celku, PR do `main`, CI.
+- WP5 → C2b → WP6 → C3, kontrola celku, PR do `main`, CI.
 - Codex po 3. 12. 2026 (zařídí ředitel).
 
 ## Otevřené body (minor, nečekají)
