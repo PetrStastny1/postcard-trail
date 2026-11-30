@@ -1,6 +1,8 @@
-import type { Difficulty, Stop } from '../../content/types.ts'
+import type { Catalog, Difficulty, Stop } from '../../content/types.ts'
 import { shuffledChoiceIds, type RandomSource } from './choiceOrder.ts'
+import { earnedPieces, type EarnedPiece } from './collection.ts'
 import type { LevelDeal } from './levelRounds.ts'
+import type { PlayerProgress } from './playerProgress.ts'
 import { initialPlayState, type DailyRunInfo, type PlayState, type PlayStop } from './run.ts'
 
 /** A game is ten questions of one level, or the daily challenge of five; both are played by `reduceRun`. */
@@ -15,8 +17,18 @@ export interface GameQuestion extends PlayStop {
   hidesCityBeforeAnswer: boolean
 }
 
+/** What the player had when the game started, so the summary shows what this game added even after a reload. */
+export interface ProgressAtStart {
+  /** In catalog order and piece order, as `earnedPieces` returns them. */
+  pieces: EarnedPiece[]
+  unlockedLevels: Difficulty[]
+}
+
 interface GameStateBase extends PlayState {
   gameId: string
+  /** Epoch ms from the app; orders games for the last played city and level, since a new game replaces the previous one. */
+  startedAtMs: number
+  progressAtStart: ProgressAtStart
   stops: GameQuestion[]
 }
 
@@ -48,6 +60,9 @@ export function startLevelGame(options: {
   deal: LevelDeal
   stops: Stop[]
   gameId: string
+  startedAtMs: number
+  progress: PlayerProgress
+  catalog: Catalog
   untimed: boolean
   random: RandomSource
 }): LevelGameState {
@@ -57,7 +72,19 @@ export function startLevelGame(options: {
     return gameQuestion(stop, dealt.cityId, deal.level, dealt.levelRoundNumber, shuffledChoiceIds(stop, options.random))
   })
   rejectEmptyIds(options.gameId, questions)
-  return { gameId: options.gameId, kind: 'level', level: deal.level, daily: null, ...initialPlayState(questions, options.untimed) }
+  return {
+    gameId: options.gameId,
+    startedAtMs: options.startedAtMs,
+    progressAtStart: progressAtStart(options.progress, options.catalog),
+    kind: 'level',
+    level: deal.level,
+    daily: null,
+    ...initialPlayState(questions, options.untimed),
+  }
+}
+
+export function progressAtStart(progress: PlayerProgress, catalog: Catalog): ProgressAtStart {
+  return { pieces: earnedPieces(progress, catalog), unlockedLevels: progress.unlockedLevels }
 }
 
 export function gameQuestion(

@@ -13,15 +13,20 @@ import {
 } from './collection.ts'
 import { dailyChallenge, mulberry32, startDailyGame } from './dailyChallenge.ts'
 import { startLevelGame, type LevelGameState } from './game.ts'
-import { cityId, mixedCatalog, mixedStops, playOutcomes } from './mixedCatalog.test.ts'
+import { cityId, mixedCatalog, mixedStops, nextStart, playOutcomes } from './mixedCatalog.test.ts'
 import { applyGame, firstPlayerProgress, mergePlayerProgress, type PlayerProgress } from './playerProgress.ts'
-import type { StopOutcome } from './run.ts'
+import { reduceRun, restoreRun, type StopOutcome } from './run.ts'
 
 const catalog = mixedCatalog(20)
 const levelCode: Record<Difficulty, string> = { easy: 'E', hard: 'H', expert: 'X' }
 
 /** A level game of cities c00–c09 (or from `firstCity`), question `number` of each. */
-function levelGame(level: Difficulty, gameId: string, number: number, options: { firstCity?: number; flagStopIds?: string[] } = {}): LevelGameState {
+function levelGame(
+  level: Difficulty,
+  gameId: string,
+  number: number,
+  options: { firstCity?: number; flagStopIds?: string[]; progress?: PlayerProgress } = {},
+): LevelGameState {
   const questions = Array.from({ length: 10 }, (_, index) => {
     const city = cityId((options.firstCity ?? 0) + index)
     return { questionId: `${city}${levelCode[level]}${number}`, cityId: city, levelRoundNumber: 1 }
@@ -30,6 +35,9 @@ function levelGame(level: Difficulty, gameId: string, number: number, options: {
     deal: { level, questions },
     stops: mixedStops(catalog, options.flagStopIds),
     gameId,
+    startedAtMs: nextStart(),
+    progress: options.progress ?? firstPlayerProgress(catalog),
+    catalog,
     untimed: false,
     random: mulberry32(1),
   })
@@ -38,8 +46,8 @@ function levelGame(level: Difficulty, gameId: string, number: number, options: {
 /** c00 correct, c01 wrong, c02 skipped, the rest correct. */
 const mixedOutcomes: StopOutcome[] = ['correct', 'wrong', 'skipped', 'correct', 'correct', 'correct', 'correct', 'correct', 'correct', 'correct']
 
-function play(progress: PlayerProgress, game: LevelGameState, results: StopOutcome[] = mixedOutcomes, nowMs = 1000): PlayerProgress {
-  return applyGame(progress, playOutcomes(game, results), catalog, nowMs)
+function play(progress: PlayerProgress, game: LevelGameState, results: StopOutcome[] = mixedOutcomes): PlayerProgress {
+  return applyGame(progress, playOutcomes(game, results), catalog)
 }
 
 function pieces(progress: PlayerProgress, city: string): Record<'postcard' | 'silver' | 'gold', PieceProgress> {
@@ -81,15 +89,18 @@ test('K7: a postcard from the previous version counts as earned, and its stamps 
 
 test('K7: replaying the results, a reload or two tabs merging never earn a piece twice', () => {
   const before = play(firstPlayerProgress(catalog), levelGame('easy', 'g1', 1))
-  const game = playOutcomes(levelGame('easy', 'g2', 2), mixedOutcomes)
-  const after = applyGame(before, game, catalog, 2000)
-  assert.equal(summarizeGame(before, after, game, catalog).newPieces.length, 8)
-  const replayed = applyGame(after, game, catalog, 3000)
-  assert.deepEqual(summarizeGame(after, replayed, game, catalog).newPieces, [])
+  const game = playOutcomes(levelGame('easy', 'g2', 2, { progress: before }), mixedOutcomes)
+  const after = applyGame(before, game, catalog)
+  assert.equal(summarizeGame(after, game, catalog).newPieces.length, 8)
+  const replayed = applyGame(after, game, catalog)
+  assert.deepEqual(replayed, after)
   const otherTab = play(before, levelGame('easy', 'g3', 3))
   const merged = mergePlayerProgress(after, otherTab)
-  assert.deepEqual(summarizeGame(after, merged, game, catalog).newPieces, [])
+  assert.deepEqual(mergePlayerProgress(merged, after), merged)
   assert.equal(collection(merged, catalog).filter((card) => card.pieces.postcard.earned).length, 8)
+  // The next game starts from the merged progress and announces nothing of what the earlier games earned.
+  const nextGame = playOutcomes(levelGame('easy', 'g4', 4, { progress: merged }), outcomes(0, 'wrong'))
+  assert.deepEqual(summarizeGame(applyGame(merged, nextGame, catalog), nextGame, catalog).newPieces, [])
 })
 
 test('K8: the card sentence shows only after the postcard stop itself was played, checked on an expert postcard', () => {
@@ -153,10 +164,12 @@ test('title totals: postcards x/20, collection x/60, stars and the day streak', 
 
 test('the game summary: score, stars, best streak, cities ✓/✗, new pieces, newly unlocked level and the nearest goals', () => {
   // Abandoned after nine answers, so Easy has no finished game yet and c09 has no correct answer.
-  const before = applyGame(firstPlayerProgress(catalog), playOutcomes(levelGame('easy', 'g1', 1), mixedOutcomes.slice(0, 9)), catalog, 1000)
-  const game = playOutcomes(levelGame('easy', 'g2', 2, { firstCity: 5 }), ['correct', 'correct', 'wrong', 'correct', 'correct', 'skipped', 'correct', 'correct', 'timeout', 'correct'])
-  const after = applyGame(before, game, catalog, 5000)
-  const summary = summarizeGame(before, after, game, catalog)
+  const before = applyGame(firstPlayerProgress(catalog), playOutcomes(levelGame('easy', 'g1', 1), mixedOutcomes.slice(0, 9)), catalog)
+  const game = playOutcomes(levelGame('easy', 'g2', 2, { firstCity: 5, progress: before }), [
+    'correct', 'correct', 'wrong', 'correct', 'correct', 'skipped', 'correct', 'correct', 'timeout', 'correct',
+  ])
+  const after = applyGame(before, game, catalog)
+  const summary = summarizeGame(after, game, catalog)
   assert.equal(summary.kind, 'level')
   assert.equal(summary.level, 'easy')
   assert.equal(summary.correct, 7)
@@ -175,14 +188,37 @@ test('the game summary: score, stars, best streak, cities ✓/✗, new pieces, n
   assert.deepEqual(summary.goals, nearestGoals(after, catalog))
 })
 
+test('the summary shows the new pieces and the unlocked level when applyGame runs after every result, a reload in the middle included', () => {
+  const before = applyGame(firstPlayerProgress(catalog), playOutcomes(levelGame('easy', 'g1', 1), mixedOutcomes.slice(0, 9)), catalog)
+  let progress = before
+  let game = levelGame('easy', 'g2', 2, { firstCity: 5, progress: before })
+  progress = applyGame(progress, game, catalog)
+  const planned: StopOutcome[] = ['correct', 'correct', 'wrong', 'correct', 'correct', 'skipped', 'correct', 'correct', 'timeout', 'correct']
+  for (const [index, outcome] of planned.entries()) {
+    if (index === 4) {
+      // Reload: the game and the progress come back from their JSON form, the game paused.
+      game = restoreRun(JSON.parse(JSON.stringify(game)) as LevelGameState)
+      progress = JSON.parse(JSON.stringify(progress)) as PlayerProgress
+      game = reduceRun(game, { type: 'resume', round: game.round })
+    }
+    game = playOutcomes(game, [outcome])
+    progress = applyGame(progress, game, catalog)
+  }
+  assert.equal(game.phase, 'summary')
+  const summary = summarizeGame(progress, game, catalog)
+  assert.deepEqual(summary.newPieces, ['c05', 'c06', 'c08'].map((city) => ({ cityId: city, piece: 'postcard' })))
+  assert.equal(summary.newlyUnlockedLevel, 'hard')
+  assert.deepEqual(summarizeGame(applyGame(progress, game, catalog), game, catalog), summary)
+})
+
 test('the daily challenge summary has x/5, no stars and no unlocking, but its correct answers can earn pieces', () => {
   const before = play(firstPlayerProgress(catalog), levelGame('easy', 'g1', 1))
   // Slots on 2026-12-05: c14E1, c00E3, c03H1, c08H3, c05X1; c00E1 was right in g1, c14 has no easy answer yet.
   const challenge = dailyChallenge(catalog, '2026-12-05')
   assert.ok(challenge !== null)
-  const game = playOutcomes(startDailyGame({ challenge, stops: mixedStops(catalog), gameId: 'd', untimed: false }), outcomes(5, 'wrong').slice(0, 5))
-  const after = applyGame(before, game, catalog, 2000)
-  const summary = summarizeGame(before, after, game, catalog)
+  const game = playOutcomes(startDailyGame({ challenge, stops: mixedStops(catalog), gameId: 'd', startedAtMs: nextStart(), progress: before, catalog, untimed: false }), outcomes(5, 'wrong').slice(0, 5))
+  const after = applyGame(before, game, catalog)
+  const summary = summarizeGame(after, game, catalog)
   assert.equal(summary.kind, 'daily')
   assert.equal(summary.level, null)
   assert.equal(summary.stars, null)

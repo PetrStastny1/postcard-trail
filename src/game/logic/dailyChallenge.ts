@@ -1,7 +1,8 @@
 import type { Catalog, Difficulty, Stop } from '../../content/types.ts'
 import { permutedChoiceIds, shuffled, type RandomSource } from './choiceOrder.ts'
 import { catalogVersionFor, dayNumber, fnv1a32 } from './daily.ts'
-import { findStop, gameQuestion, rejectEmptyIds, type DailyGameState, type GameState } from './game.ts'
+import { findStop, gameQuestion, progressAtStart, rejectEmptyIds, type DailyGameState, type GameState } from './game.ts'
+import type { PlayerProgress } from './playerProgress.ts'
 import { initialPlayState } from './run.ts'
 
 /** The level of each daily slot: Lehká, Lehká, Těžká, Těžká, Expert. */
@@ -79,7 +80,15 @@ export function dailyChallenge(catalog: Catalog, utcDate: string): DailyChalleng
  * `stops` hold at least the five slot questions. The game keeps the date and questions, so midnight or a new catalog
  * cannot change it. The choice order is permutation FNV-1a(`utcDate:cityId:stopId`) mod 24, B09 keeps its source order.
  */
-export function startDailyGame(options: { challenge: DailyChallenge; stops: Stop[]; gameId: string; untimed: boolean }): DailyGameState {
+export function startDailyGame(options: {
+  challenge: DailyChallenge
+  stops: Stop[]
+  gameId: string
+  startedAtMs: number
+  progress: PlayerProgress
+  catalog: Catalog
+  untimed: boolean
+}): DailyGameState {
   const { challenge } = options
   const questions = challenge.slots.map((slot) => {
     const stop = findStop(options.stops, slot.questionId)
@@ -89,6 +98,8 @@ export function startDailyGame(options: { challenge: DailyChallenge; stops: Stop
   rejectEmptyIds(options.gameId, questions)
   return {
     gameId: options.gameId,
+    startedAtMs: options.startedAtMs,
+    progressAtStart: progressAtStart(options.progress, options.catalog),
     kind: 'daily',
     level: null,
     daily: { utcDate: challenge.utcDate, catalogEffectiveUtcDate: challenge.catalogEffectiveUtcDate },

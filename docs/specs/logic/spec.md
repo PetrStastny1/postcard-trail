@@ -184,7 +184,7 @@ Pravidla jsou v [NAVRH-MIX.md](../../game/NAVRH-MIX.md) (oddíly „Co platí ve
 
 ### Hra (`game.ts`, reducer z `run.ts`)
 
-- **G1** Hra úrovně má 10 otázek z `LevelDeal` s časem podle úrovně: Lehká 25 000 ms, Těžká 20 000 ms, Expert 18 000 ms. Otázka nese ID zastávky, ID města, úroveň, číslo kola úrovně (u denní výzvy `null`), příznak `hidesCityBeforeAnswer` ze `Stop`, časový limit, zobrazené pořadí voleb a správnou volbu.
+- **G1** Hra úrovně má 10 otázek z `LevelDeal` s časem podle úrovně: Lehká 25 000 ms, Těžká 20 000 ms, Expert 18 000 ms. Otázka nese ID zastávky, ID města, úroveň, číslo kola úrovně (u denní výzvy `null`), příznak `hidesCityBeforeAnswer` ze `Stop`, časový limit, zobrazené pořadí voleb a správnou volbu. Hra (úrovně i denní výzva) nese čas startu od app (`startedAtMs`) a stav při startu (`progressAtStart`: kusy sbírky získané před hrou a odemčené úrovně), aby souhrn ukázal, co přidala právě tato hra, i po obnovení stránky.
 - **G2** Pořadí voleb se při startu zamíchá předanou náhodou (CO1) a uloží; B09 má zdrojové pořadí (CO3).
 - **G3** Hru hraje stejný reducer jako dnešní průchod (`reduceRun`, R2–R18 platí beze změny): vypršení před akcí na hranici, opakované vstupy, čísla kol a ID pokusu o reklamu, obnova s pauzou, hotová hra ve fázi `summary` akce ignoruje. Přeskočení za video od 3. otázky (index ≥ 2), jednou za hru.
 - **G4** Chybějící zastávka mezi předanými `stops` a prázdné ID hry, města, zastávky nebo volby jsou chyba volajícího (`Error`).
@@ -199,11 +199,11 @@ Pravidla jsou v [NAVRH-MIX.md](../../game/NAVRH-MIX.md) (oddíly „Co platí ve
 
 ### Postup hráče (`playerProgress.ts`)
 
-- **PM1 Oddíly.** `PlayerProgress` má oddíly tabulky „Ukládání a dvě karty“: otázky někdy správně, otázky někdy hrané, kola úrovní, hry (`ID hry → { úroveň, správně }`; hvězdy, nejlepší výsledek a počet her se z nich počítají), hvězdy z předchozí verze, odemčené úrovně, pohlednice z předchozí verze, poslední odehrané město (ID a čas v ms). Mapa her nese místo hvězd počet správných, protože z hvězd nejde určit nejlepší výsledek „9/10“; je to nadmnožina údaje z tabulky.
-- **PM2 Započtení hry.** `applyGame` započte všechny výsledky, které hra zatím ukázala: hrané, správné (jen `correct`, přeskočení ne), u hry úrovně kolo (L6) a poslední odehrané město (město poslední zobrazené otázky a předaný čas). Ve fázi `summary` hra úrovně přidá svůj záznam do her a odemkne úrovně (PM4). Denní výzva hvězdy ani záznam hry nepřidá. App ji volá po každém výsledku a v souhrnu s aktivní hrou. Opakované volání se stejnou hrou změní nejvýš čas posledního města (idempotence K7).
+- **PM1 Oddíly.** `PlayerProgress` má oddíly tabulky „Ukládání a dvě karty“: otázky někdy správně, otázky někdy hrané, kola úrovní, hry (`ID hry → { úroveň, správně }`; hvězdy, nejlepší výsledek a počet her se z nich počítají), hvězdy z předchozí verze, odemčené úrovně, pohlednice z předchozí verze, poslední odehrané město a poslední hraná úroveň. Čas posledního města je čas startu jeho hry a pořadí otázky ve hře: nová hra nahrazuje předchozí, takže hry startují v pořadí, v jakém se hrají, a opětovné započtení starší hry nikdy nevypadá novější. Poslední hraná úroveň (úroveň a čas startu hry) určuje „Hrát“ na úvodu (K17). Mapa her nese místo hvězd počet správných, protože z hvězd nejde určit nejlepší výsledek „9/10“; je to nadmnožina údaje z tabulky.
+- **PM2 Započtení hry.** `applyGame` započte všechny výsledky, které hra zatím ukázala: hrané, správné (jen `correct`, přeskočení ne), u hry úrovně kolo (L6) a poslední odehrané město (město poslední zobrazené otázky, čas startu hry a číslo otázky). Hra úrovně se stane poslední hranou úrovní už od startu, i bez výsledku; denní výzva ji nemění. Ve fázi `summary` hra úrovně přidá svůj záznam do her a odemkne úrovně (PM4). Denní výzva hvězdy ani záznam hry nepřidá. App ji volá při startu hry, po každém výsledku a v souhrnu s aktivní hrou. Opakované volání se stejnou hrou ani započtení starší hry po novější nic nezmění (idempotence K7, K2).
 - **PM3 Hvězdy a skóre.** Hvězdy hry podle P1 (0–3 / 4–6 / 7–8 / 9–10). Celkem = součet hvězd her + hvězdy z předchozí verze. Po úrovních počet dohraných her a nejlepší počet správných (`null` před první hrou).
 - **PM4 Odemykání.** Lehká je volná. Těžká se odemkne dohranou Lehkou hrou se ≥ 4 správnými, Expert dohranou Těžkou hrou se ≥ 7. Zahozená hra nic neodemkne. `unlockRule` vrací podmínku zamčené úrovně pro UI (úroveň, správné, hvězdy).
-- **PM5 Sloučení** dvou karet po oddílech: množiny sjednocením, kola podle L10, hry sjednocením (stejné ID s jiným skóre: vyšší), hvězdy z předchozí verze maximem, poslední město novější (při stejném čase větší ID města). Komutativní a idempotentní.
+- **PM5 Sloučení** dvou karet po oddílech: množiny sjednocením, kola podle L10, hry sjednocením (stejné ID s jiným skóre: vyšší), hvězdy z předchozí verze maximem, poslední město s pozdějším startem hry, pak vyšším číslem otázky (při shodě větší ID města), poslední úroveň s pozdějším startem hry (při shodě vyšší úroveň). Komutativní a idempotentní.
 
 ### Sbírka, sázka, mapa a souhrn (`collection.ts`)
 
@@ -213,7 +213,7 @@ Pravidla jsou v [NAVRH-MIX.md](../../game/NAVRH-MIX.md) (oddíly „Co platí ve
 - **C4 Mapa znalostí.** U každého města počet otázek někdy správně z 10 a dlaždice po úrovních v pořadí `questionIds`: `correct` (někdy správně), `wrong` (hraná, nikdy správně), `unplayed`.
 - **C5 Úvod.** Pohlednice x/n, sbírka x/3n, celkové hvězdy, série dnů k předanému dnešku.
 - **C6 Nejbližší cíle.** Nezískané kusy se stavem 1/2, nejdřív pohlednice, pak stříbro a zlato, v každém pořadí katalogu, nejvýš 3 (jako mockup).
-- **C7 Souhrn hry** z postupu před a po `applyGame`: druh a úroveň, skóre, počet otázek, hvězdy (u denní výzvy `null`), nejlepší série, otázky v pořadí hry s městem a výsledkem, nově získané kusy (pořadí katalogu a kusů), nově odemčená úroveň a nejbližší cíle.
+- **C7 Souhrn hry** z postupu po `applyGame` a `game.progressAtStart` (správně při průběžném volání `applyGame` i po obnovení stránky; kusy získané jinou kartou během hry se ukážou jako nové): druh a úroveň, skóre, počet otázek, hvězdy (u denní výzvy `null`), nejlepší série, otázky v pořadí hry s městem a výsledkem, nově získané kusy (pořadí katalogu a kusů), nově odemčená úroveň a nejbližší cíle.
 
 ### Migrace (`migration.ts`)
 
@@ -230,6 +230,7 @@ Pravidla jsou v [NAVRH-MIX.md](../../game/NAVRH-MIX.md) (oddíly „Co platí ve
 - K5: 20, 30, 40, 47 měst × 3 kola → každý den 5 různých měst ve slotech L, L, T, T, E, každá otázka v kole právě jednou; nová verze začne kolo 0 dne 0; pevné otázky pro vydaný katalog; průchod přes půlnoc; mulberry32 shodný s referenční implementací.
 - K6: Lehká 3 vs 4, Těžká 6 vs 7, zahozená hra se 4 správnými nic neodemkne.
 - K7, K8: tabulka kusů, přeskočení se nepočítá, opakované použití a sloučení dvou karet nic nepřidá, věta karty u pohlednice ze scény Expertu až po jejím odehrání.
+- Souhrn při `applyGame` po každém výsledku přes reducer a s obnovou hry i postupu z JSON uprostřed hry → nové pohlednice a odemčená Těžká; opakované započtení stejné nebo starší hry nezmění poslední město; poslední hraná úroveň od startu hry úrovně, denní výzva ji nemění (K17).
 
 ## Rozhraní
 
@@ -380,11 +381,13 @@ export interface GameQuestion extends PlayStop {
   levelRoundNumber: number | null // null v denní výzvě
   hidesCityBeforeAnswer: boolean // otázka na vlajku: město ani jeho polohu před výsledkem neukazovat
 }
-export interface LevelGameState extends PlayState { gameId: string; stops: GameQuestion[]; kind: 'level'; level: Difficulty; daily: null }
-export interface DailyGameState extends PlayState { gameId: string; stops: GameQuestion[]; kind: 'daily'; level: null; daily: DailyRunInfo }
+export interface ProgressAtStart { pieces: EarnedPiece[]; unlockedLevels: Difficulty[] } // kusy v pořadí earnedPieces
+export interface LevelGameState extends PlayState { gameId: string; startedAtMs: number; progressAtStart: ProgressAtStart; stops: GameQuestion[]; kind: 'level'; level: Difficulty; daily: null }
+export interface DailyGameState extends PlayState { gameId: string; startedAtMs: number; progressAtStart: ProgressAtStart; stops: GameQuestion[]; kind: 'daily'; level: null; daily: DailyRunInfo }
 export type GameState = LevelGameState | DailyGameState // hraje se přes reduceRun, restoreRun, currentStop, canUseSkip
 export function levelTimeLimitMs(level: Difficulty): number // 25 000 / 20 000 / 18 000
-export function startLevelGame(options: { deal: LevelDeal; stops: Stop[]; gameId: string; untimed: boolean; random: RandomSource }): LevelGameState // G1, G2, G4
+export function startLevelGame(options: { deal: LevelDeal; stops: Stop[]; gameId: string; startedAtMs: number; progress: PlayerProgress; catalog: Catalog; untimed: boolean; random: RandomSource }): LevelGameState // G1, G2, G4
+export function progressAtStart(progress: PlayerProgress, catalog: Catalog): ProgressAtStart
 export function gameQuestion(stop: Stop, cityId: string, level: Difficulty, levelRoundNumber: number | null, choiceIds: string[]): GameQuestion
 export function findStop(stops: Stop[], stopId: string): Stop // Error, když chybí
 export function rejectEmptyIds(gameId: string, questions: GameQuestion[]): void // Error při prázdném ID
@@ -404,7 +407,7 @@ export type DailyScores = Record<string, DailyScore>
 export const emptyDailyScores: DailyScores
 export function mulberry32(seed: number): RandomSource
 export function dailyChallenge(catalog: Catalog, utcDate: string): DailyChallenge | null // DC1, null před první verzí
-export function startDailyGame(options: { challenge: DailyChallenge; stops: Stop[]; gameId: string; untimed: boolean }): DailyGameState // DC2
+export function startDailyGame(options: { challenge: DailyChallenge; stops: Stop[]; gameId: string; startedAtMs: number; progress: PlayerProgress; catalog: Catalog; untimed: boolean }): DailyGameState // DC2
 export function recordDailyGame(scores: DailyScores, game: GameState): DailyScores // DC3, Error mimo dokončenou denní hru
 export function mergeDailyScores(stored: DailyScores, incoming: DailyScores): DailyScores // uložený výsledek data vyhrává
 ```
@@ -417,7 +420,8 @@ export function mergeDailyScores(stored: DailyScores, incoming: DailyScores): Da
 export type Stars = 0 | 1 | 2 | 3 // progress.ts ho reexportuje
 export function starsFor(correct: number): Stars // P1, progress.ts ho reexportuje
 export interface GameRecord { level: Difficulty; correct: number }
-export interface LastPlayedCity { cityId: string; playedAtMs: number }
+export interface LastPlayedCity { cityId: string; gameStartedAtMs: number; questionNumber: number } // questionNumber od 1
+export interface LastPlayedLevel { level: Difficulty; gameStartedAtMs: number }
 /** ID arrays unique and sorted (`unlockedLevels` in level order), `games` keys sorted. */
 export interface PlayerProgress {
   correctQuestionIds: string[] // někdy správně
@@ -428,11 +432,12 @@ export interface PlayerProgress {
   unlockedLevels: Difficulty[]
   legacyPostcardCityIds: string[] // pohlednice z předchozí verze
   lastPlayedCity: LastPlayedCity | null
+  lastPlayedLevel: LastPlayedLevel | null // „Hrát“ na úvodu, jinak Lehká
 }
 export interface UnlockRule { fromLevel: Difficulty; minCorrect: number; minStars: number }
 export interface LevelStats { games: number; bestCorrect: number | null }
 export function firstPlayerProgress(catalog: Catalog): PlayerProgress
-export function applyGame(progress: PlayerProgress, game: GameState, catalog: Catalog, nowMs: number): PlayerProgress // PM2, idempotentní
+export function applyGame(progress: PlayerProgress, game: GameState, catalog: Catalog): PlayerProgress // PM2, idempotentní
 export function totalStars(progress: PlayerProgress): number
 export function levelStats(progress: PlayerProgress, level: Difficulty): LevelStats
 export function isLevelUnlocked(progress: PlayerProgress, level: Difficulty): boolean
@@ -445,6 +450,7 @@ export function mergeGames(a: Record<string, GameRecord>, b: Record<string, Game
 export function mergeLegacyStars(a: number, b: number): number
 export function mergeUnlockedLevels(a: Difficulty[], b: Difficulty[]): Difficulty[]
 export function mergeLastPlayedCity(a: LastPlayedCity | null, b: LastPlayedCity | null): LastPlayedCity | null
+export function mergeLastPlayedLevel(a: LastPlayedLevel | null, b: LastPlayedLevel | null): LastPlayedLevel | null
 // kola: mergeLevelRounds z levelRounds.ts
 ```
 
@@ -482,7 +488,8 @@ export function stakeFor(progress: PlayerProgress, question: GameQuestion, catal
 export function knowledgeMap(progress: PlayerProgress, catalog: Catalog): CityKnowledge[] // C4
 export function titleTotals(progress: PlayerProgress, dailyScores: DailyScores, catalog: Catalog, todayUtcDate: string): TitleTotals // C5
 export function nearestGoals(progress: PlayerProgress, catalog: Catalog): CollectionGoal[] // C6
-export function summarizeGame(before: PlayerProgress, after: PlayerProgress, game: GameState, catalog: Catalog): GameSummary // C7
+export function earnedPieces(progress: PlayerProgress, catalog: Catalog): EarnedPiece[] // pořadí katalogu a kusů
+export function summarizeGame(progress: PlayerProgress, game: GameState, catalog: Catalog): GameSummary // C7, progress po applyGame
 ```
 
 ### `src/game/logic/migration.ts`

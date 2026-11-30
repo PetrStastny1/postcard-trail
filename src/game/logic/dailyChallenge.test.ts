@@ -16,6 +16,7 @@ import {
 } from './dailyChallenge.ts'
 import type { DailyGameState, GameState } from './game.ts'
 import { levels } from './levelRounds.ts'
+import { firstPlayerProgress } from './playerProgress.ts'
 import { cityId, mixedCatalog, mixedCity, mixedStop, mixedStops } from './mixedCatalog.test.ts'
 import { canUseSkip, currentStop, reduceRun } from './run.ts'
 
@@ -34,7 +35,12 @@ function challengeOn(catalog: Catalog, utcDate: string) {
 }
 
 function startOn(catalog: Catalog, utcDate: string): DailyGameState {
-  return startDailyGame({ challenge: challengeOn(catalog, utcDate), stops: mixedStops(catalog), gameId: `daily-${utcDate}`, untimed: false })
+  return startDailyGame({ challenge: challengeOn(catalog, utcDate), stops: mixedStops(catalog), gameId: `daily-${utcDate}`,
+    startedAtMs: 1000,
+    progress: firstPlayerProgress(catalog),
+    catalog,
+    untimed: false,
+  })
 }
 
 function play(game: DailyGameState, correctAnswers: number): DailyGameState {

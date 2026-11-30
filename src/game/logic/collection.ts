@@ -86,7 +86,7 @@ export interface GameSummary {
   bestStreak: number
   /** In play order. */
   questions: { cityId: string; questionId: string; outcome: StopOutcome }[]
-  /** Pieces earned between `before` and `after`, in catalog order and piece order. */
+  /** Pieces earned since the game started, in catalog order and piece order. */
   newPieces: EarnedPiece[]
   newlyUnlockedLevel: Difficulty | null
   goals: CollectionGoal[]
@@ -157,14 +157,20 @@ export function nearestGoals(progress: PlayerProgress, catalog: Catalog): Collec
     .slice(0, goalLimit)
 }
 
-/** `before` and `after` are the progress before and after `applyGame` with the finished game. */
-export function summarizeGame(before: PlayerProgress, after: PlayerProgress, game: GameState, catalog: Catalog): GameSummary {
-  const cardsBefore = collection(before, catalog)
-  const newPieces = collection(after, catalog).flatMap((card, index) =>
-    collectionPieces
-      .filter((piece) => card.pieces[piece].earned && !cardsBefore[index].pieces[piece].earned)
-      .map((piece) => ({ cityId: card.cityId, piece })),
+/** Every earned piece, in catalog order and piece order. */
+export function earnedPieces(progress: PlayerProgress, catalog: Catalog): EarnedPiece[] {
+  return collection(progress, catalog).flatMap((card) =>
+    collectionPieces.filter((piece) => card.pieces[piece].earned).map((piece) => ({ cityId: card.cityId, piece })),
   )
+}
+
+/**
+ * `progress` is the progress after `applyGame` with the game. New pieces and the newly unlocked level are compared with
+ * `game.progressAtStart`, so they are right however often `applyGame` ran and after a reload in the middle of the game.
+ */
+export function summarizeGame(progress: PlayerProgress, game: GameState, catalog: Catalog): GameSummary {
+  const piecesAtStart = new Set(game.progressAtStart.pieces.map((earned) => `${earned.cityId}:${earned.piece}`))
+  const newPieces = earnedPieces(progress, catalog).filter((earned) => !piecesAtStart.has(`${earned.cityId}:${earned.piece}`))
   return {
     kind: game.kind,
     level: game.level,
@@ -178,8 +184,9 @@ export function summarizeGame(before: PlayerProgress, after: PlayerProgress, gam
       outcome: result.outcome,
     })),
     newPieces,
-    newlyUnlockedLevel: levels.find((level) => isLevelUnlocked(after, level) && !isLevelUnlocked(before, level)) ?? null,
-    goals: nearestGoals(after, catalog),
+    newlyUnlockedLevel:
+      levels.find((level) => isLevelUnlocked(progress, level) && level !== 'easy' && !game.progressAtStart.unlockedLevels.includes(level)) ?? null,
+    goals: nearestGoals(progress, catalog),
   }
 }
 

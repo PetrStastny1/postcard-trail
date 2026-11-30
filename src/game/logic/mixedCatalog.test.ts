@@ -5,6 +5,14 @@ import { currentStop, reduceRun, type StopOutcome } from './run.ts'
 
 const text = { en: 'x', cs: 'x' }
 
+let lastStartMs = 1_000_000
+
+/** A later game start time on each call, as the app's clock gives one game after another. */
+export function nextStart(): number {
+  lastStartMs += 60_000
+  return lastStartMs
+}
+
 export const levelQuestionCounts: Record<Difficulty, number> = { easy: 4, hard: 4, expert: 2 }
 
 const levelCodes: Record<Difficulty, string> = { easy: 'E', hard: 'H', expert: 'X' }

@@ -3,10 +3,12 @@ import { test } from 'node:test'
 import { mulberry32 } from './dailyChallenge.ts'
 import { levelTimeLimitMs, startLevelGame, type LevelGameState } from './game.ts'
 import { dealLevelGame, firstLevelRound, type LevelDeal } from './levelRounds.ts'
+import { firstPlayerProgress } from './playerProgress.ts'
 import { mixedCatalog, mixedStop, mixedStops } from './mixedCatalog.test.ts'
 import { canUseSkip, currentStop, reduceRun, restoreRun, visibleChoiceIds } from './run.ts'
 
 const catalog = mixedCatalog(20)
+const started = { startedAtMs: 1000, progress: firstPlayerProgress(catalog), catalog }
 
 function deal(level: 'easy' | 'hard' | 'expert', seed = 1): LevelDeal {
   return dealLevelGame({ level, round: firstLevelRound(catalog), catalog, lastPlayedCityId: null, random: mulberry32(seed) })
@@ -17,6 +19,9 @@ function start(level: 'easy' | 'hard' | 'expert', options: { untimed?: boolean; 
     deal: deal(level),
     stops: mixedStops(catalog, options.flagStopIds),
     gameId: 'game-1',
+    startedAtMs: 1000,
+    progress: firstPlayerProgress(catalog),
+    catalog,
     untimed: options.untimed ?? false,
     random: mulberry32(9),
   })
@@ -61,7 +66,7 @@ test('choice orders are shuffled at the start, kept in the state and the same fo
 
 test('B09 keeps its source choice order in a level game', () => {
   const dealt: LevelDeal = { level: 'easy', questions: [{ questionId: 'B09', cityId: 'budapest', levelRoundNumber: 1 }, ...deal('easy').questions.slice(1)] }
-  const game = startLevelGame({ deal: dealt, stops: [mixedStop('B09', 'easy'), ...mixedStops(catalog)], gameId: 'g', untimed: false, random: mulberry32(2) })
+  const game = startLevelGame({ deal: dealt, stops: [mixedStop('B09', 'easy'), ...mixedStops(catalog)], gameId: 'g', ...started, untimed: false, random: mulberry32(2) })
   assert.deepEqual(game.stops[0].choiceIds, ['B09-a', 'B09-b', 'B09-c', 'B09-d'])
 })
 
@@ -72,8 +77,8 @@ test('a flag question carries hidesCityBeforeAnswer, the others do not', () => {
 })
 
 test('a missing stop or an empty game ID is the caller\'s error', () => {
-  assert.throws(() => startLevelGame({ deal: deal('easy'), stops: [], gameId: 'g', untimed: false, random: mulberry32(1) }))
-  assert.throws(() => startLevelGame({ deal: deal('easy'), stops: mixedStops(catalog), gameId: '', untimed: false, random: mulberry32(1) }))
+  assert.throws(() => startLevelGame({ deal: deal('easy'), stops: [], gameId: 'g', ...started, untimed: false, random: mulberry32(1) }))
+  assert.throws(() => startLevelGame({ deal: deal('easy'), stops: mixedStops(catalog), gameId: '', ...started, untimed: false, random: mulberry32(1) }))
 })
 
 test('the reducer plays a level game like a route: score, streak, next and the summary after the tenth', () => {

@@ -11,10 +11,22 @@ export interface GameRecord {
   correct: number
 }
 
+/**
+ * The city of the last question whose result the player saw. Its time is the start of its game plus the question
+ * number: a new game replaces the previous one, so games start in the order they are played, and applying an older
+ * game again can never look newer.
+ */
 export interface LastPlayedCity {
   cityId: string
-  /** Epoch ms passed in by the app when the result was counted. */
-  playedAtMs: number
+  gameStartedAtMs: number
+  /** 1-based number of the question within its game. */
+  questionNumber: number
+}
+
+/** The level of the last level game started; "Play" on the title opens it. */
+export interface LastPlayedLevel {
+  level: Difficulty
+  gameStartedAtMs: number
 }
 
 /**
@@ -36,6 +48,7 @@ export interface PlayerProgress {
   /** Cities whose postcard the player earned in the route era; the postcard (bronze) counts as earned. */
   legacyPostcardCityIds: string[]
   lastPlayedCity: LastPlayedCity | null
+  lastPlayedLevel: LastPlayedLevel | null
 }
 
 export interface UnlockRule {
@@ -67,17 +80,23 @@ export function firstPlayerProgress(catalog: Catalog): PlayerProgress {
     unlockedLevels: ['easy'],
     legacyPostcardCityIds: [],
     lastPlayedCity: null,
+    lastPlayedLevel: null,
   }
 }
 
 /**
  * Counts every result the game shows so far (correct, wrong, timeout and skip) and, once it reaches the summary, the
- * finished level game with its stars and unlocking. The app calls it after each answer and at the summary with the
- * active game; applying the same game again only refreshes the time of the last played city, so a reload or a second
- * tab cannot earn anything twice. An abandoned game counts only the results the player saw, the rest stays in the round.
+ * finished level game with its stars and unlocking. A level game also becomes the last played level, from its start on.
+ * The app calls it when a game starts, after each result and at the summary with the active game. Applying the same
+ * game again, or an older game, changes nothing, so a reload or a second tab cannot earn anything twice. An abandoned
+ * game counts only the results the player saw, the rest stays in the round.
  */
-export function applyGame(progress: PlayerProgress, game: GameState, catalog: Catalog, nowMs: number): PlayerProgress {
-  if (game.results.length === 0) return progress
+export function applyGame(progress: PlayerProgress, game: GameState, catalog: Catalog): PlayerProgress {
+  const started =
+    game.kind === 'level'
+      ? { ...progress, lastPlayedLevel: mergeLastPlayedLevel(progress.lastPlayedLevel, { level: game.level, gameStartedAtMs: game.startedAtMs }) }
+      : progress
+  if (game.results.length === 0) return started
   const resolved = game.results.map((result, index) => ({ result, question: game.stops[index] }))
   let levelRounds = progress.levelRounds
   for (const { question } of resolved) {
@@ -87,14 +106,18 @@ export function applyGame(progress: PlayerProgress, game: GameState, catalog: Ca
   }
   const lastQuestion = resolved[resolved.length - 1].question
   const applied: PlayerProgress = {
-    ...progress,
+    ...started,
     correctQuestionIds: mergeIdSet(
       progress.correctQuestionIds,
       resolved.filter(({ result }) => result.outcome === 'correct').map(({ question }) => question.stopId),
     ),
     playedQuestionIds: mergeIdSet(progress.playedQuestionIds, resolved.map(({ question }) => question.stopId)),
     levelRounds,
-    lastPlayedCity: mergeLastPlayedCity(progress.lastPlayedCity, { cityId: lastQuestion.cityId, playedAtMs: nowMs }),
+    lastPlayedCity: mergeLastPlayedCity(progress.lastPlayedCity, {
+      cityId: lastQuestion.cityId,
+      gameStartedAtMs: game.startedAtMs,
+      questionNumber: resolved.length,
+    }),
   }
   if (game.kind !== 'level' || game.phase !== 'summary') return applied
   return {
@@ -151,6 +174,7 @@ export function mergePlayerProgress(a: PlayerProgress, b: PlayerProgress): Playe
     unlockedLevels: mergeUnlockedLevels(a.unlockedLevels, b.unlockedLevels),
     legacyPostcardCityIds: mergeIdSet(a.legacyPostcardCityIds, b.legacyPostcardCityIds),
     lastPlayedCity: mergeLastPlayedCity(a.lastPlayedCity, b.lastPlayedCity),
+    lastPlayedLevel: mergeLastPlayedLevel(a.lastPlayedLevel, b.lastPlayedLevel),
   }
 }
 
@@ -179,9 +203,17 @@ export function mergeUnlockedLevels(a: Difficulty[], b: Difficulty[]): Difficult
   return levels.filter((level) => a.includes(level) || b.includes(level))
 }
 
-/** The newer wins; at the same time the greater city ID, so the merge stays commutative. */
+/** The later game and question wins; at the same position the greater city ID, so the merge stays commutative. */
 export function mergeLastPlayedCity(a: LastPlayedCity | null, b: LastPlayedCity | null): LastPlayedCity | null {
   if (a === null || b === null) return a ?? b
-  if (a.playedAtMs !== b.playedAtMs) return a.playedAtMs > b.playedAtMs ? a : b
+  if (a.gameStartedAtMs !== b.gameStartedAtMs) return a.gameStartedAtMs > b.gameStartedAtMs ? a : b
+  if (a.questionNumber !== b.questionNumber) return a.questionNumber > b.questionNumber ? a : b
   return a.cityId >= b.cityId ? a : b
+}
+
+/** The later game wins; for games started at the same time the higher level, so the merge stays commutative. */
+export function mergeLastPlayedLevel(a: LastPlayedLevel | null, b: LastPlayedLevel | null): LastPlayedLevel | null {
+  if (a === null || b === null) return a ?? b
+  if (a.gameStartedAtMs !== b.gameStartedAtMs) return a.gameStartedAtMs > b.gameStartedAtMs ? a : b
+  return levels.indexOf(a.level) >= levels.indexOf(b.level) ? a : b
 }
