@@ -1,7 +1,7 @@
 # Budapešť / Budapest
 
 **Trasa** — Gellértův vrch → Hradní kopec → lanovka → Řetězový most → Parlament → Oktogon → Náměstí hrdinů → Rybářská bašta → M1 → Městský park.
-**Pohlednice** — scéna B04.
+**Pohlednice** — scéna B05.
 **Ověřeno** — 26. 11. 2026. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08, volby B08 a B10 a rozlišovací znak B10, česká otázka B10 se ptá na stavbu s věžičkami a český popis scény B10 hrad nejmenuje a v poli Scéna B08 zdůrazněna kuželová střecha jako znak proti rozhledně; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace), vzhled zámku podle fotografie https://commons.wikimedia.org/wiki/File:Volt_Rudny%C3%A1nszky-kast%C3%A9ly_(1296._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## B01 · Lehká

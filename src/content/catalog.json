@@ -296,11 +296,11 @@
         "lon": 19.0408
       },
       "postcard": {
-        "stopId": "B04",
-        "sceneAsset": "scenes/B04.webp",
+        "stopId": "B05",
+        "sceneAsset": "scenes/B05.webp",
         "sentence": {
-          "en": "From the north pavement of the Chain Bridge, you can see the broad Danube with a sightseeing boat and a long row of houses on the Pest bank.",
-          "cs": "Ze severního chodníku Řetězového mostu vidíš široký Dunaj s výletní lodí a na pešťském břehu dlouhou řadu domů."
+          "en": "On Kossuth Square, you can see the land-facing front of Parliament with a large central dome flanked by pointed towers.",
+          "cs": "Na Kossuthově náměstí je dobře vidět pešťské průčelí sídla Parlamentu s centrální vysokou kupolí a párem špičatých věží."
         }
       }
     },
