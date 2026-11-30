@@ -1,6 +1,17 @@
 # Návrh: hra podle obtížnosti místo tras po městech
 
-Stav: **návrh ke schválení Petrem.** Dokud ho Petr neschválí, nic se nestaví a `BRIEF.md` se nemění. Návrh prošel kontrolou herního kritika (game-critic) a všech osm zásadních nálezů je zapracovaných.
+Stav: **Petr 30. 11. 2026 schválil variantu A** (rozhodnutí níže). Dalším krokem je klikací mockup obrazovek [docs/design/mockup-mix/index.html](../design/mockup-mix/index.html). Nic se nestaví a `BRIEF.md` se nemění, dokud Petr mockup neschválí. Návrh prošel kontrolou herního kritika (game-critic) a všech osm zásadních nálezů je zapracovaných.
+
+## Rozhodnutí Petra (30. 11. 2026)
+
+- **Varianta A**: odemykání úrovní a pohlednice s razítky. Varianty B a C se nepoužijí a zůstávají níže jen pro záznam.
+- **Čísla schválena:**
+  - 10 otázek na hru, každá z jiného města,
+  - pohlednice a každé razítko za 2 správně zodpovězené otázky města v dané úrovni (zlaté razítko za obě expertní),
+  - Těžká se odemkne Lehkou hrou s aspoň 1 ★ (4 správné), Expert Těžkou hrou s aspoň 2 ★ (7 správných),
+  - denní výzva má 5 otázek (Lehká, Lehká, Těžká, Těžká, Expert).
+- **Opravy otázek a voleb** z [NAVRH-MIX-OTAZKY.md](NAVRH-MIX-OTAZKY.md) jsou součástí této změny, a to všechny skupiny (A, B1, B2, C) včetně nových chybných voleb skupiny C. Kritérium BRIEF §15 bod 7 se nezužuje.
+- **Další krok:** klikací mockup obrazovek (úvod, hra s přeletem a sázkou, souhrn hry, mapa s detailem města, sbírka s razítky, denní výzva) jako stránka otevíratelná v prohlížeči. Stavba začne až po Petrově schválení mockupu.
 
 ## Zadání od Petra
 
@@ -112,7 +123,7 @@ Pohlednice a razítka se počítají z množiny správných otázek, takže se n
 
 ## Varianty
 
-### Varianta A: Odemykání a pohlednice s razítky (doporučuji)
+### Varianta A: Odemykání a pohlednice s razítky (zvolená Petrem 30. 11. 2026)
 
 **Odemykání (s rizikem):**
 - Lehká je volná od začátku.
@@ -146,7 +157,7 @@ Proč A:
 - Pohlednice zůstávají vázané na konkrétní město.
 - Čísla 2 / 2 / 2 a hranice odemčení lze po testu s lidmi změnit bez zásahu do pravidel.
 
-### Varianta B: Odemykání a jednoduché pohlednice
+### Varianta B: Odemykání a jednoduché pohlednice (nezvolená)
 
 Je to varianta A bez razítek.
 - **Odemykání** je stejné jako v A.
@@ -159,7 +170,7 @@ Nevýhody:
 - Po zhruba 10 hrách nemá hráč co sbírat.
 - Těžká a Expert pro sbírku nic nepřidají.
 
-### Varianta C: Všechno volné, pohlednice za výkon
+### Varianta C: Všechno volné, pohlednice za výkon (nezvolená)
 
 - **Všechny tři úrovně jsou volné** a u Těžké a Expertu je jen štítek „doporučeno po Lehké“.
 - **Za každou hru s aspoň 2 ★** hráč dostane 1 pohlednici. Je to pohlednice města, na jehož otázku v té hře odpověděl správně a pohlednici ještě nemá. Když je takových měst víc, rozhodne pořadí katalogu z §5. Když už pohlednice všech měst té hry má, nedostane nic.
@@ -197,11 +208,11 @@ Prošel jsem všech 200 zastávek. Celý seznam s návrhy úprav v EN i CS je v 
 - **45 zastávek jmenuje odpověď jiné zastávky stejného města.** V trase to nevadilo, protože hráč odpověď právě viděl. V mixu ale DUB02 („mezi Trinity College a…“) napovídá DUB01 a ATH10 („s Akropolí v pozadí“) ATH04. Přímo v otázce je to u 12 zastávek a ty jsou nejdůležitější. Ostatní mají únik ve větě po odpovědi.
 - **11 zastávek je s názvem města v hlavičce zadarmo.** Otázky na vlajku P01 a PAR02 řeší skrytí města (viz výše). U šesti lehkých otázek (PAR01, BER01, ROM01, LON03, PAR03, ATH03), u BRA01 a u LIS07 (Těžká) a ATH09 (Expert) jsou chybné volby z jiných měst, například „Eiffelova věž · Pisa · CN Tower“. Hráči pak k odpovědi stačí název města v hlavičce, a to by porušilo BRIEF §5 a kritérium 7.
 
-**K potvrzení Petrem:** navrhuji opravit všechny tři skupiny v rámci této změny, včetně nových chybných voleb skupiny C. Otázky a volby tím ale změním, a to jsi chtěl zadat zvlášť po vyzkoušení PR #9. Pokud je chceš nechat na samostatné zadání, kritérium 7 se do té doby dočasně zúží a otázky skupiny C v mixu zůstanou snazší.
+**Rozhodnuto Petrem 30. 11. 2026:** všechny tři skupiny se opraví v rámci této změny, včetně nových chybných voleb skupiny C. Kritérium 7 se nezužuje. Návrhy označené „ověřit“ se před použitím zkontrolují proti zdrojům.
 
 ## Mockupy obrazovek
 
-Mockupy jsou pro variantu A. Rozdíly variant B a C jsou uvedené pod nimi. Vzhled (barvy, písmo, rámečky) zůstává podle `docs/design/`.
+Tyto náčrty jsou výchozí podklad. Ke schválení Petrem slouží klikací mockup [docs/design/mockup-mix/index.html](../design/mockup-mix/index.html), který z nich vychází. Poznámky o variantách B a C pod náčrty už neplatí. Vzhled (barvy, písmo, rámečky) zůstává podle `docs/design/`.
 
 ### Úvod
 
@@ -372,9 +383,9 @@ Ve variantě C je místo řádku „Brzy“ věta „Pohlednici dostaneš za hru
    - zachová se průchod přes půlnoc.
 6. **Odemykání:**
    - Lehká hra se 3 správnými Těžkou neodemkne, se 4 ano;
-   - Těžká hra se 6 správnými Expert neodemkne, se 7 ano (varianty A a B).
+   - Těžká hra se 6 správnými Expert neodemkne, se 7 ano.
 7. **Pohlednice a razítka:**
-   - získají se přesně podle tabulky zvolené varianty;
+   - získají se přesně podle tabulky varianty A;
    - přeskočená otázka se nepočítá;
    - po obnovení stránky ani při souběhu dvou karet se nic nezíská dvakrát.
 8. **Pohlednice nic neprozradí:** věta karty se ukáže až po odehrání její zastávky. Ověří se na pohlednici z Expertu.
@@ -393,7 +404,7 @@ Ve variantě C je místo řádku „Brzy“ věta „Pohlednici dostaneš za hru
     - denní výzva;
     - přepnutí jazyka.
 13. **Ovládání nových obrazovek:** každá má funkční ×, cestu na úvod, klávesnici a cíle 44 px.
-14. **Otázky samostatně:** úpravy textů z NAVRH-MIX-OTAZKY.md jsou provedené a kritérium BRIEF §15 bod 7 projde v mixu. Výjimkou je případné dočasné zúžení u skupiny C, pokud ho Petr zvolí.
+14. **Otázky samostatně:** úpravy textů a voleb ze všech skupin NAVRH-MIX-OTAZKY.md jsou provedené a kritérium BRIEF §15 bod 7 projde v mixu bez výjimky.
 
 ## Co se tím mění v BRIEF a v kódu (po schválení)
 

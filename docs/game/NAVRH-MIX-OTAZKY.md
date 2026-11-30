@@ -1,6 +1,8 @@
 # Návrh: zastávky, které v mixu nedávají smysl samostatně
 
-Patří k [NAVRH-MIX.md](NAVRH-MIX.md). Je to rozbor všech 200 zastávek z větve `release/final-scenes` (PR #9) z 30. 11. 2026. Návrhy se v repozitáři použijí až po schválení. Návrhy označené „ověřit“ se před použitím zkontrolují proti zdrojům.
+Patří k [NAVRH-MIX.md](NAVRH-MIX.md). Je to rozbor všech 200 zastávek z větve `release/final-scenes` (PR #9) z 30. 11. 2026.
+
+**Rozhodnuto Petrem 30. 11. 2026:** úpravy všech skupin (A, B1, B2, C) včetně nových chybných voleb skupiny C jsou součástí změny na nový formát hry (varianta A). U otázek na vlajku P01 a PAR02 platí možnost 1 (název města se před výsledkem nezobrazuje). Úpravy se do obsahu použijí při stavbě, až Petr schválí klikací mockup. Návrhy označené „ověřit“ se před použitím zkontrolují proti zdrojům.
 
 Pole **Místo** (`place`) se dnes ve hře nezobrazuje. Nálezy v něm jsou označené „(latentní)“: vadí, až se Místo začne zobrazovat. Před odpovědí hráč vidí jen otázku a popis scény, proto jsou nejdůležitější nálezy přímo v **otázce**. Popis scény ve všech 200 zastávkách nenavazuje na trasu a nic neprozrazuje.
 
@@ -120,4 +122,4 @@ V trase hráč město znal také, takže jde o dosavadní stav. V mixu ale u leh
 | ATH09 | White Tower (Soluň) · Nafplio Clock Tower | Lysikratův pomník · Filopappův pomník |
 | LIS07 | Arc de Triomphe in Paris | lisabonský oblouk nebo brána (ověřit) |
 
-Změna voleb je změna otázky. Jestli se udělá v této změně, nebo v samostatném zadání po vyzkoušení PR #9, rozhodne Petr (viz NAVRH-MIX.md).
+Změna voleb je změna otázky. Petr 30. 11. 2026 rozhodl, že se udělá v této změně (viz NAVRH-MIX.md).
