@@ -13,56 +13,61 @@
     {
       "id": "ATH01",
       "place": {
-        "en": "On Syntagma Square",
-        "cs": "Na náměstí Syntagma"
+        "en": "By a sentry box",
+        "cs": "U strážní budky"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/ATH01.webp",
       "sceneAlt": {
-        "en": "A guard in a pleated white kilt and red shoes, beside a sentry box",
-        "cs": "Strážný v bílé skládané suknici a červených botách u budky"
+        "en": "A guard in a pleated white kilt and red shoes beside a sentry box, in front of a pale building with a columned centre above a wall with a relief of a lying soldier",
+        "cs": "Strážný v bílé skládané suknici a červených botách u budky, za ním světlá budova se sloupovým středem a pod ní zeď s reliéfem ležícího vojáka"
       },
       "question": {
-        "en": "What is the ceremonial guard in the image called?",
-        "cs": "Jak se jmenuje čestná stráž v záběru?"
+        "en": "Which building is the guard standing in front of?",
+        "cs": "Před kterou budovou stojí stráž?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Evzones",
-            "cs": "Evzoni"
+            "en": "Hellenic Parliament",
+            "cs": "Řecký parlament"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Swiss Guard",
-            "cs": "Švýcarská garda"
+            "en": "Zappeion",
+            "cs": "Zappeion"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Carabinieri",
-            "cs": "Carabinieri"
+            "en": "Academy of Athens",
+            "cs": "Akademie v Aténách"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "King’s Guard",
-            "cs": "Královská garda"
+            "en": "National Library of Greece",
+            "cs": "Řecká národní knihovna"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In front of the Parliament, an Evzone stands guard in red tsarouchia shoes with black pom-poms on the toes.",
-        "cs": "Před parlamentem stojí evzon v červených botách tsarouchia s černými bambulemi na špičkách."
+        "en": "In front of the Hellenic Parliament, an Evzone in red tsarouchia shoes guards the Tomb of the Unknown Soldier.",
+        "cs": "Před řeckým parlamentem hlídá evzon v červených botách tsarouchia Hrob neznámého vojína."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Evzones"
+        "https://en.wikipedia.org/wiki/Evzones",
+        "https://en.wikipedia.org/wiki/Hellenic_Parliament",
+        "https://en.wikipedia.org/wiki/Presidential_Guard_(Greece)",
+        "https://en.wikipedia.org/wiki/Zappeion",
+        "https://en.wikipedia.org/wiki/Academy_of_Athens_(modern)",
+        "https://en.wikipedia.org/wiki/National_Library_of_Greece"
       ],
       "photoReferenceUrls": [
         "https://en.wikipedia.org/wiki/Evzones#Uniform"
@@ -118,8 +123,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "From the upper steps of Syntagma Square, you look down to the fountain, with the Greek Parliament behind you.",
-        "cs": "Z horních schodů náměstí Syntagma se díváš dolů k fontáně a budova řeckého parlamentu stojí za tvými zády."
+        "en": "From the upper steps of Syntagma Square, you look down along the square to the round fountain.",
+        "cs": "Z horních schodů náměstí Syntagma se díváš dolů po ose náměstí ke kulaté fontáně."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Syntagma_Square"
@@ -143,8 +148,8 @@
         "cs": "Dvě dlouhé řady světlých kamenných tribun podél dráhy, která se v popředí stáčí do půlkruhu; vzadu je stadion otevřený k městu"
       },
       "question": {
-        "en": "Which Greek stadium can you see?",
-        "cs": "Který řecký stadion vidíš?"
+        "en": "Which Athens stadium can you see?",
+        "cs": "Který aténský stadion vidíš?"
       },
       "choices": [
         {
@@ -164,15 +169,15 @@
         {
           "id": "c",
           "label": {
-            "en": "Karaiskakis Stadium",
-            "cs": "Stadion Karaiskakis"
+            "en": "Apostolos Nikolaidis Stadium",
+            "cs": "Stadion Apostolos Nikolaidis"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Peace and Friendship Stadium",
-            "cs": "Stadion míru a přátelství"
+            "en": "Agia Sophia Stadium",
+            "cs": "Stadion Agia Sofia"
           }
         }
       ],
@@ -182,7 +187,9 @@
         "cs": "Uprostřed Atén se díváš od oblého konce mramorového Panathénského stadionu k jeho otevřenému vstupu."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Panathenaic_Stadium"
+        "https://en.wikipedia.org/wiki/Panathenaic_Stadium",
+        "https://en.wikipedia.org/wiki/Apostolos_Nikolaidis_Stadium",
+        "https://en.wikipedia.org/wiki/Agia_Sophia_Stadium"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:20140410_71_Athens_Panathinaikon_Stadium_(13824732953).jpg"
@@ -238,8 +245,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the Olympieion, the Acropolis rises above the city with the Parthenon at its summit.",
-        "cs": "Od Olympieionu je vidět Akropole s Parthenónem na vrcholu."
+        "en": "From the Olympieion, the Acropolis rises above the city with a temple at its summit.",
+        "cs": "Od Olympieionu je vidět Akropole s chrámem na vrcholu."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Acropolis_of_Athens"
@@ -313,8 +320,8 @@
     {
       "id": "ATH06",
       "place": {
-        "en": "On the southern slope below the Acropolis",
-        "cs": "Na jižním svahu pod Akropolí"
+        "en": "On the southern slope below the ancient citadel rock",
+        "cs": "Na jižním svahu pod skálou s chrámy"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH06.webp",
@@ -358,8 +365,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the southern slope below the Acropolis, you can see semicircular seating facing a tall stone wall with several tiers of arches.",
-        "cs": "Na jižním svahu pod Akropolí je dobře vidět půlkruh sedadel proti vysoké kamenné stěně s arkádami."
+        "en": "On the southern slope below the ancient citadel rock, you can see semicircular seating facing a tall stone wall with several tiers of arches.",
+        "cs": "Na jižním svahu pod skálou s chrámy je dobře vidět půlkruh sedadel proti vysoké kamenné stěně s arkádami."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Odeon_of_Herodes_Atticus"
@@ -373,8 +380,8 @@
     {
       "id": "ATH07",
       "place": {
-        "en": "At the top of the Acropolis",
-        "cs": "Na vrcholu Akropole"
+        "en": "At the top of the ancient citadel rock",
+        "cs": "Na vrcholu skály s chrámy"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH07.webp",
@@ -418,8 +425,8 @@
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "At the top of the Acropolis, you can see a massive rectangle ringed by columns and open to the sky.",
-        "cs": "Na vrcholu Akropole je dobře vidět masivní obdélník se sloupy po obvodu, bez střechy."
+        "en": "At the top of the ancient citadel rock, you can see a massive rectangle ringed by columns and open to the sky.",
+        "cs": "Na vrcholu skály s chrámy je dobře vidět masivní obdélník se sloupy po obvodu, bez střechy."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Parthenon"
@@ -433,8 +440,8 @@
     {
       "id": "ATH08",
       "place": {
-        "en": "Below the Acropolis on Dionysiou Areopagitou",
-        "cs": "Pod Akropolí na Dionysiou Areopagitou"
+        "en": "Below the ancient citadel rock on Dionysiou Areopagitou",
+        "cs": "Pod skálou s chrámy na Dionysiou Areopagitou"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH08.webp",
@@ -478,8 +485,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Below the Acropolis, the Acropolis Museum has its highest gallery turned towards the rock.",
-        "cs": "Pod Akropolí stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále."
+        "en": "Below the ancient citadel rock, the Acropolis Museum has its highest gallery turned towards the rock.",
+        "cs": "Pod skálou s chrámy stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Acropolis_Museum"
@@ -493,8 +500,8 @@
     {
       "id": "ATH09",
       "place": {
-        "en": "In the Roman Agora below the Acropolis",
-        "cs": "V římské agoře pod Akropolí"
+        "en": "In the Roman Agora below the ancient citadel rock",
+        "cs": "V římské agoře pod skálou s chrámy"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/ATH09.webp",
@@ -503,29 +510,29 @@
         "cs": "Osmiboká kamenná věž s reliéfními postavami vysoko pod střechou"
       },
       "question": {
-        "en": "Which tower can you see in the Roman Agora?",
-        "cs": "Kterou věž vidíš v římské agoře?"
+        "en": "Which ancient Athens monument is in front of you?",
+        "cs": "Kterou aténskou antickou památku máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Tower of the Winds",
-            "cs": "Věž větrů"
+            "en": "Aerides",
+            "cs": "Aerides"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "White Tower",
-            "cs": "Bílá věž"
+            "en": "Lysicrates Monument",
+            "cs": "Lysikratův pomník"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Nafplio Clock Tower",
-            "cs": "Hodinová věž v Nafpliu"
+            "en": "Philopappos Monument",
+            "cs": "Filopappův pomník"
           }
         },
         {
@@ -538,18 +545,20 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In the Roman Agora below the Acropolis, you can see an octagonal stone tower with relief figures high beneath the roof.",
-        "cs": "V římské agoře pod Akropolí je dobře vidět osmiboká kamenná věž s reliéfními postavami vysoko pod střechou."
+        "en": "In the Roman Agora below the ancient citadel rock stands the Aerides, the octagonal stone Tower of the Winds with relief figures high beneath the roof.",
+        "cs": "V římské agoře pod skálou s chrámy stojí Aerides, osmiboká kamenná Věž větrů s reliéfními postavami vysoko pod střechou."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Tower_of_the_Winds"
+        "https://en.wikipedia.org/wiki/Tower_of_the_Winds",
+        "https://en.wikipedia.org/wiki/Choragic_Monument_of_Lysicrates",
+        "https://en.wikipedia.org/wiki/Philopappos_Monument"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:The_Clocktower_of_Andronicus_Cyrrhestes_in_Athens_on_May_6,_2021.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Nízko posazená osmiboká kamenná věž s pásem osmi reliéfů pod střechou. Bílá věž je válcová, věž z Nafplia hodinová a Hadriánův oblouk má otevřený průchod."
+      "distinguishingFeature": "Nízko posazená osmiboká kamenná věž s pásem osmi reliéfů pod střechou; Aerides je její místní řecký název (Věž větrů), takže žádná volba neobsahuje slovo věž. Lysikratův pomník je nízký kulatý sloupový válec na hranatém soklu, Filopappův pomník dvoupatrové mramorové průčelí na kopci a Hadriánův oblouk má otevřený průchod."
     },
     {
       "id": "ATH10",
@@ -564,8 +573,8 @@
         "cs": "Jedna velká kupole na čtvercové stavbě s obloukovým ochozem nad náměstím"
       },
       "question": {
-        "en": "Which Athens square has a domed building with an arched porch above the paving and the Acropolis behind it?",
-        "cs": "Které náměstí poznáš podle kupole a obloukového ochozu nad dlažbou s Akropolí v pozadí?"
+        "en": "Which Athens square has a domed building with an arched porch above the paving and the temple-topped rock behind it?",
+        "cs": "Které aténské náměstí poznáš podle stavby s kupolí a obloukovým ochozem, za kterou se zvedá skalní vrch s chrámy?"
       },
       "choices": [
         {
@@ -610,7 +619,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Přízemní dlažba pod vrškem se střední kupolí, krytým obloukovým ochozem a Akropolí za ní. Jiná nabídnutá náměstí tuto osu nemají."
+      "distinguishingFeature": "Přízemní dlažba pod vrškem se střední kupolí, krytým obloukovým ochozem a skalním vrchem s chrámy za ní. Jiná nabídnutá náměstí tuto osu nemají."
     }
   ]
 }

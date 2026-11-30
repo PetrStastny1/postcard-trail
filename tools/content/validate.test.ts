@@ -22,7 +22,7 @@ after(() => temporaryRoots.forEach((root) => rmSync(root, { recursive: true, for
 function copyContent(): string {
   const root = mkdtempSync(path.join(tmpdir(), 'content-validate-'))
   temporaryRoots.push(root)
-  for (const relativePath of ['docs/game', routesDir, catalogPath, 'tools/content/city-coordinates.json', scenesDir]) {
+  for (const relativePath of ['docs/game', routesDir, catalogPath, 'tools/content/city-coordinates.json', 'tools/content/city-name-forms.json', scenesDir]) {
     // Copy-on-write clones where the file system supports them keep the 200 scenes cheap to copy.
     cpSync(path.join(repoRoot, relativePath), path.join(root, relativePath), { recursive: true, mode: constants.COPYFILE_FICLONE })
   }
@@ -471,6 +471,8 @@ describe('routes and stops', () => {
       'rome ROM03: en choice labels must be four distinct values',
       'rome ROM03: cs choice labels must not be empty',
       'rome ROM05: correct choice "z" is not among the choices',
+      // The empty label was the only other choice naming Rome.
+      'rome ROM03: only the correct cs choice "Forum Romanum" names the city',
     ])
   })
 
@@ -622,6 +624,28 @@ describe('answer leaks (K7)', () => {
     ])
   })
 
+  test('the correct choice of another stop of the same city in the question or scene description is found, also in an inflected form', () => {
+    const root = copyContent()
+    editStop(root, 'vienna', 'VIE05', (stop) => {
+      stop.question.cs = 'Které náměstí leží před křídlem HOFBURGU?'
+      stop.sceneAlt.en = 'A curved wing of the hofburg beyond a lawn'
+    })
+    assert.deepEqual(factProblems(root), [
+      'vienna VIE05: sceneAlt.en reveals "Hofburg", the correct choice of stop VIE04',
+      'vienna VIE05: question.cs reveals "Hofburg", the correct choice of stop VIE04',
+    ])
+  })
+
+  test('the correct choice of a stop in another city, the place and the feedback are not checked against other stops', () => {
+    const root = copyContent()
+    editStop(root, 'vienna', 'VIE05', (stop) => {
+      stop.question.en = 'Which Vienna square is as busy as the Sikló?'
+      stop.place.en = 'Beside the Hofburg'
+      stop.feedback.cs = 'Před Hofburgem je dobře vidět prohnutá fasáda.'
+    })
+    assert.deepEqual(factProblems(root), [])
+  })
+
   test('the place caption is not checked', () => {
     const root = copyContent()
     editStop(root, 'budapest', 'B02', (stop) => {
@@ -672,6 +696,78 @@ describe('answer leaks (K7)', () => {
     mkdirSync(path.join(root, 'src/i18n'), { recursive: true })
     writeFileSync(path.join(root, 'src/i18n/en.json'), '{')
     assert.match(validateContent(root).join('\n'), /^src\/i18n\/en\.json: invalid JSON \(.+\)$/)
+  })
+})
+
+describe('city name only in the correct choice', () => {
+  test('a correct choice that alone names the city is reported per language, whatever the case, diacritics or word form', () => {
+    const root = copyContent()
+    editStop(root, 'amsterdam', 'AMS01', (stop) => {
+      const correct = stop.choices.find((choice) => choice.id === stop.correctChoiceId)
+      if (correct) correct.label = { en: 'Amsterdam Centraal', cs: 'Amsterdam Centraal' }
+    })
+    editStop(root, 'vienna', 'VIE10', (stop) => {
+      stop.choices[3].label = { en: 'Leopold Museum', cs: 'Muzeum Leopold' }
+      stop.choices[0].label.cs = 'VÍDEŇSKÉ MUZEUM'
+    })
+    assert.deepEqual(
+      factProblems(root).filter((problem) => problem.includes('names the city')),
+      [
+        'amsterdam AMS01: only the correct en choice "Amsterdam Centraal" names the city',
+        'amsterdam AMS01: only the correct cs choice "Amsterdam Centraal" names the city',
+        'vienna VIE10: only the correct en choice "Wien Museum" names the city',
+        'vienna VIE10: only the correct cs choice "VÍDEŇSKÉ MUZEUM" names the city',
+      ],
+    )
+  })
+
+  test('a local name with a letter such as ø that folding keeps is found too', () => {
+    const root = copyContent()
+    editStop(root, 'copenhagen', 'CPH01', (stop) => {
+      for (const choice of stop.choices) {
+        if (choice.id === stop.correctChoiceId) choice.label.en = 'Københavns Rådhus'
+        else if (choice.label.en === 'Copenhagen Opera House') choice.label = { en: 'Amalienborg', cs: 'Amalienborg' }
+      }
+    })
+    assert.deepEqual(
+      factProblems(root).filter((problem) => problem.includes('names the city')),
+      [
+        'copenhagen CPH01: only the correct en choice "Københavns Rådhus" names the city',
+        'copenhagen CPH01: only the correct cs choice "Kodaňská radnice" names the city',
+      ],
+    )
+  })
+
+  test('a wrong choice with any form of the city name keeps the correct choice from standing out', () => {
+    const root = copyContent()
+    editStop(root, 'vienna', 'VIE10', (stop) => {
+      stop.choices[3].label = { en: 'Leopold Museum', cs: 'Muzeum Leopold' }
+      stop.choices[1].label = { en: 'Vienna MAK', cs: 'MAK ve Vídni' }
+    })
+    assert.deepEqual(factProblems(root), [])
+  })
+
+  test('a form inside a word is not a city name, only a word beginning is', () => {
+    const root = copyContent()
+    editStop(root, 'oslo', 'OSL07', (stop) => {
+      stop.choices[3].label = { en: 'National Theatre', cs: 'Národní divadlo' }
+      stop.choices[0].label = { en: 'City Hall of Tosloville', cs: 'Radnice Tosloville' }
+    })
+    assert.deepEqual(factProblems(root), [])
+  })
+
+  test('a missing or malformed row and a row of a city outside the catalog are reported', () => {
+    const root = copyContent()
+    const forms = readJson<Record<string, unknown>>(root, 'tools/content/city-name-forms.json')
+    delete forms.oslo
+    forms.vienna = ['Wien']
+    forms.atlantis = ['atlant']
+    writeJson(root, 'tools/content/city-name-forms.json', forms)
+    assert.deepEqual(validateContent(root), [
+      'tools/content/city-name-forms.json: vienna needs a non-empty list of lowercase folded forms (as fold returns them)',
+      'tools/content/city-name-forms.json: atlantis is not a catalog city',
+      'tools/content/city-name-forms.json: missing row for city oslo',
+    ])
   })
 })
 

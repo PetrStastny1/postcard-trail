@@ -133,8 +133,8 @@
     {
       "id": "STO03",
       "place": {
-        "en": "From the opposite quay",
-        "cs": "Z protějšího nábřeží"
+        "en": "From a quay across the water",
+        "cs": "Z nábřeží na druhé straně vody"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/STO03.webp",
@@ -238,8 +238,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At the end of Norrbro, the Royal Palace rises by the entrance to Gamla stan.",
-        "cs": "Na konci mostu Norrbro se u vstupu do Gamla stan zvedá Královský palác."
+        "en": "At the end of Norrbro, the Royal Palace rises above the water.",
+        "cs": "Na konci mostu Norrbro se nad vodou zvedá Královský palác."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Stockholm_Palace"
@@ -298,8 +298,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At Skeppsbron, boats moor along the long straight quay, lined by a row of old merchant houses in Gamla stan.",
-        "cs": "Na Skeppsbron kotví lodě u dlouhého rovného mola a nábřeží lemuje řada starých kupeckých domů Gamla stan."
+        "en": "At Skeppsbron, boats moor along the long straight quay, lined by a row of old merchant houses in the old town.",
+        "cs": "Na Skeppsbron kotví lodě u dlouhého rovného mola a nábřeží lemuje řada starých kupeckých domů ve Starém Městě."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Skeppsbron"
@@ -313,8 +313,8 @@
     {
       "id": "STO06",
       "place": {
-        "en": "By the painted gables in Gamla stan",
-        "cs": "U trojice malovaných štítů v Gamla stan"
+        "en": "By the painted gables in the old town",
+        "cs": "U trojice malovaných štítů ve Starém Městě"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/STO06.webp",
@@ -358,8 +358,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "By the painted gables in Gamla stan, you can see narrow red and yellow gables behind a low well on the old square.",
-        "cs": "U trojice malovaných štítů v Gamla stan je dobře vidět červené a žluté úzké štíty za nízkou studnou uprostřed historického náměstí."
+        "en": "By the painted gables in the old town, you can see narrow red and yellow gables behind a low well on the old square.",
+        "cs": "U trojice malovaných štítů ve Starém Městě je dobře vidět červené a žluté úzké štíty za nízkou studnou uprostřed historického náměstí."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Stortorget"
@@ -493,8 +493,8 @@
     {
       "id": "STO09",
       "place": {
-        "en": "On the way back past Birger Jarls torg",
-        "cs": "Při návratu kolem náměstí Birger Jarls torg"
+        "en": "On Birger Jarls torg",
+        "cs": "Na náměstí Birger Jarls torg"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/STO09.webp",
@@ -503,8 +503,8 @@
         "cs": "Od kavárenského stolku pohled přes náměstí na cihlový kostel: uprostřed kaple pod tmavou kupolí se zlatými ozdobami, vpravo vysoká věž, jejíž prolamovanou kovovou špicí prosvítá obloha"
       },
       "question": {
-        "en": "Which Stockholm church has an openwork metal spire and stands on a small island beside Gamla stan?",
-        "cs": "Který stockholmský kostel má prolamovanou kovovou špici a stojí na samostatném ostrůvku u Gamla stan?"
+        "en": "Which Stockholm church has an openwork metal spire?",
+        "cs": "Který stockholmský kostel má prolamovanou kovovou špici?"
       },
       "choices": [
         {
@@ -538,8 +538,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the way back past Birger Jarls torg, you can see an openwork metal spire with sky visible through its lattice.",
-        "cs": "Při návratu kolem náměstí Birger Jarls torg je dobře vidět kovová prolamovaná špice, skrze jejíž mříž je vidět obloha."
+        "en": "On Birger Jarls torg, you can see an openwork metal spire with sky visible through its lattice.",
+        "cs": "Na náměstí Birger Jarls torg je dobře vidět kovová prolamovaná špice, skrze jejíž mříž je vidět obloha."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Riddarholmen_Church"
@@ -549,7 +549,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; samostatný ostrůvek uvádí otázka. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou."
+      "distinguishingFeature": "Cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou."
     },
     {
       "id": "STO10",

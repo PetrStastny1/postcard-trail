@@ -2,7 +2,7 @@
 
 **Trasa** — Heysel → metrem do centra → Grand-Place → Bourse → pasáž sv. Huberta → Sablon → Mont des Arts → Place Royale.
 **Pohlednice** — scéna BRU03.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## BRU01 · Lehká
 
@@ -17,13 +17,13 @@
 
 ## BRU02 · Lehká
 
-- **Místo CS / EN** — Pod věží na Grand-Place / Under the tower on the Grand-Place.
+- **Místo CS / EN** — Pod radniční věží / Under the town hall tower.
 - **Scéna** — Z kavárenské terasy pod markýzou: vysoká štíhlá gotická věž mezi dvěma bohatě zdobenými křídly rozdílné délky, v popředí kavárenský stolek. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoká štíhlá věž stojí mezi dvěma bohatě členěnými křídly rozdílné délky / A tall slender tower separates two ornate wings of unequal length.
 - **CS** — Která známá bruselská budova má na rozdíl od sousedních cechovních domů vysokou štíhlou věž posunutou mezi křídly? **Bruselská radnice** · Královský palác · Bruselská burza · Královský dům.
 - **EN** — Which prominent Brussels building has a tall slender tower set slightly off-centre between its wings? **Brussels Town Hall** · Royal Palace · Brussels Stock Exchange · King’s House.
-- **Po odpovědi CS** — Pod věží na Grand-Place je dobře vidět dvě křídla radnice rozdílné délky s věží mezi nimi.
-- **After answering EN** — Under the tower on the Grand-Place, you can see two town hall wings of unequal length with a tower between them.
+- **Po odpovědi CS** — Na hlavním náměstí je dobře vidět dvě křídla radnice rozdílné délky s věží mezi nimi.
+- **After answering EN** — On the main square, you can see two town hall wings of unequal length with a tower between them.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Brussels_Town_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Brussels,_townhall_oeg2043-00090_foto3_2015-06-07_08.38.jpg>)
 
 ## BRU03 · Lehká
@@ -97,8 +97,8 @@
 - **Místo CS / EN** — Před nárožím Old England / Outside the Old England corner building.
 - **Scéna** — Tmavá kovová prosklená konstrukce s jemnými křivkami nad svažitou ulicí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Tmavá kovová prosklená konstrukce s jemnými křivkami nad svažitou ulicí / A dark glazed iron corner with delicate curves above a steep street.
-- **CS** — Které bruselské muzeum sídlí v tmavém proskleném nároží svírajícím svah pod Place Royale? **Muzeum hudebních nástrojů** · Muzeum Magritta · Belgické centrum komiksu · Muzeum města Bruselu.
-- **EN** — Which Brussels museum occupies this dark glazed corner on the slope below Place Royale? **Musical Instruments Museum** · Magritte Museum · Belgian Comic Strip Center · Brussels City Museum.
+- **CS** — Které bruselské muzeum sídlí v tmavém proskleném nároží na svahu ulice Montagne de la Cour? **Muzeum hudebních nástrojů** · Muzeum Magritta · Belgické centrum komiksu · Muzeum města Bruselu.
+- **EN** — Which Brussels museum occupies this dark glazed corner on the slope of Rue Montagne de la Cour? **Musical Instruments Museum** · Magritte Museum · Belgian Comic Strip Center · Brussels City Museum.
 - **Po odpovědi CS** — Před nárožím Old England je dobře vidět tmavá kovová prosklená konstrukce s jemnými křivkami nad svažitou ulicí.
 - **After answering EN** — Outside the Old England corner building, you can see a dark glazed iron corner with delicate curves above a steep street.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Musical_Instrument_Museum,_Brussels>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Old_England_facade,_Brussels_(DSCF7544).jpg>)

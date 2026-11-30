@@ -2,7 +2,7 @@
 
 **Trasa** — Prašná brána → Staroměstské náměstí → Karlův most → Kampa → Valdštejnská zahrada → Hrad.
 **Pohlednice** — scéna P04.
-**Ověřeno** — 26. 11. 2026. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací a ze Scény P01, P08 a P09 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací a ze Scény P01, P08 a P09 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## P01 · Lehká
 
@@ -44,8 +44,8 @@
 - **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem / A river with an arched stone bridge below a castle hill.
 - **CS** — Která řeka protéká Prahou? Labe · **Vltava** · Morava · Ohře.
 - **EN** — Which river flows through Prague? Elbe · **Vltava** · Morava · Ohře.
-- **Po odpovědi CS** — Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene Karlův most.
-- **After answering EN** — On the Old Town bank, you are above the Vltava, with Charles Bridge spanning the river.
+- **Po odpovědi CS** — Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami.
+- **After answering EN** — On the Old Town bank, you are above the Vltava, with a stone bridge lined with statues spanning the river.
 - **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Charles_Bridge_Hradcany.jpg>)
 
 ## P05 · Těžká
@@ -61,13 +61,13 @@
 
 ## P06 · Těžká
 
-- **Místo CS / EN** — V ulici pod věžemi na západním konci mostu / In the street below the towers at the west end of the bridge.
+- **Místo CS / EN** — V Mostecké ulici pod mosteckými věžemi / In Mostecká Street below the bridge towers.
 - **Scéna** — Pohled dlážděnou ulicí mezi barevnými domy k bráně mezi dvěma různě vysokými věžemi: vyšší gotická se špičatou břidlicovou střechou a nárožními věžičkami vpravo, nižší se zelenou stanovou střechou vlevo, spojené obloukem s cimbuřím a erby; průjezdem jsou vidět sochy na mostě. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Dvě různě vysoké věže spojené obloukem brány na konci dlážděné ulice, vyšší se špičatou střechou vpravo, průjezdem jsou vidět sochy / Two unequal towers joined by a gateway arch at the end of a cobbled street, the tall pointed-roof tower on the right, with statues visible through the arch.
-- **CS** — Které věže vidíš na konci mostu před sebou? Staroměstská mostecká věž · Prašná brána · Vyšehradská Táborská brána · **Malostranské mostecké věže**.
-- **EN** — Which towers stand at the end of the bridge ahead? Old Town Bridge Tower · Powder Gate · Tábor Gate at Vyšehrad · **Lesser Town Bridge Towers**.
-- **Po odpovědi CS** — Na západním konci Karlova mostu vidíš dvě Malostranské mostecké věže spojené průchodem.
-- **After answering EN** — At the west end of Charles Bridge, you can see the two Lesser Town Bridge Towers joined by the gateway.
+- **CS** — Kterou pražskou stavbu s průjezdem máš před sebou? Staroměstská mostecká věž · Prašná brána · Vyšehradská Táborská brána · **Malostranské mostecké věže**.
+- **EN** — Which Prague structure with a gateway is in front of you? Old Town Bridge Tower · Powder Gate · Tábor Gate at Vyšehrad · **Lesser Town Bridge Towers**.
+- **Po odpovědi CS** — Na konci Mostecké ulice jsou dvě Malostranské mostecké věže spojené průchodem.
+- **After answering EN** — At the end of Mostecká Street, the two Lesser Town Bridge Towers are joined by a gateway.
 - **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:CZE_Prague,_Mostecka_002.jpg>)
 
 ## P07 · Těžká
@@ -77,8 +77,8 @@
 - **Popis scény CS / EN** — Velké vodní kolo v úzkém korytě mezi domy / A large waterwheel in a narrow channel between houses.
 - **CS** — Které pražské rameno poznáš podle úzkého koryta a mlýnského kola? **Čertovka** · Libenské rameno · Holešovický přístavní kanál · Modřanský plavební kanál.
 - **EN** — Which Prague side channel can you recognise by its narrow bed and mill wheel? **Čertovka** · Libeň side channel · Holešovice harbour channel · Modřany navigation channel.
-- **Po odpovědi CS** — U Kampy vidíš mlýnské kolo na Čertovce, bočním rameni Vltavy.
-- **After answering EN** — By Kampa, you can see the mill wheel in the Čertovka, a side channel of the Vltava.
+- **Po odpovědi CS** — U Kampy vidíš mlýnské kolo na Čertovce, bočním rameni řeky.
+- **After answering EN** — By Kampa, you can see the mill wheel in the Čertovka, a side channel of the river.
 - **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/kampa/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/%C4%8Certovka>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:%C4%8Certovka_-_Velkop%C5%99evorsk%C3%BD_ml%C3%BDn.jpg>)
 
 ## P08 · Těžká

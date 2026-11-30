@@ -83,8 +83,8 @@
         "cs": "Dlážděná nákupní ulice plná chodců mezi cihlovými domy, vpravo stánek s květinami a vlevo hudebník s kytarou"
       },
       "question": {
-        "en": "Which Dublin street runs between Trinity College and the gate to St Stephen’s Green?",
-        "cs": "Která dublinská ulice vede mezi Trinity College a bránou do St Stephen’s Green?"
+        "en": "Which Dublin street is this, with a busker and a flower stall?",
+        "cs": "Kterou dublinskou ulici s pouličním muzikantem a stánkem s květinami vidíš?"
       },
       "choices": [
         {
@@ -471,8 +471,8 @@
         {
           "id": "d",
           "label": {
-            "en": "Dublin City Hall",
-            "cs": "Dublinská radnice"
+            "en": "City Hall",
+            "cs": "City Hall"
           }
         }
       ],

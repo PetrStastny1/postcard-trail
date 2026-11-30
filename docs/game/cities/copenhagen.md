@@ -2,22 +2,22 @@
 
 **Trasa** — Rådhuspladsen → Tivoli → Strøget a Rundetaarn → Slotsholmen → Nyhavn → Amalienborg → Kastellet → Churchillparken.
 **Pohlednice** — scéna CPH06.
-**Ověřeno** — 26. 11. 2026. Záběry CPH08 a CPH09 upraveny podle finálních ilustrací 29. 11. 2026, týž den ze Scény a Popisu scény CPH03 a ze Scény CPH04 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby CPH01 ověřeny týž den. Záběry CPH08 a CPH09 upraveny podle finálních ilustrací 29. 11. 2026, týž den ze Scény a Popisu scény CPH03 a ze Scény CPH04 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## CPH01 · Lehká
 
 - **Místo CS / EN** — Na Radničním náměstí / On City Hall Square.
 - **Scéna** — Červené cihlové průčelí s vysokou hodinovou věží. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Červené cihlové průčelí s vysokou hodinovou věží / A red-brick façade with a tall clock tower.
-- **CS** — Která známá kodaňská stavba má vysokou hodinovou věž nad červeným cihlovým průčelím? **Kodaňská radnice** · Christiansborg · Amalienborg · Zámek Rosenborg.
-- **EN** — Which Copenhagen landmark has a tall clock tower above this red-brick front? **Copenhagen City Hall** · Christiansborg · Amalienborg · Rosenborg Castle.
+- **CS** — Která známá kodaňská stavba má vysokou hodinovou věž nad červeným cihlovým průčelím? **Kodaňská radnice** · Christiansborg · Kodaňská opera · Zámek Rosenborg.
+- **EN** — Which Copenhagen landmark has a tall clock tower above this red-brick front? **Copenhagen City Hall** · Christiansborg · Copenhagen Opera House · Rosenborg Castle.
 - **Po odpovědi CS** — Na Radničním náměstí je dobře vidět červené cihlové průčelí s vysokou hodinovou věží.
 - **After answering EN** — On City Hall Square, you can see a red-brick façade with a tall clock tower.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Copenhagen_City_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Copenhagen_City_Hall.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Copenhagen_City_Hall>), [Kodaňská opera](<https://en.wikipedia.org/wiki/Copenhagen_Opera_House>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Copenhagen_City_Hall.jpg>)
 
 ## CPH02 · Lehká
 
-- **Místo CS / EN** — Na Vesterbrogade u radničního náměstí / On Vesterbrogade near City Hall Square.
+- **Místo CS / EN** — Na Vesterbrogade / On Vesterbrogade.
 - **Scéna** — Historický vstup se dvěma věžičkami, malými lucernami a obloukovitou železnou bránou na Vesterbrogade. Titul atrakce mimo záběr.
 - **Popis scény CS / EN** — Dvě nízké věžičky s lucernami a kovaný oblouk u městské ulice / Twin small towers with lanterns and an ornate iron arch near a city street.
 - **CS** — Do kterého kodaňského parku vede tato ozdobná vstupní brána na Vesterbrogade? **Tivoli** · Bakken · Frederiksberg Have · Kongens Have.

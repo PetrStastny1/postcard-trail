@@ -19,8 +19,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/AMS01.webp",
       "sceneAlt": {
-        "en": "A long brick façade with two towers and tram tracks in the foreground",
-        "cs": "Dlouhé cihlové průčelí se dvěma věžemi a tramvajové koleje v popředí"
+        "en": "A long brick façade with two towers bearing dials and tram tracks in the foreground",
+        "cs": "Dlouhé cihlové průčelí se dvěma věžemi s ciferníky a tramvajové koleje v popředí"
       },
       "question": {
         "en": "Which Amsterdam landmark do you see in the background?",
@@ -30,8 +30,8 @@
         {
           "id": "a",
           "label": {
-            "en": "Amsterdam Centraal",
-            "cs": "Amsterdam Centraal"
+            "en": "Centraal Station",
+            "cs": "Centraal Station"
           }
         },
         {
@@ -62,7 +62,8 @@
         "cs": "Na nábřeží stojíš před nádražím Amsterdam Centraal, které z města poznáš podle dvojice věží."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station"
+        "https://en.wikipedia.org/wiki/Amsterdam_Centraal_station",
+        "https://www.lonelyplanet.com/points-of-interest/centraal-station/388029"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Amsterdam_Centraal_2016-09-13.jpg"
@@ -193,8 +194,8 @@
     {
       "id": "AMS04",
       "place": {
-        "en": "Heading from the centre towards the west canals",
-        "cs": "Při přechodu ze středu města k západním kanálům"
+        "en": "Above the canal ring west of the centre",
+        "cs": "Nad kanály západně od centra"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/AMS04.webp",

@@ -2,7 +2,7 @@
 
 **Trasa** — Královský palác → Almudena → Plaza Mayor → Sol → Gran Vía → Paseo del Prado → Retiro.
 **Pohlednice** — scéna MAD09.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: MAD10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## MAD01 · Lehká
 
@@ -22,8 +22,8 @@
 - **Popis scény CS / EN** — Světlé průčelí se sloupy a trojúhelníkovým štítem mezi dvěma hranatými věžemi / A pale columned façade with a triangular pediment framed by two square towers.
 - **CS** — Kterou madridskou stavbu poznáváš? **Katedrála Almudena** · Bazilika sv. Františka Velikého · Palacio de Cibeles · Klášter El Escorial.
 - **EN** — Which Madrid landmark can you recognise? **Almudena Cathedral** · San Francisco el Grande · Palacio de Cibeles · El Escorial.
-- **Po odpovědi CS** — Katedrála Almudena stojí průčelím přímo proti královskému paláci.
-- **After answering EN** — Almudena Cathedral faces the Royal Palace across the square.
+- **Po odpovědi CS** — Katedrála Almudena stojí průčelím proti paláci přes Plaza de la Armería.
+- **After answering EN** — Almudena Cathedral faces the palace across Plaza de la Armería.
 - **Stabilní** · [Zdroj](<https://www.esmadrid.com/en/tourist-information/catedral-de-la-almudena>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Almudena_2022_-_overview.jpg>).
 
 ## MAD03 · Lehká
@@ -107,12 +107,12 @@
 
 ## MAD10 · Expert
 
-- **Místo CS / EN** — U menšího jezírka v Retiru / By the smaller pond in El Retiro.
+- **Místo CS / EN** — U malého parkového jezírka / By a small park pond.
 - **Scéna** — Skleněné stěny a železná konstrukce se třemi rameny u jezírka. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Skleněné stěny a železná konstrukce se třemi rameny u jezírka / Glass walls and a three-armed iron framework beside a pond.
-- **CS** — Která stavba stojí u malého jezírka v Retiru jako prosklený pavilon s vysokými štíty? **Křišťálový palác** · Palacio de Velázquez · Královská observatoř · Palacio de Cibeles.
-- **EN** — Which building by the little pond in El Retiro is a glazed pavilion with tall gables? **Crystal Palace** · Palacio de Velázquez · Royal Observatory · Palacio de Cibeles.
-- **Po odpovědi CS** — U menšího jezírka v Retiru je dobře vidět skleněné stěny a železná konstrukce se třemi rameny u jezírka.
-- **After answering EN** — By the smaller pond in El Retiro, you can see glass walls and a three-armed iron framework beside a pond.
+- **CS** — Která stavba s vysokými štíty stojí u malého jezírka ve velkém madridském parku? **Křišťálový palác** · Palacio de Velázquez · Královská observatoř · Palacio de Cibeles.
+- **EN** — Which building with tall gables stands by a small pond in a large Madrid park? **Crystal Palace** · Palacio de Velázquez · Royal Observatory · Palacio de Cibeles.
+- **Po odpovědi CS** — U malého parkového jezírka jsou dobře vidět skleněné stěny a železná konstrukce se třemi rameny.
+- **After answering EN** — By a small park pond, you can see glass walls and a three-armed iron framework.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Palacio_de_Cristal_del_Retiro>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Palacio_de_Cristal,_Retiro,_Madrid.jpg>)
 - **Rozlišovací znak** — Křišťálový palác je skleněný pavilon s železným rámem a vysokými štíty u jezírka. Palác Velázquez má masivní zdi, hvězdárna a Cibeles jiné siluety.

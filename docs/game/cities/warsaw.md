@@ -2,7 +2,7 @@
 
 **Trasa** — Plac Defilad → Saská zahrada → Krakowskie Przedmieście → Staré Město → Barbakan.
 **Pohlednice** — scéna WAW08.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## WAW01 · Lehká
 
@@ -28,13 +28,13 @@
 
 ## WAW03 · Lehká
 
-- **Místo CS / EN** — Na konci Saské zahrady u otevřeného náměstí / At the end of the Saxon Garden by the open plaza.
+- **Místo CS / EN** — Na konci městské zahrady u otevřeného náměstí / At the end of a city garden by the open plaza.
 - **Scéna** — Osamocený zbytek kamenné arkády se stráží a plamenem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Osamocený zbytek kamenné arkády se stráží a plamenem / A remnant of a stone arcade with guards and a flame.
 - **CS** — Který varšavský památník poznáš podle stráže a věčného ohně pod zbytkem arkád? **Hrob neznámého vojína** · Památník Varšavského povstání · Památník hrdinů ghetta · Sloup Zikmunda III..
 - **EN** — Which Warsaw memorial has an honour guard and eternal flame under the remains of an arcade? **Tomb of the Unknown Soldier** · Warsaw Uprising Monument · Monument to the Ghetto Heroes · Sigismund’s Column.
-- **Po odpovědi CS** — Na konci Saské zahrady u otevřeného náměstí je dobře vidět osamocený zbytek kamenné arkády se stráží a plamenem.
-- **After answering EN** — At the end of the Saxon Garden by the open plaza, you can see a remnant of a stone arcade with guards and a flame.
+- **Po odpovědi CS** — Na konci městské zahrady u otevřeného náměstí je dobře vidět osamocený zbytek kamenné arkády se stráží a plamenem.
+- **After answering EN** — At the end of a city garden by the open plaza, you can see a remnant of a stone arcade with guards and a flame.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Warsaw)>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Grob_Nieznanego_Zołnierza_w_Warszawie_2010_(2).JPG>)
 
 ## WAW04 · Lehká
@@ -50,7 +50,7 @@
 
 ## WAW05 · Těžká
 
-- **Místo CS / EN** — Na úpatí schodů k vyhlídce / At the foot of the steps to the lookout.
+- **Místo CS / EN** — Pod schody k vyhlídce na zvonici / Below the steps up to the bell tower lookout.
 - **Scéna** — Doložený průhled posledním úsekem Krakowskie Przedmieście vedle zvonice a směrem k hraně Hradního náměstí, uliční názvy mimo záběr.
 - **Popis scény CS / EN** — Samostatná hranatá zvonice na hraně staré ulice, která se otevírá do širšího prostranství / A freestanding square bell tower next to an old street opening onto a broad square.
 - **CS** — Která varšavská ulice ústí k Hradnímu náměstí přímo vedle samostatné zvonice svaté Anny? **Krakowskie Przedmieście** · Nowy Świat · Marszałkowska · Świętokrzyska.
@@ -72,13 +72,13 @@
 
 ## WAW07 · Těžká
 
-- **Místo CS / EN** — Pod vysokým sloupem na náměstí / Below the tall column in the square.
+- **Místo CS / EN** — Pod vysokým sloupem na Hradním náměstí / Below the tall column on Castle Square.
 - **Scéna** — Vysoký hladký sloup pod bronzovou postavou s křížem a mečem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoký hladký sloup pod bronzovou postavou s křížem a mečem / A smooth tall column beneath a bronze figure with a cross and sword.
 - **CS** — Který samostatný varšavský pomník tvoří bronzová postava s mečem a křížem na vysokém sloupu? **Sloup Zikmunda III.** · Pomník Mikuláše Koperníka · Pomník knížete Poniatowského · Pomník Varšavského povstání.
 - **EN** — Which Warsaw monument is a bronze figure with a sword and a cross on a tall column? **Sigismund’s Column** · Nicolaus Copernicus Monument · Prince Poniatowski Monument · Warsaw Uprising Monument.
-- **Po odpovědi CS** — Pod vysokým sloupem na náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem.
-- **After answering EN** — Below the tall column in the square, you can see a smooth tall column beneath a bronze figure with a cross and sword.
+- **Po odpovědi CS** — Pod vysokým sloupem na Hradním náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem.
+- **After answering EN** — Below the tall column on Castle Square, you can see a smooth tall column beneath a bronze figure with a cross and sword.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Sigismund%27s_Column>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kolumna_Zygmunta_III_Wazy,Warszawa.jpg>)
 
 ## WAW08 · Těžká

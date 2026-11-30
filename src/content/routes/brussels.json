@@ -73,8 +73,8 @@
     {
       "id": "BRU02",
       "place": {
-        "en": "Under the tower on the Grand-Place",
-        "cs": "Pod věží na Grand-Place"
+        "en": "Under the town hall tower",
+        "cs": "Pod radniční věží"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/BRU02.webp",
@@ -118,8 +118,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Under the tower on the Grand-Place, you can see two town hall wings of unequal length with a tower between them.",
-        "cs": "Pod věží na Grand-Place je dobře vidět dvě křídla radnice rozdílné délky s věží mezi nimi."
+        "en": "On the main square, you can see two town hall wings of unequal length with a tower between them.",
+        "cs": "Na hlavním náměstí je dobře vidět dvě křídla radnice rozdílné délky s věží mezi nimi."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Brussels_Town_Hall"
@@ -503,8 +503,8 @@
         "cs": "Tmavá kovová prosklená konstrukce s jemnými křivkami nad svažitou ulicí"
       },
       "question": {
-        "en": "Which Brussels museum occupies this dark glazed corner on the slope below Place Royale?",
-        "cs": "Které bruselské muzeum sídlí v tmavém proskleném nároží svírajícím svah pod Place Royale?"
+        "en": "Which Brussels museum occupies this dark glazed corner on the slope of Rue Montagne de la Cour?",
+        "cs": "Které bruselské muzeum sídlí v tmavém proskleném nároží na svahu ulice Montagne de la Cour?"
       },
       "choices": [
         {

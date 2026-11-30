@@ -92,17 +92,22 @@ describe('real city files', () => {
       },
       question: { en: 'Which tower is in front of you?', cs: 'Kterou věž máš před sebou?' },
       choices: [
-        { id: 'a', label: { en: 'Leaning Tower of Pisa', cs: 'Pisa' } },
+        { id: 'a', label: { en: 'Tour Montparnasse', cs: 'Tour Montparnasse' } },
         { id: 'b', label: { en: 'Eiffel Tower', cs: 'Eiffelova věž' } },
-        { id: 'c', label: { en: 'CN Tower', cs: 'CN Tower' } },
-        { id: 'd', label: { en: 'Petřín Lookout Tower', cs: 'Petřínská rozhledna' } },
+        { id: 'c', label: { en: 'Tour Saint-Jacques', cs: 'Tour Saint-Jacques' } },
+        { id: 'd', label: { en: 'Tour Jean-sans-Peur', cs: 'Tour Jean-sans-Peur' } },
       ],
       correctChoiceId: 'b',
       feedback: {
         en: 'From the Champ de Mars, you can see the four lattice legs of the Eiffel Tower.',
         cs: 'Z Martova pole se díváš na čtyři příhradové nohy Eiffelovy věže.',
       },
-      sourceUrls: ['https://en.wikipedia.org/wiki/Eiffel_Tower'],
+      sourceUrls: [
+        'https://en.wikipedia.org/wiki/Eiffel_Tower',
+        'https://en.wikipedia.org/wiki/Tour_Montparnasse',
+        'https://en.wikipedia.org/wiki/Tour_Saint-Jacques',
+        'https://en.wikipedia.org/wiki/Tour_Jean-sans-Peur',
+      ],
       photoReferenceUrls: ['https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg'],
       verifiedOn: '2026-11-26',
       stability: 'stable',
@@ -302,7 +307,7 @@ describe('content:import on a broken source', () => {
   const brokenSources: { name: string; file?: string; edit: (source: string) => string; message: RegExp }[] = [
     {
       name: 'CS and EN bold different positions',
-      edit: (source) => source.replace('Pisa · **Eiffelova věž**', '**Pisa** · Eiffelova věž'),
+      edit: (source) => source.replace('Tour Montparnasse · **Eiffelova věž**', '**Tour Montparnasse** · Eiffelova věž'),
       message: /paris\.md PAR01: CS marks choice 1 and EN marks choice 2 as correct/,
     },
     {
@@ -312,17 +317,17 @@ describe('content:import on a broken source', () => {
     },
     {
       name: 'two bold choices',
-      edit: (source) => source.replace('· CN Tower · Petřínská', '· **CN Tower** · Petřínská'),
+      edit: (source) => source.replace('· Tour Saint-Jacques · Tour Jean-sans-Peur.', '· **Tour Saint-Jacques** · Tour Jean-sans-Peur.'),
       message: /paris\.md PAR01: CS: found 2 bold choices, expected exactly 1/,
     },
     {
       name: 'three choices',
-      edit: (source) => source.replace(' · Petřín Lookout Tower.', '.'),
+      edit: (source) => source.replace('**Eiffel Tower** · Tour Saint-Jacques · Tour Jean-sans-Peur.', '**Eiffel Tower** · Tour Saint-Jacques.'),
       message: /paris\.md PAR01: EN: found 3 choices, expected 4/,
     },
     {
       name: 'five choices',
-      edit: (source) => source.replace('Petřín Lookout Tower.', 'Petřín Lookout Tower · Big Ben.'),
+      edit: (source) => source.replace('**Eiffel Tower** · Tour Saint-Jacques · Tour Jean-sans-Peur.', '**Eiffel Tower** · Tour Saint-Jacques · Tour Jean-sans-Peur · Big Ben.'),
       message: /paris\.md PAR01: EN: found 5 choices, expected 4/,
     },
     {
@@ -482,7 +487,12 @@ test('a link without angle brackets is imported as a source', () => {
     source.replace('(<https://en.wikipedia.org/wiki/Eiffel_Tower>)', '(https://en.wikipedia.org/wiki/Eiffel_Tower)'),
   )
   const paris = readContent(root).routes[0]
-  assert.deepEqual(paris.stops[0].sourceUrls, ['https://en.wikipedia.org/wiki/Eiffel_Tower'])
+  assert.deepEqual(paris.stops[0].sourceUrls, [
+    'https://en.wikipedia.org/wiki/Eiffel_Tower',
+    'https://en.wikipedia.org/wiki/Tour_Montparnasse',
+    'https://en.wikipedia.org/wiki/Tour_Saint-Jacques',
+    'https://en.wikipedia.org/wiki/Tour_Jean-sans-Peur',
+  ])
   assert.deepEqual(paris.stops[0].photoReferenceUrls, [
     'https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg',
   ])

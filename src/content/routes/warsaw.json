@@ -133,8 +133,8 @@
     {
       "id": "WAW03",
       "place": {
-        "en": "At the end of the Saxon Garden by the open plaza",
-        "cs": "Na konci Saské zahrady u otevřeného náměstí"
+        "en": "At the end of a city garden by the open plaza",
+        "cs": "Na konci městské zahrady u otevřeného náměstí"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/WAW03.webp",
@@ -178,8 +178,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At the end of the Saxon Garden by the open plaza, you can see a remnant of a stone arcade with guards and a flame.",
-        "cs": "Na konci Saské zahrady u otevřeného náměstí je dobře vidět osamocený zbytek kamenné arkády se stráží a plamenem."
+        "en": "At the end of a city garden by the open plaza, you can see a remnant of a stone arcade with guards and a flame.",
+        "cs": "Na konci městské zahrady u otevřeného náměstí je dobře vidět osamocený zbytek kamenné arkády se stráží a plamenem."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Warsaw)"
@@ -253,8 +253,8 @@
     {
       "id": "WAW05",
       "place": {
-        "en": "At the foot of the steps to the lookout",
-        "cs": "Na úpatí schodů k vyhlídce"
+        "en": "Below the steps up to the bell tower lookout",
+        "cs": "Pod schody k vyhlídce na zvonici"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/WAW05.webp",
@@ -373,8 +373,8 @@
     {
       "id": "WAW07",
       "place": {
-        "en": "Below the tall column in the square",
-        "cs": "Pod vysokým sloupem na náměstí"
+        "en": "Below the tall column on Castle Square",
+        "cs": "Pod vysokým sloupem na Hradním náměstí"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/WAW07.webp",
@@ -418,8 +418,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Below the tall column in the square, you can see a smooth tall column beneath a bronze figure with a cross and sword.",
-        "cs": "Pod vysokým sloupem na náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem."
+        "en": "Below the tall column on Castle Square, you can see a smooth tall column beneath a bronze figure with a cross and sword.",
+        "cs": "Pod vysokým sloupem na Hradním náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Sigismund%27s_Column"

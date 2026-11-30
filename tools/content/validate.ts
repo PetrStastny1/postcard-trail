@@ -12,6 +12,7 @@ const routesDir = 'src/content/routes'
 const catalogPath = 'src/content/catalog.json'
 const i18nDir = 'src/i18n'
 const coordinatesPath = 'tools/content/city-coordinates.json'
+const cityNameFormsPath = 'tools/content/city-name-forms.json'
 const scenesDir = 'public/scenes'
 const placeholdersPath = 'public/scenes/placeholders.json'
 
@@ -20,6 +21,8 @@ const difficulties: Difficulty[] = ['easy', 'hard', 'expert']
 const releasedCityCount = 20
 const stopsPerRoute = 10
 const stopIdPattern = /^[A-Z]+[0-9]{2}$/
+/** Stop texts the player sees before answering; `place` is shown only after the answer. */
+const beforeAnswerFields = ['question', 'sceneAlt'] as const
 const countryQuestionStops = ['PAR02', 'P01']
 const metroStop = {
   id: 'B09',
@@ -389,7 +392,7 @@ function stopProblems(route: Route, stop: Stop, index: number): Problems {
   if (correctChoice) {
     for (const locale of locales) {
       const label = fold(correctChoice.label[locale])
-      for (const field of ['question', 'sceneAlt'] as const) {
+      for (const field of beforeAnswerFields) {
         if (fold(stop[field][locale]).includes(label)) {
           problems.push(`${field}.${locale} reveals the correct choice "${correctChoice.label[locale]}"`)
         }
@@ -397,6 +400,32 @@ function stopProblems(route: Route, stop: Stop, index: number): Problems {
     }
   }
   return problems.map((problem) => `${route.id} ${stop.id}: ${problem}`)
+}
+
+/**
+ * The mixed game asks the stops of a city one by one in any order, so the text shown before the answer must not
+ * name the answer of another stop of the same city. Compared like the stop's own answer above.
+ */
+function otherStopAnswerProblems(route: Route): Problems {
+  const problems: Problems = []
+  const answers = route.stops.flatMap((stop) => {
+    const choice = stop.choices.find((candidate) => candidate.id === stop.correctChoiceId)
+    return choice ? [{ stopId: stop.id, label: choice.label }] : []
+  })
+  for (const stop of route.stops) {
+    for (const answer of answers.filter(({ stopId }) => stopId !== stop.id)) {
+      for (const locale of locales) {
+        for (const field of beforeAnswerFields) {
+          if (fold(stop[field][locale]).includes(fold(answer.label[locale]))) {
+            problems.push(
+              `${route.id} ${stop.id}: ${field}.${locale} reveals "${answer.label[locale]}", the correct choice of stop ${answer.stopId}`,
+            )
+          }
+        }
+      }
+    }
+  }
+  return problems
 }
 
 function routeProblems(routes: Route[]): Problems {
@@ -415,6 +444,7 @@ function routeProblems(routes: Route[]): Problems {
       seenStopIds.add(stop.id)
       problems.push(...stopProblems(route, stop, index))
     })
+    problems.push(...otherStopAnswerProblems(route))
   }
   return problems
 }
@@ -471,6 +501,44 @@ function hiddenCityProblems(routes: Route[]): Problems {
   const presentStopIds = new Set(stops.map(({ stop }) => stop.id))
   for (const stopId of countryQuestionStops.filter((candidate) => !presentStopIds.has(candidate))) {
     problems.push(`${stopId}: stop not found, it must carry hidesCityBeforeAnswer`)
+  }
+  return problems
+}
+
+/**
+ * The mixed game shows the city above every question, so a choice that alone carries a form of the city name
+ * (Bratislava Castle, Wien Museum, římský) would be the answer without looking at the scene. The table lists, per
+ * city, folded word beginnings of its names and adjectives in English, Czech and the local language.
+ */
+function cityNameProblems(root: string, routes: Route[]): Problems {
+  const problems: Problems = []
+  const table = readJson(root, cityNameFormsPath, problems)
+  if (problems.length > 0) return problems
+  const isFormList = (value: unknown) =>
+    Array.isArray(value) && value.length > 0 && value.every((form) => typeof form === 'string' && form !== '' && form === fold(form))
+  if (!isObject(table)) return [`${cityNameFormsPath}: must be an object keyed by city ID`]
+  for (const [cityId, forms] of Object.entries(table)) {
+    if (!isFormList(forms)) problems.push(`${cityNameFormsPath}: ${cityId} needs a non-empty list of lowercase folded forms (as fold returns them)`)
+    if (!routes.some((route) => route.id === cityId)) problems.push(`${cityNameFormsPath}: ${cityId} is not a catalog city`)
+  }
+  for (const route of routes) {
+    const forms = table[route.id]
+    if (forms === undefined) problems.push(`${cityNameFormsPath}: missing row for city ${route.id}`)
+    if (!isFormList(forms)) continue
+    const namesCity = (label: string) => {
+      const words = fold(label).split(/[^\p{L}\p{N}]+/u)
+      return (forms as string[]).some((form) => words.some((word) => word.startsWith(form)))
+    }
+    for (const stop of route.stops) {
+      const correct = stop.choices.find((choice) => choice.id === stop.correctChoiceId)
+      if (!correct) continue
+      const wrong = stop.choices.filter((choice) => choice !== correct)
+      for (const locale of locales) {
+        if (namesCity(correct.label[locale]) && !wrong.some((choice) => namesCity(choice.label[locale]))) {
+          problems.push(`${route.id} ${stop.id}: only the correct ${locale} choice "${correct.label[locale]}" names the city`)
+        }
+      }
+    }
   }
   return problems
 }
@@ -640,6 +708,7 @@ export function validateContent(root: string = repoRoot): string[] {
     ...countryQuestionProblems(routes),
     ...hiddenCityProblems(routes),
     ...i18nProblems(root, routes),
+    ...cityNameProblems(root, routes),
     ...sceneProblems(root, routes),
     ...sourceProblems(root, content),
   ]

@@ -73,8 +73,8 @@
     {
       "id": "OSL02",
       "place": {
-        "en": "Inside the MUNCH Museum gallery in Bjørvika",
-        "cs": "V galerii muzea MUNCH v Bjørvice"
+        "en": "In a museum gallery in Bjørvika",
+        "cs": "V galerii muzea v Bjørvice"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/OSL02.webp",
@@ -118,8 +118,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At MUNCH in Bjørvika, a painted version of The Scream shows a solitary figure above the fjord.",
-        "cs": "V Bjørvice vidíš v muzeu MUNCH malovanou verzi Výkřiku s osamělou postavou nad fjordem."
+        "en": "In a Bjørvika museum, a painted version of The Scream shows a solitary figure above the fjord.",
+        "cs": "V muzeu v Bjørvice vidíš malovanou verzi Výkřiku s osamělou postavou nad fjordem."
       },
       "sourceUrls": [
         "https://www.munch.no/en/The-Scream/where-can-i-see-the-scream/"
@@ -323,8 +323,8 @@
         "cs": "Široké molo s nízkými budovami v místě, kde se zelené hradby dotýkají přístavu"
       },
       "question": {
-        "en": "Which harbour point lies directly below Akershus Fortress beside a ferry quay?",
-        "cs": "Který přístavní výběžek leží přímo pod hradem Akershus vedle trajektového mola?"
+        "en": "Which harbour point lies directly below old fortress walls beside a ferry quay?",
+        "cs": "Který přístavní výběžek leží přímo pod hradbami staré pevnosti vedle trajektového mola?"
       },
       "choices": [
         {
@@ -358,8 +358,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Below the Akershus ramparts is Vippetangen, a harbour point with ferry quays.",
-        "cs": "Pod valy Akershusu leží přístavní výběžek Vippetangen s trajektovými moly."
+        "en": "Below the fortress ramparts is Vippetangen, a harbour point with ferry quays.",
+        "cs": "Pod valy pevnosti leží přístavní výběžek Vippetangen s trajektovými moly."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Vippetangen"
@@ -411,8 +411,8 @@
         {
           "id": "d",
           "label": {
-            "en": "National Theatre",
-            "cs": "Národní divadlo"
+            "en": "Oslo Opera House",
+            "cs": "Opera v Oslu"
           }
         }
       ],
@@ -422,7 +422,8 @@
         "cs": "Před radnicí při pohledu z Rådhusplassen je dobře vidět dvě masivní tmavě cihlové věže za nábřežím."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Oslo_City_Hall"
+        "https://en.wikipedia.org/wiki/Oslo_City_Hall",
+        "https://en.wikipedia.org/wiki/Oslo_Opera_House"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Lhôtel_de_ville_dOslo_(4854168964).jpg"
@@ -493,8 +494,8 @@
     {
       "id": "OSL09",
       "place": {
-        "en": "From the footbridge to Tjuvholmen looking back",
-        "cs": "Z mostku k Tjuvholmenu při pohledu zpět"
+        "en": "From the footbridge to Tjuvholmen looking towards the city centre",
+        "cs": "Z mostku k Tjuvholmenu při pohledu k centru"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/OSL09.webp",
@@ -503,8 +504,8 @@
         "cs": "Řada budov podél dlouhého mola s plachetnicemi a dvě cihlové věže za přístavem"
       },
       "question": {
-        "en": "Which Oslo waterfront area can you recognise by the long quay, marina and twin city hall towers in the background?",
-        "cs": "Kterou část osloského nábřeží poznáš podle dlouhého mola, přístavu pro jachty a dvojité věže radnice v pozadí?"
+        "en": "Which Oslo waterfront area can you recognise by the long quay, marina and twin brick towers in the background?",
+        "cs": "Kterou část osloského nábřeží poznáš podle dlouhého mola, přístavu pro jachty a dvojité cihlové věže v pozadí?"
       },
       "choices": [
         {
@@ -538,8 +539,8 @@
       ],
       "correctChoiceId": "c",
       "feedback": {
-        "en": "From the footbridge to Tjuvholmen, Aker Brygge’s long quay and the city hall towers rise behind the sailboats.",
-        "cs": "Z mostku do Tjuvholmenu máš za plachetnicemi dlouhé molo Aker Brygge a věže radnice."
+        "en": "From the footbridge to Tjuvholmen, Aker Brygge’s long quay and twin brick towers rise behind the sailboats.",
+        "cs": "Z mostku do Tjuvholmenu máš za plachetnicemi dlouhé molo Aker Brygge a dvojité cihlové věže."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Aker_Brygge"
@@ -549,7 +550,7 @@
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Zpětný výhled z Tjuvholmenu má dlouhé molo s plachetnicemi v popředí a dvě cihlové radniční věže v pozadí. Zbývající nábřeží jsou na jiné straně přístavu."
+      "distinguishingFeature": "Výhled z Tjuvholmenu k centru má dlouhé molo s plachetnicemi v popředí a dvě cihlové věže v pozadí. Zbývající nábřeží jsou na jiné straně přístavu."
     },
     {
       "id": "OSL10",

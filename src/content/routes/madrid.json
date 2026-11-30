@@ -118,8 +118,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Almudena Cathedral faces the Royal Palace across the square.",
-        "cs": "Katedrála Almudena stojí průčelím přímo proti královskému paláci."
+        "en": "Almudena Cathedral faces the palace across Plaza de la Armería.",
+        "cs": "Katedrála Almudena stojí průčelím proti paláci přes Plaza de la Armería."
       },
       "sourceUrls": [
         "https://www.esmadrid.com/en/tourist-information/catedral-de-la-almudena"
@@ -556,8 +556,8 @@
     {
       "id": "MAD10",
       "place": {
-        "en": "By the smaller pond in El Retiro",
-        "cs": "U menšího jezírka v Retiru"
+        "en": "By a small park pond",
+        "cs": "U malého parkového jezírka"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/MAD10.webp",
@@ -566,8 +566,8 @@
         "cs": "Skleněné stěny a železná konstrukce se třemi rameny u jezírka"
       },
       "question": {
-        "en": "Which building by the little pond in El Retiro is a glazed pavilion with tall gables?",
-        "cs": "Která stavba stojí u malého jezírka v Retiru jako prosklený pavilon s vysokými štíty?"
+        "en": "Which building with tall gables stands by a small pond in a large Madrid park?",
+        "cs": "Která stavba s vysokými štíty stojí u malého jezírka ve velkém madridském parku?"
       },
       "choices": [
         {
@@ -601,8 +601,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "By the smaller pond in El Retiro, you can see glass walls and a three-armed iron framework beside a pond.",
-        "cs": "U menšího jezírka v Retiru je dobře vidět skleněné stěny a železná konstrukce se třemi rameny u jezírka."
+        "en": "By a small park pond, you can see glass walls and a three-armed iron framework.",
+        "cs": "U malého parkového jezírka jsou dobře vidět skleněné stěny a železná konstrukce se třemi rameny."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Palacio_de_Cristal_del_Retiro"

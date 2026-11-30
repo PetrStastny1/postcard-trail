@@ -2,7 +2,7 @@
 
 **Trasa** — Norrmalm → most Norrbro → Královský palác → Skeppsbron → Gamla stan → Riddarholmen → Slussen → Södermalm.
 **Pohlednice** — scéna STO10.
-**Ověřeno** — 26. 11. 2026. Otázky STO03 a STO10 upraveny a ověřeny 29. 11. 2026, ilustrace všech deseti zastávek porovnány s texty 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: STO09. Otázky STO03 a STO10 upraveny a ověřeny 29. 11. 2026, ilustrace všech deseti zastávek porovnány s texty 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## STO01 · Lehká
 
@@ -28,7 +28,7 @@
 
 ## STO03 · Lehká
 
-- **Místo CS / EN** — Z protějšího nábřeží / From the opposite quay.
+- **Místo CS / EN** — Z nábřeží na druhé straně vody / From a quay across the water.
 - **Scéna** — Pohled ze Söder Mälarstrand přes vodu na protější ostrov u Kornhamnstorg: souvislá řada vysokých úzkých starých domů v okrové, červené a žluté se strmými měděnými a taškovými střechami a kamenným nábřežím. Kromě řady domů nezabírat žádnou dominantu ani věž.
 - **Popis scény CS / EN** — Za vodou souvislá řada vysokých úzkých barevných domů se strmými střechami nad kamenným nábřežím / Across the water, a continuous row of tall narrow colourful houses with steep roofs above a stone quay.
 - **CS** — Jak se jmenuje historická ostrovní čtvrť za vodou? **Gamla stan** · Djurgården · Östermalm · Södermalm.
@@ -44,8 +44,8 @@
 - **Popis scény CS / EN** — Dlouhé okrové průčelí s pravidelnými řadami oken nad zaoblenou kamennou rampou s balustrádou u vody / A long ochre front with regular rows of windows above a curving stone ramp with a balustrade by the water.
 - **CS** — Kterou stockholmskou stavbu vidíš? **Královský palác** · Stockholmská radnice · Národní muzeum · Budova švédského parlamentu.
 - **EN** — Which Stockholm landmark can you see? **Royal Palace** · Stockholm City Hall · Nationalmuseum · Swedish Parliament House.
-- **Po odpovědi CS** — Na konci mostu Norrbro se u vstupu do Gamla stan zvedá Královský palác.
-- **After answering EN** — At the end of Norrbro, the Royal Palace rises by the entrance to Gamla stan.
+- **Po odpovědi CS** — Na konci mostu Norrbro se nad vodou zvedá Královský palác.
+- **After answering EN** — At the end of Norrbro, the Royal Palace rises above the water.
 - **Stabilní** · [Popis místa](<https://en.wikipedia.org/wiki/Stockholm_Palace>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Stockholms_slott_norra_fasaden_2011.jpg>).
 
 
@@ -56,20 +56,20 @@
 - **Popis scény CS / EN** — Dlouhé rovné kamenné molo v noci, vlevo bílé parníky a vpravo řada vysokých barevných starých domů pod lampami / A long straight stone quay at night, with white steamboats on the left and a row of tall colourful old houses under street lamps on the right.
 - **CS** — Které stockholmské nábřeží vidíš? **Skeppsbron** · Strandvägen · Söder Mälarstrand · Norr Mälarstrand.
 - **EN** — Which Stockholm waterfront can you see? **Skeppsbron** · Strandvägen · Söder Mälarstrand · Norr Mälarstrand.
-- **Po odpovědi CS** — Na Skeppsbron kotví lodě u dlouhého rovného mola a nábřeží lemuje řada starých kupeckých domů Gamla stan.
-- **After answering EN** — At Skeppsbron, boats moor along the long straight quay, lined by a row of old merchant houses in Gamla stan.
+- **Po odpovědi CS** — Na Skeppsbron kotví lodě u dlouhého rovného mola a nábřeží lemuje řada starých kupeckých domů ve Starém Městě.
+- **After answering EN** — At Skeppsbron, boats moor along the long straight quay, lined by a row of old merchant houses in the old town.
 - **Stabilní** · [Popis místa](<https://en.wikipedia.org/wiki/Skeppsbron>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Skeppsbrokajen_Stockholm_2022-09-20_01.jpg>).
 
 
 ## STO06 · Těžká
 
-- **Místo CS / EN** — U trojice malovaných štítů v Gamla stan / By the painted gables in Gamla stan.
+- **Místo CS / EN** — U trojice malovaných štítů ve Starém Městě / By the painted gables in the old town.
 - **Scéna** — Červené a žluté úzké štíty za nízkou studnou uprostřed historického náměstí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Červené a žluté úzké štíty za nízkou studnou uprostřed historického náměstí / Narrow red and yellow gables behind a low well on the old square.
 - **CS** — Které náměstí vidíš? Sergels torg · Nytorget · Mariatorget · **Stortorget**.
 - **EN** — Which square can you see? Sergels torg · Nytorget · Mariatorget · **Stortorget**.
-- **Po odpovědi CS** — U trojice malovaných štítů v Gamla stan je dobře vidět červené a žluté úzké štíty za nízkou studnou uprostřed historického náměstí.
-- **After answering EN** — By the painted gables in Gamla stan, you can see narrow red and yellow gables behind a low well on the old square.
+- **Po odpovědi CS** — U trojice malovaných štítů ve Starém Městě je dobře vidět červené a žluté úzké štíty za nízkou studnou uprostřed historického náměstí.
+- **After answering EN** — By the painted gables in the old town, you can see narrow red and yellow gables behind a low well on the old square.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Stortorget>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Stortorget_i_Gamla_Stan_i_Stockholm-2.JPG>)
 
 ## STO07 · Těžká
@@ -96,15 +96,15 @@
 
 ## STO09 · Expert
 
-- **Místo CS / EN** — Při návratu kolem náměstí Birger Jarls torg / On the way back past Birger Jarls torg.
+- **Místo CS / EN** — Na náměstí Birger Jarls torg / On Birger Jarls torg.
 - **Scéna** — Od kavárenského stolku s kávou pod zelenou markýzou pohled přes dlážděné náměstí s patníky a řetězy na cihlový kostel: uprostřed světlá kaple pod tmavou kupolí se zlatými ozdobami, vlevo menší kaple s tmavou kupolí, vpravo vysoká cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; ranní opar. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Od kavárenského stolku pohled přes náměstí na cihlový kostel: uprostřed kaple pod tmavou kupolí se zlatými ozdobami, vpravo vysoká věž, jejíž prolamovanou kovovou špicí prosvítá obloha / From a café table, a brick church across the square: a chapel under a dark, gold-trimmed dome and a tall tower whose openwork metal spire shows the sky through its lattice.
-- **CS** — Který stockholmský kostel má prolamovanou kovovou špici a stojí na samostatném ostrůvku u Gamla stan? **Kostel na Riddarholmenu** · Německý kostel · Storkyrkan · Kostel sv. Kláry.
-- **EN** — Which Stockholm church has an openwork metal spire and stands on a small island beside Gamla stan? **Riddarholmen Church** · German Church · Storkyrkan · Klara Church.
-- **Po odpovědi CS** — Při návratu kolem náměstí Birger Jarls torg je dobře vidět kovová prolamovaná špice, skrze jejíž mříž je vidět obloha.
-- **After answering EN** — On the way back past Birger Jarls torg, you can see an openwork metal spire with sky visible through its lattice.
+- **CS** — Který stockholmský kostel má prolamovanou kovovou špici? **Kostel na Riddarholmenu** · Německý kostel · Storkyrkan · Kostel sv. Kláry.
+- **EN** — Which Stockholm church has an openwork metal spire? **Riddarholmen Church** · German Church · Storkyrkan · Klara Church.
+- **Po odpovědi CS** — Na náměstí Birger Jarls torg je dobře vidět kovová prolamovaná špice, skrze jejíž mříž je vidět obloha.
+- **After answering EN** — On Birger Jarls torg, you can see an openwork metal spire with sky visible through its lattice.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Riddarholmen_Church>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Riddarholm_Church_2007_Stockholm.jpg>)
-- **Rozlišovací znak** — Cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha; samostatný ostrůvek uvádí otázka. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou.
+- **Rozlišovací znak** — Cihlová věž s prolamovanou kovovou špicí, kterou prosvítá obloha. Německý kostel a Kostel sv. Kláry mají plné měděné špice, Storkyrkan věž zakončenou kupolí s lucernou.
 
 
 ## STO10 · Expert

@@ -37,8 +37,8 @@
         {
           "id": "b",
           "label": {
-            "en": "Arena di Verona",
-            "cs": "Arena di Verona"
+            "en": "Theatre of Marcellus",
+            "cs": "Marcellovo divadlo"
           }
         },
         {
@@ -62,7 +62,8 @@
         "cs": "Na náměstí Colosseo je dobře vidět oválný amfiteátr s vrstvami kamenných arkád a přerušeným obvodem."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Colosseum"
+        "https://en.wikipedia.org/wiki/Colosseum",
+        "https://en.wikipedia.org/wiki/Theatre_of_Marcellus"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
@@ -73,8 +74,8 @@
     {
       "id": "ROM02",
       "place": {
-        "en": "On the forecourt beside the Colosseum",
-        "cs": "Na prostranství vedle Kolosea"
+        "en": "On the forecourt below the Palatine",
+        "cs": "Na prostranství pod Palatinem"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/ROM02.webp",
@@ -118,8 +119,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "The Arch of Constantine stands by the Colosseum, with round reliefs above its side openings.",
-        "cs": "Konstantinův oblouk stojí u Kolosea a má nad bočními průchody kulaté reliéfy."
+        "en": "The Arch of Constantine has round reliefs above its side openings.",
+        "cs": "Konstantinův oblouk má nad bočními průchody kulaté reliéfy."
       },
       "sourceUrls": [
         "https://www.turismoroma.it/en/node/1025"
@@ -164,8 +165,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Largo di Torre Argentina",
-            "cs": "Largo di Torre Argentina"
+            "en": "Case Romane del Celio",
+            "cs": "Římské domy na Celiu"
           }
         },
         {
@@ -182,7 +183,8 @@
         "cs": "Nad římským Fórem je dobře vidět skupiny samostatně stojících antických sloupů mezi ruinami."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Roman_Forum"
+        "https://en.wikipedia.org/wiki/Roman_Forum",
+        "https://www.turismoroma.it/en/places/case-romane-del-celio-sotto-ss-giovanni-e-paolo"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg"
@@ -238,8 +240,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Beside Capitoline Hill rises the white Vittoriano monument.",
-        "cs": "Vedle úpatí Kapitolu se zvedá bílý památník Vittoriano."
+        "en": "Above Piazza Venezia rises the white Vittoriano monument.",
+        "cs": "Nad Piazza Venezia se zvedá bílý památník Vittoriano."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Victor_Emmanuel_II_Monument"

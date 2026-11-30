@@ -157,22 +157,22 @@
         {
           "id": "b",
           "label": {
-            "en": "Seine",
-            "cs": "Seina"
+            "en": "Brent",
+            "cs": "Brent"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Tiber",
-            "cs": "Tiber"
+            "en": "Fleet",
+            "cs": "Fleet"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Liffey",
-            "cs": "Liffey"
+            "en": "Wandle",
+            "cs": "Wandle"
           }
         }
       ],
@@ -183,6 +183,9 @@
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/River_Thames",
+        "https://en.wikipedia.org/wiki/River_Brent",
+        "https://en.wikipedia.org/wiki/River_Fleet",
+        "https://en.wikipedia.org/wiki/River_Wandle",
         "https://en.wikipedia.org/wiki/Lambeth_Bridge"
       ],
       "photoReferenceUrls": [
@@ -205,7 +208,7 @@
       },
       "question": {
         "en": "Which London landmark can you see on the waterfront?",
-        "cs": "Kterou londýnskou dominantu vidíš na protějším nábřeží?"
+        "cs": "Kterou londýnskou dominantu vidíš na nábřeží?"
       },
       "choices": [
         {
@@ -218,8 +221,8 @@
         {
           "id": "b",
           "label": {
-            "en": "Millennium Dome",
-            "cs": "Millennium Dome"
+            "en": "Tower of London",
+            "cs": "Tower of London"
           }
         },
         {
@@ -243,7 +246,8 @@
         "cs": "Na promenádě South Bank je dobře vidět obří kolo s kapslemi podél obvodu."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/London_Eye"
+        "https://en.wikipedia.org/wiki/London_Eye",
+        "https://en.wikipedia.org/wiki/Tower_of_London"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG"
@@ -518,15 +522,15 @@
         {
           "id": "b",
           "label": {
-            "en": "Hampton Court Palace",
-            "cs": "Hampton Court Palace"
+            "en": "London Bridge",
+            "cs": "London Bridge"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Kensington Palace",
-            "cs": "Kensingtonský palác"
+            "en": "Jewel Tower",
+            "cs": "Jewel Tower"
           }
         },
         {
@@ -543,20 +547,22 @@
         "cs": "U opevněného areálu nad řekou je dobře vidět čtvercová světlá pevnost se čtyřmi nárožními věžicemi za vnější zdí."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Tower_of_London"
+        "https://en.wikipedia.org/wiki/Tower_of_London",
+        "https://en.wikipedia.org/wiki/London_Bridge",
+        "https://en.wikipedia.org/wiki/Jewel_Tower"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Tower_of_London_from_the_Shard_(8515883950).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Čtvercový White Tower se čtyřmi nárožními věžicemi za vnější hradbou těsně u vody. Ostatní možnosti jsou paláce s dlouhými obytnými průčelími."
+      "distinguishingFeature": "Čtvercový White Tower se čtyřmi nárožními věžicemi za vnější hradbou s baštou a branou. Jewel Tower je malá samostatná kamenná věž bez nárožních věžic a vnější hradby, Buckinghamský palác má dlouhé obytné průčelí a London Bridge je nízký most bez věží."
     },
     {
       "id": "LON10",
       "place": {
-        "en": "From the promenade below the fortress",
-        "cs": "Z promenády pod pevností"
+        "en": "From the riverside promenade on the north bank",
+        "cs": "Z nábřežní promenády na severním břehu"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/LON10.webp",
@@ -600,8 +606,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the promenade below the fortress, you can see two rising road spans below a pair of towers linked by high walkways.",
-        "cs": "Z promenády pod pevností je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami."
+        "en": "From the riverside promenade on the north bank, you can see two rising road spans below a pair of towers linked by high walkways.",
+        "cs": "Z nábřežní promenády na severním břehu je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Tower_Bridge"

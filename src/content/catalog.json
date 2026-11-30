@@ -51,8 +51,8 @@
         "stopId": "LON10",
         "sceneAsset": "scenes/LON10.webp",
         "sentence": {
-          "en": "From the promenade below the fortress, you can see two rising road spans below a pair of towers linked by high walkways.",
-          "cs": "Z promenády pod pevností je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami."
+          "en": "From the riverside promenade on the north bank, you can see two rising road spans below a pair of towers linked by high walkways.",
+          "cs": "Z nábřežní promenády na severním břehu je dobře vidět spodní vozovka se dvěma výklopnými díly a dvě věže propojené horními lávkami."
         }
       },
       "questionIds": {
@@ -236,8 +236,8 @@
         "stopId": "ATH08",
         "sceneAsset": "scenes/ATH08.webp",
         "sentence": {
-          "en": "Below the Acropolis, the Acropolis Museum has its highest gallery turned towards the rock.",
-          "cs": "Pod Akropolí stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále."
+          "en": "Below the ancient citadel rock, the Acropolis Museum has its highest gallery turned towards the rock.",
+          "cs": "Pod skálou s chrámy stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále."
         }
       },
       "questionIds": {
@@ -273,8 +273,8 @@
         "stopId": "BRA04",
         "sceneAsset": "scenes/BRA04.webp",
         "sentence": {
-          "en": "The SNP Bridge crosses the Danube here with the UFO lookout on top of its pylon.",
-          "cs": "Most SNP tu překračuje Dunaj a na vrcholu jeho pylonu je vyhlídka UFO."
+          "en": "The SNP Bridge crosses the river here with the UFO lookout on top of its pylon.",
+          "cs": "Most SNP tu překračuje řeku a na vrcholu jeho pylonu je vyhlídka UFO."
         }
       },
       "questionIds": {
@@ -347,8 +347,8 @@
         "stopId": "P04",
         "sceneAsset": "scenes/P04.webp",
         "sentence": {
-          "en": "On the Old Town bank, you are above the Vltava, with Charles Bridge spanning the river.",
-          "cs": "Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene Karlův most."
+          "en": "On the Old Town bank, you are above the Vltava, with a stone bridge lined with statues spanning the river.",
+          "cs": "Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami."
         }
       },
       "questionIds": {
@@ -680,8 +680,8 @@
         "stopId": "HEL01",
         "sceneAsset": "scenes/HEL01.webp",
         "sentence": {
-          "en": "At the foot of the steps from Senate Square, you can see white walls above a long staircase beneath green domes.",
-          "cs": "Na spodku schodiště Senátního náměstí je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole."
+          "en": "At the foot of the cathedral steps, you can see white walls above a long staircase beneath green domes.",
+          "cs": "Pod schody katedrály je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole."
         }
       },
       "questionIds": {

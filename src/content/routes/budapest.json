@@ -37,8 +37,8 @@
         {
           "id": "b",
           "label": {
-            "en": "Hungarian Parliament",
-            "cs": "Maďarský parlament"
+            "en": "Buda Tower",
+            "cs": "Budínská věž"
           }
         },
         {
@@ -62,7 +62,9 @@
         "cs": "Z Gellértova vrchu vidíš Budínský hrad nad kamennými terasami."
       },
       "sourceUrls": [
-        "https://whc.unesco.org/en/list/400/"
+        "https://whc.unesco.org/en/list/400/",
+        "https://www.lonelyplanet.com/hungary/budapest/attractions/magdalene-tower/a/poi-sig/1178255/359522",
+        "https://en.wikipedia.org/wiki/Church_of_Mary_Magdalene,_Budapest"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Buda_Castle_from_Citadella_-_panoramio.jpg"
@@ -118,8 +120,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "The Buda Castle Hill Funicular, Sikló, takes these steep tracks down towards the Chain Bridge.",
-        "cs": "Budínská hradní lanovka Sikló vede po strmých kolejích dolů k Řetězovému mostu."
+        "en": "Sikló, the funicular, climbs this steep hillside from the riverbank.",
+        "cs": "Lanovka Sikló šplhá po tomto strmém svahu od nábřeží."
       },
       "sourceUrls": [
         "https://bkk.hu/en/visiting-budapest/special-transport-services/",
@@ -194,8 +196,8 @@
     {
       "id": "B04",
       "place": {
-        "en": "From the north pavement of the Chain Bridge",
-        "cs": "Ze severního chodníku Řetězového mostu"
+        "en": "From a bridge pavement",
+        "cs": "Z chodníku na mostě"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/B04.webp",
@@ -239,8 +241,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "From the north pavement of the Chain Bridge, you can see the broad Danube with a sightseeing boat and a long row of houses on the Pest bank.",
-        "cs": "Ze severního chodníku Řetězového mostu vidíš široký Dunaj s výletní lodí a na pešťském břehu dlouhou řadu domů."
+        "en": "From a bridge pavement, you can see the broad Danube with a sightseeing boat and a long row of houses on the Pest bank.",
+        "cs": "Z chodníku na mostě vidíš široký Dunaj s výletní lodí a na pešťském břehu dlouhou řadu domů."
       },
       "sourceUrls": [
         "https://whc.unesco.org/en/list/400/",
@@ -498,8 +500,8 @@
     {
       "id": "B09",
       "place": {
-        "en": "On the Hősök tere platform",
-        "cs": "Na nástupišti Hősök tere"
+        "en": "On a low platform under Andrássy Avenue",
+        "cs": "Na nízkém nástupišti pod Andrássyho třídou"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/B09.webp",
@@ -543,8 +545,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Under Heroes’ Square at Hősök tere station, a yellow M1 train is pulling in.",
-        "cs": "Pod Náměstím hrdinů ve stanici Hősök tere právě přijíždí žlutý vlak linky M1."
+        "en": "Under Andrássy Avenue, a yellow M1 train pulls in at a low platform.",
+        "cs": "Pod Andrássyho třídou přijíždí k nízkému nástupišti žlutý vlak linky M1."
       },
       "sourceUrls": [
         "https://opendata.bkk.hu/data-sources",
@@ -606,8 +608,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Back above ground in City Park, you can see Vajdahunyad Castle and its turrets over the water.",
-        "cs": "Zpátky na povrchu v Městském parku vidíš hrad Vajdahunyad a jeho věžičky nad vodou."
+        "en": "In City Park, you can see Vajdahunyad Castle and its turrets over the water.",
+        "cs": "V Městském parku vidíš hrad Vajdahunyad a jeho věžičky nad vodou."
       },
       "sourceUrls": [
         "https://ligetbudapest.hu/en/vajdahunyad-castle",
