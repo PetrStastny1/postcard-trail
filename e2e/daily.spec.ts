@@ -91,7 +91,7 @@ test('the daily challenge plays the five questions of the day in 25, 25, 20, 20 
   await openDailyOn(page, `${today}T08:00:00Z`)
   await expect(page.locator('.daily-date')).toHaveText('Today, December 5')
   await expect(page.locator('.daily-state')).toHaveText('Everyone gets the same questions today.')
-  await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s scoreNot played yet$/, /^Day streak0 days$/])
+  await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s scorenot played yet$/, /^Day streak0 days$/])
   await page.getByRole('button', { name: 'Start' }).click()
 
   await expectState(page, 'question')
@@ -163,7 +163,7 @@ test('the day streak counts consecutive days with a result up to yesterday, old 
   }
   await seedStorage(page, { 'daily-scores': scores })
   await openDailyOn(page, `${today}T08:00:00Z`)
-  await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s scoreNot played yet$/, /^Day streak3 days$/])
+  await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s scorenot played yet$/, /^Day streak3 days$/])
 })
 
 test('a daily game left on the game screen shows as in progress and Continue resumes it', async ({ page }) => {
@@ -174,7 +174,7 @@ test('a daily game left on the game screen shows as in progress and Continue res
   await expect(page.locator('.title-play')).toHaveText('Continue · Daily challenge 1/5')
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
   await expect(page.locator('.daily-state')).toHaveText('Your daily challenge is in progress.')
-  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s scoreIn progress$/)
+  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s scorein progress$/)
   await expect(page.getByRole('button', { name: 'Continue 1/5' })).toBeFocused()
   await page.getByRole('button', { name: 'Continue 1/5' }).click()
   await expect(page.getByRole('dialog', { name: 'Paused' })).toBeVisible()

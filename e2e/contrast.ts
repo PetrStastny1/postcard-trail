@@ -177,11 +177,17 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
   const background = await shot(page, true)
   const problems: string[] = []
   let lowestText = Infinity
-  for (const sample of samples) {
-    const points = sample.rects.flatMap((rect) =>
+  const textPoints = samples.map((sample) =>
+    sample.rects.flatMap((rect) =>
       [0.2, 0.5, 0.8].flatMap((fx) => [0.3, 0.5, 0.7].map((fy) => [rect.left + rect.width * fx, rect.top + rect.height * fy] as [number, number])),
-    )
-    const pixels = await readPixels(page, background, points)
+    ),
+  )
+  // One read for all texts, so the screenshot is decoded once per screen rather than once per text.
+  const allPixels = await readPixels(page, background, textPoints.flat())
+  let read = 0
+  for (const [index, sample] of samples.entries()) {
+    const pixels = allPixels.slice(read, read + textPoints[index].length)
+    read += textPoints[index].length
     const [r, g, b, alpha] = sample.color
     const ratio = Math.min(
       ...pixels.map((pixel) => {
@@ -199,7 +205,7 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
   for (const ring of measured) {
     const points = ring.sides.flat(2)
     const [before, after] = await Promise.all([readPixels(page, ring.unfocused, points), readPixels(page, ring.focused, points)])
-    let read = 0
+    let ringRead = 0
     ring.sides.forEach((places, sideIndex) => {
       if (places.length === 0) return
       // Across the band the strongest change counts: the ring, or its halo where the ring itself sits on a dark
@@ -208,8 +214,8 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
         ...places.map((band) =>
           Math.max(
             ...band.map(() => {
-              const change = contrast(before[read], after[read])
-              read++
+              const change = contrast(before[ringRead], after[ringRead])
+              ringRead++
               return change
             }),
           ),

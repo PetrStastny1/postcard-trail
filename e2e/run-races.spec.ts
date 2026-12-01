@@ -1,5 +1,7 @@
 import { expect, test, type Page, type Route as RoutedRequest } from '@playwright/test'
 import type { GameState } from '../src/game/logic/game.ts'
+import { dealLevelGame } from '../src/game/logic/levelRounds.ts'
+import { firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
 import { answer, catalog, continueGame, expectState, levelGame, playStops, recordedEvents, savedSection, seedGame, seededStops, storageKey } from './game.ts'
 
 // Races between tabs and between loading and the player, found by the review of the whole first version.
@@ -258,5 +260,34 @@ test('a round that ends in another tab while the routes load deals the game agai
   await expectState(page, 'question')
   const game = (await savedSection<{ game: GameState }>(page, 'active-game')).game
   expect(game.stops.every((question) => question.levelRoundNumber === 2)).toBe(true)
+  expect((await recordedEvents(page)).filter((event) => event.name === 'game_started')).toHaveLength(1)
+})
+
+test('a city played in another tab while the routes load deals the game again, so it does not open with that city', async ({ page }) => {
+  // Play deals from Math.random; a fixed one makes the first deal known, so the other tab can play exactly its first city.
+  await page.addInitScript(() => {
+    Math.random = () => 0.5
+  })
+  const firstDeal = dealLevelGame({ level: 'easy', round: firstPlayerProgress(catalog).levelRounds.easy, catalog, lastPlayedCityId: null, random: () => 0.5 })
+  const firstCityId = firstDeal.questions[0].cityId
+  const held: RoutedRequest[] = []
+  let holding = true
+  await page.route(routes, (request) => {
+    if (holding) held.push(request)
+    else void request.continue()
+  })
+  await page.goto('/')
+  await page.locator('.title-play').click()
+  await expect.poll(() => held.length).toBe(10)
+  await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify({ version: 1, data })), [
+    storageKey('last-played-city'),
+    { cityId: firstCityId, gameStartedAtMs: 1, questionNumber: 3 },
+  ] as const)
+  holding = false
+  await Promise.all(held.map((request) => request.continue()))
+  await expectState(page, 'question')
+  const game = (await savedSection<{ game: GameState }>(page, 'active-game')).game
+  expect(game.stops[0].cityId).not.toBe(firstCityId)
+  expect(game.stops.map((question) => question.cityId).sort()).toEqual(firstDeal.questions.map((question) => question.cityId).sort())
   expect((await recordedEvents(page)).filter((event) => event.name === 'game_started')).toHaveLength(1)
 })

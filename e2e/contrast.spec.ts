@@ -20,11 +20,50 @@ test('the measure itself: navy on cream passes, the separator colour on cream wo
   expect(contrast([196, 196, 207], [255, 244, 224])).toBeLessThan(3)
 })
 
+/**
+ * Starts the seeded Paris game with its scene held back and plays its first three questions: right, wrong after 50:50,
+ * and out of time. `at` is called at each screen on the way and leaves the fourth question on screen.
+ */
+async function playThreeResults(page: Page, locale: 'en' | 'cs', at: (page: Page, where: string, options?: { rings?: boolean }) => Promise<void>) {
+  let releaseScene = () => undefined as void
+  await page.route('**/scenes/PAR01.webp', (route) => {
+    releaseScene = () => void route.continue()
+  })
+  await installClock(page)
+  await page.goto('/?ad=cancelled')
+  await pauseClock(page)
+  await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+  await page.locator('[data-focus-id="title-play"]').click()
+  await expectState(page, 'loading')
+  await at(page, 'scene loading')
+  releaseScene()
+  await page.locator('[data-focus-id="pause-continue"]').click()
+  await expectState(page, 'question')
+  await at(page, 'question')
+  await correctChoice(page, paris.stops[0], locale).click()
+  await at(page, 'result correct')
+  await page.locator('.next').click()
+  await expectState(page, 'question')
+  await expect(page.locator('.lifeline-hint')).toBeVisible()
+  await at(page, '50:50 hint', { rings: false })
+  await page.locator('[data-lifeline="fifty"]').click()
+  await at(page, 'after 50:50')
+  await (await wrongChoice(page, paris.stops[1], locale)).click()
+  await at(page, 'result wrong')
+  await page.locator('.next').click()
+  await expectState(page, 'question')
+  await page.clock.runFor(25_000)
+  await expectState(page, 'result')
+  await at(page, 'result time is up')
+  await page.locator('.next').click()
+  await expectState(page, 'question')
+}
+
 for (const locale of ['en', 'cs'] as const) {
   test.describe(`in ${locale}`, () => {
     const settings = { locale, soundEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion: false, untimed: false, shownHintIds: [] }
 
-    test('loading, title, settings, and the game with every result, 50:50, pause and the skip windows', async ({ page }) => {
+    test('the static loading and load error screens', async ({ page }) => {
       await page.route('**/src/main.ts*', () => undefined)
       await page.goto('/', { waitUntil: 'commit' })
       await expect(page.locator('#boot')).toHaveAttribute('data-state', 'loading')
@@ -34,14 +73,11 @@ for (const locale of ['en', 'cs'] as const) {
       await page.reload()
       await expect(page.locator('#boot-retry')).toBeVisible()
       await measure(page, 'static load error')
-      await page.unroute('**/src/main.ts*')
+    })
 
+    test('title and settings', async ({ page }) => {
       await seedStorage(page, { settings })
       await seedGame(page, levelGame())
-      let releaseScene = () => undefined as void
-      await page.route('**/scenes/PAR01.webp', (route) => {
-        releaseScene = () => void route.continue()
-      })
       await installClock(page)
       await page.goto('/?ad=cancelled')
       await pauseClock(page)
@@ -49,34 +85,18 @@ for (const locale of ['en', 'cs'] as const) {
       await measure(page, 'title')
       await page.locator('[data-focus-id="title-settings"]').click()
       await measure(page, 'settings')
-      await page.keyboard.press('Escape')
-      await expect(page.locator('dialog')).toHaveCount(0)
+    })
 
-      await page.locator('[data-focus-id="title-play"]').click()
-      await expectState(page, 'loading')
-      await measure(page, 'scene loading')
-      releaseScene()
-      await page.locator('[data-focus-id="pause-continue"]').click()
-      await expectState(page, 'question')
-      await measure(page, 'question')
-      await correctChoice(page, paris.stops[0], locale).click()
-      await measure(page, 'result correct')
-      await page.locator('.next').click()
-      await expectState(page, 'question')
-      await expect(page.locator('.lifeline-hint')).toBeVisible()
-      await measure(page, '50:50 hint', { rings: false })
-      await page.locator('[data-lifeline="fifty"]').click()
-      await measure(page, 'after 50:50')
-      await (await wrongChoice(page, paris.stops[1], locale)).click()
-      await measure(page, 'result wrong')
-      await page.locator('.next').click()
-      await expectState(page, 'question')
-      await page.clock.runFor(25_000)
-      await expectState(page, 'result')
-      await measure(page, 'result time is up')
-      await page.locator('.next').click()
-      await expectState(page, 'question')
+    test('the game with every result and 50:50', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
+      await playThreeResults(page, locale, measure)
+    })
 
+    test('pause and the skip windows', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
+      await playThreeResults(page, locale, async () => undefined)
       await page.keyboard.press('Escape')
       await expect(page.locator('dialog[open]')).toHaveCount(1)
       await measure(page, 'pause')
@@ -121,20 +141,25 @@ for (const locale of ['en', 'cs'] as const) {
       await measure(page, 'route error')
     })
 
-    test('levels, the discard confirmation, map, details, collection, card, summaries and the daily screens', async ({ page }) => {
+    /** The saved state the screens outside the game are measured with: a game one Next from its summary and some progress. */
+    async function openTitleWithProgress(page: Page) {
       await seedStorage(page, { settings })
       await seedGame(page, levelGameBeforeLastNext(6), { 'legacy-postcards': ['london', 'paris'], 'correct-questions': ['PAR03', 'ROM05', 'P05', 'P06'], 'played-questions': ['PAR02', 'PAR03'], 'unlocked-levels': ['easy', 'hard'] })
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
       await page.goto('/')
+    }
+
+    test('levels and the discard confirmation', async ({ page }) => {
+      await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-levels"]').click()
       await measure(page, 'levels')
       await page.locator('[data-focus-id="level-hard"]').click()
       await expect(page.locator('dialog[open]')).toHaveCount(1)
       await measure(page, 'discard confirmation')
-      await page.keyboard.press('Escape')
-      await expect(page.locator('dialog')).toHaveCount(0)
-      await page.keyboard.press('Escape')
+    })
 
+    test('map, its names, the city detail and played questions', async ({ page }) => {
+      await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-map"]').click()
       await expect(page.locator('.map-point').first()).toBeVisible()
       await measure(page, 'map')
@@ -153,12 +178,10 @@ for (const locale of ['en', 'cs'] as const) {
       await page.locator('[data-focus-id="tile-PAR02"]').click()
       await expect(page.locator('dialog[open] .review-sentence')).toBeVisible()
       await measure(page, 'played question not right yet')
-      await page.keyboard.press('Escape')
-      await expect(page.locator('dialog')).toHaveCount(1)
-      await page.keyboard.press('Escape')
-      await expect(page.locator('dialog')).toHaveCount(0)
-      await page.keyboard.press('Escape')
+    })
 
+    test('collection, a postcard and the daily challenge available', async ({ page }) => {
+      await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-collection"]').click()
       await measure(page, 'collection')
       await page.locator('.postcard-card').first().click()
@@ -169,15 +192,20 @@ for (const locale of ['en', 'cs'] as const) {
 
       await page.locator('[data-focus-id="title-daily"]').click()
       await measure(page, 'daily available')
-      await page.keyboard.press('Escape')
+    })
 
+    test('the game summary', async ({ page }) => {
+      await openTitleWithProgress(page)
       await continueToSummary(page)
       await expect(page.locator('.new-item').first()).toBeVisible()
       // The texts are located on the page but read from a screenshot that jumps animations to their end, so the new
       // pieces must have finished sliding in; on a busy machine they may still be moving when the summary shows.
       await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'game summary')
+    })
 
+    test('the daily challenge in progress, its summary and done', async ({ page }) => {
+      await openTitleWithProgress(page)
       await page.evaluate(
         ([key, game]) => localStorage.setItem(key, JSON.stringify({ version: 1, data: { ownerTabId: 'closed-tab', game } })),
         [storageKey('active-game'), dailyGameBeforeLastNext('2026-12-05', 2)] as const,

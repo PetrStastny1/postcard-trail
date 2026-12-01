@@ -20,6 +20,24 @@ async function expectPlayLayout(page: Page, what: string) {
   expect((await inspectPlayLayout(page)).problems, what).toEqual([])
 }
 
+/**
+ * The screen stacks the choices for its new size from a resize observer on `.play`, run in the next frame after a
+ * turn. Observers are notified in the order they were made and a new one always reports the current size, so when one
+ * made now reports, the screen's own has laid out the turned screen. The frames do not wait for the paused clock.
+ */
+async function playLaidOut(page: Page) {
+  await page.locator('.play').evaluate(
+    (play) =>
+      new Promise<void>((done) => {
+        const observer = new ResizeObserver(() => {
+          observer.disconnect()
+          done()
+        })
+        observer.observe(play)
+      }),
+  )
+}
+
 interface FlowOptions {
   press: Press
   /** Mobile only: the portrait size whose landscape twin the question is turned to and back. */
@@ -91,6 +109,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
     await expectPlayLayout(page, 'portrait question')
     await page.setViewportSize({ width: turn.height, height: turn.width })
     await expect(page.locator('.play-main')).toHaveCSS('display', 'grid')
+    await playLaidOut(page)
     await expectState(page, 'question')
     await expect(timer(page)).toHaveText('22 s')
     expect(await choiceLabels(page)).toEqual(order)
@@ -100,6 +119,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
     await expect(timer(page)).toHaveText('21 s')
     await page.setViewportSize(turn)
     await expect(page.locator('.play-main')).not.toHaveCSS('display', 'grid')
+    await playLaidOut(page)
     await expectState(page, 'question')
     await expect(timer(page)).toHaveText('21 s')
     expect(await choiceLabels(page)).toEqual(order)

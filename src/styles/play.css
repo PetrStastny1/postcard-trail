@@ -684,6 +684,23 @@
     scroll-padding-bottom: 6.5rem;
   }
 
+  /*
+   * Covers the part of a question line the scrolled panel cuts at its top edge (`--cut-line`, set by the screen), so no
+   * line shows sliced in half above the result. Painted over the text rather than masking the panel, so the verdict and
+   * the sentence never sit under a mask (K15). It takes no room: the negative margin returns its height and the gap.
+   */
+  .panel::before {
+    content: '';
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex: none;
+    height: var(--cut-line, 0px);
+    margin-bottom: calc(var(--cut-line, 0px) * -1 - var(--space-2));
+    background: var(--color-paper);
+    pointer-events: none;
+  }
+
   .action-row {
     margin: 0;
     padding: var(--space-2) 0 0;
@@ -730,6 +747,13 @@
 @media (orientation: landscape) and (max-height: 30rem) {
   [data-state='result'] .choices > li:not(:has(.is-correct, .is-wrong)) {
     display: none;
+  }
+
+  /* After the time ran out only the correct choice is left; it takes the row, so a short name is not broken in half of it. */
+  [data-state='result'] .choices:not(:has(.is-wrong)) > li:has(.is-correct) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: calc((100% - var(--space-2)) / 2);
   }
 }
 
@@ -798,9 +822,8 @@
 /* Pause and "continues in another tab" windows. */
 .pause-position {
   margin: 0;
-  font-size: var(--text-small);
+  font-size: var(--text-control);
   font-weight: var(--weight-semibold);
-  text-align: center;
 }
 
 .pause-actions {
