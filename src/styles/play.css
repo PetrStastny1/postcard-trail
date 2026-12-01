@@ -720,6 +720,15 @@
     position: static;
     padding-top: 0;
   }
+
+  /*
+   * K15: a short landscape screen cannot hold four tall choices and a long sentence at once. The result keeps the
+   * chosen and the correct choice and lets the others go, so both, the verdict, the whole sentence and Next stay in view
+   * right after the answer; the panel scrolls the question away instead.
+   */
+  [data-state='result'] .choices > li:not(:has(.is-correct, .is-wrong)) {
+    display: none;
+  }
 }
 
 /* Narrow phones: tighter insets keep two columns for longer names. */
