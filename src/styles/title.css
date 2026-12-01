@@ -139,10 +139,13 @@
     max-height: 100%;
   }
 
-  /* As in the mockup, the facts form a compact grid of two columns, centred under the tiles. */
+  /*
+   * As in the mockup, the facts form a compact grid of two columns, centred under the tiles. A track of at least a third
+   * of the row never lets a third column in; at least 8em stacks them in one column once large text no longer fits two.
+   */
   .title-progress {
-    grid-template-columns: repeat(2, max-content);
-    column-gap: var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8em, 33.4%)), max-content));
+    column-gap: var(--space-4);
   }
 
   .title-panel {
