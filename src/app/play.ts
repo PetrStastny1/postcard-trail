@@ -260,11 +260,13 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     render()
     const image = new Image()
     image.src = sceneUrl(stop)
-    const decoded = image.decode()
+    // Settled at once, so a scene that fails during the flight is not an unhandled rejection meanwhile.
+    const decoded = image.decode().then(
+      () => true,
+      () => false,
+    )
     await landed
-    try {
-      await decoded
-    } catch {
+    if (!(await decoded)) {
       // A failed scene stops nothing else: the error state offers "Try again" for the same asset.
       if (disposed || controller.game.round !== loadingRun.round) return
       scene = { ...scene, status: 'error' }
