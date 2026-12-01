@@ -363,5 +363,6 @@ test('routes that fail to load offer Try again and Home, and the retry starts th
   failing = false
   await page.getByRole('button', { name: 'Try again' }).click()
   await expectState(page, 'question')
-  await expect(page.locator('.play-title')).toHaveText(/ · 1\/10$/)
+  // The deal is random, and a flag question names no city before its result.
+  await expect(page.locator('.play-title')).toHaveText(/1\/10$/)
 })

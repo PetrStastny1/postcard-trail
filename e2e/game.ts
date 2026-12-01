@@ -70,6 +70,11 @@ export async function currentQuestion(page: Page): Promise<{ question: GameQuest
   return { question, stop: stopById(question.stopId), game }
 }
 
+/** The bar title of a question before its result: a flag question names no city (K9). */
+export function titleBeforeResult(question: GameQuestion, number: number, total: number, locale: Locale = 'en'): string {
+  return question.hidesCityBeforeAnswer ? `${number}/${total}` : `${cityName(question.cityId, locale)} · ${number}/${total}`
+}
+
 /** Answers the question on screen right or wrong by clicking (or tapping) the choice found by its label. */
 export async function answer(page: Page, outcome: 'correct' | 'wrong', locale: Locale = 'en', press: (target: Locator) => Promise<void> = (target) => target.click()) {
   await expectState(page, 'question')

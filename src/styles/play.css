@@ -31,6 +31,8 @@
 
 .play-title {
   margin: 0;
+  /* Room above and below the line, so the cut edge of a long title never leaves a diacritic's tip (Ř) behind. */
+  padding-block: var(--space-1);
   overflow: hidden;
   text-align: center;
   text-overflow: ellipsis;
@@ -720,12 +722,14 @@
     position: static;
     padding-top: 0;
   }
+}
 
-  /*
-   * K15: a short landscape screen cannot hold four tall choices and a long sentence at once. The result keeps the
-   * chosen and the correct choice and lets the others go, so both, the verdict, the whole sentence and Next stay in view
-   * right after the answer; the panel scrolls the question away instead.
-   */
+/*
+ * K15: a short landscape screen cannot hold four tall choices and a long sentence at once. The result keeps the
+ * chosen and the correct choice and lets the others go, so both, the verdict, the whole sentence and Next stay in view
+ * right after the answer; the panel scrolls the question away instead. Taller screens show all four.
+ */
+@media (orientation: landscape) and (max-height: 30rem) {
   [data-state='result'] .choices > li:not(:has(.is-correct, .is-wrong)) {
     display: none;
   }
@@ -758,7 +762,6 @@
 /* Brief §6: the third stop shows the marker moving one step along the route. */
 .trail[data-advance] .current {
   animation: trail-advance calc(var(--duration-scene) * 4) var(--ease-out) 2;
-  box-shadow: 0 0 0 var(--focus-ring) var(--color-focus-halo);
 }
 
 @keyframes trail-advance {

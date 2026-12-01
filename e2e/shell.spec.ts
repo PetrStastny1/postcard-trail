@@ -37,7 +37,7 @@ test.describe('title screen', () => {
     ['en', 'streak 0 days'],
     ['cs', 'série 0 dní'],
   ] as const) {
-    test(`the five tiles keep two columns with Settings across, and the progress two whole pairs per row down to 320 px (one per line under the scene on a short landscape screen) in ${locale}`, async ({ page }) => {
+    test(`the five tiles keep two columns with Settings across, and the progress two whole pairs per row down to 320 px in ${locale}`, async ({ page }) => {
       await seedStorage(page, { settings: { locale } })
       for (const size of [
         { width: 320, height: 568 },
@@ -56,14 +56,11 @@ test.describe('title screen', () => {
         expect(Math.abs(settings.left - levels.left)).toBeLessThan(1)
         expect(Math.abs(settings.right - daily.right)).toBeLessThan(1)
         const facts = await page.locator('.title-progress li').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON() as DOMRect))
-        if (size.height < 480) {
-          // A short landscape screen lists them one per line under the scene.
-          for (let index = 1; index < facts.length; index++) expect(facts[index].top).toBeGreaterThan(facts[index - 1].top)
-        } else {
-          expect(Math.abs(facts[0].top - facts[1].top), `${size.width} × ${size.height}`).toBeLessThan(1)
-          expect(Math.abs(facts[2].top - facts[3].top)).toBeLessThan(1)
-          expect(facts[2].top).toBeGreaterThan(facts[0].top)
-        }
+        expect(Math.abs(facts[0].top - facts[1].top), `${size.width} × ${size.height}`).toBeLessThan(1)
+        expect(Math.abs(facts[2].top - facts[3].top)).toBeLessThan(1)
+        expect(facts[2].top).toBeGreaterThan(facts[0].top)
+        // On a landscape screen the facts stand in the right column under the tiles, as in the mockup.
+        if (size.width > size.height) expect(facts[0].left).toBeGreaterThanOrEqual(levels.left)
         // Each fact on one line, never broken inside, and none leaves the screen.
         for (const fact of await page.locator('.title-progress li').all()) {
           const lines = await fact.evaluate((item) => new Set([...item.getClientRects()].map((rect) => Math.round(rect.top))).size)
@@ -71,6 +68,8 @@ test.describe('title screen', () => {
         }
         expect(Math.max(...facts.map((fact) => fact.right))).toBeLessThanOrEqual(size.width)
         await expect(page.locator('.title-progress li').nth(3)).toHaveText(streak)
+        // Everything down to the progress is in view without scrolling, as in the mockup.
+        await expect(page.locator('.title-progress')).toBeInViewport({ ratio: 1 })
       }
     })
   }

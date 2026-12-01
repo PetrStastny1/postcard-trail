@@ -52,10 +52,9 @@ export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDail
     element('li', {}, plural('title.streak', totals.dailyStreak)),
   )
 
-  // In landscape the panel scrolls on its own when a short viewport cannot hold it; the progress stays outside it, so
-  // on a short landscape screen it can stand under the scene.
-  const panel = element('div', { class: 'title-panel' }, play, element('div', { class: 'title-menu' }, ...tiles))
+  // In landscape the panel scrolls on its own when a short viewport cannot hold it.
+  const panel = element('div', { class: 'title-panel' }, play, element('div', { class: 'title-menu' }, ...tiles), progress)
   markMoreContent(panel)
 
-  return element('main', { class: 'title' }, logo, titleScene(), panel, progress)
+  return element('main', { class: 'title' }, logo, titleScene(), panel)
 }

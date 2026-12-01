@@ -1,6 +1,6 @@
 import { devices, expect, test, type Locator, type Page } from '@playwright/test'
 import type { Stop } from '../src/content/types.ts'
-import { answer, cityName, currentQuestion, expectState, inspectPlayLayout, installClock, pauseClock, savedGame, savedSection } from './game.ts'
+import { answer, currentQuestion, titleBeforeResult, expectState, inspectPlayLayout, installClock, pauseClock, savedGame, savedSection } from './game.ts'
 
 // K12: the first Easy game through the real UI, from an empty storage to Hard unlocked, on a desktop and on phones.
 
@@ -41,19 +41,21 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   await pauseClock(page)
   await press(page.getByRole('button', { name: 'Play · Easy' }))
   const next = () => press(page.locator('.next'))
+  // Play deals at random, so a flag question (PAR02, P01) may come up anywhere: its bar and stake name no city or count.
   const title = async () => {
     const { question, game } = await currentQuestion(page)
-    return `${cityName(question.cityId)} · ${game.stopIndex + 1}/10`
+    return titleBeforeResult(question, game.stopIndex + 1, 10)
   }
 
   // 1: correct.
   await expectState(page, 'question')
   await expect(page.locator('.play-title')).toHaveText(await title())
   await expect(page.locator('.difficulty')).toHaveText('Easy')
-  await expect(page.locator('.stake')).toHaveText('At stake: Postcard 0/2')
+  const flagFirst = (await currentQuestion(page)).question.hidesCityBeforeAnswer
+  await expect(page.locator('.stake')).toHaveText(flagFirst ? 'At stake: Postcard' : 'At stake: Postcard 0/2')
   await answer(page, 'correct', 'en', press)
   await expect(page.locator('.result-word')).toHaveText('Correct!')
-  await expect(page.locator('.stake')).toHaveText('At stake: Postcard 1/2')
+  await expect(page.locator('.stake')).toHaveText(flagFirst ? 'At stake: Postcard' : 'At stake: Postcard 1/2')
   await next()
 
   // 2: 50:50, then a wrong answer among the two left.
@@ -106,7 +108,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   const remaining5 = (await savedGame(page)).remainingMs
   await reloadAndContinue(page, press)
   await expectState(page, 'question')
-  await expect(page.locator('.play-title')).toHaveText(`${cityName(question5.cityId)} · 5/10`)
+  await expect(page.locator('.play-title')).toHaveText(titleBeforeResult(question5, 5, 10))
   await expect(page.locator('.question')).toHaveText(stop5.question.en)
   expect(await choiceLabels(page)).toEqual(order)
   expect((await savedGame(page)).remainingMs).toBe(remaining5)
@@ -118,7 +120,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   await expect(pause(page, 'Pauza')).toBeVisible()
   await expect(page.locator('.question')).toHaveText(stop5.question.cs)
   expect(await choiceLabels(page)).toEqual(labelsIn(stop5, order, 'en', 'cs'))
-  await expect(page.locator('.play-title')).toHaveText(`${cityName(question5.cityId, 'cs')} · 5/10`)
+  await expect(page.locator('.play-title')).toHaveText(titleBeforeResult(question5, 5, 10, 'cs'))
   await expect(page.locator('.difficulty')).toHaveText('Lehká')
   await press(pause(page, 'Pauza').getByRole('button', { name: 'Nastavení' }))
   await press(page.getByRole('dialog', { name: 'Nastavení' }).getByRole('button', { name: 'English' }))

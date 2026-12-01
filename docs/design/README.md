@@ -44,7 +44,7 @@ Klíčová obrazovka je otázka zastávky a její výsledek. Schválil ji arbitr
 **Na šířku.**
 - Scéna vlevo, velikost podle výšky.
 - Vpravo panel, ve kterém otázka, sázka, volby a řádek akcí tvoří jednu skupinu svisle na střed. Panel se posouvá jen při dlouhém textu.
-- Výsledek (K15): hned po odpovědi bez vstupu hráče je celá věta po odpovědi uvnitř viditelné plochy a nezakrývá ji přilepený řádek, stín ani horní pruh; vidět je i verdikt, „Další“, zvolená a správná volba. Výsledek proto ponechá jen zvolenou a správnou volbu (ostatní volby a místa po 50:50 zmizí) a panel posune na konec, otázka smí odjet nahoru. Ověřuje `e2e/result-landscape.spec.ts` nad všemi 200 otázkami v EN i CS na 568 × 320, 640 × 360 a 844 × 390 po správné, chybné odpovědi, vypršení a po 50:50, i s fontem DejaVu Sans.
+- Výsledek (K15): hned po odpovědi bez vstupu hráče je celá věta po odpovědi uvnitř viditelné plochy a nezakrývá ji přilepený řádek, stín ani horní pruh; vidět je i verdikt, „Další“, zvolená a správná volba. Na nízkém rámu na šířku (výška do 30rem: 568 × 320, 640 × 360, 844 × 390) proto výsledek ponechá jen zvolenou a správnou volbu (ostatní volby a místa po 50:50 zmizí) a panel posune na konec, otázka smí odjet nahoru. Vyšší obrazovky na šířku (tablet, 1440 × 900) ukazují ve výsledku všechny čtyři volby. Ověřuje `e2e/result-landscape.spec.ts` nad všemi 200 otázkami v EN i CS na 568 × 320, 640 × 360 a 844 × 390 po správné, chybné odpovědi, vypršení a po 50:50, i s fontem DejaVu Sans.
 
 **Stavy.**
 - Načítání: obraz se stavem, volby i žolíky zakázané a vizuálně neaktivní, čas ukazuje plný limit otázky.

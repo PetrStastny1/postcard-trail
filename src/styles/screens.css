@@ -623,6 +623,18 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   min-width: 0;
 }
 
+/*
+ * A scroller that holds the pinned row does not fade its edge, as the fade would dim the row; the row instead casts the
+ * shadow of the game's action row while content continues under it.
+ */
+.window-body.has-more:has(.is-pinned) {
+  mask-image: none;
+}
+
+.window-body.has-more .window-actions.is-pinned {
+  box-shadow: 0 -12px 12px -10px color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
 .window-actions.is-pinned > .primary {
   flex-basis: 100%;
 }

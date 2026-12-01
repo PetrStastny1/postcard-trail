@@ -6,8 +6,10 @@ import { controlSelector, expectUsableLayout } from './layout.ts'
 
 const d1Sizes = [
   { width: 320, height: 568 },
+  { width: 375, height: 812 },
   { width: 568, height: 320 },
   { width: 640, height: 360 },
+  { width: 844, height: 390 },
   { width: 836, height: 470 },
   { width: 1031, height: 580 },
 ] as const

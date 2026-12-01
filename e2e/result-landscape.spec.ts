@@ -206,3 +206,21 @@ for (const locale of locales) {
     })
   }
 }
+
+for (const size of [
+  { width: 1440, height: 900 },
+  { width: 1024, height: 768 },
+]) {
+  test(`on a taller landscape screen ${size.width} × ${size.height} the result keeps all four choices and the whole sentence`, async ({ page }) => {
+    await page.setViewportSize(size)
+    const game = savedGame('easy', questionsOf('easy').slice(0, 10), 1)
+    await page.goto('/')
+    await continueSavedGame(page, game)
+    const question = game.stops[0]
+    await page.keyboard.press(String(question.choiceIds.findIndex((choiceId) => choiceId !== question.correctChoiceId) + 1))
+    await expect(page.locator('.play')).toHaveAttribute('data-state', 'result')
+    for (const choice of await page.locator('.choice').all()) await expect(choice).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.result-sentence')).toBeInViewport({ ratio: 1 })
+    expect(await resultProblems(page)).toEqual([])
+  })
+}

@@ -85,6 +85,10 @@ function stakeText({ piece, progress, earnedNow }: PlayStake): string {
   return t(keys.count, { count: progress.correct })
 }
 
+function overlaps(a: DOMRect, b: DOMRect): boolean {
+  return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+}
+
 /**
  * The same cut of Europe for every flight, the one around all released cities with a margin in the outline's aspect
  * ratio, so the cut never hints where a flag question's city lies.
@@ -459,6 +463,12 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       const label = text.getBoundingClientRect()
       const shift = Math.max(0, area.left - label.left) - Math.max(0, label.right - area.right)
       text.setAttribute('x', String(Number(text.getAttribute('x')) + shift * unit))
+    }
+    // The question mark of a flag question lands in the middle of the cut; a name it would cover moves above its city.
+    const mark = svg.querySelector('.flight-unknown circle')
+    const fromName = svg.querySelector<SVGTextElement>('.flight-name')
+    if (mark && fromName && overlaps(mark.getBoundingClientRect(), fromName.getBoundingClientRect())) {
+      fromName.setAttribute('y', String(from.point.y - 12 * unit))
     }
     // An animation on the document timeline, not frame callbacks, so it lands on time whatever drives the page's timers.
     const flight = dot.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }], {

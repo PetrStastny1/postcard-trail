@@ -83,10 +83,26 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* A short portrait screen (320 × 568) keeps the progress under the two-line condition in view with tighter rows. */
+/* A short portrait screen (320 × 568) keeps everything down to the progress in view: tighter rows and a lower scene. */
 @media (orientation: portrait) and (max-height: 37.5rem) {
   .title {
     --title-gap: var(--space-2);
+  }
+
+  .title-scene {
+    width: min(100%, 30dvh);
+  }
+
+  .title {
+    padding-block: max(var(--space-2), env(safe-area-inset-top)) max(var(--space-2), env(safe-area-inset-bottom));
+  }
+
+  .title .logo {
+    font-size: var(--text-title);
+  }
+
+  .title-menu .secondary {
+    padding-block: var(--space-1);
   }
 }
 
@@ -98,12 +114,11 @@
   .title {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto minmax(0, auto) auto 1fr;
+    grid-template-rows: 1fr auto minmax(0, auto) 1fr;
     grid-template-areas:
       'scene .'
       'scene logo'
       'scene panel'
-      'scene progress'
       'scene .';
     column-gap: var(--space-6);
     row-gap: 0;
@@ -124,8 +139,10 @@
     max-height: 100%;
   }
 
+  /* In the right column the facts start where the text of the tiles starts, as in the mockup. */
   .title-progress {
-    grid-area: progress;
+    justify-content: start;
+    padding-inline: var(--space-3);
   }
 
   .title-panel {
@@ -155,12 +172,11 @@
 @media (orientation: landscape) and (max-height: 30rem) {
   .title {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-rows: 1fr auto minmax(0, auto) auto 1fr;
+    grid-template-rows: 1fr auto minmax(0, auto) 1fr;
     grid-template-areas:
       '. panel'
       'logo panel'
       'scene panel'
-      'progress panel'
       '. panel';
     column-gap: var(--space-4);
   }
@@ -171,22 +187,35 @@
   }
 
   .title {
-    --title-gap: var(--space-2);
+    --title-gap: var(--space-1);
+    --title-menu-gap: var(--space-1);
+  }
+
+  .title-panel {
+    padding-block: var(--space-1);
   }
 
   /* Labels wrap to two lines in the narrow column here; tighter tiles keep the panel whole with the storage notice. */
   .title-menu .secondary {
-    padding-block: var(--space-1);
+    min-height: var(--hit-target);
+    padding-block: 0;
   }
 
   /*
-   * Under the scene the progress takes one fact per line, as the column is narrow and the scene gives way to it; the
-   * small size leaves room for a wider system font (DejaVu Sans on Linux).
+   * Under the tiles the progress keeps two pairs per row in the small size, which leaves room for a wider system font
+   * (DejaVu Sans on Linux); Play takes the height of a control, so the panel holds everything with the storage notice.
    */
   .title-progress {
-    grid-template-columns: max-content;
-    margin-top: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8em, calc(50% - var(--space-2)))), max-content));
+    gap: 0 var(--space-3);
+    padding-inline: var(--space-1);
     font-size: var(--text-small);
+    line-height: var(--leading-tight);
+  }
+
+  .title-play {
+    min-height: var(--hit-target);
+    font-size: var(--text-control);
   }
 }
 
