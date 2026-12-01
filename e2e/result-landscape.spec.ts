@@ -50,9 +50,10 @@ async function continueSavedGame(page: Page, game: GameState) {
     ([key, data]) => localStorage.setItem(key, JSON.stringify({ version: 1, data })),
     [storageKey('active-game'), { ownerTabId: 'k15', game }] as const,
   )
-  await expect(page.locator('.title-play')).toBeVisible()
+  // Generous waits: the test runs 4 800 answers, and a busy CI machine may take a moment for the routes or a scene.
+  await expect(page.locator('.title-play')).toBeVisible({ timeout: 15_000 })
   await page.locator('.title-play').click({ force: true })
-  await expect(page.locator('[data-focus-id="pause-continue"]')).toBeVisible()
+  await expect(page.locator('[data-focus-id="pause-continue"]')).toBeVisible({ timeout: 15_000 })
   await page.locator('[data-focus-id="pause-continue"]').click({ force: true })
   await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
 }
