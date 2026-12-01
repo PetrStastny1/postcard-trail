@@ -186,7 +186,7 @@
   "map.legend": "Legenda mapy",
   "map.keyCorrect": "Otázky města, které jsi zodpověděl správně, z 10",
   "map.keyStamps": "Pohlednice, stříbrné a zlaté razítko. Plná tečka je získaná.",
-  "map.keyGroup": "Blízká města pohromadě, klepnutím se přiblíží",
+  "map.keyGroup": "Blízká města pohromadě. Vyber a mapa se přiblíží.",
   "map.empty": "Zahraj první hru a města se začnou plnit.",
   "stamps.has": "má: {pieces}",
   "stamps.none": "zatím bez pohlednice a razítek",
@@ -195,7 +195,7 @@
   "stamps.condition.gold": "obě expertní otázky správně",
   "city.right": "správně",
   "city.postcardMissing": "Pohlednice zatím chybí",
-  "city.hint": "Klepnutím na odehranou otázku uvidíš scénu, otázku, správnou odpověď a větu po odpovědi. Z mapy se nehraje.",
+  "city.hint": "Otevři odehranou otázku a uvidíš scénu, otázku, správnou odpověď a větu po odpovědi. Z mapy se nehraje.",
   "tile.correct": "{level} {number}, správně",
   "tile.wrong": "{level} {number}, zatím ne správně",
   "tile.unplayed": "{level} {number}, ještě nehraná",
@@ -216,5 +216,7 @@
   "collection.state.complete": "hotová",
   "collection.awaitingPostcard": "Razítko je otištěné. Karta čeká na pohlednici za 2 lehké otázky.",
   "daily.today": "Dnes, {date}",
-  "daily.slots": "Pořadí otázek"
+  "daily.slots": "Pořadí otázek",
+  "daily.unknown": ", výsledek neznámý",
+  "daily.unknownNote": "Bez značky: hra si ukládá jen dnešní skóre, ne které odpovědi byly správně."
 }

@@ -205,6 +205,7 @@ test('a day done shows its cities right and wrong from the questions ever answer
   await seedStorage(page, { 'daily-scores': { [today]: { correct: 2, questionCount: 5 } }, 'correct-questions': [first, second] })
   await openDailyOn(page, `${today}T08:00:00Z`)
   await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 2 ? ', correct' : ', not correct'}`))
+  await expect(daily(page).locator('.daily-unknown-note')).toHaveCount(0)
 
   // Five ever right but two today: the three wrong answers cannot be told from the save.
   await page.evaluate(
@@ -213,6 +214,19 @@ test('a day done shows its cities right and wrong from the questions ever answer
   )
   await page.reload()
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
-  await expect(daily(page).locator('.result-city[data-correct="unknown"]')).toHaveText(slots.map((question) => cityName(question.cityId)))
+  await expect(daily(page).locator('.result-city[data-correct="unknown"]')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
+  await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Without a mark: the game keeps only today’s score, not which answers were right.')
   await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
+})
+
+test('a day done whose right answers are missing from the progress shows no city as wrong', async ({ page }) => {
+  const slots = dailyGame(today).stops
+  await seedStorage(page, { settings: { ...untimedSettings, locale: 'cs', untimed: false }, 'daily-scores': { [today]: { correct: 2, questionCount: 5 } } })
+  await page.clock.install({ time: new Date(`${today}T08:00:00Z`) })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
+  await expect(daily(page).locator('.result-city')).toHaveCount(5)
+  await expect(daily(page).locator('.result-city[data-correct="false"]')).toHaveCount(0)
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId, 'cs')}, výsledek neznámý`))
+  await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Bez značky: hra si ukládá jen dnešní skóre, ne které odpovědi byly správně.')
 })

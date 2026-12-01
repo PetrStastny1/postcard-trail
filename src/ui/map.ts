@@ -70,9 +70,14 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
 
   /**
    * Every group's target is as wide as the longest count in words, so all groups are measured the same way, with room
-   * on both sides for the focus ring drawn inside the target, which would vanish on the navy label.
+   * on both sides for the focus ring drawn inside the target. Measured once per label style: one line, or compact.
    */
-  function groupWidth(): number {
+  const groupWidths = new Map<boolean, number>()
+  function groupWidth(compact: boolean): number {
+    const known = groupWidths.get(compact)
+    if (known !== undefined) return known
+    const compactBefore = points.classList.contains('is-compact')
+    points.classList.toggle('is-compact', compact)
     const probes = Array.from({ length: cities.length - 1 }, (_, index) => element('span', { class: 'map-group', 'aria-hidden': 'true' }, plural('map.group', index + 2)))
     for (const probe of probes) {
       // Out of the flow, so it shrinks to its words instead of stretching across the map.
@@ -82,7 +87,10 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
     points.append(...probes)
     const widest = Math.max(...probes.map((probe) => probe.getBoundingClientRect().width))
     for (const probe of probes) probe.remove()
-    return Math.ceil(widest + 4 * cssPixels('--focus-ring'))
+    points.classList.toggle('is-compact', compactBefore)
+    const measured = Math.ceil(widest + 4 * cssPixels('--focus-ring'))
+    groupWidths.set(compact, measured)
+    return measured
   }
 
   function drawPoints(focusCityId?: string): void {
@@ -91,9 +99,9 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
     const target = cssPixels('--hit-target')
     // Wide group targets would chain close groups into one too wide to zoom apart: on a small map the count and its
     // word go on two lines.
-    points.classList.remove('is-compact')
-    if (groupWidth() > width / 4) points.classList.add('is-compact')
-    const groupTarget = Math.max(groupWidth(), target)
+    const compact = groupWidth(false) > width / 4
+    points.classList.toggle('is-compact', compact)
+    const groupTarget = Math.max(groupWidth(compact), target)
     const clusters = clusterCities(placed, view, { width, height: frame.clientHeight, target, groupWidth: groupTarget })
     const key = JSON.stringify([view, clusters])
     if (key === drawnKey && focusCityId === undefined) return

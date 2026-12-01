@@ -184,6 +184,12 @@
   text-align: center;
 }
 
+/* A focused group turns its label to the light side, so the ring around it is seen even where the label fills it. */
+.map-cluster:focus-visible .map-group {
+  background: var(--color-on-ink);
+  color: var(--color-ink);
+}
+
 .map-label {
   position: absolute;
   padding: 0 var(--space-1);
@@ -1233,20 +1239,14 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 /* The state in words; it takes a second line on a narrow card instead of a symbol. */
 .card-tag {
   align-self: end;
-  padding: 2px var(--space-2);
-  border: 1px dashed var(--color-ink-soft);
-  border-radius: var(--radius-sm);
-  background: var(--color-paper);
+  color: var(--color-ink-soft);
   font-size: var(--text-small);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
 }
 
 .postcard-card[data-state='complete'] .card-tag {
-  border-style: solid;
-  border-color: var(--color-ink);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  color: var(--color-correct);
 }
 
 /*
@@ -1302,6 +1302,12 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 .daily-state {
   margin: 0;
   font-weight: var(--weight-semibold);
+}
+
+.daily-unknown-note {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
 }
 
 .daily-slots {
@@ -1380,10 +1386,14 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
     padding-top: var(--space-3);
   }
 
+  /* The number beside the level and the time, both on one left edge, the whole centred in the slot. */
   .daily-slots li {
     grid-template-columns: auto auto;
+    justify-content: center;
+    justify-items: start;
     column-gap: var(--space-1);
     padding-block: var(--space-1);
+    text-align: start;
   }
 
   .slot-number {

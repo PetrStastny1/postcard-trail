@@ -1,5 +1,5 @@
 import type { Catalog, CatalogCity, Difficulty, Stop } from '../content/types.ts'
-import { collection, titleTotals } from '../game/logic/collection.ts'
+import { collection, earnedPieces, titleTotals } from '../game/logic/collection.ts'
 import { dailyStreak, hasDailyResult, utcDateOf } from '../game/logic/daily.ts'
 import { dailyChallenge, startDailyGame, type DailyChallenge } from '../game/logic/dailyChallenge.ts'
 import { levelTimeLimitMs, startLevelGame, type GameState } from '../game/logic/game.ts'
@@ -422,7 +422,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     const progress = session.storage.loadProgress()
     return mapScreen({
       cities: mapCities(progress, catalog),
-      isNewPlayer: progress.playedQuestionIds.length === 0,
+      // A player with a postcard from the previous version has already filled a city.
+      isNewPlayer: progress.playedQuestionIds.length === 0 && earnedPieces(progress, catalog).length === 0,
       locale: session.settings.locale,
       onOpenCity: openCityDetail,
       onClose: () => showTitle('title-map'),
@@ -531,16 +532,24 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   }
 
   /**
-   * Today's cities right and wrong. The save keeps only the day's score, so the outcomes come from the questions ever
-   * answered right: one never answered right was wrong today. When more of them were ever right than today's score, a
-   * question answered right in an earlier game may have been wrong today, so those are shown without a verdict.
+   * Today's cities right and wrong, as far as the save can tell: it keeps only the day's score, so the verdicts come
+   * from the questions ever answered right, and only a certain one is shown.
+   * - As many ever right as today's score: exactly those were right today, the rest wrong.
+   * - More ever right: a question right in an earlier game may have been wrong today, so those have no verdict; one
+   *   never answered right was wrong today.
+   * - Fewer ever right (a damaged or other progress section): nothing is certain, so no city has a verdict.
    */
   function dailyCities(challenge: DailyChallenge, correctToday: number): DailyCity[] {
     const everRight = new Set(session.storage.loadProgress().correctQuestionIds)
-    const exact = challenge.slots.filter((slot) => everRight.has(slot.questionId)).length === correctToday
+    const everRightCount = challenge.slots.filter((slot) => everRight.has(slot.questionId)).length
+    const verdict = (questionId: string): boolean | null => {
+      if (everRightCount < correctToday) return null
+      if (everRight.has(questionId)) return everRightCount === correctToday ? true : null
+      return false
+    }
     return challenge.slots.map((slot) => ({
       name: (catalog.cities.find((city) => city.id === slot.cityId) as CatalogCity).name[session.settings.locale],
-      correct: everRight.has(slot.questionId) ? (exact ? true : null) : false,
+      correct: verdict(slot.questionId),
     }))
   }
 

@@ -186,7 +186,7 @@
   "map.legend": "Map key",
   "map.keyCorrect": "Questions of the city you’ve answered right, out of 10",
   "map.keyStamps": "Postcard, silver and gold stamp. A filled dot is collected.",
-  "map.keyGroup": "Close cities together. Tap to zoom in.",
+  "map.keyGroup": "Close cities together. Select to zoom in.",
   "map.empty": "Play your first game and the cities will start to fill up.",
   "stamps.has": "has: {pieces}",
   "stamps.none": "no postcard or stamps yet",
@@ -195,7 +195,7 @@
   "stamps.condition.gold": "both Expert questions right",
   "city.right": "right",
   "city.postcardMissing": "No postcard yet",
-  "city.hint": "Tap a played question to see its scene, the question, the correct answer and the sentence after the answer. Nothing is played from the map.",
+  "city.hint": "Open a played question to see its scene, the question, the correct answer and the sentence after the answer. Nothing is played from the map.",
   "tile.correct": "{level} {number}, right",
   "tile.wrong": "{level} {number}, not right yet",
   "tile.unplayed": "{level} {number}, not played yet",
@@ -212,9 +212,11 @@
   "collection.ruleGold": "gold for both Expert.",
   "collection.state.missing": "not collected yet",
   "collection.state.postcard": "postcard collected",
-  "collection.state.waiting": "waiting for its postcard",
+  "collection.state.waiting": "awaiting postcard",
   "collection.state.complete": "complete",
   "collection.awaitingPostcard": "The stamp is in. The card is waiting for its postcard: 2 Easy questions right.",
   "daily.today": "Today, {date}",
-  "daily.slots": "Order of the questions"
+  "daily.slots": "Order of the questions",
+  "daily.unknown": ", result not known",
+  "daily.unknownNote": "Without a mark: the game keeps only today’s score, not which answers were right."
 }

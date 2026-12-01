@@ -116,6 +116,8 @@ function field(block, name) {
     .split('\n')
     .find((line) => line.startsWith(label))
     ?.slice(label.length)
+    // A line ending in CRLF keeps its CR after the split; the value ends before it, as it did with a RegExp.
+    .replace(/\r$/, '')
   if (!value) throw new Error(`Missing ${name} in ${block.split('\n')[0]}`)
   return value
 }

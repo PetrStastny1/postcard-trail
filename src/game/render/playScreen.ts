@@ -406,6 +406,9 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     shape('path', { class: 'flight-line', d: `M${from.point.x} ${from.point.y}L${target.x} ${target.y}` })
     const marks: { node: SVGElement; radius?: number; point?: MapPoint; dy?: number }[] = []
     marks.push({ node: shape('circle', { class: 'flight-city', cx: from.point.x, cy: from.point.y }), radius: 6 })
+    // The dot flies under the names, whose halo keeps a name whole where the dot passes it.
+    const dot = shape('circle', { class: 'flight-dot', cx: from.point.x, cy: from.point.y })
+    marks.push({ node: dot, radius: 9 })
     const name = (city: FlightCity, dy: number) => {
       const text = shape('text', { class: 'flight-name', x: city.point.x, 'text-anchor': 'middle', 'data-city-x': city.point.x, 'data-city-y': city.point.y, 'data-dy': dy })
       text.textContent = city.name
@@ -415,8 +418,6 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       marks.push({ node: shape('circle', { class: 'flight-city', cx: to.point.x, cy: to.point.y }), radius: 6 })
       name(to, -12)
     }
-    const dot = shape('circle', { class: 'flight-dot', cx: from.point.x, cy: from.point.y })
-    marks.push({ node: dot, radius: 9 })
     if (!to) {
       const unknown = document.createElementNS(svgNamespace, 'g')
       unknown.setAttribute('class', 'flight-unknown')

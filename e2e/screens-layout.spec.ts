@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { seedGame, seedStorage } from './game.ts'
+import { dailyGame, seedGame, seedStorage } from './game.ts'
 import { expectUsableLayout, layoutSizes } from './layout.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
@@ -65,7 +65,7 @@ async function expectOneRowHeight(page: Page) {
   expect(heights).toHaveLength(1)
 }
 
-/** The state of a card in words stays whole inside its card, on two lines if it must. */
+/** The state of a card in words stays whole inside its card, on two lines at most. */
 async function expectCardTagsWhole(page: Page) {
   const problems = await page.locator('.card-tag').evaluateAll((tags) =>
     tags.flatMap((tag) => {
@@ -73,7 +73,8 @@ async function expectCardTagsWhole(page: Page) {
       const card = (tag.closest('.postcard-card') as HTMLElement).getBoundingClientRect()
       const cut = tag.scrollWidth > tag.clientWidth + 1 || tag.scrollHeight > tag.clientHeight + 1
       const outside = box.left < card.left || box.right > card.right || box.bottom > card.bottom
-      return cut || outside ? [`"${tag.textContent}" is cut or leaves its card`] : []
+      const lines = Math.round(box.height / parseFloat(getComputedStyle(tag).lineHeight))
+      return [...(cut || outside ? [`"${tag.textContent}" is cut or leaves its card`] : []), ...(lines > 2 ? [`"${tag.textContent}" takes ${lines} lines`] : [])]
     }),
   )
   expect(await page.locator('.card-tag').count()).toBeGreaterThan(0)
@@ -182,7 +183,12 @@ for (const locale of ['en', 'cs'] as const) {
       for (const [state, time, sections] of [
         ['not offered', '2026-11-30T08:00:00Z', {}],
         ['in progress', '2026-12-05T08:00:00Z', { 'active-game': { ownerTabId: 'closed-tab', game: dailyGameBeforeLastNext('2026-12-05', 1) } }],
-        ['done', '2026-12-05T08:00:00Z', { 'daily-scores': { '2026-12-05': { correct: 2, questionCount: 5 } } }],
+        [
+          'done',
+          '2026-12-05T08:00:00Z',
+          // Two right today, and those two questions in the progress, as the game itself saves them.
+          { 'daily-scores': { '2026-12-05': { correct: 2, questionCount: 5 } }, 'correct-questions': dailyGame('2026-12-05').stops.slice(0, 2).map((question) => question.stopId) },
+        ],
       ] as const) {
         test(`the daily overview ${state} is usable`, async ({ page }) => {
           await seedStorage(page, { settings: settingsIn(locale), ...sections })

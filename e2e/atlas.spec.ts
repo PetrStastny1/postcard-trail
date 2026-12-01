@@ -39,7 +39,7 @@ for (const device of [
       await expect(page.locator('.map-key li')).toHaveText([
         '3Questions of the city you’ve answered right, out of 10',
         'Postcard, silver and gold stamp. A filled dot is collected.',
-        '4 citiesClose cities together. Tap to zoom in.',
+        '4 citiesClose cities together. Select to zoom in.',
       ])
       await expect(page.locator('.city-name')).toHaveText(catalog.cities.map((city) => city.name.en))
       await expect(page.locator('.city-count > [aria-hidden="true"]')).toHaveText(catalog.cities.map(() => '0/10'))
@@ -158,7 +158,7 @@ for (const device of [
       await expect(page.locator('.postcard-card .postcard-name')).toHaveText(catalog.cities.map((city) => city.name.en))
       await expect(card(page, 'paris')).toHaveAccessibleName('Paris , no postcard or stamps yet , not collected yet')
       await expect(card(page, 'london')).toHaveAccessibleName('London , has: postcard , postcard collected')
-      await expect(card(page, 'prague').locator('.card-tag')).toHaveText(', waiting for its postcard')
+      await expect(card(page, 'prague').locator('.card-tag')).toHaveText(', awaiting postcard')
       await expect(card(page, 'prague').locator('.card-tag')).toBeVisible()
       await expect(card(page, 'rome').locator('.card-tag')).toHaveText(', complete')
       await expect(card(page, 'paris').locator('.card-tag')).toHaveCount(0)
@@ -305,6 +305,22 @@ test.describe('the map at 568 × 320', () => {
     expect(problems).toEqual([])
   }
 
+  /**
+   * A focused group turns its label light, so its focus ring shows even on a compact label that fills the target; an
+   * unfocused group keeps its navy label.
+   */
+  async function expectFocusedGroupStandsOut(page: Page) {
+    const colours = await page.locator('.map-points').evaluate((points) => {
+      const background = (node: Element | null) => (node ? getComputedStyle(node).backgroundColor : null)
+      return {
+        focused: background(points.querySelector('.map-cluster:focus-visible .map-group')),
+        other: background(points.querySelector('.map-cluster:not(:focus) .map-group')),
+      }
+    })
+    expect(colours.focused).toBe('rgb(255, 255, 255)')
+    if (colours.other !== null) expect(colours.other).toBe('rgb(21, 31, 68)')
+  }
+
   /** The city's own target inside the map frame: at least 44 × 44 px and on top at its centre. */
   async function expectOwnTarget(page: Page, point: Locator) {
     const target = await point.boundingBox()
@@ -349,6 +365,7 @@ test.describe('the map at 568 × 320', () => {
               await page.keyboard.press('Tab')
             }
             expect(await point.evaluate((node) => node.tabIndex >= 0 && node.matches(':focus-visible')), `${city.id} target has the keyboard focus`).toBe(true)
+            if (!single) await expectFocusedGroupStandsOut(page)
             await page.keyboard.press('Enter')
           } else await point.tap()
           if (single) break

@@ -82,8 +82,10 @@ function dailySlots(): HTMLElement {
   )
 }
 
-function dailyCities(cities: DailyCity[]): HTMLElement {
-  return element(
+/** Today's cities right and wrong; a city without a verdict says so, and a note under the list tells why. */
+function dailyCities(cities: DailyCity[]): HTMLElement[] {
+  const spoken = (correct: boolean | null) => (correct === null ? 'daily.unknown' : correct ? 'summary.correct' : 'summary.wrong')
+  const list = element(
     'ol',
     { class: 'result-cities', 'aria-label': t('summary.dailyCities') },
     ...cities.map(({ name, correct }) =>
@@ -92,10 +94,11 @@ function dailyCities(cities: DailyCity[]): HTMLElement {
         { class: 'result-city', 'data-correct': correct === null ? 'unknown' : String(correct) },
         correct === null ? element('span', { class: 'result-city-icon', 'aria-hidden': 'true' }) : icon(correct ? 'check' : 'close', { class: 'result-city-icon' }),
         element('span', {}, name),
-        ...(correct === null ? [] : [element('span', { class: 'visually-hidden' }, t(correct ? 'summary.correct' : 'summary.wrong'))]),
+        element('span', { class: 'visually-hidden' }, t(spoken(correct))),
       ),
     ),
   )
+  return cities.some(({ correct }) => correct === null) ? [list, element('p', { class: 'daily-unknown-note' }, t('daily.unknownNote'))] : [list]
 }
 
 /**
@@ -117,7 +120,7 @@ export function dailyScreen({ utcDate, state, streak, locale, playText, onStart,
     content.push(element('p', { class: 'daily-state' }, t('daily.notOffered', { date: formatUtcDate(state.firstUtcDate, locale, { dateStyle: 'long' }) })))
   } else {
     if (state.status === 'done') {
-      if (state.cities) content.push(dailyCities(state.cities))
+      if (state.cities) content.push(...dailyCities(state.cities))
     } else content.push(dailySlots())
     const message = t(state.status === 'available' ? 'daily.available' : state.status === 'inProgress' ? 'daily.inProgress' : 'daily.done')
     content.push(element('p', { class: 'daily-state' }, message), dailyStats(state, streak))
