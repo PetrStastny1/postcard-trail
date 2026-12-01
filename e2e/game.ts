@@ -1,6 +1,9 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import type { Catalog, Locale, Route, Stop } from '../src/content/types.ts'
+import type { Catalog, Difficulty, Locale, Route, Stop } from '../src/content/types.ts'
+import { dailyChallenge, startDailyGame } from '../src/game/logic/dailyChallenge.ts'
+import { startLevelGame, type GameQuestion, type GameState } from '../src/game/logic/game.ts'
+import { firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
 
 export const storageKey = (section: string) => `postcard-trail:${section}`
@@ -10,6 +13,89 @@ const readJson = (path: string): unknown => JSON.parse(readFileSync(new URL(path
 export const readRoute = (cityId: string) => readJson(`../src/content/routes/${cityId}.json`) as Route
 export const catalog = readJson('../src/content/catalog.json') as Catalog
 export const paris = readRoute('paris')
+/** Every stop of the released cities by ID. */
+export const allStops = new Map<string, Stop>(catalog.cities.flatMap((city) => readRoute(city.id).stops.map((stop) => [stop.id, stop] as const)))
+export const stopById = (stopId: string) => allStops.get(stopId) as Stop
+export const cityName = (cityId: string, locale: Locale = 'en') => catalog.cities.find((city) => city.id === cityId)?.name[locale] ?? cityId
+
+/**
+ * A level game as the game itself would deal and save it, but with chosen questions: by default the first question of
+ * the level from each of the first ten cities in catalog order.
+ */
+export function levelGame(
+  level: Difficulty = 'easy',
+  { questionIds, gameId = 'seeded-game', untimed = false }: { questionIds?: string[]; gameId?: string; untimed?: boolean } = {},
+): GameState {
+  const ids = questionIds ?? catalog.cities.slice(0, 10).map((city) => city.questionIds[level][0])
+  const cityOf = (questionId: string) => catalog.cities.find((city) => city.questionIds[level].includes(questionId))?.id ?? ''
+  return startLevelGame({
+    deal: { level, questions: ids.map((questionId) => ({ questionId, cityId: cityOf(questionId), levelRoundNumber: 1 })) },
+    stops: [...allStops.values()],
+    gameId,
+    startedAtMs: 1,
+    progress: firstPlayerProgress(catalog),
+    catalog,
+    untimed,
+    random: () => 0.5,
+  })
+}
+
+/** The daily challenge of the given UTC date as the game would start it. */
+export function dailyGame(utcDate: string, gameId = 'seeded-daily'): GameState {
+  const challenge = dailyChallenge(catalog, utcDate)
+  if (!challenge) throw new Error(`No daily challenge on ${utcDate}`)
+  return startDailyGame({ challenge, stops: [...allStops.values()], gameId, startedAtMs: 1, progress: firstPlayerProgress(catalog), catalog, untimed: false })
+}
+
+/** The saved game as the page stored it. */
+export async function savedGame(page: Page): Promise<GameState> {
+  return (await savedSection<{ game: GameState }>(page, 'active-game')).game
+}
+
+/** The question on screen and its stop, read from the saved game, so the test never reads the answer from the page. */
+export async function currentQuestion(page: Page): Promise<{ question: GameQuestion; stop: Stop; game: GameState }> {
+  const game = await savedGame(page)
+  const question = game.stops[game.stopIndex]
+  return { question, stop: stopById(question.stopId), game }
+}
+
+/** Answers the question on screen right or wrong by clicking (or tapping) the choice found by its label. */
+export async function answer(page: Page, outcome: 'correct' | 'wrong', locale: Locale = 'en', press: (target: Locator) => Promise<void> = (target) => target.click()) {
+  await expectState(page, 'question')
+  const { stop } = await currentQuestion(page)
+  await press(outcome === 'correct' ? correctChoice(page, stop, locale) : await wrongChoice(page, stop, locale))
+  await expectState(page, 'result')
+}
+
+/** Plays the given outcomes from the question on screen, clicking Next after each. */
+export async function playQuestions(page: Page, outcomes: ('correct' | 'wrong')[], locale: Locale = 'en') {
+  for (const outcome of outcomes) {
+    await answer(page, outcome, locale)
+    await page.locator('.next').click()
+  }
+}
+
+/** Seeds a saved game owned by no open tab; the title offers Continue. */
+export async function seedGame(page: Page, game: GameState, sections: Record<string, unknown> = {}) {
+  await seedStorage(page, { 'route-migration': { formatNoticePending: false }, ...sections, 'active-game': { ownerTabId: 'seeded-tab', game } })
+}
+
+/** Starts a new game with Play from the title and waits for its first question. */
+export async function startNewGame(page: Page, { pausedClock = false } = {}) {
+  if (pausedClock) await installClock(page)
+  await page.goto('/')
+  const play = page.locator('.title-play')
+  await expect(play).toBeVisible()
+  if (pausedClock) await pauseClock(page)
+  await play.click()
+  await expectState(page, 'question')
+}
+
+/** Continues the saved game from the title; a restored game waits in the pause, which Continue closes. */
+export async function continueGame(page: Page) {
+  await page.locator('.title-play').click()
+  await page.getByRole('dialog').getByRole('button', { name: /^(Continue|Pokračovat)$/ }).click()
+}
 
 /** Writes saved sections before the first load only, so a reload keeps what the game saved since. */
 export async function seedStorage(page: Page, sections: Record<string, unknown>) {

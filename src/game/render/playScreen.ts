@@ -460,19 +460,15 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       const shift = Math.max(0, area.left - label.left) - Math.max(0, label.right - area.right)
       text.setAttribute('x', String(Number(text.getAttribute('x')) + shift * unit))
     }
-    return new Promise((landed) => {
-      const start = performance.now()
-      const step = (now: number) => {
-        const progress = Math.min(1, (now - start) / flightMs)
-        const eased = 1 - (1 - progress) ** 3
-        dot.setAttribute('cx', String(from.point.x + (target.x - from.point.x) * eased))
-        dot.setAttribute('cy', String(from.point.y + (target.y - from.point.y) * eased))
-        if (progress < 1) return void requestAnimationFrame(step)
-        layer.remove()
-        main.inert = false
-        landed()
-      }
-      requestAnimationFrame(step)
+    // An animation on the document timeline, not frame callbacks, so it lands on time whatever drives the page's timers.
+    const flight = dot.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }], {
+      duration: flightMs,
+      easing: 'cubic-bezier(0.33, 1, 0.68, 1)',
+      fill: 'forwards',
+    })
+    return flight.finished.then(() => {
+      layer.remove()
+      main.inert = false
     })
   }
 
