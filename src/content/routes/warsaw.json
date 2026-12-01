@@ -379,12 +379,12 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/WAW07.webp",
       "sceneAlt": {
-        "en": "A smooth tall column beneath a bronze figure with a cross and sword",
-        "cs": "Vysoký hladký sloup pod bronzovou postavou s křížem a mečem"
+        "en": "A bronze figure with a cross and a sword high on a slender smooth shaft above steps, with colourful houses behind",
+        "cs": "Bronzová postava s křížem a mečem vysoko na štíhlém hladkém dříku nad stupni, za ní barevné domy"
       },
       "question": {
-        "en": "Which Warsaw monument is a bronze figure with a sword and a cross on a tall column?",
-        "cs": "Který samostatný varšavský pomník tvoří bronzová postava s mečem a křížem na vysokém sloupu?"
+        "en": "Which freestanding Warsaw monument raises a bronze figure with a sword and a cross high above the square?",
+        "cs": "Který samostatný varšavský pomník nese vysoko nad náměstím bronzovou postavu s mečem a křížem?"
       },
       "choices": [
         {
@@ -592,8 +592,8 @@
         {
           "id": "d",
           "label": {
-            "en": "Modlin Fortress",
-            "cs": "Pevnost Modlin"
+            "en": "Fort Bema",
+            "cs": "Fort Bema"
           }
         }
       ],
@@ -603,14 +603,15 @@
         "cs": "Na konci Nowomiejské je dobře vidět oblý cihlový pás s cimbuřím a kulatými věžicemi nad lomeným průchodem."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Warsaw_Barbican"
+        "https://en.wikipedia.org/wiki/Warsaw_Barbican",
+        "https://pl.wikipedia.org/wiki/Fort_Bema"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Barbakan_w_Warszawie_-_03.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Nad bránou se stáčí cihlová obranná zeď s kulatými věžicemi a cimbuřím. Citadela a Modlin mají rozlehlé zemní či cihelné valy, královský hrad dlouhý palácový front."
+      "distinguishingFeature": "Nad bránou se stáčí cihlová obranná zeď s kulatými věžicemi a cimbuřím. Citadela a Fort Bema mají rozlehlé zemní či cihelné valy s příkopy, královský hrad dlouhý palácový front."
     }
   ]
 }

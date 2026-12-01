@@ -38,7 +38,7 @@ Původní stav: Petr 30. 11. 2026 schválil variantu A (rozhodnutí níže), dal
 | Těžká | 5–8 | 80 | 4 | 188 |
 | Expert | 9–10 | 40 | 2 | 94 |
 
-Vídeň a Varšava mají zatím zástupné scény. Otázky i tak fungují, protože pod zástupnou scénou je popis.
+Vídeň a Varšava měly do 2. 12. 2026 zástupné scény s popisem pod obrázkem; od té doby mají finální scény všechna města.
 
 ## Co platí ve všech variantách
 

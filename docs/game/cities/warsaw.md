@@ -2,12 +2,12 @@
 
 **Trasa** — Plac Defilad → Saská zahrada → Krakowskie Przedmieście → Staré Město → Barbakan.
 **Pohlednice** — scéna WAW08.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Ilustrace všech deseti zastávek porovnány s texty 2. 12. 2026, místo a popis scény WAW05 a popisy scén WAW06 a WAW10 upraveny podle nich. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Ilustrace všech deseti zastávek porovnány s texty 2. 12. 2026, místo a popis scény WAW05 a popisy scén WAW06 a WAW10 upraveny podle nich; otázka a popis scény WAW07 bez slova sloup, chybná volba WAW10 Fort Bema místo pevnosti Modlin mimo Varšavu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## WAW01 · Lehká
 
 - **Místo CS / EN** — Na Plac Defilad / On Plac Defilad.
-- **Scéna** — Stupňovitá věž Paláce kultury s hodinami a vysokou špičkou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Stupňovitá výšková stavba s hodinami a vysokou špičkou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Vysoký stupňovitý kamenný blok s velkými hodinami a dlouhou štíhlou špicí / A tall stepped stone block with large clocks and a long slender spire.
 - **CS** — Která varšavská dominanta má stupňovitou věž s hodinami a dlouhou špicí? **Palác kultury a vědy** · Královský hrad · Varšavský barbakan · Národní stadion.
 - **EN** — Which Warsaw landmark has this stepped tower with clocks and a long spire? **Palace of Culture and Science** · Royal Castle · Warsaw Barbican · National Stadium.
@@ -51,7 +51,7 @@
 ## WAW05 · Těžká
 
 - **Místo CS / EN** — Na kraji Hradního náměstí / At the edge of Castle Square.
-- **Scéna** — Pohled od Hradního náměstí do posledního úseku Krakowskie Przedmieście: vlevo samostatná hranatá zvonice se zelenou kupolí a vedle ní světlé průčelí kostela se sloupy a trojúhelníkovým štítem, vpravo řada barevných měšťanských domů do dálky, uliční názvy mimo záběr.
+- **Scéna** — Pohled od Hradního náměstí do dlouhé ulice vedoucí od náměstí k jihu: vlevo samostatná hranatá zvonice se zelenou kupolí a vedle ní světlé průčelí kostela s pilastry a trojúhelníkovým štítem, vpravo řada barevných měšťanských domů do dálky, uliční názvy mimo záběr.
 - **Popis scény CS / EN** — Samostatná hranatá zvonice se zelenou kupolí vlevo na začátku dlouhé dlážděné ulice, kterou vpravo lemují barevné domy / A freestanding square bell tower with a green cupola on the left at the start of a long paved street lined with colourful houses on the right.
 - **CS** — Která varšavská ulice ústí k Hradnímu náměstí přímo vedle samostatné zvonice svaté Anny? **Krakowskie Przedmieście** · Nowy Świat · Marszałkowska · Świętokrzyska.
 - **EN** — Which Warsaw street reaches Castle Square beside the freestanding St Anne’s bell tower? **Krakowskie Przedmieście** · Nowy Świat · Marszałkowska · Świętokrzyska.
@@ -62,7 +62,7 @@
 ## WAW06 · Těžká
 
 - **Místo CS / EN** — Na Plac Zamkowy / On Castle Square.
-- **Scéna** — Šikmý pohled z dlážděného náměstí na dlouhé červené průčelí s oranžovou střechou a vikýři, nad vstupní branou hranolová hodinová věž se zelenou špicí, sloup na náměstí mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Scéna** — Šikmý pohled z dlážděného náměstí na dlouhé červené průčelí s oranžovou střechou a vikýři, nad vstupní branou hranolová hodinová věž se zelenou špicí, pomník na náměstí mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Dlouhé červené průčelí v šikmém pohledu, nad vstupní branou hodinová věž se zelenou špicí / A long red façade seen at an angle, with a green-spired clock tower above the entrance gate.
 - **CS** — Kterou stavbu máš před sebou? Prezidentský palác · Palác ve Wilanówě · **Královský hrad** · Palác Krasińských.
 - **EN** — Which building is in front of you? Presidential Palace · Wilanów Palace · **Royal Castle** · Krasiński Palace.
@@ -73,10 +73,10 @@
 ## WAW07 · Těžká
 
 - **Místo CS / EN** — Pod vysokým sloupem na Hradním náměstí / Below the tall column on Castle Square.
-- **Scéna** — Vysoký hladký sloup pod bronzovou postavou s křížem a mečem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vysoký hladký sloup pod bronzovou postavou s křížem a mečem / A smooth tall column beneath a bronze figure with a cross and sword.
-- **CS** — Který samostatný varšavský pomník tvoří bronzová postava s mečem a křížem na vysokém sloupu? **Sloup Zikmunda III.** · Pomník Mikuláše Koperníka · Pomník knížete Poniatowského · Pomník Varšavského povstání.
-- **EN** — Which Warsaw monument is a bronze figure with a sword and a cross on a tall column? **Sigismund’s Column** · Nicolaus Copernicus Monument · Prince Poniatowski Monument · Warsaw Uprising Monument.
+- **Scéna** — Bronzová postava s korunou, křížem a mečem vysoko na štíhlém hladkém dříku s korintskou hlavicí nad stupňovitým podstavcem, na stupních sedí lidé, za ní řada barevných domů. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Bronzová postava s křížem a mečem vysoko na štíhlém hladkém dříku nad stupni, za ní barevné domy / A bronze figure with a cross and a sword high on a slender smooth shaft above steps, with colourful houses behind.
+- **CS** — Který samostatný varšavský pomník nese vysoko nad náměstím bronzovou postavu s mečem a křížem? **Sloup Zikmunda III.** · Pomník Mikuláše Koperníka · Pomník knížete Poniatowského · Pomník Varšavského povstání.
+- **EN** — Which freestanding Warsaw monument raises a bronze figure with a sword and a cross high above the square? **Sigismund’s Column** · Nicolaus Copernicus Monument · Prince Poniatowski Monument · Warsaw Uprising Monument.
 - **Po odpovědi CS** — Pod vysokým sloupem na Hradním náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem.
 - **After answering EN** — Below the tall column on Castle Square, you can see a smooth tall column beneath a bronze figure with a cross and sword.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Sigismund%27s_Column>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kolumna_Zygmunta_III_Wazy,Warszawa.jpg>)
@@ -110,9 +110,9 @@
 - **Místo CS / EN** — Na konci Nowomiejské / At the end of Nowomiejska Street.
 - **Scéna** — Oblý cihlový pás s cimbuřím a kulatými věžicemi s kuželovými střechami nad lomeným průchodem, ke kterému vede cihlový most. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Oblý cihlový pás s cimbuřím a kulatými věžicemi nad lomeným průchodem, ke kterému vede most / A curved brick belt with battlements and round turrets above a pointed archway reached by a bridge.
-- **CS** — Které varšavské opevnění má zakřivenou cihlovou zeď s kulatými věžicemi nad bránou Starého Města? **Varšavský barbakan** · Varšavská citadela · Královský hrad · Pevnost Modlin.
-- **EN** — Which Warsaw fortification has a curved brick wall with round turrets above an Old Town gate? **Warsaw Barbican** · Warsaw Citadel · Royal Castle · Modlin Fortress.
+- **CS** — Které varšavské opevnění má zakřivenou cihlovou zeď s kulatými věžicemi nad bránou Starého Města? **Varšavský barbakan** · Varšavská citadela · Královský hrad · Fort Bema.
+- **EN** — Which Warsaw fortification has a curved brick wall with round turrets above an Old Town gate? **Warsaw Barbican** · Warsaw Citadel · Royal Castle · Fort Bema.
 - **Po odpovědi CS** — Na konci Nowomiejské je dobře vidět oblý cihlový pás s cimbuřím a kulatými věžicemi nad lomeným průchodem.
 - **After answering EN** — At the end of Nowomiejska Street, you can see a curved brick belt with battlements and round turrets above a pointed archway.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Warsaw_Barbican>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Barbakan_w_Warszawie_-_03.jpg>)
-- **Rozlišovací znak** — Nad bránou se stáčí cihlová obranná zeď s kulatými věžicemi a cimbuřím. Citadela a Modlin mají rozlehlé zemní či cihelné valy, královský hrad dlouhý palácový front.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Warsaw_Barbican>), [Fort Bema](<https://pl.wikipedia.org/wiki/Fort_Bema>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Barbakan_w_Warszawie_-_03.jpg>)
+- **Rozlišovací znak** — Nad bránou se stáčí cihlová obranná zeď s kulatými věžicemi a cimbuřím. Citadela a Fort Bema mají rozlehlé zemní či cihelné valy s příkopy, královský hrad dlouhý palácový front.
