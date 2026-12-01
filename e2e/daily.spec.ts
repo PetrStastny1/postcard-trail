@@ -201,23 +201,35 @@ test('Start with a level game in progress asks first, and Discard and start begi
 
 test('a day done shows its cities right and wrong from the questions ever answered right, and no verdict where that cannot tell', async ({ page }) => {
   const slots = dailyGame(today).stops
-  const [first, second] = slots.map((question) => question.stopId)
-  await seedStorage(page, { 'daily-scores': { [today]: { correct: 2, questionCount: 5 } }, 'correct-questions': [first, second] })
+  const ids = slots.map((question) => question.stopId)
+  await seedStorage(page, { 'daily-scores': { [today]: { correct: 2, questionCount: 5 } }, 'correct-questions': ids.slice(0, 2), 'played-questions': ids })
   await openDailyOn(page, `${today}T08:00:00Z`)
   await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 2 ? ', correct' : ', not correct'}`))
   await expect(daily(page).locator('.daily-unknown-note')).toHaveCount(0)
 
-  // Five ever right but two today: the three wrong answers cannot be told from the save.
+  // Three ever right but two today: one of those three was wrong today, so none of them has a verdict; the two never
+  // answered right were wrong.
+  await rewriteAndOpenDaily(page, { 'correct-questions': ids.slice(0, 3) })
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 3 ? ', result not known' : ', not correct'}`))
+  await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Without a mark: the game keeps only today’s score, not which answers were right.')
+  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
+
+  // Today's questions missing from the played ones (a schedule changed since, or a damaged section): no verdict at all.
+  await rewriteAndOpenDaily(page, { 'correct-questions': ids.slice(0, 2), 'played-questions': ids.slice(0, 4) })
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
+})
+
+/** Writes saved sections into the open page, reloads it and opens the daily overview again. */
+async function rewriteAndOpenDaily(page: Page, sections: Record<string, unknown>) {
   await page.evaluate(
-    ([key, ids]) => localStorage.setItem(key, JSON.stringify({ version: 1, data: ids })),
-    [storageKey('correct-questions'), slots.map((question) => question.stopId)] as const,
+    (entries) => {
+      for (const [key, data] of entries) localStorage.setItem(key, JSON.stringify({ version: 1, data }))
+    },
+    Object.entries(sections).map(([section, data]) => [storageKey(section), data] as const),
   )
   await page.reload()
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
-  await expect(daily(page).locator('.result-city[data-correct="unknown"]')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
-  await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Without a mark: the game keeps only today’s score, not which answers were right.')
-  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
-})
+}
 
 test('a day done whose right answers are missing from the progress shows no city as wrong', async ({ page }) => {
   const slots = dailyGame(today).stops

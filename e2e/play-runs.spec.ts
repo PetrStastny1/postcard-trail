@@ -406,3 +406,45 @@ for (const size of [
     }
   })
 }
+
+for (const size of [
+  { width: 1440, height: 900 },
+  { width: 375, height: 812 },
+]) {
+  test(`at ${size.width} × ${size.height} the flight from Bratislava to Budapest keeps each name clear of both cities and the other name, the dot over the cities and under the names`, async ({ page }) => {
+    await page.setViewportSize(size)
+    const others = catalog.cities.filter((city) => !['bratislava', 'budapest', 'prague'].includes(city.id)).slice(0, 8)
+    await seedGame(page, levelGame('easy', { questionIds: ['BRA02', 'B01', ...others.map((city) => city.questionIds.easy[0])] }))
+    await page.goto('/')
+    await continueGame(page)
+    await answer(page, 'correct')
+    await page.locator('.next').click()
+    await expect(page.locator('.flight')).toBeVisible()
+    const drawn = await page.evaluate(() => {
+      const box = (node: Element) => node.getBoundingClientRect()
+      const names = [...document.querySelectorAll('.flight-name')].map((name) => ({ text: name.textContent, box: box(name) }))
+      const cities = [...document.querySelectorAll('.flight-city')].map(box)
+      const apart = (a: DOMRect, b: DOMRect) => a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom
+      const order = [...document.querySelectorAll('.flight svg > :not(.map-land)')].map((node) => node.getAttribute('class'))
+      return {
+        order,
+        names: names.map(({ text }) => text),
+        clear: names.every(({ box: name }) => cities.every((city) => apart(name, city))) && apart(names[0].box, names[1].box),
+      }
+    })
+    expect(drawn).toEqual({ order: ['flight-line', 'flight-city', 'flight-city', 'flight-dot', 'flight-name', 'flight-name'], names: ['Bratislava', 'Budapest'], clear: true })
+  })
+}
+
+test('the question mark of a flight to a flag question is drawn without the icons’ outline over it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const others = catalog.cities.filter((city) => !['paris', 'vienna', 'prague'].includes(city.id)).slice(0, 8)
+  await seedGame(page, levelGame('easy', { questionIds: ['VIE02', 'PAR02', ...others.map((city) => city.questionIds.easy[0])] }))
+  await page.goto('/')
+  await continueGame(page)
+  await answer(page, 'correct')
+  await page.locator('.next').click()
+  await expect(page.locator('.flight-unknown')).toBeVisible()
+  expect(await page.locator('.flight-unknown text').evaluate((mark) => getComputedStyle(mark).stroke)).toBe('none')
+  expect(await page.locator('.flight svg > :not(.map-land)').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('class')))).toEqual(['flight-line', 'flight-city', 'flight-unknown', 'flight-dot', 'flight-name'])
+})

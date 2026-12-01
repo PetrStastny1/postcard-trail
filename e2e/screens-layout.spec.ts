@@ -186,8 +186,12 @@ for (const locale of ['en', 'cs'] as const) {
         [
           'done',
           '2026-12-05T08:00:00Z',
-          // Two right today, and those two questions in the progress, as the game itself saves them.
-          { 'daily-scores': { '2026-12-05': { correct: 2, questionCount: 5 } }, 'correct-questions': dailyGame('2026-12-05').stops.slice(0, 2).map((question) => question.stopId) },
+          // Two right today, and today's questions in the progress, as the game itself saves them.
+          {
+            'daily-scores': { '2026-12-05': { correct: 2, questionCount: 5 } },
+            'correct-questions': dailyGame('2026-12-05').stops.slice(0, 2).map((question) => question.stopId),
+            'played-questions': dailyGame('2026-12-05').stops.map((question) => question.stopId),
+          },
         ],
       ] as const) {
         test(`the daily overview ${state} is usable`, async ({ page }) => {

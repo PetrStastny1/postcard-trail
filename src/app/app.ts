@@ -537,13 +537,17 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
    * - As many ever right as today's score: exactly those were right today, the rest wrong.
    * - More ever right: a question right in an earlier game may have been wrong today, so those have no verdict; one
    *   never answered right was wrong today.
-   * - Fewer ever right (a damaged or other progress section): nothing is certain, so no city has a verdict.
+   * - Fewer ever right, or a question of today's slots never played (a damaged progress section, or a schedule that
+   *   changed since the day was played): nothing is certain, so no city has a verdict.
    */
   function dailyCities(challenge: DailyChallenge, correctToday: number): DailyCity[] {
-    const everRight = new Set(session.storage.loadProgress().correctQuestionIds)
+    const progress = session.storage.loadProgress()
+    const everRight = new Set(progress.correctQuestionIds)
+    const played = new Set(progress.playedQuestionIds)
     const everRightCount = challenge.slots.filter((slot) => everRight.has(slot.questionId)).length
+    const allPlayed = challenge.slots.every((slot) => played.has(slot.questionId))
     const verdict = (questionId: string): boolean | null => {
-      if (everRightCount < correctToday) return null
+      if (!allPlayed || everRightCount < correctToday) return null
       if (everRight.has(questionId)) return everRightCount === correctToday ? true : null
       return false
     }

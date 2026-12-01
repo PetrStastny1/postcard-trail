@@ -1116,8 +1116,10 @@ dialog.window.zoom-window[open] {
   fill: var(--color-ink);
 }
 
+/* No outline from the icons' stroke on every svg: drawn over the thin glyph, it hid the question mark. */
 .flight-unknown text {
   fill: var(--color-on-ink);
+  stroke: none;
   font-size: calc(var(--text-title) * var(--unit));
   font-weight: var(--weight-bold);
 }

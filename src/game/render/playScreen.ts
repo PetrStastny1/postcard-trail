@@ -405,20 +405,11 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const target = to?.point ?? { x: flightCut.x + flightCut.width / 2, y: flightCut.y + flightCut.height / 2 }
     shape('path', { class: 'flight-line', d: `M${from.point.x} ${from.point.y}L${target.x} ${target.y}` })
     const marks: { node: SVGElement; radius?: number; point?: MapPoint; dy?: number }[] = []
+    // Drawn in layers: the city marks (or the question mark), the dot flying over them, and the names with their halo
+    // on top, so the dot never vanishes under a mark and a name stays whole where the dot passes it.
     marks.push({ node: shape('circle', { class: 'flight-city', cx: from.point.x, cy: from.point.y }), radius: 6 })
-    // The dot flies under the names, whose halo keeps a name whole where the dot passes it.
-    const dot = shape('circle', { class: 'flight-dot', cx: from.point.x, cy: from.point.y })
-    marks.push({ node: dot, radius: 9 })
-    const name = (city: FlightCity, dy: number) => {
-      const text = shape('text', { class: 'flight-name', x: city.point.x, 'text-anchor': 'middle', 'data-city-x': city.point.x, 'data-city-y': city.point.y, 'data-dy': dy })
-      text.textContent = city.name
-    }
-    name(from, 24)
-    if (to) {
-      marks.push({ node: shape('circle', { class: 'flight-city', cx: to.point.x, cy: to.point.y }), radius: 6 })
-      name(to, -12)
-    }
-    if (!to) {
+    if (to) marks.push({ node: shape('circle', { class: 'flight-city', cx: to.point.x, cy: to.point.y }), radius: 6 })
+    else {
       const unknown = document.createElementNS(svgNamespace, 'g')
       unknown.setAttribute('class', 'flight-unknown')
       const circle = document.createElementNS(svgNamespace, 'circle')
@@ -432,6 +423,17 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       svg.append(unknown)
       marks.push({ node: circle, radius: 16 }, { node: mark, point: target, dy: 8 })
     }
+    const dot = shape('circle', { class: 'flight-dot', cx: from.point.x, cy: from.point.y })
+    marks.push({ node: dot, radius: 9 })
+    const name = (city: FlightCity, dy: number) => {
+      const text = shape('text', { class: 'flight-name', x: city.point.x, 'text-anchor': 'middle', 'data-city-x': city.point.x, 'data-city-y': city.point.y, 'data-dy': dy })
+      text.textContent = city.name
+    }
+    // Each name first tries the side of its city away from the other end of the flight.
+    const below = 24
+    const above = -12
+    name(from, target.y > from.point.y ? above : below)
+    if (to) name(to, to.point.y >= from.point.y ? below : above)
     const layer = element('div', { class: 'flight', 'aria-hidden': 'true' }, svg)
     root.append(layer)
     main.inert = true
@@ -442,17 +444,19 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       if (radius !== undefined) node.setAttribute('r', String(radius * unit))
       if (point && dy !== undefined) node.setAttribute('y', String(point.y + dy * unit))
     }
-    // Each name takes the first place by its city (below, above, right, left) that stays inside the cut and clear of
-    // the question mark a flag question lands on; failing all, the first one that stays inside.
+    // Each name takes the first place by its city (its preferred side, the other side, right, left) that stays inside
+    // the cut and clear of the city marks, the question mark and the names placed before it; failing that, the first
+    // one inside and clear of the marks, then the first one inside.
     const area = svg.getBoundingClientRect()
-    const mark = svg.querySelector('.flight-unknown')
     const inside = (box: DOMRect) => box.left >= area.left && box.right <= area.right && box.top >= area.top && box.bottom <= area.bottom
+    const markBoxes = [...svg.querySelectorAll('.flight-city, .flight-unknown circle')].map((node) => node.getBoundingClientRect())
+    const placedNames: DOMRect[] = []
     for (const text of svg.querySelectorAll<SVGTextElement>('.flight-name')) {
       const city = Number(text.dataset.cityX)
       const cityY = Number(text.dataset.cityY)
       const places = [
         { x: city, y: cityY + Number(text.dataset.dy) * unit, anchor: 'middle' },
-        { x: city, y: cityY + (Number(text.dataset.dy) > 0 ? -12 : 24) * unit, anchor: 'middle' },
+        { x: city, y: cityY + (Number(text.dataset.dy) > 0 ? above : below) * unit, anchor: 'middle' },
         { x: city + 12 * unit, y: cityY + 5 * unit, anchor: 'start' },
         { x: city - 12 * unit, y: cityY + 5 * unit, anchor: 'end' },
       ]
@@ -461,9 +465,15 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
         text.setAttribute('y', String(place.y))
         text.setAttribute('text-anchor', place.anchor)
         const box = text.getBoundingClientRect()
-        return { place, inside: inside(box), clear: !mark || !overlaps(box, mark.getBoundingClientRect()) }
+        return {
+          place,
+          inside: inside(box),
+          clearOfMarks: markBoxes.every((mark) => !overlaps(box, mark)),
+          clearOfNames: placedNames.every((other) => !overlaps(box, other)),
+        }
       })
-      const chosen = fits.find((fit) => fit.inside && fit.clear) ?? fits.find((fit) => fit.inside) ?? fits[0]
+      const chosen =
+        fits.find((fit) => fit.inside && fit.clearOfMarks && fit.clearOfNames) ?? fits.find((fit) => fit.inside && fit.clearOfMarks) ?? fits.find((fit) => fit.inside) ?? fits[0]
       text.setAttribute('x', String(chosen.place.x))
       text.setAttribute('y', String(chosen.place.y))
       text.setAttribute('text-anchor', chosen.place.anchor)
@@ -471,6 +481,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       const box = text.getBoundingClientRect()
       const shift = Math.max(0, area.left - box.left) - Math.max(0, box.right - area.right)
       if (shift !== 0) text.setAttribute('x', String(chosen.place.x + shift * unit))
+      placedNames.push(text.getBoundingClientRect())
     }
     // An animation on the document timeline, not frame callbacks, so it lands on time whatever drives the page's timers.
     const flight = dot.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }], {

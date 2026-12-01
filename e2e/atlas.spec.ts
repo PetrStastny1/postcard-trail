@@ -48,6 +48,15 @@ for (const device of [
       for (const dot of await page.locator('.map-point:not(.map-cluster) .map-dot').all()) await expect(dot).toHaveText('0')
     })
 
+    test('a player with only postcards from the previous version is no new player: the map has no empty-state sentence', async ({ page }) => {
+      await seedStorage(page, { ...noNotice, 'legacy-postcards': ['paris'] })
+      await page.goto('/')
+      await control(page, 'title-map').click()
+      await expect(page.locator('.city-row')).toHaveCount(20)
+      await expect(page.locator('.map-empty')).toHaveCount(0)
+      await expect(stamp(row(page, 'paris'), 'postcard')).toHaveAttribute('data-earned', 'true')
+    })
+
     test('the map shows right answers and stamps; the city detail has the postcard, three stamps and ten tiles; a played tile opens its question; nothing is played', async ({ page }) => {
       await seedStorage(page, {
         ...noNotice,
