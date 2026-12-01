@@ -5,10 +5,10 @@ import { plural, t } from '../i18n/index.ts'
 import { element, icon } from './element.ts'
 import { windowScreen } from './windowBar.ts'
 
-/** A city of today's challenge and whether its question is answered right. */
+/** A city of today's challenge and whether its question was answered right today, `null` when that is not known. */
 export interface DailyCity {
   name: string
-  correct: boolean
+  correct: boolean | null
 }
 
 /**
@@ -89,10 +89,10 @@ function dailyCities(cities: DailyCity[]): HTMLElement {
     ...cities.map(({ name, correct }) =>
       element(
         'li',
-        { class: 'result-city', 'data-correct': String(correct) },
-        icon(correct ? 'check' : 'close', { class: 'result-city-icon' }),
+        { class: 'result-city', 'data-correct': correct === null ? 'unknown' : String(correct) },
+        correct === null ? element('span', { class: 'result-city-icon', 'aria-hidden': 'true' }) : icon(correct ? 'check' : 'close', { class: 'result-city-icon' }),
         element('span', {}, name),
-        element('span', { class: 'visually-hidden' }, t(correct ? 'summary.correct' : 'summary.wrong')),
+        ...(correct === null ? [] : [element('span', { class: 'visually-hidden' }, t(correct ? 'summary.correct' : 'summary.wrong'))]),
       ),
     ),
   )

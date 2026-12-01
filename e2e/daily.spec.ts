@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { answer, catalog, cityName, correctChoice, dailyGame, expectState, levelGame, recordedEvents, savedGame, savedSection, seedGame, seedStorage, stopById, textOutsideChoices, wrongChoice } from './game.ts'
+import { answer, catalog, cityName, correctChoice, dailyGame, expectState, levelGame, recordedEvents, savedGame, savedSection, seedGame, seedStorage, stopById, storageKey, textOutsideChoices, wrongChoice } from './game.ts'
 import { windowHome } from './screens.ts'
 
 const today = '2026-12-05'
@@ -188,4 +188,22 @@ test('Start with a level game in progress asks first, and Discard and start begi
     { name: 'game_started', mode: 'daily', resumed: false },
   ])
   expect((await savedGame(page)).daily).toEqual({ utcDate: today, catalogEffectiveUtcDate: catalog.versions[0].effectiveUtcDate })
+})
+
+test('a day done shows its cities right and wrong from the questions ever answered right, and no verdict where that cannot tell', async ({ page }) => {
+  const slots = dailyGame(today).stops
+  const [first, second] = slots.map((question) => question.stopId)
+  await seedStorage(page, { 'daily-scores': { [today]: { correct: 2, questionCount: 5 } }, 'correct-questions': [first, second] })
+  await openDailyOn(page, `${today}T08:00:00Z`)
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 2 ? ', correct' : ', not correct'}`))
+
+  // Five ever right but two today: the three wrong answers cannot be told from the save.
+  await page.evaluate(
+    ([key, ids]) => localStorage.setItem(key, JSON.stringify({ version: 1, data: ids })),
+    [storageKey('correct-questions'), slots.map((question) => question.stopId)] as const,
+  )
+  await page.reload()
+  await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
+  await expect(daily(page).locator('.result-city[data-correct="unknown"]')).toHaveText(slots.map((question) => cityName(question.cityId)))
+  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
 })

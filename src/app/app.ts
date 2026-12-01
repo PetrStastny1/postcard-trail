@@ -514,7 +514,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     else if (active?.kind === 'daily') state = { status: 'inProgress', question: active.stopIndex + 1 }
     else if (hasDailyResult(scores, utcDate)) {
       const { correct, questionCount } = scores[utcDate]
-      state = { status: 'done', correct, questionCount, cities: questionCount === challenge.slots.length ? dailyCities(challenge) : null }
+      state = { status: 'done', correct, questionCount, cities: questionCount === challenge.slots.length ? dailyCities(challenge, correct) : null }
     } else state = { status: 'available' }
     return dailyScreen({
       utcDate,
@@ -531,14 +531,16 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   }
 
   /**
-   * Today's cities, each marked right when its question is among the questions ever answered right. The save keeps only
-   * the day's score, so a question answered right in an earlier game shows right here too.
+   * Today's cities right and wrong. The save keeps only the day's score, so the outcomes come from the questions ever
+   * answered right: one never answered right was wrong today. When more of them were ever right than today's score, a
+   * question answered right in an earlier game may have been wrong today, so those are shown without a verdict.
    */
-  function dailyCities(challenge: DailyChallenge): DailyCity[] {
-    const correct = new Set(session.storage.loadProgress().correctQuestionIds)
+  function dailyCities(challenge: DailyChallenge, correctToday: number): DailyCity[] {
+    const everRight = new Set(session.storage.loadProgress().correctQuestionIds)
+    const exact = challenge.slots.filter((slot) => everRight.has(slot.questionId)).length === correctToday
     return challenge.slots.map((slot) => ({
       name: (catalog.cities.find((city) => city.id === slot.cityId) as CatalogCity).name[session.settings.locale],
-      correct: correct.has(slot.questionId),
+      correct: everRight.has(slot.questionId) ? (exact ? true : null) : false,
     }))
   }
 

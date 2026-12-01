@@ -816,6 +816,12 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   color: var(--color-on-wrong);
 }
 
+/* A daily city whose answer today is not known from the save: an empty ring, no verdict. */
+.result-city[data-correct='unknown'] .result-city-icon {
+  border: var(--border) dashed var(--color-ink-soft);
+  background: transparent;
+}
+
 .summary-news,
 .summary-goals {
   display: grid;
