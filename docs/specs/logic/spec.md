@@ -280,7 +280,7 @@ export function rejectEmptyIds(gameId: string, questions: GameQuestion[]): void 
 export const dailySlotLevels: readonly Difficulty[] // ['easy', 'easy', 'hard', 'hard', 'expert']
 export interface DailySlot { level: Difficulty; cityId: string; questionId: string }
 export interface DailyChallenge { utcDate: string; catalogEffectiveUtcDate: string; roundNumber: number; dayInRound: number; slots: DailySlot[] }
-export interface DailyScore { correct: number; questionCount: 3 | 5 } // 3 = výsledek dnešní verze
+export interface DailyScore { correct: number; questionCount: 3 | 5 } // 3 = výsledek z verze s trasami, 5 = nový formát
 /** Keyed by the UTC date the game started on; keys are sorted ascending. */
 export type DailyScores = Record<string, DailyScore>
 export const emptyDailyScores: DailyScores

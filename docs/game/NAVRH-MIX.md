@@ -410,7 +410,7 @@ Ve variantě C je místo řádku „Brzy“ věta „Pohlednici dostaneš za hru
 
 ## Co se tím mění v BRIEF a v kódu (po schválení)
 
-Zatím se nic nestaví. Pro představu o rozsahu:
+Rozsah změny, jak byl odhadnut před stavbou:
 
 - **BRIEF:** §1, §2, §3, §5 (obtížnost a kola), §6, §7, §10, §12 (slučování nových oddílů), §13 (události `game_started` a podobné místo `route_*`), §15 a §18.
 - **Logika** (`src/game/logic`):
