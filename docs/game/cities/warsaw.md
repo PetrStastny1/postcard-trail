@@ -2,7 +2,7 @@
 
 **Trasa** — Plac Defilad → Saská zahrada → Krakowskie Przedmieście → Staré Město → Barbakan.
 **Pohlednice** — scéna WAW08.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Ilustrace všech deseti zastávek porovnány s texty 2. 12. 2026, místo a popis scény WAW05 a popisy scén WAW06 a WAW10 upraveny podle nich. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## WAW01 · Lehká
 
@@ -50,9 +50,9 @@
 
 ## WAW05 · Těžká
 
-- **Místo CS / EN** — Pod schody k vyhlídce na zvonici / Below the steps up to the bell tower lookout.
-- **Scéna** — Doložený průhled posledním úsekem Krakowskie Przedmieście vedle zvonice a směrem k hraně Hradního náměstí, uliční názvy mimo záběr.
-- **Popis scény CS / EN** — Samostatná hranatá zvonice na hraně staré ulice, která se otevírá do širšího prostranství / A freestanding square bell tower next to an old street opening onto a broad square.
+- **Místo CS / EN** — Na kraji Hradního náměstí / At the edge of Castle Square.
+- **Scéna** — Pohled od Hradního náměstí do posledního úseku Krakowskie Przedmieście: vlevo samostatná hranatá zvonice se zelenou kupolí a vedle ní světlé průčelí kostela se sloupy a trojúhelníkovým štítem, vpravo řada barevných měšťanských domů do dálky, uliční názvy mimo záběr.
+- **Popis scény CS / EN** — Samostatná hranatá zvonice se zelenou kupolí vlevo na začátku dlouhé dlážděné ulice, kterou vpravo lemují barevné domy / A freestanding square bell tower with a green cupola on the left at the start of a long paved street lined with colourful houses on the right.
 - **CS** — Která varšavská ulice ústí k Hradnímu náměstí přímo vedle samostatné zvonice svaté Anny? **Krakowskie Przedmieście** · Nowy Świat · Marszałkowska · Świętokrzyska.
 - **EN** — Which Warsaw street reaches Castle Square beside the freestanding St Anne’s bell tower? **Krakowskie Przedmieście** · Nowy Świat · Marszałkowska · Świętokrzyska.
 - **Po odpovědi CS** — Na konci Krakowskie Przedmieście stojí zvonice svaté Anny u vstupu na Hradní náměstí.
@@ -62,8 +62,8 @@
 ## WAW06 · Těžká
 
 - **Místo CS / EN** — Na Plac Zamkowy / On Castle Square.
-- **Scéna** — Dlouhé červené průčelí s hodinovou věží nad vstupem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dlouhé červené průčelí s hodinovou věží nad vstupem / A long red façade with a clock tower above the entrance.
+- **Scéna** — Šikmý pohled z dlážděného náměstí na dlouhé červené průčelí s oranžovou střechou a vikýři, nad vstupní branou hranolová hodinová věž se zelenou špicí, sloup na náměstí mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlouhé červené průčelí v šikmém pohledu, nad vstupní branou hodinová věž se zelenou špicí / A long red façade seen at an angle, with a green-spired clock tower above the entrance gate.
 - **CS** — Kterou stavbu máš před sebou? Prezidentský palác · Palác ve Wilanówě · **Královský hrad** · Palác Krasińských.
 - **EN** — Which building is in front of you? Presidential Palace · Wilanów Palace · **Royal Castle** · Krasiński Palace.
 - **Po odpovědi CS** — Na Plac Zamkowy je dobře vidět dlouhé červené průčelí s hodinovou věží nad vstupem.
@@ -108,11 +108,11 @@
 ## WAW10 · Expert
 
 - **Místo CS / EN** — Na konci Nowomiejské / At the end of Nowomiejska Street.
-- **Scéna** — Oblý cihlový pás s cimbuřím a kulatými věžicemi nad kamenným průchodem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Oblý cihlový pás s cimbuřím a kulatými věžicemi nad kamenným průchodem / A curved brick belt with battlements and round turrets above a stone passage.
+- **Scéna** — Oblý cihlový pás s cimbuřím a kulatými věžicemi s kuželovými střechami nad lomeným průchodem, ke kterému vede cihlový most. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Oblý cihlový pás s cimbuřím a kulatými věžicemi nad lomeným průchodem, ke kterému vede most / A curved brick belt with battlements and round turrets above a pointed archway reached by a bridge.
 - **CS** — Které varšavské opevnění má zakřivenou cihlovou zeď s kulatými věžicemi nad bránou Starého Města? **Varšavský barbakan** · Varšavská citadela · Královský hrad · Pevnost Modlin.
 - **EN** — Which Warsaw fortification has a curved brick wall with round turrets above an Old Town gate? **Warsaw Barbican** · Warsaw Citadel · Royal Castle · Modlin Fortress.
-- **Po odpovědi CS** — Na konci Nowomiejské je dobře vidět oblý cihlový pás s cimbuřím a kulatými věžicemi nad kamenným průchodem.
-- **After answering EN** — At the end of Nowomiejska Street, you can see a curved brick belt with battlements and round turrets above a stone passage.
+- **Po odpovědi CS** — Na konci Nowomiejské je dobře vidět oblý cihlový pás s cimbuřím a kulatými věžicemi nad lomeným průchodem.
+- **After answering EN** — At the end of Nowomiejska Street, you can see a curved brick belt with battlements and round turrets above a pointed archway.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Warsaw_Barbican>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Barbakan_w_Warszawie_-_03.jpg>)
 - **Rozlišovací znak** — Nad bránou se stáčí cihlová obranná zeď s kulatými věžicemi a cimbuřím. Citadela a Modlin mají rozlehlé zemní či cihelné valy, královský hrad dlouhý palácový front.

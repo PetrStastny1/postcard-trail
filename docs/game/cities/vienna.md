@@ -2,7 +2,7 @@
 
 **Trasa** — Stephansplatz → Graben → Hofburg → Ringstraße → Karlovo náměstí.
 **Pohlednice** — scéna VIE01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby VIE10 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: VIE10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby VIE10 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: VIE10. Ilustrace všech deseti zastávek porovnány s texty 2. 12. 2026, popisy scén VIE04, VIE05 a VIE06 upraveny podle nich. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## VIE01 · Lehká
 
@@ -40,8 +40,8 @@
 ## VIE04 · Lehká
 
 - **Místo CS / EN** — Na Michaelerplatzu / On Michaelerplatz.
-- **Scéna** — Symetrická brána s páry mohutných sochařských sestav u vstupu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Symetrická brána s páry mohutných sochařských sestav u vstupu / A symmetrical gateway flanked by large sculptural groups.
+- **Scéna** — Prohnuté světlé průčelí Michaelského traktu se zelenou kupolí a korunou nad vysokou obloukovou branou, u brány dva páry mohutných sochařských sousoší, po stranách kašny v nikách, v popředí kavárenský stolek. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Prohnuté světlé průčelí se zelenou kupolí nad obloukovou branou, kterou lemují mohutná sochařská sousoší / A curved pale façade with a green dome above an arched gateway flanked by large sculptural groups.
 - **CS** — Jak se jmenuje vídeňský palác s prohnutým Michaelským křídlem a bohatě zdobenou bránou? **Hofburg** · Schönbrunn · Belvedere · Palais Liechtenstein.
 - **EN** — What is the Vienna palace with the curving St Michael’s Wing and sculpted gateway called? **Hofburg** · Schönbrunn · Belvedere · Palais Liechtenstein.
 - **Po odpovědi CS** — Na Michaelerplatzu je dobře vidět symetrická brána s páry mohutných sochařských sestav u vstupu.
@@ -51,8 +51,8 @@
 ## VIE05 · Těžká
 
 - **Místo CS / EN** — Na Heldenplatzu / On Heldenplatz.
-- **Scéna** — Prohnutá palácová fasáda za loukou a jezdeckou sochou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Prohnutá palácová fasáda za loukou a jezdeckou sochou / A curved palace façade beyond a lawn and equestrian statue.
+- **Scéna** — Vlevo bronzová jezdecká socha na vzpínajícím se koni na vysokém kamenném podstavci, za trávníkem prohnuté palácové křídlo s vystupujícím středním rizalitem a orlem na střeše. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Jezdecká socha na vzpínajícím se koni před trávníkem a prohnutým palácovým křídlem / An equestrian statue on a rearing horse in front of a lawn and a curved palace wing.
 - **CS** — Které vídeňské náměstí má před zakřiveným palácovým křídlem velký trávník s jezdeckými sochami? **Heldenplatz** · Michaelerplatz · Schwarzenbergplatz · Karlsplatz.
 - **EN** — Which Vienna square has a broad lawn and equestrian statues in front of a curved palace wing? **Heldenplatz** · Michaelerplatz · Schwarzenbergplatz · Karlsplatz.
 - **Po odpovědi CS** — Na Heldenplatzu je dobře vidět prohnutá palácová fasáda za loukou a jezdeckou sochou.
@@ -62,8 +62,8 @@
 ## VIE06 · Těžká
 
 - **Místo CS / EN** — Na náměstí před parlamentem / In the square by Parliament.
-- **Scéna** — Řecký portikus a vysoká socha s přilbou a kopím před ním. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Řecký portikus a vysoká socha s přilbou a kopím před ním / A Greek-style portico with a tall helmeted figure holding a spear in front.
+- **Scéna** — Vlevo v popředí kašna s vysokou sochou bohyně s přilbou, kopím a malou zlatou okřídlenou postavou v ruce, za ní řecký sloupový portikus s trojúhelníkovým štítem, ke kterému stoupají zahnuté rampy s bronzovými krotiteli koní. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Kašna s vysokou sochou bohyně s přilbou a kopím před řeckým sloupovým portikem, ke kterému stoupají zahnuté rampy / A fountain with a tall helmeted goddess holding a spear in front of a Greek-style columned portico reached by curving ramps.
 - **CS** — Kterou stavbu máš před sebou? Vídeňská radnice · Burzovní palác · **Rakouský parlament** · Uměleckohistorické muzeum.
 - **EN** — Which building is in front of you? Vienna City Hall · Vienna Stock Exchange · **Austrian Parliament** · Kunsthistorisches Museum.
 - **Po odpovědi CS** — Na náměstí před parlamentem je dobře vidět řecký portikus a vysoká socha s přilbou a kopím před ním.

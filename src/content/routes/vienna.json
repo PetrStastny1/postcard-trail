@@ -199,8 +199,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/VIE04.webp",
       "sceneAlt": {
-        "en": "A symmetrical gateway flanked by large sculptural groups",
-        "cs": "Symetrická brána s páry mohutných sochařských sestav u vstupu"
+        "en": "A curved pale façade with a green dome above an arched gateway flanked by large sculptural groups",
+        "cs": "Prohnuté světlé průčelí se zelenou kupolí nad obloukovou branou, kterou lemují mohutná sochařská sousoší"
       },
       "question": {
         "en": "What is the Vienna palace with the curving St Michael’s Wing and sculpted gateway called?",
@@ -259,8 +259,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/VIE05.webp",
       "sceneAlt": {
-        "en": "A curved palace façade beyond a lawn and equestrian statue",
-        "cs": "Prohnutá palácová fasáda za loukou a jezdeckou sochou"
+        "en": "An equestrian statue on a rearing horse in front of a lawn and a curved palace wing",
+        "cs": "Jezdecká socha na vzpínajícím se koni před trávníkem a prohnutým palácovým křídlem"
       },
       "question": {
         "en": "Which Vienna square has a broad lawn and equestrian statues in front of a curved palace wing?",
@@ -319,8 +319,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/VIE06.webp",
       "sceneAlt": {
-        "en": "A Greek-style portico with a tall helmeted figure holding a spear in front",
-        "cs": "Řecký portikus a vysoká socha s přilbou a kopím před ním"
+        "en": "A fountain with a tall helmeted goddess holding a spear in front of a Greek-style columned portico reached by curving ramps",
+        "cs": "Kašna s vysokou sochou bohyně s přilbou a kopím před řeckým sloupovým portikem, ke kterému stoupají zahnuté rampy"
       },
       "question": {
         "en": "Which building is in front of you?",

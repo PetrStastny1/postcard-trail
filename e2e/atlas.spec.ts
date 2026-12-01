@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { catalog, cityName, recordedEvents, savedSection, seedGame, seedStorage, stopById, storageKey } from './game.ts'
 import { continueToSummary, levelGameBeforeLastNext, mapDrawn } from './screens.ts'
@@ -6,7 +5,6 @@ import { continueToSummary, levelGameBeforeLastNext, mapDrawn } from './screens.
 // K18, K8, K19: the knowledge map with the city detail and its played questions, the collection with its stamps and the
 // card detail, and what the game summary announces, on a desktop and in the mobile view.
 
-const placeholderStopIds = (JSON.parse(readFileSync(new URL('../public/scenes/placeholders.json', import.meta.url), 'utf8')) as { stopIds: string[] }).stopIds
 const noNotice = { 'route-migration': { formatNoticePending: false } }
 const control = (page: Page, focusId: string) => page.locator(`[data-focus-id="${focusId}"]`).last()
 const row = (page: Page, cityId: string) => control(page, `map-city-${cityId}`)
@@ -123,7 +121,9 @@ for (const device of [
     })
 
     test('a city without its postcard shows its dashed place; a played placeholder scene has its description under it', async ({ page }) => {
-      const stopId = placeholderStopIds[0]
+      // Every scene is final now, so the list names VIE02 to keep it the placeholder this test needs.
+      const stopId = 'VIE02'
+      await page.route('**/scenes/placeholders.json', (route) => route.fulfill({ json: { stopIds: [stopId] } }))
       const city = catalog.cities.find((candidate) => Object.values(candidate.questionIds).some((ids) => ids.includes(stopId)))
       if (!city) throw new Error(`No city plays ${stopId}`)
       await seedStorage(page, { ...noNotice, 'played-questions': [stopId] })

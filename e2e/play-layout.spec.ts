@@ -180,9 +180,9 @@ for (const { scene, lang, size } of everyStopRuns) {
 const tallResults = { en: ['AMS03', 'OSL09', 'STO10', 'BER10', 'B08'], cs: ['HEL10', 'AMS08', 'STO10', 'PAR10', 'B08'] } as const
 // LIS03, LIS08, LIS10, P08, ROM02, ROM09, ROM10, STO03, STO05 and STO10 changed after the measurement, so their question is checked too and also in landscape.
 const replacedStops = ['LIS03', 'LIS08', 'LIS10', 'P08', 'ROM02', 'ROM09', 'ROM10', 'STO03', 'STO05', 'STO10'] as const
-// WAW02 and VIE02 are the placeholders with the longest scene descriptions, so the description band is checked at its
-// tallest the same way.
-const longestDescriptions = ['WAW02', 'VIE02'] as const
+// Every scene is final now, so the description band is checked at its tallest with STO09, the longest scene description
+// in English and Czech, listed as a placeholder.
+const longestDescriptions = ['STO09'] as const
 // STO10 was a placeholder when the results were measured and has its final scene now, so its runs are checked with the
 // final scene and again listed as a placeholder, which brings back the description band the measurement included.
 const finalSinceMeasurement = ['STO10']
@@ -193,7 +193,9 @@ const layoutRuns = [
   ...[{ width: 320, height: 568 }, { width: 568, height: 320 }, { width: 375, height: 812 }].flatMap((size) =>
     (['en', 'cs'] as const).flatMap((lang) => [...replacedStops, ...longestDescriptions].map((stopId) => ({ size, lang, stopId, question: true }))),
   ),
-].flatMap((run) => (finalSinceMeasurement.includes(run.stopId) ? [false, true] : [false]).map((listedAsPlaceholder) => ({ ...run, listedAsPlaceholder })))
+].flatMap((run) =>
+  (finalSinceMeasurement.includes(run.stopId) ? [false, true] : [longestDescriptions.some((id) => id === run.stopId)]).map((listedAsPlaceholder) => ({ ...run, listedAsPlaceholder })),
+)
 for (const { size, lang, stopId, question, listedAsPlaceholder } of layoutRuns) {
   const checked = question ? `question and wrong-answer result of ${stopId} keep` : `wrong-answer result of ${stopId} keeps`
   const scene = listedAsPlaceholder ? ' with its scene listed as a placeholder' : ''
@@ -203,7 +205,7 @@ for (const { size, lang, stopId, question, listedAsPlaceholder } of layoutRuns) 
     await seedStorage(page, { settings: { locale: lang } })
     const stop = stopById(stopId)
     await startParis(page, { pausedClock: true, game: gameStartingWith(stopId) })
-    if (listedAsPlaceholder || longestDescriptions.some((id) => id === stopId)) await expect(page.locator('.scene-caption')).toHaveText(stop.sceneAlt[lang])
+    if (listedAsPlaceholder) await expect(page.locator('.scene-caption')).toHaveText(stop.sceneAlt[lang])
     if (question) expect((await inspectPlayLayout(page)).problems, `${stopId} question`).toEqual([])
     await (await wrongChoice(page, stop, lang)).click()
     await expectState(page, 'result')
