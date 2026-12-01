@@ -18,6 +18,9 @@ export const allStops = new Map<string, Stop>(catalog.cities.flatMap((city) => r
 export const stopById = (stopId: string) => allStops.get(stopId) as Stop
 export const cityName = (cityId: string, locale: Locale = 'en') => catalog.cities.find((city) => city.id === cityId)?.name[locale] ?? cityId
 
+/** Ten cities without a flag question first: Paris, London, Rome, Berlin, Madrid, Amsterdam, Athens, Bratislava, Vienna, Lisbon. */
+const defaultCities = catalog.cities.filter((city) => city.id !== 'prague').slice(0, 10)
+
 /**
  * A level game as the game itself would deal and save it, but with chosen questions: by default the first question of
  * the level from each of the first ten cities in catalog order.
@@ -26,7 +29,7 @@ export function levelGame(
   level: Difficulty = 'easy',
   { questionIds, gameId = 'seeded-game', untimed = false }: { questionIds?: string[]; gameId?: string; untimed?: boolean } = {},
 ): GameState {
-  const ids = questionIds ?? catalog.cities.slice(0, 10).map((city) => city.questionIds[level][0])
+  const ids = questionIds ?? defaultCities.map((city) => city.questionIds[level][0])
   const cityOf = (questionId: string) => catalog.cities.find((city) => city.questionIds[level].includes(questionId))?.id ?? ''
   return startLevelGame({
     deal: { level, questions: ids.map((questionId) => ({ questionId, cityId: cityOf(questionId), levelRoundNumber: 1 })) },
@@ -97,13 +100,18 @@ export async function continueGame(page: Page) {
   await page.getByRole('dialog').getByRole('button', { name: /^(Continue|Pokračovat)$/ }).click()
 }
 
-/** Writes saved sections before the first load only, so a reload keeps what the game saved since. */
+let seedings = 0
+
+/** Writes saved sections before the first load only, so a reload keeps what the game saved since. Calls add up. */
 export async function seedStorage(page: Page, sections: Record<string, unknown>) {
-  await page.addInitScript((entries) => {
-    if (sessionStorage.getItem('seeded')) return
-    sessionStorage.setItem('seeded', '1')
-    for (const [key, data] of entries) localStorage.setItem(key, JSON.stringify({ version: 1, data }))
-  }, Object.entries(sections).map(([section, data]) => [storageKey(section), data] as const))
+  await page.addInitScript(
+    ([flag, entries]) => {
+      if (sessionStorage.getItem(flag)) return
+      sessionStorage.setItem(flag, '1')
+      for (const [key, data] of entries) localStorage.setItem(key, JSON.stringify({ version: 1, data }))
+    },
+    [`seeded-${++seedings}`, Object.entries(sections).map(([section, data]) => [storageKey(section), data] as const)] as const,
+  )
 }
 
 export const playState = (page: Page) => page.locator('.play')
@@ -124,14 +132,23 @@ export async function pauseClock(page: Page) {
   await page.clock.pauseAt(clockStart + 60_000)
 }
 
-export async function startParis(page: Page, { playName = 'Play', pausedClock = false } = {}) {
+/** The stops of the default seeded Easy game in play order: PAR01, LON01, ROM01 and on. */
+export const seededStops: Stop[] = levelGame().stops.map((question) => stopById(question.stopId))
+
+/**
+ * Seeds the default Easy game (first question PAR01) and continues it from the title, so a test knows every question;
+ * the restored game waits in the pause, which Continue closes. `pausedClock` stops the clock once the title is up.
+ */
+export async function startParis(page: Page, { pausedClock = false, game = levelGame() }: { pausedClock?: boolean; game?: GameState } = {}) {
+  await seedGame(page, game)
   if (pausedClock) await installClock(page)
   await page.goto('/')
-  const play = page.getByRole('button', { name: playName, exact: true })
-  await expect(play).toBeVisible()
+  await expect(page.locator('.title-play')).toBeVisible()
   if (pausedClock) await pauseClock(page)
-  await play.click()
+  await continueGame(page)
   await expectState(page, 'question')
+  // The pause hands the focus back to its button once it has closed.
+  await expect(page.locator('[data-focus-id="play-pause"]')).toBeFocused()
 }
 
 export const correctLabel = (stop: Stop, locale: Locale = 'en') =>

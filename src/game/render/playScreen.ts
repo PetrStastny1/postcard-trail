@@ -469,6 +469,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     return flight.finished.then(() => {
       layer.remove()
       main.inert = false
+      // The new question could not take the focus while the game lay under the flight.
+      if (document.activeElement === document.body) question.focus({ preventScroll: true })
     })
   }
 
