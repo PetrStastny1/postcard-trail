@@ -7,7 +7,8 @@ import { dailyChallenge, startDailyGame, type DailyScores } from '../logic/daily
 import { startLevelGame, type DailyGameState, type GameState, type LevelGameState } from '../logic/game.ts'
 import { cityId, mixedCatalog, mixedStops, nextStart, playOutcomes } from '../logic/mixedCatalog.test.ts'
 import { applyGame, firstPlayerProgress, type PlayerProgress } from '../logic/playerProgress.ts'
-import { createRun, currentStop, reduceRun, type RunState, type StopOutcome } from '../logic/run.ts'
+import { currentStop, initialPlayState, reduceRun, type StopOutcome } from '../logic/run.ts'
+import type { RouteRun } from './routeSave.ts'
 import { PlayerSave } from './playerSave.ts'
 import { defaultSettings, ownsActiveGame, playerSaveKeys } from './playerSaveSchema.ts'
 
@@ -95,23 +96,21 @@ function midGame<State extends GameState>(game: State): State {
   return reduceRun(state, { type: 'pause', round: state.round, elapsedMs: 2_000 })
 }
 
-function routeCityRun(cityIdOfRun: string, runId: string): RunState {
-  return createRun({
-    runId,
-    mode: 'city',
-    cityId: cityIdOfRun,
-    untimed: false,
-    stops: Array.from({ length: 10 }, (_, index) => ({
-      stopId: `R${index}`,
-      routeStopNumber: index + 1,
-      timeLimitMs: 25_000,
-      choiceIds: [`R${index}-a`, `R${index}-b`, `R${index}-c`, `R${index}-d`],
-      correctChoiceId: `R${index}-b`,
-    })),
-  })
+/** A route-era run as the route app saved it: ten stops of a city, or the first three as its daily challenge. */
+function routeRun(cityIdOfRun: string, runId: string, daily: { utcDate: string; catalogEffectiveUtcDate: string } | null = null): RouteRun {
+  const stops = Array.from({ length: daily ? 3 : 10 }, (_, index) => ({
+    stopId: `R${index}`,
+    routeStopNumber: index + 1,
+    timeLimitMs: 25_000,
+    choiceIds: [`R${index}-a`, `R${index}-b`, `R${index}-c`, `R${index}-d`],
+    correctChoiceId: `R${index}-b`,
+  }))
+  return { runId, mode: daily ? 'daily' : 'city', cityId: cityIdOfRun, daily, ...initialPlayState(stops, false) }
 }
 
-function finishRouteRun(run: RunState, correctCount: number): RunState {
+const routeCityRun = (cityIdOfRun: string, runId: string) => routeRun(cityIdOfRun, runId)
+
+function finishRouteRun(run: RouteRun, correctCount: number): RouteRun {
   let state = run
   while (state.phase !== 'summary') {
     state = reduceRun(state, { type: 'sceneReady', round: state.round })
@@ -591,14 +590,7 @@ test('K10: a finished route-era run waiting for completion is counted by the mig
   assert.deepEqual(citySave.loadProgress().legacyPostcardCityIds, ['c00', 'c01', 'c05'])
 
   const dailyRun = finishRouteRun(
-    createRun({
-      runId: 'run-2',
-      mode: 'daily',
-      cityId: 'c06',
-      untimed: false,
-      daily: { utcDate: '2026-12-04', catalogEffectiveUtcDate: '2026-12-01' },
-      stops: routeCityRun('c06', 'run-2').stops.slice(0, 3),
-    }),
+    routeRun('c06', 'run-2', { utcDate: '2026-12-04', catalogEffectiveUtcDate: '2026-12-01' }),
     1,
   )
   const dailySave = new PlayerSave(memoryStore({ 'daily-results': v1(routeDailyResults), 'active-run': v1({ ownerTabId: 'tab-old', run: dailyRun }) }), 'tab-a', catalog)

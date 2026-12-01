@@ -1,8 +1,26 @@
 import type { Catalog, Difficulty } from '../../content/types.ts'
-import type { DailyResults } from './daily.ts'
 import type { DailyScores } from './dailyChallenge.ts'
-import { firstPlayerProgress, type PlayerProgress } from './playerProgress.ts'
-import type { Progress } from './progress.ts'
+import { firstPlayerProgress, type PlayerProgress, type Stars } from './playerProgress.ts'
+
+/**
+ * The route-era progress the migration starts from. City IDs in both arrays and the `bestStars` keys are unique and
+ * sorted ascending, as the route save normalizes them.
+ */
+export interface Progress {
+  completedCityIds: string[]
+  bestStars: Record<string, Stars>
+  postcardCityIds: string[]
+}
+
+/** A route-era daily result of three stops in one city. */
+export interface DailyResult {
+  cityId: string
+  /** 0–3 */
+  correct: number
+}
+
+/** Keyed by the UTC date the run started on; keys are sorted ascending. */
+export type DailyResults = Record<string, DailyResult>
 
 /**
  * The route-era progress in the mixed format (NAVRH-MIX "Uložený postup dnešních hráčů"): earned postcards stay earned

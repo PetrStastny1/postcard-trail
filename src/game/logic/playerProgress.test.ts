@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Difficulty } from '../../content/types.ts'
-import { emptyDailyResults, type DailyResults } from './daily.ts'
 import { dailyChallenge, mulberry32, startDailyGame } from './dailyChallenge.ts'
 import { startLevelGame, type LevelGameState } from './game.ts'
 import { dealLevelGame, levelRoundProgress } from './levelRounds.ts'
-import { migrateRouteDailyResults, migrateRouteProgress } from './migration.ts'
+import { migrateRouteDailyResults, migrateRouteProgress, type DailyResults, type Progress } from './migration.ts'
 import { cityId, mixedCatalog, mixedStops, nextStart, playOutcomes } from './mixedCatalog.test.ts'
 import {
   applyGame,
@@ -23,8 +22,8 @@ import {
   totalStars,
   unlockRule,
   type PlayerProgress,
+  starsFor,
 } from './playerProgress.ts'
-import { emptyProgress, type Progress } from './progress.ts'
 import type { StopOutcome } from './run.ts'
 
 const catalog = mixedCatalog(20)
@@ -202,7 +201,7 @@ test('migration: postcards stay as bronze, the star sum becomes one entry, compl
   assert.deepEqual(oneStar.unlockedLevels, ['easy', 'hard'])
   const zeroStars = migrateRouteProgress({ completedCityIds: ['c00'], bestStars: { c00: 0 }, postcardCityIds: ['c00'] }, catalog)
   assert.deepEqual(zeroStars.unlockedLevels, ['easy', 'hard'])
-  assert.deepEqual(migrateRouteProgress(emptyProgress, catalog), firstPlayerProgress(catalog))
+  assert.deepEqual(migrateRouteProgress({ completedCityIds: [], bestStars: {}, postcardCityIds: [] }, catalog), firstPlayerProgress(catalog))
 })
 
 test('migration: route-era daily results stay as x/3 scores', () => {
@@ -210,5 +209,13 @@ test('migration: route-era daily results stay as x/3 scores', () => {
   const scores = migrateRouteDailyResults(results)
   assert.deepEqual(scores, { '2026-11-29': { correct: 3, questionCount: 3 }, '2026-11-30': { correct: 2, questionCount: 3 } })
   assert.deepEqual(Object.keys(scores), ['2026-11-29', '2026-11-30'])
-  assert.deepEqual(migrateRouteDailyResults(emptyDailyResults), {})
+  assert.deepEqual(migrateRouteDailyResults({}), {})
+})
+
+test('stars follow the correct-answer bands at every boundary', () => {
+  const expected = [0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3]
+  assert.deepEqual(
+    expected.map((_stars, correct) => starsFor(correct)),
+    expected,
+  )
 })

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { startCityRun } from '../src/game/logic/run.ts'
+import { initialPlayState } from '../src/game/logic/run.ts'
 import { readRoute, seedStorage, storageKey } from './game.ts'
 import { expectUsableLayout, layoutSizes } from './layout.ts'
 
@@ -641,7 +641,20 @@ for (const [locale, notice, play] of [
     await seedStorage(page, {
       settings: { locale },
       progress: { completedCityIds: ['paris'], bestStars: { paris: 2 }, postcardCityIds: ['paris'] },
-      'active-run': { ownerTabId: 'old-tab', run: startCityRun({ route, runId: 'old-run', untimed: false, random: () => 0.5 }) },
+      // A Paris run of the route era, saved at its first stop.
+      'active-run': {
+        ownerTabId: 'old-tab',
+        run: {
+          runId: 'old-run',
+          mode: 'city',
+          cityId: 'paris',
+          daily: null,
+          ...initialPlayState(
+            route.stops.map((stop, index) => ({ stopId: stop.id, routeStopNumber: index + 1, timeLimitMs: 25_000, choiceIds: stop.choices.map((choice) => choice.id), correctChoiceId: stop.correctChoiceId })),
+            false,
+          ),
+        },
+      },
     })
     await page.goto('/')
     const bar = page.getByRole('status').filter({ hasText: notice })

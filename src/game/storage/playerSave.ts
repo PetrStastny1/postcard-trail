@@ -1,7 +1,6 @@
 import type { Catalog } from '../../content/types.ts'
 import type { KeyValueStore } from '../../platform/types.ts'
 import { summarizeGame, type GameSummary } from '../logic/collection.ts'
-import { recordDailyRun } from '../logic/daily.ts'
 import { mergeDailyScores, recordDailyGame, type DailyScores } from '../logic/dailyChallenge.ts'
 import type { GameState } from '../logic/game.ts'
 import { mergeLevelRounds } from '../logic/levelRounds.ts'
@@ -16,7 +15,6 @@ import {
   mergeUnlockedLevels,
   type PlayerProgress,
 } from '../logic/playerProgress.ts'
-import { applyCompletedCityRun } from '../logic/progress.ts'
 import { restoreRun } from '../logic/run.ts'
 import {
   parseActiveGame,
@@ -36,7 +34,7 @@ import {
   type RouteMigration,
   type Settings,
 } from './playerSaveSchema.ts'
-import { parseActiveRun, parseDailyResults, parseProgress, storageKeys } from './routeSave.ts'
+import { applyCompletedCityRun, parseActiveRun, parseDailyResults, parseProgress, recordDailyRun, storageKeys } from './routeSave.ts'
 import { SectionStore } from './sectionStore.ts'
 
 /**
@@ -215,7 +213,7 @@ export class PlayerSave {
     let routeProgress = parseProgress(this.#sections.read(storageKeys.progress))
     let routeDailyResults = parseDailyResults(this.#sections.read(storageKeys.dailyResults))
     const run = parseActiveRun(this.#sections.read(storageKeys.activeRun))?.run ?? null
-    if (run?.phase === 'summary' && run.mode === 'city') routeProgress = applyCompletedCityRun(routeProgress, run, this.#catalog).progress
+    if (run?.phase === 'summary' && run.mode === 'city') routeProgress = applyCompletedCityRun(routeProgress, run)
     if (run?.phase === 'summary' && run.mode === 'daily') routeDailyResults = recordDailyRun(routeDailyResults, run)
     const migrated = migrateRouteProgress(routeProgress, this.#catalog)
     this.#merge(playerSaveKeys.legacyStars, parseLegacyStars, mergeLegacyStars, migrated.legacyStars)
