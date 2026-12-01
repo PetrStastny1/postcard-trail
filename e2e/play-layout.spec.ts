@@ -1,17 +1,34 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { catalog, correctChoice, expectState, inspectPlayLayout, installClock, paris, pauseClock, readRoute, seedStorage, startParis, wrongChoice } from './game.ts'
-import { progressWith } from './screens.ts'
+import {
+  continueGame,
+  correctChoice,
+  expectState,
+  gameStartingWith,
+  inspectPlayLayout,
+  installClock,
+  levelGame,
+  pauseClock,
+  seedGame,
+  seedStorage,
+  seededStops,
+  startParis,
+  stopById,
+  wrongChoice,
+} from './game.ts'
 
-// The states and sizes of docs/design/check-layout.mjs, checked on the real game screen at the first Paris stop.
+// The states and sizes of docs/design/check-layout.mjs, checked on the real game screen at the first question (PAR01).
+
+const paris = { stops: seededStops }
 
 type SceneKind = 'final' | 'placeholder'
 
 /**
- * Paris has its final scenes, which have no description under them. Listing its stops as placeholders brings back the
- * description band, the taller of the two layouts, so both are checked on the same stops.
+ * A final scene has no description under it; a placeholder brings back the description band, the taller of the two
+ * layouts. The list of placeholders is set for the seeded questions, so both are checked on the same questions.
  */
 async function showParisAs(page: Page, scene: SceneKind) {
-  if (scene === 'placeholder') await page.route('**/scenes/placeholders.json', (route) => route.fulfill({ json: { stopIds: paris.stops.map((stop) => stop.id) } }))
+  const stopIds = scene === 'placeholder' ? paris.stops.map((stop) => stop.id) : []
+  await page.route('**/scenes/placeholders.json', (route) => route.fulfill({ json: { stopIds } }))
 }
 
 type PlayLayoutState = 'question' | 'result' | 'result-correct' | 'result-timeout' | 'result-skipped' | 'loading' | 'error' | 'fifty' | 'untimed'
@@ -40,7 +57,8 @@ const runs: { lang: 'en' | 'cs'; size: Size; scene: SceneKind; states: PlayLayou
 async function openState(browser: Browser, baseURL: string, size: Size, lang: 'en' | 'cs', scene: SceneKind, state: PlayLayoutState): Promise<Page> {
   const context = await browser.newContext({ baseURL, viewport: size })
   const page = await context.newPage()
-  await seedStorage(page, { settings: { locale: lang, untimed: state === 'untimed' } })
+  await seedStorage(page, { settings: { locale: lang } })
+  await seedGame(page, levelGame('easy', { untimed: state === 'untimed' }))
   await showParisAs(page, scene)
   if (state === 'loading') await page.route('**/scenes/PAR01.webp', () => undefined)
   if (state === 'error') await page.route('**/scenes/PAR01.webp', (route) => route.abort())
@@ -48,12 +66,14 @@ async function openState(browser: Browser, baseURL: string, size: Size, lang: 'e
   if (clocked) await installClock(page)
   await page.goto(state === 'result-skipped' ? '/?ad=completed' : '/')
   if (clocked) await pauseClock(page)
-  await page.getByRole('button', { name: lang === 'en' ? 'Play' : 'Hrát', exact: true }).click()
   if (state === 'loading' || state === 'error') {
+    await page.locator('.title-play').click()
     await expectState(page, state)
     return page
   }
+  await continueGame(page)
   await expectState(page, 'question')
+  await expect(page.locator('[data-focus-id="play-pause"]')).toBeFocused()
   const stop = paris.stops[0]
   if (state === 'result') await (await wrongChoice(page, stop, lang)).click()
   if (state === 'result-correct') await correctChoice(page, stop, lang).click()
@@ -111,18 +131,18 @@ for (const { lang, size, scene, states } of runs) {
   })
 }
 
-// Every Paris stop, so its longest scene caption, the longest result sentence and the 50:50 hint on stop 2 are all
+// Every question of the seeded game, so its longest scene caption, the longest result sentence and the 50:50 hint on stop 2 are all
 // checked, with final and with placeholder scenes.
 const everyStopRuns = (['final', 'placeholder'] as const).flatMap((scene) =>
   (['en', 'cs'] as const).flatMap((lang) => [{ width: 320, height: 568 }, { width: 568, height: 320 }].map((size) => ({ scene, lang, size }))),
 )
 for (const { scene, lang, size } of everyStopRuns) {
-  test(`every Paris stop keeps the layout at ${size.width} × ${size.height} in ${lang} with ${scene} scenes`, async ({ page }) => {
+  test(`every seeded question keeps the layout at ${size.width} × ${size.height} in ${lang} with ${scene} scenes`, async ({ page }) => {
     await page.setViewportSize(size)
     await seedStorage(page, { settings: { locale: lang } })
     await showParisAs(page, scene)
     // The paused clock keeps the 50:50 hint on screen while it is checked.
-    await startParis(page, { playName: lang === 'en' ? 'Play' : 'Hrát', pausedClock: true })
+    await startParis(page, { pausedClock: true })
     const sceneSizes = new Set<number>()
     for (const [index, stop] of paris.stops.entries()) {
       await expectState(page, 'question')
@@ -169,30 +189,17 @@ const layoutRuns = [
   ),
 ].flatMap((run) => (finalSinceMeasurement.includes(run.stopId) ? [false, true] : [false]).map((listedAsPlaceholder) => ({ ...run, listedAsPlaceholder })))
 for (const { size, lang, stopId, question, listedAsPlaceholder } of layoutRuns) {
-  const cityIndex = catalog.cities.findIndex((city) => readRoute(city.id).stops.some((stop) => stop.id === stopId))
-  const route = readRoute(catalog.cities[cityIndex].id)
   const checked = question ? `question and wrong-answer result of ${stopId} keep` : `wrong-answer result of ${stopId} keeps`
   const scene = listedAsPlaceholder ? ' with its scene listed as a placeholder' : ''
   test(`the ${checked} the layout at ${size.width} × ${size.height} in ${lang}${scene}`, async ({ page }) => {
     await page.setViewportSize(size)
     if (listedAsPlaceholder) await page.route('**/scenes/placeholders.json', (placeholders) => placeholders.fulfill({ json: { stopIds: [stopId] } }))
-    // The cities before it are completed, so Play opens its city.
-    await seedStorage(page, { settings: { locale: lang }, progress: progressWith(cityIndex, 0) })
-    await installClock(page)
-    await page.goto('/')
-    await pauseClock(page)
-    await page.getByRole('button', { name: lang === 'en' ? 'Play' : 'Hrát', exact: true }).click()
-    await expect(page.locator('.play-title')).toContainText(route.name[lang])
-    const stopIndex = route.stops.findIndex((stop) => stop.id === stopId)
-    for (const stop of route.stops.slice(0, stopIndex)) {
-      await expectState(page, 'question')
-      await correctChoice(page, stop, lang).click()
-      await page.locator('.next').click()
-    }
-    await expectState(page, 'question')
-    if (listedAsPlaceholder || longestDescriptions.some((id) => id === stopId)) await expect(page.locator('.scene-caption')).toHaveText(route.stops[stopIndex].sceneAlt[lang])
+    await seedStorage(page, { settings: { locale: lang } })
+    const stop = stopById(stopId)
+    await startParis(page, { pausedClock: true, game: gameStartingWith(stopId) })
+    if (listedAsPlaceholder || longestDescriptions.some((id) => id === stopId)) await expect(page.locator('.scene-caption')).toHaveText(stop.sceneAlt[lang])
     if (question) expect((await inspectPlayLayout(page)).problems, `${stopId} question`).toEqual([])
-    await (await wrongChoice(page, route.stops[stopIndex], lang)).click()
+    await (await wrongChoice(page, stop, lang)).click()
     await expectState(page, 'result')
     expect((await inspectPlayLayout(page)).problems, `${stopId} result`).toEqual([])
   })

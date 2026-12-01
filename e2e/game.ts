@@ -43,6 +43,14 @@ export function levelGame(
   })
 }
 
+/** A level game of the stop's level whose first question is that stop; nine other cities follow. */
+export function gameStartingWith(stopId: string, gameId = 'seeded-game'): GameState {
+  const stop = stopById(stopId)
+  const cityId = catalog.cities.find((city) => city.questionIds[stop.difficulty].includes(stopId))?.id
+  const others = catalog.cities.filter((city) => city.id !== cityId && city.id !== 'prague').slice(0, 9)
+  return levelGame(stop.difficulty, { questionIds: [stopId, ...others.map((city) => city.questionIds[stop.difficulty][0])], gameId })
+}
+
 /** The daily challenge of the given UTC date as the game would start it. */
 export function dailyGame(utcDate: string, gameId = 'seeded-daily'): GameState {
   const challenge = dailyChallenge(catalog, utcDate)
