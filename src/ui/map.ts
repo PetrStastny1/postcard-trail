@@ -71,6 +71,8 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
   /** A group's target is as wide as the longest count in words, so every group is measured the same way. */
   function groupWidth(): number {
     const probe = element('span', { class: 'map-group', 'aria-hidden': 'true' }, plural('map.group', cities.length))
+    // Out of the flow, so it shrinks to its words instead of stretching across the map.
+    probe.style.position = 'absolute'
     probe.style.visibility = 'hidden'
     points.append(probe)
     const width = probe.getBoundingClientRect().width
@@ -258,7 +260,7 @@ export const cityDetailTitleId = 'city-detail-title'
 
 /** The postcard of a collected city, or its dashed place with "No postcard yet". */
 function postcardOrBlank(city: CatalogCity, card: CityCard, locale: Locale): HTMLElement {
-  if (card.pieces.postcard.earned) return element('img', { class: 'postcard-art', src: postcardSrc(city), alt: t('city.postcardAlt', { city: city.name[locale] }) })
+  if (card.pieces.postcard.earned) return element('img', { class: 'postcard-art', src: postcardSrc(city), alt: city.name[locale] })
   return element('span', { class: 'postcard-blank-large' }, icon('postcard', { class: 'postcard-blank-icon', 'aria-hidden': 'true' }), element('span', {}, t('city.postcardMissing')))
 }
 

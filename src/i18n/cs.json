@@ -194,7 +194,6 @@
   "stamps.condition.silver": "2 těžké otázky správně",
   "stamps.condition.gold": "obě expertní otázky správně",
   "city.right": "správně",
-  "city.postcardAlt": "Pohlednice: {city}",
   "city.postcardMissing": "Pohlednice zatím chybí",
   "city.hint": "Klepnutím na odehranou otázku uvidíš scénu, otázku, správnou odpověď a větu po odpovědi. Z mapy se nehraje.",
   "tile.correct": "{level} {number}, správně",

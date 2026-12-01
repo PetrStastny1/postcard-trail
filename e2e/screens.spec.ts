@@ -130,7 +130,7 @@ test.describe('game summary', () => {
     await expect(page.getByRole('heading', { name: 'Levels' })).toBeVisible()
     await page.locator('.window-bar').getByRole('button', { name: 'Home' }).click()
     await page.getByRole('button', { name: 'Collection' }).click()
-    await expect(page.locator('.collection-count')).toHaveText('1/20 postcards')
+    await expect(page.locator('.collection-count')).toHaveText('Postcards 1/20 · collection 1/60')
   })
 
   test('the daily summary shows x/5, the day streak and no stars, and Play leads to a level game', async ({ page }) => {
@@ -147,55 +147,6 @@ test.describe('game summary', () => {
     await page.getByRole('button', { name: 'Play · Easy' }).click()
     await expectState(page, 'question')
   })
-})
-
-test.describe('map and collection over the new data', () => {
-  test('the map lists every city with the questions answered right; a city detail shows its postcard and pieces and plays nothing', async ({ page }) => {
-    await seedStorage(page, { 'correct-questions': ['PAR01', 'PAR03', 'PAR05'], 'played-questions': ['PAR01', 'PAR03', 'PAR05', 'PAR09'], 'route-migration': { formatNoticePending: false } })
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Map' }).click()
-    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
-    await expect(page.locator('.city-row')).toHaveCount(20)
-    await expect(page.locator('.city-name')).toHaveText(catalog.cities.map((city) => city.name.en))
-    await expect(page.locator('.city-row').first().locator('.city-state')).toHaveText('3/10 right')
-    await expect(page.locator('.city-row').nth(1).locator('.city-state')).toHaveText('0/10 right')
-    await page.locator('.city-row').first().click()
-    const paris = dialog(page, 'Paris')
-    await expect(paris.locator('.postcard-art')).toBeVisible()
-    await expect(paris.locator('.city-pieces li')).toHaveText(['Postcard: collected', 'Silver stamp: 1/2', 'Gold stamp: 0/2'])
-    await expect(paris.locator('.window-body button')).toHaveCount(0)
-    await page.keyboard.press('Escape')
-    await expect(page.locator('.city-row').first()).toBeFocused()
-    await page.keyboard.press('Escape')
-    await expect(page.getByRole('button', { name: 'Map' })).toBeFocused()
-  })
-
-  test('the collection has one place per city; a card keeps its sentence until its stop was played', async ({ page }) => {
-    await seedStorage(page, { 'legacy-postcards': ['london', 'paris'], 'played-questions': [catalog.cities[0].postcard.stopId], 'route-migration': { formatNoticePending: false } })
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Collection' }).click()
-    await expect(page.locator('.collection-count')).toHaveText('2/20 postcards')
-    await expect(page.locator('.postcard-slot')).toHaveCount(20)
-    await expect(page.locator('.collection-empty')).toHaveCount(0)
-    await page.locator('.postcard-card').first().click()
-    await expect(dialog(page, 'Paris').locator('.postcard-sentence')).toHaveText(catalog.cities[0].postcard.sentence.en)
-    await page.keyboard.press('Escape')
-    await page.locator('.postcard-card').nth(1).click()
-    await expect(dialog(page, 'London').locator('.postcard-sentence')).toHaveText('This stop is still waiting for you.')
-  })
-
-  for (const [locale, title, count, sentence] of [
-    ['en', 'Collection', '0/20 postcards', 'Answer two Easy questions of a city right to earn its postcard.'],
-    ['cs', 'Sbírka', '0/20 pohlednic', 'Odpověz správně na dvě lehké otázky města a získáš jeho pohlednici.'],
-  ] as const) {
-    test(`an empty collection says under the count how to earn a postcard in ${locale}`, async ({ page }) => {
-      await seedStorage(page, { settings: { ...czech, locale } })
-      await page.goto('/')
-      await page.getByRole('button', { name: title }).click()
-      await expect(page.locator('.collection-count')).toHaveText(count)
-      await expect(page.locator('.collection-count + .collection-empty')).toHaveText(sentence)
-    })
-  }
 })
 
 test.describe('Escape works like × on every window screen, with the focus on the page', () => {

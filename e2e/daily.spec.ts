@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { catalog, cityName, correctChoice, dailyGame, expectState, levelGame, recordedEvents, savedGame, savedSection, seedGame, seedStorage, stopById, textOutsideChoices, wrongChoice } from './game.ts'
+import { answer, catalog, cityName, correctChoice, dailyGame, expectState, levelGame, recordedEvents, savedGame, savedSection, seedGame, seedStorage, stopById, textOutsideChoices, wrongChoice } from './game.ts'
 import { windowHome } from './screens.ts'
 
 const today = '2026-12-05'
@@ -14,15 +14,49 @@ async function openDailyOn(page: Page, isoTime: string) {
 
 const daily = (page: Page) => page.locator('.daily')
 
-test('the daily challenge is open from the start, with no lock', async ({ page }) => {
+test('the daily challenge is open from the start, with no lock, and shows today, the five slots and their times', async ({ page }) => {
   await openDailyOn(page, `${today}T08:00:00Z`)
+  await expect(page.locator('.daily-date')).toHaveText('Today, December 5')
   await expect(page.locator('.daily-heading')).toHaveText('5 questions · 5 cities')
+  await expect(page.locator('.daily-slots li')).toHaveText(['1Easy25 s', '2Easy25 s', '3Hard20 s', '4Hard20 s', '5Expert18 s'])
   await expect(page.getByRole('button', { name: 'Start' })).toBeFocused()
+})
+
+test('in Czech the overview says Dnes, 5. prosince and Pokračovat finishes a daily game left on the game screen', async ({ page }) => {
+  await seedStorage(page, { settings: { ...untimedSettings, locale: 'cs', untimed: false } })
+  await page.clock.install({ time: new Date(`${today}T08:00:00Z`) })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
+  await expect(page.locator('.daily-date')).toHaveText('Dnes, 5. prosince')
+  await expect(page.locator('.daily-heading')).toHaveText('5 otázek · 5 měst')
+  await expect(page.locator('.daily-slots li')).toHaveText(['1Lehká25 s', '2Lehká25 s', '3Těžká20 s', '4Těžká20 s', '5Expert18 s'])
+  await page.getByRole('button', { name: 'Start' }).click()
+  for (let index = 0; index < 2; index++) {
+    await answer(page, 'correct', 'cs')
+    await page.locator('.next').click()
+  }
+  await page.locator('.play-bar').getByRole('button', { name: 'Uložit a přejít na úvod' }).click()
+  await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
+  await expect(page.locator('.daily-slots li')).toHaveCount(5)
+  await page.getByRole('button', { name: 'Pokračovat 3/5' }).click()
+  await page.getByRole('dialog', { name: 'Pauza' }).getByRole('button', { name: 'Pokračovat' }).click()
+  for (let index = 2; index < 5; index++) {
+    await answer(page, index === 4 ? 'wrong' : 'correct', 'cs')
+    await page.locator('.next').click()
+  }
+  await expect(page.getByRole('heading', { name: 'Denní výzva hotová' })).toBeVisible()
+  await expect(page.locator('.summary-score-value')).toHaveText('4/5')
+  await windowHome(page).click()
+  await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
+  await expect(page.locator('.daily-state')).toHaveText('Dnešní výzva je hotová. Nová bude zítra.')
+  await expect(page.locator('.daily .result-city[data-correct="true"]')).toHaveCount(4)
+  await expect(page.locator('.daily .result-city[data-correct="false"]')).toHaveCount(1)
+  await expect(daily(page).getByRole('button')).toHaveText(['Hrát · Lehká'])
 })
 
 test('the day before the catalog is effective no daily challenge is offered', async ({ page }) => {
   await openDailyOn(page, '2026-11-30T23:30:00Z')
-  await expect(page.locator('.daily-date')).toHaveText('November 30, 2026, UTC')
+  await expect(page.locator('.daily-date')).toHaveText('Today, November 30')
   await expect(page.locator('.daily-heading')).toHaveText('Not offered yet')
   await expect(page.locator('.daily-state')).toHaveText('The first daily challenge is on December 1, 2026.')
   await expect(daily(page).getByRole('button')).toHaveCount(0)
@@ -36,7 +70,7 @@ test.describe('in Prague time', () => {
 
   test('just after local midnight the challenge still belongs to the UTC day', async ({ page }) => {
     await openDailyOn(page, '2026-12-05T23:30:00Z')
-    await expect(page.locator('.daily-date')).toHaveText('December 5, 2026, UTC')
+    await expect(page.locator('.daily-date')).toHaveText('Today, December 5')
     await page.getByRole('button', { name: 'Start' }).click()
     await expectState(page, 'question')
     expect((await savedGame(page)).daily?.utcDate).toBe(today)
@@ -46,7 +80,7 @@ test.describe('in Prague time', () => {
 test('the daily challenge plays the five questions of the day in 25, 25, 20, 20 and 18 s, hides the place, ends on the summary and cannot start again', async ({ page }) => {
   const expected = dailyGame(today)
   await openDailyOn(page, `${today}T08:00:00Z`)
-  await expect(page.locator('.daily-date')).toHaveText('December 5, 2026, UTC')
+  await expect(page.locator('.daily-date')).toHaveText('Today, December 5')
   await expect(page.locator('.daily-state')).toHaveText('Everyone gets the same questions today.')
   await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s scoreNot played yet$/, /^Day streak0 days$/])
   await page.getByRole('button', { name: 'Start' }).click()
@@ -93,7 +127,14 @@ test('the daily challenge plays the five questions of the day in 25, 25, 20, 20 
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
   await expect(page.locator('.daily-state')).toHaveText('Done for today. A new challenge comes tomorrow.')
   await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s score4\/5$/, /^Day streak1 day$/])
-  await expect(daily(page).getByRole('button')).toHaveCount(0)
+  // Done today: the five cities right and wrong instead of the slots, and the next game as the one filled action.
+  await expect(daily(page).locator('.daily-slots')).toHaveCount(0)
+  await expect(daily(page).locator('.result-city')).toHaveText(game.stops.map((question, index) => `${cityName(question.cityId)}${index === 4 ? ', not correct' : ', correct'}`))
+  await expect(daily(page).getByRole('button')).toHaveText(['Play · Easy'])
+  await expect(daily(page).locator('.primary')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Play · Easy' }).click()
+  await expectState(page, 'question')
+  await expect(page.locator('.trail li')).toHaveCount(10)
 })
 
 test('the untimed setting applies to the daily challenge started after it', async ({ page }) => {

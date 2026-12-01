@@ -4,8 +4,16 @@ import { expectUsableLayout, layoutSizes } from './layout.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
 const settingsIn = (locale: 'en' | 'cs') => ({ locale, soundEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion: false, untimed: false, shownHintIds: [] })
-/** A player with some of everything: an earned Paris postcard one Easy answer away, three postcards from the previous version. */
-const playedSave = { 'legacy-postcards': ['berlin', 'london', 'rome'], 'correct-questions': ['PAR03'], 'played-questions': ['PAR03', 'MAD01'], 'unlocked-levels': ['easy', 'hard'] }
+/**
+ * A player with some of everything: an earned Paris postcard one Easy answer away, three postcards from the previous
+ * version and a Prague silver stamp waiting for its postcard.
+ */
+const playedSave = {
+  'legacy-postcards': ['berlin', 'london', 'rome'],
+  'correct-questions': ['PAR03', 'P05', 'P06'],
+  'played-questions': ['PAR03', 'MAD01', 'P05', 'P06'],
+  'unlocked-levels': ['easy', 'hard'],
+}
 
 /** The pinned Next game in view and the summary title whole, never cut or shortened. */
 async function expectSummaryHead(page: Page) {
@@ -22,11 +30,11 @@ async function closeTopDialog(page: Page) {
   await expect(page.locator('dialog[open]')).toHaveCount(count - 1)
 }
 
-/** The number, name, state words and stars of every city row stay inside the row and clear of each other. */
+/** The name, the right answers and the stamps of every city row stay inside the row and clear of each other. */
 async function expectCityRowsApart(page: Page) {
   const problems = await page.locator('.city-row').evaluateAll((rows) =>
     rows.flatMap((row) => {
-      const parts = ['.city-number', '.city-name', '.city-state > span']
+      const parts = ['.city-name', '.city-count > [aria-hidden="true"]', '.stamp-row-icons']
         .map((selector) => row.querySelector(selector))
         .filter((part) => part !== null)
         .map((part) => {
@@ -51,10 +59,42 @@ async function expectCityRowsApart(page: Page) {
   expect(problems).toEqual([])
 }
 
-/** A narrow list puts every state on its own line, so rows with stars and rows with a state word keep one rhythm. */
+/** Every row keeps one height, whatever its name and stamps. */
 async function expectOneRowHeight(page: Page) {
   const heights = await page.locator('.city-row').evaluateAll((rows) => [...new Set(rows.map((row) => Math.round(row.getBoundingClientRect().height)))])
   expect(heights).toHaveLength(1)
+}
+
+/** The state of a card in words stays whole inside its card, on two lines if it must. */
+async function expectCardTagsWhole(page: Page) {
+  const problems = await page.locator('.card-tag').evaluateAll((tags) =>
+    tags.flatMap((tag) => {
+      const box = tag.getBoundingClientRect()
+      const card = (tag.closest('.postcard-card') as HTMLElement).getBoundingClientRect()
+      const cut = tag.scrollWidth > tag.clientWidth + 1 || tag.scrollHeight > tag.clientHeight + 1
+      const outside = box.left < card.left || box.right > card.right || box.bottom > card.bottom
+      return cut || outside ? [`"${tag.textContent}" is cut or leaves its card`] : []
+    }),
+  )
+  expect(await page.locator('.card-tag').count()).toBeGreaterThan(0)
+  expect(problems).toEqual([])
+}
+
+/** Five slots in one row, or three over two on a narrow phone, each with its level and time inside it. */
+async function expectSlotsWhole(page: Page) {
+  const problems = await page.locator('.daily-slots li').evaluateAll((slots) =>
+    slots.flatMap((slot) => {
+      const box = slot.getBoundingClientRect()
+      return [...slot.children]
+        .filter((part) => {
+          const inner = part.getBoundingClientRect()
+          return part.scrollWidth > part.clientWidth + 1 || inner.left < box.left || inner.right > box.right
+        })
+        .map((part) => `"${part.textContent}" leaves its slot`)
+    }),
+  )
+  expect(await page.locator('.daily-slots li').count()).toBe(5)
+  expect(problems).toEqual([])
 }
 
 async function homeFromScreen(page: Page) {
@@ -97,6 +137,14 @@ for (const locale of ['en', 'cs'] as const) {
         await expectUsableLayout(page)
         await control(page, 'map-zoom-out').click()
         await page.locator('.city-row').nth(0).click()
+        await expect(topDialog(page).locator('.tile')).toHaveCount(10)
+        await expectUsableLayout(page)
+        await control(page, 'tile-PAR03').click()
+        await expect(topDialog(page).locator('.review-sentence')).toBeVisible()
+        await expectUsableLayout(page)
+        await closeTopDialog(page)
+        await closeTopDialog(page)
+        await page.locator('.city-row').nth(2).click()
         await expect(topDialog(page).locator('.postcard-art')).toBeVisible()
         await expectUsableLayout(page)
         await closeTopDialog(page)
@@ -104,21 +152,28 @@ for (const locale of ['en', 'cs'] as const) {
 
         await control(page, 'title-collection').click()
         await expect(page.locator('.postcard-grid')).toBeVisible()
+        await expectCardTagsWhole(page)
         await expectUsableLayout(page)
-        await page.locator('.postcard-card').first().click()
+        await control(page, 'collection-card-prague').click()
+        await expect(topDialog(page).locator('.postcard-sentence')).toBeVisible()
+        await expectUsableLayout(page)
+        await closeTopDialog(page)
+        await control(page, 'collection-card-london').click()
         await expect(topDialog(page).locator('.postcard-sentence')).toBeVisible()
         await expectUsableLayout(page)
         await closeTopDialog(page)
         await homeFromScreen(page)
 
         await control(page, 'title-daily').click()
-        await expect(control(page, 'daily-start')).toBeVisible()
+        await expect(control(page, 'daily-start')).toBeInViewport({ ratio: 1 })
+        await expectSlotsWhole(page)
         await expectUsableLayout(page)
         await homeFromScreen(page)
 
         await continueToSummary(page)
-        // The seeded game started before the postcards of the previous version, so they count as new with Paris: four.
-        await expect(page.locator('.new-item')).toHaveCount(4)
+        // The seeded game started before the postcards of the previous version and Prague's silver stamp, so they count
+        // as new with Paris: five.
+        await expect(page.locator('.new-item')).toHaveCount(5)
         await expect(page.locator('.summary-unlocked')).toBeVisible()
         await expectSummaryHead(page)
         await expectUsableLayout(page)
@@ -135,6 +190,9 @@ for (const locale of ['en', 'cs'] as const) {
           await page.goto('/')
           await control(page, 'title-daily').click()
           await expect(page.locator('.daily-heading')).toBeVisible()
+          // The one filled action is in view without scrolling.
+          if (state !== 'not offered') await expect(page.locator('.daily .primary')).toBeInViewport({ ratio: 1 })
+          if (state === 'in progress') await expectSlotsWhole(page)
           await expectUsableLayout(page)
         })
       }

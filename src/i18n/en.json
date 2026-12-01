@@ -194,7 +194,6 @@
   "stamps.condition.silver": "2 Hard questions right",
   "stamps.condition.gold": "both Expert questions right",
   "city.right": "right",
-  "city.postcardAlt": "Postcard: {city}",
   "city.postcardMissing": "No postcard yet",
   "city.hint": "Tap a played question to see its scene, the question, the correct answer and the sentence after the answer. Nothing is played from the map.",
   "tile.correct": "{level} {number}, right",

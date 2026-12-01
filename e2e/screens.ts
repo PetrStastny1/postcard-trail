@@ -34,3 +34,22 @@ export async function continueToSummary(page: Page) {
 }
 
 export const windowHome = (page: Page) => page.locator('.window-bar').getByRole('button', { name: /^(Home|Úvod)$/ })
+
+/**
+ * The map draws its groups for its measured size from a resize observer on its frame. Observers are notified in the
+ * order they were made and a new one is always notified of the current size, so when one made now is notified, the
+ * map's own has handled that size.
+ */
+export async function mapDrawn(page: Page) {
+  await expect(page.locator('.map-point').first()).toBeVisible()
+  await page.locator('.map-frame').evaluate(
+    (frame) =>
+      new Promise<void>((done) => {
+        const observer = new ResizeObserver(() => {
+          observer.disconnect()
+          done()
+        })
+        observer.observe(frame)
+      }),
+  )
+}

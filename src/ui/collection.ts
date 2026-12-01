@@ -102,7 +102,7 @@ export interface PostcardOptions {
 export function postcardWindow({ city, card, locale, onClose, onHome }: PostcardOptions): HTMLElement[] {
   const earned = card.pieces.postcard.earned
   const art = earned
-    ? element('img', { class: 'postcard-art', src: postcardSrc(city), alt: t('city.postcardAlt', { city: city.name[locale] }) })
+    ? element('img', { class: 'postcard-art', src: postcardSrc(city), alt: city.name[locale] })
     : element('span', { class: 'postcard-blank-large' }, icon('postcard', { class: 'postcard-blank-icon', 'aria-hidden': 'true' }), element('span', {}, t('city.postcardMissing')))
   let sentence: HTMLElement[] = []
   if (earned) {
