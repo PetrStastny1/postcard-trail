@@ -11,11 +11,11 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 
 ## Běží
 
-- CI na `release/mixed-runs` (dad45b0), pak PR do `main`.
+- Nic. PR #10 (`release/mixed-runs` → `main`) je otevřený, CI na 50cbb76 zelené (job testů a e2e 13:49 v PR, 20:37 v běhu po pushi z limitu 25 min).
 
 ## Čeká
 
-- PR do `main` k vyzkoušení Petrem (nemergovat).
+- Petr vyzkouší PR #10 a potvrdí body „k potvrzení“ (popis PR, LOG). Nemergovat.
 - Druhý názor Codexu: skript selhal na velikosti diffu (2 MB nad limit 1 MB vstupu) a účet má limit do 3. 12. 2026; spustí se po 3. 12. po částech (zařídí ředitel).
 
 ## Otevřené body (minor, nečekají)
@@ -31,3 +31,4 @@ Vyřešené během stavby: specifikace logiky a uložení (WP6), obrys mapy na v
 - Obsah: DUB08 (Four Courts mají také kupoli), HEL05 (chybné volby nejsou kašny), ATH01 text otázky napovídá státní budovu, `verifiedOn` měst zůstává 26. 11., PAR03 (Marne a Oise mimo vlastní Paříž, k potvrzení).
 - `GameMode` v kontraktu platformy opakuje hodnoty `Difficulty`.
 - Firefox je ověřený jen v CI (lokální Playwright Firefox na macOS 27 se nespustí).
+- Job CI testů a e2e trvá 14–21 min z limitu 25 min; při růstu sady zvážit vyšší limit nebo rozdělení jobu.
