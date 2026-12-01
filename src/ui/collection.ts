@@ -1,12 +1,16 @@
 import type { Catalog, CatalogCity, Locale } from '../content/types.ts'
+import type { CityCard, TitleTotals } from '../game/logic/collection.ts'
 import { t } from '../i18n/index.ts'
-import { element } from './element.ts'
+import { element, icon } from './element.ts'
 import { markMoreContent } from './moreContent.ts'
+import { stampBadge, stampLines, stampRow } from './stamps.ts'
 import { windowBar, windowScreen } from './windowBar.ts'
 
 export interface CollectionOptions {
   catalog: Catalog
-  postcardCityIds: string[]
+  /** One card per city in catalog order. */
+  cards: CityCard[]
+  totals: TitleTotals
   locale: Locale
   /** `returnFocusId` is the card that opened the detail. */
   onOpenCard(cityId: string, returnFocusId: string): void
@@ -18,29 +22,38 @@ export const collectionTitleId = 'collection-title'
 
 const postcardSrc = (city: CatalogCity) => `${import.meta.env.BASE_URL}${city.postcard.sceneAsset}`
 
-/** One place per released city in catalog order; a place not yet earned gives away only the city name. */
-export function collectionScreen({ catalog, postcardCityIds, locale, onOpenCard, onClose, onHome }: CollectionOptions): HTMLElement {
-  const earned = new Set(postcardCityIds)
-  const count = catalog.cities.filter((city) => earned.has(city.id)).length
-  const cards = catalog.cities.map((city) => {
-    const name = city.name[locale]
-    if (!earned.has(city.id)) {
-      return element(
-        'li',
-        { class: 'postcard-slot is-missing' },
-        element('span', { class: 'postcard-blank', 'aria-hidden': 'true' }),
-        element('span', { class: 'postcard-name' }, name, element('span', { class: 'visually-hidden' }, `, ${t('collection.missing')}`)),
-      )
-    }
+type CardState = 'missing' | 'postcard' | 'waiting' | 'complete'
+
+function cardState(card: CityCard): CardState {
+  if (card.awaitingPostcard) return 'waiting'
+  if (!card.pieces.postcard.earned) return 'missing'
+  return card.pieces.silver.earned && card.pieces.gold.earned ? 'complete' : 'postcard'
+}
+
+/**
+ * One card per released city in catalog order: the postcard's illustration once collected (a dashed place until then),
+ * the city and its three badges. A card with a stamp but no postcard yet, and a complete card, say so in words on the
+ * card, so the state never rests on a symbol; the other states are spoken with the name.
+ */
+export function collectionScreen({ catalog, cards, totals, locale, onOpenCard, onClose, onHome }: CollectionOptions): HTMLElement {
+  const slots = catalog.cities.map((city, index) => {
+    const card = cards[index]
+    const state = cardState(card)
     const focusId = `collection-card-${city.id}`
-    const card = element(
+    const tagged = state === 'waiting' || state === 'complete'
+    const button = element(
       'button',
-      { class: 'postcard-card', type: 'button', 'data-focus-id': focusId },
-      element('img', { class: 'postcard-art', src: postcardSrc(city), alt: '', loading: 'lazy' }),
-      element('span', { class: 'postcard-name' }, name),
+      { class: 'postcard-card', type: 'button', 'data-focus-id': focusId, 'data-earned': String(card.pieces.postcard.earned), 'data-state': state },
+      card.pieces.postcard.earned
+        ? element('img', { class: 'postcard-art', src: postcardSrc(city), alt: '', loading: 'lazy' })
+        : element('span', { class: 'postcard-blank', 'aria-hidden': 'true' }),
+      element('span', { class: 'postcard-name' }, city.name[locale]),
+      element('span', { class: 'visually-hidden' }, ','),
+      stampRow(card),
+      element('span', { class: tagged ? 'card-tag' : 'visually-hidden' }, element('span', { class: 'visually-hidden' }, ', '), t(`collection.state.${state}`)),
     )
-    card.addEventListener('click', () => onOpenCard(city.id, focusId))
-    return element('li', { class: 'postcard-slot' }, card)
+    button.addEventListener('click', () => onOpenCard(city.id, focusId))
+    return element('li', { class: 'postcard-slot' }, button)
   })
   return windowScreen({
     className: 'collection-screen',
@@ -55,10 +68,19 @@ export function collectionScreen({ catalog, postcardCityIds, locale, onOpenCard,
         element(
           'div',
           { class: 'collection-head' },
-          element('p', { class: 'collection-count' }, t('collection.count', { count, total: catalog.cities.length })),
-          ...(count === 0 ? [element('p', { class: 'collection-empty' }, t('collection.empty'))] : []),
+          element('p', { class: 'collection-count' }, t('collection.count', { postcards: totals.postcards, cities: totals.cities, pieces: totals.pieces, maxPieces: totals.maxPieces })),
+          element(
+            'p',
+            { class: 'collection-rules' },
+            stampBadge('postcard', true),
+            ` ${t('collection.rulePostcard')} `,
+            stampBadge('silver', true),
+            ` ${t('collection.ruleSilver')} `,
+            stampBadge('gold', true),
+            ` ${t('collection.ruleGold')}`,
+          ),
         ),
-        element('ul', { class: 'postcard-grid' }, ...cards),
+        element('ul', { class: 'postcard-grid' }, ...slots),
       ),
     ],
   })
@@ -68,25 +90,32 @@ export const postcardTitleId = 'postcard-title'
 
 export interface PostcardOptions {
   city: CatalogCity
-  /** The stop of the postcard was played, so its sentence gives nothing away. */
-  sentenceRevealed: boolean
+  card: CityCard
   locale: Locale
   onClose(): void
   onHome(): void
 }
 
-/** The card detail: the illustration, the city and the sentence of the stop the illustration comes from once played. */
-export function postcardWindow({ city, sentenceRevealed, locale, onClose, onHome }: PostcardOptions): HTMLElement[] {
-  const body = element(
-    'div',
-    { class: 'window-body' },
-    element(
-      'figure',
-      { class: 'postcard-detail' },
-      element('img', { class: 'postcard-art', src: postcardSrc(city), alt: city.name[locale] }),
-      element('figcaption', { class: 'postcard-sentence' }, sentenceRevealed ? city.postcard.sentence[locale] : t('collection.waiting')),
-    ),
-  )
+/**
+ * The card detail: the postcard's illustration with the sentence of its stop once that stop was played (it may be an
+ * Expert question, whose sentence would give the answer away), and the postcard and stamps with their conditions.
+ */
+export function postcardWindow({ city, card, locale, onClose, onHome }: PostcardOptions): HTMLElement[] {
+  const earned = card.pieces.postcard.earned
+  const art = earned
+    ? element('img', { class: 'postcard-art', src: postcardSrc(city), alt: city.name[locale] })
+    : element('span', { class: 'postcard-blank-large' }, icon('postcard', { class: 'postcard-blank-icon', 'aria-hidden': 'true' }), element('span', {}, t('city.postcardMissing')))
+  let sentence: HTMLElement[] = []
+  if (earned) {
+    sentence = [
+      card.sentenceRevealed
+        ? element('figcaption', { class: 'postcard-sentence' }, city.postcard.sentence[locale])
+        : element('figcaption', { class: 'postcard-sentence is-waiting' }, t('collection.waiting')),
+    ]
+  } else if (card.awaitingPostcard) {
+    sentence = [element('figcaption', { class: 'postcard-sentence is-waiting' }, t('collection.awaitingPostcard'))]
+  }
+  const body = element('div', { class: 'window-body' }, element('div', { class: 'card-detail' }, element('figure', { class: 'card-figure' }, art, ...sentence), stampLines(card)))
   markMoreContent(body)
   return [windowBar({ titleId: postcardTitleId, title: city.name[locale], onClose, onHome }), body]
 }

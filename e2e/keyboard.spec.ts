@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seededStops, storageKey } from './game.ts'
-import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
+import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext, mapDrawn } from './screens.ts'
 
 const paris = { stops: seededStops }
 
@@ -25,25 +25,6 @@ async function closeTopDialog(page: Page) {
   const count = await page.locator('dialog').count()
   await page.keyboard.press('Escape')
   await expect(page.locator('dialog')).toHaveCount(count - 1)
-}
-
-/**
- * The map draws its groups for its measured size from a resize observer on its frame. Observers are notified in the
- * order they were made and a new one is always notified of the current size, so when one made now is notified, the
- * map's own has handled that size.
- */
-async function mapDrawn(page: Page) {
-  await expect(page.locator('.map-point').first()).toBeVisible()
-  await page.locator('.map-frame').evaluate(
-    (frame) =>
-      new Promise<void>((done) => {
-        const observer = new ResizeObserver(() => {
-          observer.disconnect()
-          done()
-        })
-        observer.observe(frame)
-      }),
-  )
 }
 
 const focused = (page: Page) => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.focusId ?? document.activeElement?.tagName)
@@ -109,8 +90,8 @@ async function expectTabCycle(page: Page, what: string) {
 }
 
 test.describe('Tab and Shift+Tab on every screen', () => {
-  test('title, settings, levels, the discard confirmation, map, city details, collection, card and daily overview', async ({ page }) => {
-    await seedGame(page, levelGame('easy'), { 'legacy-postcards': ['paris'], 'unlocked-levels': ['easy', 'hard'] })
+  test('title, settings, levels, the discard confirmation, map, city details, a played question, collection, card and daily overview', async ({ page }) => {
+    await seedGame(page, levelGame('easy'), { 'legacy-postcards': ['paris'], 'unlocked-levels': ['easy', 'hard'], 'played-questions': ['PAR02'] })
     await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
     await page.goto('/')
     await expect(control(page, 'title-play')).toBeVisible()
@@ -154,6 +135,12 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     const detail = page.getByRole('dialog', { name: 'Paris' })
     await expect(detail).toBeVisible()
     await expectTabCycle(page, 'city detail')
+    await control(page, 'tile-PAR02').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('dialog[open] .review-question')).toBeVisible()
+    await expectTabCycle(page, 'played question')
+    await closeTopDialog(page)
+    await expect(control(page, 'tile-PAR02')).toBeFocused()
     await closeTopDialog(page)
     await expect(control(page, 'map-city-paris')).toBeFocused()
     await page.keyboard.press('Escape')

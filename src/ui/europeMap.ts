@@ -40,16 +40,24 @@ export function project(coordinates: { lat: number; lon: number }): MapPoint {
   return { x: (coordinates.lon - west) * lonFactor * scale, y: (north - coordinates.lat) * scale }
 }
 
-/** Mainland Europe with Anatolia; the Black Sea opens to the east edge of the map. Points are [lon, lat]. */
+/**
+ * Europe with North Africa and the Near East as one shore, carried far past every edge of the map, so no cut or letterbox
+ * of the outline ever shows a coast that ends in a straight line. Points are [lon, lat].
+ */
 const mainland: [number, number][] = [
   [-8.9, 37.0], [-6.0, 36.2], [-5.6, 36.0], [-2.0, 36.7], [-0.5, 38.3], [0.2, 39.5], [3.2, 41.9], [3.1, 43.0],
   [4.8, 43.4], [7.5, 43.8], [8.9, 44.4], [10.3, 43.5], [12.0, 41.8], [15.6, 40.0], [15.7, 38.0], [16.6, 38.9],
   [17.1, 39.4], [16.9, 40.4], [18.5, 40.1], [16.5, 41.3], [14.2, 42.4], [13.6, 43.6], [12.3, 45.4], [13.7, 45.6],
   [14.5, 45.2], [15.9, 43.5], [18.5, 42.4], [19.4, 41.8], [19.4, 40.4], [20.7, 38.8], [21.6, 37.0], [22.9, 36.4],
   [23.2, 37.4], [24.1, 37.7], [24.0, 38.3], [22.9, 39.5], [23.0, 40.6], [24.5, 40.9], [26.0, 40.8], [26.4, 40.2],
-  [26.8, 38.5], [27.4, 37.0], [29.0, 36.6], [30.6, 36.8], [32.5, 36.1], [34.5, 36.8], [36.0, 36.5], [36.0, 41.3],
-  [34.0, 42.0], [31.0, 41.2], [29.1, 41.2], [28.0, 41.6], [28.0, 42.0], [28.6, 43.4], [29.6, 45.2], [30.7, 46.5],
-  [33.5, 46.0], [36.0, 46.9], [36.0, 69.0], [31.0, 70.2], [25.8, 71.1], [23.0, 70.6], [19.0, 70.0], [16.0, 69.0],
+  [26.8, 38.5], [27.4, 37.0], [29.0, 36.6], [30.6, 36.8], [32.5, 36.1], [34.5, 36.8], [36.0, 36.5], [35.8, 35.8],
+  [35.9, 34.6], [35.1, 33.1], [34.5, 31.6], [33.0, 31.1], [32.3, 31.3], [31.0, 31.6], [29.9, 31.2], [28.0, 31.1],
+  [25.2, 31.6], [23.0, 32.6], [21.0, 32.8], [20.0, 31.9], [20.0, 30.9], [19.0, 30.3], [15.6, 31.6], [15.2, 32.4],
+  [13.0, 32.9], [11.5, 33.2], [10.1, 33.8], [10.9, 35.2], [11.1, 35.9], [10.3, 36.8], [11.0, 37.1], [9.7, 37.3],
+  [8.6, 36.9], [5.2, 36.7], [3.1, 36.9], [0.3, 35.9], [-1.9, 35.1], [-2.9, 35.3], [-5.4, 35.9], [-6.0, 35.4],
+  [-6.8, 34.1], [-8.5, 33.3], [-9.6, 30.5], [-10.2, 29.3], [-13.0, 27.5], [-17.0, 21.0], [-17.0, 0.0], [90.0, 0.0],
+  [90.0, 73.0], [69.0, 72.8], [66.0, 69.5], [60.0, 69.8], [54.0, 68.6], [44.0, 68.4], [40.5, 67.7], [36.0, 69.0],
+  [31.0, 70.2], [25.8, 71.1], [23.0, 70.6], [19.0, 70.0], [16.0, 69.0],
   [14.0, 68.0], [12.5, 66.0], [10.5, 64.5], [8.0, 63.0], [5.0, 62.0], [5.0, 60.5], [5.6, 58.9], [7.0, 58.0],
   [8.0, 58.1], [10.6, 59.0], [11.3, 58.9], [11.8, 58.0], [12.6, 56.6], [12.9, 55.4], [14.2, 55.4], [16.0, 56.2],
   [16.6, 57.5], [16.7, 58.6], [18.6, 59.3], [18.8, 60.2], [17.2, 61.0], [17.5, 62.5], [20.3, 63.8], [22.2, 65.6],
@@ -60,6 +68,22 @@ const mainland: [number, number][] = [
   [1.6, 50.9], [1.5, 50.1], [0.1, 49.5], [-1.3, 49.6], [-1.6, 48.6], [-4.7, 48.4], [-4.3, 47.8], [-2.2, 47.2],
   [-1.2, 46.0], [-1.4, 44.6], [-1.8, 43.4], [-4.0, 43.5], [-8.0, 43.7], [-9.3, 43.0], [-8.8, 42.0], [-8.7, 41.0],
   [-9.5, 38.8], [-8.8, 38.0],
+]
+
+/** Seas inside the land; the land path draws them as holes (`fill-rule: evenodd` in the styles). */
+const inlandSeas: [number, number][][] = [
+  // Black Sea
+  [
+    [29.1, 41.2], [31.0, 41.2], [34.0, 42.0], [35.2, 42.0], [36.3, 41.3], [38.0, 40.9], [39.7, 41.0], [41.5, 41.5],
+    [41.7, 42.6], [39.9, 43.4], [38.2, 44.4], [36.9, 45.1], [35.5, 45.1], [34.0, 44.4], [33.4, 44.6], [32.5, 45.4],
+    [33.5, 46.0], [31.7, 46.6], [30.7, 46.5], [29.6, 45.2], [28.6, 43.4], [28.0, 42.0], [28.0, 41.6],
+  ],
+  // Caspian Sea
+  [
+    [46.7, 44.5], [47.5, 45.6], [49.2, 46.4], [51.2, 47.0], [53.0, 46.9], [53.2, 45.3], [51.3, 44.5], [52.7, 42.6],
+    [53.0, 41.0], [54.0, 40.0], [53.9, 37.3], [51.0, 36.8], [49.0, 37.6], [48.9, 38.4], [49.4, 40.2], [48.6, 41.8],
+    [47.5, 43.0],
+  ],
 ]
 
 const islands: [number, number][][] = [
@@ -94,29 +118,31 @@ function outlinePath(points: [number, number][]): string {
   return `M${projected.map(({ x, y }) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}Z`
 }
 
-/** SVG path data of the land, in the units of `fullMapView`. */
-export const landPaths: string[] = [mainland, ...islands].map(outlinePath)
+/** SVG path data of the land, in the units of `fullMapView`. The first path holds the inland seas as holes. */
+export const landPaths: string[] = [[mainland, ...inlandSeas].map(outlinePath).join(''), ...islands.map(outlinePath)]
 
 /**
  * Groups the cities inside `view` whose targets would touch when the view fills a frame of `width` × `height` CSS px.
- * A target is a square of `target` px kept whole inside the frame. Two targets touch when they are closer than
- * `target` on both axes, so no two drawn targets ever overlap. Positions are in px within the frame.
+ * A city's target is a square of `target` px; a group's target is `groupWidth` px wide (its count in words) and `target`
+ * px high. Every target is kept whole inside the frame. Two targets touch when they are closer than half their widths
+ * added on the horizontal axis and `target` on the vertical one, so no two drawn targets ever overlap. Positions are the
+ * centres of the targets in px within the frame.
  */
 export function clusterCities(
   cities: PlacedCity[],
   view: MapView,
-  frame: { width: number; height: number; target: number },
+  frame: { width: number; height: number; target: number; groupWidth: number },
 ): MapCluster[] {
   const pixelsPerUnit = frame.width / view.width
-  const half = frame.target / 2
-  const clamp = (value: number, size: number) => Math.min(Math.max(value, half), size - half)
+  const widthOf = (group: PlacedCity[]) => (group.length > 1 ? Math.max(frame.groupWidth, frame.target) : frame.target)
+  const clamp = (value: number, size: number, room: number) => Math.min(Math.max(value, size / 2), room - size / 2)
   const inView = cities.filter(({ x, y }) => x >= view.x && x <= view.x + view.width && y >= view.y && y <= view.y + view.height)
   let groups = inView.map((city) => [city])
   const centre = (group: PlacedCity[]): MapPoint => ({
-    x: clamp(((group.reduce((sum, city) => sum + city.x, 0) / group.length) - view.x) * pixelsPerUnit, frame.width),
-    y: clamp(((group.reduce((sum, city) => sum + city.y, 0) / group.length) - view.y) * pixelsPerUnit, frame.height),
+    x: clamp(((group.reduce((sum, city) => sum + city.x, 0) / group.length) - view.x) * pixelsPerUnit, widthOf(group), frame.width),
+    y: clamp(((group.reduce((sum, city) => sum + city.y, 0) / group.length) - view.y) * pixelsPerUnit, frame.target, frame.height),
   })
-  // Merging moves a group's centre, which may bring it close to another group, so the merge repeats until none touch.
+  // Merging moves a group's centre and widens it, which may bring it close to another group, so the merge repeats until none touch.
   for (let merged = true; merged; ) {
     merged = false
     const centres = groups.map(centre)
@@ -124,7 +150,7 @@ export function clusterCities(
       for (let second = first + 1; second < groups.length; second++) {
         const dx = Math.abs(centres[first].x - centres[second].x)
         const dy = Math.abs(centres[first].y - centres[second].y)
-        if (dx < frame.target && dy < frame.target) {
+        if (dx < (widthOf(groups[first]) + widthOf(groups[second])) / 2 && dy < frame.target) {
           const joined = [...groups[first], ...groups[second]]
           groups = groups.filter((_group, index) => index !== second).map((group, index) => (index === first ? joined : group))
           merged = true
@@ -134,6 +160,26 @@ export function clusterCities(
     }
   }
   return groups.map((group) => ({ ...centre(group), cityIds: group.map((city) => city.cityId) }))
+}
+
+/**
+ * The cut of Europe around the given cities with a margin, in the whole outline's aspect ratio: the map's overview and
+ * the same cut for every flight, so it never hints where a flag question's city lies.
+ */
+export function citiesView(cityPoints: MapPoint[]): MapView {
+  const margin = 16
+  const xs = cityPoints.map((point) => point.x)
+  const ys = cityPoints.map((point) => point.y)
+  const aspect = fullMapView.width / fullMapView.height
+  const height = Math.max((Math.max(...xs) - Math.min(...xs) + 2 * margin) / aspect, Math.max(...ys) - Math.min(...ys) + 2 * margin)
+  const width = height * aspect
+  const clamp = (value: number, size: number, limit: number) => Math.min(Math.max(value, 0), limit - size)
+  return {
+    x: clamp((Math.max(...xs) + Math.min(...xs)) / 2 - width / 2, width, fullMapView.width),
+    y: clamp((Math.max(...ys) + Math.min(...ys)) / 2 - height / 2, height, fullMapView.height),
+    width,
+    height,
+  }
 }
 
 /** The deepest a single click on a group zooms in; a group still too close for its own targets takes another click. */

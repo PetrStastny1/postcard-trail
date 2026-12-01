@@ -97,8 +97,8 @@ test('a tab open on the map before another tab fails to save the rewards redraws
   await tabB.getByRole('button', { name: 'Map' }).click()
   const paris = tabB.locator('.city-row').filter({ has: tabB.locator('.city-name').getByText('Paris', { exact: true }) })
   // Tab A's checkpoints have counted the right answer at PAR01 already.
-  await expect(paris.locator('.city-state')).toHaveText('2/10 right')
-  await expect(paris).toHaveAttribute('data-state', 'completed')
+  await expect(paris.locator('.city-count > [aria-hidden="true"]')).toHaveText('2/10')
+  await expect(paris.locator('.stamp[data-piece="postcard"]')).toHaveAttribute('data-earned', 'true')
 
   await finishInTabA(page, 'level')
 
@@ -194,7 +194,7 @@ test('a daily overview open before another tab fails to save the daily result sh
 
   await expect(tabB.locator('.daily-state')).toHaveText('Done for today. A new challenge comes tomorrow.')
   await expect(tabB.locator('.daily .summary-stats > div')).toHaveText([/^Today’s score2\/5$/, /^Day streak1 day$/])
-  await expect(tabB.locator('.daily').getByRole('button')).toHaveCount(0)
+  await expect(tabB.locator('.daily').getByRole('button')).toHaveText(['Play · Easy'])
   expect(await savedSection(tabB, 'active-game')).toBeNull()
   await expectRewardsOf(tabB, 'daily')
   expect(await recordedEvents(tabB)).toEqual([])
@@ -204,14 +204,14 @@ test('a collection open before another tab fails to save the rewards shows the n
   await openTabA(page, 'level')
   const tabB = await openTabB(context)
   await tabB.getByRole('button', { name: 'Collection' }).click()
-  await expect(tabB.locator('.collection-count')).toHaveText('0/20 postcards')
+  await expect(tabB.locator('.collection-count')).toHaveText('Postcards 0/20 · collection 0/60')
   await continueToLastResult(page)
   await refuseRewards(page, 'level')
 
   await finishInTabA(page, 'level')
 
-  await expect(tabB.locator('.collection-count')).toHaveText('1/20 postcards')
-  await expect(tabB.locator('.postcard-card .postcard-name')).toHaveText('Paris')
+  await expect(tabB.locator('.collection-count')).toHaveText('Postcards 1/20 · collection 1/60')
+  await expect(tabB.locator('.postcard-card[data-earned="true"] .postcard-name')).toHaveText('Paris')
   await expectRewardsOf(tabB, 'level')
 })
 

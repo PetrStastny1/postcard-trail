@@ -1,7 +1,7 @@
-import type { Catalog, Difficulty, Stop } from '../content/types.ts'
-import { collection, titleTotals } from '../game/logic/collection.ts'
+import type { Catalog, CatalogCity, Difficulty, Stop } from '../content/types.ts'
+import { collection, earnedPieces, titleTotals } from '../game/logic/collection.ts'
 import { dailyStreak, hasDailyResult, utcDateOf } from '../game/logic/daily.ts'
-import { dailyChallenge, startDailyGame } from '../game/logic/dailyChallenge.ts'
+import { dailyChallenge, startDailyGame, type DailyChallenge } from '../game/logic/dailyChallenge.ts'
 import { levelTimeLimitMs, startLevelGame, type GameState } from '../game/logic/game.ts'
 import { dealLevelGame, levelRoundProgress, levels } from '../game/logic/levelRounds.ts'
 import { isLevelUnlocked, levelStats, starsFor } from '../game/logic/playerProgress.ts'
@@ -9,13 +9,13 @@ import { routeErrorScreen } from '../game/render/playScreen.ts'
 import { setLocale, t } from '../i18n/index.ts'
 import type { GameMode } from '../platform/types.ts'
 import { collectionScreen, postcardTitleId, postcardWindow } from '../ui/collection.ts'
-import { dailyScreen, type DailyOverviewState } from '../ui/daily.ts'
+import { dailyScreen, type DailyCity, type DailyOverviewState } from '../ui/daily.ts'
 import { openDialog, topDialog, type OpenDialog } from '../ui/dialog.ts'
 import { element } from '../ui/element.ts'
 import { gameChangeTitleId, gameChangeWindow } from '../ui/gameChange.ts'
 import { gameSummaryScreen } from '../ui/gameSummary.ts'
 import { levelsScreen } from '../ui/levels.ts'
-import { cityDetailTitleId, cityDetailWindow, mapCities, mapScreen } from '../ui/map.ts'
+import { cityDetailTitleId, cityDetailWindow, mapCities, mapScreen, questionReviewTitleId, questionReviewWindow, type QuestionReviewState } from '../ui/map.ts'
 import { markMoreContent } from '../ui/moreContent.ts'
 import { settingsTitleId, settingsWindow } from '../ui/settings.ts'
 import { storageNotice } from '../ui/storageNotice.ts'
@@ -419,8 +419,11 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   }
 
   function renderMap(): HTMLElement {
+    const progress = session.storage.loadProgress()
     return mapScreen({
-      cities: mapCities(session.storage.loadProgress(), catalog),
+      cities: mapCities(progress, catalog),
+      // A player with a postcard from the previous version has already filled a city.
+      isNewPlayer: progress.playedQuestionIds.length === 0 && earnedPieces(progress, catalog).length === 0,
       locale: session.settings.locale,
       onOpenCity: openCityDetail,
       onClose: () => showTitle('title-map'),
@@ -433,10 +436,38 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     if (!entry) return
     const dialog = openDialog({
       labelledBy: cityDetailTitleId,
-      content: cityDetailWindow({ entry, locale: session.settings.locale, onClose: () => dialog.close(), onHome: homeFromDialog }),
+      content: cityDetailWindow({
+        entry,
+        locale: session.settings.locale,
+        onOpenQuestion: (questionId, tileFocusId) => openQuestionReview(cityId, questionId, tileFocusId),
+        onClose: () => dialog.close(),
+        onHome: homeFromDialog,
+      }),
       returnFocusId,
       onClosed: () => undefined,
     })
+  }
+
+  /** A played question over the city detail. Its route loads first; a failed load can be tried again. */
+  function openQuestionReview(cityId: string, questionId: string, returnFocusId: string): void {
+    const city = catalog.cities.find((candidate) => candidate.id === cityId)
+    const level = levels.find((candidate) => city?.questionIds[candidate].includes(questionId))
+    if (!city || !level) return
+    const correct = session.storage.loadProgress().correctQuestionIds.includes(questionId)
+    const content = (state: QuestionReviewState) =>
+      questionReviewWindow({ city, level, correct, state, locale: session.settings.locale, onRetry: load, onClose: () => dialog.close(), onHome: homeFromDialog })
+    const dialog = openDialog({ labelledBy: questionReviewTitleId, content: content({ status: 'loading' }), returnFocusId, onClosed: () => undefined })
+    function load(): void {
+      dialog.replaceContent(content({ status: 'loading' }))
+      Promise.all([loadStops([cityId]), loadPlaceholderSceneIds()]).then(
+        ([stops, placeholderSceneIds]) => {
+          const stop = stops.get(questionId)
+          dialog.replaceContent(content(stop ? { status: 'ready', stop, placeholder: placeholderSceneIds.has(questionId) } : { status: 'error' }))
+        },
+        () => dialog.replaceContent(content({ status: 'error' })),
+      )
+    }
+    load()
   }
 
   function openCollection(): void {
@@ -444,10 +475,11 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   }
 
   function renderCollection(): HTMLElement {
-    const cards = collection(session.storage.loadProgress(), catalog)
+    const progress = session.storage.loadProgress()
     return collectionScreen({
       catalog,
-      postcardCityIds: cards.filter((card) => card.pieces.postcard.earned).map((card) => card.cityId),
+      cards: collection(progress, catalog),
+      totals: titleTotals(progress, session.storage.loadDailyScores(), catalog, utcDateOf(Date.now())),
       locale: session.settings.locale,
       onOpenCard: openPostcard,
       onClose: () => showTitle('title-collection'),
@@ -461,7 +493,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     if (!city || !card) return
     const dialog = openDialog({
       labelledBy: postcardTitleId,
-      content: postcardWindow({ city, sentenceRevealed: card.sentenceRevealed, locale: session.settings.locale, onClose: () => dialog.close(), onHome: homeFromDialog }),
+      content: postcardWindow({ city, card, locale: session.settings.locale, onClose: () => dialog.close(), onHome: homeFromDialog }),
       returnFocusId,
       onClosed: () => undefined,
     })
@@ -476,22 +508,53 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     const utcDate = utcDateOf(Date.now())
     const scores = session.storage.loadDailyScores()
     const active = session.storage.loadActiveGame()
+    const challenge = dailyChallenge(catalog, utcDate)
     let state: DailyOverviewState
-    if (dailyChallenge(catalog, utcDate) === null) state = { status: 'notOffered', firstUtcDate: catalog.versions[0].effectiveUtcDate }
+    if (challenge === null) state = { status: 'notOffered', firstUtcDate: catalog.versions[0].effectiveUtcDate }
     // A daily game belongs to the day it started, so it is continued whatever today's date.
     else if (active?.kind === 'daily') state = { status: 'inProgress', question: active.stopIndex + 1 }
-    else if (hasDailyResult(scores, utcDate)) state = { status: 'done', correct: scores[utcDate].correct, questionCount: scores[utcDate].questionCount }
-    else state = { status: 'available' }
+    else if (hasDailyResult(scores, utcDate)) {
+      const { correct, questionCount } = scores[utcDate]
+      state = { status: 'done', correct, questionCount, cities: questionCount === challenge.slots.length ? dailyCities(challenge, correct) : null }
+    } else state = { status: 'available' }
     return dailyScreen({
       utcDate,
       state,
       streak: dailyStreak(scores, utcDate),
       locale: session.settings.locale,
+      playText: playText(),
       onStart: () => changeGame('daily-start', 'daily', startDaily),
       onContinue: continueGame,
+      onPlay: playOrContinue,
       onClose: () => showTitle('title-daily'),
       onHome: goHome,
     })
+  }
+
+  /**
+   * Today's cities right and wrong, as far as the save can tell: it keeps only the day's score, so the verdicts come
+   * from the questions ever answered right, and only a certain one is shown.
+   * - As many ever right as today's score: exactly those were right today, the rest wrong.
+   * - More ever right: a question right in an earlier game may have been wrong today, so those have no verdict; one
+   *   never answered right was wrong today.
+   * - Fewer ever right, or a question of today's slots never played (a damaged progress section, or a schedule that
+   *   changed since the day was played): nothing is certain, so no city has a verdict.
+   */
+  function dailyCities(challenge: DailyChallenge, correctToday: number): DailyCity[] {
+    const progress = session.storage.loadProgress()
+    const everRight = new Set(progress.correctQuestionIds)
+    const played = new Set(progress.playedQuestionIds)
+    const everRightCount = challenge.slots.filter((slot) => everRight.has(slot.questionId)).length
+    const allPlayed = challenge.slots.every((slot) => played.has(slot.questionId))
+    const verdict = (questionId: string): boolean | null => {
+      if (!allPlayed || everRightCount < correctToday) return null
+      if (everRight.has(questionId)) return everRightCount === correctToday ? true : null
+      return false
+    }
+    return challenge.slots.map((slot) => ({
+      name: (catalog.cities.find((city) => city.id === slot.cityId) as CatalogCity).name[session.settings.locale],
+      correct: verdict(slot.questionId),
+    }))
   }
 
   /** The end of a game: the game screen goes and the summary shows what the completion saved. */

@@ -3,11 +3,11 @@ import type { Catalog, CatalogCity, Stop } from '../content/types.ts'
 import { stakeFor } from '../game/logic/collection.ts'
 import type { GameQuestion, GameState } from '../game/logic/game.ts'
 import { elsewhereTitleId, elsewhereWindow, pauseTitleId, pauseWindow, zoomTitleId, zoomWindow } from '../game/render/playDialogs.ts'
-import { createPlayScreen, flightView, type FlightCity, type PlayScene, type PlayStake } from '../game/render/playScreen.ts'
+import { createPlayScreen, type FlightCity, type PlayScene, type PlayStake } from '../game/render/playScreen.ts'
 import { canUseSkip, currentStop } from '../game/logic/run.ts'
 import { ownsActiveGame, playerSaveKeys } from '../game/storage/playerSaveSchema.ts'
 import { openDialog, topDialog, type OpenDialog } from '../ui/dialog.ts'
-import { project } from '../ui/europeMap.ts'
+import { citiesView, project } from '../ui/europeMap.ts'
 import { t } from '../i18n/index.ts'
 import { createGameController, gameMode, type GameCompletion } from './gameController.ts'
 import { rememberHint } from './settings.ts'
@@ -149,7 +149,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     onExtraTime: () => controller.useExtraTime(),
     onNext: () => controller.next(),
     },
-    flightView(catalog.cities.map((city) => project(city.coordinates))),
+    citiesView(catalog.cities.map((city) => project(city.coordinates))),
   )
 
   /** A new question reads its stake; its result reads it again and tells whether this answer earned the piece. */

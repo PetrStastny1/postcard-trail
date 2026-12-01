@@ -111,7 +111,13 @@ const edits = {
 const levels = { Lehká: 'L', Těžká: 'T', Expert: 'E' }
 
 function field(block, name) {
-  const value = block.match(new RegExp(`^- \\*\\*${name}\\*\\* — (.*)$`, 'm'))?.[1]
+  const label = `- **${name}** — `
+  const value = block
+    .split('\n')
+    .find((line) => line.startsWith(label))
+    ?.slice(label.length)
+    // A line ending in CRLF keeps its CR after the split; the value ends before it, as it did with a RegExp.
+    .replace(/\r$/, '')
   if (!value) throw new Error(`Missing ${name} in ${block.split('\n')[0]}`)
   return value
 }
@@ -155,16 +161,18 @@ for (const file of readdirSync(citiesDir)) {
     const city = catalog.cities.find((entry) => entry.postcard.stopId.replace(/\d+$/, '') === prefix)
     if (!city) throw new Error(`No catalog city for ${id}`)
     ;(stopIdsByCity[city.id] ??= []).push(id)
-    const stop = { id, city: city.id, level: levels[levelName] }
+    const base = { id, city: city.id, level: levels[levelName] }
     if (unverified.includes(id)) {
-      stops[id] = { ...stop, leftOut: true }
+      stops[id] = { ...base, leftOut: true }
       continue
     }
-    Object.assign(stop, parseQuestion(id, field(block, 'CS')), {
+    const stop = {
+      ...base,
+      ...parseQuestion(id, field(block, 'CS')),
       sentence: field(block, 'Po odpovědi CS'),
       scene: field(block, 'Popis scény CS / EN').split(' / ')[0],
       placeholder: placeholders.has(id),
-    })
+    }
     applyEdits(id, stop)
     if (edits[id]) used.add(id)
     if (leftOut.includes(id)) stop.leftOut = true
