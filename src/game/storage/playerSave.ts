@@ -36,7 +36,7 @@ import {
   type RouteMigration,
   type Settings,
 } from './playerSaveSchema.ts'
-import { parseActiveRun, parseDailyResults, parseProgress, storageKeys } from './schema.ts'
+import { parseActiveRun, parseDailyResults, parseProgress, storageKeys } from './routeSave.ts'
 import { SectionStore } from './sectionStore.ts'
 
 /**

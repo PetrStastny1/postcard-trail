@@ -8,28 +8,19 @@ import {
   isPlayState,
   isRecord,
   isUtcDate,
-  parseSettings,
-  defaultSettings,
-  type Settings,
 } from './playerSaveSchema.ts'
-import { decodeSection, encodeSection, schemaVersion, type DecodedSection } from './sectionStore.ts'
 
-// The route-era save, which the app uses until WP4 switches it to `PlayerSave`. Settings and the section codec moved to
-// the modules of the mixed-format save and are re-exported here for the route-era callers.
-export { decodeSection, defaultSettings, encodeSection, parseSettings, schemaVersion, type DecodedSection, type Settings }
+// The route-era save, which only the migration of `PlayerSave` still reads; it never writes these sections.
 
 const cityStopCount = 10
 const dailyStopCount = 3
 
 /** Keys without the `postcard-trail:` prefix, which the adapter adds. */
 export const storageKeys = {
-  settings: 'settings',
   progress: 'progress',
   dailyResults: 'daily-results',
   activeRun: 'active-run',
 } as const
-
-export type StorageKey = (typeof storageKeys)[keyof typeof storageKeys]
 
 /** The single run of the device and the tab that last explicitly started or resumed it. */
 export interface ActiveRun {
@@ -69,12 +60,6 @@ export function parseDailyResults(data: unknown): DailyResults {
 export function parseActiveRun(data: unknown): ActiveRun | null {
   if (!isRecord(data) || !isNonEmptyString(data.ownerTabId) || !isRunState(data.run)) return null
   return { ownerTabId: data.ownerTabId, run: data.run }
-}
-
-/** Pure check over the stored active-run value, e.g. `StorageEvent.newValue` of the active-run key. */
-export function ownsActiveRun(storedActiveRun: string | null, tabId: string): boolean {
-  const section = decodeSection(storedActiveRun)
-  return section.status === 'usable' && parseActiveRun(section.data)?.ownerTabId === tabId
 }
 
 /** Checks the shape of `RunState` and the consistency between its fields that `reduceRun` keeps. */
