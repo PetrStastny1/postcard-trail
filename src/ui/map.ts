@@ -68,16 +68,21 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
   const frame = element('div', { class: 'map-frame' }, outline, points)
   const tools = element('div', { class: 'map-tools' })
 
-  /** A group's target is as wide as the longest count in words, so every group is measured the same way. */
+  /**
+   * Every group's target is as wide as the longest count in words, so all groups are measured the same way, with room
+   * on both sides for the focus ring drawn inside the target, which would vanish on the navy label.
+   */
   function groupWidth(): number {
-    const probe = element('span', { class: 'map-group', 'aria-hidden': 'true' }, plural('map.group', cities.length))
-    // Out of the flow, so it shrinks to its words instead of stretching across the map.
-    probe.style.position = 'absolute'
-    probe.style.visibility = 'hidden'
-    points.append(probe)
-    const width = probe.getBoundingClientRect().width
-    probe.remove()
-    return Math.ceil(width)
+    const probes = Array.from({ length: cities.length - 1 }, (_, index) => element('span', { class: 'map-group', 'aria-hidden': 'true' }, plural('map.group', index + 2)))
+    for (const probe of probes) {
+      // Out of the flow, so it shrinks to its words instead of stretching across the map.
+      probe.style.position = 'absolute'
+      probe.style.visibility = 'hidden'
+    }
+    points.append(...probes)
+    const widest = Math.max(...probes.map((probe) => probe.getBoundingClientRect().width))
+    for (const probe of probes) probe.remove()
+    return Math.ceil(widest + 4 * cssPixels('--focus-ring'))
   }
 
   function drawPoints(focusCityId?: string): void {
