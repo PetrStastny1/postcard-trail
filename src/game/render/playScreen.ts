@@ -121,7 +121,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   leave.addEventListener('click', handlers.onLeave)
   const pause = iconButton('pause', '', { class: 'icon-button pause-button', 'data-focus-id': 'play-pause' })
   pause.addEventListener('click', handlers.onPause)
-  const title = element('p', { class: 'play-title' })
+  let title = element('p', { class: 'play-title' })
   // Below the bar, aligned to the right edge of the trail row; the pause button takes it as its description.
   const skipHint = element('span', { id: 'pause-hint', class: 'pause-hint', 'aria-hidden': 'true', hidden: true })
   const bar = element('header', { class: 'play-bar' }, leave, title, pause, skipHint)
@@ -212,6 +212,11 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   }
 
   function build(view: PlayView): void {
+    // A new node for every question: changing only the text left a stroke of the previous title's diacritics (the
+    // hook of "Ř") behind in the bar in some browsers.
+    const freshTitle = element('p', { class: 'play-title' })
+    title.replaceWith(freshTitle)
+    title = freshTitle
     const { game: run, locale, stop } = view
     // The previous stop's Next goes away with its result, so focus would otherwise fall back to the page.
     const focusWasOnScreen = document.activeElement === document.body || root.contains(document.activeElement)
@@ -422,9 +427,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const marks: { node: SVGElement; radius?: number; point?: MapPoint; dy?: number }[] = []
     marks.push({ node: shape('circle', { class: 'flight-city', cx: from.point.x, cy: from.point.y }), radius: 6 })
     const name = (city: FlightCity, dy: number) => {
-      const text = shape('text', { class: 'flight-name', x: city.point.x, 'text-anchor': 'middle' })
+      const text = shape('text', { class: 'flight-name', x: city.point.x, 'text-anchor': 'middle', 'data-city-x': city.point.x, 'data-city-y': city.point.y, 'data-dy': dy })
       text.textContent = city.name
-      marks.push({ node: text, point: city.point, dy })
     }
     name(from, 24)
     if (to) {
@@ -457,18 +461,35 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       if (radius !== undefined) node.setAttribute('r', String(radius * unit))
       if (point && dy !== undefined) node.setAttribute('y', String(point.y + dy * unit))
     }
-    // A name centred on a city at the edge of the cut moves inward to stay whole.
+    // Each name takes the first place by its city (below, above, right, left) that stays inside the cut and clear of
+    // the question mark a flag question lands on; failing all, the first one that stays inside.
     const area = svg.getBoundingClientRect()
+    const mark = svg.querySelector('.flight-unknown')
+    const inside = (box: DOMRect) => box.left >= area.left && box.right <= area.right && box.top >= area.top && box.bottom <= area.bottom
     for (const text of svg.querySelectorAll<SVGTextElement>('.flight-name')) {
-      const label = text.getBoundingClientRect()
-      const shift = Math.max(0, area.left - label.left) - Math.max(0, label.right - area.right)
-      text.setAttribute('x', String(Number(text.getAttribute('x')) + shift * unit))
-    }
-    // The question mark of a flag question lands in the middle of the cut; a name it would cover moves above its city.
-    const mark = svg.querySelector('.flight-unknown circle')
-    const fromName = svg.querySelector<SVGTextElement>('.flight-name')
-    if (mark && fromName && overlaps(mark.getBoundingClientRect(), fromName.getBoundingClientRect())) {
-      fromName.setAttribute('y', String(from.point.y - 12 * unit))
+      const city = Number(text.dataset.cityX)
+      const cityY = Number(text.dataset.cityY)
+      const places = [
+        { x: city, y: cityY + Number(text.dataset.dy) * unit, anchor: 'middle' },
+        { x: city, y: cityY + (Number(text.dataset.dy) > 0 ? -12 : 24) * unit, anchor: 'middle' },
+        { x: city + 12 * unit, y: cityY + 5 * unit, anchor: 'start' },
+        { x: city - 12 * unit, y: cityY + 5 * unit, anchor: 'end' },
+      ]
+      const fits = places.map((place) => {
+        text.setAttribute('x', String(place.x))
+        text.setAttribute('y', String(place.y))
+        text.setAttribute('text-anchor', place.anchor)
+        const box = text.getBoundingClientRect()
+        return { place, inside: inside(box), clear: !mark || !overlaps(box, mark.getBoundingClientRect()) }
+      })
+      const chosen = fits.find((fit) => fit.inside && fit.clear) ?? fits.find((fit) => fit.inside) ?? fits[0]
+      text.setAttribute('x', String(chosen.place.x))
+      text.setAttribute('y', String(chosen.place.y))
+      text.setAttribute('text-anchor', chosen.place.anchor)
+      // A name wider than the room left at the edge of the cut moves inward to stay whole.
+      const box = text.getBoundingClientRect()
+      const shift = Math.max(0, area.left - box.left) - Math.max(0, box.right - area.right)
+      if (shift !== 0) text.setAttribute('x', String(chosen.place.x + shift * unit))
     }
     // An animation on the document timeline, not frame callbacks, so it lands on time whatever drives the page's timers.
     const flight = dot.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }], {

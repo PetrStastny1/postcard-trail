@@ -250,6 +250,17 @@ for (const stopId of ['PAR02', 'P01']) {
       // The dot flies to a question mark, with no name of the city it lands in.
       await expect(page.locator('.flight-unknown')).toBeVisible()
       await expect(page.locator('.flight')).not.toContainText(cityName(city))
+      // The name of the city the dot leaves (London, near the middle of the cut) stays whole and clear of the mark.
+      const placement = await page.evaluate(() => {
+        const svg = document.querySelector('.flight svg')?.getBoundingClientRect()
+        const name = document.querySelector('.flight-name')?.getBoundingClientRect()
+        const mark = document.querySelector('.flight-unknown')?.getBoundingClientRect()
+        if (!svg || !name || !mark) return 'missing'
+        const inside = name.left >= svg.left && name.right <= svg.right && name.top >= svg.top && name.bottom <= svg.bottom
+        const overlap = name.left < mark.right && mark.left < name.right && name.top < mark.bottom && mark.top < name.bottom
+        return { inside, overlap }
+      })
+      expect(placement).toEqual({ inside: true, overlap: false })
     }
     await expectState(page, 'question')
     await expect(page.locator('.play-title')).toHaveText(`${flagIndex + 1}/10`)
@@ -366,3 +377,32 @@ test('routes that fail to load offer Try again and Home, and the retry starts th
   // The deal is random, and a flag question names no city before its result.
   await expect(page.locator('.play-title')).toHaveText(/1\/10$/)
 })
+
+for (const size of [
+  { width: 320, height: 568 },
+  { width: 568, height: 320 },
+  { width: 1440, height: 900 },
+]) {
+  test(`at ${size.width} × ${size.height} the flight from Paris and from London to a flag question keeps each name whole and clear of the question mark`, async ({ page }) => {
+    await page.setViewportSize(size)
+    for (const first of ['PAR01', 'LON01']) {
+      const others = catalog.cities.filter((candidate) => !['paris', 'london', 'prague'].includes(candidate.id)).slice(0, 8)
+      await seedGame(page, levelGame('easy', { questionIds: [first, 'P01', ...others.map((candidate) => candidate.questionIds.easy[0])], gameId: `flight-${first}` }))
+      await page.goto('/')
+      await continueGame(page)
+      await correctChoice(page, stopById(first)).click()
+      await page.locator('.next').click()
+      await expect(page.locator('.flight-unknown')).toBeVisible()
+      const placement = await page.evaluate(() => {
+        const svg = document.querySelector('.flight svg')?.getBoundingClientRect()
+        const name = document.querySelector('.flight-name')?.getBoundingClientRect()
+        const mark = document.querySelector('.flight-unknown')?.getBoundingClientRect()
+        if (!svg || !name || !mark) return 'missing'
+        const inside = name.left >= svg.left && name.right <= svg.right && name.top >= svg.top && name.bottom <= svg.bottom
+        const overlap = name.left < mark.right && mark.left < name.right && name.top < mark.bottom && mark.top < name.bottom
+        return { inside, overlap }
+      })
+      expect(placement, first).toEqual({ inside: true, overlap: false })
+    }
+  })
+}

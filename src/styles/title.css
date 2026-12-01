@@ -213,9 +213,9 @@
     line-height: var(--leading-tight);
   }
 
-  .title-play {
-    min-height: var(--hit-target);
-    font-size: var(--text-control);
+  /* The one filled action keeps the size of a primary button; the progress keeps its distance from the tiles. */
+  .title-progress {
+    margin-top: var(--space-2);
   }
 }
 

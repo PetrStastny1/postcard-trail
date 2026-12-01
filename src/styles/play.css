@@ -31,8 +31,6 @@
 
 .play-title {
   margin: 0;
-  /* Room above and below the line, so the cut edge of a long title never leaves a diacritic's tip (Ř) behind. */
-  padding-block: var(--space-1);
   overflow: hidden;
   text-align: center;
   text-overflow: ellipsis;

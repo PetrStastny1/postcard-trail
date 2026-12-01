@@ -21,6 +21,11 @@ const sizes = [
   { width: 640, height: 360 },
   { width: 844, height: 390 },
 ] as const
+/** Landscape frames taller than 30rem, which keep all four choices in the result. */
+const tallerSizes = [
+  { width: 836, height: 470 },
+  { width: 1031, height: 580 },
+] as const
 const locales: Locale[] = ['en', 'cs']
 type Outcome = 'correct' | 'wrong' | 'timeout' | 'fiftyFifty'
 const outcomes: Outcome[] = ['correct', 'wrong', 'timeout', 'fiftyFifty']
@@ -134,9 +139,15 @@ function resultProblems(page: Page) {
   })
 }
 
-for (const locale of locales) {
-  for (const size of sizes) {
-    test(`K15: every result is in view on ${size.width} × ${size.height} in ${locale}`, async ({ page }) => {
+const runs = [
+  ...locales.flatMap((locale) => sizes.map((size) => ({ locale, size, checkedOutcomes: outcomes }))),
+  // Taller landscape frames (the Poki frames) show all four choices in the result; a wrong answer marks two of them.
+  ...locales.flatMap((locale) => tallerSizes.map((size) => ({ locale, size, checkedOutcomes: ['wrong'] as Outcome[] }))),
+]
+
+for (const { locale, size, checkedOutcomes } of runs) {
+  {
+    test(`K15: every ${checkedOutcomes.length === 1 ? 'wrong-answer ' : ''}result is in view on ${size.width} × ${size.height} in ${locale}`, async ({ page }) => {
       test.setTimeout(Number(process.env.K15_TIMEOUT ?? 20 * 60_000))
       await page.setViewportSize(size)
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
@@ -165,7 +176,7 @@ for (const locale of locales) {
       const failures: string[] = []
       let checked = 0
       let gameNumber = 0
-      for (const outcome of outcomes) {
+      for (const outcome of checkedOutcomes) {
         for (const level of levels) {
           const questions = questionsOf(level)
           // 50:50 is used once per game, so each question gets a game of its own with it first; the other outcomes play
@@ -201,7 +212,7 @@ for (const locale of locales) {
           }
         }
       }
-      expect(checked).toBe(800)
+      expect(checked).toBe(200 * checkedOutcomes.length)
       expect(failures).toEqual([])
     })
   }
