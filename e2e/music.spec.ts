@@ -279,7 +279,7 @@ test('while a slow route loads the menu plays on unchanged; the game track start
   const downloads = recordFinishedMusic(page)
   await menuPlayingOnTitle(page)
   await expect.poll(() => downloads.length).toBe(2)
-  await page.route('**/src/content/routes/paris.json*', async (route) => {
+  await page.route('**/src/content/routes/*.json*', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 2_500))
     await route.continue()
   })
@@ -300,7 +300,7 @@ test('a route that does not load while the game track still downloads leaves the
     await route.continue()
   })
   await menuPlayingOnTitle(page)
-  await page.route('**/src/content/routes/paris.json*', (route) => route.abort())
+  await page.route('**/src/content/routes/*.json*', (route) => route.abort())
   await page.getByRole('button', { name: 'Play' }).click()
   await expect(page.locator('.route-error')).toBeVisible()
   expect(requests).toContain('window-seat-loop-v2.mp3')
@@ -317,7 +317,7 @@ test('a route that does not load leaves the menu track playing', async ({ page }
   await page.keyboard.press('Escape')
   await expect.poll(() => downloads.length).toBe(2)
   await expect.poll(() => lastStartedSeconds(page)).toBeCloseTo(menuSeconds, 0)
-  await page.route('**/src/content/routes/paris.json*', (route) => route.abort())
+  await page.route('**/src/content/routes/*.json*', (route) => route.abort())
   await page.getByRole('button', { name: 'Play' }).click()
   await expect(page.locator('.route-error')).toBeVisible()
   await page.waitForTimeout(1_500)
