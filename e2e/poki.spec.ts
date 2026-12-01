@@ -1,5 +1,6 @@
 import { expect, test, type Frame, type Page } from '@playwright/test'
-import { paris, seedStorage } from './game.ts'
+import type { GameState } from '../src/game/logic/game.ts'
+import { seedStorage, stopById, storageKey } from './game.ts'
 
 // Brief §12, D1: on Poki the game runs in a 16:9 frame inside a portal page taller than the window. The game fills the
 // frame without scrollbars, and playing it by keyboard or wheel never scrolls the portal page.
@@ -135,11 +136,13 @@ for (const size of frames) {
       await expect(frame.locator('.play')).toHaveAttribute('data-state', 'question')
       await frame.locator('.question').focus()
       const order = await frame.locator('.choice-label').allTextContents()
-      const correct = paris.stops[0].choices.find((choice) => choice.id === paris.stops[0].correctChoiceId)?.label.en ?? ''
+      const game: GameState = await frame.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null').data.game, storageKey('active-game'))
+      const stop = stopById(game.stops[0].stopId)
+      const correct = stop.choices.find((choice) => choice.id === stop.correctChoiceId)?.label.en ?? ''
       await page.keyboard.press(String(order.indexOf(correct) + 1))
       await expect(frame.locator('.result-word')).toHaveText('Correct!')
       await page.keyboard.press('Space')
-      await expect(frame.locator('.play-title')).toHaveText('Paris · 2/10')
+      await expect(frame.locator('.play-title')).toHaveText(/2\/10$/)
       await page.keyboard.press('Escape')
       await expect(frame.getByRole('dialog', { name: 'Paused' })).toBeVisible()
       await page.keyboard.press('Escape')

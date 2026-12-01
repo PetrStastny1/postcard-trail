@@ -1,10 +1,12 @@
 import { expect, type Page } from '@playwright/test'
 
-/** Sizes every screen must handle: minimum portrait and landscape, the Poki frames and a desktop. */
+/** Sizes every screen must handle: minimum and common phones in both orientations, the Poki frames and a desktop. */
 export const layoutSizes = [
   { width: 320, height: 568 },
+  { width: 375, height: 812 },
   { width: 568, height: 320 },
   { width: 640, height: 360 },
+  { width: 844, height: 390 },
   { width: 836, height: 470 },
   { width: 1031, height: 580 },
   { width: 1440, height: 900 },

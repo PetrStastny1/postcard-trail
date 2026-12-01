@@ -1,16 +1,21 @@
-import type { Catalog, Route, Stop } from '../content/types.ts'
+import { loadRoute } from '../content/index.ts'
+import type { Catalog, CatalogCity, Stop } from '../content/types.ts'
+import { stakeFor } from '../game/logic/collection.ts'
+import type { GameQuestion, GameState } from '../game/logic/game.ts'
 import { elsewhereTitleId, elsewhereWindow, pauseTitleId, pauseWindow, zoomTitleId, zoomWindow } from '../game/render/playDialogs.ts'
-import { createPlayScreen, type PlayScene } from '../game/render/playScreen.ts'
-import { canUseSkip, currentStop, type RunState, type RunStop } from '../game/logic/run.ts'
-import { ownsActiveRun, storageKeys } from '../game/storage/schema.ts'
+import { createPlayScreen, flightView, type FlightCity, type PlayScene, type PlayStake } from '../game/render/playScreen.ts'
+import { canUseSkip, currentStop } from '../game/logic/run.ts'
+import { ownsActiveGame, playerSaveKeys } from '../game/storage/playerSaveSchema.ts'
 import { openDialog, topDialog, type OpenDialog } from '../ui/dialog.ts'
-import { createRunController, type RunCompletion } from './runController.ts'
+import { project } from '../ui/europeMap.ts'
+import { t } from '../i18n/index.ts'
+import { createGameController, gameMode, type GameCompletion } from './gameController.ts'
 import { rememberHint } from './settings.ts'
 import { openSkip, type SkipWindow } from './skip.ts'
 import type { GameSession } from './start.ts'
 
-/** The adapter's key for the active run, as `storage` events name it. */
-export const activeRunStorageKey = `postcard-trail:${storageKeys.activeRun}`
+/** The adapter's key for the active game, as `storage` events name it. */
+export const activeGameStorageKey = `postcard-trail:${playerSaveKeys.activeGame}`
 const fiftyFiftyHintId = 'fifty-fifty'
 const hintMs = 1500
 const skipHintId = 'skip-video'
@@ -20,27 +25,37 @@ const choiceKeys = ['1', '2', '3', '4']
 export interface PlayOptions {
   session: GameSession
   catalog: Catalog
-  route: Route
-  /** Stop IDs from `public/scenes/placeholders.json`, loaded with the route so the caption band is there from the start. */
+  /** The stops of every question of the game, from the loaded routes of its cities. */
+  stops: ReadonlyMap<string, Stop>
+  /** Stop IDs from `public/scenes/placeholders.json`, loaded with the routes so the caption band is there from the start. */
   placeholderSceneIds: ReadonlySet<string>
-  /** A new run, or a restored one, which is always paused. */
-  run: RunState
+  /** A new game, or a restored one, which is always paused. */
+  game: GameState
   /** Puts the game screen into the app's screen slot. */
   mount(screen: HTMLElement): void
   /** Opens settings over the pause; `returnFocusId` is the control focused when settings close. */
   openSettings(returnFocusId: string): void
   /** Back to the title: the app first calls `leave()` and then `dispose()`. */
   goHome(): void
-  /** The run is completed: the app disposes the game screen and shows the summary. */
-  finished(completion: RunCompletion): void
+  /** The game is completed: the app disposes the game screen and shows the summary. */
+  finished(completion: GameCompletion): void
 }
 
 export interface PlaySession {
   /** Draws the screen and the open game windows again in the current language. */
   redraw(): void
-  /** × and Home: saves the run paused and reports `route_left`; nothing happens after a finish or a takeover. */
+  /** × and Home: saves the game paused and reports `game_left`; nothing happens after a finish or a takeover. */
   leave(): void
   dispose(): void
+}
+
+/**
+ * The routes of the given cities, each its own chunk, loaded side by side; their stops by ID. A game draws only the
+ * stops of its own questions, but dealing and checking a game needs every stop of its cities.
+ */
+export async function loadStops(cityIds: readonly string[]): Promise<Map<string, Stop>> {
+  const routes = await Promise.all([...new Set(cityIds)].map((cityId) => loadRoute(cityId)))
+  return new Map(routes.flatMap((route) => route.stops.map((stop) => [stop.id, stop] as const)))
 }
 
 let placeholderIds: Promise<ReadonlySet<string>> | undefined
@@ -64,11 +79,16 @@ function sceneUrl(stop: Stop): string {
   return `${import.meta.env.BASE_URL}${stop.sceneAsset}`
 }
 
+/** Settings ask for less motion, or the system does. */
+export function reducedMotion(session: GameSession): boolean {
+  return session.settings.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 /**
- * The game screen of one run: loads the scenes, turns input, time, page visibility and `storage` events into
- * controller calls, and opens the pause, zoom and "continues in another tab" windows.
+ * The game screen of one game: loads the scenes, turns input, time, page visibility and `storage` events into
+ * controller calls, flies between the cities and opens the pause, zoom and "continues in another tab" windows.
  */
-export function startPlay({ session, catalog, route, placeholderSceneIds, run, mount, openSettings, goHome, finished }: PlayOptions): PlaySession {
+export function startPlay({ session, catalog, stops, placeholderSceneIds, game, mount, openSettings, goHome, finished }: PlayOptions): PlaySession {
   const listeners = new AbortController()
   let disposed = false
   let scene: PlayScene = { status: 'loading', image: null, placeholder: false }
@@ -84,13 +104,18 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
   let zoomDialog: OpenDialog | null = null
   let elsewhereDialog: OpenDialog | null = null
   let leaving = false
+  let flying = false
 
-  // By ID, not by position: a saved run keeps pointing at its own stops even if the route's order changes.
-  const stopsById: Record<string, Stop> = Object.fromEntries(route.stops.map((stop) => [stop.id, stop]))
-  const routeStop = (runStop: RunStop): Stop => stopsById[runStop.stopId]
+  const citiesById = new Map(catalog.cities.map((city) => [city.id, city]))
+  const cityOf = (question: GameQuestion): CatalogCity => citiesById.get(question.cityId) as CatalogCity
+  const routeStop = (question: GameQuestion): Stop => stops.get(question.stopId) as Stop
+  const stakeOf = (question: GameQuestion): PlayStake => ({ ...stakeFor(session.storage.loadProgress(), question, catalog), earnedNow: false })
+  // The stake is read from the save once per question and once more with its result, not on every tick.
+  let stake = stakeOf(currentStop(game))
+  let stakeRound = game.round
 
-  const controller = createRunController({
-    run,
+  const controller = createGameController({
+    game,
     storage: session.storage,
     adapter: session.adapter,
     feedback: session.feedback,
@@ -98,13 +123,14 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
     now: () => performance.now(),
     listener: {
       changed(changedRun) {
+        updateStake(changedRun)
         // The label belongs to the open question: an answer, 50:50 or the next stop takes it away at once.
         if (changedRun.phase !== 'question' || changedRun.usedLifelines.includes('fiftyFifty')) hideFiftyFiftyHint()
         showFiftyFiftyHintOnce(changedRun)
         if (changedRun.phase !== 'question' || changedRun.paused) hideSkipHint()
         showSkipHintOnce(changedRun)
-        // A new stop starts with its own scene loading, so the previous image is never shown with the new question.
-        if (changedRun.round !== loadedRound) void loadScene()
+        // A new question starts with its own scene loading, so the previous image is never shown with the new question.
+        if (changedRun.round !== loadedRound) void flyToNextQuestion()
         else render()
       },
       finished,
@@ -112,7 +138,8 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
     },
   })
 
-  const screen = createPlayScreen({
+  const screen = createPlayScreen(
+    {
     onLeave: goHome,
     onPause: openPause,
     onZoom: openZoom,
@@ -121,15 +148,33 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
     onFiftyFifty: () => controller.useFiftyFifty(),
     onExtraTime: () => controller.useExtraTime(),
     onNext: () => controller.next(),
-  })
+    },
+    flightView(catalog.cities.map((city) => project(city.coordinates))),
+  )
+
+  /** A new question reads its stake; its result reads it again and tells whether this answer earned the piece. */
+  function updateStake(changedGame: GameState): void {
+    const question = currentStop(changedGame)
+    if (changedGame.round !== stakeRound) {
+      stakeRound = changedGame.round
+      stake = stakeOf(question)
+    } else if (changedGame.phase === 'feedback' && changedGame.results.length === changedGame.stopIndex + 1) {
+      const before = stake
+      const after = stakeOf(question)
+      stake = { ...after, earnedNow: before.earnedNow || (after.progress?.earned === true && before.progress?.earned === false) }
+    }
+  }
 
   function render(): void {
     if (disposed) return
+    const question = currentStop(controller.game)
     screen.show({
       locale: session.settings.locale,
-      route,
-      run: controller.run,
-      stop: routeStop(currentStop(controller.run)),
+      game: controller.game,
+      question,
+      stop: routeStop(question),
+      cityName: cityOf(question).name[session.settings.locale],
+      stake,
       scene,
       remainingMs: controller.remainingMs(),
       fiftyFiftyHint: hintVisible,
@@ -141,14 +186,14 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
   /** A tick at every whole second of the countdown redraws the time and saves a checkpoint. */
   function scheduleTick(): void {
     clearTimeout(tickTimer)
-    const current = controller.run
-    if (controller.stopped || current.phase !== 'question' || current.paused || current.untimed) return
+    const current = controller.game
+    if (flying || controller.stopped || current.phase !== 'question' || current.paused || current.untimed) return
     const untilNextSecond = controller.remainingMs() % 1000 || 1000
     tickTimer = setTimeout(() => controller.tick(), untilNextSecond)
   }
 
   /** Brief §6: on the second stop the label next to 50:50 shows once for 1 500 ms; the time keeps running. */
-  function showFiftyFiftyHintOnce(changedRun: RunState): void {
+  function showFiftyFiftyHintOnce(changedRun: GameState): void {
     const shown = session.settings.shownHintIds.includes(fiftyFiftyHintId)
     if (shown || changedRun.stopIndex !== 1 || changedRun.phase !== 'question' || changedRun.paused) return
     if (changedRun.usedLifelines.includes('fiftyFifty')) return
@@ -166,7 +211,7 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
   }
 
   /** Brief §6: the first time a question runs with a streak of 3, the pause button says once that the skip is inside. */
-  function showSkipHintOnce(changedRun: RunState): void {
+  function showSkipHintOnce(changedRun: GameState): void {
     if (session.settings.shownHintIds.includes(skipHintId) || changedRun.phase !== 'question' || changedRun.paused) return
     if (changedRun.streak < 3 || changedRun.usedLifelines.includes('skipVideo') || !session.adapter.rewardedAdsOffered()) return
     rememberHint(session, skipHintId)
@@ -182,34 +227,54 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
     skipHintVisible = false
   }
 
+  /**
+   * After Next the dot flies from the city just answered to the next one (to a question mark for a flag question)
+   * while the next scene loads; the countdown starts once both are done. Less motion skips the flight.
+   */
+  async function flyToNextQuestion(): Promise<void> {
+    const previous = controller.game.stops[controller.game.stopIndex - 1]
+    const next = currentStop(controller.game)
+    const point = (question: GameQuestion): FlightCity => ({ name: cityOf(question).name[session.settings.locale], point: project(cityOf(question).coordinates) })
+    const flight = previous && !reducedMotion(session) ? screen.fly(point(previous), next.hidesCityBeforeAnswer ? null : point(next)) : Promise.resolve()
+    flying = true
+    const landed = flight.then(() => {
+      flying = false
+    })
+    await loadScene(landed)
+  }
+
   /** The music waits for the scene; the hold ends after `sceneShown()` has taken one for the next scene. */
-  async function loadScene(): Promise<void> {
+  async function loadScene(landed: Promise<void> = Promise.resolve()): Promise<void> {
     const releaseMusicDownloads = session.feedback.holdMusicDownloads()
     try {
-      await showLoadedScene()
+      await showLoadedScene(landed)
     } finally {
       releaseMusicDownloads()
     }
   }
 
-  async function showLoadedScene(): Promise<void> {
-    const loadingRun = controller.run
+  async function showLoadedScene(landed: Promise<void>): Promise<void> {
+    const loadingRun = controller.game
     const stop = routeStop(currentStop(loadingRun))
     loadedRound = loadingRun.round
     scene = { status: 'loading', image: null, placeholder: placeholderSceneIds.has(stop.id) }
     render()
     const image = new Image()
     image.src = sceneUrl(stop)
-    try {
-      await image.decode()
-    } catch {
+    // Settled at once, so a scene that fails during the flight is not an unhandled rejection meanwhile.
+    const decoded = image.decode().then(
+      () => true,
+      () => false,
+    )
+    await landed
+    if (!(await decoded)) {
       // A failed scene stops nothing else: the error state offers "Try again" for the same asset.
-      if (disposed || controller.run.round !== loadingRun.round) return
+      if (disposed || controller.game.round !== loadingRun.round) return
       scene = { ...scene, status: 'error' }
       render()
       return
     }
-    if (disposed || controller.run.round !== loadingRun.round) return
+    if (disposed || controller.game.round !== loadingRun.round) return
     scene = { ...scene, status: 'ready', image }
     render()
     if (document.visibilityState === 'hidden') sceneWaitsForVisiblePage = true
@@ -229,12 +294,12 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
   function sceneShown(): void {
     sceneWaitsForVisiblePage = false
     controller.sceneReady()
-    const nextRunStop = controller.run.stops[controller.run.stopIndex + 1]
-    if (nextRunStop) preloadScene(routeStop(nextRunStop))
+    const nextQuestion = controller.game.stops[controller.game.stopIndex + 1]
+    if (nextQuestion) preloadScene(routeStop(nextQuestion))
     // A pause opened while the scene loaded offered no skip, since only a question can be skipped; now it can.
     if (pauseDialog) redrawPause()
     // A restored run comes back paused and waits in the pause window.
-    else if (controller.run.paused) openPause()
+    else if (controller.game.paused) openPause()
   }
 
   // A window's `close` event arrives a task after `close()`, so the game acts at once and the event only covers Escape.
@@ -273,8 +338,10 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
 
   function pauseContent(): HTMLElement[] {
     // The portal may stop offering spots during the session, so the offer is read on every draw.
-    const skipOffered = canUseSkip(controller.run) && session.adapter.rewardedAdsOffered()
-    return pauseWindow({ onContinue: continueFromPause, onSettings: () => openSettings('pause-settings'), onHome: goHome, onSkip: skipOffered ? openSkipWindow : null })
+    const skipOffered = canUseSkip(controller.game) && session.adapter.rewardedAdsOffered()
+    const game = controller.game
+    const position = t(`pause.position.${gameMode(game)}`, { question: game.stopIndex + 1, total: game.stops.length })
+    return pauseWindow({ position, onContinue: continueFromPause, onSettings: () => openSettings('pause-settings'), onHome: goHome, onSkip: skipOffered ? openSkipWindow : null })
   }
 
   /** The skip windows take the place of the pause; × there opens the pause again. */
@@ -318,7 +385,7 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
   }
 
   function zoomContent(image: HTMLImageElement): HTMLElement[] {
-    const stop = routeStop(currentStop(controller.run))
+    const stop = routeStop(currentStop(controller.game))
     const caption = scene.placeholder ? stop.sceneAlt[session.settings.locale] : null
     return zoomWindow({ image, caption, onClose: () => closeZoom(true), onHome: goHome })
   }
@@ -358,7 +425,7 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
         return
       }
       const index = choiceKeys.indexOf(event.key)
-      if (index !== -1) controller.choose(currentStop(controller.run).choiceIds[index])
+      if (index !== -1) controller.choose(currentStop(controller.game).choiceIds[index])
     },
     { signal: listeners.signal },
   )
@@ -373,10 +440,10 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
         render()
         return
       }
-      controller.ownershipChecked(session.storage.isActiveRunOwner())
+      controller.ownershipChecked(session.storage.isActiveGameOwner())
       if (controller.stopped) return
       if (sceneWaitsForVisiblePage) sceneShown()
-      else if (controller.run.paused) openPause()
+      else if (controller.game.paused) openPause()
     },
     { signal: listeners.signal },
   )
@@ -384,7 +451,7 @@ export function startPlay({ session, catalog, route, placeholderSceneIds, run, m
   window.addEventListener(
     'storage',
     (event) => {
-      if (event.key === activeRunStorageKey) controller.ownershipChecked(ownsActiveRun(event.newValue, session.tabId))
+      if (event.key === activeGameStorageKey) controller.ownershipChecked(ownsActiveGame(event.newValue, session.tabId))
     },
     { signal: listeners.signal },
   )

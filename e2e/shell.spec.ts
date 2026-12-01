@@ -1,20 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
+import { initialPlayState } from '../src/game/logic/run.ts'
+import { readRoute, seedStorage, storageKey } from './game.ts'
 import { expectUsableLayout, layoutSizes } from './layout.ts'
 
-const storageKey = (section: string) => `postcard-trail:${section}`
-
-async function seedStorage(page: Page, sections: Record<string, unknown>) {
-  await page.addInitScript((entries) => {
-    // Seed only once per test, so a reload keeps what the game saved.
-    if (sessionStorage.getItem('seeded')) return
-    sessionStorage.setItem('seeded', '1')
-    for (const [key, data] of entries) localStorage.setItem(key, JSON.stringify({ version: 1, data }))
-  }, Object.entries(sections).map(([section, data]) => [storageKey(section), data] as const))
-}
 
 async function openTitle(page: Page) {
   await page.goto('/')
-  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+  await expect(page.locator('.title-play')).toBeVisible()
 }
 
 test.describe('title screen', () => {
@@ -29,84 +21,74 @@ test.describe('title screen', () => {
     const lineTops = await logo.locator('.logo-line').evaluateAll((lines) => lines.map((line) => line.getBoundingClientRect().top))
     expect(lineTops[1]).toBeGreaterThan(lineTops[0])
 
-    const play = page.getByRole('button', { name: 'Play' })
+    const play = page.locator('.title-play')
     expect((await play.boundingBox())?.height).toBe(56)
     const menu = page.locator('.title-menu button')
-    await expect(menu).toHaveText(['City map', 'Settings', 'Collection', /^Daily challenge/])
+    await expect(play).toHaveText('Play · Easy')
+    await expect(menu).toHaveText(['Levels', 'Daily challenge', 'Map', 'Collection', 'Settings'])
     const playBox = await play.boundingBox()
     const menuBox = await page.locator('.title-menu').boundingBox()
     expect(menuBox!.y).toBeGreaterThan(playBox!.y)
-    const daily = page.getByRole('button', { name: 'Daily challenge', exact: true })
-    await expect(daily).toHaveAccessibleName('Daily challenge')
-    await expect(daily).toHaveAccessibleDescription('Unlocks after your first city')
-    await expect(daily).toHaveAttribute('data-locked', '')
-    await expect(page.locator('.title-progress li')).toHaveText(['0/20 cities', /^0\/60 ★/, '0 postcards'])
+    await expect(page.locator('.title .primary')).toHaveCount(1)
+    await expect(page.locator('.title-progress li')).toHaveText(['postcards 0/20Postcards 0 of 20', 'collection 0/60Collection 0 of 60', '★ 00 stars in total', 'streak 0 days'])
   })
 
-  for (const [locale, play, condition] of [
-    ['en', 'Play', 'Unlocks after your first city'],
-    ['cs', 'Hrát', 'Odemkne se po prvním městě'],
+  for (const [locale, streak] of [
+    ['en', 'streak 0 days'],
+    ['cs', 'série 0 dní'],
   ] as const) {
-    test(`the locked daily tile keeps its place in the 2 × 2 menu and its condition stands right under the tile in ${locale}`, async ({ page }) => {
+    test(`the five tiles keep two columns with Settings across, and the progress two whole pairs per row down to 320 px in ${locale}`, async ({ page }) => {
       await seedStorage(page, { settings: { locale } })
       for (const size of [
+        { width: 320, height: 568 },
         { width: 375, height: 812 },
         { width: 568, height: 320 },
         { width: 1440, height: 900 },
       ]) {
         await page.setViewportSize(size)
         await page.goto('/')
-        await expect(page.getByRole('button', { name: play, exact: true })).toBeVisible()
-        const daily = page.locator('.title-daily')
-        await expect(daily).toHaveAccessibleDescription(condition)
-        await expect(daily).toHaveCSS('border-top-style', 'dashed')
-        await expect(daily).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-        await expect(daily).toHaveCSS('color', 'rgb(58, 67, 102)')
+        await expect(page.locator('.title-play')).toBeVisible()
         const tiles = await page.locator('.title-menu button').evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().toJSON() as DOMRect))
-        const [, , collection, dailyTile] = tiles
-        expect(Math.abs(dailyTile.top - collection.top)).toBeLessThan(1)
-        expect(dailyTile.left).toBeGreaterThan(collection.right)
-        expect(new Set(tiles.map((tile) => Math.round(tile.height))).size).toBe(1)
-        expect(new Set(tiles.map((tile) => Math.round(tile.width))).size).toBe(1)
-
-        const conditionLine = page.locator('.title-daily-condition')
-        await expect(conditionLine).toHaveText(condition)
-        await expect(conditionLine).toHaveCSS('text-wrap', 'balance')
-        await expect(conditionLine).toHaveCSS('font-size', '14px')
-        await expect(conditionLine).toHaveCSS('color', 'rgb(58, 67, 102)')
-        const conditionBox = (await conditionLine.boundingBox())!
-        const menuBox = (await page.locator('.title-menu').boundingBox())!
-        // In the tile's column, centred under it and no farther than the menu's own gap, so it reads as the tile's.
-        expect(conditionBox.y).toBeGreaterThanOrEqual(menuBox.y + menuBox.height)
-        expect(conditionBox.y - (dailyTile.top + dailyTile.height)).toBeLessThanOrEqual(8)
-        expect(conditionBox.y - (dailyTile.top + dailyTile.height)).toBeGreaterThanOrEqual(3)
-        expect(conditionBox.x).toBeGreaterThanOrEqual(dailyTile.left - 0.5)
-        expect(conditionBox.x + conditionBox.width).toBeLessThanOrEqual(dailyTile.right + 0.5)
-        const textBox = await conditionLine.evaluate((node) => {
-          const range = document.createRange()
-          range.selectNodeContents(node)
-          return range.getBoundingClientRect().toJSON() as DOMRect
-        })
-        expect(Math.abs(textBox.left + textBox.width / 2 - (dailyTile.left + dailyTile.width / 2))).toBeLessThanOrEqual(1)
-        const lineHeight = await conditionLine.evaluate((node) => parseFloat(getComputedStyle(node).lineHeight))
-        expect(conditionBox.height).toBeLessThan(lineHeight * 2.5)
+        const [levels, daily, map, collection, settings] = tiles
+        expect(Math.abs(daily.top - levels.top)).toBeLessThan(1)
+        expect(Math.abs(collection.top - map.top)).toBeLessThan(1)
+        expect(map.top).toBeGreaterThan(levels.top)
+        expect(Math.abs(settings.left - levels.left)).toBeLessThan(1)
+        expect(Math.abs(settings.right - daily.right)).toBeLessThan(1)
+        const facts = await page.locator('.title-progress li').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON() as DOMRect))
+        expect(Math.abs(facts[0].top - facts[1].top), `${size.width} × ${size.height}`).toBeLessThan(1)
+        expect(Math.abs(facts[2].top - facts[3].top)).toBeLessThan(1)
+        expect(facts[2].top).toBeGreaterThan(facts[0].top)
+        // On a landscape screen the facts stand in the right column under the tiles, as in the mockup.
+        if (size.width > size.height) expect(facts[0].left).toBeGreaterThanOrEqual(levels.left)
+        // Each fact on one line, never broken inside, and none leaves the screen.
+        for (const fact of await page.locator('.title-progress li').all()) {
+          const lines = await fact.evaluate((item) => new Set([...item.getClientRects()].map((rect) => Math.round(rect.top))).size)
+          expect(lines).toBe(1)
+        }
+        expect(Math.max(...facts.map((fact) => fact.right))).toBeLessThanOrEqual(size.width)
+        await expect(page.locator('.title-progress li').nth(3)).toHaveText(streak)
+        // Everything down to the progress is in view without scrolling, as in the mockup.
+        await expect(page.locator('.title-progress')).toBeInViewport({ ratio: 1 })
       }
     })
   }
 
   test('the progress comes from the saved progress', async ({ page }) => {
     await seedStorage(page, {
-      progress: {
-        completedCityIds: ['london', 'paris', 'rome'],
-        bestStars: { london: 2, paris: 3, rome: 2 },
-        postcardCityIds: ['london', 'paris', 'rome'],
-      },
+      'legacy-postcards': ['london', 'paris', 'rome'],
+      'legacy-stars': 4,
+      'correct-questions': ['BER01', 'BER02', 'BER05', 'BER06'],
+      games: { 'game-1': { level: 'easy', correct: 9 } },
+      'daily-scores': { '2026-12-04': { correct: 3, questionCount: 5 }, '2026-12-05': { correct: 1, questionCount: 5 } },
+      'route-migration': { formatNoticePending: false },
     })
+    await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
     await openTitle(page)
-    await expect(page.locator('.title-progress li')).toHaveText(['3/20 cities', /^7\/60 ★/, '3 postcards'])
-    await expect(page.locator('.title-progress')).toContainText('7 of 60 stars')
-    await expect(page.locator('.title-daily-condition')).toHaveCount(0)
-    await expect(page.locator('.title-daily')).not.toHaveAttribute('data-locked')
+    // Four postcards (three from the previous version, Berlin from two Easy answers), Berlin's silver stamp too.
+    await expect(page.locator('.title-progress li [aria-hidden]')).toHaveText(['postcards 4/20', 'collection 5/60', '★ 7'])
+    await expect(page.locator('.title-progress li').nth(3)).toHaveText('streak 2 days')
+    await expect(page.locator('.title-progress')).toContainText('7 stars in total')
   })
 
   test('the animation loops in 8 s and never names the river', async ({ page }) => {
@@ -144,7 +126,7 @@ test.describe('title screen', () => {
 
   test('Play keeps its amber on hover', async ({ page }) => {
     await openTitle(page)
-    const play = page.getByRole('button', { name: 'Play' })
+    const play = page.locator('.title-play')
     const amber = await play.evaluate((node) => getComputedStyle(node).backgroundColor)
     await play.hover()
     await expect(play).toHaveCSS('background-color', amber)
@@ -154,12 +136,12 @@ test.describe('title screen', () => {
     await page.setViewportSize({ width: 844, height: 390 })
     await openTitle(page)
     let scene = (await page.locator('.title-scene').boundingBox())!
-    let play = (await page.getByRole('button', { name: 'Play' }).boundingBox())!
+    let play = (await page.locator('.title-play').boundingBox())!
     expect(scene.x + scene.width).toBeLessThanOrEqual(play.x)
 
     await page.setViewportSize({ width: 390, height: 844 })
     scene = (await page.locator('.title-scene').boundingBox())!
-    play = (await page.getByRole('button', { name: 'Play' }).boundingBox())!
+    play = (await page.locator('.title-play').boundingBox())!
     expect(scene.y + scene.height).toBeLessThanOrEqual(play.y)
   })
 })
@@ -198,7 +180,7 @@ test('the loading screen offers "Try again" when the entry script fails and relo
 
   await page.unroute('**/src/main.ts')
   await retry.click()
-  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+  await expect(page.locator('.title-play')).toBeVisible()
   await expect(retry).toHaveCount(0)
 })
 
@@ -222,7 +204,7 @@ test('a portal script blocked while the game starts does not show the load error
     await route.continue()
   })
   await page.goto('/')
-  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+  await expect(page.locator('.title-play')).toBeVisible()
   expect(await page.evaluate(() => (window as unknown as { bootStateAfterBlockedSdk: string }).bootStateAfterBlockedSdk)).toBe('loading')
 })
 
@@ -238,7 +220,7 @@ test.describe('settings', () => {
     await expect(dialog.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
     for (const name of ['Sound', 'Music', 'Vibration']) await expect(dialog.getByRole('switch', { name })).toBeChecked()
     for (const name of ['Reduce motion', 'Untimed']) await expect(dialog.getByRole('switch', { name })).not.toBeChecked()
-    await expect(dialog.getByRole('switch', { name: 'Untimed' })).toHaveAccessibleDescription('Applies from your next new route.')
+    await expect(dialog.getByRole('switch', { name: 'Untimed' })).toHaveAccessibleDescription('Applies from your next new game.')
 
     await dialog.getByRole('button', { name: 'Close' }).click()
     await expect(dialog).toHaveCount(0)
@@ -250,7 +232,7 @@ test.describe('settings', () => {
     await page.getByRole('button', { name: 'Settings' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Home' }).click()
     await expect(page.getByRole('dialog')).toHaveCount(0)
-    await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+    await expect(page.locator('.title-play')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Settings' })).toBeFocused()
   })
 
@@ -284,16 +266,16 @@ test.describe('settings', () => {
     await expect(dialog.getByRole('button', { name: 'Zavřít' })).toBeVisible()
     await expect(dialog.getByRole('button', { name: 'Úvod' })).toBeVisible()
     for (const name of ['Zvuk', 'Vibrace', 'Bez animací', 'Bez časového limitu']) await expect(dialog.getByRole('switch', { name })).toBeVisible()
-    await expect(dialog.getByRole('switch', { name: 'Bez časového limitu' })).toHaveAccessibleDescription('Platí od příští nové trasy.')
+    await expect(dialog.getByRole('switch', { name: 'Bez časového limitu' })).toHaveAccessibleDescription('Platí od příští nové hry.')
 
     await dialog.getByRole('button', { name: 'Zavřít' }).click()
     await expect(page.getByRole('button', { name: 'Nastavení' })).toBeFocused()
-    await expect(page.locator('.title-menu button')).toHaveText(['Mapa měst', 'Nastavení', 'Sbírka', /^Denní výzva/])
-    await expect(page.getByRole('button', { name: 'Hrát' })).toBeVisible()
-    await expect(page.locator('.title-progress li')).toHaveText(['0/20 měst', /^0\/60 ★/, '0 pohlednic'])
+    await expect(page.locator('.title-menu button')).toHaveText(['Úrovně', 'Denní výzva', 'Mapa', 'Sbírka', 'Nastavení'])
+    await expect(page.locator('.title-play')).toBeVisible()
+    await expect(page.locator('.title-progress li')).toHaveText(['pohlednice 0/20Pohlednice 0 z 20', 'sbírka 0/60Sbírka 0 z 60', '★ 00 hvězd celkem', 'série 0 dní'])
 
     await page.reload()
-    await expect(page.getByRole('button', { name: 'Hrát' })).toBeVisible()
+    await expect(page.locator('.title-play')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
   })
 
@@ -369,7 +351,7 @@ test.describe('sound', () => {
     // The collection opened by that click; its × leads back to the silent title.
     await page.getByRole('button', { name: 'Close' }).click()
     expect((await audioLog(page)).resumes).toBe(3)
-    await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+    await expect(page.locator('.title-play')).toBeVisible()
     expect((await audioLog(page)).oscillators).toBe(0)
   })
 
@@ -516,7 +498,7 @@ test.describe('short landscape screens show the whole title and settings without
             await expect(page.getByRole('dialog')).toHaveCount(0)
           }
           await expect(page.getByText(locale === 'en' ? 'This browser is not saving the game.' : 'Prohlížeč hru neukládá.')).toBeVisible()
-          for (const state of await wholeInView(page, `${titleParts}, .title-daily-condition`)) expect(state).toBe('whole')
+          for (const state of await wholeInView(page, titleParts)) expect(state).toBe('whole')
           await expect(page.locator('.title-panel')).not.toHaveClass(/has-more/)
         })
       }
@@ -649,3 +631,44 @@ test.describe('touch phone', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0)
   })
 })
+
+for (const [locale, notice, play] of [
+  ['en', 'The game has a new format. Your postcards and stars stay.', 'Play · Easy'],
+  ['cs', 'Hra má nový formát. Pohlednice a hvězdy zůstávají.', 'Hrát · Lehká'],
+] as const) {
+  test(`a route save with a route in progress migrates once and the title tells the new format until it is closed in ${locale}`, async ({ page }) => {
+    const route = readRoute('paris')
+    await seedStorage(page, {
+      settings: { locale },
+      progress: { completedCityIds: ['paris'], bestStars: { paris: 2 }, postcardCityIds: ['paris'] },
+      // A Paris run of the route era, saved at its first stop.
+      'active-run': {
+        ownerTabId: 'old-tab',
+        run: {
+          runId: 'old-run',
+          mode: 'city',
+          cityId: 'paris',
+          daily: null,
+          ...initialPlayState(
+            route.stops.map((stop, index) => ({ stopId: stop.id, routeStopNumber: index + 1, timeLimitMs: 25_000, choiceIds: stop.choices.map((choice) => choice.id), correctChoiceId: stop.correctChoiceId })),
+            false,
+          ),
+        },
+      },
+    })
+    await page.goto('/')
+    const bar = page.getByRole('status').filter({ hasText: notice })
+    await expect(bar).toBeVisible()
+    await expect(page.locator('.title-play')).toHaveText(play)
+    await expect(page.locator('.title-progress li [aria-hidden]')).toHaveText([locale === 'en' ? 'postcards 1/20' : 'pohlednice 1/20', locale === 'en' ? 'collection 1/60' : 'sbírka 1/60', '★ 2'])
+    await page.reload()
+    await expect(bar).toBeVisible()
+    await bar.getByRole('button').click()
+    await expect(bar).toHaveCount(0)
+    await expect(page.locator('.title-play')).toBeFocused()
+    await page.reload()
+    await expect(page.locator('.title-play')).toBeVisible()
+    await expect(page.getByRole('status')).toHaveCount(0)
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('postcard-trail:unlocked-levels') ?? 'null').data)).toEqual(['easy', 'hard', 'expert'])
+  })
+}

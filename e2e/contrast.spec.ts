@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import { contrast, expectReadableScreen, type ContrastReport } from './contrast.ts'
-import { correctChoice, expectState, installClock, paris, pauseClock, seedStorage, wrongChoice } from './game.ts'
-import { cityRunBeforeLastNext, continueToSummary, dailyRunBeforeLastNext, progressWith } from './screens.ts'
+import { continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
+import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
+
+const paris = { stops: seededStops }
 
 // D2: every screen of the game, measured as drawn. Each screen's lowest ratios land in the test's annotations.
 
@@ -35,6 +37,7 @@ for (const locale of ['en', 'cs'] as const) {
       await page.unroute('**/src/main.ts*')
 
       await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
       let releaseScene = () => undefined as void
       await page.route('**/scenes/PAR01.webp', (route) => {
         releaseScene = () => void route.continue()
@@ -53,6 +56,7 @@ for (const locale of ['en', 'cs'] as const) {
       await expectState(page, 'loading')
       await measure(page, 'scene loading')
       releaseScene()
+      await page.locator('[data-focus-id="pause-continue"]').click()
       await expectState(page, 'question')
       await measure(page, 'question')
       await correctChoice(page, paris.stops[0], locale).click()
@@ -88,10 +92,11 @@ for (const locale of ['en', 'cs'] as const) {
 
     test('a skipped question, the scene error and the route error', async ({ page }) => {
       await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
       await installClock(page)
       await page.goto('/?ad=completed')
       await pauseClock(page)
-      await page.locator('[data-focus-id="title-play"]').click()
+      await continueGame(page)
       for (const stop of paris.stops.slice(0, 2)) {
         await correctChoice(page, stop, locale).click()
         await page.locator('.next').click()
@@ -104,22 +109,32 @@ for (const locale of ['en', 'cs'] as const) {
       await expect(page.locator('.play')).toHaveAttribute('data-verdict', 'skipped')
       await measure(page, 'result skipped')
 
-      await page.route('**/scenes/PAR04.webp', (route) => route.abort())
+      await page.route(`**/scenes/${paris.stops[3].id}.webp`, (route) => route.abort())
       await page.locator('.next').click()
       await expectState(page, 'error')
       await measure(page, 'scene error')
 
-      await page.route('**/src/content/routes/paris.json*', (route) => route.abort())
+      await page.route('**/src/content/routes/*.json*', (route) => route.abort())
       await page.reload()
       await page.locator('[data-focus-id="title-play"]').click()
       await expect(page.locator('.route-error')).toBeVisible()
       await measure(page, 'route error')
     })
 
-    test('map, details, route change, collection, card, summaries and the daily screens', async ({ page }) => {
-      await seedStorage(page, { settings, progress: progressWith(2, 2), 'active-run': { ownerTabId: 'closed-tab', run: cityRunBeforeLastNext('rome', 6) } })
+    test('levels, the discard confirmation, map, details, collection, card, summaries and the daily screens', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, levelGameBeforeLastNext(6), { 'legacy-postcards': ['london', 'paris'], 'correct-questions': ['PAR03', 'ROM05'], 'unlocked-levels': ['easy', 'hard'] })
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
       await page.goto('/')
+      await page.locator('[data-focus-id="title-levels"]').click()
+      await measure(page, 'levels')
+      await page.locator('[data-focus-id="level-hard"]').click()
+      await expect(page.locator('dialog[open]')).toHaveCount(1)
+      await measure(page, 'discard confirmation')
+      await page.keyboard.press('Escape')
+      await expect(page.locator('dialog')).toHaveCount(0)
+      await page.keyboard.press('Escape')
+
       await page.locator('[data-focus-id="title-map"]').click()
       await expect(page.locator('.map-point').first()).toBeVisible()
       await measure(page, 'map')
@@ -127,24 +142,11 @@ for (const locale of ['en', 'cs'] as const) {
       await expect(page.locator('.map-label').first()).toBeVisible()
       await measure(page, 'zoomed map with names')
       await page.locator('[data-focus-id="map-zoom-out"]').click()
-      for (const [row, what] of [
-        [0, 'completed city'],
-        [2, 'city in progress'],
-        [3, 'locked city'],
-      ] as const) {
-        await page.locator('.city-row').nth(row).click()
-        await expect(page.locator('dialog[open]')).toHaveCount(1)
-        await measure(page, what)
-        if (row === 0) {
-          await page.locator('dialog[open] .city-play').click()
-          await expect(page.locator('dialog[open]')).toHaveCount(2)
-          await measure(page, 'route change')
-          await page.keyboard.press('Escape')
-          await expect(page.locator('dialog')).toHaveCount(1)
-        }
-        await page.keyboard.press('Escape')
-        await expect(page.locator('dialog')).toHaveCount(0)
-      }
+      await page.locator('.city-row').nth(0).click()
+      await expect(page.locator('dialog[open]')).toHaveCount(1)
+      await measure(page, 'city detail')
+      await page.keyboard.press('Escape')
+      await expect(page.locator('dialog')).toHaveCount(0)
       await page.keyboard.press('Escape')
 
       await page.locator('[data-focus-id="title-collection"]').click()
@@ -160,35 +162,37 @@ for (const locale of ['en', 'cs'] as const) {
       await page.keyboard.press('Escape')
 
       await continueToSummary(page)
-      await expect(page.locator('.summary-postcard')).toBeVisible()
+      await expect(page.locator('.new-item').first()).toBeVisible()
       // The texts are located on the page but read from a screenshot that jumps animations to their end, so the new
-      // postcard must have finished sliding in; on a busy machine it may still be moving when the summary shows.
-      await page.locator('.summary-postcard').evaluate((postcard) => Promise.all(postcard.getAnimations().map((animation) => animation.finished)))
-      await measure(page, 'city summary')
+      // pieces must have finished sliding in; on a busy machine they may still be moving when the summary shows.
+      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
+      await measure(page, 'game summary')
 
-      await page.evaluate((run) => localStorage.setItem('postcard-trail:active-run', JSON.stringify({ version: 1, data: { ownerTabId: 'closed-tab', run } })), dailyRunBeforeLastNext('2026-12-05', 2))
+      await page.evaluate(
+        ([key, game]) => localStorage.setItem(key, JSON.stringify({ version: 1, data: { ownerTabId: 'closed-tab', game } })),
+        [storageKey('active-game'), dailyGameBeforeLastNext('2026-12-05', 2)] as const,
+      )
       await page.reload()
       await page.locator('[data-focus-id="title-daily"]').click()
       await measure(page, 'daily in progress')
       await page.keyboard.press('Escape')
       await continueToSummary(page)
-      await expect(page.locator('[data-focus-id="daily-summary-overview"]')).toBeVisible()
+      await expect(page.locator('.summary-note')).toBeVisible()
       await measure(page, 'daily summary')
-      await page.locator('[data-focus-id="daily-summary-overview"]').click()
+      await page.keyboard.press('Escape')
+      await page.locator('[data-focus-id="title-daily"]').click()
       await measure(page, 'daily done')
     })
 
-    test('the daily overview before the first catalog and with the daily tile locked', async ({ page }) => {
-      await seedStorage(page, { settings, progress: progressWith(1, 0) })
+    test('the daily overview before the first catalog and the format notice on the title', async ({ page }) => {
+      await seedStorage(page, { settings, 'route-migration': { formatNoticePending: true } })
       await page.clock.install({ time: new Date('2026-11-30T08:00:00Z') })
       await page.goto('/')
+      await expect(page.locator('.storage-notice')).toBeVisible()
+      await measure(page, 'title with the format notice')
       await page.locator('[data-focus-id="title-daily"]').click()
-      await expect(page.locator('.daily-city')).toBeVisible()
+      await expect(page.locator('.daily-heading')).toBeVisible()
       await measure(page, 'daily not offered')
-      await page.evaluate(() => localStorage.removeItem('postcard-trail:progress'))
-      await page.reload()
-      await expect(page.locator('.title-daily-condition')).toBeVisible()
-      await measure(page, 'title with the locked daily tile')
     })
   })
 }

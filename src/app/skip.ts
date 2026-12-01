@@ -1,6 +1,6 @@
 import { skipConfirmWindow, skipOutcomeWindow, skipTitleId, skipWaitWindow } from '../game/render/skipDialogs.ts'
 import { openDialog, topDialog, type OpenDialog } from '../ui/dialog.ts'
-import type { RunController } from './runController.ts'
+import type { GameController } from './gameController.ts'
 
 /** A spot without a result for this long offers the way back to the question (decision in LOG.md, confirmed by Petr). */
 export const hungSpotMs = 90_000
@@ -8,12 +8,12 @@ export const hungSpotMs = 90_000
 type SkipStep = { name: 'confirm' } | { name: 'wait'; hung: boolean } | { name: 'outcome'; outcome: 'cancelled' | 'unavailable' }
 
 export interface SkipOptions {
-  controller: RunController
+  controller: GameController
   /** A new ID for each attempt. */
   createAttemptId(): string
   /** × and Escape: the pause opens again; this window is already closed. */
   backToPause(): void
-  /** Home: the app saves the run and shows the title. */
+  /** Home: the app saves the game and shows the title. */
   goHome(): void
   /** The window closed for any reason, before `backToPause`. */
   closed(): void

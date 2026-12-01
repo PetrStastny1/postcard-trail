@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { build, preview, type PreviewServer, type Rolldown } from 'vite'
-import { catalog, correctChoice, paris, readRoute, seedStorage } from './game.ts'
-import { dailyPlanOn, progressWith } from './screens.ts'
+import type { GameState } from '../src/game/logic/game.ts'
+import { catalog, correctChoice, readRoute, stopById, storageKey } from './game.ts'
 
 // D4, brief §14: the production build served by `vite preview`, as a portal or GitHub Pages would serve it.
 
@@ -143,54 +143,70 @@ test('the start payload of the title stays within 700 kB gzip, the build within 
   expect(routeOnly.filter((text) => entryCode.includes(text) || entryCode.includes(JSON.stringify(text).slice(1, -1)))).toEqual([])
 })
 
-test('everything transferred up to the first question of Paris, music and the preloaded scene included, stays below 8 MB', async ({ page }) => {
+/** The saved game, read in the page as the game stored it. */
+const storedGame = (page: Page): Promise<GameState> => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null').data.game, storageKey('active-game'))
+
+/** The two largest scene files: a new game's first question and its preloaded second could be any two scenes. */
+const largestTwoScenes = readdirSync(path.join(repoRoot, 'public/scenes'))
+  .filter((file) => file.endsWith('.webp'))
+  .map((file) => statSync(path.join(repoRoot, 'public/scenes', file)).size)
+  .sort((a, b) => b - a)
+  .slice(0, 2)
+  .reduce((total, size) => total + size, 0)
+
+test('everything transferred up to the first question of a new game, music and the preloaded scene included, stays below 8 MB', async ({ page }) => {
   const requests: Request[] = []
   page.on('requestfinished', (request) => requests.push(request))
   const networkQuiet = trackNetwork(page)
   await page.goto(`${origin}${base}`)
   await page.locator('[data-focus-id="title-play"]').click()
   await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
-  await expect(page.locator('.play-title')).toHaveText('Paris · 1/10')
   await networkQuiet()
+  const game = await storedGame(page)
   let transferred = 0
+  let scenes = 0
   for (const request of requests) {
     const { responseHeadersSize, responseBodySize } = await request.sizes()
     transferred += responseHeadersSize + responseBodySize
+    if (/scenes\/\w+\.webp$/.test(request.url())) scenes += responseBodySize
   }
   const paths = requests.map((request) => new URL(request.url()).pathname.replace(base, ''))
-  expect(sceneRequests(paths)).toEqual(['PAR01', 'PAR02'])
+  expect(sceneRequests(paths)).toEqual([game.stops[0].stopId, game.stops[1].stopId].sort())
+  expect(routeRequests(paths).sort()).toEqual(game.stops.map((question) => question.cityId).sort())
   expect(paths.filter((file) => file.startsWith('music/')).length).toBeGreaterThan(0)
-  report(`first question of Paris: ${requests.length} requests, ${kilobytes(transferred)} transferred of ${kilobytes(maxFirstQuestionBytes)}`)
-  expect(transferred).toBeLessThan(maxFirstQuestionBytes)
+  // The game is dealt at random, so the bound takes the two largest scenes of all in place of the two it loaded.
+  const worstCase = transferred - scenes + largestTwoScenes
+  report(`first question of a new game: ${requests.length} requests, ${kilobytes(transferred)} transferred, ${kilobytes(worstCase)} with the two largest scenes, of ${kilobytes(maxFirstQuestionBytes)}`)
+  expect(worstCase).toBeLessThan(maxFirstQuestionBytes)
 })
 
-test('the route loads only when the run starts, and each stop has fetched exactly the next scene', async ({ page }) => {
+test('the routes load only when the game starts, and each question has fetched exactly the next scene', async ({ page }) => {
   const paths = recordRequests(page)
   const networkQuiet = trackNetwork(page)
   await page.goto(`${origin}${base}`)
+  await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+  expect(routeRequests(paths)).toEqual([])
   await page.locator('[data-focus-id="title-play"]').click()
-  const checked = paris.stops.slice(0, 4)
-  for (const [index, stop] of checked.entries()) {
+  await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
+  const game = await storedGame(page)
+  for (let index = 0; index < 4; index++) {
     await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
-    await expect(page.locator('.play-title')).toHaveText(`Paris · ${index + 1}/10`)
-    const expected = paris.stops.slice(0, index + 2).map((each) => each.id).sort()
-    await expect.poll(() => sceneRequests(paths), `scenes during stop ${index + 1}`).toEqual(expected)
-    if (index === checked.length - 1) {
-      // A preload of the stop after next would come after the expected one; once nothing is loading, it is not there.
+    const expected = game.stops.slice(0, index + 2).map((question) => question.stopId).sort()
+    await expect.poll(() => sceneRequests(paths), `scenes during question ${index + 1}`).toEqual(expected)
+    if (index === 3) {
+      // A preload of the question after next would come after the expected one; once nothing is loading, it is not there.
       await networkQuiet()
-      expect(sceneRequests(paths), `scenes once stop ${index + 1} has finished loading`).toEqual(expected)
+      expect(sceneRequests(paths), `scenes once question ${index + 1} has finished loading`).toEqual(expected)
       break
     }
-    await correctChoice(page, stop).click()
+    await correctChoice(page, stopById(game.stops[index].stopId)).click()
     await page.locator('.next').click()
   }
-  expect(routeRequests(paths)).toEqual(['paris'])
+  expect(routeRequests(paths).sort()).toEqual(game.stops.map((question) => question.cityId).sort())
 })
 
-test('the daily challenge loads its route at Start and preloads only its own next stop', async ({ page }) => {
+test('the daily challenge loads the routes of its five cities at Start and preloads only its own next question', async ({ page }) => {
   const today = '2026-12-05'
-  const { plan, stops } = dailyPlanOn(today)
-  await seedStorage(page, { progress: progressWith(1, 0) })
   await page.clock.install({ time: new Date(`${today}T08:00:00Z`) })
   const paths = recordRequests(page)
   const networkQuiet = trackNetwork(page)
@@ -199,20 +215,22 @@ test('the daily challenge loads its route at Start and preloads only its own nex
   await expect(page.locator('[data-focus-id="daily-start"]')).toBeVisible()
   expect(routeRequests(paths)).toEqual([])
   await page.locator('[data-focus-id="daily-start"]').click()
-  for (const [index, stop] of stops.entries()) {
+  await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
+  const game = await storedGame(page)
+  for (const [index, question] of game.stops.entries()) {
     await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
-    await expect(page.locator('.play-title')).toHaveText(new RegExp(`· ${index + 1}/3$`))
-    // The third question has no next stop in the challenge, so nothing more is fetched.
-    const expected = stops.slice(0, Math.min(index + 2, stops.length)).map((each) => each.id).sort()
+    await expect(page.locator('.play-title')).toHaveText(new RegExp(`${index + 1}/5$`))
+    // The fifth question has no next one in the challenge, so nothing more is fetched.
+    const expected = game.stops.slice(0, Math.min(index + 2, 5)).map((each) => each.stopId).sort()
     await expect.poll(() => sceneRequests(paths), `scenes during question ${index + 1}`).toEqual(expected)
-    if (index === stops.length - 1) {
+    if (index === 4) {
       await networkQuiet()
       expect(sceneRequests(paths), `scenes once question ${index + 1} has finished loading`).toEqual(expected)
     }
-    await correctChoice(page, stop).click()
+    await correctChoice(page, stopById(question.stopId)).click()
     await page.locator('.next').click()
   }
-  expect(routeRequests(paths)).toEqual([plan.cityId])
+  expect(routeRequests(paths).sort()).toEqual([...new Set(game.stops.map((question) => question.cityId))].sort())
 })
 
 test('at 5 Mb/s with 100 ms round trips the title is interactive within 3 s', async ({ page }) => {

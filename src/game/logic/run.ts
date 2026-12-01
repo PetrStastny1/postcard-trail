@@ -1,23 +1,16 @@
-import type { Route } from '../../content/types.ts'
-import type { LifelineKind, RewardedAdResult, RunMode } from '../../platform/types.ts'
-import { shuffledChoiceIds, type RandomSource } from './choiceOrder.ts'
+import type { LifelineKind, RewardedAdResult } from '../../platform/types.ts'
 
 export type RunPhase = 'loading' | 'question' | 'feedback' | 'summary'
 
 export type StopOutcome = 'correct' | 'wrong' | 'timeout' | 'skipped'
 
-/** What the reducer needs of a question; city runs and level games add their own fields. */
+/** What the reducer needs of a question; level games and the daily challenge add their own fields. */
 export interface PlayStop {
   stopId: string
   timeLimitMs: number
   /** Displayed order. */
   choiceIds: string[]
   correctChoiceId: string
-}
-
-export interface RunStop extends PlayStop {
-  /** 1–10, position of the stop in its route. */
-  routeStopNumber: number
 }
 
 export interface StopResult {
@@ -31,7 +24,7 @@ export interface DailyRunInfo {
   catalogEffectiveUtcDate: string
 }
 
-/** The state `reduceRun` plays; `RunState` and the level game `GameState` extend it. */
+/** The state `reduceRun` plays; the `GameState` of a level game or the daily challenge extends it. */
 export interface PlayState {
   untimed: boolean
   stops: PlayStop[]
@@ -47,14 +40,6 @@ export interface PlayState {
   correct: number
   streak: number
   bestStreak: number
-}
-
-export interface RunState extends PlayState {
-  runId: string
-  mode: RunMode
-  cityId: string
-  daily: DailyRunInfo | null
-  stops: RunStop[]
 }
 
 export type RunAction =
@@ -74,32 +59,6 @@ const extraTimeMs = 10_000
 /** Skip for a video is offered from the third stop of the run, so the daily run allows it only on its last stop. */
 const firstSkippableStopIndex = 2
 
-export function timeLimitMs(routeStopNumber: number): number {
-  if (routeStopNumber <= 4) return 25_000
-  if (routeStopNumber <= 8) return 20_000
-  return 18_000
-}
-
-export function createRun(options: {
-  runId: string
-  mode: RunMode
-  cityId: string
-  untimed: boolean
-  stops: RunStop[]
-  daily?: DailyRunInfo
-}): RunState {
-  const ids = [options.runId, options.cityId, ...options.stops.flatMap((stop) => [stop.stopId, stop.correctChoiceId, ...stop.choiceIds])]
-  // The save rejects empty IDs, so a run with one could not be restored.
-  if (ids.includes('')) throw new Error('Run, city, stop and choice IDs must not be empty.')
-  return {
-    runId: options.runId,
-    mode: options.mode,
-    cityId: options.cityId,
-    daily: options.daily ?? null,
-    ...initialPlayState(options.stops, options.untimed),
-  }
-}
-
 /** The first question loading, no lifelines, results or streak yet. */
 export function initialPlayState<Stop extends PlayStop>(stops: Stop[], untimed: boolean): PlayState & { stops: Stop[] } {
   return {
@@ -118,22 +77,6 @@ export function initialPlayState<Stop extends PlayStop>(stops: Stop[], untimed: 
     streak: 0,
     bestStreak: 0,
   }
-}
-
-export function startCityRun(options: { route: Route; runId: string; untimed: boolean; random: RandomSource }): RunState {
-  return createRun({
-    runId: options.runId,
-    mode: 'city',
-    cityId: options.route.id,
-    untimed: options.untimed,
-    stops: options.route.stops.map((stop, index) => ({
-      stopId: stop.id,
-      routeStopNumber: index + 1,
-      timeLimitMs: timeLimitMs(index + 1),
-      choiceIds: shuffledChoiceIds(stop, options.random),
-      correctChoiceId: stop.correctChoiceId,
-    })),
-  })
 }
 
 export function reduceRun<State extends PlayState>(run: State, action: RunAction): State {

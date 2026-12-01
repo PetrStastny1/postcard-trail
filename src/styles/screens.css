@@ -309,7 +309,7 @@
 /* City detail and the card detail: the scene with the facts and the action; side by side on short landscape. */
 .city-detail,
 .postcard-detail,
-.route-change {
+.game-change {
   display: grid;
   gap: var(--space-4);
   margin: 0;
@@ -365,7 +365,7 @@
 }
 
 .city-condition,
-.route-change-text {
+.game-change-text {
   margin: 0;
   font-weight: var(--weight-semibold);
 }
@@ -374,7 +374,7 @@
   text-align: center;
 }
 
-.route-change-title {
+.game-change-title {
   margin: 0;
   font-size: var(--text-title);
   font-weight: var(--weight-bold);
@@ -400,49 +400,31 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   background: transparent;
 }
 
-/* Summaries: the postcard and the result; side by side in landscape. */
+/* Game summary: the score as the headline, the cities, the news and the goals; the next game stays pinned in view. */
 .summary {
   display: grid;
   gap: var(--space-4);
-  padding: var(--space-4) var(--window-side) max(var(--space-4), env(safe-area-inset-bottom));
+  padding: var(--space-4) var(--window-side) 0;
 }
 
-.summary-postcard {
+.summary-result {
   display: grid;
-  justify-self: center;
   gap: var(--space-2);
-  /* Small enough on a short phone for the primary action to show without scrolling. */
-  width: min(100%, 16rem, 30dvh);
-  margin: 0;
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  text-align: center;
 }
 
-/* Brief §8: a new postcard slides in over 550 ms. */
-.summary-postcard[data-new] {
-  animation: postcard-in var(--duration-postcard) var(--ease-out) both;
-}
-
-@keyframes postcard-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-8));
-  }
-}
-
-.summary-info {
-  display: grid;
-  align-content: center;
+.summary-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
   gap: var(--space-3);
+  margin: 0;
 }
 
-.summary-city {
-  margin: 0;
+.summary-score-value {
   font-size: var(--text-display);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
-  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .summary-stats {
@@ -470,41 +452,334 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   font-variant-numeric: tabular-nums;
 }
 
-/*
- * A line of news under the result, not a control: no fill or rounded edge that would read as a button, and no line of
- * its own, since the last stat row already ends with one; only space sets it apart.
- */
+/* The unlock is news, not one more row of the table: it gets the deeper paper under it. */
 .summary-unlocked {
   margin: 0;
-  padding-top: var(--space-2);
-  font-weight: var(--weight-semibold);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-paper-deep);
+  font-weight: var(--weight-bold);
+}
+
+/* The icon runs in the first part of the text, so a broken line keeps the two together and both parts centred. */
+.summary-unlocked-text {
+  display: block;
   text-align: center;
 }
 
+.summary-unlocked-text > span {
+  white-space: nowrap;
+}
+
+.summary-unlocked-icon {
+  margin-right: var(--space-2);
+  color: var(--color-correct);
+  vertical-align: middle;
+}
+
+.summary-unlocked-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
+}
+
+.summary-note,
+.summary-nothing {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+}
+
+.summary-note {
+  text-align: center;
+}
+
+/* Two columns at every size: ten cities, or the five of a daily challenge, never leave one alone in a row. */
+.result-cities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-city {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-weight: var(--weight-semibold);
+}
+
+.result-city-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  color: var(--color-on-correct);
+  background: var(--color-correct);
+}
+
+.result-city-icon svg {
+  width: var(--space-4);
+  height: var(--space-4);
+  stroke-width: 3;
+}
+
+.result-city[data-correct='false'] .result-city-icon {
+  background: var(--color-wrong);
+  color: var(--color-on-wrong);
+}
+
+.summary-news,
+.summary-goals {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* New pieces: a row of 60 px thumbnails, the city in control type under each, so the score stays the headline. */
+.new-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--space-3) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.new-item {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-1);
+  text-align: center;
+  animation: postcard-in var(--duration-postcard) var(--ease-out) both;
+}
+
+.new-item .postcard-art,
+.new-item .stamp {
+  width: 60px;
+  height: 60px;
+}
+
+.new-item .postcard-art {
+  border-width: 1px;
+  border-radius: var(--radius-sm);
+}
+
+.new-item .stamp svg {
+  width: var(--space-6);
+  height: var(--space-6);
+}
+
+.new-item-city {
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.new-item-kind {
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+  line-height: var(--leading-tight);
+}
+
+/* Brief §8: a new piece slides in over 550 ms. */
+@keyframes postcard-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-8));
+  }
+}
+
+/* One goal per line, so the list reads as a list at every width. */
+.goal-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: var(--weight-semibold);
+}
+
+/* The one filled action stays pinned to the bottom edge, so "Next game" is in view without scrolling at every size. */
+.window-actions.is-pinned {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-inline: calc(var(--window-side) * -1);
+  padding: var(--space-2) var(--window-side) max(var(--space-3), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-separator);
+  background: var(--color-paper);
+}
+
+.window-actions.is-pinned > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 /*
- * Landscape follows the game screen: the postcard on the left sized by the height like the game's scene (the same
- * `--landscape-reserve`, 184 px on 568 × 320), so its caption stays in view; the result on the right centred vertically.
+ * A scroller that holds the pinned row does not fade its edge, as the fade would dim the row; the row instead casts the
+ * shadow of the game's action row while content continues under it.
  */
-@media (orientation: landscape) {
-  .window-screen.summary-screen > .window-body > * {
-    max-width: var(--play-max-width);
-  }
+.window-body.has-more:has(.is-pinned) {
+  mask-image: none;
+}
 
-  .summary {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: var(--space-8);
-    min-height: 100%;
-  }
+.window-body.has-more .window-actions.is-pinned {
+  box-shadow: 0 -12px 12px -10px color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
 
-  .summary-postcard {
-    width: min(45vw, 100dvh - var(--landscape-reserve) - env(safe-area-inset-top));
-  }
+.window-actions.is-pinned > .primary {
+  flex-basis: 100%;
+}
 
-  .summary-info {
-    justify-self: center;
-    width: min(100%, 28rem);
+@media (min-width: 30rem) {
+  .window-actions.is-pinned > .primary {
+    flex: 1.4 1 0;
   }
+}
+
+/* Levels: each a card with its facts and its Play, or its unlock condition behind a dashed edge. */
+.levels {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--window-side) max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+.levels-intro {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.level-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-md);
+  background: var(--color-on-ink);
+}
+
+.level-card[data-locked='true'] {
+  border-style: dashed;
+  border-color: var(--color-ink-soft);
+  background: transparent;
+  color: var(--color-ink-soft);
+}
+
+.level-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+}
+
+.level-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.level-lock svg {
+  width: 20px;
+  height: 20px;
+}
+
+.level-best {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.level-best .star-rating {
+  font-size: var(--text-control);
+}
+
+.level-facts,
+.level-condition {
+  margin: 0;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.level-condition {
+  font-weight: var(--weight-semibold);
+}
+
+.level-play {
+  justify-self: start;
+  min-width: 10rem;
+}
+
+/* The postcard and the two stamps: ochre bronze, slate silver and amber gold, dashed until earned. */
+.stamp {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-full);
+  color: var(--color-on-ink);
+}
+
+.stamp svg {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.stamp[data-piece='postcard'] {
+  --stamp-fill: var(--scene-ochre);
+  --stamp-on: var(--color-on-ink);
+}
+
+.stamp[data-piece='silver'] {
+  --stamp-fill: var(--color-ink-soft);
+  --stamp-on: var(--color-on-ink);
+}
+
+.stamp[data-piece='gold'] {
+  --stamp-fill: var(--color-accent);
+  --stamp-on: var(--color-on-accent);
+}
+
+.stamp[data-earned='true'] {
+  background: var(--stamp-fill);
+  color: var(--stamp-on);
+}
+
+.stamp[data-earned='false'] {
+  border-style: dashed;
+  border-color: var(--color-ink-soft);
+  background: transparent;
+  color: var(--color-ink-soft);
+}
+
+.city-pieces {
+  margin: 0;
+  padding-left: var(--space-4);
 }
 
 @media (orientation: landscape) and (max-height: 30rem) {
@@ -526,22 +801,8 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
     text-align: start;
   }
 
-  .summary,
-  .route-change {
+  .game-change {
     padding-block: var(--space-3);
-  }
-
-  .summary-info {
-    gap: var(--space-2);
-  }
-
-  .summary-city {
-    font-size: var(--text-title);
-  }
-
-  /* Side by side, both actions fit under the result on the smallest landscape screen. */
-  .summary .window-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -651,7 +912,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 
 /* Centred like the city summary, so both ends of a run read the same. */
 .daily-head,
-.daily-city,
+.daily-heading,
 .daily-state {
   text-align: center;
 }
@@ -663,7 +924,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   font-weight: var(--weight-semibold);
 }
 
-.daily-city {
+.daily-heading {
   margin: 0;
   font-size: var(--text-display);
   font-weight: var(--weight-bold);
@@ -695,11 +956,11 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .summary-postcard[data-new] {
+  .new-item {
     animation: none;
   }
 }
 
-:root[data-reduced-motion='true'] .summary-postcard[data-new] {
+:root[data-reduced-motion='true'] .new-item {
   animation: none;
 }

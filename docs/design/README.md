@@ -18,8 +18,10 @@ Klíčová obrazovka je otázka zastávky a její výsledek. Schválil ji arbitr
 - Nadpisy obrazovek 24–40 px.
 
 **Rám obrazovky.**
-- Námořnický pruh přes celou šířku. Vlevo ×, uprostřed název a pozice, vpravo pauza.
-- Pod pruhem je čára trasy s body zastávek a jantarovou značkou aktuální zastávky. Vedle ní je štítek obtížnosti a počítadlo série, které je vidět jen od 2.
+- Námořnický pruh přes celou šířku. Vlevo × (uloží hru a vrátí na úvod), uprostřed „Město · n/10“ (v denní výzvě n/5), vpravo pauza. U otázky s `hidesCityBeforeAnswer` (P01, PAR02) je v pruhu před výsledkem jen „n/10“; město se ukáže s výsledkem.
+- Pod pruhem jsou tečky hry: jedna za každou otázku (10, v denní výzvě 5) na čáře, odehrané plné, aktuální jantarová a větší. Vedle nich je štítek úrovně aktuální otázky a počítadlo série, které je vidět jen od 2.
+- Pod otázkou je řádek sázky: kus sbírky podle úrovně (pohlednice, stříbrné nebo zlaté razítko) se stavem x/2, „už máš“ nebo „Nová …!“ po výsledku, který kus přinesl. Nikdy nenese název města; u otázky na vlajku jen druh kusu bez stavu.
+- Po „Další“ přelétne tečka po mapě Evropy z města do města za 400 ms (stejný výřez kolem všech měst pro každý let, mapa z `src/ui/europeMap.ts`). Let k otázce na vlajku končí otazníkem uprostřed výřezu bez názvu a polohy cíle. Při `prefers-reduced-motion` nebo nastavení „Bez animací“ se otázka změní okamžitě.
 - Bezpečné oblasti displeje (`env(safe-area-inset-*)`) jsou ošetřené.
 
 **Scéna.**
@@ -41,11 +43,12 @@ Klíčová obrazovka je otázka zastávky a její výsledek. Schválil ji arbitr
 
 **Na šířku.**
 - Scéna vlevo, velikost podle výšky.
-- Vpravo panel, ve kterém otázka, volby a řádek akcí tvoří jednu skupinu svisle na střed. Panel se posouvá jen při dlouhém textu.
+- Vpravo panel, ve kterém otázka, sázka, volby a řádek akcí tvoří jednu skupinu svisle na střed. Panel se posouvá jen při dlouhém textu.
+- Výsledek (K15): hned po odpovědi bez vstupu hráče je celá věta po odpovědi uvnitř viditelné plochy a nezakrývá ji přilepený řádek, stín ani horní pruh; vidět je i verdikt, „Další“, zvolená a správná volba. Na nízkém rámu na šířku (výška do 30rem: 568 × 320, 640 × 360, 844 × 390) proto výsledek ponechá jen zvolenou a správnou volbu (ostatní volby a místa po 50:50 zmizí) a panel posune na konec, otázka smí odjet nahoru. Vyšší obrazovky na šířku (tablet, 1440 × 900) ukazují ve výsledku všechny čtyři volby. Ověřuje `e2e/result-landscape.spec.ts` nad všemi 200 otázkami v EN i CS na 568 × 320, 640 × 360 a 844 × 390 po správné, chybné odpovědi, vypršení a po 50:50, i s fontem DejaVu Sans.
 
 **Stavy.**
-- Načítání: obraz se stavem, volby i žolíky zakázané a vizuálně neaktivní, čas ukazuje plný limit zastávky.
-- Chyba načtení: jen trasa, věta s číslem zastávky, „Zkusit znovu“, ×, „Úvod“.
+- Načítání: obraz se stavem, volby i žolíky zakázané a vizuálně neaktivní, čas ukazuje plný limit otázky.
+- Chyba načtení: jen tečky hry, věta s číslem otázky, „Zkusit znovu“, ×, „Úvod“.
 - Výsledek:
   - správně: zelený verdikt a série +1,
   - chybně: zvolená volba červeně, správná zeleně, série zmizí,
@@ -56,5 +59,4 @@ Klíčová obrazovka je otázka zastávky a její výsledek. Schválil ji arbitr
 
 ## Otevřené body
 
-- Na 568 × 320 zůstane po odpovědi nad volbami útržek otázky, protože panel se dál posunout nedá. Arbitr to doporučil zlepšit, není to podmínka.
 - Obraz v prototypu je zástupný. Finální ilustrace mají stejný formát 1:1 a stejné umístění.

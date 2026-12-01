@@ -1,20 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Route, Stop } from '../../content/types.ts'
-import type { RandomSource } from './choiceOrder.ts'
-import {
-  canUseSkip,
-  createRun,
-  currentStop,
-  reduceRun,
-  restoreRun,
-  startCityRun,
-  timeLimitMs,
-  visibleChoiceIds,
-  type RunAction,
-  type RunState,
-  type RunStop,
-} from './run.ts'
+import { canUseSkip, currentStop, initialPlayState, reduceRun, restoreRun, visibleChoiceIds, type PlayState, type RunAction } from './run.ts'
+
+/** The reducer plays any `PlayState`; these tests play ten questions with the time limits 25, 20 and 18 s by position. */
+type RunState = PlayState
 
 const text = { en: 'x', cs: 'x' }
 
@@ -53,17 +43,17 @@ function route(id: string, stopPrefix: string): Route {
 
 const paris = route('paris', 'PAR')
 
-function seeded(seed: number): RandomSource {
-  let state = seed
-  return () => {
-    state = (state * 1664525 + 1013904223) % 4294967296
-    return state / 4294967296
-  }
-}
+const limitAt = (position: number) => (position <= 4 ? 25_000 : position <= 8 ? 20_000 : 18_000)
 
-// 0.999 keeps the source order, so the displayed order is a, b, c, d and b is correct.
-function cityRun(options: { untimed?: boolean; runId?: string } = {}): RunState {
-  return startCityRun({ route: paris, runId: options.runId ?? 'run-1', untimed: options.untimed ?? false, random: () => 0.999 })
+/** Ten questions in source choice order (a, b, c, d; b is correct), optionally with another order on the first one. */
+function cityRun(options: { untimed?: boolean; firstChoiceIds?: string[] } = {}): RunState {
+  const stops = paris.stops.map((routeStop, index) => ({
+    stopId: routeStop.id,
+    timeLimitMs: limitAt(index + 1),
+    choiceIds: index === 0 && options.firstChoiceIds ? options.firstChoiceIds : routeStop.choices.map((choice) => choice.id),
+    correctChoiceId: routeStop.correctChoiceId,
+  }))
+  return initialPlayState(stops, options.untimed ?? false)
 }
 
 function play(run: RunState, actions: RunAction[]): RunState {
@@ -107,32 +97,11 @@ function pausedQuestion(run: RunState): RunState {
   return reduceRun(asked, { type: 'pause', round: asked.round, elapsedMs: 0 })
 }
 
-test('time limits follow the route stop number', () => {
-  assert.deepEqual(
-    Array.from({ length: 10 }, (_, index) => timeLimitMs(index + 1)),
-    [25_000, 25_000, 25_000, 25_000, 20_000, 20_000, 20_000, 20_000, 18_000, 18_000],
-  )
-})
-
-test('a city run starts loading the first of ten stops in route order without lifelines, results or streak', () => {
+test('a game starts loading the first of its questions without lifelines, results or streak', () => {
   const run = cityRun()
-  assert.equal(run.mode, 'city')
-  assert.equal(run.cityId, 'paris')
-  assert.equal(run.daily, null)
-  assert.deepEqual(
-    run.stops.map((runStop) => runStop.stopId),
-    paris.stops.map((routeStop) => routeStop.id),
-  )
-  assert.deepEqual(
-    run.stops.map((runStop) => runStop.routeStopNumber),
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-  )
-  assert.deepEqual(
-    run.stops.map((runStop) => runStop.timeLimitMs),
-    [25_000, 25_000, 25_000, 25_000, 20_000, 20_000, 20_000, 20_000, 18_000, 18_000],
-  )
   assert.equal(run.phase, 'loading')
   assert.equal(run.stopIndex, 0)
+  assert.equal(run.round, 1)
   assert.equal(run.remainingMs, 25_000)
   assert.equal(run.paused, false)
   assert.deepEqual(run.usedLifelines, [])
@@ -142,107 +111,6 @@ test('a city run starts loading the first of ten stops in route order without li
   assert.equal(run.correct, 0)
   assert.equal(run.streak, 0)
   assert.equal(run.bestStreak, 0)
-})
-
-test('two different random sources give a different choice order on at least one stop', () => {
-  const first = startCityRun({ route: paris, runId: 'run-1', untimed: false, random: seeded(1) })
-  const second = startCityRun({ route: paris, runId: 'run-2', untimed: false, random: seeded(2) })
-  assert.ok(first.stops.some((runStop, index) => runStop.choiceIds.join() !== second.stops[index].choiceIds.join()))
-  for (const run of [first, second]) {
-    run.stops.forEach((runStop, index) => {
-      assert.deepEqual([...runStop.choiceIds].sort(), paris.stops[index].choices.map((choice) => choice.id).sort())
-      assert.equal(runStop.correctChoiceId, paris.stops[index].correctChoiceId)
-    })
-  }
-})
-
-/** Sort rank of each source choice's English and Czech label, so the label sets order the choices differently. */
-interface LabelRanks {
-  en: number[]
-  cs: number[]
-}
-
-const labelSets: Record<string, LabelRanks> = {
-  // English sorts like the source order and Czech against it.
-  Alpha: { en: [0, 1, 2, 3], cs: [3, 2, 1, 0] },
-  // English sorts against the source order and Czech like it.
-  Omega: { en: [3, 2, 1, 0], cs: [0, 1, 2, 3] },
-  // Both languages share the text, in an order unrelated to the source.
-  Sigma: { en: [2, 0, 3, 1], cs: [2, 0, 3, 1] },
-}
-
-/** The same route with its own English and Czech texts, so only the labels and the language differ. */
-function relabeled(source: Route, tag: string): Route {
-  const ranks = labelSets[tag]
-  const label = (field: string) => ({ en: `${tag} english ${field}`, cs: `${tag} česky ${field}` })
-  const choiceLabel = (choiceIndex: number, field: string) => {
-    const sameText = ranks.en.join() === ranks.cs.join()
-    const en = `${'ABCD'[ranks.en[choiceIndex]]} ${tag} english ${field}`
-    return { en, cs: sameText ? en : `${'ABCD'[ranks.cs[choiceIndex]]} ${tag} česky ${field}` }
-  }
-  return {
-    ...source,
-    name: label(source.id),
-    stops: source.stops.map((routeStop) => ({
-      ...routeStop,
-      place: label(`${routeStop.id} place`),
-      sceneAlt: label(`${routeStop.id} scene`),
-      question: label(`${routeStop.id} question`),
-      feedback: label(`${routeStop.id} feedback`),
-      choices: [
-        { ...routeStop.choices[0], label: choiceLabel(0, routeStop.choices[0].id) },
-        { ...routeStop.choices[1], label: choiceLabel(1, routeStop.choices[1].id) },
-        { ...routeStop.choices[2], label: choiceLabel(2, routeStop.choices[2].id) },
-        { ...routeStop.choices[3], label: choiceLabel(3, routeStop.choices[3].id) },
-      ],
-    })),
-  }
-}
-
-test('the choice order does not depend on labels or language and the run holds no text or locale', () => {
-  const choiceOrders = (run: RunState) => run.stops.map((runStop) => runStop.choiceIds)
-  const unlabeled = startCityRun({ route: paris, runId: 'run-1', untimed: false, random: seeded(7) })
-  assert.ok(unlabeled.stops.some((runStop, index) => runStop.choiceIds.join() !== paris.stops[index].choices.map((choice) => choice.id).join()))
-  for (const tag of Object.keys(labelSets)) {
-    const run = startCityRun({ route: relabeled(paris, tag), runId: 'run-1', untimed: false, random: seeded(7) })
-    assert.deepEqual(choiceOrders(run), choiceOrders(unlabeled), tag)
-    const json = JSON.stringify(run)
-    assert.doesNotMatch(json, /Alpha|Omega|Sigma|english|česky/)
-    assert.doesNotMatch(json, /"(en|cs|locale)"/)
-  }
-})
-
-const budapest = route('budapest', 'B')
-budapest.stops[8] = {
-  ...stop('B09'),
-  choices: [
-    { id: 'M1', label: text },
-    { id: 'M2', label: text },
-    { id: 'M3', label: text },
-    { id: 'M4', label: text },
-  ],
-  correctChoiceId: 'M1',
-}
-
-test('a city run with a random source that always returns 0 or 0.999 has the exact choice order on every stop', () => {
-  const expectedOrders = [
-    { random: () => 0, order: ['b', 'c', 'd', 'a'] },
-    { random: () => 0.999, order: ['a', 'b', 'c', 'd'] },
-  ]
-  for (const { random, order } of expectedOrders) {
-    const run = startCityRun({ route: budapest, runId: 'run-1', untimed: false, random })
-    run.stops.forEach((runStop) => {
-      const expected = runStop.stopId === 'B09' ? ['M1', 'M2', 'M3', 'M4'] : order.map((letter) => `${runStop.stopId}-${letter}`)
-      assert.deepEqual(runStop.choiceIds, expected, runStop.stopId)
-    })
-  }
-})
-
-test('B09 keeps its source order in a city run for any random source', () => {
-  for (const random of [seeded(1), seeded(2), () => 0]) {
-    const run = startCityRun({ route: budapest, runId: 'run-1', untimed: false, random })
-    assert.deepEqual(run.stops[8].choiceIds, ['M1', 'M2', 'M3', 'M4'])
-  }
 })
 
 test('the countdown starts only with sceneReady and actions while loading do not change the time', () => {
@@ -332,13 +200,7 @@ test('correct, correct, wrong, correct gives 3 correct, streak 1 and best streak
 
 test('50:50 hides two wrong choices, keeps the correct one and the first wrong one in displayed order', () => {
   const displayed = ['PAR01-d', 'PAR01-b', 'PAR01-a', 'PAR01-c']
-  const run = createRun({
-    runId: 'run-1',
-    mode: 'city',
-    cityId: 'paris',
-    untimed: false,
-    stops: [{ ...cityRun().stops[0], choiceIds: displayed }, ...cityRun().stops.slice(1)],
-  })
+  const run = cityRun({ firstChoiceIds: displayed })
   const halved = reduceRun(question(run), { type: 'useFiftyFifty', round: 1, elapsedMs: 0 })
   assert.deepEqual(halved.hiddenChoiceIds, ['PAR01-a', 'PAR01-c'])
   assert.deepEqual(visibleChoiceIds(halved), ['PAR01-d', 'PAR01-b'])
@@ -430,7 +292,7 @@ test('pause while loading or in feedback does not touch the time and Next waits 
   assert.equal(next(reduceRun(feedback, { type: 'resume', round: 1 })).stopIndex, 1)
 })
 
-test('skip for a video is available only while paused in a question from the third stop of a city run', () => {
+test('skip for a video is available only while paused in a question from the third question', () => {
   const secondStop = atStopIndex(cityRun(), 1)
   assert.equal(canUseSkip(pausedQuestion(secondStop)), false)
 
@@ -439,33 +301,6 @@ test('skip for a video is available only while paused in a question from the thi
   assert.equal(canUseSkip(question(thirdStop)), false)
   assert.equal(canUseSkip(pausedQuestion(thirdStop)), true)
   assert.equal(canUseSkip(reduceRun(answer(thirdStop, true), { type: 'pause', round: 3, elapsedMs: 0 })), false)
-})
-
-test('a three-stop daily run allows skip for a video only on its third stop', () => {
-  const stops: RunStop[] = paris.stops.slice(5, 8).map((routeStop, index) => ({
-    stopId: routeStop.id,
-    routeStopNumber: index + 6,
-    timeLimitMs: timeLimitMs(index + 6),
-    choiceIds: routeStop.choices.map((choice) => choice.id),
-    correctChoiceId: routeStop.correctChoiceId,
-  }))
-  const daily = createRun({
-    runId: 'daily-1',
-    mode: 'daily',
-    cityId: 'paris',
-    untimed: false,
-    stops,
-    daily: { utcDate: '2026-12-07', catalogEffectiveUtcDate: '2026-12-01' },
-  })
-  assert.equal(daily.remainingMs, 20_000)
-  assert.deepEqual(daily.daily, { utcDate: '2026-12-07', catalogEffectiveUtcDate: '2026-12-01' })
-  assert.equal(canUseSkip(pausedQuestion(daily)), false)
-  assert.equal(canUseSkip(pausedQuestion(atStopIndex(daily, 1))), false)
-  assert.equal(canUseSkip(pausedQuestion(atStopIndex(daily, 2))), true)
-
-  const finished = next(answer(atStopIndex(daily, 2), false))
-  assert.equal(finished.phase, 'summary')
-  assert.equal(finished.correct, 2)
 })
 
 test('a completed ad skips the question, keeps the streak and the correct count and uses the lifeline once', () => {
@@ -550,7 +385,7 @@ test('ten timeouts finish the run with zero correct', () => {
 })
 
 test('a run restored from JSON keeps its phase, stop, lifelines, results, time and choice order, paused and without an ad attempt', () => {
-  const played = play(question(atStopIndex(startCityRun({ route: paris, runId: 'run-1', untimed: false, random: seeded(7) }), 2)), [
+  const played = play(question(atStopIndex(cityRun(), 2)), [
     { type: 'useFiftyFifty', round: 3, elapsedMs: 4000 },
     { type: 'pause', round: 3, elapsedMs: 1500 },
     { type: 'requestSkip', round: 3, attemptId: 'ad-1' },
@@ -578,32 +413,7 @@ test('a run restored while loading or in feedback comes back paused', () => {
   assert.equal(feedback.paused, true)
 })
 
-test('a new run of the same route has a new ID, new permutations and nothing from the previous run', () => {
-  const previous = play(question(startCityRun({ route: paris, runId: 'run-1', untimed: false, random: seeded(1) })), [
-    { type: 'useFiftyFifty', round: 1, elapsedMs: 0 },
-    { type: 'useExtraTime', round: 1, elapsedMs: 0 },
-    { type: 'choose', round: 1, choiceId: 'PAR01-b', elapsedMs: 0 },
-  ])
-  const restarted = startCityRun({ route: paris, runId: 'run-2', untimed: false, random: seeded(2) })
-  assert.equal(restarted.runId, 'run-2')
-  assert.ok(restarted.stops.some((runStop, index) => runStop.choiceIds.join() !== previous.stops[index].choiceIds.join()))
-  assert.deepEqual(restarted.usedLifelines, [])
-  assert.deepEqual(restarted.results, [])
-  assert.equal(restarted.correct, 0)
-  assert.equal(restarted.streak, 0)
-  assert.equal(restarted.bestStreak, 0)
-  assert.equal(restarted.phase, 'loading')
-})
-
-test('a run with an empty run, city, stop or choice ID and a skip request with an empty attempt ID are rejected', () => {
-  const stops = cityRun().stops
-  const base = { runId: 'run-1', mode: 'city' as const, cityId: 'paris', untimed: false, stops }
-  assert.throws(() => createRun({ ...base, runId: '' }), Error)
-  assert.throws(() => createRun({ ...base, cityId: '' }), Error)
-  assert.throws(() => createRun({ ...base, stops: [{ ...stops[0], stopId: '' }, ...stops.slice(1)] }), Error)
-  assert.throws(() => createRun({ ...base, stops: [...stops.slice(0, 9), { ...stops[9], choiceIds: ['', 'b', 'c', 'd'] }] }), Error)
-  assert.throws(() => startCityRun({ route: paris, runId: '', untimed: false, random: () => 0 }), Error)
-
+test('a skip request with an empty attempt ID is rejected', () => {
   const paused = pausedQuestion(atStopIndex(cityRun(), 2))
   assert.throws(() => reduceRun(paused, { type: 'requestSkip', round: paused.round, attemptId: '' }), Error)
   assert.throws(() => reduceRun(paused, { type: 'requestSkip', round: paused.round - 1, attemptId: '' }), Error)
