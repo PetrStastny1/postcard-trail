@@ -652,10 +652,6 @@
     width: 100%;
   }
 
-  .postcard-sentence {
-    text-align: start;
-  }
-
   .card-detail .stamp-lines {
     width: auto;
   }
@@ -677,7 +673,6 @@
 
 .game-change-text {
   margin: 0;
-  font-weight: var(--weight-semibold);
 }
 
 .game-change-title {
@@ -1035,6 +1030,23 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 .level-play {
   justify-self: start;
   min-width: 10rem;
+}
+
+/* A short landscape screen: tighter rows, so the edge of the card after the last one in view shows there is more. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .levels {
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+  }
+
+  .level-list {
+    gap: var(--space-2);
+  }
+
+  .level-card {
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+  }
 }
 
 /* The postcard and the two stamps: ochre bronze, slate silver and amber gold, dashed until earned. */
