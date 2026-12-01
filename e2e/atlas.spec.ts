@@ -97,6 +97,13 @@ for (const device of [
       await expect(review).toHaveCount(0)
       await expect(control(page, 'tile-PAR02')).toBeFocused()
 
+      // Home in a window over a window closes both and shows the title.
+      await control(page, 'tile-PAR05').click()
+      await page.getByRole('dialog', { name: 'Paris · Hard' }).getByRole('button', { name: 'Home' }).click()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      await expect(control(page, 'title-play')).toBeFocused()
+      await control(page, 'title-map').click()
+      await paris.click()
       await control(page, 'tile-PAR05').click()
       await expect(page.getByRole('dialog', { name: 'Paris · Hard' }).locator('.review-status')).toHaveText('Answered right')
       await page.getByRole('dialog', { name: 'Paris · Hard' }).getByRole('button', { name: 'Close' }).click()

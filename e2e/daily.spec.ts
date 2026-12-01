@@ -22,37 +22,46 @@ test('the daily challenge is open from the start, with no lock, and shows today,
   await expect(page.getByRole('button', { name: 'Start' })).toBeFocused()
 })
 
-test('in Czech the overview says Dnes, 5. prosince and Pokračovat finishes a daily game left on the game screen', async ({ page }) => {
-  await seedStorage(page, { settings: { ...untimedSettings, locale: 'cs', untimed: false } })
-  await page.clock.install({ time: new Date(`${today}T08:00:00Z`) })
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
-  await expect(page.locator('.daily-date')).toHaveText('Dnes, 5. prosince')
-  await expect(page.locator('.daily-heading')).toHaveText('5 otázek · 5 měst')
-  await expect(page.locator('.daily-slots li')).toHaveText(['1Lehká25 s', '2Lehká25 s', '3Těžká20 s', '4Těžká20 s', '5Expert18 s'])
-  await page.getByRole('button', { name: 'Start' }).click()
-  for (let index = 0; index < 2; index++) {
-    await answer(page, 'correct', 'cs')
-    await page.locator('.next').click()
-  }
-  await page.locator('.play-bar').getByRole('button', { name: 'Uložit a přejít na úvod' }).click()
-  await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
-  await expect(page.locator('.daily-slots li')).toHaveCount(5)
-  await page.getByRole('button', { name: 'Pokračovat 3/5' }).click()
-  await page.getByRole('dialog', { name: 'Pauza' }).getByRole('button', { name: 'Pokračovat' }).click()
-  for (let index = 2; index < 5; index++) {
-    await answer(page, index === 4 ? 'wrong' : 'correct', 'cs')
-    await page.locator('.next').click()
-  }
-  await expect(page.getByRole('heading', { name: 'Denní výzva hotová' })).toBeVisible()
-  await expect(page.locator('.summary-score-value')).toHaveText('4/5')
-  await windowHome(page).click()
-  await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
-  await expect(page.locator('.daily-state')).toHaveText('Dnešní výzva je hotová. Nová bude zítra.')
-  await expect(page.locator('.daily .result-city[data-correct="true"]')).toHaveCount(4)
-  await expect(page.locator('.daily .result-city[data-correct="false"]')).toHaveCount(1)
-  await expect(daily(page).getByRole('button')).toHaveText(['Hrát · Lehká'])
-})
+for (const device of [
+  { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
+  { name: 'mobile', use: { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true } },
+] as const) {
+  test.describe(device.name, () => {
+    test.use(device.use)
+
+    test(`in Czech on ${device.name} the overview says Dnes, 5. prosince, Pokračovat finishes a daily game left on the game screen, and the day shows as done`, async ({ page }) => {
+      await seedStorage(page, { settings: { ...untimedSettings, locale: 'cs', untimed: false } })
+      await page.clock.install({ time: new Date(`${today}T08:00:00Z`) })
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
+      await expect(page.locator('.daily-date')).toHaveText('Dnes, 5. prosince')
+      await expect(page.locator('.daily-heading')).toHaveText('5 otázek · 5 měst')
+      await expect(page.locator('.daily-slots li')).toHaveText(['1Lehká25 s', '2Lehká25 s', '3Těžká20 s', '4Těžká20 s', '5Expert18 s'])
+      await page.getByRole('button', { name: 'Start' }).click()
+      for (let index = 0; index < 2; index++) {
+        await answer(page, 'correct', 'cs')
+        await page.locator('.next').click()
+      }
+      await page.locator('.play-bar').getByRole('button', { name: 'Uložit a přejít na úvod' }).click()
+      await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
+      await expect(page.locator('.daily-slots li')).toHaveCount(5)
+      await page.getByRole('button', { name: 'Pokračovat 3/5' }).click()
+      await page.getByRole('dialog', { name: 'Pauza' }).getByRole('button', { name: 'Pokračovat' }).click()
+      for (let index = 2; index < 5; index++) {
+        await answer(page, index === 4 ? 'wrong' : 'correct', 'cs')
+        await page.locator('.next').click()
+      }
+      await expect(page.getByRole('heading', { name: 'Denní výzva hotová' })).toBeVisible()
+      await expect(page.locator('.summary-score-value')).toHaveText('4/5')
+      await windowHome(page).click()
+      await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
+      await expect(page.locator('.daily-state')).toHaveText('Dnešní výzva je hotová. Nová bude zítra.')
+      await expect(page.locator('.daily .result-city[data-correct="true"]')).toHaveCount(4)
+      await expect(page.locator('.daily .result-city[data-correct="false"]')).toHaveCount(1)
+      await expect(daily(page).getByRole('button')).toHaveText(['Hrát · Lehká'])
+    })
+  })
+}
 
 test('the day before the catalog is effective no daily challenge is offered', async ({ page }) => {
   await openDailyOn(page, '2026-11-30T23:30:00Z')
