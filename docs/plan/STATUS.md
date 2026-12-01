@@ -13,7 +13,7 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 
 ## Běží
 
-- WP4 hra (`.worktrees/wp4`, `wp/wp4-game`, E2E_PORT 43441).
+- WP4 hra (`.worktrees/wp4`, `wp/wp4-game`, E2E_PORT 43441): 2 kola kontroly bez otevřeného blockeru a majoru, závěrečné drobné opravy (rám Poki 1031 × 580, přelet na vlajku, háček „Ř“, úvod na šířku).
 
 ## Čeká
 
@@ -21,6 +21,8 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 - Codex po 3. 12. 2026 (zařídí ředitel).
 
 ## Otevřené body (minor, nečekají)
+
+- WP4: specifikace `docs/specs/logic/spec.md` a `docs/specs/storage/spec.md` popisují smazané moduly tras (aktualizuje WP6); mapa Evropy v přeletu je na východě useknutá svislou čarou (data `src/ui/europeMap.ts`, řeší WP5).
 
 - WP2: při shodě prvního města s posledním se prohodí jen otázky 1 a 2 (kosmetický dopad na kolo při zahození).
 - WP3: když se poškodí oddíl `route-migration`, migrace proběhne znovu a oznámení o novém formátu se může ukázat znovu; spec U6 zmiňuje dokončení hry nepřesně.
