@@ -1,6 +1,8 @@
 # Návrh: hra podle obtížnosti místo tras po městech
 
-Stav: **Petr 30. 11. 2026 schválil variantu A** (rozhodnutí níže). Dalším krokem je klikací mockup obrazovek [docs/design/mockup-mix/index.html](../design/mockup-mix/index.html). Nic se nestaví a `BRIEF.md` se nemění, dokud Petr mockup neschválí. Návrh prošel kontrolou herního kritika (game-critic) a všech osm zásadních nálezů je zapracovaných.
+Stav: **postaveno** (1. 12. 2026) na integrační větvi `release/mixed-runs` podle [plánu stavby](../plan/PLAN.md) (balíčky WP0–WP6, kontraktní kroky C1, C2, C2b, C3); pull request `release/mixed-runs` → `main` čeká na Petra a jeho číslo doplní projektový manažer při jeho založení ([přehled pull requestů](https://github.com/PetrStastny1/postcard-trail/pulls)). Platná pravidla hry jsou teď v [BRIEF.md](BRIEF.md), odchylky od tohoto návrhu při stavbě v [LOG.md](../decisions/LOG.md) (záznamy od 30. 11. 2026). Dokument zůstává záznamem návrhu.
+
+Původní stav: Petr 30. 11. 2026 schválil variantu A (rozhodnutí níže), dalším krokem byl klikací mockup obrazovek [docs/design/mockup-mix/index.html](../design/mockup-mix/index.html). Návrh prošel kontrolou herního kritika (game-critic) a všech osm zásadních nálezů je zapracovaných.
 
 ## Rozhodnutí Petra (30. 11. 2026)
 
@@ -421,7 +423,7 @@ Zatím se nic nestaví. Pro představu o rozsahu:
 - **Obsah:** úpravy textů zastávek podle NAVRH-MIX-OTAZKY.md.
 - **Kontrakty:**
   - `src/content/types.ts` se mění jen kvůli úpravě otázek, pokud vůbec,
-  - `src/platform/types.ts` zůstává beze změny,
+  - `src/platform/types.ts` se mění kvůli událostem měření: místo `route_*` a `RunMode` má `game_*`, `stamp_earned`, `level_unlocked` a `GameMode` (oprava podle LOG 30. 11. 2026, schválení plánu stavby, a 1. 12. 2026, kroky C2 a C2b),
   - `docs/plan/API.md` dostane nové rozhraní logiky.
 - **Test s lidmi (§18)** se přepíše. Místo „dokončí Paříž a otevře Londýn“ se bude měřit:
   - dohrání první Lehké hry,
