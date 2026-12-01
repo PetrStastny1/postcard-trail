@@ -422,7 +422,7 @@ Zatím se nic nestaví. Pro představu o rozsahu:
 - **Obrazovky:** úvod, výběr úrovně, otázka (město, sázka a přelet), souhrn hry, mapa a detail města, denní výzva, sbírka.
 - **Obsah:** úpravy textů zastávek podle NAVRH-MIX-OTAZKY.md.
 - **Kontrakty:**
-  - `src/content/types.ts` se mění jen kvůli úpravě otázek, pokud vůbec,
+  - `src/content/types.ts` dostal `CatalogCity.questionIds` a `Stop.hidesCityBeforeAnswer` (krok C1 a WP0, LOG 30. 11. 2026),
   - `src/platform/types.ts` se mění kvůli událostem měření: místo `route_*` a `RunMode` má `game_*`, `stamp_earned`, `level_unlocked` a `GameMode` (oprava podle LOG 30. 11. 2026, schválení plánu stavby, a 1. 12. 2026, kroky C2 a C2b),
   - `docs/plan/API.md` dostane nové rozhraní logiky.
 - **Test s lidmi (§18)** se přepíše. Místo „dokončí Paříž a otevře Londýn“ se bude měřit:
