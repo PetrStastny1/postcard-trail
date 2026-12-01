@@ -92,7 +92,10 @@ async function openState(browser: Browser, baseURL: string, size: Size, lang: 'e
     await expect(page.locator('.result-word')).toHaveText(lang === 'en' ? 'Skipped' : 'Přeskočeno')
   }
   if (state === 'fifty') {
-    await page.locator('[data-lifeline="fifty"]').click()
+    // A tap on the pinned button as the player sees it: a click would first scroll the panel to the button's place in
+    // the flow, which a player never does when the pinned row is already in view.
+    await expect(page.locator('[data-lifeline="fifty"]')).toBeInViewport({ ratio: 1 })
+    await page.locator('[data-lifeline="fifty"]').dispatchEvent('click')
     await expect(page.locator('.choice.is-removed')).toHaveCount(2)
   }
   if (state.startsWith('result')) await expectState(page, 'result')
