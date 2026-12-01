@@ -336,6 +336,9 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       (stops) => {
         if (!makeRoomForNewGame(discardGameId)) return titleOnPlay
         const progress = session.storage.loadProgress()
+        // The round may have ended meanwhile (in another tab, or with the answers of the game just discarded); a game
+        // dealt from the old round would count nothing, so it is dealt again from the new one, with its own routes.
+        if (progress.levelRounds[level].number !== dealtFrom.levelRounds[level].number) return () => startLevel(level, null)
         const game = startLevelGame({
           deal,
           stops: [...stops.values()],

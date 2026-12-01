@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Route as RoutedRequest } from '@playwright/test'
 import type { GameState } from '../src/game/logic/game.ts'
-import { answer, continueGame, expectState, levelGame, playStops, recordedEvents, savedSection, seedGame, seededStops, storageKey } from './game.ts'
+import { answer, catalog, continueGame, expectState, levelGame, playStops, recordedEvents, savedSection, seedGame, seededStops, storageKey } from './game.ts'
 
 // Races between tabs and between loading and the player, found by the review of the whole first version.
 
@@ -234,4 +234,29 @@ test('a pause opened while the third scene loads offers the skip once the scene 
   await thirdScene.release()
   await expect(pause.getByRole('button', { name: 'Skip with a video' })).toBeVisible()
   await expect(pause.getByRole('button', { name: 'Continue' })).toBeFocused()
+})
+
+test('a round that ends in another tab while the routes load deals the game again from the new round', async ({ page }) => {
+  const held: RoutedRequest[] = []
+  let holding = true
+  await page.route(routes, (request) => {
+    if (holding) held.push(request)
+    else void request.continue()
+  })
+  await page.goto('/')
+  await page.locator('.title-play').click()
+  await expect.poll(() => held.length).toBe(10)
+  // Another tab finished the Easy round meanwhile: round 2 with all cities of the catalog.
+  const cityIds = catalog.cities.map((city) => city.id).sort()
+  const round = (number: number) => ({ number, cityIds, playedIds: [], nextRoundPlayedIds: [] })
+  await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify({ version: 1, data })), [
+    storageKey('level-rounds'),
+    { easy: round(2), hard: round(1), expert: round(1) },
+  ] as const)
+  holding = false
+  await Promise.all(held.map((request) => request.continue()))
+  await expectState(page, 'question')
+  const game = (await savedSection<{ game: GameState }>(page, 'active-game')).game
+  expect(game.stops.every((question) => question.levelRoundNumber === 2)).toBe(true)
+  expect((await recordedEvents(page)).filter((event) => event.name === 'game_started')).toHaveLength(1)
 })
