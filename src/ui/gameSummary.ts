@@ -13,7 +13,7 @@ export interface GameSummaryOptions {
   dailyStreak: number
   locale: Locale
   /** "Next game" of a level game, "Play · level" after the daily challenge. */
-  nextLabel: string
+  nextText: string
   onNext(): void
   onLevels(): void
   onCollection(): void
@@ -116,7 +116,7 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
           ),
         ]
 
-  const next = element('button', { class: 'primary', type: 'button', 'data-focus-id': 'summary-next' }, options.nextLabel)
+  const next = element('button', { class: 'primary', type: 'button', 'data-focus-id': 'summary-next' }, options.nextText)
   next.addEventListener('click', options.onNext)
   const levels = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'summary-levels' }, t('summary.otherLevel'))
   levels.addEventListener('click', options.onLevels)

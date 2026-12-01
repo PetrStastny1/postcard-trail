@@ -7,7 +7,7 @@ import { titleScene } from './titleScene.ts'
 export interface TitleOptions {
   totals: TitleTotals
   /** "Play · Easy", or "Continue · Hard 4/10" with a saved game. */
-  playLabel: string
+  playText: string
   onPlay(): void
   onOpenLevels(): void
   onOpenDaily(): void
@@ -21,11 +21,11 @@ const logoMarkup = `<svg class="logo-arc" viewBox="0 0 240 60" aria-hidden="true
 <span class="logo-line">Postcard</span> <span class="logo-line">Trail</span>`
 
 /** The title screen: the one filled Play or Continue, the ways to the other screens and the progress in a grid. */
-export function titleScreen({ totals, playLabel, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings }: TitleOptions): HTMLElement {
+export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings }: TitleOptions): HTMLElement {
   const logo = element('h1', { class: 'logo' })
   logo.innerHTML = logoMarkup
 
-  const play = element('button', { class: 'primary title-play', type: 'button', 'data-focus-id': 'title-play' }, playLabel)
+  const play = element('button', { class: 'primary title-play', type: 'button', 'data-focus-id': 'title-play' }, playText)
   play.addEventListener('click', onPlay)
   const tiles = (
     [

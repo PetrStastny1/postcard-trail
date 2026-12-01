@@ -50,10 +50,10 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   const screenSlot = element('div', { class: 'screen' })
   const noticeSlot = element('div', { class: 'notice-slot' })
   const renderTitle = () => {
-    titlePlayLabel = playLabel()
+    titlePlayText = playText()
     return titleScreen({
       totals: titleTotals(session.storage.loadProgress(), session.storage.loadDailyScores(), catalog, utcDateOf(Date.now())),
-      playLabel: titlePlayLabel,
+      playText: titlePlayText,
       onPlay: playOrContinue,
       onOpenLevels: openLevels,
       onOpenDaily: openDaily,
@@ -64,7 +64,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   }
   let renderScreen = renderTitle
   // What the title's Play says, so a game started, played or finished in another tab redraws it only when that changes.
-  let titlePlayLabel = ''
+  let titlePlayText = ''
   let settingsDialog: OpenDialog | null = null
   let settingsClosedWaiters: (() => void)[] = []
   const openNotices = new Set<Notice>()
@@ -118,7 +118,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   window.addEventListener('storage', (event) => {
     if (event.key !== activeGameStorageKey) return
     const completed = completeGameFinishedElsewhere()
-    const titleChanged = renderScreen === renderTitle && playLabel() !== titlePlayLabel
+    const titleChanged = renderScreen === renderTitle && playText() !== titlePlayText
     if (completed || titleChanged) redraw()
   })
 
@@ -262,7 +262,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   }
 
   /** "Play · Easy", or "Continue · Hard 4/10" while a game is saved. */
-  function playLabel(): string {
+  function playText(): string {
     const active = session.storage.loadActiveGame()
     if (active === null) return t('title.play', { level: t(`play.difficulty.${playLevel()}`) })
     return t('title.continue', { game: gameName(gameMode(active)), question: active.stopIndex + 1, total: active.stops.length })
@@ -504,7 +504,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       catalog,
       dailyStreak: dailyStreak(session.storage.loadDailyScores(), utcDateOf(Date.now())),
       locale: session.settings.locale,
-      nextLabel: level === null ? playLabel() : t('summary.nextGame'),
+      nextText: level === null ? playText() : t('summary.nextGame'),
       onNext: () =>
         level === null ? playOrContinue() : changeGame('summary-next', (discardGameId) => startLevel(level, discardGameId)),
       onLevels: openLevels,
