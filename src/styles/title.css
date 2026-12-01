@@ -73,9 +73,9 @@
 /* Two pairs per row, each kept whole, so "streak 0 days" never ends up alone on a line, down to 320 px. */
 .title-progress {
   display: grid;
-  grid-template-columns: repeat(2, max-content);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.5em, calc(50% - var(--space-2)))), max-content));
   justify-content: center;
-  gap: var(--space-1) var(--space-6);
+  gap: var(--space-1) var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -98,11 +98,12 @@
   .title {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto minmax(0, auto) 1fr;
+    grid-template-rows: 1fr auto minmax(0, auto) auto 1fr;
     grid-template-areas:
       'scene .'
       'scene logo'
       'scene panel'
+      'scene progress'
       'scene .';
     column-gap: var(--space-6);
     row-gap: 0;
@@ -121,6 +122,10 @@
     grid-area: scene;
     width: 100%;
     max-height: 100%;
+  }
+
+  .title-progress {
+    grid-area: progress;
   }
 
   .title-panel {
@@ -150,11 +155,12 @@
 @media (orientation: landscape) and (max-height: 30rem) {
   .title {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-rows: 1fr auto minmax(0, auto) 1fr;
+    grid-template-rows: 1fr auto minmax(0, auto) auto 1fr;
     grid-template-areas:
       '. panel'
       'logo panel'
       'scene panel'
+      'progress panel'
       '. panel';
     column-gap: var(--space-4);
   }
@@ -174,11 +180,12 @@
   }
 
   /*
-   * The progress keeps to one line, as the panel has no height for a second one with the storage notice; the small
-   * size leaves room for a wider system font (DejaVu Sans on Linux).
+   * Under the scene the progress takes one fact per line, as the column is narrow and the scene gives way to it; the
+   * small size leaves room for a wider system font (DejaVu Sans on Linux).
    */
   .title-progress {
-    column-gap: var(--space-4);
+    grid-template-columns: max-content;
+    margin-top: var(--space-2);
     font-size: var(--text-small);
   }
 }
