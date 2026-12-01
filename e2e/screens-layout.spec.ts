@@ -7,11 +7,11 @@ const settingsIn = (locale: 'en' | 'cs') => ({ locale, soundEnabled: true, volum
 /** A player with some of everything: an earned Paris postcard one Easy answer away, three postcards from the previous version. */
 const playedSave = { 'legacy-postcards': ['berlin', 'london', 'rome'], 'correct-questions': ['PAR03'], 'played-questions': ['PAR03', 'MAD01'], 'unlocked-levels': ['easy', 'hard'] }
 
-/** The summary title and the pinned Next game in view, the title whole on one line. */
+/** The pinned Next game in view and the summary title whole, never cut or shortened. */
 async function expectSummaryHead(page: Page) {
   await expect(control(page, 'summary-next')).toBeInViewport({ ratio: 1 })
   const title = page.locator('.summary-screen .window-title')
-  expect(await title.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true)
+  expect(await title.evaluate((node) => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight)).toBe(true)
 }
 const control = (page: Page, focusId: string) => page.locator(`[data-focus-id="${focusId}"]`)
 const topDialog = (page: Page) => page.locator('dialog[open]').last()

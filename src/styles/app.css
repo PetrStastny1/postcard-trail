@@ -306,13 +306,16 @@ dialog.window::backdrop {
 }
 
 .window-title {
+  /* A title too long for a narrow bar (a wider system font such as DejaVu Sans) takes a second line, never an ellipsis. */
+  display: -webkit-box;
   margin: 0;
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-size: var(--text-control);
   font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .window-home {

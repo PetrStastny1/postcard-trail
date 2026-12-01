@@ -534,7 +534,7 @@ test.describe('the has-more signal on the title panel with the storage notice', 
 
     await panel.evaluate((node) => node.scrollTo({ top: node.scrollHeight }))
     await expect(panel).not.toHaveClass(/has-more/)
-    for (const state of await wholeInView(page, '.title-menu .secondary:last-child')) expect(state).toBe('whole')
+    for (const state of await wholeInView(page, '.title-progress')) expect(state).toBe('whole')
   })
 
   test('overflow made only of the panel padding does not fade the edge', async ({ page }) => {
