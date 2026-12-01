@@ -76,7 +76,6 @@
   "change.bar": "New game",
   "change.text": "The answers you’ve given still count. The unanswered questions go back to their round.",
   "change.keep": "Keep my game",
-  "change.discard": "Discard and start",
   "summary.title": "Game complete",
   "summary.bestStreak": "Best answer streak",
   "summary.unlocked": "Unlocked: {level}",
@@ -171,5 +170,17 @@
   "piece.new.gold": "New gold stamp",
   "map.correct": "{correct}/{total} right",
   "collection.waiting": "This stop is still waiting for you.",
-  "daily.heading": "{count} questions · {count} cities"
+  "daily.heading": "{count} questions · {count} cities",
+  "change.state.easy": "You have an Easy game in progress at question {question} of {total}.",
+  "change.state.hard": "You have a Hard game in progress at question {question} of {total}.",
+  "change.state.expert": "You have an Expert game in progress at question {question} of {total}.",
+  "change.state.daily": "You have a daily challenge in progress at question {question} of {total}.",
+  "change.start.easy": "Discard and start an Easy game",
+  "change.start.hard": "Discard and start a Hard game",
+  "change.start.expert": "Discard and start an Expert game",
+  "change.start.daily": "Discard and start the daily challenge",
+  "pause.position.easy": "Easy game · question {question} of {total}",
+  "pause.position.hard": "Hard game · question {question} of {total}",
+  "pause.position.expert": "Expert game · question {question} of {total}",
+  "pause.position.daily": "Daily challenge · question {question} of {total}"
 }

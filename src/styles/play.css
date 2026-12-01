@@ -798,6 +798,13 @@
 }
 
 /* Pause and "continues in another tab" windows. */
+.pause-position {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+
 .pause-actions {
   display: grid;
   gap: var(--space-3);

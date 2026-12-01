@@ -76,7 +76,6 @@
   "change.bar": "Nová hra",
   "change.text": "Odpovědi, které už padly, se počítají. Nezodpovězené otázky se vrátí do kola.",
   "change.keep": "Ponechat rozehranou hru",
-  "change.discard": "Zahodit a začít",
   "summary.title": "Hra dokončena",
   "summary.bestStreak": "Nejlepší série odpovědí",
   "summary.unlocked": "Odemčeno: {level}",
@@ -171,5 +170,17 @@
   "piece.new.gold": "Nové zlaté razítko",
   "map.correct": "{correct}/{total} správně",
   "collection.waiting": "Tahle zastávka tě ještě čeká.",
-  "daily.heading": "{count} otázek · {count} měst"
+  "daily.heading": "{count} otázek · {count} měst",
+  "change.state.easy": "Máš rozehranou lehkou hru na otázce {question} z {total}.",
+  "change.state.hard": "Máš rozehranou těžkou hru na otázce {question} z {total}.",
+  "change.state.expert": "Máš rozehranou expertní hru na otázce {question} z {total}.",
+  "change.state.daily": "Máš rozehranou denní výzvu na otázce {question} z {total}.",
+  "change.start.easy": "Zahodit a začít lehkou hru",
+  "change.start.hard": "Zahodit a začít těžkou hru",
+  "change.start.expert": "Zahodit a začít expertní hru",
+  "change.start.daily": "Zahodit a začít denní výzvu",
+  "pause.position.easy": "Lehká hra · otázka {question} z {total}",
+  "pause.position.hard": "Těžká hra · otázka {question} z {total}",
+  "pause.position.expert": "Expertní hra · otázka {question} z {total}",
+  "pause.position.daily": "Denní výzva · otázka {question} z {total}"
 }

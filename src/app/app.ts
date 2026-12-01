@@ -278,7 +278,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
    * (`returnFocusId` is its control). `start` gets the ID of the game the player agreed to discard, so a game another tab
    * starts meanwhile is never discarded with it.
    */
-  function changeGame(returnFocusId: string, start: (discardGameId: string | null) => void): void {
+  function changeGame(returnFocusId: string, newMode: GameMode, start: (discardGameId: string | null) => void): void {
     const confirmed = session.storage.loadActiveGame()
     if (confirmed === null) return start(null)
     const dialog = openDialog({
@@ -286,6 +286,9 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       className: 'window-narrow',
       content: gameChangeWindow({
         savedMode: gameMode(confirmed),
+        savedQuestion: confirmed.stopIndex + 1,
+        savedTotal: confirmed.stops.length,
+        newMode,
         onKeep: () => dialog.close(),
         onDiscard: () => {
           closeDialogs()
@@ -401,7 +404,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
         }
       }),
       hasActiveGame: active !== null,
-      onPlay: (level, returnFocusId) => changeGame(returnFocusId, (discardGameId) => startLevel(level, discardGameId)),
+      onPlay: (level, returnFocusId) => changeGame(returnFocusId, level, (discardGameId) => startLevel(level, discardGameId)),
       onContinue: continueGame,
       onClose: () => showTitle('title-levels'),
       onHome: goHome,
@@ -481,7 +484,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       state,
       streak: dailyStreak(scores, utcDate),
       locale: session.settings.locale,
-      onStart: () => changeGame('daily-start', startDaily),
+      onStart: () => changeGame('daily-start', 'daily', startDaily),
       onContinue: continueGame,
       onClose: () => showTitle('title-daily'),
       onHome: goHome,
@@ -506,7 +509,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       locale: session.settings.locale,
       nextText: level === null ? playText() : t('summary.nextGame'),
       onNext: () =>
-        level === null ? playOrContinue() : changeGame('summary-next', (discardGameId) => startLevel(level, discardGameId)),
+        level === null ? playOrContinue() : changeGame('summary-next', level, (discardGameId) => startLevel(level, discardGameId)),
       onLevels: openLevels,
       onCollection: openCollection,
       onClose: () => showTitle('title-play'),

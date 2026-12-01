@@ -8,7 +8,8 @@ import { canUseSkip, currentStop } from '../game/logic/run.ts'
 import { ownsActiveGame, playerSaveKeys } from '../game/storage/playerSaveSchema.ts'
 import { openDialog, topDialog, type OpenDialog } from '../ui/dialog.ts'
 import { project } from '../ui/europeMap.ts'
-import { createGameController, type GameCompletion } from './gameController.ts'
+import { t } from '../i18n/index.ts'
+import { createGameController, gameMode, type GameCompletion } from './gameController.ts'
 import { rememberHint } from './settings.ts'
 import { openSkip, type SkipWindow } from './skip.ts'
 import type { GameSession } from './start.ts'
@@ -338,7 +339,9 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
   function pauseContent(): HTMLElement[] {
     // The portal may stop offering spots during the session, so the offer is read on every draw.
     const skipOffered = canUseSkip(controller.game) && session.adapter.rewardedAdsOffered()
-    return pauseWindow({ onContinue: continueFromPause, onSettings: () => openSettings('pause-settings'), onHome: goHome, onSkip: skipOffered ? openSkipWindow : null })
+    const game = controller.game
+    const position = t(`pause.position.${gameMode(game)}`, { question: game.stopIndex + 1, total: game.stops.length })
+    return pauseWindow({ position, onContinue: continueFromPause, onSettings: () => openSettings('pause-settings'), onHome: goHome, onSkip: skipOffered ? openSkipWindow : null })
   }
 
   /** The skip windows take the place of the pause; × there opens the pause again. */

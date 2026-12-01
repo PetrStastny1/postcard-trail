@@ -533,6 +533,7 @@ test('pause by button and Escape holds the time and offers Continue, Settings an
   const pause = page.getByRole('dialog', { name: 'Paused' })
   await expect(pause).toBeVisible()
   await expect(pause.getByRole('button', { name: 'Continue' })).toBeFocused()
+  await expect(pause.locator('.pause-position')).toHaveText('Easy game · question 1 of 10')
   for (const name of ['Close', 'Home', 'Settings']) await expect(pause.getByRole('button', { name })).toBeVisible()
   await expect(pause.getByRole('button', { name: /video/i })).toHaveCount(0)
   await page.clock.runFor(5_000)

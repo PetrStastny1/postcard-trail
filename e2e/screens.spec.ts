@@ -39,11 +39,11 @@ test.describe('levels', () => {
     await expect(level(page, 'Hard').getByRole('button', { name: 'Play' })).toBeVisible()
   })
 
-  for (const [mode, game, title] of [
-    ['easy', () => levelGame('easy'), 'Zahodit rozehranou lehkou hru?'],
-    ['hard', () => levelGame('hard'), 'Zahodit rozehranou těžkou hru?'],
-    ['expert', () => levelGame('expert'), 'Zahodit rozehranou expertní hru?'],
-    ['daily', () => dailyGame('2026-12-05'), 'Zahodit rozehranou denní výzvu?'],
+  for (const [mode, game, title, state, start] of [
+    ['easy', () => levelGame('easy'), 'Zahodit rozehranou lehkou hru?', 'Máš rozehranou lehkou hru na otázce 1 z 10.', 'Zahodit a začít těžkou hru'],
+    ['hard', () => levelGame('hard'), 'Zahodit rozehranou těžkou hru?', 'Máš rozehranou těžkou hru na otázce 1 z 10.', 'Zahodit a začít lehkou hru'],
+    ['expert', () => levelGame('expert'), 'Zahodit rozehranou expertní hru?', 'Máš rozehranou expertní hru na otázce 1 z 10.', 'Zahodit a začít lehkou hru'],
+    ['daily', () => dailyGame('2026-12-05'), 'Zahodit rozehranou denní výzvu?', 'Máš rozehranou denní výzvu na otázce 1 z 5.', 'Zahodit a začít lehkou hru'],
   ] as const) {
     test(`another level over a saved ${mode} game asks "${title}"; Keep, × and Escape return to the button`, async ({ page }) => {
       await seedGame(page, game(), { settings: czech, 'unlocked-levels': ['easy', 'hard', 'expert'] })
@@ -58,7 +58,8 @@ test.describe('levels', () => {
         await page.locator(`[data-focus-id="${other}"]`).click()
         const confirm = dialog(page, title)
         await expect(confirm).toBeVisible()
-        await expect(confirm).toContainText('Odpovědi, které už padly, se počítají. Nezodpovězené otázky se vrátí do kola.')
+        await expect(confirm.locator('.game-change-text')).toHaveText(`${state} Odpovědi, které už padly, se počítají. Nezodpovězené otázky se vrátí do kola.`)
+        await expect(confirm.getByRole('button', { name: start, exact: true })).toBeVisible()
         if (close === 'keep') await confirm.getByRole('button', { name: 'Ponechat rozehranou hru' }).click()
         else if (close === 'close') await confirm.getByRole('button', { name: 'Zavřít' }).click()
         else await page.keyboard.press('Escape')
