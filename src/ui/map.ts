@@ -89,6 +89,10 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
     const width = frame.clientWidth
     if (width === 0) return
     const target = cssPixels('--hit-target')
+    // Wide group targets would chain close groups into one too wide to zoom apart: on a small map the count and its
+    // word go on two lines.
+    points.classList.remove('is-compact')
+    if (groupWidth() > width / 4) points.classList.add('is-compact')
     const groupTarget = Math.max(groupWidth(), target)
     const clusters = clusterCities(placed, view, { width, height: frame.clientHeight, target, groupWidth: groupTarget })
     const key = JSON.stringify([view, clusters])

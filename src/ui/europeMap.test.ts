@@ -127,3 +127,18 @@ test('the land reaches half the map past the east and south sides of the whole m
   assert.ok(Math.max(...xs) > fullMapView.width * 1.5, 'east')
   assert.ok(Math.max(...ys) > fullMapView.height * 1.5, 'south')
 })
+
+test('with a group target at most a quarter of the map wide, every city gets its own target within five clicks', () => {
+  for (let width = 230; width <= 720; width += 10) {
+    const frame = { ...frameFor(width), groupWidth: Math.max(target, width / 4) }
+    for (const city of placed) {
+      let view = citiesView(placed)
+      for (let clicks = 0; ; clicks++) {
+        const group = clusterCities(placed, view, frame).find((cluster) => cluster.cityIds.includes(city.cityId)) as MapCluster
+        if (group.cityIds.length === 1) break
+        assert.ok(clicks < 5, `${city.cityId} at ${width} px`)
+        view = zoomView(placed.filter((candidate) => group.cityIds.includes(candidate.cityId)), view, { width, spacing })
+      }
+    }
+  }
+})
