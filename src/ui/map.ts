@@ -1,10 +1,12 @@
-import type { Catalog, CatalogCity, Locale } from '../content/types.ts'
-import { cityCard, collectionPieces, knowledgeMap, type CityCard, type CityKnowledge } from '../game/logic/collection.ts'
+import type { Catalog, CatalogCity, Difficulty, Locale, Stop } from '../content/types.ts'
+import { cityCard, collectionPieces, knowledgeMap, type CityCard, type CityKnowledge, type KnowledgeTile } from '../game/logic/collection.ts'
+import { levels } from '../game/logic/levelRounds.ts'
 import type { PlayerProgress } from '../game/logic/playerProgress.ts'
 import { plural, t } from '../i18n/index.ts'
 import { element, icon } from './element.ts'
-import { clusterCities, fullMapView, landPaths, project, zoomView, type MapCluster, type MapView, type PlacedCity } from './europeMap.ts'
+import { citiesView, clusterCities, landPaths, project, zoomView, type MapCluster, type MapView, type PlacedCity } from './europeMap.ts'
 import { markMoreContent } from './moreContent.ts'
+import { piecesSpoken, stampLines, stampRow } from './stamps.ts'
 import { windowBar, windowScreen } from './windowBar.ts'
 
 export interface MapCity {
@@ -21,6 +23,8 @@ export function mapCities(progress: PlayerProgress, catalog: Catalog): MapCity[]
 
 export interface MapOptions {
   cities: MapCity[]
+  /** No question played yet: the map says how it fills. */
+  isNewPlayer: boolean
   locale: Locale
   /** `returnFocusId` is the point or list row that opened the detail. */
   onOpenCity(cityId: string, returnFocusId: string): void
@@ -30,73 +34,99 @@ export interface MapOptions {
 
 export const mapTitleId = 'map-title'
 
-/** Questions of the city ever answered right, "x/10 right". */
-function stateWord({ knowledge }: MapCity): string {
-  return t('map.correct', { correct: knowledge.correct, total: knowledge.total })
+const postcardSrc = (city: CatalogCity) => `${import.meta.env.BASE_URL}${city.postcard.sceneAsset}`
+
+/** "3 of 10 right", the words behind the visible "3/10". */
+const correctSpoken = ({ knowledge }: MapCity) => t('map.correctSpoken', { correct: knowledge.correct, total: knowledge.total })
+
+/** The three stamp dots under a city's number on the map, filled once collected. */
+function mapPips(card: CityCard): HTMLSpanElement {
+  return element(
+    'span',
+    { class: 'map-pips', 'aria-hidden': 'true' },
+    ...collectionPieces.map((piece) => element('span', { class: 'map-pip', 'data-piece': piece, 'data-earned': String(card.pieces[piece].earned) })),
+  )
 }
 
-/** A city with its postcard shows a check on the map and in the list. */
-const cityState = ({ card }: MapCity) => (card.pieces.postcard.earned ? 'completed' : 'unlocked')
-
 /**
- * The city map: the schematic Europe with a target per city or per group of close cities, and below it (beside it in
- * landscape) the list of all cities in unlock order. A group zooms the map in; "Zoom out" shows the whole map again.
+ * The knowledge map: the cut of Europe around the cities with a target per city (its right answers over its three stamp
+ * dots) or per group of close cities (their count in words), the key, and below the map (beside it in landscape) the
+ * list of all cities with the same facts. A group zooms the map in; "Zoom out" shows the whole cut again.
  */
-export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOptions): HTMLElement {
+export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, onHome }: MapOptions): HTMLElement {
   const placed: PlacedCity[] = cities.map(({ city }) => ({ cityId: city.id, ...project(city.coordinates) }))
   const byId = new Map(cities.map((entry) => [entry.city.id, entry]))
-  let view: MapView = fullMapView
+  const overview = citiesView(placed)
+  let view: MapView = overview
   let drawnKey = ''
 
   const land = landPaths.map((path) => `<path class="map-land" d="${path}" />`).join('')
   const outline = element('div', { class: 'map-art', role: 'img', 'aria-label': t('map.label') })
-  outline.innerHTML = `<svg viewBox="0 0 ${fullMapView.width} ${fullMapView.height}" aria-hidden="true">${land}</svg>`
+  outline.innerHTML = `<svg viewBox="${overview.x} ${overview.y} ${overview.width} ${overview.height}" aria-hidden="true">${land}</svg>`
   const svg = outline.querySelector('svg') as SVGSVGElement
   const points = element('div', { class: 'map-points' })
   const frame = element('div', { class: 'map-frame' }, outline, points)
   const tools = element('div', { class: 'map-tools' })
 
+  /** A group's target is as wide as the longest count in words, so every group is measured the same way. */
+  function groupWidth(): number {
+    const probe = element('span', { class: 'map-group', 'aria-hidden': 'true' }, plural('map.group', cities.length))
+    probe.style.visibility = 'hidden'
+    points.append(probe)
+    const width = probe.getBoundingClientRect().width
+    probe.remove()
+    return Math.ceil(width)
+  }
+
   function drawPoints(focusCityId?: string): void {
     const width = frame.clientWidth
     if (width === 0) return
     const target = cssPixels('--hit-target')
-    const clusters = clusterCities(placed, view, { width, height: frame.clientHeight, target })
+    const groupTarget = Math.max(groupWidth(), target)
+    const clusters = clusterCities(placed, view, { width, height: frame.clientHeight, target, groupWidth: groupTarget })
     const key = JSON.stringify([view, clusters])
     if (key === drawnKey && focusCityId === undefined) return
     drawnKey = key
     // Redrawn on resize too, so the focused target is found again by its city.
     const focusedId = document.activeElement instanceof HTMLElement && points.contains(document.activeElement) ? document.activeElement.dataset.cityIds : undefined
-    points.replaceChildren(...clusters.map(pointButton))
+    points.replaceChildren(...clusters.map((cluster) => pointButton(cluster, groupTarget)))
     svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.width} ${view.height}`)
-    const zoomed = view !== fullMapView
+    const zoomed = view !== overview
     if (zoomed) labelPoints(clusters)
     tools.replaceChildren(...(zoomed ? [zoomOutButton()] : []))
     const wanted = focusCityId ?? focusedId?.split(' ')[0]
     if (wanted) [...points.querySelectorAll<HTMLElement>('.map-point')].find((point) => point.dataset.cityIds?.split(' ').includes(wanted))?.focus()
   }
 
-  function pointButton(cluster: MapCluster): HTMLButtonElement {
+  function pointButton(cluster: MapCluster, groupTarget: number): HTMLButtonElement {
     const single = cluster.cityIds.length === 1
     const entries = cluster.cityIds.map((cityId) => byId.get(cityId) as MapCity)
-    const label = single
-      ? t('map.point', { city: entries[0].city.name[locale], state: stateWord(entries[0]) })
-      : plural('map.cluster', entries.length, { cities: entries.map(({ city }) => city.name[locale]).join(', ') })
     const focusId = `map-point-${cluster.cityIds[0]}`
-    const dot = single
-      ? element('span', { class: 'map-dot', 'aria-hidden': 'true' }, ...(cityState(entries[0]) === 'completed' ? [icon('check')] : []))
-      : element('span', { class: 'map-dot', 'aria-hidden': 'true' }, String(entries.length))
-    const button = element(
-      'button',
-      {
-        class: single ? 'map-point' : 'map-point map-cluster',
-        type: 'button',
-        'aria-label': label,
-        'data-state': single ? cityState(entries[0]) : undefined,
-        'data-city-ids': cluster.cityIds.join(' '),
-        'data-focus-id': focusId,
-      },
-      dot,
-    )
+    const button = single
+      ? element(
+          'button',
+          {
+            class: 'map-point',
+            type: 'button',
+            'aria-label': t('map.point', { city: entries[0].city.name[locale], state: correctSpoken(entries[0]), pieces: piecesSpoken(entries[0].card) }),
+            'data-city-ids': cluster.cityIds[0],
+            'data-focus-id': focusId,
+          },
+          element('span', { class: 'map-dot', 'aria-hidden': 'true' }, String(entries[0].knowledge.correct)),
+          mapPips(entries[0].card),
+        )
+      : element(
+          'button',
+          {
+            class: 'map-point map-cluster',
+            type: 'button',
+            'aria-label': plural('map.cluster', entries.length, { cities: entries.map(({ city }) => city.name[locale]).join(', ') }),
+            'data-city-ids': cluster.cityIds.join(' '),
+            'data-focus-id': focusId,
+          },
+          element('span', { class: 'map-group', 'aria-hidden': 'true' }, plural('map.group', entries.length)),
+        )
+    if (!single) button.style.width = `${groupTarget}px`
     button.style.left = `${cluster.x}px`
     button.style.top = `${cluster.y}px`
     button.addEventListener('click', () => (single ? onOpenCity(cluster.cityIds[0], focusId) : zoomTo(cluster)))
@@ -114,13 +144,13 @@ export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOp
   }
 
   /**
-   * Zoomed in, each single city gets its name beside the dot: right, left, below or above, whichever stays inside the
-   * map and clear of every dot and earlier name. A name that fits nowhere is left out; the target still says it.
+   * Zoomed in, each single city gets its name beside its target: right, left, below or above, whichever stays inside
+   * the map and clear of every mark and earlier name. A name that fits nowhere is left out; the target still says it.
    */
   function labelPoints(clusters: MapCluster[]): void {
     const origin = points.getBoundingClientRect()
     const relative = (rect: DOMRect) => ({ left: rect.left - origin.left, top: rect.top - origin.top, right: rect.right - origin.left, bottom: rect.bottom - origin.top })
-    const taken = [...points.querySelectorAll('.map-dot')].map((dot) => relative(dot.getBoundingClientRect()))
+    const taken = [...points.querySelectorAll('.map-dot, .map-pips, .map-group')].map((mark) => relative(mark.getBoundingClientRect()))
     // From the target's edge, so the ring of a focused target never covers the start of a name.
     const offset = cssPixels('--hit-target') / 2
     for (const cluster of clusters) {
@@ -156,7 +186,7 @@ export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOp
     const button = element('button', { class: 'secondary map-zoom-out', type: 'button', 'data-focus-id': 'map-zoom-out' }, t('map.zoomOut'))
     const shownCityId = points.querySelector<HTMLElement>('.map-point')?.dataset.cityIds?.split(' ')[0]
     button.addEventListener('click', () => {
-      view = fullMapView
+      view = overview
       drawPoints(shownCityId)
     })
     return button
@@ -164,26 +194,41 @@ export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOp
 
   new ResizeObserver(() => drawPoints()).observe(frame)
 
-  const rows = cities.map((entry, index) => {
+  const rows = cities.map((entry) => {
     const focusId = `map-city-${entry.city.id}`
     const row = element(
       'button',
-      { class: 'city-row', type: 'button', 'data-state': cityState(entry), 'data-focus-id': focusId },
-      element('span', { class: 'city-number', 'aria-hidden': 'true' }, String(index + 1)),
+      { class: 'city-row', type: 'button', 'data-focus-id': focusId },
       element('span', { class: 'city-name' }, entry.city.name[locale]),
       element(
         'span',
         { class: 'city-state' },
-        element('span', {}, stateWord(entry)),
+        element(
+          'span',
+          { class: 'city-count' },
+          element('span', { 'aria-hidden': 'true' }, t('result.outOf', { count: entry.knowledge.correct, total: entry.knowledge.total })),
+          element('span', { class: 'visually-hidden' }, `, ${correctSpoken(entry)}, `),
+        ),
+        stampRow(entry.card),
       ),
     )
     row.addEventListener('click', () => onOpenCity(entry.city.id, focusId))
     return element('li', {}, row)
   })
+  const keyItem = (mark: HTMLElement, text: string) => element('li', {}, element('span', { class: 'map-key-mark', 'aria-hidden': 'true' }, mark), element('span', {}, text))
+  const key = element(
+    'ul',
+    { class: 'map-key', 'aria-label': t('map.legend') },
+    keyItem(element('span', { class: 'map-dot' }, '3'), t('map.keyCorrect')),
+    keyItem(element('span', { class: 'map-pips' }, ...collectionPieces.map((piece, index) => element('span', { class: 'map-pip', 'data-piece': piece, 'data-earned': String(index === 0) }))), t('map.keyStamps')),
+    keyItem(element('span', { class: 'map-group' }, plural('map.group', 4)), t('map.keyGroup')),
+  )
   const list = element(
     'section',
     { class: 'map-list', 'aria-labelledby': 'map-list-title' },
     tools,
+    ...(isNewPlayer ? [element('p', { class: 'map-empty' }, t('map.empty'))] : []),
+    key,
     element('h3', { id: 'map-list-title', class: 'section-title' }, t('map.list')),
     element('ol', { class: 'city-list' }, ...rows),
   )
@@ -203,40 +248,130 @@ export function mapScreen({ cities, locale, onOpenCity, onClose, onHome }: MapOp
 export interface CityDetailOptions {
   entry: MapCity
   locale: Locale
+  /** `returnFocusId` is the tile that opened the question. */
+  onOpenQuestion(questionId: string, returnFocusId: string): void
   onClose(): void
   onHome(): void
 }
 
 export const cityDetailTitleId = 'city-detail-title'
 
+/** The postcard of a collected city, or its dashed place with "No postcard yet". */
+function postcardOrBlank(city: CatalogCity, card: CityCard, locale: Locale): HTMLElement {
+  if (card.pieces.postcard.earned) return element('img', { class: 'postcard-art', src: postcardSrc(city), alt: t('city.postcardAlt', { city: city.name[locale] }) })
+  return element('span', { class: 'postcard-blank-large' }, icon('postcard', { class: 'postcard-blank-icon', 'aria-hidden': 'true' }), element('span', {}, t('city.postcardMissing')))
+}
+
+function tileButton(tile: KnowledgeTile, level: Difficulty, number: number, onOpenQuestion: CityDetailOptions['onOpenQuestion']): HTMLElement {
+  const levelName = t(`play.difficulty.${level}`)
+  if (tile.state === 'unplayed') {
+    return element('span', { class: 'tile', 'data-tile': 'unplayed' }, element('span', { 'aria-hidden': 'true' }, '?'), element('span', { class: 'visually-hidden' }, t('tile.unplayed', { level: levelName, number })))
+  }
+  const focusId = `tile-${tile.questionId}`
+  const button = element(
+    'button',
+    { class: 'tile', type: 'button', 'data-tile': tile.state, 'data-focus-id': focusId },
+    icon(tile.state === 'correct' ? 'check' : 'close', { 'aria-hidden': 'true' }),
+    element('span', { class: 'visually-hidden' }, t(tile.state === 'correct' ? 'tile.correct' : 'tile.wrong', { level: levelName, number })),
+  )
+  button.addEventListener('click', () => onOpenQuestion(tile.questionId, focusId))
+  return button
+}
+
 /**
- * The modal detail of a city: its postcard scene, the questions answered right and the postcard and stamps with their
- * progress. Nothing is played from the map.
+ * The modal detail of a city: its postcard with the postcard and stamps and their conditions, the questions answered
+ * right and its ten questions as tiles by level. A played tile opens the question; an unplayed one gives nothing away.
+ * Nothing is played from the map.
  */
-export function cityDetailWindow({ entry, locale, onClose, onHome }: CityDetailOptions): HTMLElement[] {
-  const { city, card } = entry
+export function cityDetailWindow({ entry, locale, onOpenQuestion, onClose, onHome }: CityDetailOptions): HTMLElement[] {
+  const { city, card, knowledge } = entry
   const bar = windowBar({ titleId: cityDetailTitleId, title: city.name[locale], onClose, onHome })
-  const art = element('img', { class: 'postcard-art', src: `${import.meta.env.BASE_URL}${city.postcard.sceneAsset}`, alt: '' })
-  const pieces = collectionPieces.map((piece) => {
-    const progress = card.pieces[piece]
-    return element(
-      'li',
-      { 'data-earned': String(progress.earned) },
-      t(`piece.${piece}`),
-      ': ',
-      progress.earned ? t('piece.earned') : t('result.outOf', { count: progress.correct, total: 2 }),
-    )
-  })
+  const groups = levels.map((level) =>
+    element(
+      'div',
+      { class: 'tile-group' },
+      element('h3', { class: 'tile-level' }, t(`play.difficulty.${level}`)),
+      element('ol', { class: 'tile-row' }, ...knowledge.tiles[level].map((tile, index) => element('li', {}, tileButton(tile, level, index + 1, onOpenQuestion)))),
+    ),
+  )
+  const legend = element(
+    'p',
+    { class: 'tile-legend', 'aria-hidden': 'true' },
+    element('span', {}, icon('check'), t('tile.legendCorrect')),
+    element('span', {}, icon('close'), t('tile.legendWrong')),
+    element('span', {}, element('span', { class: 'tile-legend-unknown' }, '?'), t('tile.legendUnplayed')),
+  )
   const body = element(
     'div',
     { class: 'window-body' },
     element(
       'div',
       { class: 'city-detail' },
-      art,
-      element('div', { class: 'city-detail-info' }, element('p', { class: 'city-status' }, stateWord(entry)), element('ul', { class: 'city-pieces' }, ...pieces)),
+      element('div', { class: 'city-detail-card' }, postcardOrBlank(city, card, locale), stampLines(card)),
+      element(
+        'div',
+        { class: 'city-detail-info' },
+        element('p', { class: 'city-score' }, element('strong', {}, t('result.outOf', { count: knowledge.correct, total: knowledge.total })), ' ', t('city.right')),
+        element('div', { class: 'tiles' }, ...groups),
+        legend,
+        element('p', { class: 'tile-hint' }, t('city.hint')),
+      ),
     ),
   )
+  markMoreContent(body)
+  return [bar, body]
+}
+
+export const questionReviewTitleId = 'question-review-title'
+
+export type QuestionReviewState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; stop: Stop; placeholder: boolean }
+
+export interface QuestionReviewOptions {
+  city: CatalogCity
+  level: Difficulty
+  correct: boolean
+  state: QuestionReviewState
+  locale: Locale
+  onRetry(): void
+  onClose(): void
+  onHome(): void
+}
+
+/**
+ * A played question from the city detail: its scene (with the description under a placeholder scene), whether it was
+ * ever answered right, the question, the correct answer and the sentence after the answer. The route loads first.
+ */
+export function questionReviewWindow({ city, level, correct, state, locale, onRetry, onClose, onHome }: QuestionReviewOptions): HTMLElement[] {
+  const bar = windowBar({ titleId: questionReviewTitleId, title: t('review.title', { city: city.name[locale], level: t(`play.difficulty.${level}`) }), onClose, onHome })
+  let content: HTMLElement
+  if (state.status === 'loading') content = element('p', { class: 'review-message', role: 'status' }, t('review.loading'))
+  else if (state.status === 'error') {
+    const retry = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'review-retry' }, t('play.retry'))
+    retry.addEventListener('click', onRetry)
+    content = element('div', { class: 'review-message' }, element('p', { role: 'alert' }, t('review.error')), retry)
+  } else {
+    const { stop, placeholder } = state
+    const correctLabel = stop.choices.find((choice) => choice.id === stop.correctChoiceId)?.label[locale] ?? ''
+    content = element(
+      'div',
+      { class: 'review' },
+      element(
+        'figure',
+        { class: 'review-scene' },
+        element('img', { class: placeholder ? 'postcard-art has-caption' : 'postcard-art', src: `${import.meta.env.BASE_URL}${stop.sceneAsset}`, alt: stop.sceneAlt[locale] }),
+        ...(placeholder ? [element('figcaption', { class: 'scene-caption', 'aria-hidden': 'true' }, stop.sceneAlt[locale])] : []),
+      ),
+      element(
+        'div',
+        { class: 'review-info' },
+        element('p', { class: 'review-status', 'data-correct': String(correct) }, icon(correct ? 'check' : 'close', { 'aria-hidden': 'true' }), t(correct ? 'review.correct' : 'review.wrong')),
+        element('h3', { class: 'review-question' }, stop.question[locale]),
+        element('p', { class: 'review-answer' }, element('span', {}, t('play.correctChoice')), element('strong', {}, correctLabel)),
+        element('p', { class: 'review-sentence' }, stop.feedback[locale]),
+      ),
+    )
+  }
+  const body = element('div', { class: 'window-body' }, content)
   markMoreContent(body)
   return [bar, body]
 }

@@ -2,18 +2,22 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import type { Catalog } from '../content/types.ts'
-import { clusterCities, fullMapView, maxZoomStep, project, zoomView, type MapCluster, type MapView, type PlacedCity } from './europeMap.ts'
+import { citiesView, clusterCities, fullMapView, landPaths, maxZoomStep, project, zoomView, type MapCluster, type MapView, type PlacedCity } from './europeMap.ts'
 
 const catalog = JSON.parse(readFileSync(new URL('../content/catalog.json', import.meta.url), 'utf8')) as Catalog
 const placed: PlacedCity[] = catalog.cities.map((city) => ({ cityId: city.id, ...project(city.coordinates) }))
 const target = 44
+/** About "10 cities" in words at 14 px bold. */
+const groupWidth = 72
+const widthOf = (cluster: MapCluster) => (cluster.cityIds.length > 1 ? groupWidth : target)
 
 function expectNoTouchingTargets(clusters: MapCluster[], frame: { width: number; height: number }) {
   for (const [index, first] of clusters.entries()) {
-    assert.ok(first.x >= target / 2 && first.x <= frame.width - target / 2, `${first.cityIds} inside the frame horizontally`)
+    const half = widthOf(first) / 2
+    assert.ok(first.x >= half - 1e-9 && first.x <= frame.width - half + 1e-9, `${first.cityIds} inside the frame horizontally`)
     assert.ok(first.y >= target / 2 && first.y <= frame.height - target / 2, `${first.cityIds} inside the frame vertically`)
     for (const second of clusters.slice(index + 1)) {
-      const apart = Math.abs(first.x - second.x) >= target || Math.abs(first.y - second.y) >= target
+      const apart = Math.abs(first.x - second.x) >= (widthOf(first) + widthOf(second)) / 2 - 1e-9 || Math.abs(first.y - second.y) >= target
       assert.ok(apart, `${first.cityIds} and ${second.cityIds} do not touch`)
     }
   }
@@ -27,7 +31,7 @@ test('every released city lies inside the whole map', () => {
 
 for (const width of [288, 500, 900]) {
   test(`at ${width} px every city is in exactly one target and no two targets touch`, () => {
-    const frame = { width, height: (width * fullMapView.height) / fullMapView.width, target }
+    const frame = { width, height: (width * fullMapView.height) / fullMapView.width, target, groupWidth }
     const clusters = clusterCities(placed, fullMapView, frame)
     assert.deepEqual(clusters.flatMap((cluster) => cluster.cityIds).sort(), placed.map((city) => city.cityId).sort())
     expectNoTouchingTargets(clusters, frame)
@@ -35,7 +39,7 @@ for (const width of [288, 500, 900]) {
 }
 
 test('a small map groups Vienna with Bratislava, a zoomed view on them splits them', () => {
-  const frame = { width: 288, height: (288 * fullMapView.height) / fullMapView.width, target }
+  const frame = { width: 288, height: (288 * fullMapView.height) / fullMapView.width, target, groupWidth }
   const vienna = clusterCities(placed, fullMapView, frame).find((cluster) => cluster.cityIds.includes('vienna'))
   assert.ok(vienna?.cityIds.includes('bratislava'))
 
@@ -53,7 +57,7 @@ test('a small map groups Vienna with Bratislava, a zoomed view on them splits th
 })
 
 const spacing = target + 8
-const frameFor = (width: number) => ({ width, height: (width * fullMapView.height) / fullMapView.width, target })
+const frameFor = (width: number) => ({ width, height: (width * fullMapView.height) / fullMapView.width, target, groupWidth })
 const inside = (city: PlacedCity, view: MapView) => city.x >= view.x && city.x <= view.x + view.width && city.y >= view.y && city.y <= view.y + view.height
 
 test('a group close enough is zoomed only as far as its two cities need to stand apart', () => {
@@ -107,4 +111,19 @@ test('every click on a group zooms in, also after earlier clicks and on groups p
     }
     explore(fullMapView, 3)
   }
+})
+
+test('the overview cut holds every city with a margin, in the aspect ratio of the outline and inside the whole map', () => {
+  const view = citiesView(placed)
+  assert.ok(Math.abs(view.width / view.height - fullMapView.width / fullMapView.height) < 1e-9)
+  assert.ok(view.x >= 0 && view.y >= 0 && view.x + view.width <= fullMapView.width && view.y + view.height <= fullMapView.height)
+  for (const city of placed) assert.ok(inside(city, view), city.cityId)
+})
+
+test('the land reaches half the map past the east and south sides of the whole map that has land, so no edge of a cut is a drawn coast', () => {
+  const points = landPaths[0].slice(1, -1).split(/L|ZM/).map((pair) => pair.split(' ').map(Number))
+  const xs = points.map(([x]) => x)
+  const ys = points.map(([, y]) => y)
+  assert.ok(Math.max(...xs) > fullMapView.width * 1.5, 'east')
+  assert.ok(Math.max(...ys) > fullMapView.height * 1.5, 'south')
 })

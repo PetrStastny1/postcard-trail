@@ -58,7 +58,7 @@
   background: var(--color-paper-deep);
 }
 
-/* Map: the schematic Europe above the list in portrait, beside it in landscape. */
+/* Map: the cut of Europe around the cities above the list in portrait, beside it in landscape. */
 .window-screen.map-screen > .window-body > * {
   max-width: var(--play-max-width);
 }
@@ -91,20 +91,24 @@
 
 .map-land {
   fill: var(--color-paper-deep);
+  fill-rule: evenodd;
   stroke: var(--color-ink-soft);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
+/* A 44 px target around the small mark: a city's right answers over its stamp dots, or a group in words. */
 .map-point {
   position: absolute;
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 2px;
   width: var(--hit-target);
   height: var(--hit-target);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   background: transparent;
   transform: translate(-50%, -50%);
 }
@@ -122,6 +126,7 @@
   box-shadow: none;
 }
 
+/* A city's number of right answers: a 24 px dot over its three stamp dots. */
 .map-dot {
   display: grid;
   place-items: center;
@@ -129,27 +134,44 @@
   height: var(--space-6);
   border: var(--border) solid var(--color-ink);
   border-radius: var(--radius-full);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-on-ink);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-.map-dot svg {
-  width: var(--space-4);
-  height: var(--space-4);
-  stroke-width: 3;
+.map-pips {
+  display: flex;
+  gap: 2px;
 }
 
-.map-point[data-state='completed'] .map-dot {
+.map-pip {
+  width: var(--space-2);
+  height: var(--space-2);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background: var(--color-on-ink);
+}
+
+.map-pip[data-earned='true'] {
+  background: var(--stamp-fill);
+}
+
+/* A group of close cities, named in words, so a number on the map always means right answers. */
+.map-group {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
   background: var(--color-ink);
   color: var(--color-on-ink);
-}
-
-.map-point[data-state='locked'] .map-dot {
-  width: var(--space-4);
-  height: var(--space-4);
-  border-style: dashed;
-  border-color: var(--color-ink-soft);
-  background: var(--color-on-ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .map-label {
@@ -163,15 +185,6 @@
   line-height: var(--leading-tight);
   white-space: nowrap;
   pointer-events: none;
-}
-
-.map-cluster .map-dot {
-  width: var(--space-8);
-  height: var(--space-8);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-  font-size: var(--text-small);
-  font-weight: var(--weight-bold);
 }
 
 .map-list {
@@ -188,8 +201,35 @@
   width: 100%;
 }
 
+.map-empty {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+}
+
+.map-key {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+  line-height: var(--leading-tight);
+}
+
+.map-key li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.map-key-mark {
+  display: flex;
+  justify-content: center;
+}
+
 .city-list {
-  container: city-list / inline-size;
   display: grid;
   gap: var(--space-2);
   margin: 0;
@@ -202,7 +242,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 var(--space-3);
+  gap: var(--space-1) var(--space-3);
   width: 100%;
   min-height: var(--hit-target);
   padding: var(--space-1) var(--space-3);
@@ -214,66 +254,28 @@
   text-align: left;
 }
 
-.city-row[data-state='locked'] {
-  border-style: dashed;
-  border-color: var(--color-ink-soft);
-  background: transparent;
-  color: var(--color-ink-soft);
-}
-
-.city-number {
-  flex: none;
-  width: 2ch;
-  color: var(--color-ink-soft);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
 .city-name {
   flex: 1 0 auto;
 }
 
 .city-state {
-  margin-inline-start: auto;
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0 var(--space-2);
+  gap: var(--space-3);
+  margin-inline-start: auto;
   font-size: var(--text-small);
-  font-weight: var(--weight-regular);
-}
-
-/*
- * The widest row (a long name, "Completed" and three stars) needs about 19.3rem. Below 20rem every state goes to its
- * own line, so all rows share one height instead of only the long names wrapping.
- */
-@container city-list (width < 20rem) {
-  /* As tall as the line with stars, so a row with only a state word is as tall as a completed one. */
-  .city-state {
-    flex-basis: 100%;
-    min-height: calc(var(--text-control) * var(--leading-tight));
-  }
-}
-
-.city-state .star-rating {
-  font-size: var(--text-control);
-}
-
-.city-state-icon svg {
-  display: block;
-  width: var(--space-4);
-  height: var(--space-4);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (hover: hover) {
-  .city-row:not([data-state='locked']):hover,
+  .city-row:hover,
   .postcard-card:hover {
     background: var(--color-paper-deep);
   }
 }
 
-/* Landscape: the map takes the height on the left, the list scrolls on its own on the right. */
+/* Landscape: the map takes the height on the left, the key and the list scroll on their own on the right. */
 @media (orientation: landscape) {
   .map-screen > .window-body {
     overflow: hidden;
@@ -287,9 +289,8 @@
   }
 
   .map-frame {
-    width: auto;
-    height: 100%;
-    max-width: 60vw;
+    align-self: start;
+    width: min(55vw, 100dvh - var(--hit-target) - 2 * var(--space-3) - env(safe-area-inset-top) - max(var(--space-3), env(safe-area-inset-bottom)));
   }
 
   /* A row scrolled into view by Tab keeps room for its focus ring and halo at the edge of the list. */
@@ -306,9 +307,10 @@
   }
 }
 
-/* City detail and the card detail: the scene with the facts and the action; side by side on short landscape. */
+/* City detail: the card with its stamps beside or above the ten questions by level. */
 .city-detail,
-.postcard-detail,
+.card-detail,
+.review,
 .game-change {
   display: grid;
   gap: var(--space-4);
@@ -316,62 +318,350 @@
   padding: var(--space-4) var(--window-side) max(var(--space-4), env(safe-area-inset-bottom));
 }
 
-.city-detail .postcard-art,
-.city-detail-blank,
-.postcard-detail .postcard-art {
-  justify-self: center;
-  width: min(100%, 20rem);
+.city-detail-card {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
 }
 
-/* A locked city keeps the place of its postcard, dashed like a missing card in the collection. */
-.city-detail-blank {
+.city-detail-card .postcard-art,
+.city-detail-card .postcard-blank-large {
+  width: min(100%, 14rem);
+}
+
+.city-detail-card .stamp-lines {
+  width: 100%;
+}
+
+/* A city or card without its postcard keeps its place, dashed like a missing card in the collection. */
+.postcard-blank-large {
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: var(--space-2);
   aspect-ratio: 1;
   border: var(--border) dashed var(--color-ink-soft);
   border-radius: var(--radius-md);
   color: var(--color-ink-soft);
-}
-
-.city-detail-info {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.city-status {
-  margin: 0;
+  font-size: var(--text-small);
   font-weight: var(--weight-semibold);
   text-align: center;
 }
 
-.city-best {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  margin: 0;
-  font-weight: var(--weight-semibold);
-}
-
-.city-play {
-  min-height: var(--primary-height);
-  font-size: var(--text-question);
-}
-
-.city-detail-lock svg {
+.postcard-blank-icon svg {
   display: block;
   width: var(--space-8);
   height: var(--space-8);
 }
 
-.city-condition,
-.game-change-text {
+.city-detail-info {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.city-score {
   margin: 0;
+  text-align: center;
+}
+
+.city-score strong {
+  font-size: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.tiles {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.tile-group {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tile-level {
+  margin: 0;
+  font-size: var(--text-control);
   font-weight: var(--weight-semibold);
 }
 
-.city-condition {
+.tile-row {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: inline-grid;
+  place-items: center;
+  width: var(--primary-height);
+  height: var(--primary-height);
+  padding: 0;
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-md);
+  font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+}
+
+.tile svg {
+  display: block;
+  width: var(--space-6);
+  height: var(--space-6);
+  stroke-width: 3;
+}
+
+.tile[data-tile='correct'] {
+  border-color: var(--color-correct);
+  background: var(--color-correct);
+  color: var(--color-on-correct);
+}
+
+.tile[data-tile='wrong'] {
+  border-color: var(--color-wrong);
+  background: var(--color-on-ink);
+  color: var(--color-wrong);
+}
+
+.tile[data-tile='unplayed'] {
+  border-style: dashed;
+  border-color: var(--color-ink-soft);
+  color: var(--color-ink-soft);
+}
+
+@media (hover: hover) {
+  .tile[data-tile='wrong']:hover {
+    background: var(--color-paper-deep);
+  }
+}
+
+.tile-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  font-size: var(--text-small);
+}
+
+.tile-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.tile-legend svg {
+  display: block;
+  width: var(--space-4);
+  height: var(--space-4);
+  stroke-width: 3;
+}
+
+.tile-legend-unknown {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-4);
+  font-weight: var(--weight-bold);
+}
+
+.tile-hint {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+}
+
+/* A played question: the scene, the question, the right answer and the sentence after the answer. */
+.review-scene,
+.card-figure {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+
+.review-scene .postcard-art,
+.review-scene .scene-caption {
+  width: min(100%, 20rem);
+}
+
+.review-scene .postcard-art.has-caption {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.review-scene .scene-caption {
+  display: block;
+  min-height: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.review-info {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.review-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-correct);
+  font-weight: var(--weight-bold);
+}
+
+.review-status svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
+}
+
+.review-status[data-correct='false'] {
+  color: var(--color-wrong);
+}
+
+.review-question {
+  margin: 0;
+  font-size: var(--text-question);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.review-answer {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-correct);
+  color: var(--color-on-correct);
+}
+
+.review-answer span {
+  font-size: var(--text-small);
+}
+
+.review-sentence {
+  margin: 0;
+}
+
+.review-message {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-6) var(--window-side);
+  font-weight: var(--weight-semibold);
   text-align: center;
+}
+
+.review-message p {
+  margin: 0;
+}
+
+.review-message button {
+  min-width: 10rem;
+}
+
+/* The card detail: the postcard and its sentence, centred, the stamps under them. */
+.card-detail {
+  justify-items: center;
+}
+
+.card-figure {
+  gap: var(--space-3);
+  width: min(100%, 20rem);
+}
+
+.card-figure > .postcard-art,
+.card-figure > .postcard-blank-large {
+  width: 100%;
+}
+
+.card-detail .stamp-lines {
+  width: min(100%, 28rem);
+}
+
+.postcard-sentence {
+  margin: 0;
+  text-align: center;
+}
+
+.postcard-sentence.is-waiting {
+  color: var(--color-ink-soft);
+  font-weight: var(--weight-semibold);
+}
+
+/* Four tiles and the level name do not fit one row on a 320 px phone: the name goes above its tiles. */
+@media (max-width: 22rem) {
+  .tile-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}
+
+/* A window as wide as a sheet puts the card beside the tiles and the scene beside the question. */
+@media (min-width: 40rem) and (min-height: 30.01rem) {
+  .city-detail {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-6);
+  }
+
+  .review {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-6);
+  }
+}
+
+/* Short landscape: the card or scene on the left at the height's measure, everything else beside it. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .city-detail,
+  .review,
+  .card-detail {
+    grid-template-columns: min(12rem, 100dvh - 7rem) minmax(0, 1fr);
+    align-items: start;
+    justify-items: stretch;
+    padding-block: var(--space-3) max(var(--space-3), env(safe-area-inset-bottom));
+  }
+
+  .city-detail-card .postcard-art,
+  .city-detail-card .postcard-blank-large,
+  .review-scene .postcard-art,
+  .review-scene .scene-caption,
+  .card-figure {
+    width: 100%;
+  }
+
+  .postcard-sentence {
+    text-align: start;
+  }
+
+  .card-detail .stamp-lines {
+    width: auto;
+  }
+
+  /* The four tiles of a level stay in one row beside its name. */
+  .tile {
+    width: var(--hit-target);
+    height: var(--hit-target);
+  }
+
+  .tile-group {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .game-change {
+    padding-block: var(--space-3);
+  }
+}
+
+.game-change-text {
+  margin: 0;
+  font-weight: var(--weight-semibold);
 }
 
 .game-change-title {
@@ -379,14 +669,6 @@
   font-size: var(--text-title);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
-}
-
-/* Under the centred card the sentence is centred on the card's width too. */
-.postcard-sentence {
-  justify-self: center;
-  max-width: 20rem;
-  margin: 0;
-  text-align: center;
 }
 
 /* Over the city detail the route change is a smaller sheet, and only the scrim right under it dims the screen. */
@@ -750,17 +1032,20 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   height: var(--space-4);
 }
 
-.stamp[data-piece='postcard'] {
+.stamp[data-piece='postcard'],
+.map-pip[data-piece='postcard'] {
   --stamp-fill: var(--scene-ochre);
   --stamp-on: var(--color-on-ink);
 }
 
-.stamp[data-piece='silver'] {
+.stamp[data-piece='silver'],
+.map-pip[data-piece='silver'] {
   --stamp-fill: var(--color-ink-soft);
   --stamp-on: var(--color-on-ink);
 }
 
-.stamp[data-piece='gold'] {
+.stamp[data-piece='gold'],
+.map-pip[data-piece='gold'] {
   --stamp-fill: var(--color-accent);
   --stamp-on: var(--color-on-accent);
 }
@@ -777,40 +1062,82 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   color: var(--color-ink-soft);
 }
 
-.city-pieces {
+/* Small badges in a city row and on a collection card. */
+.stamp-row {
+  display: inline-flex;
+}
+
+.stamp-row-icons {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.stamp-row .stamp {
+  width: 20px;
+  height: 20px;
+  border-width: 1px;
+}
+
+.stamp-row .stamp svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+.stamp-lines {
+  display: grid;
+  gap: var(--space-2);
   margin: 0;
-  padding-left: var(--space-4);
+  padding: 0;
+  list-style: none;
 }
 
-@media (orientation: landscape) and (max-height: 30rem) {
-  .city-detail,
-  .postcard-detail {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-  }
-
-  .city-detail .postcard-art,
-  .city-detail-blank,
-  .postcard-detail .postcard-art {
-    width: min(14rem, calc(100dvh - var(--hit-target) - 2 * var(--space-4)));
-  }
-
-  .postcard-sentence {
-    justify-self: stretch;
-    max-width: none;
-    text-align: start;
-  }
-
-  .game-change {
-    padding-block: var(--space-3);
-  }
+/*
+ * One look in the city detail and the card detail: the name with the state at the end of its line, the condition under
+ * both at the full width, so the state never breaks off onto a line of its own.
+ */
+.stamp-line {
+  display: grid;
+  grid-template-areas: 'badge name count' 'badge condition condition';
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--space-3);
+  padding-block: var(--space-1);
+  border-bottom: 1px solid var(--color-separator);
+  line-height: var(--leading-tight);
 }
 
-/* Collection: one place per released city. */
+.stamp-line > .stamp {
+  grid-area: badge;
+}
+
+.stamp-line-name {
+  grid-area: name;
+  font-weight: var(--weight-semibold);
+}
+
+.stamp-line-condition {
+  grid-area: condition;
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+}
+
+.stamp-line-count {
+  grid-area: count;
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Collection: one card per released city. */
 .collection {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4) var(--window-side) max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+.collection-head {
+  display: grid;
+  gap: var(--space-1);
 }
 
 .collection-count {
@@ -819,15 +1146,22 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   font-variant-numeric: tabular-nums;
 }
 
-/* The sentence on how to earn a postcard belongs to the count, so it sits closer to it than the grid does. */
-.collection-head {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.collection-empty {
+.collection-rules {
   margin: 0;
   color: var(--color-ink-soft);
+  font-size: var(--text-small);
+}
+
+.collection-rules .stamp {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-width: 1px;
+  vertical-align: -0.2em;
+}
+
+.collection-rules .stamp svg {
+  width: 10px;
+  height: 10px;
 }
 
 .postcard-grid {
@@ -843,16 +1177,22 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   display: grid;
 }
 
-.postcard-card,
-.postcard-slot.is-missing {
+.postcard-card {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto auto auto 1fr;
+  justify-items: center;
   gap: var(--space-1);
-  padding: var(--space-1);
+  padding: var(--space-1) var(--space-1) var(--space-2);
   border: var(--border) solid var(--color-ink);
   border-radius: var(--radius-md);
   background: var(--color-on-ink);
   text-align: center;
+}
+
+.postcard-card[data-earned='false'] {
+  border-style: dashed;
+  border-color: var(--color-ink-soft);
+  background: transparent;
 }
 
 .postcard-card .postcard-art {
@@ -860,14 +1200,8 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   border-radius: var(--radius-sm);
 }
 
-.postcard-slot.is-missing {
-  border-style: dashed;
-  border-color: var(--color-ink-soft);
-  background: transparent;
-  color: var(--color-ink-soft);
-}
-
 .postcard-blank {
+  width: 100%;
   aspect-ratio: 1;
   border-radius: var(--radius-sm);
   background: var(--color-paper-deep);
@@ -878,6 +1212,25 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   overflow-wrap: anywhere;
+}
+
+/* The state in words; it takes a second line on a narrow card instead of a symbol. */
+.card-tag {
+  align-self: end;
+  padding: 2px var(--space-2);
+  border: 1px dashed var(--color-ink-soft);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.postcard-card[data-state='complete'] .card-tag {
+  border-style: solid;
+  border-color: var(--color-ink);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 /*
@@ -898,11 +1251,11 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   }
 }
 
-/* Daily challenge overview and summary. */
+/* Daily challenge overview: the five slots, the state, the score and one pinned action. */
 .daily {
   display: grid;
   gap: var(--space-4);
-  padding: var(--space-4) var(--window-side) max(var(--space-4), env(safe-area-inset-bottom));
+  padding: var(--space-4) var(--window-side) 0;
 }
 
 .daily-head {
@@ -910,7 +1263,6 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   gap: var(--space-1);
 }
 
-/* Centred like the city summary, so both ends of a run read the same. */
 .daily-head,
 .daily-heading,
 .daily-state {
@@ -936,10 +1288,68 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   font-weight: var(--weight-semibold);
 }
 
-/* Landscape: as wide as the city summary's result and centred vertically, never a strip under the bar. */
+.daily-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daily-slots li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-2) var(--space-1);
+  border: var(--border) solid var(--color-ink);
+  border-radius: var(--radius-md);
+  background: var(--color-on-ink);
+  font-size: var(--text-small);
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+
+/* A 320 px phone fits "Expert" in a slot only with three slots in a row: three over two. */
+@media (max-width: 359px) {
+  .daily-slots {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .daily-slots li {
+    grid-column: span 2;
+  }
+
+  .daily-slots li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+
+.slot-number {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-weight: var(--weight-bold);
+}
+
+.slot-level {
+  font-weight: var(--weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.slot-time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Landscape: a centred column like the summary, never a strip under the bar. */
 @media (orientation: landscape) {
   .window-screen.daily-screen > .window-body > * {
-    max-width: calc(28rem + 2 * var(--window-side));
+    max-width: calc(32rem + 2 * var(--window-side));
   }
 
   .daily {
@@ -951,7 +1361,17 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 @media (orientation: landscape) and (max-height: 30rem) {
   .daily {
     gap: var(--space-3);
-    padding-block: var(--space-3);
+    padding-top: var(--space-3);
+  }
+
+  .daily-slots li {
+    grid-template-columns: auto auto;
+    column-gap: var(--space-1);
+    padding-block: var(--space-1);
+  }
+
+  .slot-number {
+    grid-row: span 2;
   }
 }
 

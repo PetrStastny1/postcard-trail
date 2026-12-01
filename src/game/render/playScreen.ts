@@ -1,7 +1,7 @@
 import type { Locale, Stop } from '../../content/types.ts'
 import { t, type MessageKey } from '../../i18n/index.ts'
 import { element, icon, iconButton, icons } from '../../ui/element.ts'
-import { fullMapView, landPaths, type MapPoint } from '../../ui/europeMap.ts'
+import { landPaths, type MapPoint } from '../../ui/europeMap.ts'
 import { markMoreContent } from '../../ui/moreContent.ts'
 import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
@@ -87,26 +87,6 @@ function stakeText({ piece, progress, earnedNow }: PlayStake): string {
 
 function overlaps(a: DOMRect, b: DOMRect): boolean {
   return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
-}
-
-/**
- * The same cut of Europe for every flight, the one around all released cities with a margin in the outline's aspect
- * ratio, so the cut never hints where a flag question's city lies.
- */
-export function flightView(cityPoints: MapPoint[]): { x: number; y: number; width: number; height: number } {
-  const margin = 16
-  const xs = cityPoints.map((point) => point.x)
-  const ys = cityPoints.map((point) => point.y)
-  const aspect = fullMapView.width / fullMapView.height
-  const height = Math.max((Math.max(...xs) - Math.min(...xs) + 2 * margin) / aspect, Math.max(...ys) - Math.min(...ys) + 2 * margin)
-  const width = height * aspect
-  const clamp = (value: number, size: number, limit: number) => Math.min(Math.max(value, 0), limit - size)
-  return {
-    x: clamp((Math.max(...xs) + Math.min(...xs)) / 2 - width / 2, width, fullMapView.width),
-    y: clamp((Math.max(...ys) + Math.min(...ys)) / 2 - height / 2, height, fullMapView.height),
-    width,
-    height,
-  }
 }
 
 type PlayState = 'loading' | 'error' | 'question' | 'result'

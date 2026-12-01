@@ -1076,6 +1076,7 @@ dialog.window.zoom-window[open] {
 
 .flight .map-land {
   fill: var(--color-paper-deep);
+  fill-rule: evenodd;
   stroke: var(--color-ink-soft);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
