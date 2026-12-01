@@ -56,7 +56,7 @@ export type RunAction =
 
 const extraTimeMs = 10_000
 
-/** Skip for a video is offered from the third stop of the run, so the daily run allows it only on its last stop. */
+/** Skip for a video is offered from the third stop of a game, in a level game and in the daily challenge alike. */
 const firstSkippableStopIndex = 2
 
 /** The first question loading, no lifelines, results or streak yet. */
