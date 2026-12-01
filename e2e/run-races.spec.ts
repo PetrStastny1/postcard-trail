@@ -1,12 +1,11 @@
 import { expect, test, type Page, type Route as RoutedRequest } from '@playwright/test'
-import { startCityRun, type RunState } from '../src/game/logic/run.ts'
-import { expectState, paris, playStops, recordedEvents, savedSection, seedStorage, storageKey } from './game.ts'
-import { dailyPlanOn, progressWith } from './screens.ts'
+import type { GameState } from '../src/game/logic/game.ts'
+import { answer, continueGame, expectState, levelGame, playStops, recordedEvents, savedSection, seedGame, seededStops, storageKey } from './game.ts'
 
 // Races between tabs and between loading and the player, found by the review of the whole first version.
 
 const today = '2026-12-05'
-const parisDone = progressWith(1, 0)
+const routes = '**/src/content/routes/*.json*'
 
 /** Holds every request for `pattern` until `release()`; `requested` resolves on the first one. */
 function holdRequests(page: Page, pattern: string) {
@@ -28,81 +27,78 @@ function holdRequests(page: Page, pattern: string) {
   }
 }
 
-const cityRow = (page: Page, name: string) => page.locator('.city-row').filter({ has: page.getByText(name, { exact: true }).and(page.locator('.city-name')) })
+const activeGameOf = (page: Page) => page.evaluate((key) => localStorage.getItem(key), storageKey('active-game'))
 
-async function discardAndStartLondon(page: Page) {
-  await page.getByRole('button', { name: 'City map' }).click()
-  await cityRow(page, 'London').click()
-  await page.getByRole('dialog', { name: 'London' }).getByRole('button', { name: 'Play', exact: true }).click()
-  await page.getByRole('dialog', { name: 'Discard your current route?' }).getByRole('button', { name: 'Discard and start' }).click()
-}
+/** A removed game leaves the section empty, a game never saved leaves no section. */
+const savedActiveGame = async (page: Page) => (await savedSection<{ game: GameState } | null>(page, 'active-game')) ?? null
 
-const activeRunOf = (page: Page) => page.evaluate((key) => localStorage.getItem(key), storageKey('active-run'))
-
-/** A removed run leaves the section empty, a run never saved leaves no section. */
-const savedRun = async (page: Page) => (await savedSection<{ run: RunState } | null>(page, 'active-run')) ?? null
-
-test('Discard and start keeps a run another tab started after the player confirmed the discard', async ({ context }) => {
+test('Discard and start keeps a game another tab started after the player confirmed the discard', async ({ context }) => {
   const tabA = await context.newPage()
-  const confirmedRun = startCityRun({ route: paris, runId: 'confirmed-run', untimed: false, random: () => 0.5 })
-  await seedStorage(tabA, { progress: parisDone, 'active-run': { ownerTabId: 'closed-tab', run: confirmedRun } })
+  await seedGame(tabA, levelGame('hard', { gameId: 'confirmed-game' }), { 'unlocked-levels': ['easy', 'hard'] })
   await tabA.goto('/')
   const tabB = await context.newPage()
   await tabB.goto('/')
-  const london = holdRequests(tabB, '**/src/content/routes/london.json*')
-  await discardAndStartLondon(tabB)
-  await london.requested
+  // The confirmation names the saved game; this one is a Hard game.
+  await tabB.getByRole('button', { name: 'Levels' }).click()
+  const easy = tabB.locator('.level-card').filter({ has: tabB.getByRole('heading', { name: 'Easy' }) })
+  const held = holdRequests(tabB, routes)
+  await easy.getByRole('button').click()
+  await tabB.getByRole('dialog', { name: 'Discard your Hard game in progress?' }).getByRole('button', { name: 'Discard and start' }).click()
+  await held.requested
 
-  // Tab A discards the same run and starts its own while tab B waits for its route.
-  await discardAndStartLondon(tabA)
+  // Tab A discards the same game and starts its own while tab B waits for its routes.
+  await tabA.getByRole('button', { name: 'Levels' }).click()
+  await tabA.locator('.level-card').filter({ has: tabA.getByRole('heading', { name: 'Easy' }) }).getByRole('button').click()
+  await tabA.getByRole('dialog', { name: 'Discard your Hard game in progress?' }).getByRole('button', { name: 'Discard and start' }).click()
   await expectState(tabA, 'question')
-  const runOfTabA = await activeRunOf(tabA)
-  expect(runOfTabA).not.toContain('confirmed-run')
-  await london.release()
+  const gameOfTabA = await activeGameOf(tabA)
+  expect(gameOfTabA).not.toContain('confirmed-game')
+  await held.release()
 
   await expect(tabB.locator('#app')).not.toHaveAttribute('data-route-loading')
   await expect(tabB.locator('.play')).toHaveCount(0)
-  await expect(tabB.getByRole('button', { name: 'Continue', exact: true })).toBeFocused()
-  expect(await activeRunOf(tabB)).toBe(runOfTabA)
-  expect((await recordedEvents(tabB)).filter((event) => event.name === 'route_left' || event.name === 'route_started')).toEqual([])
-  await expect(tabA.getByRole('dialog', { name: 'Route paused' })).toHaveCount(0)
+  await expect(tabB.locator('.title-play')).toBeFocused()
+  expect(await activeGameOf(tabB)).toBe(gameOfTabA)
+  expect((await recordedEvents(tabB)).filter((event) => event.name === 'game_left' || event.name === 'game_started')).toEqual([])
+  await expect(tabA.getByRole('dialog', { name: 'Game paused' })).toHaveCount(0)
 })
 
-test('a daily challenge finished in another tab while the route loads is not started again', async ({ context }) => {
-  const { plan, stops } = dailyPlanOn(today)
+test('a daily challenge finished in another tab while the routes load is not started again', async ({ context }) => {
   const tabA = await context.newPage()
   await tabA.clock.install({ time: new Date(`${today}T08:00:00Z`) })
-  await seedStorage(tabA, { progress: parisDone })
   await tabA.goto('/')
   const tabB = await context.newPage()
   await tabB.clock.install({ time: new Date(`${today}T08:00:00Z`) })
   await tabB.goto('/')
-  const dailyRoute = holdRequests(tabB, `**/src/content/routes/${plan.cityId}.json*`)
+  const dailyRoute = holdRequests(tabB, routes)
   await tabB.getByRole('button', { name: 'Daily challenge' }).click()
   await tabB.getByRole('button', { name: 'Start' }).click()
   await dailyRoute.requested
 
   await tabA.getByRole('button', { name: 'Daily challenge' }).click()
   await tabA.getByRole('button', { name: 'Start' }).click()
-  await playStops(tabA, stops, 'correct')
+  for (let index = 0; index < 5; index++) {
+    await answer(tabA, 'correct')
+    await tabA.locator('.next').click()
+  }
   await expect(tabA.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
-  const dailyResults = await savedSection(tabA, 'daily-results')
+  const dailyResults = await savedSection(tabA, 'daily-scores')
   await dailyRoute.release()
 
   await expect(tabB.locator('#app')).not.toHaveAttribute('data-route-loading')
   await expect(tabB.locator('.play')).toHaveCount(0)
   await expect(tabB.locator('.daily-state')).toHaveText('Done for today. A new challenge comes tomorrow.')
   await expect(tabB.locator('.daily').getByRole('button')).toHaveCount(0)
-  expect(await savedRun(tabB)).toBeNull()
-  expect(await savedSection(tabB, 'daily-results')).toEqual(dailyResults)
+  expect(await savedActiveGame(tabB)).toBeNull()
+  expect(await savedSection(tabB, 'daily-scores')).toEqual(dailyResults)
   expect(await recordedEvents(tabB)).toEqual([])
 })
 
 test.describe('settings opened while the route loads', () => {
   async function openSettingsWhileLoading(page: Page) {
-    const parisRoute = holdRequests(page, '**/src/content/routes/paris.json*')
+    const parisRoute = holdRequests(page, routes)
     await page.goto('/')
-    await page.getByRole('button', { name: 'Play', exact: true }).click()
+    await page.locator('.title-play').click()
     await parisRoute.requested
     await page.getByRole('button', { name: 'Settings' }).click()
     const settings = page.getByRole('dialog', { name: 'Settings' })
@@ -111,7 +107,7 @@ test.describe('settings opened while the route loads', () => {
     // The route has arrived; the run must still not begin under the open window.
     await page.waitForTimeout(1_000)
     await expect(page.locator('.play')).toHaveCount(0)
-    expect(await savedRun(page)).toBeNull()
+    expect(await savedActiveGame(page)).toBeNull()
     return settings
   }
 
@@ -120,32 +116,33 @@ test.describe('settings opened while the route loads', () => {
     await settings.getByRole('button', { name: 'Close' }).click()
     await expectState(page, 'question')
     await expect(page.locator('#app')).not.toHaveAttribute('data-route-loading')
-    const run = (await savedSection<{ run: RunState }>(page, 'active-run')).run
-    expect(run.remainingMs).toBe(run.stops[0].timeLimitMs)
-    expect(await recordedEvents(page)).toEqual([{ name: 'route_started', cityId: 'paris', mode: 'city', resumed: false }])
+    const game = (await savedSection<{ game: GameState }>(page, 'active-game')).game
+    expect(game.remainingMs).toBe(game.stops[0].timeLimitMs)
+    expect(await recordedEvents(page)).toEqual([{ name: 'game_started', mode: 'easy', resumed: false }])
   })
 
   test('Home in settings cancels the start', async ({ page }) => {
     const settings = await openSettingsWhileLoading(page)
     await settings.getByRole('button', { name: 'Home' }).click()
     await expect(page.locator('#app')).not.toHaveAttribute('data-route-loading')
-    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
+    await expect(page.locator('.title-play')).toBeVisible()
     await expect(page.locator('.play')).toHaveCount(0)
-    expect(await savedRun(page)).toBeNull()
+    expect(await savedActiveGame(page)).toBeNull()
     expect(await recordedEvents(page)).toEqual([])
   })
 })
 
 async function failRouteUnderSettings(page: Page) {
-  let failRoute = () => undefined as void
+  const held: RoutedRequest[] = []
+  const failRoute = () => held.forEach((request) => void request.abort())
   const routeRequested = new Promise<void>((requested) => {
-    void page.route('**/src/content/routes/paris.json*', (request) => {
+    void page.route(routes, (request) => {
       requested()
-      failRoute = () => void request.abort()
+      held.push(request)
     })
   })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await page.locator('.title-play').click()
   await routeRequested
   await page.getByRole('button', { name: 'Settings' }).click()
   const settings = page.getByRole('dialog', { name: 'Settings' })
@@ -165,66 +162,68 @@ test('a route that fails to load under open settings shows its error once settin
   await expect(page.locator('#app')).not.toHaveAttribute('data-route-loading')
   await expect(page.locator('dialog[open]')).toHaveCount(0)
   await expect(page.locator('[data-focus-id="route-retry"]')).toBeFocused()
-  expect(await savedRun(page)).toBeNull()
+  expect(await savedActiveGame(page)).toBeNull()
 })
 
 test('Home in settings opened while the route fails to load shows the title, not the error', async ({ page }) => {
   const settings = await failRouteUnderSettings(page)
   await settings.getByRole('button', { name: 'Home' }).click()
   await expect(page.locator('#app')).not.toHaveAttribute('data-route-loading')
-  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
+  await expect(page.locator('.title-play')).toBeVisible()
   await expect(page.locator('.route-error-screen')).toHaveCount(0)
 })
 
-const mismatches: { name: string; change(run: RunState): RunState }[] = [
-  { name: 'a stop ID', change: (run) => ({ ...run, stops: run.stops.map((stop, index) => (index === 4 ? { ...stop, stopId: 'PAR99' } : stop)) }) },
+const mismatches: { name: string; change(game: GameState): GameState }[] = [
+  { name: 'a stop ID', change: (game) => ({ ...game, stops: game.stops.map((stop, index) => (index === 4 ? { ...stop, stopId: 'PAR99' } : stop)) }) },
   {
     name: 'a choice ID',
-    change: (run) => ({ ...run, stops: run.stops.map((stop, index) => (index === 0 ? { ...stop, choiceIds: stop.choiceIds.map((id) => (id === stop.correctChoiceId ? id : `${id}-old`)) } : stop)) }),
+    change: (game) => ({
+      ...game,
+      stops: game.stops.map((stop, index) => (index === 0 ? { ...stop, choiceIds: stop.choiceIds.map((id) => (id === stop.correctChoiceId ? id : `${id}-old`)) } : stop)),
+    }),
   },
-  { name: 'a city ID', change: (run) => ({ ...run, cityId: 'atlantis' }) },
+  { name: 'a city ID', change: (game) => ({ ...game, stops: game.stops.map((stop, index) => (index === 2 ? { ...stop, cityId: 'atlantis' } : stop)) }) },
 ]
 
 for (const mismatch of mismatches) {
-  test(`a saved run with ${mismatch.name} the route does not have is removed on Continue and the player is told once`, async ({ page }) => {
-    const run = mismatch.change(startCityRun({ route: paris, runId: 'old-run', untimed: false, random: () => 0.5 }))
-    const dailyResults = { '2026-12-01': { cityId: 'paris', correct: 2 } }
-    await seedStorage(page, { progress: parisDone, 'daily-results': dailyResults, 'active-run': { ownerTabId: 'closed-tab', run } })
+  test(`a saved game with ${mismatch.name} the routes do not have is removed on Continue and the player is told once`, async ({ page }) => {
+    const dailyScores = { '2026-12-01': { correct: 2, questionCount: 3 } }
+    await seedGame(page, mismatch.change(levelGame('easy', { gameId: 'old-game' })), { 'daily-scores': dailyScores })
     await page.goto('/')
-    await page.getByRole('button', { name: 'Continue', exact: true }).click()
+    await page.locator('.title-play').click()
 
     await expect(page.locator('#app')).not.toHaveAttribute('data-route-loading')
     await expect(page.locator('.play')).toHaveCount(0)
-    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeFocused()
-    await expect(page.getByRole('button', { name: 'Continue', exact: true })).toHaveCount(0)
-    const notice = page.getByRole('status').filter({ hasText: 'Your saved route no longer matches this version of the game' })
+    await expect(page.locator('.title-play')).toBeFocused()
+    await expect(page.locator('.title-play')).toHaveText('Play · Easy')
+    const notice = page.getByRole('status').filter({ hasText: 'Your saved game no longer matches this version of the game' })
     await expect(notice).toBeVisible()
-    expect(await savedRun(page)).toBeNull()
-    expect(await savedSection(page, 'progress')).toEqual(parisDone)
-    expect(await savedSection(page, 'daily-results')).toEqual(dailyResults)
+    expect(await savedActiveGame(page)).toBeNull()
+    expect(await savedSection(page, 'daily-scores')).toEqual(dailyScores)
     expect(await recordedEvents(page)).toEqual([])
 
     await notice.getByRole('button', { name: 'Close the notice' }).click()
     await expect(notice).toHaveCount(0)
     await page.reload()
-    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
+    await expect(page.locator('.title-play')).toBeVisible()
     await expect(page.getByRole('status')).toHaveCount(0)
   })
 }
 
-test('a saved run that matches its route still continues', async ({ page }) => {
-  await seedStorage(page, { 'active-run': { ownerTabId: 'closed-tab', run: startCityRun({ route: paris, runId: 'good-run', untimed: false, random: () => 0.5 }) } })
+test('a saved game that matches its routes still continues', async ({ page }) => {
+  await seedGame(page, levelGame())
   await page.goto('/')
-  await page.getByRole('button', { name: 'Continue', exact: true }).click()
+  await page.locator('.title-play').click()
   await expect(page.getByRole('dialog', { name: 'Paused' })).toBeVisible()
   await expect(page.getByRole('status')).toHaveCount(0)
 })
 
 test('a pause opened while the third scene loads offers the skip once the scene shows', async ({ page }) => {
-  const thirdScene = holdRequests(page, `**/scenes/${paris.stops[2].id}.webp`)
+  const thirdScene = holdRequests(page, `**/scenes/${seededStops[2].id}.webp`)
+  await seedGame(page, levelGame())
   await page.goto('/')
-  await page.getByRole('button', { name: 'Play', exact: true }).click()
-  await playStops(page, paris.stops.slice(0, 2), 'correct')
+  await continueGame(page)
+  await playStops(page, seededStops.slice(0, 2), 'correct')
   await expectState(page, 'loading')
   await page.keyboard.press('Escape')
   const pause = page.getByRole('dialog', { name: 'Paused' })
