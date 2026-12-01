@@ -48,6 +48,7 @@ export function collectionScreen({ catalog, cards, totals, locale, onOpenCard, o
         ? element('img', { class: 'postcard-art', src: postcardSrc(city), alt: '', loading: 'lazy' })
         : element('span', { class: 'postcard-blank', 'aria-hidden': 'true' }),
       element('span', { class: 'postcard-name' }, city.name[locale]),
+      element('span', { class: 'visually-hidden' }, ','),
       stampRow(card),
       element('span', { class: tagged ? 'card-tag' : 'visually-hidden' }, element('span', { class: 'visually-hidden' }, ', '), t(`collection.state.${state}`)),
     )
