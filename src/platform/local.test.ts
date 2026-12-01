@@ -103,7 +103,7 @@ test('the store lets a failing write through', () => {
 
 test('development builds record every tracked event in order and hand out a copy', () => {
   const adapter = developmentAdapter('')
-  const started: AnalyticsEvent = { name: 'route_started', cityId: 'prague', mode: 'city', resumed: false }
+  const started: AnalyticsEvent = { name: 'game_started', mode: 'easy', resumed: false }
   const unlocked: AnalyticsEvent = { name: 'postcard_unlocked', cityId: 'prague' }
 
   adapter.track(started)

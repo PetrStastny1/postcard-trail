@@ -2,9 +2,6 @@
 
 export type PlatformName = 'local' | 'poki' | 'crazygames'
 
-/** Retiring: the route format still used by today's app. The contract step after WP4 removes it with the `route_*` events. */
-export type RunMode = 'city' | 'daily'
-
 /** A level game or the daily challenge of the mixed format. */
 export type GameMode = 'easy' | 'hard' | 'expert' | 'daily'
 
@@ -30,36 +27,17 @@ export interface RewardedAdRequest {
   onResult(result: RewardedAdResult): void
 }
 
-/**
- * Aggregated events without player identifiers (brief §13).
- * `route_*` events are retiring together with `RunMode`: the contract step after WP4 removes them and narrows `mode`
- * of `question_resolved` and `lifeline_used` to `GameMode`.
- */
+/** Aggregated events without player identifiers (brief §13). */
 export type AnalyticsEvent =
-  | { name: 'route_started'; cityId: string; mode: RunMode; resumed: boolean }
   | {
       name: 'question_resolved'
       cityId: string
-      /**
-       * Question number within the run, 1-based: 1–10 for a level game and 1–5 for the daily challenge
-       * (retiring route format: 1–10 for a city route and 1–3 for its daily challenge).
-       */
+      /** Question number within the run, 1-based: 1–10 for a level game and 1–5 for the daily challenge. */
       index: number
-      /** `RunMode` only while the route format is still played. */
-      mode: RunMode | GameMode
+      mode: GameMode
       outcome: 'correct' | 'wrong' | 'timeout' | 'skipped'
     }
-  | { name: 'route_completed'; cityId: string; mode: RunMode; correct: number; stars: number }
-  | {
-      name: 'route_left'
-      cityId: string
-      mode: RunMode
-      /** Stop number within the run, 1-based like `question_resolved.index`. */
-      index: number
-      reason: 'abandoned' | 'paused'
-    }
-  /** `RunMode` only while the route format is still played. */
-  | { name: 'lifeline_used'; lifeline: LifelineKind; mode: RunMode | GameMode }
+  | { name: 'lifeline_used'; lifeline: LifelineKind; mode: GameMode }
   | { name: 'rewarded_ad_outcome'; outcome: RewardedAdOutcome }
   | { name: 'daily_completed'; utcDate: string; correct: number }
   | { name: 'postcard_unlocked'; cityId: string }

@@ -1,4 +1,3 @@
-import type { RunMode } from '../../platform/types.ts'
 import type { DailyResults, Progress } from '../logic/migration.ts'
 import { starsFor, type Stars } from '../logic/playerProgress.ts'
 import type { DailyRunInfo, PlayState, PlayStop } from '../logic/run.ts'
@@ -26,7 +25,7 @@ export interface RouteRunStop extends PlayStop {
 /** A route-era run of one city (ten stops) or its daily challenge (three stops). */
 export interface RouteRun extends PlayState {
   runId: string
-  mode: RunMode
+  mode: 'city' | 'daily'
   cityId: string
   daily: DailyRunInfo | null
   stops: RouteRunStop[]
