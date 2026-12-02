@@ -153,7 +153,9 @@ test('K5: a game started before midnight or before a new catalog keeps its date 
   const game = startOn(catalog, '2026-12-09')
   const finished = play(JSON.parse(JSON.stringify(game)) as DailyGameState, 4)
   assert.deepEqual(finished.stops, game.stops)
-  assert.deepEqual(recordDailyGame(emptyDailyScores, finished)['2026-12-09'].questions?.map((question) => question.questionId), game.stops.map((question) => question.stopId))
+  const questions = slotResultsOn(catalog, '2026-12-09', ['correct', 'correct', 'correct', 'correct', 'wrong'])
+  assert.deepEqual(recordDailyGame(emptyDailyScores, finished), { '2026-12-09': { correct: 4, questionCount: 5, questions } })
+  assert.deepEqual(questions.map((question) => question.questionId), game.stops.map((question) => question.stopId))
 })
 
 test('the daily game has 5 questions with 25, 25, 20, 20, 18 s and skip for a video from the third question', () => {
