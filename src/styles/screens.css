@@ -24,7 +24,6 @@
 
 .window-actions .primary {
   min-height: var(--primary-height);
-  font-size: var(--text-question);
 }
 
 /* Section headings in the serif, never in its hairline weight. */
@@ -100,9 +99,9 @@
   fill: url('#map-land-paint');
   fill-rule: evenodd;
   stroke: var(--map-coast);
-  stroke-width: 1;
+  stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 var(--space-1) var(--map-shore));
+  filter: drop-shadow(0 0 var(--space-1) var(--map-shore)) drop-shadow(0 0 var(--space-3) var(--map-shore));
 }
 
 .map-land-top {
@@ -262,6 +261,7 @@
 
 .map-key {
   display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: var(--space-2);
   margin: 0 0 var(--space-2);
   padding: 0;
@@ -271,11 +271,12 @@
   line-height: var(--leading-tight);
 }
 
+/* Each mark takes the width of the widest one in the key (the group's label), so none reaches into its text. */
 .map-key li {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: var(--space-2);
 }
 
 .map-key-mark {
@@ -662,7 +663,7 @@
 /* A window as wide as a sheet puts the card beside the tiles and the scene beside the question. */
 @media (min-width: 40rem) and (min-height: 30.01rem) {
   .city-detail {
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: var(--city-card-width) minmax(0, 1fr);
     align-items: start;
     column-gap: var(--space-6);
   }
@@ -1093,7 +1094,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   }
 }
 
-/* The postcard and the two stamps: ochre bronze, slate silver and amber gold, dashed until earned. */
+/* The postcard and the two stamps: ochre, steel silver and deep gold when earned, dashed and empty until then. */
 .stamp {
   display: inline-grid;
   flex: none;
@@ -1116,18 +1117,17 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   --stamp-on: var(--color-on-ink);
 }
 
-/* Silver is a cool light steel with a steel edge, gold a warm gold with a gilded edge: never mistaken for each other. */
+/* Silver is a cool blue-grey steel, gold a warm deep gold with a gilded edge: never mistaken for each other. */
 .stamp[data-piece='silver'],
 .map-pip[data-piece='silver'] {
-  --stamp-fill: var(--color-silver-light);
-  --stamp-on: var(--color-ink);
-  --stamp-edge: var(--color-silver);
+  --stamp-fill: var(--color-silver);
+  --stamp-on: var(--color-on-ink);
 }
 
 .stamp[data-piece='gold'],
 .map-pip[data-piece='gold'] {
-  --stamp-fill: var(--color-gold);
-  --stamp-on: var(--color-on-accent);
+  --stamp-fill: var(--color-gold-deep);
+  --stamp-on: var(--color-ink);
   --stamp-edge: var(--color-gold-text);
 }
 

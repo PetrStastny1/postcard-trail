@@ -36,7 +36,7 @@ for (const device of [
       await expect(page.locator('.map-empty')).toHaveText('Play your first game and the cities will start to fill up.')
       await expect(page.locator('.map-key li')).toHaveText([
         '3Questions of the city you’ve answered right, out of 10',
-        '10A complete card: the postcard and both stamps',
+        '6A complete card: the postcard and both stamps',
         'Postcard, silver and gold stamp. A filled dot is collected.',
         '4 citiesClose cities together. Select to zoom in.',
       ])

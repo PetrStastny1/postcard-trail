@@ -93,24 +93,28 @@ test.describe('title screen', () => {
     await expect(page.locator('.title-progress')).toContainText('7 stars in total')
   })
 
-  test('four daytime illustrations, a sunny harbour first, cross-fade in a 24 s loop without naming a place', async ({ page }) => {
+  test('four daytime illustrations, a sunny harbour first, cross-fade in a loop of 6 s shots without naming a place', async ({ page }) => {
+    await page.clock.install()
     await openTitle(page)
     const shots = page.locator('.title-scene .title-shot')
-    await expect(shots).toHaveCount(4)
-    expect(await shots.evaluateAll((images) => images.map((image) => new URL((image as HTMLImageElement).src).pathname))).toEqual(
-      ['CPH06', 'LIS08', 'LON10', 'ROM01'].map((stopId) => `/title/${stopId}.webp`),
-    )
+    const sources = () => shots.evaluateAll((images) => images.map((image) => new URL((image as HTMLImageElement).src).pathname))
+    expect(await sources()).toEqual(['/title/CPH06.webp'])
     // Finished illustrations only: no drawing of the title's own.
     await expect(page.locator('.title-scene svg')).toHaveCount(0)
-    for (const shot of await shots.all()) {
-      await expect(shot).toHaveCSS('animation-name', 'title-shot')
-      await expect(shot).toHaveCSS('animation-duration', '24s')
-      await expect(shot).toHaveCSS('animation-iteration-count', 'infinite')
-      await expect(shot).toHaveAttribute('alt', '')
+    await expect(shots.first()).toHaveClass(/is-shown/)
+    await expect(shots.first()).toHaveCSS('animation-name', 'title-camera')
+    await expect(shots.first()).toHaveCSS('animation-duration', '7.2s')
+    await expect(shots.first()).toHaveCSS('transition-duration', '1.2s')
+    // Each later illustration joins while the one before holds and takes over at the end of the hold, then the loop
+    // returns to the harbour.
+    for (const [index, stopId] of ['LIS08', 'LON10', 'ROM01', 'CPH06'].entries()) {
+      await page.clock.runFor(3_000)
+      if (index < 3) await expect.poll(sources).toEqual(['CPH06', 'LIS08', 'LON10', 'ROM01'].slice(0, index + 2).map((id) => `/title/${id}.webp`))
+      await page.clock.runFor(3_000)
+      await expect(page.locator('.title-shot.is-shown')).toHaveAttribute('src', new RegExp(`/title/${stopId}\\.webp$`))
+      await expect(page.locator('.title-shot.is-shown')).toHaveCount(1)
     }
-    // The first shot is in view from the start, the others wait for their turn in the loop.
-    await expect(shots.first()).toHaveCSS('animation-delay', '-1.2s')
-    await expect(shots.nth(1)).toHaveCSS('animation-delay', '4.8s')
+    for (const shot of await shots.all()) await expect(shot).toHaveAttribute('alt', '')
     await expect(page.getByRole('img', { name: /harbour with sailing ships/ })).toBeVisible()
     const named = await page.evaluate(() =>
       [document.body.innerText, ...[...document.querySelectorAll('[alt], [aria-label], title')].map((node) => node.getAttribute('alt') ?? node.getAttribute('aria-label') ?? node.textContent)].join(' '),
@@ -165,6 +169,22 @@ test.describe('title screen', () => {
   })
 })
 
+test('an illustration that has not loaded yet is not shown: the one on screen holds until it is ready', async ({ page }) => {
+  await page.clock.install()
+  let release = () => undefined as void
+  await page.route('**/title/LIS08.webp', (route) => {
+    release = () => void route.continue()
+  })
+  await openTitle(page)
+  await page.clock.runFor(12_000)
+  await expect(page.locator('.title-shot')).toHaveCount(1)
+  await expect(page.locator('.title-shot.is-shown')).toHaveAttribute('src', /CPH06\.webp$/)
+  release()
+  await expect(page.locator('.title-shot')).toHaveCount(2)
+  await page.clock.runFor(6_000)
+  await expect(page.locator('.title-shot.is-shown')).toHaveAttribute('src', /LIS08\.webp$/)
+})
+
 /** The title as one still picture: only the harbour, without animation. */
 async function expectStillTitle(page: Page) {
   const shots = page.locator('.title-scene .title-shot')
@@ -172,6 +192,7 @@ async function expectStillTitle(page: Page) {
   await expect(shots).toHaveAttribute('src', /\/title\/CPH06\.webp$/)
   await expect(shots).toHaveCSS('animation-name', 'none')
   await expect(shots).toHaveCSS('opacity', '1')
+  await expect(page.getByRole('img', { name: /^A sunny morning in a harbour/ })).toBeVisible()
 }
 
 test.describe('reduced motion from the system', () => {
@@ -185,7 +206,7 @@ test.describe('reduced motion from the system', () => {
 
 test('the "Reduce motion" setting makes the title one still picture and survives a reload', async ({ page }) => {
   await openTitle(page)
-  await expect(page.locator('.title-shot').first()).toHaveCSS('animation-name', 'title-shot')
+  await expect(page.locator('.title-shot').first()).toHaveCSS('animation-name', 'title-camera')
   await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('switch', { name: 'Reduce motion' }).click()
   await page.getByRole('button', { name: 'Close' }).click()

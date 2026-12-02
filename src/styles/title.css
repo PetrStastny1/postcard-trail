@@ -12,8 +12,7 @@
   --title-menu-gap: var(--space-2);
   /* The gap between Play, the menu, the condition and the progress, in portrait and in the landscape panel alike. */
   --title-gap: var(--space-3);
-  /* How far the plate's veil reaches over the picture before the plate is solid. */
-  --title-veil-height: 4.5rem;
+  --title-veil-height: var(--title-veil-tall);
 
   position: relative;
   isolation: isolate;
@@ -32,7 +31,10 @@
   background: var(--color-sky);
 }
 
-/* Each shot fades in under a camera that draws slowly back, holds and fades into the next; the first one starts shown. */
+/*
+ * The shot on screen (is-shown) fades in over the one before; the camera (is-filmed) draws slowly back over its hold and
+ * the fade out of it, so a leaving shot keeps moving until it is gone. titleScene.ts moves the loop on.
+ */
 .title-shot {
   position: absolute;
   inset: 0;
@@ -41,36 +43,23 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  animation: title-shot calc(var(--duration-title-shot) * var(--title-shots)) linear infinite both;
-  animation-delay: calc(var(--shot) * var(--duration-title-shot) - var(--duration-title-shot) / 5);
+  transition: opacity var(--duration-title-fade) linear;
 }
 
-.title-shot:first-child {
+.title-shot.is-shown {
   opacity: 1;
 }
 
-/* Four shots: each holds a quarter of the loop and its fade overlaps the next shot's (a fifth of a shot). */
-@keyframes title-shot {
-  0% {
-    opacity: 0;
+.title-shot.is-filmed {
+  animation: title-camera calc(var(--duration-title-shot) + var(--duration-title-fade)) linear both;
+}
+
+@keyframes title-camera {
+  from {
     transform: scale(1.12) translate(1.5%, 1%);
   }
 
-  5% {
-    opacity: 1;
-  }
-
-  25% {
-    opacity: 1;
-  }
-
-  30% {
-    opacity: 0;
-    transform: scale(1.02) translate(-1.5%, -0.5%);
-  }
-
-  100% {
-    opacity: 0;
+  to {
     transform: scale(1.02) translate(-1.5%, -0.5%);
   }
 }
@@ -78,12 +67,14 @@
 /* Less motion: the first illustration stands still. */
 @media (prefers-reduced-motion: reduce) {
   .title-shot {
-    animation: none;
+    transition: none;
+    animation: none !important;
   }
 }
 
 :root[data-reduced-motion='true'] .title-shot {
-  animation: none;
+  transition: none;
+  animation: none !important;
 }
 
 /*
@@ -152,7 +143,7 @@
 @media (orientation: portrait) and (max-height: 37.5rem) {
   .title {
     --title-gap: var(--space-2);
-    --title-veil-height: 3rem;
+    --title-veil-height: var(--title-veil-short);
   }
 
   .title .logo {
@@ -224,7 +215,7 @@
   .title {
     --title-gap: var(--space-1);
     --title-menu-gap: var(--space-1);
-    --title-veil-height: 2.5rem;
+    --title-veil-height: var(--title-veil-narrow);
   }
 
   .title-plate {

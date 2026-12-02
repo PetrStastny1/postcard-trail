@@ -28,10 +28,11 @@ Rozvržení klíčové obrazovky (otázka a její výsledek) schválil arbitr 26
 | `--color-gold-line` | `#B98A3E` | dekorativní zlatá linka: lišty, rámy, oddělení řádku akcí; nikdy jediná hrana ovládání | 2,8:1 (jen ozdoba) |
 | `--color-correct` | `#1D6B45` | správně, s bílou | bílá 6,5:1, na podkladu 5,8:1 |
 | `--color-wrong` | `#A83A32` | chybně, s bílou | bílá 6,3:1, na podkladu 5,7:1 |
-| `--color-postcard` / `--color-silver-light` + `--color-silver` / `--color-gold` + `--color-gold-text` | `#9A5A2C` / `#DFE4EA` + `#6B7788` / `#E9B04F` + `#7A5719` | pohlednice okrová, stříbrné razítko chladná ocel s ocelovou hranou, zlaté razítko teplé zlato se zlacenou hranou | hrany 4,1:1 a víc |
+| `--color-postcard` / `--color-silver` / `--color-gold-deep` | `#9A5A2C` / `#6B7788` / `#B07A1C` | výplň získané pohlednice (okrová), stříbrného razítka (chladná modrošedá ocel) a zlatého razítka (sytě teplé zlato se zlacenou hranou `#7A5719`); nezískaný kus je prázdný a čárkovaný | výplň proti ploše `#FFFDF8` 5,3:1 / 4,5:1 / 3,7:1, i na 8px tečkách mapy |
+| `--color-gold` | `#E9B04F` | kosočtverec hotové karty na mapě (s tmavým obrysem a číslem) | číslo 6,8:1 |
 
 **Písmo.**
-- Logo, titulky lišt, nadpisy oken a oddílů, názvy úrovní a karet, skóre a čísla voleb: Bodoni Moda (patkové ve stylu Didot/Bodoni), řez 500–600, nikdy vlasový 400. Logo a titulky lišt verzálkami s prostrkáním (0,14 em a 0,08 em, na 320 px 0,04 em). Písmo je vložené s hrou: `public/fonts/bodoni-moda.woff2`, 45 104 B, proměnná váha 400–700 a optická velikost, podmnožina latinka + latinka rozšířená A (všechny české znaky); zdroj [google/fonts ofl/bodonimoda](https://github.com/google/fonts/tree/main/ofl/bodonimoda), verze 2.005, licence SIL OFL 1.1 v `public/fonts/OFL.txt`. Žádné Google Fonts ani CDN za běhu. Řádkové metriky písma jsou v `@font-face` zkrácené na jeho skutečné glyfy (`ascent-override` 103 %, `descent-override` 27 %).
+- Logo, titulky lišt, nadpisy oken a oddílů, názvy úrovní a karet, skóre a čísla voleb: Bodoni Moda (patkové ve stylu Didot/Bodoni), řez 500–600, nikdy vlasový 400. Logo a titulky lišt verzálkami s prostrkáním (0,14 em a 0,08 em, do 400 px šířky 0,04 em). Písmo je vložené s hrou: `public/fonts/bodoni-moda.woff2`, 45 104 B, proměnná váha 400–700 a optická velikost, podmnožina latinka + latinka rozšířená A (všechny české znaky); zdroj [google/fonts ofl/bodonimoda](https://github.com/google/fonts/tree/main/ofl/bodonimoda), verze 2.005, licence SIL OFL 1.1 v `public/fonts/OFL.txt`. Žádné Google Fonts ani CDN za běhu. Řádkové metriky písma jsou v `@font-face` zkrácené na jeho skutečné glyfy (`ascent-override` 103 %, `descent-override` 27 %).
 - Všechno ostatní (otázka, volby, tlačítka, text): `system-ui`.
 - Tlačítka nejsou verzálkami, aby se dlouhé popisky („Pokračovat · Expertní 10/10“) nikdy nelámaly; verzálky mají jen krátké „Úvod“ v liště a štítky úrovně a série, které se nezalamují (`e2e/harbour-style.spec.ts`).
 
@@ -42,16 +43,18 @@ Rozvržení klíčové obrazovky (otázka a její výsledek) schválil arbitr 26
 | Otázka | 18–24 px, polotučně | 26–32 px |
 | Volby, ovládání, věta o místě | 16 px | 19 px |
 | Štítky, sázka, popisek scény | 14 px | 16 px |
-| Titulek lišty | 17 px (15 px pod 360 px) | 20 px |
+| Titulek lišty | 17 px (do 400 px šířky 15 px s menším prostrkáním; na 320 px smí dlouhý titulek na druhý řádek) | 20 px |
+| Text oznámení nad obrazovkou | 14 px | 19 px |
+| Okno nad obrazovkou | šířka do 640 px | šířka do 768 px, sloupec karty v detailu města 272 px |
 | Nadpisy obrazovek, logo | 24–40 px, logo 36–56 px | stejně |
 | Výška voleb | 44 px | 64 px |
 | Tlačítka, žolíky, přepínače | 44 px | 56 px |
-| Hlavní tlačítko | 56 px | 64 px |
+| Hlavní tlačítko | 56 px | 64 px, popisek stejně velký jako u ostatních tlačítek (hierarchii nese barva a výška) |
 | Číslo volby, ikony | 26 px, 24 px | 32 px, 28 px |
 
 **Galerijní rám.** Každá ilustrace (hra, výsledek, zvětšení, detail otázky, detail města a karty, karty sbírky, souhrn) má zlatou linku 1 px, světlý paspart `#FFFAF0` (6 px, na kartách sbírky 4 px, v souhrnu 3 px) s jemnou vnitřní zlatou linkou a měkký stín. Rohy rámu scény 12 px.
 
-**Úvod.** Celou obrazovku zaplňují čtyři hotové denní ilustrace (CPH06 slunný přístav jako první, LIS08, LON10, ROM01) jako zmenšené kopie v `public/title/` (1024 × 1024 px, WebP kvalita 40, vyrobené z `public/scenes/` přes Chromium canvas, 103–137 kB, celkem 488 kB). Každá drží 6 s pod pomalou jízdou kamery (oddálení z 1,12 na 1,02) a 1,2 s se prolíná do další, smyčka 24 s. Žádná vlastní kresba. Ovládání stojí na pískové desce (94 % krytí) s přechodem do obrazu: na výšku dole, na šířku vpravo, na nízkém rámu na šířku má logo vlastní malou desku vlevo dole. Při omezení pohybu jediná nehybná ilustrace CPH06, ostatní se nenačtou. Počáteční payload úvodu je 588 kB gzip z limitu 700 kB (`e2e/performance.spec.ts`).
+**Úvod.** Celou obrazovku zaplňují čtyři hotové denní ilustrace (CPH06 slunný přístav jako první, LIS08, LON10, ROM01) v plné kvalitě herních scén: `public/title/` má jejich bajtově shodné kopie z `public/scenes/` (CPH06 413 374 B, LIS08 331 684 B, LON10 353 750 B, ROM01 352 236 B), aby úvod nenačítal soubory scén ze `scenes/`. V počátečním payloadu je jen CPH06; každou další ilustraci úvod začne stahovat v polovině výdrže té předchozí, tedy až po zobrazení interaktivního úvodu (`src/ui/titleScene.ts`). Na ilustraci přejde až ve chvíli, kdy je načtená a dekódovaná, jinak zůstává ta dosavadní. Každá drží 6 s pod pomalou jízdou kamery (oddálení z 1,12 na 1,02) a 1,2 s se prolíná do další, pak se smyčka vrací k přístavu. Žádná vlastní kresba. Ovládání stojí na pískové desce (94 % krytí) s přechodem do obrazu: na výšku dole, na šířku vpravo, na nízkém rámu na šířku má logo vlastní malou desku vlevo dole. Při omezení pohybu jediná nehybná ilustrace CPH06 s vlastním popisem pro čtečku, ostatní se nenačtou. Počáteční payload úvodu je 514,5 kB gzip z limitu 700 kB (HTML, CSS, JS, písmo a CPH06; `e2e/performance.spec.ts` hlídá limit i to, že z ilustrací úvodu je v něm jen první).
 
 **Pohyb** (tokeny v `tokens.css`). Nová obrazovka se 480 ms prolne z pískové plochy (vrstva barvy podkladu nad ní mizí, nic se nehýbe ani nemění velikost). Po přeletu mapou vyjde nová scéna 500 ms ze světla (průhlednost, jas, oddálení z 1,04). Při `prefers-reduced-motion` a v nastavení „Bez animací“ nic z toho neběží.
 
@@ -99,11 +102,15 @@ Rozvržení klíčové obrazovky (otázka a její výsledek) schválil arbitr 26
 
 ## Odchylky od varianty B
 
-- Denní barvy místo nočních; tmavé plochy (lišty, plocha hry, zvětšení, přelet, karty) jsou světlé.
-- Bodoni Moda vložené s hrou místo systémových Didot/Bodoni, aby písmo vypadalo stejně na Windows a Androidu.
-- Tlačítka bez verzálek: v B se „POKRAČOVAT · TĚŽKÁ 4/10“ na 568 × 320 lámalo na dva řádky.
-- Tlačítka nemají ikony z B; hra drží svou jednu sadu linkových ikon.
-- Úvod na 568 × 320 dává logo na vlastní desku vlevo, aby se ovládání i statistiky vešly celé; na 375 px souhrn drží boční okraj 16 px; malé nadpisy mají řez 500–600; stříbrné a zlaté razítko se liší odstínem i hranou.
+Odchylky v tlačítkách, prolínání, poloměru a ikonách schválil arbitr 2. 12. 2026 v kontrole WP9.
+
+- **Denní barvy místo nočních.** Tmavé plochy (lišty, plocha hry, zvětšení, přelet, karty) jsou světlé; to je Petrovo zadání.
+- **Bodoni Moda vložené s hrou** místo systémových Didot/Bodoni, aby písmo vypadalo stejně na Windows a Androidu.
+- **Tlačítka bez verzálek.** Dlouhé popisky („Pokračovat · Expertní 10/10“, „Denní výzva“ ve dvou sloupcích na 320 px) se ve verzálkách nevejdou na jeden řádek; v B se „POKRAČOVAT · TĚŽKÁ 4/10“ na 568 × 320 lámalo. Verzálky mají jen logo, titulky lišt, krátké „Úvod“ a štítky úrovně a série.
+- **Prolnutí obrazovek bez oddálení.** Zvětšení obsahu během přechodu by měnilo jeho rozměry a posouvání, takže by se během 480 ms rozjelo měření rozvržení, cílů 44 px i posouvání. Prolnutí je proto vrstva barvy podkladu, která mizí; jemné oddálení nesou ilustrace (kamera úvodu a příchod scény po přeletu).
+- **Poloměr tlačítek 22 px** místo plné pilulky: u tlačítek vysokých 56–64 px by obrys fokusu na bocích pilulky odbíhal od hrany a nedosáhl 3:1. Na 44 px je tlačítko stále pilulka.
+- **Bez ikon v tlačítkách úvodu.** Hra drží svou jednu sadu linkových ikon a nepřidává druhou.
+- **Drobnosti z kontroly variant.** Úvod na 568 × 320 dává logo na vlastní desku vlevo, aby se ovládání i statistiky vešly celé; na 375 px souhrn drží boční okraj 16 px; malé nadpisy mají řez 500–600; stříbrné a zlaté razítko se liší odstínem i hranou a obě se od nezískaného liší aspoň 3:1.
 
 ## Otevřené body
 

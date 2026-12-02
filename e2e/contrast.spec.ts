@@ -34,22 +34,23 @@ async function measureEdges(page: Page, where: string) {
   test.info().annotations.push({ type: 'contrast', description: `${where}: control and piece edges (lowest ${lowest.toFixed(2)}:1)` })
 }
 
-/** Waits until every illustration of the title has been decoded, so the measure reads the picture, not its ground. */
-async function titleShotsDecoded(page: Page) {
-  await page.locator('.title-shot').evaluateAll((shots) => Promise.all(shots.map((shot) => (shot as HTMLImageElement).decode())))
-}
-
 /**
- * The title over each of its illustrations in turn: the others are hidden and the loop held, so the plate and the logo
- * are measured over every picture the player can see behind them.
+ * The title over each of its four illustrations in turn, as the loop brings them (the page's clock is installed), so
+ * the plate and the logo are measured over every picture the player can see behind them. A shot is measured once it
+ * has decoded and its fade has ended.
  */
 async function measureTitleOverEachShot(page: Page, where: string) {
-  await titleShotsDecoded(page)
-  const count = await page.locator('.title-shot').count()
-  for (let shown = 0; shown < count; shown++) {
-    const style = await page.addStyleTag({ content: `.title-shot { animation: none !important; opacity: 0 !important } .title-shot:nth-child(${shown + 1}) { opacity: 1 !important }` })
-    await measure(page, `${where} over illustration ${shown + 1}`, { rings: shown === 0 })
-    await style.evaluate((node) => (node as Element).remove())
+  const shown = page.locator('.title-shot.is-shown')
+  for (let index = 0; index < 4; index++) {
+    if (index > 0) {
+      await page.clock.runFor(3_000)
+      await expect(page.locator('.title-shot')).toHaveCount(index + 1)
+      await page.clock.runFor(3_000)
+      await expect(shown).toHaveAttribute('src', new RegExp(['CPH06', 'LIS08', 'LON10', 'ROM01'][index]))
+    }
+    await shown.evaluate((image) => (image as HTMLImageElement).decode())
+    await page.locator('.title-shot').evaluateAll((shots) => Promise.all(shots.flatMap((shot) => shot.getAnimations()).filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)))
+    await measure(page, `${where} over illustration ${index + 1}`, { rings: index === 0 })
   }
 }
 
@@ -135,6 +136,7 @@ for (const locale of ['en', 'cs'] as const) {
       test(`the title over its illustrations at ${size.width} × ${size.height}`, async ({ page }) => {
         await seedStorage(page, { settings })
         await page.setViewportSize(size)
+        await page.clock.install()
         await page.goto('/')
         await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
         await measureTitleOverEachShot(page, `title ${size.width} × ${size.height}`)

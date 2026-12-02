@@ -244,7 +244,8 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
     'ul',
     { class: 'map-key', 'aria-label': t('map.legend') },
     keyItem(element('span', { class: 'map-dot' }, '3'), t('map.keyCorrect')),
-    keyItem(element('span', { class: 'map-dot', 'data-complete': 'true' }, '10'), t('map.keyComplete')),
+    // Six right answers are the fewest a complete card needs: two Easy, two Hard and both Expert questions.
+    keyItem(element('span', { class: 'map-dot', 'data-complete': 'true' }, '6'), t('map.keyComplete')),
     keyItem(element('span', { class: 'map-pips' }, ...collectionPieces.map((piece, index) => element('span', { class: 'map-pip', 'data-piece': piece, 'data-earned': String(index === 0) }))), t('map.keyStamps')),
     keyItem(element('span', { class: 'map-group' }, plural('map.group', 4)), t('map.keyGroup')),
   )

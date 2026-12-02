@@ -185,13 +185,16 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
   /**
    * The landscape panel scrolls the question away above the result, and its top edge may cut a line of it in half. The
-   * panel covers what is left of that line, so the question leaves line by line and the lines below stay whole.
+   * panel covers what is left of that line, so the question leaves line by line and the lines below stay whole. Only a
+   * panel scrolled away from its top cuts a line: a line box may reach a few pixels above its text (the tall accents of
+   * some fonts), which is not a cut.
    */
   function coverCutQuestionLine(): void {
     const edge = panel.getBoundingClientRect().top + panel.clientTop
     const lines = document.createRange()
     lines.selectNodeContents(question)
-    const cut = [...lines.getClientRects()].find((line) => line.top < edge - 0.5 && line.bottom > edge + 0.5)
+    const overhang = 3
+    const cut = panel.scrollTop > 0 ? [...lines.getClientRects()].find((line) => line.top < edge - overhang && line.bottom > edge + 0.5) : undefined
     panel.style.setProperty('--cut-line', `${cut ? cut.bottom - edge : 0}px`)
   }
 

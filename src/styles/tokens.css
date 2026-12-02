@@ -49,10 +49,13 @@
   --color-separator: rgb(18 50 77 / 16%);
   --color-scrim: rgb(18 50 77 / 55%);
 
-  /* Collection pieces: an ochre postcard, a cool steel silver stamp and a warm gold stamp. */
+  /*
+   * Collection pieces: an ochre postcard, a cool steel silver stamp and a deep warm gold stamp, each filled at 3:1 or more
+   * against the light face, so an earned piece never looks like an empty one, down to the 8 px dots of the map.
+   */
   --color-postcard: #9a5a2c;
   --color-silver: #6b7788;
-  --color-silver-light: #dfe4ea;
+  --color-gold-deep: #b07a1c;
   --color-gold: #e9b04f;
 
   /* The gallery frame around every illustration: a gold line, a light mat, a fine inner line. */
@@ -61,20 +64,24 @@
   --frame-mat-thumb: 3px; /* the 60 px thumbnails of the summary */
   --frame-color: #fffaf0;
   --frame-line: 1px solid var(--color-gold-line);
-  --frame-inner: inset 0 0 0 3px var(--frame-color), inset 0 0 0 4px rgb(185 138 62 / 55%);
+  --frame-inner: inset 0 0 0 3px var(--frame-color), inset 0 0 0 4px color-mix(in srgb, var(--color-gold-line) 55%, transparent);
   --frame-shadow: 0 1px 2px rgb(18 50 77 / 10%), 0 12px 24px -16px rgb(18 50 77 / 45%);
 
   /* The painted map: a sea of light water, sandstone land with a gold coast. */
-  --map-sea: #d3e6f1;
-  --map-sea-light: #e8f2f8;
-  --map-land-top: #f6ead2;
-  --map-land-bottom: #ead7b2;
-  --map-shore: rgb(31 95 138 / 22%);
+  --map-sea: #c2dbec;
+  --map-sea-light: #eaf4fa;
+  --map-land-top: #f9eed8;
+  --map-land-bottom: #e2c99c;
+  --map-shore: rgb(31 95 138 / 35%);
   --map-coast: var(--color-gold-line);
 
   /* The title over the illustrations: the panel's ground and the veil that leads into it. */
   --title-veil: rgb(247 242 232 / 0%);
   --title-panel: rgb(247 242 232 / 94%);
+  /* How far the plate's veil reaches over the picture before the plate is solid: a phone, a short phone, a low frame. */
+  --title-veil-tall: 4.5rem;
+  --title-veil-short: 3rem;
+  --title-veil-narrow: 2.5rem;
 
   /* Illustration palette from brief §9, used by the placeholder scenes (tools/content/placeholders.ts) */
   --scene-stone: #e4a855;
@@ -101,6 +108,7 @@
   --text-question: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); /* 18–24 px */
   --text-control: 1rem; /* choices and controls 16 px */
   --text-small: 0.875rem;
+  --text-notice: var(--text-small);
   --text-mark: 0.8125rem; /* the count in a complete card's diamond on the map */
   --text-score: clamp(3rem, 2rem + 5vmin, 5rem); /* 48–80 px, lower on a short landscape screen */
   --weight-regular: 400;
@@ -143,6 +151,8 @@
   --icon-size: 24px;
   --choice-key: 26px;
   --play-max-width: 1360px;
+  --sheet-width: 40rem; /* a window over the screen on a tablet or a computer */
+  --city-card-width: 14rem; /* the card column of the city detail in a sheet */
 
   /* Motion from brief §8 */
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -156,7 +166,7 @@
   --duration-scene-in: 500ms;
   /* The title: each illustration holds for one shot under a slow camera, cross-fading into the next. */
   --duration-title-shot: 6000ms;
-  --title-shots: 4;
+  --duration-title-fade: 1200ms;
 }
 
 /*
@@ -174,11 +184,17 @@
     --choice-height: 64px;
     --choice-key: 32px;
     --icon-size: 28px;
+    --text-notice: var(--text-control);
+    --sheet-width: 48rem;
+    --city-card-width: 17rem;
   }
 }
 
-/* Narrow phones (320 px): the bar titles in capitals take a smaller size and tighter spacing, so two lines hold them. */
-@media (max-width: 359px) {
+/*
+ * Phones up to 400 px: the bar titles in capitals take a smaller size and tighter spacing, so "Daily challenge done" fits
+ * one line at 375 px; at 320 px a long title takes its second line.
+ */
+@media (max-width: 25rem) {
   :root {
     --text-bar: 0.9375rem; /* 15 px */
     --tracking-caps: 0.04em;

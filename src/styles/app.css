@@ -301,7 +301,7 @@ svg {
     max(var(--space-4), env(safe-area-inset-left));
   border-bottom: 1px solid var(--color-separator);
   background: var(--color-paper-deep);
-  font-size: var(--text-small);
+  font-size: var(--text-notice);
   line-height: var(--leading-tight);
 }
 
@@ -391,6 +391,7 @@ dialog.window::backdrop {
 /* Large screens and the Poki 836 × 470 frame: the window becomes a centred sheet over the dimmed screen. */
 @media (min-width: 48rem) and (min-height: 28rem) {
   dialog.window {
+    max-width: var(--sheet-width);
     /* fit-content: the modal dialog is fixed with both insets at 0, where auto would stretch it. */
     height: fit-content;
     max-height: calc(100dvh - 2 * var(--space-8));

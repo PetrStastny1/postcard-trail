@@ -54,9 +54,21 @@ test('the headings font is served with the game, carries Czech letters and nothi
   const font = await page.evaluate(async () => {
     const faces = [...document.fonts].filter((face) => face.family === 'Bodoni Moda')
     await Promise.all(faces.map((face) => face.load()))
-    return { faces: faces.map((face) => face.status), czech: document.fonts.check('600 24px "Bodoni Moda"', 'ŘÍČNÍ ŽÁBA ÚŠĚ ů ď ť ň') }
+    // A letter the font lacks falls back to monospace and keeps its monospace width; one it draws has its own width.
+    const context = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
+    const width = (letter: string, family: string) => {
+      context.font = `48px ${family}`
+      return context.measureText(letter).width
+    }
+    const czech = [...'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž']
+    return {
+      faces: faces.map((face) => face.status),
+      missing: czech.filter((letter) => width(letter, '"Bodoni Moda", monospace') === width(letter, 'monospace')),
+      // The check itself: a letter outside the font's subset (Cyrillic) does fall back.
+      fallback: width('Ж', '"Bodoni Moda", monospace') === width('Ж', 'monospace'),
+    }
   })
-  expect(font).toEqual({ faces: ['loaded'], czech: true })
+  expect(font).toEqual({ faces: ['loaded'], missing: [], fallback: true })
   for (const selector of ['.title .logo']) await expect(page.locator(selector)).toHaveCSS('font-family', /^"Bodoni Moda"/)
   await page.locator('[data-focus-id="title-levels"]').click()
   await expect(page.locator('.window-title')).toHaveCSS('font-family', /^"Bodoni Moda"/)
@@ -84,7 +96,7 @@ test('every surface is light: the ground, the bars, the plate of the title, the 
   await expect(page.locator('.flight')).toBeVisible()
   const sea = await page.locator('.flight').evaluate((flight) => getComputedStyle(flight).backgroundImage)
   expect(sea).toContain('radial-gradient(')
-  expect(sea).toContain('rgb(211, 230, 241)')
+  expect(sea).toContain('rgb(194, 219, 236)')
 })
 
 test('every illustration hangs in a gallery frame: game, result, enlarged scene, question detail, collection and summary', async ({ page }) => {
@@ -228,8 +240,8 @@ test('silver and gold stamps look different, and the map tells a complete card b
   const gold = page.locator('.stamp[data-piece="gold"][data-earned="true"]').first()
   const look = (stamp: typeof silver) => stamp.evaluate((node) => ({ fill: getComputedStyle(node).backgroundColor, edge: getComputedStyle(node).borderTopColor }))
   const [silverLook, goldLook] = [await look(silver), await look(gold)]
-  expect(silverLook).toEqual({ fill: 'rgb(223, 228, 234)', edge: 'rgb(107, 119, 136)' })
-  expect(goldLook).toEqual({ fill: 'rgb(233, 176, 79)', edge: 'rgb(122, 87, 25)' })
+  expect(silverLook).toEqual({ fill: 'rgb(107, 119, 136)', edge: 'rgb(18, 50, 77)' })
+  expect(goldLook).toEqual({ fill: 'rgb(176, 122, 28)', edge: 'rgb(122, 87, 25)' })
   await page.keyboard.press('Escape')
 
   await page.locator('[data-focus-id="title-map"]').click()
@@ -240,6 +252,65 @@ test('silver and gold stamps look different, and the map tells a complete card b
   expect(await shape('.map-point:not([data-city-ids="rome"], .map-cluster) .map-dot')).toEqual({ radius: '999px', diamond: 'none' })
   expect(await shape('.map-key .map-dot[data-complete="true"]')).toMatchObject({ diamond: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
 })
+
+test('an earned postcard, silver or gold stamp stands out 3:1 from an empty one, on the map dots and in the collection', async ({ page }) => {
+  await seedStorage(page, { settings: settingsIn('en'), ...progress })
+  await page.goto('/')
+  const fills = (selector: string) =>
+    page.evaluate((selector) => {
+      const fill = (node: Element | null) => (node ? (getComputedStyle(node).backgroundColor.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number) : null)
+      return ['postcard', 'silver', 'gold'].map((piece) => ({
+        piece,
+        earned: fill(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="true"]`)),
+        // An empty piece shows the face behind it where its own fill is transparent.
+        empty: fill(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="false"]`)),
+      }))
+    }, selector)
+  const ratio = (first: number[], second: number[]) => {
+    const luminance = ([r, g, b]: number[]) =>
+      [r, g, b].map((value) => value / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, index) => sum + c * [0.2126, 0.7152, 0.0722][index], 0)
+    const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a)
+    return (light + 0.05) / (dark + 0.05)
+  }
+  const face = [255, 253, 248]
+  await page.locator('[data-focus-id="title-map"]').click()
+  for (const { piece, earned, empty } of await fills('.map-pip')) {
+    expect(earned, `map ${piece}`).not.toBeNull()
+    expect(empty).toEqual(face)
+    expect(ratio(earned as number[], face), `map ${piece}`).toBeGreaterThanOrEqual(3)
+  }
+  await page.keyboard.press('Escape')
+  await page.locator('[data-focus-id="title-collection"]').click()
+  for (const { piece, earned } of await fills('.postcard-card .stamp')) {
+    expect(ratio(earned as number[], face), `collection ${piece}`).toBeGreaterThanOrEqual(3)
+  }
+})
+
+for (const size of layoutSizes) {
+  test(`the question is in view and nothing covers it at ${size.width} × ${size.height}`, async ({ page }) => {
+    await page.setViewportSize(size)
+    await seedStorage(page, { settings: settingsIn('cs') })
+    await seedGame(page, levelGame())
+    await page.goto('/?ad=cancelled')
+    await continueGame(page)
+    await expectState(page, 'question')
+    const question = page.locator('.question')
+    await expect(question).toBeInViewport({ ratio: 1 })
+    const covered = await question.evaluate((node) => {
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      return [...range.getClientRects()].flatMap((line) =>
+        [0.25, 0.5, 0.75]
+          .map((fraction) => document.elementFromPoint(line.left + line.width * fraction, line.top + line.height / 2))
+          .filter((hit) => hit === null || !node.contains(hit))
+          .map((hit) => hit?.className ?? 'nothing'),
+      )
+    })
+    expect(covered).toEqual([])
+    // The panel has not scrolled, so no line of the question is cut and none is painted over.
+    expect(await page.locator('.panel').evaluate((panel) => getComputedStyle(panel).getPropertyValue('--cut-line').trim() || '0px')).toBe('0px')
+  })
+}
 
 test('a new screen fades in out of the sandstone, without moving anything under it', async ({ page }) => {
   await page.goto('/')
