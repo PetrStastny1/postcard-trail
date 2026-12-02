@@ -1,31 +1,71 @@
-# Schválený vizuální směr
+# Schválený vizuální směr: Denní přístav
 
-Klíčová obrazovka je otázka zastávky a její výsledek. Schválil ji arbitr 26. 11. 2026 ve třetím kole (záznam v [LOG.md](../decisions/LOG.md)). Ostatní obrazovky se z ní odvozují.
+Petr 2. 12. 2026 vybral variantu B „Večerní přístav“ z [návrhu tří stylů](style-variants/) (`index.html?variant=b`) v denní verzi: celoplošný úvod se scénami přes celou obrazovku, rámování ilustrace jako v galerii, rozložení obrazovek a typografie z B, tmavé noční barvy nahrazené denními (světlá obloha, pískový kámen, mořská modř, zlato jako akcent), aby celek působil jako slunečné dopoledne v přístavu. Na počítači větší písmo, tlačítka a volby. Zadání je v PR #10.
 
-- Prototyp: [prototype/question.html](prototype/question.html) a [prototype/question.css](prototype/question.css). Parametry `?state=question|result|result-correct|result-timeout|loading|error|fifty|untimed`, `&lang=cs`, `&focus=choice|next`.
-- Screenshoty: [approved/](approved/). Název je `<stav>.<jazyk>.<velikost>[.focus-<prvek>][.dark].png`. Výsledky automatické kontroly jsou v [approved/checks.txt](approved/checks.txt).
-- Kontrola rozvržení: [check-layout.mjs](check-layout.mjs), spustí se `node docs/design/check-layout.mjs <url> <výstupní složka>` proti běžícímu Vite. Implementace v `src/` musí projít stejnými kontrolami.
+Rozvržení klíčové obrazovky (otázka a její výsledek) schválil arbitr 26. 11. 2026 ve třetím kole (záznam v [LOG.md](../decisions/LOG.md)); jeho pravidla níže platí dál, mění se vzhled.
+
+- Schválené snímky ze hry: [approved/](approved/), název `<obrazovka>.<jazyk>.<velikost>.jpg`. Úvod, otázka a výsledek v češtině na 375 × 812, 568 × 320 a 1440 × 900, v angličtině na 375 × 812. Úvod je zachycený na první ilustraci se zastavenou smyčkou.
+- Předloha vzhledu: [style-variants/](style-variants/) (varianta B, [variants.css](style-variants/variants.css), [game.css](style-variants/game.css), snímky `screens/b-*`). Ve hře se z ní liší denní barvy, vložené písmo, tlačítka bez verzálek a drobnosti z kontroly variant (viz „Odchylky od varianty B“).
+- Původní prototyp rozvržení: [prototype/question.html](prototype/question.html) (parametry `?state=question|result|result-correct|result-timeout|loading|error|fifty|untimed`, `&lang=cs`, `&focus=choice|next`) a kontrola rozvržení [check-layout.mjs](check-layout.mjs). Platí jen pro rozvržení, barvy a písmo prototypu jsou nahrazené; jeho snímky v původní paletě jsou v historii gitu (před PR #10).
 
 ## Co je závazné
 
-**Tokeny.** Jediným zdrojem barev, písma, mezer a pohybu je `src/styles/tokens.css`, paleta je ze zadání §9. Hra drží světlou paletu i při tmavém schématu systému (k potvrzení Petrem). V komponentách nesmí být barvy ani rozměry zapsané napřímo.
+**Tokeny.** Jediným zdrojem barev, písma, mezer a pohybu je `src/styles/tokens.css`. Hra drží jednu světlou paletu i při tmavém schématu systému. V komponentách nesmí být barvy ani rozměry zapsané napřímo.
 
-**Hierarchie písma.**
-- Písmo `system-ui`.
-- Otázka 18–24 px tučně.
-- Volby, ovládání a věta o místě 16 px.
-- Štítky (obtížnost, série) a popisek scény 14 px.
-- Nadpisy obrazovek 24–40 px.
+**Barvy** (poměr kontrastu proti podkladu `#F7F2E8`, není-li uvedeno jinak).
+
+| Token | Hodnota | Použití | Kontrast |
+|---|---|---|---|
+| `--color-paper` | `#F7F2E8` | pískový kámen, podklad všech obrazovek | – |
+| `--color-paper-deep` | `#ECE2CF` | hlubší písek: poznámky, prázdná místa, popis zástupné scény | text 10,3:1 |
+| `--color-surface` | `#FFFDF8` | plocha voleb, karet a vedlejších tlačítek | text 13,0:1 |
+| `--color-sky` | `#E4EFF6` | světlá obloha: lišty a hlavičky oken, najetí myší | text 11,3:1 |
+| `--color-ink` | `#12324D` | hluboká přístavní modř: text, obrys fokusu | 11,8:1 |
+| `--color-ink-soft` | `#445A6E` | tlumený text, neaktivní volby | 6,4:1 |
+| `--color-sea` | `#1F5F8A` | mořská modř: obrys ovládání, vybraný stav, série, čas | 6,2:1, bílá na ní 6,9:1 |
+| `--color-accent` | `#E9B04F` | zlato: jediné plné tlačítko, aktuální tečka hry | tmavý text na něm 6,8:1 |
+| `--color-gold-text` | `#7A5719` | zlatý text (štítek úrovně, hvězdy, čísla voleb) a zlacená hrana tlačítka | 5,9:1 |
+| `--color-gold-line` | `#B98A3E` | dekorativní zlatá linka: lišty, rámy, oddělení řádku akcí; nikdy jediná hrana ovládání | 2,8:1 (jen ozdoba) |
+| `--color-correct` | `#1D6B45` | správně, s bílou | bílá 6,5:1, na podkladu 5,8:1 |
+| `--color-wrong` | `#A83A32` | chybně, s bílou | bílá 6,3:1, na podkladu 5,7:1 |
+| `--color-postcard` / `--color-silver-light` + `--color-silver` / `--color-gold` + `--color-gold-text` | `#9A5A2C` / `#DFE4EA` + `#6B7788` / `#E9B04F` + `#7A5719` | pohlednice okrová, stříbrné razítko chladná ocel s ocelovou hranou, zlaté razítko teplé zlato se zlacenou hranou | hrany 4,1:1 a víc |
+
+**Písmo.**
+- Logo, titulky lišt, nadpisy oken a oddílů, názvy úrovní a karet, skóre a čísla voleb: Bodoni Moda (patkové ve stylu Didot/Bodoni), řez 500–600, nikdy vlasový 400. Logo a titulky lišt verzálkami s prostrkáním (0,14 em a 0,08 em, na 320 px 0,04 em). Písmo je vložené s hrou: `public/fonts/bodoni-moda.woff2`, 45 104 B, proměnná váha 400–700 a optická velikost, podmnožina latinka + latinka rozšířená A (všechny české znaky); zdroj [google/fonts ofl/bodonimoda](https://github.com/google/fonts/tree/main/ofl/bodonimoda), verze 2.005, licence SIL OFL 1.1 v `public/fonts/OFL.txt`. Žádné Google Fonts ani CDN za běhu. Řádkové metriky písma jsou v `@font-face` zkrácené na jeho skutečné glyfy (`ascent-override` 103 %, `descent-override` 27 %).
+- Všechno ostatní (otázka, volby, tlačítka, text): `system-ui`.
+- Tlačítka nejsou verzálkami, aby se dlouhé popisky („Pokračovat · Expertní 10/10“) nikdy nelámaly; verzálky mají jen krátké „Úvod“ v liště a štítky úrovně a série, které se nezalamují (`e2e/harbour-style.spec.ts`).
+
+**Velikosti.**
+
+| | Telefon a nízký rám na šířku | Počítač (šířka ≥ 1024 px a výška ≥ 720 px: 1024 × 768, 1280 × 720, 1440 × 900) |
+|---|---|---|
+| Otázka | 18–24 px, polotučně | 26–32 px |
+| Volby, ovládání, věta o místě | 16 px | 19 px |
+| Štítky, sázka, popisek scény | 14 px | 16 px |
+| Titulek lišty | 17 px (15 px pod 360 px) | 20 px |
+| Nadpisy obrazovek, logo | 24–40 px, logo 36–56 px | stejně |
+| Výška voleb | 44 px | 64 px |
+| Tlačítka, žolíky, přepínače | 44 px | 56 px |
+| Hlavní tlačítko | 56 px | 64 px |
+| Číslo volby, ikony | 26 px, 24 px | 32 px, 28 px |
+
+**Galerijní rám.** Každá ilustrace (hra, výsledek, zvětšení, detail otázky, detail města a karty, karty sbírky, souhrn) má zlatou linku 1 px, světlý paspart `#FFFAF0` (6 px, na kartách sbírky 4 px, v souhrnu 3 px) s jemnou vnitřní zlatou linkou a měkký stín. Rohy rámu scény 12 px.
+
+**Úvod.** Celou obrazovku zaplňují čtyři hotové denní ilustrace (CPH06 slunný přístav jako první, LIS08, LON10, ROM01) jako zmenšené kopie v `public/title/` (1024 × 1024 px, WebP kvalita 40, vyrobené z `public/scenes/` přes Chromium canvas, 103–137 kB, celkem 488 kB). Každá drží 6 s pod pomalou jízdou kamery (oddálení z 1,12 na 1,02) a 1,2 s se prolíná do další, smyčka 24 s. Žádná vlastní kresba. Ovládání stojí na pískové desce (94 % krytí) s přechodem do obrazu: na výšku dole, na šířku vpravo, na nízkém rámu na šířku má logo vlastní malou desku vlevo dole. Při omezení pohybu jediná nehybná ilustrace CPH06, ostatní se nenačtou. Počáteční payload úvodu je 588 kB gzip z limitu 700 kB (`e2e/performance.spec.ts`).
+
+**Pohyb** (tokeny v `tokens.css`). Nová obrazovka se 480 ms prolne z pískové plochy (vrstva barvy podkladu nad ní mizí, nic se nehýbe ani nemění velikost). Po přeletu mapou vyjde nová scéna 500 ms ze světla (průhlednost, jas, oddálení z 1,04). Při `prefers-reduced-motion` a v nastavení „Bez animací“ nic z toho neběží.
+
+**Mapa.** Malovaná: světlé moře s přechodem, pískové pevniny s přechodem, zlaté pobřeží s pásem mělké vody. Hotová karta (pohlednice i obě razítka) je zlatý kosočtverec, ostatní města kruh; legenda ukazuje obojí. Přelet mezi otázkami má stejnou malbu.
 
 **Rám obrazovky.**
-- Námořnický pruh přes celou šířku. Vlevo × (uloží hru a vrátí na úvod), uprostřed „Město · n/10“ (v denní výzvě n/5), vpravo pauza. U otázky s `hidesCityBeforeAnswer` (P01, PAR02) je v pruhu před výsledkem jen „n/10“; město se ukáže s výsledkem.
-- Pod pruhem jsou tečky hry: jedna za každou otázku (10, v denní výzvě 5) na čáře, odehrané plné, aktuální jantarová a větší. Vedle nich je štítek úrovně aktuální otázky a počítadlo série, které je vidět jen od 2.
+- Lišta ve světlé obloze se zlatou linkou přes celou šířku. Vlevo × (uloží hru a vrátí na úvod), uprostřed „Město · n/10“ (v denní výzvě n/5), vpravo pauza. U otázky s `hidesCityBeforeAnswer` (P01, PAR02) je v pruhu před výsledkem jen „n/10“; město se ukáže s výsledkem.
+- Pod lištou jsou tečky hry: jedna za každou otázku (10, v denní výzvě 5) na mořsky modré čáře, odehrané plné, aktuální zlatá a větší. Vedle nich je štítek úrovně aktuální otázky a počítadlo série, které je vidět jen od 2.
 - Pod otázkou je řádek sázky: kus sbírky podle úrovně (pohlednice, stříbrné nebo zlaté razítko) se stavem x/2, „už máš“ nebo „Nová …!“ po výsledku, který kus přinesl. Nikdy nenese název města; u otázky na vlajku jen druh kusu bez stavu.
-- Po „Další“ přelétne tečka po mapě Evropy z města do města za 400 ms (stejný výřez kolem všech měst pro každý let, mapa z `src/ui/europeMap.ts`). Let k otázce na vlajku končí otazníkem uprostřed výřezu bez názvu a polohy cíle. Při `prefers-reduced-motion` nebo nastavení „Bez animací“ se otázka změní okamžitě.
+- Po „Další“ přelétne tečka po malované mapě Evropy z města do města za 400 ms (stejný výřez kolem všech měst pro každý let, mapa z `src/ui/europeMap.ts`). Let k otázce na vlajku končí otazníkem uprostřed výřezu bez názvu a polohy cíle. Při `prefers-reduced-motion` nebo nastavení „Bez animací“ se otázka změní okamžitě.
 - Bezpečné oblasti displeje (`env(safe-area-inset-*)`) jsou ošetřené.
 
 **Scéna.**
-- Čtverec s rámečkem. Velikost závisí jen na viewportu, nikdy na stavu.
+- Čtverec v galerijním rámu. Velikost závisí jen na viewportu, nikdy na stavu.
 - Na 375 × 812 a větších má aspoň 304 px. Na nejmenších velikostech kolem 200 px (k potvrzení Petrem).
 - Tlačítko zvětšení je v otázce a na šířku v pravém dolním rohu obrazu. Ve výsledku na výšku je ve výsledkovém pásu (vedlejší ikonové tlačítko s obrysem, v řadě s verdiktem nad „Další“) a roh obrazu je prázdný, protože po posunu na konec výsledku by roh mohl zajet pod horní pruh. Zvětšení musí být vidět v otázce i ve výsledku, vždy právě jedno.
 - Pod zástupnou scénou je popis (`sceneAlt`).
@@ -39,7 +79,7 @@ Klíčová obrazovka je otázka zastávky a její výsledek. Schválil ji arbitr
 - Čas a žolíky, po odpovědi místo nich verdikt slovem i symbolem, věta o místě a jediné plné tlačítko „Další“ (na výšku nad ním vedlejší tlačítko zvětšení).
 - Řádek je přilepený ke spodní hraně. Když pod ním pokračuje obsah, má nad sebou stín (`has-more`) a první skrytá volba vykukuje.
 - Po odpovědi se obsah posune tak, aby výsledek nic nepřekrýval.
-- Žolíky jsou vedlejší tlačítka s obrysem. Použitý žolík je čárkovaný a přeškrtnutý.
+- Žolíky jsou vedlejší tlačítka s mořsky modrým obrysem. Použitý žolík je čárkovaný a přeškrtnutý.
 
 **Na šířku.**
 - Scéna vlevo, velikost podle výšky.
@@ -55,8 +95,16 @@ Klíčová obrazovka je otázka zastávky a její výsledek. Schválil ji arbitr
   - čas vypršel: zvýrazní se jen správná volba.
 - Nečasovaný režim: bez času a bez +10 s.
 
-**Ovládání.** Všechny cíle 44 × 44 px a víc, fokus má obrys v barvě textu s oddělovacím okrajem podkladu.
+**Ovládání.** Všechny cíle 44 × 44 px a víc, fokus má obrys v barvě textu s oddělovacím okrajem podkladu. Tlačítka mají poloměr 22 px (na 44 px pilulka, vyšší tlačítka zaoblený obdélník, aby obrys fokusu zůstal u každé strany). Hrany ovládání a získaných kusů mají proti podkladu aspoň 3:1; tlačítko zvětšení nad obrazem má kolem mořsky modré hrany světlý prstenec, takže je vidět nad tmavou i světlou scénou.
+
+## Odchylky od varianty B
+
+- Denní barvy místo nočních; tmavé plochy (lišty, plocha hry, zvětšení, přelet, karty) jsou světlé.
+- Bodoni Moda vložené s hrou místo systémových Didot/Bodoni, aby písmo vypadalo stejně na Windows a Androidu.
+- Tlačítka bez verzálek: v B se „POKRAČOVAT · TĚŽKÁ 4/10“ na 568 × 320 lámalo na dva řádky.
+- Tlačítka nemají ikony z B; hra drží svou jednu sadu linkových ikon.
+- Úvod na 568 × 320 dává logo na vlastní desku vlevo, aby se ovládání i statistiky vešly celé; na 375 px souhrn drží boční okraj 16 px; malé nadpisy mají řez 500–600; stříbrné a zlaté razítko se liší odstínem i hranou.
 
 ## Otevřené body
 
-- Obraz v prototypu je zástupný. Finální ilustrace mají stejný formát 1:1 a stejné umístění.
+- Tmavý režim systému se nepodporuje, hra drží světlou paletu.
