@@ -288,6 +288,8 @@ for (const locale of ['en', 'cs'] as const) {
       await page.keyboard.press('Escape')
       await continueToSummary(page)
       await expect(page.locator('.summary-note')).toBeVisible()
+      // As in the game summary: the new pieces fade in over 550 ms, and while they do, their texts are drawn translucent.
+      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'daily summary')
       await page.keyboard.press('Escape')
       await page.locator('[data-focus-id="title-daily"]').click()
