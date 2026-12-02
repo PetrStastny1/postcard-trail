@@ -42,7 +42,7 @@ async function expectGalleryFrame(page: Page, selector: string) {
   }
 }
 
-test('the headings font is served with the game, carries Czech letters and nothing is fetched from a font service', async ({ page }) => {
+test('the headings font, Source Serif 4, is served with the game in SemiBold to Bold, carries Czech letters and nothing is fetched from a font service', async ({ page }) => {
   const outside: string[] = []
   page.on('request', (request) => {
     if (!request.url().startsWith('http://127.0.0.1')) outside.push(request.url())
@@ -52,30 +52,97 @@ test('the headings font is served with the game, carries Czech letters and nothi
   await expect(page.locator('.title-play')).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
   const font = await page.evaluate(async () => {
-    const faces = [...document.fonts].filter((face) => face.family === 'Bodoni Moda')
+    const faces = [...document.fonts].filter((face) => face.family === 'Postcard Serif')
     await Promise.all(faces.map((face) => face.load()))
     // A letter the font lacks falls back to monospace and keeps its monospace width; one it draws has its own width.
     const context = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
     const width = (letter: string, family: string) => {
-      context.font = `48px ${family}`
+      context.font = `600 48px ${family}`
       return context.measureText(letter).width
     }
     const czech = [...'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž']
     return {
-      faces: faces.map((face) => face.status),
-      missing: czech.filter((letter) => width(letter, '"Bodoni Moda", monospace') === width(letter, 'monospace')),
+      faces: faces.map((face) => ({ status: face.status, weight: face.weight })),
+      missing: czech.filter((letter) => width(letter, '"Postcard Serif", monospace') === width(letter, 'monospace')),
       // The check itself: a letter outside the font's subset (Cyrillic) does fall back.
-      fallback: width('Ж', '"Bodoni Moda", monospace') === width('Ж', 'monospace'),
+      fallback: width('Ж', '"Postcard Serif", monospace') === width('Ж', 'monospace'),
     }
   })
-  expect(font).toEqual({ faces: ['loaded'], missing: [], fallback: true })
-  for (const selector of ['.title .logo']) await expect(page.locator(selector)).toHaveCSS('font-family', /^"Bodoni Moda"/)
+  expect(font).toEqual({ faces: [{ status: 'loaded', weight: '600 700' }], missing: [], fallback: true })
+  for (const selector of ['.title .logo']) await expect(page.locator(selector)).toHaveCSS('font-family', /^"Postcard Serif"/)
   await page.locator('[data-focus-id="title-levels"]').click()
-  await expect(page.locator('.window-title')).toHaveCSS('font-family', /^"Bodoni Moda"/)
-  await expect(page.locator('.level-name').first()).toHaveCSS('font-family', /^"Bodoni Moda"/)
+  await expect(page.locator('.window-title')).toHaveCSS('font-family', /^"Postcard Serif"/)
+  await expect(page.locator('.level-name').first()).toHaveCSS('font-family', /^"Postcard Serif"/)
   // Text that is read and pressed stays in the system sans.
   await expect(page.locator('.level-play').first()).toHaveCSS('font-family', /^system-ui/)
   expect(outside).toEqual([])
+})
+
+test('every text in the serif, on every screen that has one, is SemiBold or heavier', async ({ page }) => {
+  await seedStorage(page, { settings: settingsIn('cs'), ...progress })
+  await seedGame(page, levelGameBeforeLastNext(4))
+  await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
+  await page.goto('/')
+  await expect(page.locator('.title-play')).toBeVisible()
+  const found = new Map<string, number>()
+  const collect = async () => {
+    const texts = await page.evaluate(() =>
+      [...document.querySelectorAll('body *')]
+        .filter((node) => getComputedStyle(node).fontFamily.startsWith('"Postcard Serif"') && node.checkVisibility())
+        .filter((node) => [...node.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim()))
+        .map((node) => ({ name: node.classList[0] ?? `${node.parentElement?.classList[0]} ${node.localName}`, weight: Number(getComputedStyle(node).fontWeight) })),
+    )
+    for (const { name, weight } of texts) found.set(name, Math.min(weight, found.get(name) ?? weight))
+  }
+  const open = async (focusId: string) => {
+    await page.locator(`[data-focus-id="${focusId}"]`).click()
+    await expect(page.locator('.window-home').last()).toBeVisible()
+    await collect()
+  }
+  await collect()
+  await open('title-levels')
+  await page.locator('[data-focus-id="level-hard"]').click()
+  await expect(page.locator('dialog[open] .game-change')).toBeVisible()
+  await collect()
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await open('title-settings')
+  await page.keyboard.press('Escape')
+  await open('title-map')
+  await page.locator('.city-row').first().click()
+  await expect(page.locator('dialog[open] .city-score')).toBeVisible()
+  await collect()
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await open('title-collection')
+  await page.keyboard.press('Escape')
+  await open('title-daily')
+  await page.keyboard.press('Escape')
+  await page.locator('.title-play').click()
+  await page.getByRole('dialog').locator('.window-body .primary').click()
+  await expectState(page, 'result')
+  await collect()
+  await page.locator('.next').click()
+  await expect(page.locator('.summary-score-value')).toBeVisible()
+  await collect()
+
+  expect([...found.keys()].sort()).toEqual(
+    expect.arrayContaining([
+      'logo-line',
+      'window-title',
+      'level-name',
+      'game-change-title',
+      'setting-heading',
+      'section-title',
+      'city-score strong',
+      'postcard-name',
+      'daily-heading',
+      'play-title',
+      'choice-key',
+      'summary-score-value',
+    ]),
+  )
+  for (const [name, weight] of found) expect(weight, name).toBeGreaterThanOrEqual(600)
 })
 
 test('every surface is light: the ground, the bars, the plate of the title, the flight and the enlarged scene', async ({ page }) => {
