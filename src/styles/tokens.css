@@ -57,6 +57,8 @@
 
   /* The gallery frame around every illustration: a gold line, a light mat, a fine inner line. */
   --frame-mat: 6px;
+  --frame-mat-card: 4px; /* the cards of the collection */
+  --frame-mat-thumb: 3px; /* the 60 px thumbnails of the summary */
   --frame-color: #fffaf0;
   --frame-line: 1px solid var(--color-gold-line);
   --frame-inner: inset 0 0 0 3px var(--frame-color), inset 0 0 0 4px rgb(185 138 62 / 55%);
@@ -123,6 +125,7 @@
   --space-8: 32px;
 
   /* Shapes and sizes */
+  --radius-xs: 3px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;

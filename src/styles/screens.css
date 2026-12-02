@@ -102,7 +102,7 @@
   stroke: var(--map-coast);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 4px var(--map-shore));
+  filter: drop-shadow(0 0 var(--space-1) var(--map-shore));
 }
 
 .map-land-top {
@@ -175,7 +175,7 @@
   inset: 1px;
   z-index: -1;
   border: var(--border) solid var(--color-ink);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: var(--color-gold);
   transform: rotate(45deg);
 }
@@ -908,7 +908,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 }
 
 .new-item .postcard-art {
-  --frame-mat: 3px;
+  --frame-mat: var(--frame-mat-thumb);
   border-radius: var(--radius-sm);
 }
 
@@ -956,7 +956,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   gap: var(--space-2);
   margin-inline: calc(var(--window-side) * -1);
   padding: var(--space-2) var(--window-side) max(var(--space-3), env(safe-area-inset-bottom));
-  border-top: 1px solid var(--color-gold-line);
+  border-top: var(--frame-line);
   background: var(--color-paper);
 }
 
@@ -1011,7 +1011,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-gold-line);
+  border: var(--frame-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
 }
@@ -1282,7 +1282,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 }
 
 .postcard-card .postcard-art {
-  --frame-mat: 4px;
+  --frame-mat: var(--frame-mat-card);
   border-radius: var(--radius-sm);
 }
 
@@ -1391,7 +1391,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   gap: var(--space-1);
   min-width: 0;
   padding: var(--space-2) var(--space-1);
-  border: 1px solid var(--color-gold-line);
+  border: var(--frame-line);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   font-size: var(--text-small);

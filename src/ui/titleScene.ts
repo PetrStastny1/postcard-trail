@@ -3,7 +3,7 @@ import { element } from './element.ts'
 
 /**
  * Four daytime illustrations of the game, as smaller copies in public/title/ so the title stays within its start
- * payload (brief §14): a sunny harbour first, then a tower by the sea, a river bridge and a square. None is named.
+ * payload (brief §14): a sunny harbour first, then a tower by the sea, a river bridge and an arena. None is named.
  */
 const shots = ['CPH06', 'LIS08', 'LON10', 'ROM01'] as const
 

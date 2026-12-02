@@ -239,7 +239,7 @@ svg {
   content: '';
   width: 3.5em;
   margin-top: 0.3em;
-  border-top: 1px solid var(--color-gold-line);
+  border-top: var(--frame-line);
   font-size: var(--text-control);
 }
 
@@ -340,7 +340,7 @@ dialog.window::backdrop {
   align-items: center;
   gap: var(--space-2);
   padding: env(safe-area-inset-top) var(--window-side) 0;
-  border-bottom: 1px solid var(--color-gold-line);
+  border-bottom: var(--frame-line);
   background: var(--color-sky);
   color: var(--color-ink);
 }
