@@ -280,7 +280,64 @@
   const placedCities = cities.map((city) => ({ cityId: city.id, ...Europe.project(city) }))
   const overview = Europe.citiesView(placedCities)
   const viewBox = (view) => `${view.x} ${view.y} ${view.width} ${view.height}`
-  const land = () => Europe.landPaths.map((path) => `<path class="land" d="${path}" />`).join('')
+
+  /**
+   * The outline of europeMap.ts with its corners rounded: each edge is replaced by a curve through the edge midpoints,
+   * so the coast reads as drawn, not as a polygon. Only the outline changes; the cities keep their projected positions.
+   */
+  const smoothLand = Europe.landPaths
+    .map((path) =>
+      path
+        .split('M')
+        .filter(Boolean)
+        .map((ring) => {
+          const points = ring.replace('Z', '').split('L').map((pair) => pair.trim().split(' ').map(Number))
+          const middle = (first, second) => [(first[0] + second[0]) / 2, (first[1] + second[1]) / 2].map((value) => value.toFixed(1)).join(' ')
+          const start = middle(points[points.length - 1], points[0])
+          const curves = points.map((point, index) => `Q${point[0]} ${point[1]} ${middle(point, points[(index + 1) % points.length])}`).join('')
+          return `M${start}${curves}Z`
+        })
+        .join(''),
+    )
+    .map((path) => `<path d="${path}" />`)
+    .join('')
+
+  /*
+   * Each variant paints the same outline its own way with SVG filters and gradients only: A paper grain under an inked,
+   * slightly wavering coast over an engraved sea; B a night map with a gold coast and a soft light; C a watercolour wash
+   * with a bled edge and pigment pooled along the coast. Colours come from the variant tokens (CSS), not from here.
+   */
+  const mapDefs = `<defs>
+    <pattern id="a-sea" width="5" height="5" patternUnits="userSpaceOnUse"><rect class="map-sea-base" width="5" height="5" /><path class="map-sea-line" d="M0 2.5h5" /></pattern>
+    <filter id="a-paper" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.57  0 0 0 0 0.34  0 0 0 0 0.18  0.9 0 0 0 -0.35" result="grain" />
+      <feComposite in="grain" in2="SourceGraphic" operator="in" result="grainOnLand" />
+      <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="grainOnLand" /></feMerge>
+    </filter>
+    <filter id="a-ink"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" result="wave" /><feDisplacementMap in="SourceGraphic" in2="wave" scale="2.2" /></filter>
+    <radialGradient id="b-sea" cx="50%" cy="38%" r="75%"><stop class="map-sea-light" offset="0" /><stop class="map-sea-deep" offset="1" /></radialGradient>
+    <linearGradient id="b-land" x1="0" y1="0" x2="0" y2="1"><stop class="map-land-top" offset="0" /><stop class="map-land-bottom" offset="1" /></linearGradient>
+    <filter id="b-glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6" /></filter>
+    <radialGradient id="c-sea" cx="45%" cy="40%" r="80%"><stop class="map-sea-light" offset="0" /><stop class="map-sea-deep" offset="1" /></radialGradient>
+    <filter id="c-wash" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11" result="bleed" />
+      <feDisplacementMap in="SourceGraphic" in2="bleed" scale="5" result="spread" />
+      <feGaussianBlur in="spread" stdDeviation="0.7" result="wash" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="pigment" />
+      <feColorMatrix in="pigment" type="matrix" values="0 0 0 0 0.89  0 0 0 0 0.66  0 0 0 0 0.33  1.2 0 0 0 -0.45" result="tint" />
+      <feComposite in="tint" in2="wash" operator="in" result="tintOnLand" />
+      <feMerge><feMergeNode in="wash" /><feMergeNode in="tintOnLand" /></feMerge>
+    </filter>
+    <filter id="c-pool" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11" result="bleed" />
+      <feDisplacementMap in="SourceGraphic" in2="bleed" scale="5" result="spread" />
+      <feGaussianBlur in="spread" stdDeviation="1.1" />
+    </filter>
+  </defs>`
+
+  const mapArt = () =>
+    `${mapDefs}<rect class="sea" x="-400" y="-400" width="${Europe.fullMapView.width + 800}" height="${Europe.fullMapView.height + 800}" /><g class="map-shore">${smoothLand}</g><g class="map-land">${smoothLand}</g><g class="map-glow">${smoothLand}</g><g class="map-coast">${smoothLand}</g>`
 
   function cityState(city) {
     if (city.postcard && city.silver && city.gold) return ['is-complete', 'hotová']
@@ -303,7 +360,7 @@
         <div class="map-layout">
           <div class="map-side">
             <div class="map-frame">
-              <svg class="map-svg" viewBox="${viewBox(view)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="sea" x="0" y="0" width="${Europe.fullMapView.width}" height="${Europe.fullMapView.height}" />${land()}</svg>
+              <svg class="map-svg" viewBox="${viewBox(view)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${mapArt()}</svg>
               <div class="map-points" role="group" aria-label="Mapa Evropy"></div>
               ${state.mapView ? '<button class="secondary map-zoom-out" type="button" data-action="zoom-out">Oddálit</button>' : ''}
             </div>
@@ -386,7 +443,7 @@
     const from = Europe.project(fromCity)
     const to = Europe.project(toCity)
     return `<div class="flight" aria-hidden="true">
-      <svg class="flight-map" viewBox="${viewBox(overview)}" preserveAspectRatio="xMidYMid meet"><rect class="sea" x="0" y="0" width="${Europe.fullMapView.width}" height="${Europe.fullMapView.height}" />${land()}
+      <svg class="flight-map" viewBox="${viewBox(overview)}" preserveAspectRatio="xMidYMid meet">${mapArt()}
         <line class="flight-route" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" />
         <circle class="flight-start" cx="${from.x}" cy="${from.y}" r="3" />
         <circle class="flight-end" cx="${to.x}" cy="${to.y}" r="3" />
@@ -599,6 +656,7 @@
       illustrations: [
         'Papír a karty berou krémovou #FFD796 a světla #FFF0C8 osvětleného kamene, inkoust je tmavá námořnická #202740 obrysů ilustrací, kůže je okrová #91562F ztmavená pro kontrast.',
         'Jantarová #E4A855 (medová vrstva) označuje aktuální otázku a odlesky. Ilustrace mají bílý okraj pohlednice, takže se nedotýkají barvy rozhraní a jejich sytost vynikne.',
+        'Mapa jako stará cestovní mapa: papírová pevnina se zrnem, inkoustové mírně roztřesené pobřeží, pobřežní stín a rytinové linky moře. Hotová karta je červený kosočtverec, pohlednice jantarová tečka.',
       ],
     },
     b: {
@@ -634,6 +692,7 @@
       illustrations: [
         'Pozadí je tmavá námořnická #202740 ze stínů a obrysů ilustrací, prohloubená na #141A2E. Zlato je medová #E4A855 osvětleného kamene, krémový text světla #FFF0C8.',
         'Varianta navazuje na večerní a noční scény (odlesky v řece, lampy). Denní scény na tmavém podkladu působí jako prosvětlené okno; scéna má jemnou zlatou dvojitou linku.',
+        'Mapa je noční: moře se světlem uprostřed, pevnina s jemným přechodem a zlaté pobřeží s tlumeným světlem. Hotová karta je krémový kosočtverec se zlatým okrajem, pohlednice zlatá tečka. Ve sbírce je stříbrné razítko stříbrné #C9CFDC a zlaté zlaté #E4A855.',
       ],
     },
     c: {
@@ -672,6 +731,7 @@
       illustrations: [
         'Akvarelové skvrny jsou modrá #426FAD (voda), soumrak #D184A8 a medová #E4A855 (kámen) z palety ilustrací v 14–26 % krytí. Akcentem je modrá vody ztmavená na #2F5D9B pro kontrast.',
         'Ilustrace stojí na bílé v zaobleném okně (rádius 24 px), takže jejich plné barvy jsou nejsilnějším prvkem obrazovky, jako barvy v akvarelovém skicáři.',
+        'Mapa je akvarel: pevnina s rozpitým okrajem a nestejnoměrným pigmentem, u pobřeží zatečená barva a moře tmavší u břehů. Hotová karta je modrý kosočtverec, pohlednice medová tečka.',
       ],
     },
   }

@@ -1052,16 +1052,71 @@
   height: 100%;
 }
 
+/* The map art: shore shading, land, an optional glow and the coast line, each painted by the variant (variants.css). */
 .sea {
+  fill: var(--map-sea-paint);
+}
+
+.map-sea-base {
   fill: var(--map-sea);
 }
 
-.land {
-  fill: var(--map-land);
+.map-sea-line {
+  stroke: var(--map-sea-line);
+  stroke-width: 0.35;
+}
+
+.map-sea-light {
+  stop-color: var(--map-sea-light);
+}
+
+.map-sea-deep {
+  stop-color: var(--map-sea-deep);
+}
+
+.map-land-top {
+  stop-color: var(--map-land-top);
+}
+
+.map-land-bottom {
+  stop-color: var(--map-land-bottom);
+}
+
+.map-shore,
+.map-land,
+.map-glow,
+.map-coast {
   fill-rule: evenodd;
-  stroke: var(--map-coast);
-  stroke-width: 0.8;
+}
+
+.map-shore {
+  fill: none;
+  stroke: var(--map-shore);
+  stroke-width: var(--map-shore-width);
   stroke-linejoin: round;
+  filter: var(--map-shore-filter);
+}
+
+.map-land {
+  fill: var(--map-land-paint);
+  filter: var(--map-land-filter);
+}
+
+.map-glow {
+  display: var(--map-glow-display);
+  fill: none;
+  stroke: var(--map-coast);
+  stroke-width: 2.4;
+  opacity: 0.3;
+  filter: url(#b-glow);
+}
+
+.map-coast {
+  fill: none;
+  stroke: var(--map-coast);
+  stroke-width: var(--map-coast-width);
+  stroke-linejoin: round;
+  filter: var(--map-coast-filter);
 }
 
 .map-points {
@@ -1090,10 +1145,14 @@
   background: var(--marker-none);
 }
 
+/* A completed card is a diamond, so it differs from a postcard by shape, not only by colour. */
 .map-point.is-complete span {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border-color: var(--marker-complete-line);
   background: var(--marker-complete);
+  transform: rotate(45deg);
 }
 
 .map-point.is-postcard span {
@@ -1153,7 +1212,10 @@
 }
 
 .legend-dot.is-complete {
+  border-radius: 2px;
+  border-color: var(--marker-complete-line);
   background: var(--marker-complete);
+  transform: rotate(45deg) scale(0.9);
 }
 
 .legend-dot.is-postcard {
