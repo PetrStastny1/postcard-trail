@@ -47,7 +47,7 @@ button {
 button:focus-visible {
   outline: var(--focus-ring) solid var(--color-focus);
   outline-offset: var(--border);
-  box-shadow: 0 0 0 calc(var(--focus-ring) * 2) var(--color-paper);
+  box-shadow: 0 0 0 calc(var(--focus-ring) * 2) var(--color-focus-halo);
 }
 
 svg {
@@ -76,8 +76,8 @@ svg {
 
 /*
  * While a route loads after Play, Continue or Discard and start, a bar across the top of the viewport says the game
- * is working: a navy track, visible on the cream screens, with an amber segment, visible on the navy window bars. It
- * lets clicks through and moves only where the system and the settings allow motion.
+ * is working: a sea-blue track, visible on the sandstone screens and the sky bars, with a gold segment. It lets clicks
+ * through and moves only where the system and the settings allow motion.
  */
 #app[aria-busy='true'] {
   cursor: progress;
@@ -96,7 +96,7 @@ svg {
 
 #app[aria-busy='true']::before {
   right: 0;
-  background: var(--color-ink);
+  background: var(--color-sea);
 }
 
 #app[aria-busy='true']::after {
@@ -150,25 +150,27 @@ svg {
   min-width: var(--hit-target);
   min-height: var(--hit-target);
   padding: 0 var(--space-4);
-  border: var(--border) solid var(--color-ink);
-  border-radius: var(--radius-md);
-  font-weight: var(--weight-bold);
+  border: var(--border-control) solid var(--color-sea);
+  border-radius: var(--radius-full);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
 }
 
+/* Gold with a gilded edge, which keeps the button's outline at 3:1 against the sandstone. */
 .primary {
+  border-color: var(--color-gold-text);
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
 .secondary {
-  background: var(--color-on-ink);
+  background: var(--color-surface);
 }
 
-/* Play keeps its amber on hover and a locked tile stays flat; only devices that really hover get the hover tone. */
+/* Play keeps its gold on hover and a locked tile stays flat; only devices that really hover get the hover tone. */
 @media (hover: hover) {
   .secondary:not([data-locked]):hover {
-    background: var(--color-paper-deep);
+    background: var(--color-sky);
   }
 }
 
@@ -181,28 +183,33 @@ svg {
   scroll-padding-bottom: calc(var(--space-8) + var(--focus-ring) * 2);
 }
 
-/* Logo: two bold lines under an amber arc that evokes a bridge. Also used by the static loading screen. */
+/* Logo: two lines of spaced serif capitals over a short gold rule. Also used by the static loading screen. */
 .logo {
   display: grid;
   justify-items: center;
   margin: 0;
   color: var(--color-ink);
-  font-size: var(--text-display);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
+  font-family: var(--font-display);
+  font-size: var(--text-logo);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-logo);
+  line-height: 1;
   text-align: center;
+  text-transform: uppercase;
 }
 
-.logo-arc {
-  width: 5.5em;
-  height: auto;
-  margin-bottom: -0.35em;
-  stroke: var(--color-accent);
-  stroke-width: 9;
-}
-
+/* The tracking also follows the last letter; the indent puts the visible word back in the middle. */
 .logo-line {
   display: block;
+  margin-inline-start: var(--tracking-logo);
+}
+
+.logo::after {
+  content: '';
+  width: 3.5em;
+  margin-top: 0.3em;
+  border-top: 1px solid var(--color-gold-line);
+  font-size: var(--text-control);
 }
 
 /* Static loading screen from index.html */
@@ -230,7 +237,7 @@ svg {
   width: 8rem;
   height: var(--space-2);
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, var(--color-ink) 0 35%, var(--color-separator) 35%);
+  background: linear-gradient(90deg, var(--color-sea) 0 35%, var(--color-separator) 35%);
 }
 
 .boot-error {
@@ -294,6 +301,7 @@ dialog.window::backdrop {
   background: var(--color-scrim);
 }
 
+/* The bars: light sky over a gold rule, the title in spaced serif capitals. */
 .window-bar {
   display: grid;
   flex: none;
@@ -301,8 +309,9 @@ dialog.window::backdrop {
   align-items: center;
   gap: var(--space-2);
   padding: env(safe-area-inset-top) var(--window-side) 0;
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  border-bottom: 1px solid var(--color-gold-line);
+  background: var(--color-sky);
+  color: var(--color-ink);
 }
 
 .window-title {
@@ -312,10 +321,13 @@ dialog.window::backdrop {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: var(--text-control);
-  font-weight: var(--weight-semibold);
+  font-family: var(--font-display);
+  font-size: var(--text-bar);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-caps);
   line-height: var(--leading-tight);
   text-align: center;
+  text-transform: uppercase;
 }
 
 .window-home {
@@ -325,12 +337,15 @@ dialog.window::backdrop {
   border: 0;
   border-radius: var(--radius-full);
   background: transparent;
-  font-weight: var(--weight-semibold);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* Amber on the navy bar, drawn inside the button so no part of it falls on the cream below the bar or is cut off. */
+/* Drawn inside the button, so no part of it falls past the bar's gold rule or is cut off. */
 .window-bar button:focus-visible {
-  outline-color: var(--color-accent);
   outline-offset: calc(var(--focus-ring) * -1);
   box-shadow: none;
 }

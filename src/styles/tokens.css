@@ -1,29 +1,74 @@
 /*
  * Design tokens for Postcard Trail: the only source of colours, type, spacing and motion.
- * Interface palette from brief §9. The game uses one fixed warm palette, no dark mode.
+ * "Daytime harbour" (docs/design/README.md): variant B of docs/design/style-variants/ in a sunny morning palette of
+ * light sky, sandstone and sea blue with gold as the accent. The game uses this one light palette, no dark mode.
  */
+
+/*
+ * Headings and the logo: Bodoni Moda (SIL Open Font License 1.1, public/fonts/OFL.txt), served with the game so it looks
+ * the same on Windows and Android. Variable weight 400–700 and optical size, subset to Latin and Latin Extended-A.
+ */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/bodoni-moda.woff2') format('woff2');
+}
 
 :root {
   color-scheme: light;
 
-  /* Interface colours */
-  --color-paper: #fff4e0;
-  --color-paper-deep: #f7e3bf;
-  --color-ink: #151f44;
-  --color-ink-soft: #3a4366;
+  /* Interface colours. Ratios against --color-paper are in docs/design/README.md. */
+  --color-paper: #f7f2e8; /* sandstone in the sun: the ground of every screen */
+  --color-paper-deep: #ece2cf; /* deeper sandstone: tinted notes and empty places */
+  --color-surface: #fffdf8; /* the face of choices, cards and secondary buttons */
+  --color-sky: #e4eff6; /* light morning sky: the bars and the sheet heads */
+  --color-sea: #1f5f8a; /* sea blue: the lines of controls and the selected state */
+  --color-on-sea: #ffffff;
+  --color-ink: #12324d; /* deep harbour blue: text */
+  --color-ink-soft: #445a6e;
   --color-on-ink: #ffffff;
-  --color-accent: #ffbf36;
-  --color-on-accent: #151f44;
-  --color-correct: #186045;
+  --color-accent: #e9b04f; /* gold from variant B: the one filled action and the current place */
+  --color-accent-deep: #d99a33;
+  --color-on-accent: #12324d;
+  --color-gold-line: #b98a3e; /* decorative gold rules and the gallery frame, never the only edge of a control */
+  --color-gold-text: #7a5719; /* gold as text on the light ground */
+  --color-correct: #1d6b45;
   --color-on-correct: #ffffff;
-  --color-wrong: #9c2e32;
+  --color-wrong: #a83a32;
   --color-on-wrong: #ffffff;
-  --color-focus: #151f44;
-  --color-focus-halo: #ffbf36;
-  --color-separator: rgb(21 31 68 / 18%);
-  --color-scrim: rgb(21 31 68 / 72%);
+  --color-focus: #12324d;
+  --color-focus-halo: #ffffff;
+  --color-separator: rgb(18 50 77 / 16%);
+  --color-scrim: rgb(18 50 77 / 55%);
 
-  /* Illustration palette, used by placeholder scenes and the title animation */
+  /* Collection pieces: an ochre postcard, a cool steel silver stamp and a warm gold stamp. */
+  --color-postcard: #9a5a2c;
+  --color-silver: #6b7788;
+  --color-silver-light: #dfe4ea;
+  --color-gold: #e9b04f;
+
+  /* The gallery frame around every illustration: a gold line, a light mat, a fine inner line. */
+  --frame-mat: 6px;
+  --frame-color: #fffaf0;
+  --frame-line: 1px solid var(--color-gold-line);
+  --frame-inner: inset 0 0 0 3px var(--frame-color), inset 0 0 0 4px rgb(185 138 62 / 55%);
+  --frame-shadow: 0 1px 2px rgb(18 50 77 / 10%), 0 12px 24px -16px rgb(18 50 77 / 45%);
+
+  /* The painted map: a sea of light water, sandstone land with a gold coast. */
+  --map-sea: #d3e6f1;
+  --map-sea-light: #e8f2f8;
+  --map-land-top: #f6ead2;
+  --map-land-bottom: #ead7b2;
+  --map-shore: rgb(31 95 138 / 22%);
+  --map-coast: var(--color-gold-line);
+
+  /* The title over the illustrations: the panel's ground and the veil that leads into it. */
+  --title-veil: rgb(247 242 232 / 0%);
+  --title-panel: rgb(247 242 232 / 94%);
+
+  /* Illustration palette from brief §9, used by the placeholder scenes (tools/content/placeholders.ts) */
   --scene-stone: #e4a855;
   --scene-cream: #ffd796;
   --scene-light: #fff0c8;
@@ -38,18 +83,28 @@
   --scene-underground-green: #3e5b46;
   --scene-underground-ivory: #f0dec0;
 
-  /* Typography */
+  /* Typography: a Didot-style serif for the logo, bars and headings, the system sans for everything read and pressed. */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bodoni Moda', Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif;
+  --text-logo: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); /* 36–56 px */
   --text-display: clamp(1.5rem, 1rem + 2.5vw, 2.5rem); /* 24–40 px headings */
   --text-title: 1.5rem;
+  --text-bar: 1.0625rem; /* 17 px: the bar titles in the serif */
   --text-question: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); /* 18–24 px */
   --text-control: 1rem; /* choices and controls 16 px */
   --text-small: 0.875rem;
+  --text-score: clamp(3.5rem, 2.5rem + 5vw, 5rem);
   --weight-regular: 400;
+  --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 800;
+  --weight-display: 500; /* the serif: never its hairline 400 at small sizes */
   --leading-tight: 1.15;
   --leading-normal: 1.4;
+  --tracking-logo: 0.14em;
+  --tracking-caps: 0.08em; /* the serif bar titles in capitals */
+  --tracking-button: 0.05em; /* buttons in capitals */
+  --tracking-chip: 0.08em;
 
   /* Spacing: 4 px grid, 8 px default gap */
   --space-1: 4px;
@@ -63,11 +118,15 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
+  --radius-card: 14px;
   --radius-full: 999px;
   --border: 2px;
+  --border-control: 1.5px;
   --focus-ring: 3px;
   --hit-target: 44px;
   --primary-height: 56px;
+  --choice-height: var(--hit-target);
+  --choice-key: 26px;
   --play-max-width: 1360px;
 
   /* Motion from brief §8 */
@@ -77,5 +136,26 @@
   --duration-result: 220ms;
   --duration-scene: 250ms;
   --duration-postcard: 550ms;
-  --duration-title-loop: 8000ms;
+  /* Variant B: a screen fades in out of the sandstone, the scene after the flight comes out of the light. */
+  --duration-screen-in: 480ms;
+  --duration-scene-in: 500ms;
+  /* The title: each illustration holds for one shot under a slow camera, cross-fading into the next. */
+  --duration-title-shot: 6000ms;
+  --title-shots: 4;
+}
+
+/*
+ * A computer (1024 × 768 and larger): larger type, choices and buttons, so the panel beside the scene is not small.
+ * Short landscape frames and phones keep the sizes above.
+ */
+@media (min-width: 64rem) and (min-height: 45rem) {
+  :root {
+    --text-bar: 1.25rem; /* 20 px */
+    --text-question: clamp(1.625rem, 1rem + 1.2vw, 2rem); /* 26–32 px */
+    --text-control: 1.1875rem; /* 19 px */
+    --text-small: 1rem; /* 16 px */
+    --primary-height: 64px;
+    --choice-height: 64px;
+    --choice-key: 32px;
+  }
 }

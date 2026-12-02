@@ -413,6 +413,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       svg.append(node)
       return node
     }
+    // The land's paint, coloured by the stop classes from the tokens (see .flight .map-land).
+    svg.innerHTML = '<defs><linearGradient id="flight-land-paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="map-land-top" /><stop offset="1" class="map-land-bottom" /></linearGradient></defs>'
     for (const path of landPaths) shape('path', { class: 'map-land', d: path })
     // A flag question's city has no place yet: the flight ends at a question mark in the middle of the cut.
     const target = to?.point ?? { x: flightCut.x + flightCut.width / 2, y: flightCut.y + flightCut.height / 2 }

@@ -1,6 +1,7 @@
 /*
  * Map, city detail, route change, summaries, collection and daily challenge. Derived from the approved game screen:
- * the same navy bar, paper ground, ink-bordered controls and amber primary. Values come only from tokens.css.
+ * the same sky bar, sandstone ground, sea-blue controls, gold primary, serif headings and gallery-framed illustrations.
+ * Values come only from tokens.css.
  */
 
 /* A window that fills the screen slot: the bar on top, the body scrolls under it. */
@@ -26,14 +27,17 @@
   font-size: var(--text-question);
 }
 
+/* Section headings in the serif, never in its hairline weight. */
 .section-title {
   margin: 0;
-  font-size: var(--text-control);
-  font-weight: var(--weight-bold);
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
 }
 
 .star-rating {
-  color: var(--color-ink);
+  color: var(--color-gold-text);
   font-size: var(--text-question);
   letter-spacing: var(--space-1);
   line-height: var(--leading-tight);
@@ -53,9 +57,7 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  border: var(--border) solid var(--color-ink);
   border-radius: var(--radius-md);
-  background: var(--color-paper-deep);
 }
 
 /* Map: the cut of Europe around the cities above the list in portrait, beside it in landscape. */
@@ -75,9 +77,10 @@
   width: min(100%, 32rem);
   aspect-ratio: 367 / 370;
   overflow: hidden;
-  border: var(--border) solid var(--color-ink);
+  border: var(--frame-line);
   border-radius: var(--radius-md);
-  background: var(--color-on-ink);
+  background: radial-gradient(120% 90% at 20% 10%, var(--map-sea-light), var(--map-sea) 70%);
+  box-shadow: var(--frame-shadow);
 }
 
 .map-art,
@@ -89,12 +92,25 @@
   height: 100%;
 }
 
+/*
+ * Painted, as in variant B: sandstone land in a soft gradient (the paint is defined in the map's svg) with a gold coast
+ * and a band of shallow water along it.
+ */
 .map-land {
-  fill: var(--color-paper-deep);
+  fill: url('#map-land-paint');
   fill-rule: evenodd;
-  stroke: var(--color-ink-soft);
+  stroke: var(--map-coast);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 4px var(--map-shore));
+}
+
+.map-land-top {
+  stop-color: var(--map-land-top);
+}
+
+.map-land-bottom {
+  stop-color: var(--map-land-bottom);
 }
 
 /* A 44 px target around the small mark: a city's right answers over its stamp dots, or a group in words. */
@@ -134,12 +150,31 @@
   height: var(--space-6);
   border: var(--border) solid var(--color-ink);
   border-radius: var(--radius-full);
-  background: var(--color-on-ink);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-size: var(--text-small);
   font-weight: var(--weight-bold);
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+/* A complete card (the postcard and both stamps) is a gold diamond, told apart from a round city by its shape. */
+.map-dot[data-complete='true'] {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: none;
+}
+
+.map-dot[data-complete='true']::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border: var(--border) solid var(--color-ink);
+  border-radius: 3px;
+  background: var(--color-gold);
+  transform: rotate(45deg);
 }
 
 .map-pips {
@@ -152,7 +187,7 @@
   height: var(--space-2);
   border: 1px solid var(--color-ink);
   border-radius: var(--radius-full);
-  background: var(--color-on-ink);
+  background: var(--color-surface);
 }
 
 .map-pip[data-earned='true'] {
@@ -166,8 +201,8 @@
   height: 28px;
   padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  background: var(--color-sea);
+  color: var(--color-on-sea);
   font-size: var(--text-small);
   font-weight: var(--weight-bold);
   line-height: 1;
@@ -186,7 +221,7 @@
 
 /* A focused group turns its label to the light side, so the ring around it is seen even where the label fills it. */
 .map-cluster:focus-visible .map-group {
-  background: var(--color-on-ink);
+  background: var(--color-surface);
   color: var(--color-ink);
 }
 
@@ -194,7 +229,7 @@
   position: absolute;
   padding: 0 var(--space-1);
   border-radius: var(--radius-sm);
-  background: var(--color-on-ink);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
@@ -262,9 +297,9 @@
   width: 100%;
   min-height: var(--hit-target);
   padding: var(--space-1) var(--space-3);
-  border: var(--border) solid var(--color-ink);
+  border: var(--border-control) solid var(--color-sea);
   border-radius: var(--radius-md);
-  background: var(--color-on-ink);
+  background: var(--color-surface);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   text-align: left;
@@ -287,7 +322,7 @@
 @media (hover: hover) {
   .city-row:hover,
   .postcard-card:hover {
-    background: var(--color-paper-deep);
+    background: var(--color-sky);
   }
 }
 
@@ -382,8 +417,10 @@
 }
 
 .city-score strong {
-  font-size: var(--text-title);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .tiles {
@@ -418,8 +455,9 @@
   width: var(--primary-height);
   height: var(--primary-height);
   padding: 0;
-  border: var(--border) solid var(--color-ink);
+  border: var(--border-control) solid var(--color-sea);
   border-radius: var(--radius-md);
+  background: var(--color-surface);
   font-size: var(--text-title);
   font-weight: var(--weight-bold);
 }
@@ -439,19 +477,19 @@
 
 .tile[data-tile='wrong'] {
   border-color: var(--color-wrong);
-  background: var(--color-on-ink);
   color: var(--color-wrong);
 }
 
 .tile[data-tile='unplayed'] {
   border-style: dashed;
   border-color: var(--color-ink-soft);
+  background: transparent;
   color: var(--color-ink-soft);
 }
 
 @media (hover: hover) {
   .tile[data-tile='wrong']:hover {
-    background: var(--color-paper-deep);
+    background: var(--color-sky);
   }
 }
 
@@ -677,8 +715,9 @@
 
 .game-change-title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--text-title);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
 }
 
@@ -714,10 +753,11 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 }
 
 .summary-score-value {
-  font-size: var(--text-display);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-display);
+  font-size: var(--text-score);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .summary-stats {
@@ -865,7 +905,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 }
 
 .new-item .postcard-art {
-  border-width: 1px;
+  --frame-mat: 3px;
   border-radius: var(--radius-sm);
 }
 
@@ -913,7 +953,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   gap: var(--space-2);
   margin-inline: calc(var(--window-side) * -1);
   padding: var(--space-2) var(--window-side) max(var(--space-3), env(safe-area-inset-bottom));
-  border-top: 1px solid var(--color-separator);
+  border-top: 1px solid var(--color-gold-line);
   background: var(--color-paper);
 }
 
@@ -968,9 +1008,9 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  border: var(--border) solid var(--color-ink);
-  border-radius: var(--radius-md);
-  background: var(--color-on-ink);
+  border: 1px solid var(--color-gold-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
 }
 
 .level-card[data-locked='true'] {
@@ -993,8 +1033,9 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   align-items: center;
   gap: var(--space-2);
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--text-title);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
 }
 
@@ -1068,25 +1109,33 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 
 .stamp[data-piece='postcard'],
 .map-pip[data-piece='postcard'] {
-  --stamp-fill: var(--scene-ochre);
+  --stamp-fill: var(--color-postcard);
   --stamp-on: var(--color-on-ink);
 }
 
+/* Silver is a cool light steel with a steel edge, gold a warm gold with a gilded edge: never mistaken for each other. */
 .stamp[data-piece='silver'],
 .map-pip[data-piece='silver'] {
-  --stamp-fill: var(--color-ink-soft);
-  --stamp-on: var(--color-on-ink);
+  --stamp-fill: var(--color-silver-light);
+  --stamp-on: var(--color-ink);
+  --stamp-edge: var(--color-silver);
 }
 
 .stamp[data-piece='gold'],
 .map-pip[data-piece='gold'] {
-  --stamp-fill: var(--color-accent);
+  --stamp-fill: var(--color-gold);
   --stamp-on: var(--color-on-accent);
+  --stamp-edge: var(--color-gold-text);
 }
 
 .stamp[data-earned='true'] {
+  border-color: var(--stamp-edge, var(--color-ink));
   background: var(--stamp-fill);
   color: var(--stamp-on);
+}
+
+.map-pip[data-earned='true'] {
+  border-color: var(--stamp-edge, var(--color-ink));
 }
 
 .stamp[data-earned='false'] {
@@ -1216,10 +1265,10 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   grid-template-rows: auto auto auto 1fr;
   justify-items: center;
   gap: var(--space-1);
-  padding: var(--space-1) var(--space-1) var(--space-2);
-  border: var(--border) solid var(--color-ink);
-  border-radius: var(--radius-md);
-  background: var(--color-on-ink);
+  padding: var(--space-2);
+  border: var(--border-control) solid var(--color-sea);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
   text-align: center;
 }
 
@@ -1230,7 +1279,7 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 }
 
 .postcard-card .postcard-art {
-  border-width: 0;
+  --frame-mat: 4px;
   border-radius: var(--radius-sm);
 }
 
@@ -1242,7 +1291,8 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 }
 
 .postcard-name {
-  font-size: var(--text-small);
+  font-family: var(--font-display);
+  font-size: var(--text-control);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   overflow-wrap: anywhere;
@@ -1306,8 +1356,9 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 
 .daily-heading {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
 }
 
@@ -1337,9 +1388,9 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   gap: var(--space-1);
   min-width: 0;
   padding: var(--space-2) var(--space-1);
-  border: var(--border) solid var(--color-ink);
+  border: 1px solid var(--color-gold-line);
   border-radius: var(--radius-md);
-  background: var(--color-on-ink);
+  background: var(--color-surface);
   font-size: var(--text-small);
   line-height: var(--leading-tight);
   text-align: center;
@@ -1366,8 +1417,8 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
   width: var(--space-6);
   height: var(--space-6);
   border-radius: var(--radius-full);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  background: var(--color-sea);
+  color: var(--color-on-sea);
   font-weight: var(--weight-bold);
 }
 

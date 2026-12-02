@@ -22,7 +22,7 @@ import { storageNotice } from '../ui/storageNotice.ts'
 import { titleScreen } from '../ui/title.ts'
 import { gameMode, type GameCompletion } from './gameController.ts'
 import { completeFinishedGame, gameMatchesStops, nextGameStart } from './games.ts'
-import { activeGameStorageKey, loadPlaceholderSceneIds, loadStops, startPlay, type PlaySession } from './play.ts'
+import { activeGameStorageKey, loadPlaceholderSceneIds, loadStops, reducedMotion, startPlay, type PlaySession } from './play.ts'
 import { changeSettings, type SettingsChange } from './settings.ts'
 import type { GameSession } from './start.ts'
 
@@ -60,6 +60,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       onOpenMap: openMap,
       onOpenCollection: openCollection,
       onOpenSettings: () => openSettings('title-settings'),
+      still: reducedMotion(session),
     })
   }
   let renderScreen = renderTitle

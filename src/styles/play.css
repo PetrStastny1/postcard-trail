@@ -4,9 +4,8 @@
   cursor: default;
 }
 
-/* Amber on the navy bar, drawn inside the button so no part of it falls on the cream below the bar or is cut off. */
+/* Drawn inside the button, so no part of it falls past the bar's gold rule or is cut off. */
 .play-bar button:focus-visible {
-  outline-color: var(--color-accent);
   outline-offset: calc(var(--focus-ring) * -1);
   box-shadow: none;
 }
@@ -25,17 +24,24 @@
   align-items: center;
   padding: env(safe-area-inset-top) max(var(--space-2), env(safe-area-inset-right))
     0 max(var(--space-2), env(safe-area-inset-left));
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  border-bottom: 1px solid var(--color-gold-line);
+  background: var(--color-sky);
+  color: var(--color-ink);
 }
 
+/* The city and the question number in spaced serif capitals, as every bar title. */
 .play-title {
   margin: 0;
   overflow: hidden;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: var(--weight-semibold);
+  font-family: var(--font-display);
+  font-size: var(--text-bar);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
 }
 
 .zoom-button {
@@ -94,8 +100,8 @@
   content: '';
   position: absolute;
   inset: 50% 0 auto;
-  height: 2px;
-  background: var(--color-ink);
+  height: 1.5px;
+  background: var(--color-sea);
   transform: translateY(-50%);
 }
 
@@ -103,37 +109,42 @@
   position: relative;
   width: 10px;
   height: 10px;
-  border: 2px solid var(--color-ink);
+  border: 1.5px solid var(--color-sea);
   border-radius: var(--radius-full);
   background: var(--color-paper);
 }
 
 .trail .done {
-  background: var(--color-ink);
+  background: var(--color-sea);
 }
 
 .trail .current {
   width: 18px;
   height: 18px;
-  border-width: 3px;
+  border: var(--border) solid var(--color-gold-text);
   background: var(--color-accent);
 }
 
+/* Labels in small spaced capitals: the level in gold on the sandstone, the streak in sea blue. */
 .difficulty,
 .streak {
   margin: 0;
   padding: 0 var(--space-2);
-  border: var(--border) solid var(--color-ink);
+  border: var(--border-control) solid var(--color-gold-text);
   border-radius: var(--radius-full);
+  color: var(--color-gold-text);
   font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-chip);
   line-height: 1.5;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .streak {
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  border-color: var(--color-sea);
+  background: var(--color-sea);
+  color: var(--color-on-sea);
 }
 
 .scene {
@@ -152,9 +163,7 @@
   margin: 0;
   aspect-ratio: 1;
   overflow: hidden;
-  border: var(--border) solid var(--color-ink);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
-  background: var(--color-ink);
 }
 
 /* A final scene has no description band below it to round its lower corners. */
@@ -162,18 +171,34 @@
   border-radius: var(--radius-md);
 }
 
+/*
+ * The gallery frame of every illustration (the game, the result, the zoom, the question detail, the collection and the
+ * summary): a gold line, a light mat with a fine inner gold line, and a soft shadow on the wall.
+ */
+.scene-frame,
+.zoom-art,
+.postcard-art {
+  padding: var(--frame-mat);
+  border: var(--frame-line);
+  background: var(--frame-color);
+  box-shadow: var(--frame-inner), var(--frame-shadow);
+}
+
 .scene-art {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: scene-in var(--duration-scene) var(--ease-in-out);
+  border-radius: var(--radius-sm);
+  animation: scene-in var(--duration-scene-in) var(--ease-out);
 }
 
-/* §8: the next scene fades in. */
+/* §8: the next scene comes out of the morning light, as the camera settles on it after the flight. */
 @keyframes scene-in {
   from {
-    opacity: 0;
+    opacity: 0.2;
+    filter: brightness(1.6) saturate(0.6);
+    transform: scale(1.04);
   }
 }
 
@@ -183,31 +208,33 @@
   min-height: 2.5rem;
   margin: 0;
   padding: var(--space-1) var(--space-3);
+  border: var(--frame-line);
+  border-top: 0;
   border-radius: 0 0 var(--radius-md) var(--radius-md);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  background: var(--color-paper-deep);
+  color: var(--color-ink);
   font-size: var(--text-small);
   line-height: var(--leading-tight);
 }
 
 .zoom-button {
   position: absolute;
-  right: var(--space-2);
-  bottom: var(--space-2);
-  border: var(--border) solid var(--color-ink);
-  background: var(--color-paper);
+  right: calc(var(--frame-mat) + var(--space-2));
+  bottom: calc(var(--frame-mat) + var(--space-2));
+  border: var(--border-control) solid var(--color-sea);
+  background: var(--color-surface);
   color: var(--color-ink);
 }
 
 /*
- * Over the picture the ring is drawn inside the button, over its navy edge and the outer part of its cream face, so
- * wherever the ring is looked at across it changes cream to navy, whatever the scene behind, and cream still frames the
- * icon. The cream halo outside parts the button from a dark picture.
+ * Over the picture the ring is drawn inside the button, over its sea-blue edge and the outer part of its light face, so
+ * wherever the ring is looked at across it changes light to dark, whatever the scene behind, and the light face still
+ * frames the icon. The white halo outside parts the button from a dark picture.
  */
 .scene-frame .zoom-button:focus-visible {
   outline-width: calc(var(--focus-ring) * 2);
   outline-offset: calc(var(--focus-ring) * -2);
-  box-shadow: 0 0 0 var(--focus-ring) var(--color-paper);
+  box-shadow: 0 0 0 var(--focus-ring) var(--color-focus-halo);
 }
 
 .scene-loading,
@@ -229,7 +256,7 @@
   width: 40%;
   height: 6px;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, var(--color-ink) 0 35%, var(--color-separator) 35%);
+  background: linear-gradient(90deg, var(--color-sea) 0 35%, var(--color-separator) 35%);
 }
 
 .scene-error p {
@@ -254,7 +281,7 @@
 .question {
   margin: 0;
   font-size: var(--text-question);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
 }
 
@@ -286,13 +313,13 @@
   gap: var(--space-2);
   width: 100%;
   height: 100%;
-  min-height: var(--hit-target);
+  min-height: var(--choice-height);
   padding: var(--space-1) var(--space-2);
-  border: var(--border) solid var(--color-ink);
+  border: var(--border-control) solid var(--color-sea);
   border-radius: var(--radius-md);
-  background: var(--color-on-ink);
+  background: var(--color-surface);
   text-align: left;
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
   transition: background-color var(--duration-choice) var(--ease-out);
 }
@@ -304,18 +331,22 @@
 }
 
 .choice:hover:not(:disabled) {
-  background: var(--color-paper-deep);
+  background: var(--color-sky);
 }
 
+/* The shortcut as a serif numeral in a gold ring, as in variant B. */
 .choice-key {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: var(--choice-key);
+  height: var(--choice-key);
+  border: 1px solid var(--color-gold-line);
   border-radius: var(--radius-full);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-  font-size: var(--text-small);
+  color: var(--color-gold-text);
+  font-family: var(--font-display);
+  font-size: calc(var(--choice-key) * 0.62);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
 }
 
 /*
@@ -333,8 +364,8 @@
   transform: translateY(-50%);
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: var(--choice-key);
+  height: var(--choice-key);
   border: var(--border) solid currentColor;
   border-radius: var(--radius-full);
   background: var(--color-on-ink);
@@ -368,8 +399,8 @@
 
 .choice.is-correct .choice-key,
 .choice.is-wrong .choice-key {
-  background: var(--color-on-ink);
-  color: var(--color-ink);
+  border-color: currentColor;
+  color: inherit;
 }
 
 /* Inactive choices: after the answer and while the scene loads. Contrast stays AA. */
@@ -380,8 +411,10 @@
   color: var(--color-ink-soft);
 }
 
+[data-state='result'] .choice:not(.is-correct, .is-wrong) .choice-key,
 [data-state='loading'] .choice-key {
-  background: var(--color-ink-soft);
+  border-color: var(--color-ink-soft);
+  color: var(--color-ink-soft);
 }
 
 /* 50:50 keeps the slot so the grid and the remaining shortcuts do not move. */
@@ -407,7 +440,7 @@
   min-height: var(--hit-target);
   margin: 0 calc(var(--side) * -1);
   padding: var(--space-2) var(--side) max(var(--space-3), env(safe-area-inset-bottom));
-  border-top: 1px solid var(--color-separator);
+  border-top: 1px solid var(--color-gold-line);
   background: var(--color-paper);
 }
 
@@ -439,15 +472,16 @@
   flex: 1;
   height: 8px;
   overflow: hidden;
-  border: 1px solid var(--color-ink);
+  border: 1px solid var(--color-sea);
   border-radius: var(--radius-full);
+  background: var(--color-sky);
 }
 
 .timer-fill {
   display: block;
   width: 72%;
   height: 100%;
-  background: var(--color-ink);
+  background: var(--color-sea);
 }
 
 .lifelines {
@@ -488,9 +522,9 @@
   min-width: var(--hit-target);
   min-height: var(--hit-target);
   padding: 0 var(--space-3);
-  border: var(--border) solid var(--color-ink);
+  border: var(--border-control) solid var(--color-sea);
   border-radius: var(--radius-full);
-  background: var(--color-on-ink);
+  background: var(--color-surface);
   font-weight: var(--weight-bold);
 }
 
@@ -851,7 +885,7 @@ dialog.window.zoom-window[open] {
   max-height: 100dvh;
   margin: 0;
   border-radius: 0;
-  background: var(--color-ink);
+  background: var(--color-paper);
 }
 
 .zoom-scene {
@@ -1080,7 +1114,7 @@ dialog.window.zoom-window[open] {
   z-index: 1;
   min-height: 0;
   overflow: hidden;
-  background: var(--color-paper);
+  background: radial-gradient(120% 90% at 20% 10%, var(--map-sea-light), var(--map-sea) 70%);
 }
 
 .play-main {
@@ -1098,15 +1132,11 @@ dialog.window.zoom-window[open] {
 }
 
 .flight .map-land {
-  fill: var(--color-paper-deep);
-  fill-rule: evenodd;
-  stroke: var(--color-ink-soft);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
+  fill: url('#flight-land-paint');
 }
 
 .flight-line {
-  stroke: var(--color-ink);
+  stroke: var(--color-sea);
   stroke-width: 2;
   stroke-dasharray: 4 6;
   vector-effect: non-scaling-stroke;
@@ -1121,7 +1151,7 @@ dialog.window.zoom-window[open] {
 
 .flight-name {
   fill: var(--color-ink);
-  stroke: var(--color-paper);
+  stroke: var(--color-surface);
   stroke-width: calc(4px * var(--unit));
   paint-order: stroke;
   font-size: calc(var(--text-small) * var(--unit));
@@ -1130,13 +1160,13 @@ dialog.window.zoom-window[open] {
 
 .flight-dot {
   fill: var(--color-accent);
-  stroke: var(--color-ink);
+  stroke: var(--color-gold-text);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
 
 .flight-unknown circle {
-  fill: var(--color-ink);
+  fill: var(--color-sea);
 }
 
 /* No outline from the icons' stroke on every svg: drawn over the thin glyph, it hid the question mark. */

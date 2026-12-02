@@ -39,6 +39,9 @@ const postcardSrc = (city: CatalogCity) => `${import.meta.env.BASE_URL}${city.po
 /** "3 of 10 right", the words behind the visible "3/10". */
 const correctSpoken = ({ knowledge }: MapCity) => t('map.correctSpoken', { correct: knowledge.correct, total: knowledge.total })
 
+/** A complete card: the postcard and both stamps; the map marks it with a diamond instead of a round dot. */
+const isComplete = (card: CityCard) => collectionPieces.every((piece) => card.pieces[piece].earned)
+
 /** The three stamp dots under a city's number on the map, filled once collected. */
 function mapPips(card: CityCard): HTMLSpanElement {
   return element(
@@ -62,7 +65,9 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
 
   const land = landPaths.map((path) => `<path class="map-land" d="${path}" />`).join('')
   const outline = element('div', { class: 'map-art', role: 'img', 'aria-label': t('map.label') })
-  outline.innerHTML = `<svg viewBox="${overview.x} ${overview.y} ${overview.width} ${overview.height}" aria-hidden="true">${land}</svg>`
+  // The land's paint, coloured by the stop classes from the tokens (see .map-land in screens.css).
+  const paint = '<defs><linearGradient id="map-land-paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="map-land-top" /><stop offset="1" class="map-land-bottom" /></linearGradient></defs>'
+  outline.innerHTML = `<svg viewBox="${overview.x} ${overview.y} ${overview.width} ${overview.height}" aria-hidden="true">${paint}${land}</svg>`
   const svg = outline.querySelector('svg') as SVGSVGElement
   const points = element('div', { class: 'map-points' })
   const frame = element('div', { class: 'map-frame' }, outline, points)
@@ -131,7 +136,7 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
             'data-city-ids': cluster.cityIds[0],
             'data-focus-id': focusId,
           },
-          element('span', { class: 'map-dot', 'aria-hidden': 'true' }, String(entries[0].knowledge.correct)),
+          element('span', { class: 'map-dot', 'aria-hidden': 'true', 'data-complete': String(isComplete(entries[0].card)) }, String(entries[0].knowledge.correct)),
           mapPips(entries[0].card),
         )
       : element(
@@ -239,6 +244,7 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
     'ul',
     { class: 'map-key', 'aria-label': t('map.legend') },
     keyItem(element('span', { class: 'map-dot' }, '3'), t('map.keyCorrect')),
+    keyItem(element('span', { class: 'map-dot', 'data-complete': 'true' }, '10'), t('map.keyComplete')),
     keyItem(element('span', { class: 'map-pips' }, ...collectionPieces.map((piece, index) => element('span', { class: 'map-pip', 'data-piece': piece, 'data-earned': String(index === 0) }))), t('map.keyStamps')),
     keyItem(element('span', { class: 'map-group' }, plural('map.group', 4)), t('map.keyGroup')),
   )
