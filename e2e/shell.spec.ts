@@ -17,7 +17,7 @@ test.describe('title screen', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     const logo = page.getByRole('heading', { level: 1, name: 'Postcard Trail' })
     await expect(logo.locator('.logo-line')).toHaveText(['Postcard', 'Trail'])
-    await expect(logo).toHaveCSS('font-family', /^"Bodoni Moda"/)
+    await expect(logo).toHaveCSS('font-family', /^"Postcard Serif"/)
     await expect(logo).toHaveCSS('text-transform', 'uppercase')
     const lineTops = await logo.locator('.logo-line').evaluateAll((lines) => lines.map((line) => line.getBoundingClientRect().top))
     expect(lineTops[1]).toBeGreaterThan(lineTops[0])

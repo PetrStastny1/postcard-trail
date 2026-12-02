@@ -5,20 +5,22 @@
  */
 
 /*
- * Headings and the logo: Bodoni Moda (SIL Open Font License 1.1, public/fonts/OFL.txt), served with the game so it looks
- * the same on Windows and Android. Variable weight 400–700 and optical size, subset to Latin and Latin Extended-A.
+ * Headings and the logo: Source Serif 4 (SIL Open Font License 1.1, public/fonts/OFL.txt), served with the game so it looks
+ * the same on Windows and Android. A serif with low stroke contrast, so the crossbars stay visible on a phone. Subset to
+ * weights 600–700 at optical size 20, Latin and Latin Extended-A; renamed Postcard Serif because the licence reserves the
+ * name "Source" for unmodified copies.
  */
 @font-face {
-  font-family: 'Bodoni Moda';
+  font-family: 'Postcard Serif';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 600 700;
   font-display: swap;
-  src: url('/fonts/bodoni-moda.woff2') format('woff2');
+  src: url('/fonts/postcard-serif.woff2') format('woff2');
   /*
-   * The font's own line metrics (1.125 em up, 0.4 em down) are far taller than its glyphs; these fit its highest
-   * accented capital (Å, 1.02 em) and deepest descender (0.26 em), so a serif line takes no more room than it shows.
+   * The font's own line metrics (1.036 em up, 0.335 em down) are taller than its glyphs; these fit its highest
+   * accented letter (ĥ, 0.93 em) and deepest descender (Ģ, 0.27 em), so a serif line takes no more room than it shows.
    */
-  ascent-override: 103%;
+  ascent-override: 93%;
   descent-override: 27%;
   line-gap-override: 0%;
 }
@@ -98,9 +100,9 @@
   --scene-underground-green: #3e5b46;
   --scene-underground-ivory: #f0dec0;
 
-  /* Typography: a Didot-style serif for the logo, bars and headings, the system sans for everything read and pressed. */
+  /* Typography: a sturdy serif for the logo, bars and headings, the system sans for everything read and pressed. */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Bodoni Moda', Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif;
+  --font-display: 'Postcard Serif', Georgia, serif;
   --text-logo: min(clamp(2.25rem, 1.6rem + 3vw, 3.5rem), 10vw); /* 36–56 px, and never wider than a phone */
   --text-display: clamp(1.5rem, 1rem + 2.5vw, 2.5rem); /* 24–40 px headings */
   --text-title: 1.5rem;
@@ -115,7 +117,7 @@
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 800;
-  --weight-display: 500; /* the serif: never its hairline 400 at small sizes */
+  --weight-display: 600; /* the serif is served from 600 up only, so its thin strokes hold on a phone */
   --leading-tight: 1.15;
   --leading-display: 1.3; /* the serif's accented capitals and descenders stay inside its line */
   --leading-normal: 1.4;

@@ -26,7 +26,7 @@
   min-height: var(--primary-height);
 }
 
-/* Section headings in the serif, never in its hairline weight. */
+/* Section headings in the serif. */
 .section-title {
   margin: 0;
   font-family: var(--font-display);
