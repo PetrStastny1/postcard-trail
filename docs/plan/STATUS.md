@@ -8,11 +8,12 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 - C1 + WP0 kontrakt a importér obsahu; WP1 opravy otázek (3 kola kontroly a redakční kontroly); WP2 logika (2 kola); WP3 uložení (2 kola); C2 a C2b kontrakt událostí (`game_*`, bez `route_*`); WP4 hra (2 kola + závěrečné opravy, K15); WP5 mapa, detail města, sbírka, denní výzva (2 kola + závěrečné opravy); WP6 BRIEF, README, specifikace, Firefox smoke; C3 Firefox v CI a API.md.
 - Kontrola celku (`.handoff/TASK.md` z K1–K23): reviewer bez blockeru a majoru, QA 36 scénářů prošlo (2 neověřené v UI, jen unit testy), vizuální kontrola bez blockeru a majoru. Opravy po kontrole celku (`wp/release-fixes`: stabilní contrast a flows testy, K2 při dvou kartách, obrys mapy, vizuální drobnosti) mergnuté (dad45b0).
 - WP7 (2. 12. 2026, Petrův pokyn): finální scény Vídně a Varšavy převedené podle BRIEF §9, `placeholders.json` prázdný, texty podle obrázků a redakční kontrola (LOG 2. 12.), mergnuté do PR #10.
+- WP8 (2. 12. 2026, Petrovo povolení): denní skóre ukládá výsledky otázek dne, „dnes už odehráno“ ukazuje přesné ✓/✗; starší záznamy přes pojistky z WP5. Mergnuté do PR #10.
 - Lokálně na release větvi: lint, typecheck, test 540, build, build:poki, build:crazygames, e2e 591 (před opravami) a 607 ve větvi oprav.
 
 ## Běží
 
-- CI PR #10 po přidání WP7.
+- CI PR #10 po přidání WP7 a WP8, pak nasazení na GitHub Pages z `release/mixed-runs` (povolil Petr 2. 12.).
 
 ## Čeká
 
@@ -23,14 +24,13 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 
 Vyřešené během stavby: specifikace logiky a uložení (WP6), obrys mapy na východě (release-fixes), tabulka S7.1 (C2b), otevřené body z mockupu (WP4, WP5, WP1).
 
-- Denní výzva „dnes už odehráno“: verdikt ✓/✗ jen tam, kde je jistý; přesné ✓/✗ vždy vyžaduje uložit výsledky otázek dne – změnu `src/game/logic` a `src/game/storage` zablokoval systém oprávnění (LOG 1. 12.), k potvrzení Petrem.
 - Oznámení o novém formátu se po ručně poškozeném oddílu `route-migration` ukáže znovu (nic se nezdvojí).
 - Pohlednice převedené z verze s trasami: karta ukáže větu až po odehrání zastávky v novém formátu.
 - Při shodě prvního města s posledním se prohodí jen otázky 1 a 2 (kosmetický dopad na kolo při zahození hry).
 - Na nízkém rámu na šířku se po posunu výsledku může rozříznout řádek sázky (otázka je ošetřená).
-- Kaspické moře je z obrysu mapy vypuštěné (k potvrzení).
+- Kaspické moře je z obrysu mapy vypuštěné (potvrdil Petr 2. 12.).
 - Test kontrastu souhrnu denní výzvy (`e2e/contrast.spec.ts`) jednou lokálně naměřil nižší kontrast během animace; při opakování 115/115 prošel.
-- Obsah: DUB08 (Four Courts mají také kupoli), HEL05 (chybné volby nejsou kašny), ATH01 text otázky napovídá státní budovu, `verifiedOn` měst zůstává 26. 11., PAR03 (Marne a Oise mimo vlastní Paříž, k potvrzení).
+- Obsah: DUB08 (Four Courts mají také kupoli), HEL05 (chybné volby nejsou kašny), ATH01 text otázky napovídá státní budovu, `verifiedOn` měst zůstává 26. 11., PAR03 (Marne a Oise mimo vlastní Paříž, potvrdil Petr 2. 12.).
 - `GameMode` v kontraktu platformy opakuje hodnoty `Difficulty`.
 - Firefox je ověřený jen v CI (lokální Playwright Firefox na macOS 27 se nespustí).
 - Job CI testů a e2e trvá 14–21 min z limitu 25 min; při růstu sady zvážit vyšší limit nebo rozdělení jobu.
