@@ -1,0 +1,905 @@
+/*
+ * The three variants as token sets on the game frame, plus the few things each one draws its own way: the title
+ * animation from the finished illustrations, the frame of the scene and the screen transitions.
+ * Colours come from the illustration palette of brief §9; every text pair meets WCAG AA (see the panel).
+ */
+
+/* Shared, variant-independent tokens: spacing, sizes and the timing of brief §8. */
+.game {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --gutter: 16px;
+  --radius-full: 999px;
+  --border: 2px;
+  --focus-ring: 3px;
+  --primary-height: 56px;
+  --play-max-width: 1360px;
+  --text-control: 17px;
+  --text-small: 14px;
+  --text-bar: 17px;
+  --text-question: clamp(20px, 3.4cqmin, 24px);
+  --text-section: clamp(20px, 3cqmin, 24px);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-choice: 120ms;
+  --duration-result: 220ms;
+  --duration-scene: 250ms;
+  --duration-postcard: 550ms;
+  --flight: 400;
+}
+
+/* ============================================================
+ * A · Cestovní deník: warm paper, ink, leather and stamps
+ * ============================================================ */
+
+.game[data-variant='a'] {
+  --bg: #f3e4c6;
+  --surface: #fff7e6;
+  --surface-2: #ead5ae;
+  --text: #202740;
+  --text-soft: #4e4260;
+  --line: #202740;
+  --separator: rgb(32 39 64 / 22%);
+  --bar-bg: #202740;
+  --bar-text: #fff0c8;
+  --bar-border: 0;
+  --primary: #7a3b1e;
+  --primary-pressed: #5e2c14;
+  --on-primary: #fff0c8;
+  --secondary-bg: #fff7e6;
+  --accent: #e4a855;
+  --stamp: #a8432f;
+  --correct: #2e6441;
+  --on-correct: #fff7e6;
+  --correct-text: #2e6441;
+  --wrong: #a3352a;
+  --on-wrong: #fff7e6;
+  --wrong-text: #a3352a;
+  --focus: #202740;
+  --focus-halo: #fff7e6;
+
+  --screen-bg-solid: #f3e4c6;
+  --screen-bg:
+    radial-gradient(circle at 20% 30%, rgb(145 86 47 / 7%) 0 1px, transparent 1.5px) 0 0 / 7px 7px,
+    radial-gradient(circle at 70% 80%, rgb(32 39 64 / 5%) 0 1px, transparent 1.5px) 0 0 / 11px 11px,
+    linear-gradient(180deg, #f6e9cf, #f0dfbd) #f3e4c6;
+
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-body: var(--font-display);
+  --font-bar: var(--font-display);
+  --font-question: var(--font-display);
+  --font-button: var(--font-display);
+  --font-choice: var(--font-display);
+  --font-key: var(--font-display);
+  --text-logo: clamp(40px, 7cqmin, 56px);
+  --weight-logo: 700;
+  --style-logo: italic;
+  --tracking-logo: 0;
+  --case-logo: none;
+  --logo-color: #202740;
+  --weight-bar: 700;
+  --tracking-bar: 0.01em;
+  --weight-question: 700;
+  --weight-button: 700;
+  --tracking-button: 0.01em;
+  --case-button: none;
+  --weight-choice: 600;
+  --weight-section: 700;
+  --weight-score: 700;
+  --tracking-chip: 0.02em;
+  --case-chip: none;
+
+  --radius-control: 10px;
+  --radius-choice: 8px;
+  --radius-lifeline: 8px;
+  --radius-card: 6px;
+  --radius-postcard: 3px;
+  --radius-scene: 3px;
+  --radius-scene-art: 1px;
+
+  --scene-mat: 8px;
+  --scene-bg: #fffaf0;
+  --scene-border: 0;
+  --scene-shadow: 0 1px 0 rgb(32 39 64 / 18%), 0 10px 22px -12px rgb(32 39 64 / 55%);
+  --postcard-mat: 6px;
+  --postcard-bg: #fffaf0;
+  --card-border: 0;
+  --card-shadow: 0 1px 0 rgb(32 39 64 / 16%), 0 8px 18px -12px rgb(32 39 64 / 50%);
+  --zoom-bg: #fff7e6;
+  --zoom-text: #202740;
+  --zoom-line: #202740;
+  --choice-line: #202740;
+  --key-bg: transparent;
+  --key-text: #202740;
+  --key-line: #202740;
+  --chip-bg: transparent;
+  --chip-line: #202740;
+  --chip-text: #202740;
+  --trail-line: 2px dotted #202740;
+  --trail-dot: #202740;
+  --timer-track: rgb(32 39 64 / 15%);
+  --timer-fill: #202740;
+  --actions-line: 1.5px dashed rgb(32 39 64 / 35%);
+  --stake-icon: #a8432f;
+  --star: #c9862f;
+  --star-empty: #8a7a66;
+  --stamp-bg: #a8432f;
+  --stamp-text: #fff7e6;
+  --stamp-gold-bg: #b07a1f;
+  --empty-bg: transparent;
+  --empty-line: #8a6a4a;
+  --piece-empty: #a08b70;
+  --piece-earned: #202740;
+  --piece-silver: #5d6577;
+  --piece-gold: #a4701a;
+
+  --map-sea: #dbe4e0;
+  --map-sea-line: #b3c6c2;
+  --map-sea-paint: url(#a-sea);
+  --map-land: #f4e3c1;
+  --map-land-paint: #f4e3c1;
+  --map-land-filter: url(#a-paper);
+  --map-shore: #b4c7c1;
+  --map-shore-width: 5;
+  --map-shore-filter: url(#a-ink);
+  --map-coast: #202740;
+  --map-coast-width: 0.9;
+  --map-coast-filter: url(#a-ink);
+  --map-glow-display: none;
+  --map-border: 2px solid #202740;
+  --marker-line: #202740;
+  --marker-none: #fff7e6;
+  --marker-postcard: #e4a855;
+  --marker-complete: #a8432f;
+  --marker-complete-line: #202740;
+  --marker-group: #202740;
+  --on-marker-group: #fff0c8;
+  --flight-route: #a8432f;
+  --flight-dash: 2 5;
+
+  --screen-in: a-screen-in;
+  --screen-out: a-screen-out;
+  --duration-screen-in: 360ms;
+  --duration-screen-out: 260ms;
+  --ease-screen: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --scene-in: a-scene-in;
+  --duration-scene-in: 420ms;
+}
+
+@keyframes a-screen-in {
+  from {
+    transform: translateX(28px) rotate(0.6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes a-screen-out {
+  to {
+    transform: translateX(-28px) rotate(-0.6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes a-scene-in {
+  from {
+    transform: perspective(900px) rotateY(-80deg);
+    opacity: 0;
+  }
+}
+
+.game[data-variant='a'] .primary::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgb(255 240 200 / 55%);
+  border-radius: calc(var(--radius-control) - 4px);
+  pointer-events: none;
+}
+
+.game[data-variant='a'] .bar-title {
+  font-style: italic;
+}
+
+.game[data-variant='a'] .card:nth-child(odd) .card-art {
+  transform: rotate(-1.2deg);
+}
+
+.game[data-variant='a'] .card:nth-child(even) .card-art {
+  transform: rotate(1deg);
+}
+
+/* Stamps in A are small square postage stamps with a perforated edge. */
+.game[data-variant='a'] .card-stamp,
+.game[data-variant='a'] .news-stamp {
+  border-radius: 2px;
+  outline: 3px dotted var(--stamp-bg);
+  outline-offset: 1px;
+}
+
+.game[data-variant='a'] .score-card {
+  background: #fffaf0;
+}
+
+/* A title: postcards dealt onto the table one by one, a postmark lands with each. */
+.deck {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.deck-card {
+  --tilt: -5deg;
+  position: absolute;
+  width: min(68%, 72cqh, 420px);
+  padding: 10px 10px 34px;
+  background: #fffaf0;
+  box-shadow: 0 1px 0 rgb(32 39 64 / 20%), 0 18px 30px -16px rgb(32 39 64 / 60%);
+  transform: rotate(var(--tilt));
+  animation: deal 10s var(--ease-out) infinite both;
+  animation-delay: calc(var(--card) * 2.5s - 10s);
+}
+
+.deck-card:nth-child(2) {
+  --tilt: 4deg;
+}
+
+.deck-card:nth-child(3) {
+  --tilt: -2deg;
+}
+
+.deck-card:nth-child(4) {
+  --tilt: 6deg;
+}
+
+.deck-card img {
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.deck-card figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 600;
+  color: #202740;
+}
+
+@keyframes deal {
+  0% {
+    transform: translate(70%, -70%) rotate(calc(var(--tilt) + 26deg)) scale(1.06);
+    opacity: 0;
+    z-index: 3;
+  }
+  6% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+  }
+  24% {
+    z-index: 3;
+  }
+  25% {
+    z-index: 2;
+  }
+  49% {
+    z-index: 2;
+  }
+  50% {
+    z-index: 1;
+  }
+  55% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+  }
+  63%,
+  100% {
+    transform: translate(-90%, 12%) rotate(calc(var(--tilt) - 14deg));
+    opacity: 0;
+    z-index: 1;
+  }
+}
+
+.deck-postmark {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  z-index: 4;
+  width: clamp(64px, 14cqmin, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px double #a8432f;
+  background: repeating-linear-gradient(0deg, transparent 0 7px, rgb(168 67 47 / 55%) 7px 9px) center / 140% 46% no-repeat;
+  opacity: 0.85;
+  transform: rotate(-14deg);
+  animation: postmark 2.5s var(--ease-out) infinite both;
+  animation-delay: 0.45s;
+}
+
+@keyframes postmark {
+  0% {
+    transform: rotate(-14deg) scale(1.5);
+    opacity: 0;
+  }
+  12%,
+  80% {
+    transform: rotate(-14deg) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* In reduced motion the deck stays a fan of the four postcards. */
+.game[data-motion='reduced'] .deck-card {
+  opacity: 1;
+}
+
+/* ============================================================
+ * B · Večerní přístav: night navy, gold lines, cream type
+ * ============================================================ */
+
+.game[data-variant='b'] {
+  --bg: #141a2e;
+  --surface: #1f2742;
+  --surface-2: #2a3354;
+  --text: #fff0c8;
+  --text-soft: #d6c7a6;
+  --line: #c9974f;
+  --separator: rgb(201 151 79 / 30%);
+  --bar-bg: #0e1324;
+  --bar-text: #fff0c8;
+  --bar-border: 1px solid rgb(201 151 79 / 55%);
+  --primary: #e4a855;
+  --primary-pressed: #c98d3c;
+  --on-primary: #141a2e;
+  --secondary-bg: transparent;
+  --accent: #e4a855;
+  --stamp: #e4a855;
+  --correct: #2e6b4d;
+  --on-correct: #fff7e6;
+  --correct-text: #8fd4a9;
+  --wrong: #b4473f;
+  --on-wrong: #fff7e6;
+  --wrong-text: #f0a097;
+  --focus: #fff0c8;
+  --focus-halo: #141a2e;
+
+  --screen-bg-solid: #141a2e;
+  --screen-bg: #141a2e;
+
+  --font-display: Didot, 'Bodoni 72', 'Bodoni MT', Baskerville, 'Baskerville Old Face', Georgia, serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-bar: var(--font-display);
+  --font-question: var(--font-body);
+  --font-button: var(--font-body);
+  --font-choice: var(--font-body);
+  --font-key: var(--font-display);
+  --text-logo: clamp(34px, 6.4cqmin, 52px);
+  --weight-logo: 400;
+  --style-logo: normal;
+  --tracking-logo: 0.14em;
+  --case-logo: uppercase;
+  --logo-color: #fff0c8;
+  --weight-bar: 400;
+  --tracking-bar: 0.08em;
+  --weight-question: 600;
+  --weight-button: 600;
+  --tracking-button: 0.06em;
+  --case-button: uppercase;
+  --weight-choice: 500;
+  --weight-section: 400;
+  --weight-score: 400;
+  --tracking-chip: 0.1em;
+  --case-chip: uppercase;
+
+  --radius-control: 999px;
+  --radius-choice: 12px;
+  --radius-lifeline: 999px;
+  --radius-card: 14px;
+  --radius-postcard: 6px;
+  --radius-scene: 8px;
+  --radius-scene-art: 3px;
+
+  --scene-mat: 5px;
+  --scene-bg: #0e1324;
+  --scene-border: 1px solid #c9974f;
+  --scene-shadow: inset 0 0 0 3px #0e1324, inset 0 0 0 4px rgb(201 151 79 / 45%);
+  --postcard-mat: 3px;
+  --postcard-bg: #c9974f;
+  --card-border: 1px solid rgb(201 151 79 / 45%);
+  --card-shadow: none;
+  --zoom-bg: rgb(14 19 36 / 85%);
+  --zoom-text: #fff0c8;
+  --zoom-line: #c9974f;
+  --choice-line: rgb(201 151 79 / 70%);
+  --key-bg: transparent;
+  --key-text: #e4a855;
+  --key-line: #c9974f;
+  --chip-bg: transparent;
+  --chip-line: #c9974f;
+  --chip-text: #e4a855;
+  --trail-line: 1px solid #c9974f;
+  --trail-dot: #c9974f;
+  --timer-track: rgb(255 240 200 / 14%);
+  --timer-fill: #e4a855;
+  --actions-line: 1px solid rgb(201 151 79 / 45%);
+  --stake-icon: #e4a855;
+  --star: #e4a855;
+  --star-empty: #8c8068;
+  --stamp-bg: #c9cfdc;
+  --stamp-text: #141a2e;
+  --stamp-gold-bg: #e4a855;
+  --empty-bg: rgb(255 240 200 / 4%);
+  --empty-line: #8c7a58;
+  --piece-empty: #6f6650;
+  --piece-earned: #fff0c8;
+  --piece-silver: #c9cfdc;
+  --piece-gold: #e4a855;
+
+  --map-sea: #0f1628;
+  --map-sea-light: #1d2848;
+  --map-sea-deep: #0a0f1e;
+  --map-sea-paint: url(#b-sea);
+  --map-land: #26304f;
+  --map-land-top: #3a4775;
+  --map-land-bottom: #27325a;
+  --map-land-paint: url(#b-land);
+  --map-land-filter: none;
+  --map-shore: rgb(201 151 79 / 16%);
+  --map-shore-width: 6;
+  --map-shore-filter: none;
+  --map-coast: #c9974f;
+  --map-coast-width: 0.8;
+  --map-coast-filter: none;
+  --map-glow-display: inline;
+  --map-border: 1px solid #c9974f;
+  --marker-line: #fff0c8;
+  --marker-none: #141a2e;
+  --marker-postcard: #e4a855;
+  --marker-complete: #fff0c8;
+  --marker-complete-line: #e4a855;
+  --marker-group: #e4a855;
+  --on-marker-group: #141a2e;
+  --flight-route: #e4a855;
+  --flight-dash: 6 4;
+
+  --screen-in: b-screen-in;
+  --screen-out: b-screen-out;
+  --duration-screen-in: 480ms;
+  --duration-screen-out: 300ms;
+  --ease-screen: cubic-bezier(0.45, 0, 0.55, 1);
+  --scene-in: b-scene-in;
+  --duration-scene-in: 500ms;
+}
+
+@keyframes b-screen-in {
+  from {
+    transform: scale(1.03);
+    opacity: 0;
+  }
+}
+
+@keyframes b-screen-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes b-scene-in {
+  from {
+    filter: brightness(0.15);
+    opacity: 0.2;
+  }
+}
+
+.game[data-variant='b'] .bar-title {
+  text-transform: uppercase;
+}
+
+.game[data-variant='b'] .bar-home {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.game[data-variant='b'] .secondary,
+.game[data-variant='b'] .lifeline {
+  border-width: 1.5px;
+}
+
+.game[data-variant='b'] .choice {
+  border-width: 1.5px;
+}
+
+.game[data-variant='b'] .choice-key {
+  font-size: 18px;
+}
+
+.game[data-variant='b'] .logo::after {
+  content: '';
+  display: block;
+  width: 96px;
+  margin: 14px auto 0;
+  border-top: 1px solid #c9974f;
+}
+
+/* B title: a slow camera over five evening scenes, cross-fading, the panel on solid night below. */
+.dusk {
+  position: absolute;
+  inset: 0;
+}
+
+.dusk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(20 26 46 / 0%) 55%, #141a2e 100%);
+}
+
+.dusk-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: dusk 30s linear infinite both;
+  animation-delay: calc(var(--shot) * 6s - 1.2s);
+}
+
+.dusk-shot:first-child {
+  opacity: 1;
+}
+
+@keyframes dusk {
+  0% {
+    opacity: 0;
+    transform: scale(1.14) translate(2%, 1.5%);
+  }
+  4% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  24% {
+    opacity: 0;
+    transform: scale(1.02) translate(-2%, -1%);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02) translate(-2%, -1%);
+  }
+}
+
+@container (orientation: landscape) {
+  .dusk::after {
+    background: linear-gradient(90deg, rgb(20 26 46 / 0%) 60%, #141a2e 100%);
+  }
+}
+
+/* ============================================================
+ * C · Akvarel: white paper, colour washes, one water-blue accent
+ * ============================================================ */
+
+.game[data-variant='c'] {
+  --bg: #fbf6ee;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --text: #1e2944;
+  --text-soft: #4a5470;
+  --line: #6f86b0;
+  --separator: rgb(30 41 68 / 14%);
+  --bar-bg: rgb(255 255 255 / 88%);
+  --bar-text: #1e2944;
+  --bar-border: 1px solid rgb(30 41 68 / 12%);
+  --primary: #2f5d9b;
+  --primary-pressed: #244a7d;
+  --on-primary: #ffffff;
+  --secondary-bg: #ffffff;
+  --accent: #e4a855;
+  --stamp: #2f5d9b;
+  --wash-blue: #426fad;
+  --wash-pink: #d184a8;
+  --wash-honey: #e4a855;
+  --correct: #2e7350;
+  --on-correct: #ffffff;
+  --correct-text: #2e7350;
+  --wrong: #b23a48;
+  --on-wrong: #ffffff;
+  --wrong-text: #b23a48;
+  --focus: #2f5d9b;
+  --focus-halo: #ffffff;
+
+  --screen-bg-solid: #fbf6ee;
+  --screen-bg:
+    radial-gradient(42% 30% at 6% 4%, rgb(66 111 173 / 16%), transparent 70%),
+    radial-gradient(36% 26% at 100% 30%, rgb(209 132 168 / 14%), transparent 70%),
+    radial-gradient(48% 30% at 20% 100%, rgb(228 168 85 / 18%), transparent 70%),
+    #fbf6ee;
+
+  --font-display: 'Avenir Next', Avenir, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-bar: var(--font-display);
+  --font-question: var(--font-display);
+  --font-button: var(--font-display);
+  --font-choice: var(--font-display);
+  --font-key: var(--font-display);
+  --text-logo: clamp(36px, 6.6cqmin, 52px);
+  --weight-logo: 800;
+  --style-logo: normal;
+  --tracking-logo: -0.01em;
+  --case-logo: none;
+  --logo-color: #1e2944;
+  --weight-bar: 700;
+  --tracking-bar: 0;
+  --weight-question: 700;
+  --weight-button: 700;
+  --tracking-button: 0;
+  --case-button: none;
+  --weight-choice: 600;
+  --weight-section: 700;
+  --weight-score: 800;
+  --tracking-chip: 0;
+  --case-chip: none;
+
+  --radius-control: 18px;
+  --radius-choice: 16px;
+  --radius-lifeline: 999px;
+  --radius-card: 24px;
+  --radius-postcard: 16px;
+  --radius-scene: 24px;
+  --radius-scene-art: 24px;
+
+  --scene-mat: 0px;
+  --scene-bg: transparent;
+  --scene-border: 0;
+  --scene-shadow: 0 0 0 1px rgb(30 41 68 / 8%);
+  --postcard-mat: 0px;
+  --postcard-bg: #ffffff;
+  --card-border: 1px solid rgb(30 41 68 / 10%);
+  --card-shadow: none;
+  --zoom-bg: #ffffff;
+  --zoom-text: #1e2944;
+  --zoom-line: #ffffff;
+  --choice-line: #6f86b0;
+  --key-bg: #2f5d9b;
+  --key-text: #ffffff;
+  --key-line: #2f5d9b;
+  --chip-bg: #ffffff;
+  --chip-line: #6f86b0;
+  --chip-text: #1e2944;
+  --trail-line: 2px solid #c9d4e6;
+  --trail-dot: #2f5d9b;
+  --timer-track: #dde5f1;
+  --timer-fill: #2f5d9b;
+  --actions-line: 1px solid rgb(30 41 68 / 10%);
+  --stake-icon: #2f5d9b;
+  --star: #e4a855;
+  --star-empty: #8d97ad;
+  --stamp-bg: #2f5d9b;
+  --stamp-text: #ffffff;
+  --stamp-gold-bg: #b8801f;
+  --empty-bg: rgb(66 111 173 / 6%);
+  --empty-line: #7d8fb3;
+  --piece-empty: #a9b3c7;
+  --piece-earned: #2f5d9b;
+  --piece-silver: #6c7486;
+  --piece-gold: #b8801f;
+
+  --map-sea: #cfe0f2;
+  --map-sea-light: #e2edf8;
+  --map-sea-deep: #b9d0ea;
+  --map-sea-paint: url(#c-sea);
+  --map-land: #fdf0d8;
+  --map-land-paint: #fdf0d8;
+  --map-land-filter: url(#c-wash);
+  --map-shore: #a9c4e4;
+  --map-shore-width: 7;
+  --map-shore-filter: url(#c-pool);
+  --map-coast: #e3b07f;
+  --map-coast-width: 1.6;
+  --map-coast-filter: url(#c-pool);
+  --map-glow-display: none;
+  --map-border: 0;
+  --marker-line: #1e2944;
+  --marker-none: #ffffff;
+  --marker-postcard: #e4a855;
+  --marker-complete: #2f5d9b;
+  --marker-complete-line: #1e2944;
+  --marker-group: #2f5d9b;
+  --on-marker-group: #ffffff;
+  --flight-route: #2f5d9b;
+  --flight-dash: 1 6;
+
+  --screen-in: c-screen-in;
+  --screen-out: c-screen-out;
+  --duration-screen-in: 300ms;
+  --duration-screen-out: 200ms;
+  --ease-screen: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --scene-in: c-scene-in;
+  --duration-scene-in: 600ms;
+}
+
+@keyframes c-screen-in {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes c-screen-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes c-scene-in {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+
+.game[data-variant='c'] .bar {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.game[data-variant='c'] .choice-key {
+  border: 0;
+}
+
+.game[data-variant='c'] .choice-item.is-correct .choice-key,
+.game[data-variant='c'] .choice-item.is-wrong .choice-key {
+  border: 1.5px solid currentColor;
+}
+
+.game[data-variant='c'] .title-menu .secondary {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 64px;
+}
+
+.game[data-variant='c'] .title-menu .secondary:last-child {
+  flex-direction: row;
+  gap: 10px;
+  min-height: 48px;
+}
+
+.game[data-variant='c'] .title-menu .icon {
+  color: #2f5d9b;
+}
+
+.game[data-variant='c'] .title-art {
+  overflow: visible;
+}
+
+/* C title: three soft-edged windows on the scenes float over washes; the big one cross-fades three scenes. */
+.wash {
+  position: absolute;
+  inset: 0;
+}
+
+.wash-blot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  animation: blot 9s var(--ease-in-out) infinite alternate both;
+}
+
+.wash-blot-1 {
+  width: 60%;
+  height: 50%;
+  left: -10%;
+  top: 2%;
+  background: rgb(66 111 173 / 22%);
+}
+
+.wash-blot-2 {
+  width: 50%;
+  height: 46%;
+  right: -12%;
+  top: 30%;
+  background: rgb(209 132 168 / 22%);
+  animation-delay: -3s;
+}
+
+.wash-blot-3 {
+  width: 64%;
+  height: 40%;
+  left: 18%;
+  bottom: -14%;
+  background: rgb(228 168 85 / 26%);
+  animation-delay: -6s;
+}
+
+@keyframes blot {
+  to {
+    transform: translate(4%, 3%) scale(1.08);
+  }
+}
+
+.wash-tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 47% 53% 44% 56% / 52% 45% 55% 48%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
+  animation: float 8s var(--ease-in-out) infinite alternate both;
+}
+
+.wash-tile-main {
+  width: min(74%, 86cqh, 460px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.wash-tile-main img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: wash-shot 18s linear infinite both;
+  animation-delay: calc(var(--shot) * 6s - 0.8s);
+}
+
+.wash-tile-main img:first-child {
+  opacity: 1;
+}
+
+.wash-tile-small {
+  width: min(30%, 34cqh, 190px);
+  aspect-ratio: 1;
+  border-radius: 55% 45% 52% 48% / 46% 54% 46% 54%;
+}
+
+.wash-tile-left {
+  left: 3%;
+  top: 6%;
+  animation-duration: 7s;
+  animation-delay: -2s;
+}
+
+.wash-tile-right {
+  right: 3%;
+  bottom: 6%;
+  animation-duration: 9s;
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+  to {
+    transform: translateY(8px) rotate(1.5deg);
+  }
+}
+
+@keyframes wash-shot {
+  0% {
+    opacity: 0;
+    transform: scale(1.1) translateX(2%);
+  }
+  6% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0;
+    transform: scale(1) translateX(-2%);
+  }
+  100% {
+    opacity: 0;
+  }
+}

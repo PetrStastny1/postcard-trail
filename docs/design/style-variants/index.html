@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Postcard Trail – tři varianty vizuálního stylu</title>
+    <link rel="stylesheet" href="./page.css" />
+    <link rel="stylesheet" href="./game.css" />
+    <link rel="stylesheet" href="./variants.css" />
+  </head>
+  <body>
+    <div class="page">
+      <aside class="panel" aria-labelledby="panel-title">
+        <header class="panel-head">
+          <p class="panel-badge">Návrh vzhledu · není součást hry</p>
+          <h1 class="panel-title" id="panel-title">Nový vizuální styl: tři varianty</h1>
+          <p>Každá varianta ukazuje stejné obrazovky se stejným obsahem: úvod s animací z hotových ilustrací, otázku a výsledek, souhrn, mapu a sbírku. Rozvržení a pravidla obrazovek zůstávají jako v dnešní hře, mění se barvy, písmo, tlačítka, rámování ilustrací a pohyb.</p>
+        </header>
+
+        <section class="panel-section" aria-labelledby="panel-variant">
+          <h2 class="panel-heading" id="panel-variant">Varianta</h2>
+          <div class="panel-buttons panel-variants">
+            <button type="button" data-variant-pick="a" aria-pressed="true"><span>A</span> Cestovní deník</button>
+            <button type="button" data-variant-pick="b" aria-pressed="false"><span>B</span> Večerní přístav</button>
+            <button type="button" data-variant-pick="c" aria-pressed="false"><span>C</span> Akvarel</button>
+          </div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="panel-screen">
+          <h2 class="panel-heading" id="panel-screen">Obrazovka</h2>
+          <div class="panel-buttons">
+            <button type="button" data-screen-pick="title" aria-pressed="true">Úvod</button>
+            <button type="button" data-screen-pick="question" aria-pressed="false">Otázka</button>
+            <button type="button" data-screen-pick="result" aria-pressed="false">Výsledek</button>
+            <button type="button" data-screen-pick="summary" aria-pressed="false">Souhrn</button>
+            <button type="button" data-screen-pick="map" aria-pressed="false">Mapa</button>
+            <button type="button" data-screen-pick="collection" aria-pressed="false">Sbírka</button>
+          </div>
+          <p class="panel-note">Ve hře se dá i klikat: Pokračovat otevře otázku, volba ukáže výsledek, Další přeletí po mapě na další otázku, × a Úvod vedou zpět, 50:50 a +10 s se dají použít. Úrovně, Denní výzva, Nastavení, pauza a zvětšení scény se v návrhu neotevírají, jejich obrazovky se stylem mění stejně.</p>
+        </section>
+
+        <section class="panel-section" aria-labelledby="panel-size">
+          <h2 class="panel-heading" id="panel-size">Náhled</h2>
+          <div class="panel-buttons">
+            <button type="button" data-preview="phone" aria-pressed="true">Telefon 375 × 812</button>
+            <button type="button" data-preview="landscape" aria-pressed="false">Na šířku 568 × 320</button>
+            <button type="button" data-preview="desktop" aria-pressed="false">Počítač 1440 × 900</button>
+          </div>
+          <p class="panel-note" id="preview-scale"></p>
+          <a class="panel-link" id="full-link" href="./index.html?frame=full">Hra přes celé okno bez panelu</a>
+        </section>
+
+        <section class="panel-section" aria-labelledby="panel-options">
+          <h2 class="panel-heading" id="panel-options">Pohyb</h2>
+          <label class="panel-check"><input type="checkbox" name="reduced-motion" /> Omezit pohyb (jako nastavení „Bez animací“ nebo systémové omezení pohybu)</label>
+          <p class="panel-note">Při omezení pohybu je úvod statický obraz a obrazovky i otázky se mění okamžitě.</p>
+        </section>
+
+        <section class="panel-section spec" aria-labelledby="spec-title" id="variant-spec"></section>
+
+        <section class="panel-section" aria-labelledby="panel-common">
+          <h2 class="panel-heading" id="panel-common">Společné pro všechny varianty</h2>
+          <ul class="panel-list">
+            <li>Obsah je skutečný: česká města, otázky, volby a věty z <code>src/content/routes/</code>, ilustrace z <code>public/scenes/</code>, mapa je kopie <code>src/ui/europeMap.ts</code>. Postup hráče (pohlednice, razítka, skóre) je ukázkový.</li>
+            <li>Úvodní animace jsou jen z hotových ilustrací: pohyb kamery, prolínání a karty pohlednic. Žádná nová kresba.</li>
+            <li>Písma jsou jen systémová (na Apple zařízeních Iowan Old Style, Didot a Avenir Next, jinde náhrady uvedené u varianty). Nic se nestahuje z internetu.</li>
+            <li>Ikony jsou jedna sada linkových ikon kreslená pro tento návrh (24 × 24, čára 1,75 px, kulaté konce).</li>
+            <li>Kontrast textu splňuje WCAG AA (u každé barvy je poměr k pozadí), všechny ovládací prvky mají aspoň 44 × 44 px.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="stage" id="stage">
+        <div class="device-holder" id="device-holder">
+          <div class="device" id="device">
+            <div class="game" id="game" data-variant="a" data-motion="full"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./europe.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
