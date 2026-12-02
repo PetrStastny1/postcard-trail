@@ -7,6 +7,8 @@ export const zoomTitleId = 'zoom-title'
 export const elsewhereTitleId = 'elsewhere-title'
 
 export interface PauseHandlers {
+  /** Where the game stands, without the city: "Easy game · question 3 of 10". */
+  position: string
   onContinue(): void
   onSettings(): void
   onHome(): void
@@ -15,12 +17,12 @@ export interface PauseHandlers {
 }
 
 /** The pause window: × and Continue go back to the question, Home saves and leaves. */
-export function pauseWindow({ onContinue, onSettings, onHome, onSkip }: PauseHandlers): HTMLElement[] {
+export function pauseWindow({ position, onContinue, onSettings, onHome, onSkip }: PauseHandlers): HTMLElement[] {
   const resume = element('button', { class: 'primary', type: 'button', autofocus: true, 'data-focus-id': 'pause-continue' }, t('pause.continue'))
   resume.addEventListener('click', onContinue)
   const settings = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'pause-settings' }, t('pause.settings'))
   settings.addEventListener('click', onSettings)
-  const actions = element('div', { class: 'pause-actions' }, resume)
+  const actions = element('div', { class: 'pause-actions' }, element('p', { class: 'pause-position' }, position), resume)
   if (onSkip) {
     const skip = element('button', { class: 'secondary pause-skip', type: 'button', 'data-focus-id': 'pause-skip' }, icon('video', { class: 'skip-play-icon' }), t('pause.skip'))
     skip.addEventListener('click', onSkip)

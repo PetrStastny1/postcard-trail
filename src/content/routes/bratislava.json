@@ -23,8 +23,8 @@
         "cs": "Bílý hrad ve tvaru kvádru s červenou střechou a věžemi v rozích"
       },
       "question": {
-        "en": "Which Slovak landmark has four corner towers on a white castle above a city?",
-        "cs": "Která slovenská dominanta má čtyři nárožní věže na bílém hradu nad městem?"
+        "en": "Which Bratislava sight with four corner towers can you see?",
+        "cs": "Kterou bratislavskou památku se čtyřmi nárožními věžemi vidíš?"
       },
       "choices": [
         {
@@ -44,15 +44,15 @@
         {
           "id": "c",
           "label": {
-            "en": "Bojnice Castle",
-            "cs": "Bojnický zámek"
+            "en": "Grassalkovich Palace",
+            "cs": "Grassalkovichův palác"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Spiš Castle",
-            "cs": "Spišský hrad"
+            "en": "Bratislava City Museum",
+            "cs": "Muzeum města Bratislavy"
           }
         }
       ],
@@ -63,7 +63,10 @@
       },
       "sourceUrls": [
         "https://www.visitbratislava.com/news/dont-know-bratislava-castle-yet/",
-        "https://en.wikipedia.org/wiki/Bratislava_Castle"
+        "https://en.wikipedia.org/wiki/Bratislava_Castle",
+        "https://en.wikipedia.org/wiki/Dev%C3%ADn_Castle",
+        "https://en.wikipedia.org/wiki/Grassalkovich_Palace",
+        "https://en.wikipedia.org/wiki/Bratislava_City_Museum"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Bratislava_-_Burg_(b).JPG"
@@ -240,8 +243,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "The SNP Bridge crosses the Danube here with the UFO lookout on top of its pylon.",
-        "cs": "Most SNP tu překračuje Dunaj a na vrcholu jeho pylonu je vyhlídka UFO."
+        "en": "The SNP Bridge crosses the river here with the UFO lookout on top of its pylon.",
+        "cs": "Most SNP tu překračuje řeku a na vrcholu jeho pylonu je vyhlídka UFO."
       },
       "sourceUrls": [
         "https://www.visitbratislava.com/sights-attractions/ufo/",

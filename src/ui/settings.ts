@@ -1,6 +1,6 @@
 import type { SettingsChange } from '../app/settings.ts'
 import type { Locale } from '../content/types.ts'
-import type { Settings } from '../game/storage/schema.ts'
+import type { Settings } from '../game/storage/playerSaveSchema.ts'
 import { t, type MessageKey } from '../i18n/index.ts'
 import { element } from './element.ts'
 import { markMoreContent } from './moreContent.ts'

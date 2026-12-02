@@ -2,28 +2,28 @@
 
 **Trasa** — Koloseum → Forum → Vittoriano a Kapitol → Fontána di Trevi → Pantheon → Navona → Tiber a Andělský hrad.
 **Pohlednice** — scéna ROM01.
-**Ověřeno** — 26. 11. 2026. Otázka ROM10, záběr ROM02 a ilustrace ROM09 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ROM01 a ROM03 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: ROM03. Otázka ROM10, záběr ROM02 a ilustrace ROM09 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## ROM01 · Lehká
 
 - **Místo CS / EN** — Na náměstí Colosseo / On Piazza del Colosseo.
 - **Scéna** — Oválný amfiteátr s vrstvami kamenných arkád a přerušeným obvodem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Oválný amfiteátr s vrstvami kamenných arkád a přerušeným obvodem / An oval amphitheatre with tiers of stone arches and a broken outer ring.
-- **CS** — Kterou stavbu máš před sebou? Pantheon · Arena di Verona · Circus Maximus · **Koloseum**.
-- **EN** — Which building is in front of you? Pantheon · Arena di Verona · Circus Maximus · **Colosseum**.
+- **CS** — Kterou stavbu máš před sebou? Pantheon · Marcellovo divadlo · Circus Maximus · **Koloseum**.
+- **EN** — Which building is in front of you? Pantheon · Theatre of Marcellus · Circus Maximus · **Colosseum**.
 - **Po odpovědi CS** — Na náměstí Colosseo je dobře vidět oválný amfiteátr s vrstvami kamenných arkád a přerušeným obvodem.
 - **After answering EN** — On Piazza del Colosseo, you can see an oval amphitheatre with tiers of stone arches and a broken outer ring.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Colosseum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Colosseum>), [Marcellovo divadlo v Římě](<https://en.wikipedia.org/wiki/Theatre_of_Marcellus>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg>)
 
 ## ROM02 · Lehká
 
-- **Místo CS / EN** — Na prostranství vedle Kolosea / On the forecourt beside the Colosseum.
+- **Místo CS / EN** — Na prostranství pod Palatinem / On the forecourt below the Palatine.
 - **Scéna** — Čelní pohled na severní stranu oblouku: široké průčelí s jedním vysokým a dvěma menšími průchody, kulatými reliéfy nad bočními otvory a zeleným Palatinem s piniemi v pozadí.
 - **Popis scény CS / EN** — Tři průchody různé velikosti, kruhové reliéfy nad bočními průchody a v pozadí zelený kopec s piniemi / Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind.
 - **CS** — Který římský oblouk vidíš? **Konstantinův oblouk** · Titův oblouk · Oblouk Septimia Severa · Janův oblouk.
 - **EN** — Which Roman arch can you see? **Arch of Constantine** · Arch of Titus · Arch of Septimius Severus · Arch of Janus.
-- **Po odpovědi CS** — Konstantinův oblouk stojí u Kolosea a má nad bočními průchody kulaté reliéfy.
-- **After answering EN** — The Arch of Constantine stands by the Colosseum, with round reliefs above its side openings.
+- **Po odpovědi CS** — Konstantinův oblouk má nad bočními průchody kulaté reliéfy.
+- **After answering EN** — The Arch of Constantine has round reliefs above its side openings.
 - **Stabilní** · [Zdroj](<https://www.turismoroma.it/en/node/1025>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_and_Palatine_Hill_(32467143678).jpg>).
 
 ## ROM03 · Lehká
@@ -31,11 +31,11 @@
 - **Místo CS / EN** — Nad římským Fórem / Above the Roman Forum.
 - **Scéna** — Skupiny samostatně stojících antických sloupů mezi ruinami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Skupiny samostatně stojících antických sloupů mezi ruinami / Groups of freestanding ancient columns among the ruins.
-- **CS** — Které římské archeologické naleziště máš před sebou? **Forum Romanum** · Trajánovo fórum · Largo di Torre Argentina · Marcellovo divadlo.
-- **EN** — Which Roman archaeological site can you see? **Roman Forum** · Trajan’s Forum · Largo di Torre Argentina · Theatre of Marcellus.
+- **CS** — Které římské archeologické naleziště máš před sebou? **Forum Romanum** · Trajánovo fórum · Římské domy na Celiu · Marcellovo divadlo.
+- **EN** — Which Roman archaeological site can you see? **Roman Forum** · Trajan’s Forum · Case Romane del Celio · Theatre of Marcellus.
 - **Po odpovědi CS** — Nad římským Fórem je dobře vidět skupiny samostatně stojících antických sloupů mezi ruinami.
 - **After answering EN** — Above the Roman Forum, you can see groups of freestanding ancient columns among the ruins.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Roman_Forum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Roman_Forum>), [Římské domy na Celiu](<https://www.turismoroma.it/en/places/case-romane-del-celio-sotto-ss-giovanni-e-paolo>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg>)
 
 ## ROM04 · Lehká
 
@@ -44,8 +44,8 @@
 - **Popis scény CS / EN** — Dlouhé bílé schodiště, otevřený ochoz a dvě bronzová čtyřspřeží na nárožích / Long white steps, an open colonnade and two bronze chariots at the corners.
 - **CS** — Která římská dominanta má nad širokým schodištěm bílý sloupový ochoz a dvě bronzová čtyřspřeží? **Vittoriano** · Castel Sant’Angelo · Pantheon · Villa Borghese.
 - **EN** — Which Roman landmark has a white colonnade and two bronze chariots above a broad staircase? **Vittoriano** · Castel Sant’Angelo · Pantheon · Villa Borghese.
-- **Po odpovědi CS** — Vedle úpatí Kapitolu se zvedá bílý památník Vittoriano.
-- **After answering EN** — Beside Capitoline Hill rises the white Vittoriano monument.
+- **Po odpovědi CS** — Nad Piazza Venezia se zvedá bílý památník Vittoriano.
+- **After answering EN** — Above Piazza Venezia rises the white Vittoriano monument.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Victor_Emmanuel_II_Monument>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Vittoriano_Altare_della_Patria_2013-09-16.jpg>)
 
 ## ROM05 · Těžká

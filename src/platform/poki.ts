@@ -30,21 +30,25 @@ export async function loadPokiSdk(): Promise<PokiSdk> {
 
 type Measurement = [category: string, what: string, action: string]
 
-/** Spec S7.1. Poki measures ads itself and daily runs are covered by `route_completed`. */
+/** Spec S7.1 and docs/plan/API.md. Poki measures ads itself and daily runs are covered by `game_completed`. */
 function pokiMeasurement(event: AnalyticsEvent): Measurement | null {
   switch (event.name) {
-    case 'route_started':
-      return [event.mode, event.cityId, event.resumed ? 'resume' : 'start']
-    case 'route_completed':
-      return [event.mode, event.cityId, 'complete']
     case 'question_resolved':
       return [`${event.mode}-stop`, String(event.index), event.outcome]
-    case 'route_left':
-      return [`${event.mode}-stop`, String(event.index), `left-${event.reason}`]
     case 'lifeline_used':
       return ['lifeline', event.lifeline, 'used']
     case 'postcard_unlocked':
       return ['postcard', event.cityId, 'unlocked']
+    case 'game_started':
+      return ['game', event.mode, event.resumed ? 'resume' : 'start']
+    case 'game_completed':
+      return ['game', event.mode, 'complete']
+    case 'game_left':
+      return [`${event.mode}-stop`, String(event.index), `left-${event.reason}`]
+    case 'stamp_earned':
+      return ['stamp', event.cityId, event.stamp]
+    case 'level_unlocked':
+      return ['level', event.level, 'unlocked']
     case 'rewarded_ad_outcome':
     case 'daily_completed':
       return null

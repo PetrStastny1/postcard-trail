@@ -69,7 +69,8 @@
         "https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg"
       ],
       "verifiedOn": "2026-11-26",
-      "stability": "stable"
+      "stability": "stable",
+      "hidesCityBeforeAnswer": true
     },
     {
       "id": "P02",
@@ -241,8 +242,8 @@
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "On the Old Town bank, you are above the Vltava, with Charles Bridge spanning the river.",
-        "cs": "Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene Karlův most."
+        "en": "On the Old Town bank, you are above the Vltava, with a stone bridge lined with statues spanning the river.",
+        "cs": "Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami."
       },
       "sourceUrls": [
         "https://prague.eu/en/objevujte/charles-bridge-karluv-most/",
@@ -318,8 +319,8 @@
     {
       "id": "P06",
       "place": {
-        "en": "In the street below the towers at the west end of the bridge",
-        "cs": "V ulici pod věžemi na západním konci mostu"
+        "en": "In Mostecká Street below the bridge towers",
+        "cs": "V Mostecké ulici pod mosteckými věžemi"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/P06.webp",
@@ -328,8 +329,8 @@
         "cs": "Dvě různě vysoké věže spojené obloukem brány na konci dlážděné ulice, vyšší se špičatou střechou vpravo, průjezdem jsou vidět sochy"
       },
       "question": {
-        "en": "Which towers stand at the end of the bridge ahead?",
-        "cs": "Které věže vidíš na konci mostu před sebou?"
+        "en": "Which Prague structure with a gateway is in front of you?",
+        "cs": "Kterou pražskou stavbu s průjezdem máš před sebou?"
       },
       "choices": [
         {
@@ -363,8 +364,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "At the west end of Charles Bridge, you can see the two Lesser Town Bridge Towers joined by the gateway.",
-        "cs": "Na západním konci Karlova mostu vidíš dvě Malostranské mostecké věže spojené průchodem."
+        "en": "At the end of Mostecká Street, the two Lesser Town Bridge Towers are joined by a gateway.",
+        "cs": "Na konci Mostecké ulice jsou dvě Malostranské mostecké věže spojené průchodem."
       },
       "sourceUrls": [
         "https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/"
@@ -423,8 +424,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "By Kampa, you can see the mill wheel in the Čertovka, a side channel of the Vltava.",
-        "cs": "U Kampy vidíš mlýnské kolo na Čertovce, bočním rameni Vltavy."
+        "en": "By Kampa, you can see the mill wheel in the Čertovka, a side channel of the river.",
+        "cs": "U Kampy vidíš mlýnské kolo na Čertovce, bočním rameni řeky."
       },
       "sourceUrls": [
         "https://prague.eu/en/objevujte/kampa/",

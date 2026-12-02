@@ -2,33 +2,33 @@
 
 **Trasa** — Senátní náměstí → tržiště → Katajanokka → Esplanadi → hlavní nádraží → Töölönlahti.
 **Pohlednice** — scéna HEL01.
-**Ověřeno** — 26. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby HEL01 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## HEL01 · Lehká
 
-- **Místo CS / EN** — Na spodku schodiště Senátního náměstí / At the foot of the steps from Senate Square.
+- **Místo CS / EN** — Pod schody katedrály / At the foot of the cathedral steps.
 - **Scéna** — Světlé stěny nad dlouhým schodištěm a zelené kupole. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Světlé stěny nad dlouhým schodištěm a zelené kupole / White walls above a long staircase beneath green domes.
-- **CS** — Která helsinská stavba stojí nad širokým schodištěm jako bílá dominanta se zelenými kupolemi? **Helsinská katedrála** · Uspenská katedrála · Chrám Temppeliaukio · Budova parlamentu.
-- **EN** — Which Helsinki landmark has white walls and green domes above this broad flight of steps? **Helsinki Cathedral** · Uspenski Cathedral · Temppeliaukio Church · Parliament House.
-- **Po odpovědi CS** — Na spodku schodiště Senátního náměstí je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole.
-- **After answering EN** — At the foot of the steps from Senate Square, you can see white walls above a long staircase beneath green domes.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Helsinki_Cathedral>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kirkko3.png>)
+- **CS** — Která helsinská stavba stojí nad širokým schodištěm jako bílá dominanta se zelenými kupolemi? **Helsinská katedrála** · Uspenská katedrála · Chrám Temppeliaukio · Helsinská radnice.
+- **EN** — Which Helsinki landmark has white walls and green domes above this broad flight of steps? **Helsinki Cathedral** · Uspenski Cathedral · Temppeliaukio Church · Helsinki City Hall.
+- **Po odpovědi CS** — Pod schody katedrály je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole.
+- **After answering EN** — At the foot of the cathedral steps, you can see white walls above a long staircase beneath green domes.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Helsinki_Cathedral>), [Helsinská radnice](<https://en.wikipedia.org/wiki/Helsinki_City_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kirkko3.png>)
 
 ## HEL02 · Lehká
 
-- **Místo CS / EN** — Při bočním pohledu na náměstí / Looking across the square from the side.
+- **Místo CS / EN** — Při bočním pohledu přes velké náměstí / Looking across a large square from the side.
 - **Scéna** — Širší záběr z rohu velkého dlážděného náměstí: ústřední pomník na stupňovitém podstavci se sochami, bílé průčelí kostela nad dlouhými schody a žluté budovy po straně.
 - **Popis scény CS / EN** — Dlážděná plocha s ústředním pomníkem pod širokými schody k bílému chrámu / A paved square with a central monument below broad stairs to a white church.
 - **CS** — Které helsinské náměstí poznáš podle bílého chrámu nad schody a památníku uprostřed velké dlážděné plochy? **Senátní náměstí** · Tržní náměstí Kauppatori · Nádražní náměstí Rautatientori · Kansalaistori.
 - **EN** — Which Helsinki square has a white church above steps and a monument in the centre of a large paved space? **Senate Square** · Market Square · Railway Square · Kansalaistori.
-- **Po odpovědi CS** — Při bočním pohledu na náměstí je dobře vidět výškově odstupňovaný pomník s dalšími postavami kolem podstavce.
-- **After answering EN** — Looking across the square from the side, you can see a tiered monument with smaller figures around the pedestal.
+- **Po odpovědi CS** — Při bočním pohledu přes velké náměstí je dobře vidět výškově odstupňovaný pomník s dalšími postavami kolem podstavce.
+- **After answering EN** — Looking across a large square from the side, you can see a tiered monument with smaller figures around the pedestal.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Helsinki_Senate_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Helsinki_Senate_Square,_2019_(01).jpg>)
 
 ## HEL03 · Lehká
 
-- **Místo CS / EN** — Na nábřeží u Kauppatori / On the waterfront by Market Square.
+- **Místo CS / EN** — Na nábřeží u přístavu / On the harbour waterfront.
 - **Scéna** — Průhled klenutým průchodem na nábřeží s řetězovým zábradlím: přístavní voda s přívozem, malé ostrovy a protější břeh s cihlovou budovou se zelenou věžičkou.
 - **Popis scény CS / EN** — Přístavní voda s přívozem a malými ostrovy za městským molem / Harbour water with a ferry and small islands beyond a city quay.
 - **CS** — Ke kterému moři se otevírá přístav před Helsinkami? **Baltské moře** · Severní moře · Norské moře · Středozemní moře.
@@ -50,13 +50,13 @@
 
 ## HEL05 · Těžká
 
-- **Místo CS / EN** — Na okraji tržiště před parkem / At the edge of the market by the park.
+- **Místo CS / EN** — Na náměstí u přístavu na konci parku / On a square by the harbour, at the end of a park.
 - **Scéna** — Zblízka okraj kruhové nádrže z červené žuly: bronzoví lachtani na okraji chrlí vodu do nádrže, vpravo bronzový střed kašny s rybami a mušlí. Lachtany držet čitelné v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Bronzoví lachtani na okraji kruhové nádrže z červeného kamene chrlí vodu k bronzovému středu kašny / Bronze sea lions on the rim of a round red-stone basin spout water towards the bronze centre of the fountain.
-- **CS** — Jak se jmenuje tato fontána? Tři kováři · Socha Aleksise Kiviho · Pomník Sibeliovi · **Havis Amanda**.
-- **EN** — What is the name of this fountain? Three Smiths · Aleksis Kivi statue · Sibelius Monument · **Havis Amanda**.
-- **Po odpovědi CS** — Na okraji tržiště před parkem chrlí bronzoví lachtani vodu do kašny Havis Amanda.
-- **After answering EN** — At the edge of the market by the park, bronze sea lions spout water into the Havis Amanda fountain.
+- **CS** — Kterou helsinskou památku vidíš? Tři kováři · Socha Aleksise Kiviho · Pomník Sibeliovi · **Havis Amanda**.
+- **EN** — Which Helsinki monument can you see? Three Smiths · Aleksis Kivi statue · Sibelius Monument · **Havis Amanda**.
+- **Po odpovědi CS** — Na náměstí u přístavu na konci parku chrlí bronzoví lachtani vodu do kašny Havis Amanda.
+- **After answering EN** — On a square by the harbour, at the end of a park, bronze sea lions spout water into the Havis Amanda fountain.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Havis_Amanda>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Sea_lion_of_statue_Havis_Amanda_by_Ville_Vallgren_2024-08-30.jpg>)
 
 ## HEL06 · Těžká
@@ -64,8 +64,8 @@
 - **Místo CS / EN** — Na rovné pěší ose parku / On the straight pedestrian axis of the park.
 - **Scéna** — Rovná pěší alej s vyvýšenými záhony a městskými domy po obou stranách. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Rovná pěší alej s vyvýšenými záhony a městskými domy po obou stranách / A straight pedestrian avenue with raised beds and urban façades on either side.
-- **CS** — Který park zabírá podlouhlý pás mezi dvěma ulicemi? **Esplanadi** · Kaivopuisto · Kaisaniemi · Sibeliův park.
-- **EN** — Which park fills the long strip between the two streets? **Esplanadi** · Kaivopuisto · Kaisaniemi · Sibelius Park.
+- **CS** — Který helsinský park vyplňuje tento dlouhý pás mezi dvěma souběžnými ulicemi? **Esplanadi** · Kaivopuisto · Kaisaniemi · Sibeliův park.
+- **EN** — Which Helsinki park fills this long strip between two parallel streets? **Esplanadi** · Kaivopuisto · Kaisaniemi · Sibelius Park.
 - **Po odpovědi CS** — Na rovné pěší ose parku je dobře vidět rovná pěší alej s vyvýšenými záhony a městskými domy po obou stranách.
 - **After answering EN** — On the straight pedestrian axis of the park, you can see a straight pedestrian avenue with raised beds and urban façades on either side.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Esplanadi>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Esplanadin_puisto_2020.jpg>)

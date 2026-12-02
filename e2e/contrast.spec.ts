@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
-import { contrast, expectReadableScreen, type ContrastReport } from './contrast.ts'
-import { correctChoice, expectState, installClock, paris, pauseClock, seedStorage, wrongChoice } from './game.ts'
-import { cityRunBeforeLastNext, continueToSummary, dailyRunBeforeLastNext, progressWith } from './screens.ts'
+import { contrast, expectEdgesStandOut, expectReadableScreen, type ContrastReport } from './contrast.ts'
+import { continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
+import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
+
+const paris = { stops: seededStops }
 
 // D2: every screen of the game, measured as drawn. Each screen's lowest ratios land in the test's annotations.
 
@@ -13,16 +15,94 @@ async function measure(page: Page, where: string, options?: { rings?: boolean })
   })
 }
 
+/** Enabled controls and earned collection pieces: their edges on the light ground (WCAG 1.4.11). */
+const edgeSelector = [
+  '.primary:not(:disabled)',
+  '.secondary:not(:disabled)',
+  '.lifeline:not(:disabled)',
+  '.choice:not(:disabled, .is-removed)',
+  '.zoom-button',
+  '.city-row',
+  '.tile:not([data-tile="unplayed"])',
+  '.setting-choice',
+  '.switch-track',
+  '.stamp[data-earned="true"]',
+].join(', ')
+
+async function measureEdges(page: Page, where: string) {
+  const lowest = await expectEdgesStandOut(page, where, edgeSelector)
+  test.info().annotations.push({ type: 'contrast', description: `${where}: control and piece edges (lowest ${lowest.toFixed(2)}:1)` })
+}
+
+/**
+ * The title over each of its four illustrations in turn, as the loop brings them (the page's clock is installed), so
+ * the plate and the logo are measured over every picture the player can see behind them. A shot is measured once it
+ * has decoded and its fade has ended.
+ */
+async function measureTitleOverEachShot(page: Page, where: string) {
+  const shown = page.locator('.title-shot.is-shown')
+  for (let index = 0; index < 4; index++) {
+    if (index > 0) {
+      await page.clock.runFor(3_000)
+      await expect(page.locator('.title-shot')).toHaveCount(index + 1)
+      await page.clock.runFor(3_000)
+      await expect(shown).toHaveAttribute('src', new RegExp(['CPH06', 'LIS08', 'LON10', 'ROM01'][index]))
+    }
+    await shown.evaluate((image) => (image as HTMLImageElement).decode())
+    await page.locator('.title-shot').evaluateAll((shots) => Promise.all(shots.flatMap((shot) => shot.getAnimations()).filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)))
+    await measure(page, `${where} over illustration ${index + 1}`, { rings: index === 0 })
+  }
+}
+
 test('the measure itself: navy on cream passes, the separator colour on cream would not', () => {
   expect(contrast([21, 31, 68], [255, 244, 224])).toBeGreaterThan(14)
   expect(contrast([196, 196, 207], [255, 244, 224])).toBeLessThan(3)
 })
 
+/**
+ * Starts the seeded Paris game with its scene held back and plays its first three questions: right, wrong after 50:50,
+ * and out of time. `at` is called at each screen on the way and leaves the fourth question on screen.
+ */
+async function playThreeResults(page: Page, locale: 'en' | 'cs', at: (page: Page, where: string, options?: { rings?: boolean }) => Promise<void>) {
+  let releaseScene = () => undefined as void
+  await page.route('**/scenes/PAR01.webp', (route) => {
+    releaseScene = () => void route.continue()
+  })
+  await installClock(page)
+  await page.goto('/?ad=cancelled')
+  await pauseClock(page)
+  await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+  await page.locator('[data-focus-id="title-play"]').click()
+  await expectState(page, 'loading')
+  await at(page, 'scene loading')
+  releaseScene()
+  await page.locator('[data-focus-id="pause-continue"]').click()
+  await expectState(page, 'question')
+  await at(page, 'question')
+  await correctChoice(page, paris.stops[0], locale).click()
+  await at(page, 'result correct')
+  await page.locator('.next').click()
+  await expectState(page, 'question')
+  await expect(page.locator('.lifeline-hint')).toBeVisible()
+  await at(page, '50:50 hint', { rings: false })
+  await page.locator('[data-lifeline="fifty"]').click()
+  await at(page, 'after 50:50')
+  await (await wrongChoice(page, paris.stops[1], locale)).click()
+  await at(page, 'result wrong')
+  await page.locator('.next').click()
+  await expectState(page, 'question')
+  await page.clock.runFor(25_000)
+  await expectState(page, 'result')
+  await at(page, 'result time is up')
+  await page.locator('.next').click()
+  await expectState(page, 'question')
+}
+
 for (const locale of ['en', 'cs'] as const) {
   test.describe(`in ${locale}`, () => {
     const settings = { locale, soundEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion: false, untimed: false, shownHintIds: [] }
 
-    test('loading, title, settings, and the game with every result, 50:50, pause and the skip windows', async ({ page }) => {
+    test('the static loading and load error screens', async ({ page }) => {
       await page.route('**/src/main.ts*', () => undefined)
       await page.goto('/', { waitUntil: 'commit' })
       await expect(page.locator('#boot')).toHaveAttribute('data-state', 'loading')
@@ -32,47 +112,60 @@ for (const locale of ['en', 'cs'] as const) {
       await page.reload()
       await expect(page.locator('#boot-retry')).toBeVisible()
       await measure(page, 'static load error')
-      await page.unroute('**/src/main.ts*')
+    })
 
+    test('title and settings', async ({ page }) => {
       await seedStorage(page, { settings })
-      let releaseScene = () => undefined as void
-      await page.route('**/scenes/PAR01.webp', (route) => {
-        releaseScene = () => void route.continue()
-      })
+      await seedGame(page, levelGame())
       await installClock(page)
       await page.goto('/?ad=cancelled')
       await pauseClock(page)
       await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
-      await measure(page, 'title')
+      await measureTitleOverEachShot(page, 'title')
+      await measureEdges(page, 'title')
       await page.locator('[data-focus-id="title-settings"]').click()
       await measure(page, 'settings')
-      await page.keyboard.press('Escape')
-      await expect(page.locator('dialog')).toHaveCount(0)
+      await measureEdges(page, 'settings')
+    })
 
-      await page.locator('[data-focus-id="title-play"]').click()
-      await expectState(page, 'loading')
-      await measure(page, 'scene loading')
-      releaseScene()
-      await expectState(page, 'question')
-      await measure(page, 'question')
-      await correctChoice(page, paris.stops[0], locale).click()
-      await measure(page, 'result correct')
-      await page.locator('.next').click()
-      await expectState(page, 'question')
-      await expect(page.locator('.lifeline-hint')).toBeVisible()
-      await measure(page, '50:50 hint', { rings: false })
-      await page.locator('[data-lifeline="fifty"]').click()
-      await measure(page, 'after 50:50')
-      await (await wrongChoice(page, paris.stops[1], locale)).click()
-      await measure(page, 'result wrong')
-      await page.locator('.next').click()
-      await expectState(page, 'question')
-      await page.clock.runFor(25_000)
-      await expectState(page, 'result')
-      await measure(page, 'result time is up')
-      await page.locator('.next').click()
-      await expectState(page, 'question')
+    // The short landscape title puts the logo on its own plate over the picture, so it is measured there as well.
+    for (const size of [
+      { width: 568, height: 320 },
+      { width: 375, height: 812 },
+    ]) {
+      test(`the title over its illustrations at ${size.width} × ${size.height}`, async ({ page }) => {
+        await seedStorage(page, { settings })
+        await page.setViewportSize(size)
+        await page.clock.install()
+        await page.goto('/')
+        await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+        await measureTitleOverEachShot(page, `title ${size.width} × ${size.height}`)
+      })
+    }
 
+    test('the edges of choices, lifelines, the zoom and the stake in the game, and the enlarged scene', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
+      await page.goto('/?ad=cancelled')
+      await continueGame(page)
+      await expectState(page, 'question')
+      await page.locator('.scene-art').evaluate((image) => (image as HTMLImageElement).decode())
+      await measureEdges(page, 'question')
+      await page.locator('.scene-frame .zoom-button').click()
+      await expect(page.locator('dialog[open] .zoom-art')).toBeVisible()
+      await measure(page, 'enlarged scene')
+    })
+
+    test('the game with every result and 50:50', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
+      await playThreeResults(page, locale, measure)
+    })
+
+    test('pause and the skip windows', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
+      await playThreeResults(page, locale, async () => undefined)
       await page.keyboard.press('Escape')
       await expect(page.locator('dialog[open]')).toHaveCount(1)
       await measure(page, 'pause')
@@ -88,10 +181,11 @@ for (const locale of ['en', 'cs'] as const) {
 
     test('a skipped question, the scene error and the route error', async ({ page }) => {
       await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
       await installClock(page)
       await page.goto('/?ad=completed')
       await pauseClock(page)
-      await page.locator('[data-focus-id="title-play"]').click()
+      await continueGame(page)
       for (const stop of paris.stops.slice(0, 2)) {
         await correctChoice(page, stop, locale).click()
         await page.locator('.next').click()
@@ -104,51 +198,63 @@ for (const locale of ['en', 'cs'] as const) {
       await expect(page.locator('.play')).toHaveAttribute('data-verdict', 'skipped')
       await measure(page, 'result skipped')
 
-      await page.route('**/scenes/PAR04.webp', (route) => route.abort())
+      await page.route(`**/scenes/${paris.stops[3].id}.webp`, (route) => route.abort())
       await page.locator('.next').click()
       await expectState(page, 'error')
       await measure(page, 'scene error')
 
-      await page.route('**/src/content/routes/paris.json*', (route) => route.abort())
+      await page.route('**/src/content/routes/*.json*', (route) => route.abort())
       await page.reload()
       await page.locator('[data-focus-id="title-play"]').click()
       await expect(page.locator('.route-error')).toBeVisible()
       await measure(page, 'route error')
     })
 
-    test('map, details, route change, collection, card, summaries and the daily screens', async ({ page }) => {
-      await seedStorage(page, { settings, progress: progressWith(2, 2), 'active-run': { ownerTabId: 'closed-tab', run: cityRunBeforeLastNext('rome', 6) } })
+    /** The saved state the screens outside the game are measured with: a game one Next from its summary and some progress. */
+    async function openTitleWithProgress(page: Page) {
+      await seedStorage(page, { settings })
+      await seedGame(page, levelGameBeforeLastNext(6), { 'legacy-postcards': ['london', 'paris'], 'correct-questions': ['PAR03', 'ROM05', 'P05', 'P06'], 'played-questions': ['PAR02', 'PAR03'], 'unlocked-levels': ['easy', 'hard'] })
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
       await page.goto('/')
+    }
+
+    test('levels and the discard confirmation', async ({ page }) => {
+      await openTitleWithProgress(page)
+      await page.locator('[data-focus-id="title-levels"]').click()
+      await measure(page, 'levels')
+      await page.locator('[data-focus-id="level-hard"]').click()
+      await expect(page.locator('dialog[open]')).toHaveCount(1)
+      await measure(page, 'discard confirmation')
+    })
+
+    test('map, its names, the city detail and played questions', async ({ page }) => {
+      await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-map"]').click()
       await expect(page.locator('.map-point').first()).toBeVisible()
       await measure(page, 'map')
+      await measureEdges(page, 'map')
       await page.locator('.map-cluster').first().click()
       await expect(page.locator('.map-label').first()).toBeVisible()
       await measure(page, 'zoomed map with names')
       await page.locator('[data-focus-id="map-zoom-out"]').click()
-      for (const [row, what] of [
-        [0, 'completed city'],
-        [2, 'city in progress'],
-        [3, 'locked city'],
-      ] as const) {
-        await page.locator('.city-row').nth(row).click()
-        await expect(page.locator('dialog[open]')).toHaveCount(1)
-        await measure(page, what)
-        if (row === 0) {
-          await page.locator('dialog[open] .city-play').click()
-          await expect(page.locator('dialog[open]')).toHaveCount(2)
-          await measure(page, 'route change')
-          await page.keyboard.press('Escape')
-          await expect(page.locator('dialog')).toHaveCount(1)
-        }
-        await page.keyboard.press('Escape')
-        await expect(page.locator('dialog')).toHaveCount(0)
-      }
+      await page.locator('.city-row').nth(0).click()
+      await expect(page.locator('dialog[open]')).toHaveCount(1)
+      await measure(page, 'city detail')
+      await page.locator('[data-focus-id="tile-PAR03"]').click()
+      await expect(page.locator('dialog[open] .review-sentence')).toBeVisible()
+      await measure(page, 'played question')
       await page.keyboard.press('Escape')
+      await expect(page.locator('dialog')).toHaveCount(1)
+      await page.locator('[data-focus-id="tile-PAR02"]').click()
+      await expect(page.locator('dialog[open] .review-sentence')).toBeVisible()
+      await measure(page, 'played question not right yet')
+    })
 
+    test('collection, a postcard and the daily challenge available', async ({ page }) => {
+      await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-collection"]').click()
       await measure(page, 'collection')
+      await measureEdges(page, 'collection')
       await page.locator('.postcard-card').first().click()
       await measure(page, 'postcard')
       await page.keyboard.press('Escape')
@@ -157,38 +263,48 @@ for (const locale of ['en', 'cs'] as const) {
 
       await page.locator('[data-focus-id="title-daily"]').click()
       await measure(page, 'daily available')
-      await page.keyboard.press('Escape')
+    })
 
+    test('the game summary', async ({ page }) => {
+      await openTitleWithProgress(page)
       await continueToSummary(page)
-      await expect(page.locator('.summary-postcard')).toBeVisible()
+      await expect(page.locator('.new-item').first()).toBeVisible()
       // The texts are located on the page but read from a screenshot that jumps animations to their end, so the new
-      // postcard must have finished sliding in; on a busy machine it may still be moving when the summary shows.
-      await page.locator('.summary-postcard').evaluate((postcard) => Promise.all(postcard.getAnimations().map((animation) => animation.finished)))
-      await measure(page, 'city summary')
+      // pieces must have finished sliding in; on a busy machine they may still be moving when the summary shows.
+      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
+      await measure(page, 'game summary')
+      await measureEdges(page, 'game summary')
+    })
 
-      await page.evaluate((run) => localStorage.setItem('postcard-trail:active-run', JSON.stringify({ version: 1, data: { ownerTabId: 'closed-tab', run } })), dailyRunBeforeLastNext('2026-12-05', 2))
+    test('the daily challenge in progress, its summary and done', async ({ page }) => {
+      await openTitleWithProgress(page)
+      await page.evaluate(
+        ([key, game]) => localStorage.setItem(key, JSON.stringify({ version: 1, data: { ownerTabId: 'closed-tab', game } })),
+        [storageKey('active-game'), dailyGameBeforeLastNext('2026-12-05', 2)] as const,
+      )
       await page.reload()
       await page.locator('[data-focus-id="title-daily"]').click()
       await measure(page, 'daily in progress')
       await page.keyboard.press('Escape')
       await continueToSummary(page)
-      await expect(page.locator('[data-focus-id="daily-summary-overview"]')).toBeVisible()
+      await expect(page.locator('.summary-note')).toBeVisible()
+      // As in the game summary: the new pieces fade in over 550 ms, and while they do, their texts are drawn translucent.
+      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'daily summary')
-      await page.locator('[data-focus-id="daily-summary-overview"]').click()
+      await page.keyboard.press('Escape')
+      await page.locator('[data-focus-id="title-daily"]').click()
       await measure(page, 'daily done')
     })
 
-    test('the daily overview before the first catalog and with the daily tile locked', async ({ page }) => {
-      await seedStorage(page, { settings, progress: progressWith(1, 0) })
+    test('the daily overview before the first catalog and the format notice on the title', async ({ page }) => {
+      await seedStorage(page, { settings, 'route-migration': { formatNoticePending: true } })
       await page.clock.install({ time: new Date('2026-11-30T08:00:00Z') })
       await page.goto('/')
+      await expect(page.locator('.storage-notice')).toBeVisible()
+      await measure(page, 'title with the format notice')
       await page.locator('[data-focus-id="title-daily"]').click()
-      await expect(page.locator('.daily-city')).toBeVisible()
+      await expect(page.locator('.daily-heading')).toBeVisible()
       await measure(page, 'daily not offered')
-      await page.evaluate(() => localStorage.removeItem('postcard-trail:progress'))
-      await page.reload()
-      await expect(page.locator('.title-daily-condition')).toBeVisible()
-      await measure(page, 'title with the locked daily tile')
     })
   })
 }

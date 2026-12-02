@@ -1,39 +1,51 @@
-import type { CatalogCity, Locale } from '../content/types.ts'
+import type { Locale } from '../content/types.ts'
+import { dailySlotLevels } from '../game/logic/dailyChallenge.ts'
+import { levelTimeLimitMs } from '../game/logic/game.ts'
 import { plural, t } from '../i18n/index.ts'
-import { element } from './element.ts'
+import { element, icon } from './element.ts'
 import { windowScreen } from './windowBar.ts'
 
+/** A city of today's challenge and whether its question was answered right today, `null` when that is not known. */
+export interface DailyCity {
+  name: string
+  correct: boolean | null
+}
+
 /**
- * `notOffered` before the first catalog version is effective, `inProgress` while a daily run is saved (whatever its
- * date, since a result belongs to the day it started), `done` once today has a result, else `available`.
+ * `notOffered` before the first catalog version is effective, `inProgress` while a daily game is saved (whatever its
+ * date, since a result belongs to the day it started), `done` once today has a result, else `available`. A done day
+ * lists its cities only for a five-question result; a result kept from the previous format has none.
  */
 export type DailyOverviewState =
   | { status: 'notOffered'; firstUtcDate: string }
-  | { status: 'available'; city: CatalogCity }
-  | { status: 'inProgress'; city: CatalogCity }
-  | { status: 'done'; city: CatalogCity; correct: number }
+  | { status: 'available' }
+  | { status: 'inProgress'; question: number }
+  | { status: 'done'; correct: number; questionCount: number; cities: DailyCity[] | null }
 
 export interface DailyOverviewOptions {
   utcDate: string
   state: DailyOverviewState
   streak: number
   locale: Locale
+  /** "Play · level" or "Continue · …": the next game once today is done. */
+  playText: string
   onStart(): void
   onContinue(): void
+  onPlay(): void
   onClose(): void
   onHome(): void
 }
 
 export const dailyTitleId = 'daily-title'
-const dailyStopCount = 3
+const dailyQuestionCount = dailySlotLevels.length
 
 /** A `YYYY-MM-DD` UTC date in the player's language, never shifted by the local time zone. */
-function formatUtcDate(utcDate: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(Date.parse(`${utcDate}T00:00:00Z`))
+function formatUtcDate(utcDate: string, locale: Locale, options: Intl.DateTimeFormatOptions): string {
+  return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(Date.parse(`${utcDate}T00:00:00Z`))
 }
 
-/** Today's score: `null` before any answer, `inProgress` while the run is saved. */
-function dailyStats(correct: number | null | 'inProgress', streak: number): HTMLElement {
+/** Today's score and the day streak. */
+function dailyStats(state: DailyOverviewState, streak: number): HTMLElement {
   return element(
     'dl',
     { class: 'summary-stats' },
@@ -44,40 +56,83 @@ function dailyStats(correct: number | null | 'inProgress', streak: number): HTML
       element(
         'dd',
         {},
-        correct === null ? t('daily.notPlayed') : correct === 'inProgress' ? t('daily.scoreInProgress') : t('result.outOf', { count: correct, total: dailyStopCount }),
+        state.status === 'done'
+          ? t('result.outOf', { count: state.correct, total: state.questionCount })
+          : t(state.status === 'inProgress' ? 'daily.scoreInProgress' : 'daily.notPlayed'),
       ),
     ),
     element('div', {}, element('dt', {}, t('daily.streak')), element('dd', {}, plural('daily.days', streak))),
   )
 }
 
+/** The five questions in order with their level and time, so the player knows what comes before Start. */
+function dailySlots(): HTMLElement {
+  return element(
+    'ol',
+    { class: 'daily-slots', 'aria-label': t('daily.slots') },
+    ...dailySlotLevels.map((level, index) =>
+      element(
+        'li',
+        {},
+        element('span', { class: 'slot-number', 'aria-hidden': 'true' }, String(index + 1)),
+        element('span', { class: 'slot-level' }, t(`play.difficulty.${level}`)),
+        element('span', { class: 'slot-time' }, t('play.seconds', { seconds: levelTimeLimitMs(level) / 1000 })),
+      ),
+    ),
+  )
+}
+
+/** Today's cities right and wrong; a city without a verdict says so, and a note under the list tells why. */
+function dailyCities(cities: DailyCity[]): HTMLElement[] {
+  const spoken = (correct: boolean | null) => (correct === null ? 'daily.unknown' : correct ? 'summary.correct' : 'summary.wrong')
+  const list = element(
+    'ol',
+    { class: 'result-cities', 'aria-label': t('summary.dailyCities') },
+    ...cities.map(({ name, correct }) =>
+      element(
+        'li',
+        { class: 'result-city', 'data-correct': correct === null ? 'unknown' : String(correct) },
+        correct === null ? element('span', { class: 'result-city-icon', 'aria-hidden': 'true' }) : icon(correct ? 'check' : 'close', { class: 'result-city-icon' }),
+        element('span', {}, name),
+        element('span', { class: 'visually-hidden' }, t(spoken(correct))),
+      ),
+    ),
+  )
+  return cities.some(({ correct }) => correct === null) ? [list, element('p', { class: 'daily-unknown-note' }, t('daily.unknownNote'))] : [list]
+}
+
 /**
- * The daily overview: the UTC date as a label, the city of the day as the heading, the state, today's score and the
- * day streak, with Start or Continue.
+ * The daily overview: today's date as a label, five questions from five cities as the heading, the five slots with
+ * their level and time (or, once played, today's cities right and wrong), the state, today's score and the day streak,
+ * and one filled action pinned in view: Start, Continue, or the next game once today is done.
  */
-export function dailyScreen({ utcDate, state, streak, locale, onStart, onContinue, onClose, onHome }: DailyOverviewOptions): HTMLElement {
-  const heading = state.status === 'notOffered' ? t('daily.notOfferedTitle') : state.city.name[locale]
+export function dailyScreen({ utcDate, state, streak, locale, playText, onStart, onContinue, onPlay, onClose, onHome }: DailyOverviewOptions): HTMLElement {
+  const heading = state.status === 'notOffered' ? t('daily.notOfferedTitle') : t('daily.heading', { count: dailyQuestionCount })
   const content: HTMLElement[] = [
     element(
       'div',
       { class: 'daily-head' },
-      element('p', { class: 'daily-date' }, t('daily.date', { date: formatUtcDate(utcDate, locale) })),
-      element('h3', { class: 'daily-city' }, heading),
+      element('p', { class: 'daily-date' }, t('daily.today', { date: formatUtcDate(utcDate, locale, { day: 'numeric', month: 'long' }) })),
+      element('h3', { class: 'daily-heading' }, heading),
     ),
   ]
   if (state.status === 'notOffered') {
-    content.push(element('p', { class: 'daily-state' }, t('daily.notOffered', { date: formatUtcDate(state.firstUtcDate, locale) })))
+    content.push(element('p', { class: 'daily-state' }, t('daily.notOffered', { date: formatUtcDate(state.firstUtcDate, locale, { dateStyle: 'long' }) })))
   } else {
-    // The heading already names the city, so the sentence does not repeat it.
+    if (state.status === 'done') {
+      if (state.cities) content.push(...dailyCities(state.cities))
+    } else content.push(dailySlots())
     const message = t(state.status === 'available' ? 'daily.available' : state.status === 'inProgress' ? 'daily.inProgress' : 'daily.done')
-    const correct = state.status === 'done' ? state.correct : state.status === 'inProgress' ? 'inProgress' : null
-    content.push(element('p', { class: 'daily-state' }, message), dailyStats(correct, streak))
-    if (state.status === 'available' || state.status === 'inProgress') {
-      const start = state.status === 'available'
-      const action = element('button', { class: 'primary', type: 'button', 'data-focus-id': 'daily-start' }, t(start ? 'daily.start' : 'daily.continue'))
-      action.addEventListener('click', start ? onStart : onContinue)
-      content.push(element('div', { class: 'window-actions' }, action))
-    }
+    content.push(element('p', { class: 'daily-state' }, message), dailyStats(state, streak))
+    const [label, action] =
+      state.status === 'available'
+        ? [t('daily.start'), onStart]
+        : state.status === 'inProgress'
+          ? [t('daily.continue', { question: state.question, total: dailyQuestionCount }), onContinue]
+          : [playText, onPlay]
+    const button = element('button', { class: 'primary', type: 'button', 'data-focus-id': state.status === 'done' ? 'daily-play' : 'daily-start' }, label)
+    button.addEventListener('click', action)
+    content.push(element('div', { class: 'window-actions is-pinned' }, button))
   }
   return windowScreen({
     className: 'daily-screen',
@@ -86,41 +141,5 @@ export function dailyScreen({ utcDate, state, streak, locale, onStart, onContinu
     onClose,
     onHome,
     content: [element('div', { class: 'daily' }, ...content)],
-  })
-}
-
-export interface DailySummaryOptions {
-  city: CatalogCity
-  locale: Locale
-  correct: number
-  streak: number
-  onOverview(): void
-  onClose(): void
-  onHome(): void
-}
-
-export const dailySummaryTitleId = 'daily-summary-title'
-
-/** After the third Next: the city, the score and the day streak; the daily challenge changes no stars, postcards or unlocks. */
-export function dailySummaryScreen({ city, locale, correct, streak, onOverview, onClose, onHome }: DailySummaryOptions): HTMLElement {
-  const overview = element('button', { class: 'primary', type: 'button', 'data-focus-id': 'daily-summary-overview' }, t('dailySummary.overview'))
-  overview.addEventListener('click', onOverview)
-  const home = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'daily-summary-home' }, t('window.home'))
-  home.addEventListener('click', onHome)
-  return windowScreen({
-    className: 'daily-screen',
-    titleId: dailySummaryTitleId,
-    title: t('dailySummary.title'),
-    onClose,
-    onHome,
-    content: [
-      element(
-        'div',
-        { class: 'daily' },
-        element('h3', { class: 'daily-city' }, city.name[locale]),
-        dailyStats(correct, streak),
-        element('div', { class: 'window-actions' }, overview, home),
-      ),
-    ],
   })
 }

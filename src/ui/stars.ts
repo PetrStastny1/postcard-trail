@@ -1,4 +1,4 @@
-import type { Stars } from '../game/logic/progress.ts'
+import type { Stars } from '../game/logic/playerProgress.ts'
 import { t } from '../i18n/index.ts'
 import { element } from './element.ts'
 

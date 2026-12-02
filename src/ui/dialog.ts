@@ -51,8 +51,12 @@ export function openDialog({ labelledBy, content, returnFocusId, className, onCl
   document.body.append(dialog)
   dialog.showModal()
   return {
+    // The focus stays on the same control, or on × when the new content has none like it (a loaded window).
     replaceContent(next) {
+      const focused = document.activeElement instanceof HTMLElement && dialog.contains(document.activeElement) ? document.activeElement.dataset.focusId : undefined
       dialog.replaceChildren(...next)
+      if (focused === undefined) return
+      ;(dialog.querySelector<HTMLElement>(`[data-focus-id="${focused}"]`) ?? dialog.querySelector<HTMLElement>('[data-focus-id="window-close"]'))?.focus()
     },
     close: () => dialog.close(),
   }

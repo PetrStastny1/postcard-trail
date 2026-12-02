@@ -13,8 +13,8 @@
     {
       "id": "LIS01",
       "place": {
-        "en": "From the castle viewpoint",
-        "cs": "Z vyhlídky u hradu"
+        "en": "From a viewpoint above the old roofs",
+        "cs": "Z vyhlídky nad starými střechami"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/LIS01.webp",
@@ -23,8 +23,8 @@
         "cs": "Husté oranžové střechy na příkrém svahu mezi kamennou zdí a širokou vodou"
       },
       "question": {
-        "en": "Which part of Lisbon has these closely packed roofs on a steep slope below the castle?",
-        "cs": "Kterou část Lisabonu poznáš podle hustých střech pod hradem a příkrého svahu k řece?"
+        "en": "Which part of Lisbon has these closely packed roofs on a steep slope down to the river?",
+        "cs": "Kterou část Lisabonu poznáš podle hustých střech na příkrém svahu k řece?"
       },
       "choices": [
         {
@@ -58,8 +58,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the castle viewpoint, you can see terracotta roofs in Alfama before a wide expanse of water.",
-        "cs": "Z vyhlídky u hradu je dobře vidět terakotové střechy Alfamy před širokou vodní plochou."
+        "en": "From a viewpoint above the old roofs, you can see terracotta roofs in Alfama before a wide expanse of water.",
+        "cs": "Z vyhlídky nad starými střechami je dobře vidět terakotové střechy Alfamy před širokou vodní plochou."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Alfama"
@@ -407,8 +407,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Arc de Triomphe in Paris",
-            "cs": "Arco do Triunfo v Paříži"
+            "en": "Amoreiras Arch",
+            "cs": "Arco das Amoreiras"
           }
         },
         {
@@ -425,7 +425,8 @@
         "cs": "Oblouk Rua Augusta má vysoké sloupy, hodiny nad průchodem a sousoší nahoře."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Rua_Augusta_Arch"
+        "https://en.wikipedia.org/wiki/Rua_Augusta_Arch",
+        "https://pt.wikipedia.org/wiki/Arco_das_Amoreiras"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Arco_Triunfal_da_Rua_Augusta_from_Rua_Augusta_55.jpg"
@@ -436,8 +437,8 @@
     {
       "id": "LIS08",
       "place": {
-        "en": "On the Tagus waterfront at the western edge of the city",
-        "cs": "Na nábřeží Teja na západním okraji města"
+        "en": "On the waterfront at the western edge of the city",
+        "cs": "Na nábřeží na západním okraji města"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/LIS08.webp",
@@ -481,8 +482,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Belém Tower stands at the edge of the Tagus, with its battlemented bastion reaching out into the water.",
-        "cs": "Belémská věž stojí na břehu Teja a její bašta s cimbuřím vybíhá přímo do vody."
+        "en": "Belém Tower stands at the river’s edge, with its battlemented bastion reaching out into the water.",
+        "cs": "Belémská věž stojí na břehu řeky a její bašta s cimbuřím vybíhá přímo do vody."
       },
       "sourceUrls": [
         "https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem",
@@ -558,8 +559,8 @@
     {
       "id": "LIS10",
       "place": {
-        "en": "On the Belém waterfront",
-        "cs": "Na nábřeží v Belému"
+        "en": "On the western waterfront",
+        "cs": "Na západním nábřeží"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/LIS10.webp",
@@ -603,8 +604,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On the Belém waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.",
-        "cs": "Na nábřeží v Belému stoupají po obou bocích Památníku objevitelů (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi."
+        "en": "On the western waterfront, stone figures climb both sides of the Padrão dos Descobrimentos towards Henry the Navigator at the prow.",
+        "cs": "Na západním nábřeží stoupají po obou bocích Památníku objevitelů (Padrão dos Descobrimentos) kamenné postavy k Jindřichu Mořeplavci na přídi."
       },
       "sourceUrls": [
         "https://padraodosdescobrimentos.pt/en/monument-to-the-discoveries/",

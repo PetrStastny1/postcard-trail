@@ -1,19 +1,22 @@
+import type { Catalog } from '../content/types.ts'
 import type { Feedback, FeedbackSettings } from '../game/feedback/index.ts'
-import { GameStorage } from '../game/storage/gameStorage.ts'
-import type { Settings } from '../game/storage/schema.ts'
+import { PlayerSave } from '../game/storage/playerSave.ts'
+import type { Settings } from '../game/storage/playerSaveSchema.ts'
 import type { PlatformAdapter } from '../platform/types.ts'
 
 /** Everything the screens share for one page load. */
 export interface GameSession {
   adapter: PlatformAdapter
-  storage: GameStorage
-  /** Created once per page load; the active run names the tab that owns it. */
+  storage: PlayerSave
+  /** Created once per page load; the active game names the tab that owns it. */
   tabId: string
   feedback: Feedback
   settings: Settings
 }
 
 export interface StartOptions {
+  /** The released catalog the save migrates and counts games against. */
+  catalog: Catalog
   createAdapter(): PlatformAdapter
   /** Called once per page load, so a reload is a new tab owner. */
   createTabId(): string
@@ -34,12 +37,12 @@ export async function startGame(options: StartOptions): Promise<GameSession> {
   }
 }
 
-async function launch({ createAdapter, createTabId, createFeedback, showTitle }: StartOptions): Promise<GameSession> {
+async function launch({ catalog, createAdapter, createTabId, createFeedback, showTitle }: StartOptions): Promise<GameSession> {
   const adapter = createAdapter()
   adapter.loadingStarted()
   await adapter.init()
   const tabId = createTabId()
-  const storage = new GameStorage(adapter.store, tabId)
+  const storage = new PlayerSave(adapter.store, tabId, catalog)
   const settings = storage.loadSettings()
   const feedback = createFeedback({ sound: settings.soundEnabled, music: settings.musicEnabled, vibration: settings.vibrationEnabled })
   feedback.setPortalMuted(adapter.portalAudioMuted())

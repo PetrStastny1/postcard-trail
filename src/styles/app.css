@@ -47,7 +47,7 @@ button {
 button:focus-visible {
   outline: var(--focus-ring) solid var(--color-focus);
   outline-offset: var(--border);
-  box-shadow: 0 0 0 calc(var(--focus-ring) * 2) var(--color-paper);
+  box-shadow: 0 0 0 calc(var(--focus-ring) * 2) var(--color-focus-halo);
 }
 
 svg {
@@ -76,8 +76,8 @@ svg {
 
 /*
  * While a route loads after Play, Continue or Discard and start, a bar across the top of the viewport says the game
- * is working: a navy track, visible on the cream screens, with an amber segment, visible on the navy window bars. It
- * lets clicks through and moves only where the system and the settings allow motion.
+ * is working: a sea-blue track, visible on the sandstone screens and the sky bars, with a gold segment. It lets clicks
+ * through and moves only where the system and the settings allow motion.
  */
 #app[aria-busy='true'] {
   cursor: progress;
@@ -96,7 +96,7 @@ svg {
 
 #app[aria-busy='true']::before {
   right: 0;
-  background: var(--color-ink);
+  background: var(--color-sea);
 }
 
 #app[aria-busy='true']::after {
@@ -128,6 +128,37 @@ svg {
   overflow-y: auto;
 }
 
+/*
+ * Variant B: a new screen fades in out of the sandstone. A layer of the ground colour over it fades away; nothing under
+ * it moves or changes size, and it lets every click through.
+ */
+.screen.is-entering::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--color-paper);
+  opacity: 0;
+  pointer-events: none;
+  animation: screen-in var(--duration-screen-in) var(--ease-in-out);
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.is-entering::after {
+    animation: none;
+  }
+}
+
+:root[data-reduced-motion='true'] .screen.is-entering::after {
+  animation: none;
+}
+
 .icon-button {
   display: inline-grid;
   flex: none;
@@ -141,34 +172,36 @@ svg {
 }
 
 .icon-button svg {
-  width: var(--space-6);
-  height: var(--space-6);
+  width: var(--icon-size);
+  height: var(--icon-size);
 }
 
 .primary,
 .secondary {
   min-width: var(--hit-target);
-  min-height: var(--hit-target);
+  min-height: var(--control-height);
   padding: 0 var(--space-4);
-  border: var(--border) solid var(--color-ink);
-  border-radius: var(--radius-md);
-  font-weight: var(--weight-bold);
+  border: var(--border-control) solid var(--color-sea);
+  border-radius: var(--radius-control);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
 }
 
+/* Gold with a gilded edge, which keeps the button's outline at 3:1 against the sandstone. */
 .primary {
+  border-color: var(--color-gold-text);
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
 .secondary {
-  background: var(--color-on-ink);
+  background: var(--color-surface);
 }
 
-/* Play keeps its amber on hover and a locked tile stays flat; only devices that really hover get the hover tone. */
+/* Play keeps its gold on hover and a locked tile stays flat; only devices that really hover get the hover tone. */
 @media (hover: hover) {
   .secondary:not([data-locked]):hover {
-    background: var(--color-paper-deep);
+    background: var(--color-sky);
   }
 }
 
@@ -181,28 +214,33 @@ svg {
   scroll-padding-bottom: calc(var(--space-8) + var(--focus-ring) * 2);
 }
 
-/* Logo: two bold lines under an amber arc that evokes a bridge. Also used by the static loading screen. */
+/* Logo: two lines of spaced serif capitals over a short gold rule. Also used by the static loading screen. */
 .logo {
   display: grid;
   justify-items: center;
   margin: 0;
   color: var(--color-ink);
-  font-size: var(--text-display);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
+  font-family: var(--font-display);
+  font-size: var(--text-logo);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-logo);
+  line-height: 1;
   text-align: center;
+  text-transform: uppercase;
 }
 
-.logo-arc {
-  width: 5.5em;
-  height: auto;
-  margin-bottom: -0.35em;
-  stroke: var(--color-accent);
-  stroke-width: 9;
-}
-
+/* The tracking also follows the last letter; the indent puts the visible word back in the middle. */
 .logo-line {
   display: block;
+  margin-inline-start: var(--tracking-logo);
+}
+
+.logo::after {
+  content: '';
+  width: 3.5em;
+  margin-top: 0.3em;
+  border-top: var(--frame-line);
+  font-size: var(--text-control);
 }
 
 /* Static loading screen from index.html */
@@ -230,7 +268,7 @@ svg {
   width: 8rem;
   height: var(--space-2);
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, var(--color-ink) 0 35%, var(--color-separator) 35%);
+  background: linear-gradient(90deg, var(--color-sea) 0 35%, var(--color-separator) 35%);
 }
 
 .boot-error {
@@ -263,7 +301,7 @@ svg {
     max(var(--space-4), env(safe-area-inset-left));
   border-bottom: 1px solid var(--color-separator);
   background: var(--color-paper-deep);
-  font-size: var(--text-small);
+  font-size: var(--text-notice);
   line-height: var(--leading-tight);
 }
 
@@ -294,6 +332,7 @@ dialog.window::backdrop {
   background: var(--color-scrim);
 }
 
+/* The bars: light sky over a gold rule, the title in spaced serif capitals. */
 .window-bar {
   display: grid;
   flex: none;
@@ -301,18 +340,25 @@ dialog.window::backdrop {
   align-items: center;
   gap: var(--space-2);
   padding: env(safe-area-inset-top) var(--window-side) 0;
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+  border-bottom: var(--frame-line);
+  background: var(--color-sky);
+  color: var(--color-ink);
 }
 
 .window-title {
+  /* A title too long for a narrow bar (a wider system font such as DejaVu Sans) takes a second line, never an ellipsis. */
+  display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  font-size: var(--text-control);
-  font-weight: var(--weight-semibold);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--font-display);
+  font-size: var(--text-bar);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-caps);
+  line-height: var(--leading-display);
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-transform: uppercase;
 }
 
 .window-home {
@@ -322,12 +368,15 @@ dialog.window::backdrop {
   border: 0;
   border-radius: var(--radius-full);
   background: transparent;
-  font-weight: var(--weight-semibold);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* Amber on the navy bar, drawn inside the button so no part of it falls on the cream below the bar or is cut off. */
+/* Drawn inside the button, so no part of it falls past the bar's gold rule or is cut off. */
 .window-bar button:focus-visible {
-  outline-color: var(--color-accent);
   outline-offset: calc(var(--focus-ring) * -1);
   box-shadow: none;
 }
@@ -342,6 +391,7 @@ dialog.window::backdrop {
 /* Large screens and the Poki 836 × 470 frame: the window becomes a centred sheet over the dimmed screen. */
 @media (min-width: 48rem) and (min-height: 28rem) {
   dialog.window {
+    max-width: var(--sheet-width);
     /* fit-content: the modal dialog is fixed with both insets at 0, where auto would stretch it. */
     height: fit-content;
     max-height: calc(100dvh - 2 * var(--space-8));

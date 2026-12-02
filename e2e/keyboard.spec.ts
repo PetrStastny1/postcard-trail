@@ -1,6 +1,17 @@
 import { expect, test, type Page } from '@playwright/test'
-import { correctChoice, expectState, installClock, paris, pauseClock, seedStorage } from './game.ts'
-import { cityRunBeforeLastNext, continueToSummary, dailyRunBeforeLastNext, progressWith } from './screens.ts'
+import { correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seededStops, storageKey } from './game.ts'
+import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext, mapDrawn } from './screens.ts'
+
+const paris = { stops: seededStops }
+
+/** Continues the saved game from the title by keyboard and closes the pause it opens in. */
+async function continueByKeyboard(page: Page) {
+  await control(page, 'title-play').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('dialog', { name: 'Paused' })).toBeVisible()
+  await closeTopDialog(page)
+  await expectState(page, 'question')
+}
 
 // D3, brief §4: Tab and Shift+Tab reach every control of the top layer in order, the focus is always seen, Enter and
 // Space press buttons, Escape is × in a window and the pause in the game, and 1–4 only press shown, allowed choices.
@@ -14,25 +25,6 @@ async function closeTopDialog(page: Page) {
   const count = await page.locator('dialog').count()
   await page.keyboard.press('Escape')
   await expect(page.locator('dialog')).toHaveCount(count - 1)
-}
-
-/**
- * The map draws its groups for its measured size from a resize observer on its frame. Observers are notified in the
- * order they were made and a new one is always notified of the current size, so when one made now is notified, the
- * map's own has handled that size.
- */
-async function mapDrawn(page: Page) {
-  await expect(page.locator('.map-point').first()).toBeVisible()
-  await page.locator('.map-frame').evaluate(
-    (frame) =>
-      new Promise<void>((done) => {
-        const observer = new ResizeObserver(() => {
-          observer.disconnect()
-          done()
-        })
-        observer.observe(frame)
-      }),
-  )
 }
 
 const focused = (page: Page) => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.focusId ?? document.activeElement?.tagName)
@@ -98,8 +90,8 @@ async function expectTabCycle(page: Page, what: string) {
 }
 
 test.describe('Tab and Shift+Tab on every screen', () => {
-  test('title, settings, map, city details, route change, collection, card and daily overview', async ({ page }) => {
-    await seedStorage(page, { progress: progressWith(2, 1), 'active-run': { ownerTabId: 'closed-tab', run: cityRunBeforeLastNext('rome', 3) } })
+  test('title, settings, levels, the discard confirmation, map, city details, a played question, collection, card and daily overview', async ({ page }) => {
+    await seedGame(page, levelGame('easy'), { 'legacy-postcards': ['paris'], 'unlocked-levels': ['easy', 'hard'], 'played-questions': ['PAR02'] })
     await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
     await page.goto('/')
     await expect(control(page, 'title-play')).toBeVisible()
@@ -111,9 +103,22 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await closeTopDialog(page)
     await expect(control(page, 'title-settings')).toBeFocused()
 
+    await control(page, 'title-levels').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('heading', { name: 'Levels' })).toBeVisible()
+    await expectTabCycle(page, 'levels')
+    await control(page, 'level-hard').focus()
+    await page.keyboard.press('Space')
+    await expect(page.getByRole('dialog', { name: 'Discard your Easy game in progress?' })).toBeVisible()
+    await expectTabCycle(page, 'discard confirmation')
+    await closeTopDialog(page)
+    await expect(control(page, 'level-hard')).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(control(page, 'title-levels')).toBeFocused()
+
     await control(page, 'title-map').focus()
     await page.keyboard.press('Enter')
-    await expect(page.getByRole('heading', { name: 'City map' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Map' })).toBeVisible()
     await mapDrawn(page)
     await expectTabCycle(page, 'map')
     await page.locator('.map-cluster').first().focus()
@@ -130,19 +135,14 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     const detail = page.getByRole('dialog', { name: 'Paris' })
     await expect(detail).toBeVisible()
     await expectTabCycle(page, 'city detail')
-    await control(page, 'city-play').focus()
-    await page.keyboard.press('Space')
-    await expect(page.getByRole('dialog', { name: 'Discard your current route?' })).toBeVisible()
-    await expectTabCycle(page, 'route change')
+    await control(page, 'tile-PAR02').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('dialog[open] .review-question')).toBeVisible()
+    await expectTabCycle(page, 'played question')
     await closeTopDialog(page)
-    await expect(control(page, 'city-play')).toBeFocused()
+    await expect(control(page, 'tile-PAR02')).toBeFocused()
     await closeTopDialog(page)
     await expect(control(page, 'map-city-paris')).toBeFocused()
-    await control(page, 'map-city-berlin').focus()
-    await page.keyboard.press('Space')
-    await expect(page.getByRole('dialog', { name: 'Berlin' })).toBeVisible()
-    await expectTabCycle(page, 'locked city detail')
-    await closeTopDialog(page)
     await page.keyboard.press('Escape')
     await expect(control(page, 'title-map')).toBeFocused()
 
@@ -171,13 +171,12 @@ test.describe('Tab and Shift+Tab on every screen', () => {
   })
 
   test('game question, result, pause, settings over the pause, zoom, skip windows and the other tab', async ({ page }) => {
+    await seedGame(page, levelGame())
     await installClock(page)
     await page.goto('/?ad=cancelled')
     await pauseClock(page)
-    await control(page, 'title-play').focus()
-    await page.keyboard.press('Enter')
-    await expectState(page, 'question')
-    await expect(page.locator('.question')).toBeFocused()
+    await continueByKeyboard(page)
+    await expect(control(page, 'play-pause')).toBeFocused()
     await expectTabCycle(page, 'question')
 
     await correctChoice(page, paris.stops[0]).focus()
@@ -194,11 +193,12 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await control(page, 'play-next').focus()
     await page.keyboard.press('Enter')
     await expectState(page, 'question')
-    await expect(page.locator('.play-title')).toHaveText('Paris · 2/10')
+    await expect(page.locator('.play-title')).toHaveText('London · 2/10')
+    await expect(page.locator('.question')).toBeFocused()
     await correctChoice(page, paris.stops[1]).focus()
     await page.keyboard.press('Enter')
     await page.keyboard.press('Enter')
-    await expect(page.locator('.play-title')).toHaveText('Paris · 3/10')
+    await expect(page.locator('.play-title')).toHaveText('Rome · 3/10')
     // A pause opened while the scene still loads gains the skip once the scene shows, so wait for the question.
     await expectState(page, 'question')
 
@@ -236,20 +236,21 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await expect(pause).toHaveCount(0)
 
     await page.evaluate(() => {
-      const key = 'postcard-trail:active-run'
+      const key = 'postcard-trail:active-game'
       const saved = JSON.parse(localStorage.getItem(key) ?? 'null')
       saved.data.ownerTabId = 'other-tab'
       localStorage.setItem(key, JSON.stringify(saved))
       dispatchEvent(new StorageEvent('storage', { key, newValue: localStorage.getItem(key) }))
     })
     await expect(control(page, 'elsewhere-home')).toBeFocused()
-    await expectTabCycle(page, 'route continues in another tab')
+    await expectTabCycle(page, 'game continues in another tab')
     await page.keyboard.press('Space')
     await expect(control(page, 'title-play')).toBeVisible()
   })
 
   test('the loading and error states of the game, the route error and the static error', async ({ page }) => {
     await page.route('**/scenes/PAR01.webp', (route) => route.abort())
+    await seedGame(page, levelGame())
     await page.goto('/')
     await control(page, 'title-play').focus()
     await page.keyboard.press('Enter')
@@ -261,8 +262,8 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await control(page, 'scene-home').focus()
     await page.keyboard.press('Enter')
 
-    // A new page load, so the route is not in the module cache any more.
-    await page.route('**/src/content/routes/paris.json*', (route) => route.abort())
+    // A new page load, so the routes are not in the module cache any more.
+    await page.route('**/src/content/routes/*.json*', (route) => route.abort())
     await page.reload()
     await control(page, 'title-play').focus()
     await page.keyboard.press('Enter')
@@ -278,26 +279,26 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await expectTabCycle(page, 'static load error')
   })
 
-  test('city summary and daily summary', async ({ page }) => {
-    await seedStorage(page, { progress: progressWith(1, 0), 'active-run': { ownerTabId: 'closed-tab', run: cityRunBeforeLastNext('london', 4) } })
+  test('game summary and daily summary', async ({ page }) => {
+    await seedGame(page, levelGameBeforeLastNext(4))
     await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
     await page.goto('/')
     await continueToSummary(page)
     await expect(control(page, 'summary-next')).toBeFocused()
-    await expectTabCycle(page, 'city summary')
+    await expectTabCycle(page, 'game summary')
     await page.keyboard.press('Escape')
     await expect(control(page, 'title-play')).toBeFocused()
 
     await page.evaluate(
-      (run) => localStorage.setItem('postcard-trail:active-run', JSON.stringify({ version: 1, data: { ownerTabId: 'closed-tab', run } })),
-      dailyRunBeforeLastNext('2026-12-05', 1),
+      ([key, game]) => localStorage.setItem(key, JSON.stringify({ version: 1, data: { ownerTabId: 'closed-tab', game } })),
+      [storageKey('active-game'), dailyGameBeforeLastNext('2026-12-05', 1)] as const,
     )
     await page.reload()
     await continueToSummary(page)
-    await expect(control(page, 'daily-summary-overview')).toBeFocused()
+    await expect(control(page, 'summary-next')).toBeFocused()
     await expectTabCycle(page, 'daily summary')
     await page.keyboard.press('Enter')
-    await expect(page.getByRole('heading', { name: 'Daily challenge', exact: true })).toBeVisible()
+    await expectState(page, 'question')
   })
 })
 
@@ -307,6 +308,7 @@ test.describe('keys 1–4', () => {
     await page.route('**/scenes/PAR01.webp', (route) => {
       releaseScene = () => void route.continue()
     })
+    await seedGame(page, levelGame())
     await installClock(page)
     await page.goto('/')
     await pauseClock(page)
@@ -315,6 +317,9 @@ test.describe('keys 1–4', () => {
     for (const key of ['1', '2', '3', '4']) await page.keyboard.press(key)
     await expectState(page, 'loading')
     releaseScene()
+    // The restored game waits in the pause once its scene shows.
+    await expect(page.getByRole('dialog', { name: 'Paused' })).toBeVisible()
+    await closeTopDialog(page)
     await expectState(page, 'question')
 
     await page.keyboard.press('Escape')
@@ -341,9 +346,9 @@ test.describe('keys 1–4', () => {
   })
 
   test('a key presses the choice in its shown position', async ({ page }) => {
+    await seedGame(page, levelGame())
     await page.goto('/')
-    await control(page, 'title-play').click()
-    await expectState(page, 'question')
+    await continueByKeyboard(page)
     const labels = await page.locator('.choice-label').allTextContents()
     const wrongIndex = labels.findIndex((label) => label !== paris.stops[0].choices.find((choice) => choice.id === paris.stops[0].correctChoiceId)?.label.en)
     await page.keyboard.press(String(wrongIndex + 1))

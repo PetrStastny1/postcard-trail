@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { isDeepStrictEqual, parseArgs } from 'node:util'
-import type { Catalog, Locale, Route, Stop } from '../../src/content/types.ts'
+import type { Catalog, CatalogCity, Difficulty, Locale, Route, Stop } from '../../src/content/types.ts'
 import { ContentImportError, readContent } from './import.ts'
 import { maxFinalSceneBytes, maxPlaceholderSceneBytes, sceneSize } from './scene-limits.ts'
 import { WebpHeaderError, readWebpDimensions } from './webp-header.ts'
@@ -12,13 +12,17 @@ const routesDir = 'src/content/routes'
 const catalogPath = 'src/content/catalog.json'
 const i18nDir = 'src/i18n'
 const coordinatesPath = 'tools/content/city-coordinates.json'
+const cityNameFormsPath = 'tools/content/city-name-forms.json'
 const scenesDir = 'public/scenes'
 const placeholdersPath = 'public/scenes/placeholders.json'
 
 const locales: Locale[] = ['en', 'cs']
+const difficulties: Difficulty[] = ['easy', 'hard', 'expert']
 const releasedCityCount = 20
 const stopsPerRoute = 10
 const stopIdPattern = /^[A-Z]+[0-9]{2}$/
+/** Stop texts the player sees before answering; `place` is shown only after the answer. */
+const beforeAnswerFields = ['question', 'sceneAlt'] as const
 const countryQuestionStops = ['PAR02', 'P01']
 const metroStop = {
   id: 'B09',
@@ -106,6 +110,9 @@ function stopStructureProblems(stop: unknown): Problems {
   for (const field of ['changeableFact', 'distinguishingFeature']) {
     if (field in stop) checkString(stop[field], field, problems)
   }
+  if ('hidesCityBeforeAnswer' in stop && stop.hidesCityBeforeAnswer !== true) {
+    problems.push('"hidesCityBeforeAnswer" must be true when present')
+  }
   if (!Array.isArray(stop.choices) || stop.choices.length !== 4) {
     problems.push('"choices" must be an array of exactly 4 choices')
   } else {
@@ -157,6 +164,12 @@ function catalogStructureProblems(catalog: unknown): Problems {
         checkString(city.postcard.stopId, 'postcard.stopId', cityProblems)
         checkString(city.postcard.sceneAsset, 'postcard.sceneAsset', cityProblems)
         checkLocalized(city.postcard.sentence, 'postcard.sentence', cityProblems)
+      }
+      const { questionIds } = city
+      if (!isObject(questionIds) || Object.keys(questionIds).sort().join() !== [...difficulties].sort().join()) {
+        cityProblems.push(`"questionIds" must be an object with exactly the keys ${difficulties.join(', ')}`)
+      } else {
+        for (const difficulty of difficulties) checkStringArray(questionIds[difficulty], `questionIds.${difficulty}`, cityProblems)
       }
       problems.push(...cityProblems.map((problem) => `catalog ${cityLabel}: ${problem}`))
     })
@@ -250,6 +263,36 @@ function routeFileProblems({ catalog, routesByFile }: CommittedContent): Problem
   return problems
 }
 
+/** Each level list must hold exactly the route's stops of that level in route order. */
+function questionIdProblems(city: CatalogCity, route: Route): Problems {
+  const problems: Problems = []
+  const difficultyByStop = new Map(route.stops.map((stop) => [stop.id, stop.difficulty]))
+  for (const difficulty of difficulties) {
+    const field = `questionIds.${difficulty}`
+    const expected = route.stops.filter((stop) => stop.difficulty === difficulty).map((stop) => stop.id)
+    const listed = city.questionIds[difficulty]
+    if (isDeepStrictEqual(listed, expected)) continue
+    const levelProblems: Problems = []
+    for (const stopId of expected.filter((candidate) => !listed.includes(candidate))) {
+      levelProblems.push(`${field} is missing ${stopId}`)
+    }
+    for (const stopId of new Set(listed.filter((candidate) => !expected.includes(candidate)))) {
+      const otherDifficulty = difficultyByStop.get(stopId)
+      levelProblems.push(
+        otherDifficulty === undefined
+          ? `${field} lists ${stopId}, which is not a stop of the route`
+          : `${field} lists ${stopId}, which belongs to the ${otherDifficulty} level`,
+      )
+    }
+    // Same IDs, but out of route order or repeated.
+    if (levelProblems.length === 0) {
+      levelProblems.push(`${field} must be ${expected.join(', ')} in route order, found ${listed.join(', ')}`)
+    }
+    problems.push(...levelProblems.map((problem) => `catalog ${city.id}: ${problem}`))
+  }
+  return problems
+}
+
 function catalogProblems(catalog: Catalog, routesByFile: Map<string, Route>): Problems {
   const problems: Problems = []
   const cityIds = catalog.cities.map((city) => city.id)
@@ -264,6 +307,7 @@ function catalogProblems(catalog: Catalog, routesByFile: Map<string, Route>): Pr
     const route = routesByFile.get(city.id)
     if (!route) continue
     if (!isDeepStrictEqual(city.name, route.name)) problems.push(`catalog ${city.id}: name differs from the route`)
+    problems.push(...questionIdProblems(city, route))
     const postcardStop = route.stops.find((stop) => stop.id === route.postcardQuestionId)
     if (!postcardStop) continue
     if (city.postcard.stopId !== postcardStop.id) {
@@ -348,7 +392,7 @@ function stopProblems(route: Route, stop: Stop, index: number): Problems {
   if (correctChoice) {
     for (const locale of locales) {
       const label = fold(correctChoice.label[locale])
-      for (const field of ['question', 'sceneAlt'] as const) {
+      for (const field of beforeAnswerFields) {
         if (fold(stop[field][locale]).includes(label)) {
           problems.push(`${field}.${locale} reveals the correct choice "${correctChoice.label[locale]}"`)
         }
@@ -356,6 +400,32 @@ function stopProblems(route: Route, stop: Stop, index: number): Problems {
     }
   }
   return problems.map((problem) => `${route.id} ${stop.id}: ${problem}`)
+}
+
+/**
+ * The mixed game asks the stops of a city one by one in any order, so the text shown before the answer must not
+ * name the answer of another stop of the same city. Compared like the stop's own answer above.
+ */
+function otherStopAnswerProblems(route: Route): Problems {
+  const problems: Problems = []
+  const answers = route.stops.flatMap((stop) => {
+    const choice = stop.choices.find((candidate) => candidate.id === stop.correctChoiceId)
+    return choice ? [{ stopId: stop.id, label: choice.label }] : []
+  })
+  for (const stop of route.stops) {
+    for (const answer of answers.filter(({ stopId }) => stopId !== stop.id)) {
+      for (const locale of locales) {
+        for (const field of beforeAnswerFields) {
+          if (fold(stop[field][locale]).includes(fold(answer.label[locale]))) {
+            problems.push(
+              `${route.id} ${stop.id}: ${field}.${locale} reveals "${answer.label[locale]}", the correct choice of stop ${answer.stopId}`,
+            )
+          }
+        }
+      }
+    }
+  }
+  return problems
 }
 
 function routeProblems(routes: Route[]): Problems {
@@ -374,6 +444,7 @@ function routeProblems(routes: Route[]): Problems {
       seenStopIds.add(stop.id)
       problems.push(...stopProblems(route, stop, index))
     })
+    problems.push(...otherStopAnswerProblems(route))
   }
   return problems
 }
@@ -411,6 +482,65 @@ function countryQuestionProblems(routes: Route[]): Problems {
       (stopId) =>
         `${routeIdByStop.get(stopId)} ${stopId}: asks about a country or a flag, only ${countryQuestionStops.join(' and ')} may`,
     )
+}
+
+/** The flag that hides the city before the answer belongs exactly to the country and flag questions. */
+function hiddenCityProblems(routes: Route[]): Problems {
+  const problems: Problems = []
+  const stops = routes.flatMap((route) => route.stops.map((stop) => ({ routeId: route.id, stop })))
+  for (const { routeId, stop } of stops) {
+    const flagged = stop.hidesCityBeforeAnswer === true
+    const countryQuestion = countryQuestionStops.includes(stop.id)
+    if (countryQuestion && !flagged) {
+      problems.push(`${routeId} ${stop.id}: asks about a country or a flag, so it needs hidesCityBeforeAnswer`)
+    }
+    if (!countryQuestion && flagged) {
+      problems.push(`${routeId} ${stop.id}: hidesCityBeforeAnswer is allowed only on ${countryQuestionStops.join(' and ')}`)
+    }
+  }
+  const presentStopIds = new Set(stops.map(({ stop }) => stop.id))
+  for (const stopId of countryQuestionStops.filter((candidate) => !presentStopIds.has(candidate))) {
+    problems.push(`${stopId}: stop not found, it must carry hidesCityBeforeAnswer`)
+  }
+  return problems
+}
+
+/**
+ * The mixed game shows the city above every question, so a choice that alone carries a form of the city name
+ * (Bratislava Castle, Wien Museum, římský) would be the answer without looking at the scene. The table lists, per
+ * city, folded word beginnings of its names and adjectives in English, Czech and the local language.
+ */
+function cityNameProblems(root: string, routes: Route[]): Problems {
+  const problems: Problems = []
+  const table = readJson(root, cityNameFormsPath, problems)
+  if (problems.length > 0) return problems
+  const isFormList = (value: unknown) =>
+    Array.isArray(value) && value.length > 0 && value.every((form) => typeof form === 'string' && form !== '' && form === fold(form))
+  if (!isObject(table)) return [`${cityNameFormsPath}: must be an object keyed by city ID`]
+  for (const [cityId, forms] of Object.entries(table)) {
+    if (!isFormList(forms)) problems.push(`${cityNameFormsPath}: ${cityId} needs a non-empty list of lowercase folded forms (as fold returns them)`)
+    if (!routes.some((route) => route.id === cityId)) problems.push(`${cityNameFormsPath}: ${cityId} is not a catalog city`)
+  }
+  for (const route of routes) {
+    const forms = table[route.id]
+    if (forms === undefined) problems.push(`${cityNameFormsPath}: missing row for city ${route.id}`)
+    if (!isFormList(forms)) continue
+    const namesCity = (label: string) => {
+      const words = fold(label).split(/[^\p{L}\p{N}]+/u)
+      return (forms as string[]).some((form) => words.some((word) => word.startsWith(form)))
+    }
+    for (const stop of route.stops) {
+      const correct = stop.choices.find((choice) => choice.id === stop.correctChoiceId)
+      if (!correct) continue
+      const wrong = stop.choices.filter((choice) => choice !== correct)
+      for (const locale of locales) {
+        if (namesCity(correct.label[locale]) && !wrong.some((choice) => namesCity(choice.label[locale]))) {
+          problems.push(`${route.id} ${stop.id}: only the correct ${locale} choice "${correct.label[locale]}" names the city`)
+        }
+      }
+    }
+  }
+  return problems
 }
 
 function textStrings(value: unknown, keyPath: string): { keyPath: string; text: string }[] {
@@ -576,7 +706,9 @@ export function validateContent(root: string = repoRoot): string[] {
     ...routeProblems(routes),
     ...metroStopProblems(routes),
     ...countryQuestionProblems(routes),
+    ...hiddenCityProblems(routes),
     ...i18nProblems(root, routes),
+    ...cityNameProblems(root, routes),
     ...sceneProblems(root, routes),
     ...sourceProblems(root, content),
   ]

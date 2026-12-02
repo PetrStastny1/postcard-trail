@@ -2,18 +2,18 @@
 
 **Trasa** — Hradní vrch → výhled na Dunaj → Čumil v historickém centru → Most SNP → Dóm sv. Martina → Hviezdoslavovo námestie → Hlavné námestie → Primaciální palác → Michalská brána → Hodžovo námestie.
 **Pohlednice** — scéna BRA04.
-**Ověřeno** — 26. 11. 2026. Výtvarný podklad porovnat s finální scénou podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby BRA01 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: BRA01. Výtvarný podklad porovnat s finální scénou podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## BRA01 · Lehká
 
 - **Místo CS / EN** — Při příchodu na Hradní vrch / Approaching Castle Hill.
 - **Scéna** — Z jižního svahu ukázat celý světlý objem hradu s červenými střechami a čtyřmi věžemi, jihozápadní věž je mohutnější.
 - **Popis scény CS / EN** — Bílý hrad ve tvaru kvádru s červenou střechou a věžemi v rozích / A block-shaped white castle with a red roof and towers at its corners.
-- **CS** — Která slovenská dominanta má čtyři nárožní věže na bílém hradu nad městem? **Bratislavský hrad** · Hrad Devín · Bojnický zámek · Spišský hrad.
-- **EN** — Which Slovak landmark has four corner towers on a white castle above a city? **Bratislava Castle** · Devín Castle · Bojnice Castle · Spiš Castle.
+- **CS** — Kterou bratislavskou památku se čtyřmi nárožními věžemi vidíš? **Bratislavský hrad** · Hrad Devín · Grassalkovichův palác · Muzeum města Bratislavy.
+- **EN** — Which Bratislava sight with four corner towers can you see? **Bratislava Castle** · Devín Castle · Grassalkovich Palace · Bratislava City Museum.
 - **Po odpovědi CS** — Na Hradním vrchu stojí Bratislavský hrad, který poznáš podle čtyř nárožních věží.
 - **After answering EN** — On Castle Hill, Bratislava Castle is recognisable by its four corner towers.
-- **Stabilní** · [Zdroj](<https://www.visitbratislava.com/news/dont-know-bratislava-castle-yet/>), [další podklad](<https://en.wikipedia.org/wiki/Bratislava_Castle>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Bratislava_-_Burg_(b).JPG>)
+- **Stabilní** · [Zdroj](<https://www.visitbratislava.com/news/dont-know-bratislava-castle-yet/>), [další podklad](<https://en.wikipedia.org/wiki/Bratislava_Castle>), [Hrad Devín v Bratislavě](<https://en.wikipedia.org/wiki/Dev%C3%ADn_Castle>), [Grassalkovichův palác](<https://en.wikipedia.org/wiki/Grassalkovich_Palace>), [Muzeum města Bratislavy ve Staré radnici](<https://en.wikipedia.org/wiki/Bratislava_City_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Bratislava_-_Burg_(b).JPG>)
 
 ## BRA02 · Lehká
 
@@ -44,8 +44,8 @@
 - **Popis scény CS / EN** — Jeden vysoký pylon, šikmé kabely a kulatá stavba na jeho vrcholu / One tall pylon, diagonal cables and a round structure on its top.
 - **CS** — Jak se jmenuje tento bratislavský most? **Most SNP** · Starý most · Most Apollo · Prístavný most.
 - **EN** — What is this Bratislava bridge called? **SNP Bridge** · Old Bridge · Apollo Bridge · Harbour Bridge.
-- **Po odpovědi CS** — Most SNP tu překračuje Dunaj a na vrcholu jeho pylonu je vyhlídka UFO.
-- **After answering EN** — The SNP Bridge crosses the Danube here with the UFO lookout on top of its pylon.
+- **Po odpovědi CS** — Most SNP tu překračuje řeku a na vrcholu jeho pylonu je vyhlídka UFO.
+- **After answering EN** — The SNP Bridge crosses the river here with the UFO lookout on top of its pylon.
 - **Stabilní** · [Zdroj](<https://www.visitbratislava.com/sights-attractions/ufo/>), [další podklad](<https://en.wikipedia.org/wiki/Most_SNP>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Most_SNP,_Bratislava_(by_Pudelek).JPG>)
 
 ## BRA05 · Těžká

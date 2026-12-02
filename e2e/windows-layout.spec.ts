@@ -1,27 +1,28 @@
 import { expect, test, type Page } from '@playwright/test'
-import { catalog, correctChoice, expectState, inspectPlayLayout, readRoute, seedStorage, storageKey } from './game.ts'
+import { answer, catalog, expectState, inspectPlayLayout, seedStorage, storageKey } from './game.ts'
 import { controlSelector, expectUsableLayout } from './layout.ts'
-import { progressWith } from './screens.ts'
 
 // D1: the screens and windows not covered by screens-layout, play-layout and skip specs, at the minimum and Poki sizes.
 
 const d1Sizes = [
   { width: 320, height: 568 },
+  { width: 375, height: 812 },
   { width: 568, height: 320 },
   { width: 640, height: 360 },
+  { width: 844, height: 390 },
   { width: 836, height: 470 },
   { width: 1031, height: 580 },
 ] as const
 
 const words = {
-  en: { play: 'Play', settings: 'Settings', paused: 'Paused', start: 'Start', daily: 'Daily challenge' },
-  cs: { play: 'Hrát', settings: 'Nastavení', paused: 'Pauza', start: 'Začít', daily: 'Denní výzva' },
+  en: { settings: 'Settings', paused: 'Paused' },
+  cs: { settings: 'Nastavení', paused: 'Pauza' },
 } as const
 
 const settingsIn = (locale: 'en' | 'cs') => ({ locale, soundEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion: false, untimed: false, shownHintIds: [] })
 
-async function startCity(page: Page, locale: 'en' | 'cs') {
-  await page.getByRole('button', { name: words[locale].play, exact: true }).click()
+async function startCity(page: Page) {
+  await page.locator('.title-play').click()
 }
 
 for (const locale of ['en', 'cs'] as const) {
@@ -46,7 +47,7 @@ for (const locale of ['en', 'cs'] as const) {
       test('title, settings, pause, settings over the pause, zoom and the other-tab window are usable', async ({ page }) => {
         await seedStorage(page, { settings: settingsIn(locale) })
         await page.goto('/')
-        await expect(page.getByRole('button', { name: words[locale].play, exact: true })).toBeVisible()
+        await expect(page.locator('.title-play')).toBeVisible()
         await expectUsableLayout(page)
         await page.locator('[data-focus-id="title-settings"]').click()
         await expect(page.getByRole('dialog', { name: words[locale].settings })).toBeVisible()
@@ -54,7 +55,7 @@ for (const locale of ['en', 'cs'] as const) {
         await page.keyboard.press('Escape')
         await expect(page.getByRole('dialog')).toHaveCount(0)
 
-        await startCity(page, locale)
+        await startCity(page)
         await expectState(page, 'question')
         await page.keyboard.press('Escape')
         await expect(page.getByRole('dialog', { name: words[locale].paused })).toBeVisible()
@@ -79,32 +80,30 @@ for (const locale of ['en', 'cs'] as const) {
           const newValue = JSON.stringify(saved)
           localStorage.setItem(key, newValue)
           dispatchEvent(new StorageEvent('storage', { key, newValue }))
-        }, storageKey('active-run'))
+        }, storageKey('active-game'))
         await expect(page.locator('dialog[open] [data-focus-id="elsewhere-home"]')).toBeFocused()
         await expectUsableLayout(page)
       })
 
       test('the route load error is usable', async ({ page }) => {
         await seedStorage(page, { settings: settingsIn(locale) })
-        await page.route('**/src/content/routes/paris.json*', (route) => route.abort())
+        await page.route('**/src/content/routes/*.json*', (route) => route.abort())
         await page.goto('/')
-        await startCity(page, locale)
+        await startCity(page)
         await expect(page.locator('.route-error')).toBeVisible()
         await expectUsableLayout(page)
       })
 
       test('the daily question and result pass the game screen checks', async ({ page }) => {
-        const madrid = readRoute('madrid')
-        await seedStorage(page, { settings: settingsIn(locale), progress: progressWith(1, 0) })
+        await seedStorage(page, { settings: settingsIn(locale) })
         await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
         await page.goto('/')
-        await page.getByRole('button', { name: words[locale].daily }).click()
-        await page.getByRole('button', { name: words[locale].start }).click()
+        await page.locator('[data-focus-id="title-daily"]').click()
+        await page.locator('[data-focus-id="daily-start"]').click()
         await expectState(page, 'question')
-        await expect(page.locator('.play-title')).toHaveText(`${madrid.name[locale]} · 1/3`)
+        await expect(page.locator('.play-title')).toHaveText(/1\/5$/)
         expect((await inspectPlayLayout(page)).problems, 'question').toEqual([])
-        await correctChoice(page, madrid.stops[0], locale).click()
-        await expectState(page, 'result')
+        await answer(page, 'correct', locale)
         expect((await inspectPlayLayout(page)).problems, 'result').toEqual([])
       })
     })
@@ -124,7 +123,7 @@ async function expectCheckedControls(page: Page, what: string) {
 
 test('the 44 px check measures the map targets, city rows, cards and window buttons', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
-  await seedStorage(page, { progress: progressWith(3, 2) })
+  await seedStorage(page, { 'legacy-postcards': ['london', 'paris', 'rome'], 'route-migration': { formatNoticePending: false } })
   await page.goto('/')
   await page.locator('[data-focus-id="title-map"]').click()
   await expect(page.locator('.map-point').first()).toBeVisible()
@@ -137,9 +136,9 @@ test('the 44 px check measures the map targets, city rows, cards and window butt
   await expect(page.locator('dialog')).toHaveCount(0)
   await page.locator('.window-screen [data-focus-id="window-home"]').click()
   await page.locator('[data-focus-id="title-collection"]').click()
-  await expect(page.locator('.postcard-card')).toHaveCount(3)
+  await expect(page.locator('.postcard-card')).toHaveCount(catalog.cities.length)
   await expectCheckedControls(page, 'collection')
-  expect(await page.locator(`.postcard-card:is(${controlSelector})`).count()).toBe(3)
+  expect(await page.locator(`.postcard-card:is(${controlSelector})`).count()).toBe(catalog.cities.length)
   await page.locator('.postcard-card').first().click()
   await expectCheckedControls(page, 'postcard')
   expect(await page.locator(`dialog[open] .window-bar :is(${controlSelector})`).count()).toBe(2)

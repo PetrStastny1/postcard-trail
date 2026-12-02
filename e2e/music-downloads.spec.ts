@@ -1,7 +1,6 @@
 import { expect, test, type CDPSession, type Page } from '@playwright/test'
 import { statSync } from 'node:fs'
-import { expectState, paris, seedStorage } from './game.ts'
-import { dailyPlanOn, progressWith } from './screens.ts'
+import { dailyGame, expectState, levelGame, savedGame, seedGame, seededStops } from './game.ts'
 
 // The worst case of the first download (docs/game/BRIEF.md §14) counts each music file once. On a slow network the
 // player moves on while the menu track still downloads; a scene the game waits for then stops that download, which
@@ -102,26 +101,25 @@ function expectNoMusicDuringScenes(transfers: Transfer[], scenes: string[]) {
 /** The daily challenge of the QA case: Start pressed right after Daily challenge, while the menu track downloads. */
 async function startDailyAtOnce(page: Page, cdp: CDPSession) {
   await page.clock.install({ time: new Date(`${dailyDate}T10:00:00Z`) })
-  await seedStorage(page, { progress: progressWith(1, 3) })
   await page.goto('/')
-  await expect(page.getByRole('button', { name: 'Daily challenge' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Daily challenge', exact: true })).toBeVisible()
   await page.waitForLoadState('networkidle')
   await slowNetwork(cdp)
-  await page.getByRole('button', { name: 'Daily challenge' }).click()
+  await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
   await page.getByRole('button', { name: 'Start' }).click()
   await expectState(page, 'question')
 }
 
-/** An input on the title starts the menu track, then Play starts Paris while it downloads. */
-async function playParisDuringMenuDownload(page: Page, cdp: CDPSession, transfers: Transfer[]) {
+/** An input on the title starts the menu track, then Play starts a new game while it downloads. */
+async function playDuringMenuDownload(page: Page, cdp: CDPSession, transfers: Transfer[]) {
   await page.goto('/')
-  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+  await expect(page.locator('.title-play')).toBeVisible()
   await page.waitForLoadState('networkidle')
   await slowNetwork(cdp)
   await page.getByRole('button', { name: 'Settings' }).click()
   await page.keyboard.press('Escape')
   await expect.poll(() => musicTransfers(transfers).map((transfer) => transfer.file)).toEqual(['menu-loop-v2.mp3'])
-  await page.getByRole('button', { name: 'Play' }).click()
+  await page.locator('.title-play').click()
   await expectState(page, 'question')
 }
 
@@ -130,16 +128,16 @@ const sceneFile = (stopId: string) => `${stopId}.webp`
 test('the daily challenge started at once loads both scenes with no music request running and gets each music file once', async ({ page }) => {
   const { cdp, transfers } = await recordTransfers(page)
   await startDailyAtOnce(page, cdp)
-  const [first, preloaded] = dailyPlanOn(dailyDate).stops
+  const [first, preloaded] = dailyGame(dailyDate).stops.map((question) => ({ id: question.stopId }))
   await expect.poll(() => transfers.find((transfer) => transfer.file === sceneFile(preloaded.id))?.endedAt).toBeDefined()
   expectNoMusicDuringScenes(transfers, [sceneFile(first.id), sceneFile(preloaded.id)])
   await expectEachMusicFileOnce(page, transfers)
 })
 
-test('Play while the menu track downloads loads the first two Paris scenes with no music request running and gets each music file once', async ({ page }) => {
+test('Play while the menu track downloads loads the first two scenes of the game with no music request running and gets each music file once', async ({ page }) => {
   const { cdp, transfers } = await recordTransfers(page)
-  await playParisDuringMenuDownload(page, cdp, transfers)
-  const [first, preloaded] = paris.stops
+  await playDuringMenuDownload(page, cdp, transfers)
+  const [first, preloaded] = (await savedGame(page)).stops.map((question) => ({ id: question.stopId }))
   await expect.poll(() => transfers.find((transfer) => transfer.file === sceneFile(preloaded.id))?.endedAt).toBeDefined()
   expectNoMusicDuringScenes(transfers, [sceneFile(first.id), sceneFile(preloaded.id)])
   await expectEachMusicFileOnce(page, transfers)
@@ -163,14 +161,15 @@ test('a server that ignores the range sends each music file whole once, never st
 })
 
 for (const [failure, blocked] of [
-  ['a route that does not load', '**/src/content/routes/paris.json*'],
-  ['a first scene that does not load', `**/scenes/${paris.stops[0].id}.webp`],
+  ['routes that do not load', '**/src/content/routes/*.json*'],
+  ['a first scene that does not load', `**/scenes/${seededStops[0].id}.webp`],
 ] as const) {
   test(`after ${failure} the hold ends and both music files download whole`, async ({ page }) => {
     await page.route(blocked, (route) => route.abort())
+    await seedGame(page, levelGame())
     const { transfers } = await recordTransfers(page)
     await page.goto('/')
-    await page.getByRole('button', { name: 'Play' }).click()
+    await page.locator('.title-play').click()
     await expect(page.locator(failure.includes('route') ? '.route-error' : '.play:not(.route-error-screen)[data-state="error"]')).toBeVisible()
     await expectEachMusicFileOnce(page, transfers)
   })

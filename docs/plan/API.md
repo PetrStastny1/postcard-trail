@@ -25,25 +25,53 @@ Sdílené soubory `package.json`, `package-lock.json`, `vite.config.ts`, `playwr
 - `public/scenes/<stopId>.webp`: scéna WebP 1280 × 1280. Finální nejvýš 1 000 000 B s kvalitou volenou po scénách na SSIMULACRA 2 ≥ 80 (BRIEF §9), zástupné nejvýš 150 000 B. Zástupné i finální mají stejnou cestu a formát.
 - `public/scenes/placeholders.json`: `{ "stopIds": string[] }`, seznam scén, které jsou zatím zástupné. Po dodání finální scény se ID ze seznamu odebere. Aplikace podle něj zobrazí pod scénou viditelný `sceneAlt`.
 - Validátor kontroluje i texty `src/i18n/*.json`, pokud existují (žádný text před odpovědí neobsahuje název správné volby). Oblast app ho musí udržet zelený.
+- `CatalogCity.questionIds: Record<Difficulty, string[]>`: ID zastávek města po úrovních (`easy` 4, `hard` 4, `expert` 2), každý seznam v pořadí městského souboru. Generuje ho importér z tras a validátor ověří, že přesně odpovídá `stops` trasy (stejná ID, úrovně i pořadí). Pole je povinné. Pořadí v úrovni je pořadí, se kterým počítá denní výzva ([NAVRH-MIX.md](../game/NAVRH-MIX.md), „Denní výzva“: q-tá otázka města v úrovni).
+- `Stop.hidesCityBeforeAnswer?: true`: otázka na stát nebo vlajku (BRIEF §5). Před výsledkem se na obrazovce otázky ani pauzy nesmí ukázat název ani poloha města: hlavička, přelet, sázka, alternativní text ani čtečka ([NAVRH-MIX.md](../game/NAVRH-MIX.md), „Otázky na vlajku“). Zdroj je pevný seznam ID v importéru `tools/content/import.ts` (`P01`, `PAR02`), nikoli městské soubory. U ostatních zastávek pole chybí. Validátor ověří, že příznak mají právě `P01` a `PAR02`.
+- Logika z katalogu používá `orderedCityIds` verze (výběr měst, denní výzva) a `questionIds` měst: kola úrovní a výběr 10 měst a otázek ([NAVRH-MIX.md](../game/NAVRH-MIX.md), „Balíček“), denní výzvu (slot podle úrovně a pořadí q) a mapu znalostí a sbírku po úrovních. Trasu (`loadRoute`) načítá až app pro hrané otázky; logika ji dostává hotovou.
 
 ## logic → app
 
 Logika je čistá: bez DOM, bez `Date.now()`, `Math.random()` a bez přístupu k úložišti. Čas, náhodu, ID a úložiště dostává zvenku. Přesné podpisy dokumentuje oblast logic v `docs/specs/logic/spec.md` a app je po integraci vlny 1 používá.
 
-- **Průchod** (`src/game/logic/run.ts`): start městské trasy z `Route`, nastavení, zdroje náhody a ID průchodu; reducer `reduceRun(run, action)`. Akce v běžící otázce nesou `elapsedMs` od posledně započtené akce, takže reducer nejdřív vyhodnotí vypršení. Akce nesou ID kola a pokusu o reklamu, opakované vstupy se ignorují.
-- **Postup** (`src/game/logic/progress.ts`): hvězdy, odemčení, pohlednice, idempotentní dokončení průchodu, součty pro úvod a mapu.
-- **Denní výzva** (`src/game/logic/daily.ts`): volba verze katalogu, města a první zastávky, start denní výzvy z data UTC a katalogu (`startDailyRun`), FNV-1a 32bit, permutace voleb, série dnů.
+- **Hra** (`src/game/logic/run.ts`): stav otázek `PlayState` (`initialPlayState`, obnova `restoreRun`) a reducer `reduceRun(run, action)`. Akce v běžící otázce nesou `elapsedMs` od posledně započtené akce, takže reducer nejdřív vyhodnotí vypršení. Akce nesou ID kola a pokusu o reklamu, opakované vstupy se ignorují.
+- **Datum a série dnů** (`src/game/logic/daily.ts`): datum UTC z času, volba verze katalogu, FNV-1a 32bit, číslo dne a série dnů. Permutace voleb je v `src/game/logic/choiceOrder.ts`.
 - **Uložení** (`src/game/storage/`): nad `KeyValueStore` z adaptéru. Verzované schéma, validace po oddílech, migrace, slučování odměn, paměťová náhrada s jednorázovým upozorněním. Vlastnictví průchodu mezi kartami řeší čistou funkcí nad uloženými daty a ID karty. Události prohlížeče (`storage`, `visibilitychange`) obsluhuje app a volá tyto funkce.
+
+- **Nový formát (varianta A)**: kola úrovní a výběr hry (`levelRounds.ts`), hra úrovně a denní výzvy (`game.ts`, `dailyChallenge.ts`, reducer `reduceRun` z `run.ts` generický nad `PlayState`), postup hráče, hvězdy, odemykání a slučování oddílů (`playerProgress.ts`), sbírka, sázka, mapa znalostí, údaje úvodu a souhrn hry (`collection.ts`) a migrace dnešního uložení (`migration.ts`). Pravidla a podpisy jsou v [`docs/specs/logic/spec.md`](../specs/logic/spec.md) §4. App volá `applyGame` hned po startu hry, po každém výsledku a v souhrnu; čas startu hry (`startedAtMs`) předává neklesající (nejméně o 1 ms vyšší než start poslední uložené hry), protože na něm stojí poslední město a poslední úroveň.
 
 ## platform → app
 
 - `src/platform/index.ts`: `createPlatform(): PlatformAdapter` podle `import.meta.env.VITE_PLATFORM` (`local` výchozí, `poki`, `crazygames`).
 - Lokální adaptér ve vývojovém režimu (`import.meta.env.DEV`, tedy i v e2e) čte chování reklamy z parametru adresy `?ad=completed|cancelled|unavailable|interrupted|duplicate|late` a `?ads=none` pro předem známou nedostupnost. V produkčním buildu bez SDK hlásí nedostupnost. Události měření drží v paměti a ve vývojovém režimu je vystaví pro export a testy.
 - `store` lokálního adaptéru je `localStorage` pod klíčem s prefixem `postcard-trail:`.
+- Měření (`AnalyticsEvent` v `src/platform/types.ts`, kroky C2 a C2b): `GameMode = 'easy' | 'hard' | 'expert' | 'daily'` (hra úrovně nebo denní výzva).
+  - `game_started` (`mode`, `resumed`: nová hra, nebo obnovená),
+  - `question_resolved` (`cityId`, `index` 1–10 u hry úrovně a 1–5 u denní výzvy, `mode`, `outcome`),
+  - `game_completed` (`mode`, `correct`, `stars`; denní výzva posílá `stars: 0`),
+  - `game_left` (`mode`, `index` jako u `question_resolved`, `reason` `abandoned` | `paused`),
+  - `lifeline_used` (`lifeline`, `mode`),
+  - `stamp_earned` (`cityId`, `stamp` `silver` | `gold`),
+  - `level_unlocked` (`level` `hard` | `expert`).
+
+  Dále `rewarded_ad_outcome` (`outcome`), `daily_completed` (`utcDate`, `correct`) a `postcard_unlocked` (`cityId`). Jiné události kontrakt nemá; `question_resolved` a `lifeline_used` nesou `mode: GameMode`.
+
+  Lokální adaptér i oba portály události ve vývojovém buildu zaznamenají (`recordedEvents()`), CrazyGames vlastní události neposílá (S7.2). Poki je posílá přes `measure(category, what, action)` jako ostatní události v S7.1; signály `gameplayStart`/`gameplayStop` posílá app sama, události měření je nespouštějí:
+
+  | Událost | `measure` |
+  |---|---|
+  | `game_started`, `resumed: false` / `true` | `('game', mode, 'start')` / `('game', mode, 'resume')` |
+  | `game_completed` | `('game', mode, 'complete')` |
+  | `question_resolved` | `(\`${mode}-stop\`, String(index), outcome)` |
+  | `game_left` | `(\`${mode}-stop\`, String(index), \`left-${reason}\`)` |
+  | `lifeline_used` | `('lifeline', lifeline, 'used')` |
+  | `stamp_earned` | `('stamp', cityId, stamp)` |
+  | `level_unlocked` | `('level', level, 'unlocked')` |
+  | `postcard_unlocked` | `('postcard', cityId, 'unlocked')` |
+  | `rewarded_ad_outcome`, `daily_completed` | neposílá se (Poki měří reklamy samo, denní dokončení pokrývá `game_completed` s `mode: 'daily'`) |
 - `src/game/feedback/`: zvuk (Web Audio syntéza) a vibrace pro podněty `choice`, `correct`, `wrong`, `postcard` a hudba (dvě smyčky z `public/music/`). Hlasitost, ztlumení po dobu reklamy a respektování nastavení. Přesné rozhraní je v `docs/specs/platform/spec.md` (P8 až P11).
 - Feedback: `createFeedback(settings: { sound, music, vibration }, musicUrls: Record<MusicTrack, string>)`, kde `MusicTrack = 'menu' | 'game'`. Vedle `unlock`, `play`, `setSoundEnabled`, `setVibrationEnabled`, `muteForAd`, `restoreAfterAd` a `setPortalMuted` má `setMusicEnabled(enabled)`, `setMusicTrack(track)`, `prefetchMusicTrack(track)` (stáhne skladbu přednostně, nic nemění na tom, co hraje, platí do dalšího `setMusicTrack`), `setPageHidden(hidden)` a `holdMusicDownloads(): () => void` (dokud trvá aspoň jeden hold, hudba se nestahuje a rozběhnuté stažení s podporou `Range` se přeruší; vrácená funkce hold uvolní, opakované volání nic nedělá; app ho drží během načítání trasy, aktuální a přednačtené scény, přesná pravidla v `docs/specs/platform/spec.md` S11.7).
 - Hudba: hraje přes Web Audio ve stejném `AudioContext` jako podněty (`decodeAudioData`, `AudioBufferSourceNode` s `loop = true` přes celý buffer). Stahuje se až po prvním `unlock()`, nejdřív skladba aktuální obrazovky, a nikdy během načítání trasy nebo scény (scéna má přednost, viz `holdMusicDownloads`), takže není ve startovním payloadu. První stahování po `unlock()` počká na handler téhož vstupu, takže první klik na „Hrát“ stáhne rovnou herní skladbu. Obě skladby se drží jen komprimované; rozbalená je jen ta, která hraje (během prolnutí nebo rozbalování nejvýš ještě jedna), druhá se rozbalí až při přechodu a předchozí se po doznění prolnutí uvolní podle hodin stránky, i v pozastaveném kontextu. Vypnutí hudby rozbalenou skladbu uvolní. App volí skladbu: `menu` na úvodu, mapě, sbírce, denním přehledu a souhrnech, `game` na herní obrazovce včetně jejích oken. Na začátku načítání trasy app volá `prefetchMusicTrack('game')`: menu hraje dál a herní skladba se stahuje přednostně, takže první klik na „Hrát“ stáhne nejdřív ji; začne hrát až s herní obrazovkou. Chyba načtení trasy hudbu nemění. Hrající skladba hraje beze změny, dokud není nová rozbalená, pak se prolnou za 1 s; stejná skladba hraje dál. Hlasitost hudby je 0,25, nejvýš polovina hlasitosti podnětů 0,6. Hudba mlčí, když je vypnutá v nastavení, během reklamy, při portálovém ztlumení a ve skryté stránce (app volá `setPageHidden` při `visibilitychange`). Chyba stažení nebo dekódování hru nezastaví ani nic neukáže (po chybě rozbalení stará skladba ztichne), další pokus je při dalším `unlock()`.
-- Nastavení (`src/game/storage/schema.ts`): `Settings.musicEnabled: boolean`, výchozí `true`. Uložené nastavení bez pole se načte s `true` bez migrace a se stejnou verzí schématu, neplatná hodnota se nahradí výchozí. V Nastavení je přepínač „Music“ / „Hudba“ vedle „Sound“ / „Zvuk“.
+- Nastavení (`src/game/storage/playerSaveSchema.ts`): `Settings.musicEnabled: boolean`, výchozí `true`. Uložené nastavení bez pole se načte s `true` bez migrace a se stejnou verzí schématu, neplatná hodnota se nahradí výchozí. V Nastavení je přepínač „Music“ / „Hudba“ vedle „Sound“ / „Zvuk“.
 - Portálové ztlumení: app po `await init()` přečte `portalAudioMuted()`, předá ho feedbacku a odebírá změny přes `onPortalAudioMutedChange()`. Ve feedbacku je to samostatný důvod ztlumení zvuku i hudby, který nepřepisuje uložená herní nastavení zvuku a hudby a má před nimi přednost.
 
 ## Prostředí oblastí

@@ -4,7 +4,7 @@ import { constants, cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rm
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, describe, test } from 'node:test'
-import type { Catalog, Route, Stop } from '../../src/content/types.ts'
+import type { Catalog, CatalogCity, Route, Stop } from '../../src/content/types.ts'
 import { readContent } from './import.ts'
 import { countryQuestionStopIds, validateContent } from './validate.ts'
 
@@ -22,7 +22,7 @@ after(() => temporaryRoots.forEach((root) => rmSync(root, { recursive: true, for
 function copyContent(): string {
   const root = mkdtempSync(path.join(tmpdir(), 'content-validate-'))
   temporaryRoots.push(root)
-  for (const relativePath of ['docs/game', routesDir, catalogPath, 'tools/content/city-coordinates.json', scenesDir]) {
+  for (const relativePath of ['docs/game', routesDir, catalogPath, 'tools/content/city-coordinates.json', 'tools/content/city-name-forms.json', scenesDir]) {
     // Copy-on-write clones where the file system supports them keep the 200 scenes cheap to copy.
     cpSync(path.join(repoRoot, relativePath), path.join(root, relativePath), { recursive: true, mode: constants.COPYFILE_FICLONE })
   }
@@ -95,6 +95,17 @@ function vp8lHeader(width: number, height: number, signature = 0x2f): Buffer {
   payload.writeUInt32LE((width - 1) | ((height - 1) << 14), 1)
   return riffChunk('VP8L', payload)
 }
+
+/** The header of an extended VP8X file: flags, reserved bytes, then 24-bit width − 1 and height − 1. */
+function vp8xHeader(width: number, height: number): Buffer {
+  const payload = Buffer.alloc(10)
+  payload.writeUIntLE(width - 1, 4, 3)
+  payload.writeUIntLE(height - 1, 7, 3)
+  return riffChunk('VP8X', payload)
+}
+
+/** A placeholder-sized scene: a valid 1280 × 1280 VP8 header and nothing else. */
+const smallScene = () => riffWebp(vp8Header(1280, 1280))
 
 function runValidator(root: string) {
   return spawnSync(process.execPath, [validateScript, '--root', root], { encoding: 'utf8' })
@@ -194,6 +205,23 @@ describe('structure', () => {
     rmSync(path.join(root, routesDir), { recursive: true })
     writeFileSync(path.join(root, routesDir), '')
     assert.deepEqual(validateContent(root), ['src/content/routes: cannot read (ENOTDIR)'])
+  })
+
+  test('question IDs that are not three string lists per level and a hidden-city flag that is not true are reported', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      const [paris, london, rome] = catalog.cities
+      Object.assign(paris, { questionIds: { ...paris.questionIds, medium: [] } })
+      Object.assign(london.questionIds, { hard: 'LON05' })
+      delete (rome as Partial<CatalogCity>).questionIds
+    })
+    editStop(root, 'paris', 'PAR02', (stop) => Object.assign(stop, { hidesCityBeforeAnswer: false }))
+    assert.deepEqual(validateContent(root), [
+      'catalog paris: "questionIds" must be an object with exactly the keys easy, hard, expert',
+      'catalog london: "questionIds.hard" must be an array of strings',
+      'catalog rome: "questionIds" must be an object with exactly the keys easy, hard, expert',
+      'paris PAR02: "hidesCityBeforeAnswer" must be true when present',
+    ])
   })
 
   test('a catalog without cities is reported', () => {
@@ -320,6 +348,59 @@ describe('catalog', () => {
   })
 })
 
+describe('catalog question IDs', () => {
+  test('a missing level ID is reported', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      catalog.cities[0].questionIds.easy.splice(2, 1)
+    })
+    assert.deepEqual(factProblems(root), ['catalog paris: questionIds.easy is missing PAR03'])
+  })
+
+  test('an ID that is not a stop of the route is reported', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      catalog.cities[1].questionIds.expert.push('PAR10')
+    })
+    assert.deepEqual(factProblems(root), ['catalog london: questionIds.expert lists PAR10, which is not a stop of the route'])
+  })
+
+  test('IDs out of route order or repeated are reported with the expected order', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      catalog.cities[2].questionIds.hard.reverse()
+      catalog.cities[3].questionIds.expert.push('BER10')
+    })
+    assert.deepEqual(factProblems(root), [
+      'catalog rome: questionIds.hard must be ROM05, ROM06, ROM07, ROM08 in route order, found ROM08, ROM07, ROM06, ROM05',
+      'catalog berlin: questionIds.expert must be BER09, BER10 in route order, found BER09, BER10, BER10',
+    ])
+  })
+
+  test('an ID under another level is reported at both levels', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      const { questionIds } = catalog.cities[9]
+      questionIds.easy = ['P01', 'P02', 'P03', 'P05']
+      questionIds.hard = ['P04', 'P06', 'P07', 'P08']
+    })
+    assert.deepEqual(factProblems(root), [
+      'catalog prague: questionIds.easy is missing P04',
+      'catalog prague: questionIds.easy lists P05, which belongs to the hard level',
+      'catalog prague: questionIds.hard is missing P05',
+      'catalog prague: questionIds.hard lists P04, which belongs to the easy level',
+    ])
+  })
+
+  test('a catalog that differs from the city files is also reported with the import command', () => {
+    const root = copyContent()
+    editCatalog(root, (catalog) => {
+      catalog.cities[0].questionIds.easy.reverse()
+    })
+    assert.ok(validateContent(root).includes('catalog paris: city differs from docs/game/cities/paris.md, run npm run content:import'))
+  })
+})
+
 describe('routes and stops', () => {
   test('a route without ten stops is reported', () => {
     const root = copyContent()
@@ -327,6 +408,7 @@ describe('routes and stops', () => {
       route.stops.pop()
     })
     assert.deepEqual(factProblems(root), [
+      'catalog rome: questionIds.expert lists ROM10, which is not a stop of the route',
       'rome: expected 10 stops, found 9',
       'public/scenes/ROM10.webp: not the scene of a catalog stop',
     ])
@@ -343,6 +425,10 @@ describe('routes and stops', () => {
       stop.sceneAsset = 'scenes/rom6.webp'
     })
     assert.deepEqual(factProblems(root), [
+      'catalog rome: questionIds.hard is missing PAR05',
+      'catalog rome: questionIds.hard is missing rom6',
+      'catalog rome: questionIds.hard lists ROM05, which is not a stop of the route',
+      'catalog rome: questionIds.hard lists ROM06, which is not a stop of the route',
       'rome PAR05: duplicate stop ID',
       'rome rom6: stop ID must match /^[A-Z]+[0-9]{2}$/',
       'rome rom6: scene public/scenes/rom6.webp not found',
@@ -371,6 +457,8 @@ describe('routes and stops', () => {
       delete stop.distinguishingFeature
     })
     assert.deepEqual(factProblems(root), [
+      'catalog rome: questionIds.easy lists ROM04, which belongs to the hard level',
+      'catalog rome: questionIds.hard is missing ROM04',
       'rome ROM04: stop 4 must be "easy", found "hard"',
       'rome ROM09: expert stop needs a non-empty distinguishingFeature',
       'rome ROM10: expert stop needs a non-empty distinguishingFeature',
@@ -394,6 +482,8 @@ describe('routes and stops', () => {
       'rome ROM03: en choice labels must be four distinct values',
       'rome ROM03: cs choice labels must not be empty',
       'rome ROM05: correct choice "z" is not among the choices',
+      // The empty label was the only other choice naming Rome.
+      'rome ROM03: only the correct cs choice "Forum Romanum" names the city',
     ])
   })
 
@@ -448,6 +538,8 @@ describe('B09', () => {
       stop.sceneAsset = 'scenes/B11.webp'
     })
     assert.deepEqual(factProblems(root), [
+      'catalog budapest: questionIds.expert is missing B11',
+      'catalog budapest: questionIds.expert lists B09, which is not a stop of the route',
       'B09: stop not found',
       'budapest B11: scene public/scenes/B11.webp not found',
       'public/scenes/B09.webp: not the scene of a catalog stop',
@@ -491,6 +583,45 @@ describe('country and flag questions', () => {
   })
 })
 
+describe('hidden city before the answer', () => {
+  test('P01 and PAR02 without the flag are reported', () => {
+    const root = copyContent()
+    editStop(root, 'paris', 'PAR02', (stop) => {
+      delete stop.hidesCityBeforeAnswer
+    })
+    editStop(root, 'prague', 'P01', (stop) => {
+      delete stop.hidesCityBeforeAnswer
+    })
+    assert.deepEqual(factProblems(root), [
+      'paris PAR02: asks about a country or a flag, so it needs hidesCityBeforeAnswer',
+      'prague P01: asks about a country or a flag, so it needs hidesCityBeforeAnswer',
+    ])
+  })
+
+  test('the flag on any other stop is reported', () => {
+    const root = copyContent()
+    editStop(root, 'paris', 'PAR01', (stop) => {
+      stop.hidesCityBeforeAnswer = true
+    })
+    editStop(root, 'reykjavik', 'REY10', (stop) => {
+      stop.hidesCityBeforeAnswer = true
+    })
+    assert.deepEqual(factProblems(root), [
+      'paris PAR01: hidesCityBeforeAnswer is allowed only on PAR02 and P01',
+      'reykjavik REY10: hidesCityBeforeAnswer is allowed only on PAR02 and P01',
+    ])
+  })
+
+  test('a missing P01 is reported', () => {
+    const root = copyContent()
+    editStop(root, 'prague', 'P01', (stop) => {
+      stop.id = 'P11'
+      stop.sceneAsset = 'scenes/P11.webp'
+    })
+    assert.ok(factProblems(root).includes('P01: stop not found, it must carry hidesCityBeforeAnswer'))
+  })
+})
+
 describe('answer leaks (K7)', () => {
   test('a correct label in the question or scene description is found regardless of case and diacritics', () => {
     const root = copyContent()
@@ -502,6 +633,28 @@ describe('answer leaks (K7)', () => {
       'budapest B02: question.en reveals the correct choice "Sikló"',
       'budapest B02: sceneAlt.cs reveals the correct choice "Sikló"',
     ])
+  })
+
+  test('the correct choice of another stop of the same city in the question or scene description is found, also in an inflected form', () => {
+    const root = copyContent()
+    editStop(root, 'vienna', 'VIE05', (stop) => {
+      stop.question.cs = 'Které náměstí leží před křídlem HOFBURGU?'
+      stop.sceneAlt.en = 'A curved wing of the hofburg beyond a lawn'
+    })
+    assert.deepEqual(factProblems(root), [
+      'vienna VIE05: sceneAlt.en reveals "Hofburg", the correct choice of stop VIE04',
+      'vienna VIE05: question.cs reveals "Hofburg", the correct choice of stop VIE04',
+    ])
+  })
+
+  test('the correct choice of a stop in another city, the place and the feedback are not checked against other stops', () => {
+    const root = copyContent()
+    editStop(root, 'vienna', 'VIE05', (stop) => {
+      stop.question.en = 'Which Vienna square is as busy as the Sikló?'
+      stop.place.en = 'Beside the Hofburg'
+      stop.feedback.cs = 'Před Hofburgem je dobře vidět prohnutá fasáda.'
+    })
+    assert.deepEqual(factProblems(root), [])
   })
 
   test('the place caption is not checked', () => {
@@ -557,6 +710,78 @@ describe('answer leaks (K7)', () => {
   })
 })
 
+describe('city name only in the correct choice', () => {
+  test('a correct choice that alone names the city is reported per language, whatever the case, diacritics or word form', () => {
+    const root = copyContent()
+    editStop(root, 'amsterdam', 'AMS01', (stop) => {
+      const correct = stop.choices.find((choice) => choice.id === stop.correctChoiceId)
+      if (correct) correct.label = { en: 'Amsterdam Centraal', cs: 'Amsterdam Centraal' }
+    })
+    editStop(root, 'vienna', 'VIE10', (stop) => {
+      stop.choices[3].label = { en: 'Leopold Museum', cs: 'Muzeum Leopold' }
+      stop.choices[0].label.cs = 'VÍDEŇSKÉ MUZEUM'
+    })
+    assert.deepEqual(
+      factProblems(root).filter((problem) => problem.includes('names the city')),
+      [
+        'amsterdam AMS01: only the correct en choice "Amsterdam Centraal" names the city',
+        'amsterdam AMS01: only the correct cs choice "Amsterdam Centraal" names the city',
+        'vienna VIE10: only the correct en choice "Wien Museum" names the city',
+        'vienna VIE10: only the correct cs choice "VÍDEŇSKÉ MUZEUM" names the city',
+      ],
+    )
+  })
+
+  test('a local name with a letter such as ø that folding keeps is found too', () => {
+    const root = copyContent()
+    editStop(root, 'copenhagen', 'CPH01', (stop) => {
+      for (const choice of stop.choices) {
+        if (choice.id === stop.correctChoiceId) choice.label.en = 'Københavns Rådhus'
+        else if (choice.label.en === 'Copenhagen Opera House') choice.label = { en: 'Amalienborg', cs: 'Amalienborg' }
+      }
+    })
+    assert.deepEqual(
+      factProblems(root).filter((problem) => problem.includes('names the city')),
+      [
+        'copenhagen CPH01: only the correct en choice "Københavns Rådhus" names the city',
+        'copenhagen CPH01: only the correct cs choice "Kodaňská radnice" names the city',
+      ],
+    )
+  })
+
+  test('a wrong choice with any form of the city name keeps the correct choice from standing out', () => {
+    const root = copyContent()
+    editStop(root, 'vienna', 'VIE10', (stop) => {
+      stop.choices[3].label = { en: 'Leopold Museum', cs: 'Muzeum Leopold' }
+      stop.choices[1].label = { en: 'Vienna MAK', cs: 'MAK ve Vídni' }
+    })
+    assert.deepEqual(factProblems(root), [])
+  })
+
+  test('a form inside a word is not a city name, only a word beginning is', () => {
+    const root = copyContent()
+    editStop(root, 'oslo', 'OSL07', (stop) => {
+      stop.choices[3].label = { en: 'National Theatre', cs: 'Národní divadlo' }
+      stop.choices[0].label = { en: 'City Hall of Tosloville', cs: 'Radnice Tosloville' }
+    })
+    assert.deepEqual(factProblems(root), [])
+  })
+
+  test('a missing or malformed row and a row of a city outside the catalog are reported', () => {
+    const root = copyContent()
+    const forms = readJson<Record<string, unknown>>(root, 'tools/content/city-name-forms.json')
+    delete forms.oslo
+    forms.vienna = ['Wien']
+    forms.atlantis = ['atlant']
+    writeJson(root, 'tools/content/city-name-forms.json', forms)
+    assert.deepEqual(validateContent(root), [
+      'tools/content/city-name-forms.json: vienna needs a non-empty list of lowercase folded forms (as fold returns them)',
+      'tools/content/city-name-forms.json: atlantis is not a catalog city',
+      'tools/content/city-name-forms.json: missing row for city oslo',
+    ])
+  })
+})
+
 describe('source match', () => {
   test('committed data that differ from the city files are reported with the import command', () => {
     const root = copyContent()
@@ -604,21 +829,18 @@ describe('scenes', () => {
     assert.deepEqual(validateContent(root), ['budapest B09: scene public/scenes/B09.webp not found'])
   })
 
-  // The generated placeholders (VIE, WAW) are VP8X, the delivered illustrations a plain VP8 frame.
+  // The generated placeholders are VP8X, the delivered illustrations a plain VP8 frame.
   test('VP8, VP8L and VP8X scenes of 1280 × 1280 pass', () => {
     const root = copyContent()
     writeFileSync(scenePath(root, 'PAR02'), riffWebp(vp8lHeader(1280, 1280)))
+    writeFileSync(scenePath(root, 'PAR03'), riffWebp(vp8xHeader(1280, 1280)))
     assert.equal(readFileSync(scenePath(root, 'PAR01')).toString('latin1', 12, 16), 'VP8 ')
-    assert.equal(readFileSync(scenePath(root, 'WAW01')).toString('latin1', 12, 16), 'VP8X')
     assert.deepEqual(validateContent(root), [])
   })
 
   test('scenes of another size are reported with the measured size', () => {
     const root = copyContent()
-    writeFileSync(scenePath(root, 'PAR03'), readFileSync(scenePath(root, 'WAW01')))
-    const vp8x = readFileSync(scenePath(root, 'PAR03'))
-    vp8x.writeUIntLE(1279 - 1, 24, 3)
-    writeFileSync(scenePath(root, 'PAR03'), vp8x)
+    writeFileSync(scenePath(root, 'PAR03'), riffWebp(vp8xHeader(1279, 1280)))
     writeFileSync(scenePath(root, 'PAR01'), riffWebp(vp8Header(640, 1280)))
     writeFileSync(scenePath(root, 'PAR02'), riffWebp(vp8lHeader(1280, 1281)))
     assert.deepEqual(validateContent(root), [
@@ -628,9 +850,8 @@ describe('scenes', () => {
     ])
   })
 
-  /** Writes the committed scene of the stop, padded with a JUNK chunk to exactly `bytes`. */
-  function padScene(root: string, stopId: string, bytes: number): Buffer {
-    const scene = readFileSync(path.join(repoRoot, scenesDir, `${stopId}.webp`))
+  /** Writes the scene, by default the committed one of the stop, padded with a JUNK chunk to exactly `bytes`. */
+  function padScene(root: string, stopId: string, bytes: number, scene: Buffer = readFileSync(path.join(repoRoot, scenesDir, `${stopId}.webp`))): Buffer {
     const padded = riffWebp(scene.subarray(12), riffChunk('JUNK', Buffer.alloc(bytes - scene.length - 8)))
     assert.equal(padded.length, bytes)
     writeFileSync(scenePath(root, stopId), padded)
@@ -650,10 +871,11 @@ describe('scenes', () => {
 
   test('a placeholder scene of exactly 150 000 bytes passes, one byte more is reported with its size', () => {
     const root = copyContent()
-    assert.ok(readJson<{ stopIds: string[] }>(root, placeholdersPath).stopIds.includes('WAW01'))
-    padScene(root, 'WAW01', 150_000)
+    // Every stop has its final scene now, so WAW01 is listed here with a small scene standing in for its placeholder.
+    writeJson(root, placeholdersPath, { stopIds: ['WAW01'] })
+    padScene(root, 'WAW01', 150_000, smallScene())
     assert.deepEqual(validateContent(root), [])
-    padScene(root, 'WAW01', 150_001)
+    padScene(root, 'WAW01', 150_001, smallScene())
     assert.deepEqual(validateContent(root), [
       'warsaw WAW01: scene public/scenes/WAW01.webp has 150001 bytes, at most 150000 allowed',
     ])
@@ -661,8 +883,7 @@ describe('scenes', () => {
 
   test('the limit follows placeholders.json: a listed final scene gets the placeholder limit', () => {
     const root = copyContent()
-    const listing = readJson<{ stopIds: string[] }>(root, placeholdersPath)
-    writeJson(root, placeholdersPath, { stopIds: ['PAR01', ...listing.stopIds] })
+    writeJson(root, placeholdersPath, { stopIds: ['PAR01'] })
     const bytes = readFileSync(scenePath(root, 'PAR01')).length
     assert.ok(bytes > 150_000, `PAR01 has ${bytes} bytes`)
     assert.deepEqual(validateContent(root), [
@@ -673,7 +894,7 @@ describe('scenes', () => {
   test('another format and damaged or truncated headers are reported with the stop', () => {
     const root = copyContent()
     const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d, 0x49, 0x48, 0x44, 0x52])
-    const vp8x = readFileSync(scenePath(root, 'WAW01'))
+    const vp8x = riffWebp(vp8xHeader(1280, 1280), riffChunk('JUNK', Buffer.alloc(2000)))
     writeFileSync(scenePath(root, 'PAR01'), png)
     writeFileSync(scenePath(root, 'PAR02'), 'RIFF')
     writeFileSync(scenePath(root, 'PAR03'), vp8x.subarray(0, 1000))
@@ -684,7 +905,7 @@ describe('scenes', () => {
     const shortVp8 = riffWebp(vp8Header(1280, 1280))
     shortVp8.writeUInt32LE(9, 16)
     writeFileSync(scenePath(root, 'PAR08'), shortVp8)
-    const shortVp8x = readFileSync(scenePath(root, 'WAW02'))
+    const shortVp8x = riffWebp(vp8xHeader(1280, 1280))
     shortVp8x.writeUInt32LE(0, 16)
     writeFileSync(scenePath(root, 'PAR09'), shortVp8x)
     const shortVp8l = riffWebp(vp8lHeader(1280, 1280))
@@ -785,6 +1006,7 @@ describe('placeholder list', () => {
 
   test('duplicate and unknown IDs are reported once each', () => {
     const root = copyContent()
+    for (const stopId of ['WAW01', 'WAW02']) writeFileSync(scenePath(root, stopId), smallScene())
     writeJson(root, placeholdersPath, { stopIds: ['WAW01', 'XYZ01', 'WAW01', 'WAW02', 'XYZ01', 'WAW01'] })
     assert.deepEqual(validateContent(root), [
       'public/scenes/placeholders.json: WAW01 is listed more than once',
@@ -795,9 +1017,10 @@ describe('placeholder list', () => {
 
   test('a subset of the catalog passes, because a delivered final scene leaves the list', () => {
     const root = copyContent()
-    writeJson(root, placeholdersPath, { stopIds: ['VIE02', 'WAW09'] })
+    assert.deepEqual(readJson<{ stopIds: string[] }>(root, placeholdersPath).stopIds, [])
     assert.deepEqual(validateContent(root), [])
-    writeJson(root, placeholdersPath, { stopIds: [] })
+    for (const stopId of ['VIE02', 'WAW09']) writeFileSync(scenePath(root, stopId), smallScene())
+    writeJson(root, placeholdersPath, { stopIds: ['VIE02', 'WAW09'] })
     assert.deepEqual(validateContent(root), [])
   })
 })

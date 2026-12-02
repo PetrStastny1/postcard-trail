@@ -1,0 +1,355 @@
+import type { Catalog, Difficulty, Locale } from '../../content/types.ts'
+import type { LifelineKind } from '../../platform/types.ts'
+import { collectionPieces, type CollectionPiece, type EarnedPiece } from '../logic/collection.ts'
+import { utcDateOf } from '../logic/daily.ts'
+import { dailySlotLevels, mergeDailyScores, type DailyQuestionResult, type DailyScore, type DailyScores } from '../logic/dailyChallenge.ts'
+import type { GameQuestion, GameState, ProgressAtStart } from '../logic/game.ts'
+import { firstLevelRound, gameQuestionCount, levels, mergeLevelRound, type LevelRound, type LevelRounds } from '../logic/levelRounds.ts'
+import {
+  mergeGames,
+  mergeIdSet,
+  mergeUnlockedLevels,
+  type GameRecord,
+  type LastPlayedCity,
+  type LastPlayedLevel,
+} from '../logic/playerProgress.ts'
+import type { DailyRunInfo, PlayState, PlayStop, RunPhase, StopOutcome, StopResult } from '../logic/run.ts'
+import { decodeSection } from './sectionStore.ts'
+
+const dailyQuestionCount = dailySlotLevels.length
+
+/**
+ * Keys of the mixed-format save without the `postcard-trail:` prefix, which the adapter adds. Each `PlayerProgress`
+ * field is its own section (NAVRH-MIX "Ukládání a dvě karty"), so a damaged one falls back alone. `settings` is the
+ * route-era section, kept unchanged.
+ */
+export const playerSaveKeys = {
+  settings: 'settings',
+  correctQuestions: 'correct-questions',
+  playedQuestions: 'played-questions',
+  levelRounds: 'level-rounds',
+  games: 'games',
+  legacyStars: 'legacy-stars',
+  unlockedLevels: 'unlocked-levels',
+  legacyPostcards: 'legacy-postcards',
+  lastPlayedCity: 'last-played-city',
+  lastPlayedLevel: 'last-played-level',
+  dailyScores: 'daily-scores',
+  activeGame: 'active-game',
+  routeMigration: 'route-migration',
+} as const
+
+export type PlayerSaveKey = (typeof playerSaveKeys)[keyof typeof playerSaveKeys]
+
+export interface Settings {
+  locale: Locale
+  soundEnabled: boolean
+  musicEnabled: boolean
+  /** 0–1 */
+  volume: number
+  vibrationEnabled: boolean
+  reducedMotion: boolean
+  untimed: boolean
+  /** One-time hints the player has already seen. */
+  shownHintIds: string[]
+}
+
+export const defaultSettings: Settings = {
+  locale: 'en',
+  soundEnabled: true,
+  musicEnabled: true,
+  volume: 0.6,
+  vibrationEnabled: true,
+  reducedMotion: false,
+  untimed: false,
+  shownHintIds: [],
+}
+
+/** The single game of the device and the tab that last explicitly started or resumed it. */
+export interface ActiveGame {
+  ownerTabId: string
+  game: GameState
+}
+
+/** The route-era save was migrated; the format notice stays pending until the app confirms it was shown. */
+export interface RouteMigration {
+  formatNoticePending: boolean
+}
+
+/** Each field falls back to its default on its own, so one bad field keeps the others. */
+export function parseSettings(data: unknown): Settings {
+  const fields = isRecord(data) ? data : {}
+  const { locale, soundEnabled, musicEnabled, volume, vibrationEnabled, reducedMotion, untimed, shownHintIds } = fields
+  return {
+    locale: locale === 'en' || locale === 'cs' ? locale : defaultSettings.locale,
+    soundEnabled: typeof soundEnabled === 'boolean' ? soundEnabled : defaultSettings.soundEnabled,
+    musicEnabled: typeof musicEnabled === 'boolean' ? musicEnabled : defaultSettings.musicEnabled,
+    volume: typeof volume === 'number' && volume >= 0 && volume <= 1 ? volume : defaultSettings.volume,
+    vibrationEnabled: typeof vibrationEnabled === 'boolean' ? vibrationEnabled : defaultSettings.vibrationEnabled,
+    reducedMotion: typeof reducedMotion === 'boolean' ? reducedMotion : defaultSettings.reducedMotion,
+    untimed: typeof untimed === 'boolean' ? untimed : defaultSettings.untimed,
+    shownHintIds: isStringArray(shownHintIds) ? [...new Set(shownHintIds)] : [...defaultSettings.shownHintIds],
+  }
+}
+
+/** Correct and played question IDs and the route-era postcard cities: valid IDs kept, unique and sorted. */
+export function parseIdSet(data: unknown): string[] {
+  return mergeIdSet(Array.isArray(data) ? data.filter(isNonEmptyString) : [], [])
+}
+
+/** A level whose round is invalid starts at round 1 of `catalog`; the other levels keep theirs. */
+export function parseLevelRounds(data: unknown, catalog: Catalog): LevelRounds {
+  const fields = isRecord(data) ? data : {}
+  const round = (level: Difficulty) => parseLevelRound(fields[level]) ?? firstLevelRound(catalog)
+  return { easy: round('easy'), hard: round('hard'), expert: round('expert') }
+}
+
+/** Keeps every valid game entry, keys sorted. */
+export function parseGames(data: unknown): Record<string, GameRecord> {
+  if (!isRecord(data)) return {}
+  const games: Record<string, GameRecord> = {}
+  for (const [gameId, game] of Object.entries(data)) {
+    if (gameId !== '' && isRecord(game) && isLevel(game.level) && isCount(game.correct) && game.correct <= gameQuestionCount) {
+      games[gameId] = { level: game.level, correct: game.correct }
+    }
+  }
+  return mergeGames(games, {})
+}
+
+export function parseLegacyStars(data: unknown): number {
+  return isCount(data) ? data : 0
+}
+
+/** Easy is always unlocked; unknown levels are dropped and the rest is in level order. */
+export function parseUnlockedLevels(data: unknown): Difficulty[] {
+  return mergeUnlockedLevels(Array.isArray(data) ? data.filter(isLevel) : [], ['easy'])
+}
+
+export function parseLastPlayedCity(data: unknown): LastPlayedCity | null {
+  if (!isRecord(data)) return null
+  const { cityId, gameStartedAtMs, questionNumber } = data
+  if (!isNonEmptyString(cityId) || !isCount(gameStartedAtMs) || !isCount(questionNumber)) return null
+  if (questionNumber < 1 || questionNumber > gameQuestionCount) return null
+  return { cityId, gameStartedAtMs, questionNumber }
+}
+
+export function parseLastPlayedLevel(data: unknown): LastPlayedLevel | null {
+  if (!isRecord(data) || !isLevel(data.level) || !isCount(data.gameStartedAtMs)) return null
+  return { level: data.level, gameStartedAtMs: data.gameStartedAtMs }
+}
+
+/**
+ * Keeps every valid date entry, both "x/3" route-era and "x/5" mixed scores, keys sorted. A score keeps its slot results
+ * only when they are five valid results whose right answers match the score; otherwise it stays without them, so the
+ * overview never shows a verdict the score contradicts.
+ */
+export function parseDailyScores(data: unknown): DailyScores {
+  if (!isRecord(data)) return {}
+  const scores: DailyScores = {}
+  for (const [utcDate, score] of Object.entries(data)) {
+    if (!isUtcDate(utcDate) || !isDailyScore(score)) continue
+    const { correct, questionCount, questions } = score
+    scores[utcDate] = areDailyQuestionsOf(questions, score) ? { correct, questionCount, questions } : { correct, questionCount }
+  }
+  return mergeDailyScores(scores, {})
+}
+
+/** `null` both for no active game and for a game that does not have the shape of `GameState`. */
+export function parseActiveGame(data: unknown): ActiveGame | null {
+  if (!isRecord(data) || !isNonEmptyString(data.ownerTabId) || !isGameState(data.game)) return null
+  return { ownerTabId: data.ownerTabId, game: data.game }
+}
+
+/** `null` when the route-era save has not been migrated yet, or the marker is damaged. */
+export function parseRouteMigration(data: unknown): RouteMigration | null {
+  if (!isRecord(data) || typeof data.formatNoticePending !== 'boolean') return null
+  return { formatNoticePending: data.formatNoticePending }
+}
+
+/** Pure check over the stored active-game value, e.g. `StorageEvent.newValue` of the `active-game` key. */
+export function ownsActiveGame(storedActiveGame: string | null, tabId: string): boolean {
+  const section = decodeSection(storedActiveGame)
+  return section.status === 'usable' && parseActiveGame(section.data)?.ownerTabId === tabId
+}
+
+/**
+ * The shape and the consistency `reduceRun` keeps between the fields every played state shares. The caller checks the
+ * number of stops and its own stop fields.
+ */
+export function isPlayState(value: Record<string, unknown>): value is Record<string, unknown> & PlayState {
+  const { stops, stopIndex, phase, results, hiddenChoiceIds } = value
+  if (!Array.isArray(stops) || !stops.every(isPlayStop) || !isCount(stopIndex) || stopIndex >= stops.length) return false
+  if (!isRunPhase(phase) || !Array.isArray(results) || !results.every(isStopResult)) return false
+  const stop = stops[stopIndex]
+  const answeredStops = phase === 'loading' || phase === 'question' ? stopIndex : stopIndex + 1
+  return (
+    typeof value.untimed === 'boolean' &&
+    isCount(value.round) &&
+    value.round >= 1 &&
+    typeof value.remainingMs === 'number' &&
+    value.remainingMs >= 0 &&
+    typeof value.paused === 'boolean' &&
+    isStringArray(hiddenChoiceIds) &&
+    hiddenChoiceIds.every((choiceId) => stop.choiceIds.includes(choiceId) && choiceId !== stop.correctChoiceId) &&
+    Array.isArray(value.usedLifelines) &&
+    value.usedLifelines.every(isLifelineKind) &&
+    new Set(value.usedLifelines).size === value.usedLifelines.length &&
+    (value.skipAttemptId === null || isNonEmptyString(value.skipAttemptId)) &&
+    results.length === answeredStops &&
+    results.every((result, index) => result.stopId === stops[index].stopId) &&
+    (phase !== 'summary' || stopIndex === stops.length - 1) &&
+    value.correct === results.filter((result) => result.outcome === 'correct').length &&
+    isCount(value.streak) &&
+    isCount(value.bestStreak)
+  )
+}
+
+/** A level game has ten questions of its level, each from a level round; the daily game five in the slot levels. */
+function isGameState(value: unknown): value is GameState {
+  if (!isRecord(value) || !isPlayState(value)) return false
+  const { stops } = value
+  if (!stops.every(isGameQuestion)) return false
+  const common = isNonEmptyString(value.gameId) && isCount(value.startedAtMs) && isProgressAtStart(value.progressAtStart)
+  if (value.kind === 'level') {
+    return (
+      common &&
+      isLevel(value.level) &&
+      value.daily === null &&
+      stops.length === gameQuestionCount &&
+      stops.every((question) => question.level === value.level && isCount(question.levelRoundNumber) && question.levelRoundNumber >= 1)
+    )
+  }
+  return (
+    common &&
+    value.kind === 'daily' &&
+    value.level === null &&
+    isDailyRunInfo(value.daily) &&
+    stops.length === dailyQuestionCount &&
+    stops.every((question, index) => question.level === dailySlotLevels[index] && question.levelRoundNumber === null)
+  )
+}
+
+/** The game-specific fields; `isPlayState` has checked the rest. */
+function isGameQuestion(value: unknown): value is GameQuestion {
+  return (
+    isRecord(value) &&
+    isNonEmptyString(value.cityId) &&
+    isLevel(value.level) &&
+    (value.levelRoundNumber === null || typeof value.levelRoundNumber === 'number') &&
+    typeof value.hidesCityBeforeAnswer === 'boolean'
+  )
+}
+
+function isProgressAtStart(value: unknown): value is ProgressAtStart {
+  return (
+    isRecord(value) &&
+    Array.isArray(value.pieces) &&
+    value.pieces.every(isEarnedPiece) &&
+    Array.isArray(value.unlockedLevels) &&
+    value.unlockedLevels.every(isLevel)
+  )
+}
+
+function isEarnedPiece(value: unknown): value is EarnedPiece {
+  return isRecord(value) && isNonEmptyString(value.cityId) && collectionPieces.includes(value.piece as CollectionPiece)
+}
+
+function parseLevelRound(value: unknown): LevelRound | null {
+  if (!isRecord(value) || !isCount(value.number) || value.number < 1) return null
+  const ids = (field: unknown) => (Array.isArray(field) ? field.filter(isNonEmptyString) : [])
+  const round = { number: value.number, cityIds: ids(value.cityIds), playedIds: ids(value.playedIds), nextRoundPlayedIds: ids(value.nextRoundPlayedIds) }
+  // Merging a round with itself sorts its ID arrays and drops duplicates.
+  return mergeLevelRound(round, round)
+}
+
+/** Only the score; its slot results are checked by `areDailyQuestionsOf`. */
+function isDailyScore(value: unknown): value is Record<string, unknown> & Pick<DailyScore, 'correct' | 'questionCount'> {
+  return (
+    isRecord(value) &&
+    (value.questionCount === 3 || value.questionCount === 5) &&
+    isCount(value.correct) &&
+    value.correct <= value.questionCount
+  )
+}
+
+/** Five valid slot results of a mixed score, as many right as the score. */
+function areDailyQuestionsOf(questions: unknown, score: DailyScore): questions is DailyQuestionResult[] {
+  return (
+    score.questionCount === dailyQuestionCount &&
+    Array.isArray(questions) &&
+    questions.length === dailyQuestionCount &&
+    questions.every(isDailyQuestionResult) &&
+    questions.filter((question) => question.outcome === 'correct').length === score.correct
+  )
+}
+
+function isDailyQuestionResult(value: unknown): value is DailyQuestionResult {
+  return isRecord(value) && isNonEmptyString(value.cityId) && isNonEmptyString(value.questionId) && isStopOutcome(value.outcome)
+}
+
+export function isDailyRunInfo(value: unknown): value is DailyRunInfo {
+  return isRecord(value) && isUtcDate(value.utcDate) && isUtcDate(value.catalogEffectiveUtcDate)
+}
+
+function isPlayStop(value: unknown): value is PlayStop {
+  if (!isRecord(value)) return false
+  const { choiceIds } = value
+  return (
+    isNonEmptyString(value.stopId) &&
+    typeof value.timeLimitMs === 'number' &&
+    value.timeLimitMs > 0 &&
+    isStringArray(choiceIds) &&
+    choiceIds.length === 4 &&
+    new Set(choiceIds).size === 4 &&
+    isNonEmptyString(value.correctChoiceId) &&
+    choiceIds.includes(value.correctChoiceId)
+  )
+}
+
+function isStopResult(value: unknown): value is StopResult {
+  return (
+    isRecord(value) &&
+    isNonEmptyString(value.stopId) &&
+    isStopOutcome(value.outcome) &&
+    (value.chosenChoiceId === null || isNonEmptyString(value.chosenChoiceId))
+  )
+}
+
+function isRunPhase(value: unknown): value is RunPhase {
+  return value === 'loading' || value === 'question' || value === 'feedback' || value === 'summary'
+}
+
+function isStopOutcome(value: unknown): value is StopOutcome {
+  return value === 'correct' || value === 'wrong' || value === 'timeout' || value === 'skipped'
+}
+
+function isLifelineKind(value: unknown): value is LifelineKind {
+  return value === 'fiftyFifty' || value === 'extraTime' || value === 'skipVideo'
+}
+
+function isLevel(value: unknown): value is Difficulty {
+  return levels.includes(value as Difficulty)
+}
+
+export function isUtcDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const [year, month, day] = value.split('-').map(Number)
+  // A date such as 2026-02-30 rolls over to another day and fails the round trip.
+  return utcDateOf(Date.UTC(year, month - 1, day)) === value
+}
+
+export function isCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0
+}
+
+export function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value !== ''
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((entry) => typeof entry === 'string')
+}
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}

@@ -160,14 +160,17 @@ Platí pro adaptéry Poki a CrazyGames.
 
 | Událost | `measure` |
 |---|---|
-| `route_started`, `resumed: false` | `(mode, cityId, 'start')` |
-| `route_started`, `resumed: true` | `(mode, cityId, 'resume')` |
-| `route_completed` | `(mode, cityId, 'complete')` |
+| `game_started`, `resumed: false` / `true` | `('game', mode, 'start')` / `('game', mode, 'resume')` |
+| `game_completed` | `('game', mode, 'complete')` |
 | `question_resolved` | `(\`${mode}-stop\`, String(index), outcome)` |
-| `route_left` | `(\`${mode}-stop\`, String(index), \`left-${reason}\`)` |
+| `game_left` | `(\`${mode}-stop\`, String(index), \`left-${reason}\`)` |
 | `lifeline_used` | `('lifeline', lifeline, 'used')` |
+| `stamp_earned` | `('stamp', cityId, stamp)` |
+| `level_unlocked` | `('level', level, 'unlocked')` |
 | `postcard_unlocked` | `('postcard', cityId, 'unlocked')` |
-| `rewarded_ad_outcome`, `daily_completed` | neposílá se (Poki měří reklamy samo, denní dokončení pokrývá `route_completed` s `mode: 'daily'`) |
+| `rewarded_ad_outcome`, `daily_completed` | neposílá se (Poki měří reklamy samo, denní dokončení pokrývá `game_completed` s `mode: 'daily'`) |
+
+Stejná tabulka je v [`docs/plan/API.md`](../../plan/API.md) (platform → app).
 
 - **S7.2** CrazyGames SDK v3 nemá obecné vlastní události, adaptér je neposílá.
 

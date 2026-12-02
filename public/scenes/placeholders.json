@@ -1,24 +1,3 @@
 {
-  "stopIds": [
-    "VIE01",
-    "VIE02",
-    "VIE03",
-    "VIE04",
-    "VIE05",
-    "VIE06",
-    "VIE07",
-    "VIE08",
-    "VIE09",
-    "VIE10",
-    "WAW01",
-    "WAW02",
-    "WAW03",
-    "WAW04",
-    "WAW05",
-    "WAW06",
-    "WAW07",
-    "WAW08",
-    "WAW09",
-    "WAW10"
-  ]
+  "stopIds": []
 }

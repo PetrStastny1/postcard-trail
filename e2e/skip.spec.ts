@@ -1,9 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
-import type { Locale, Route, Stop } from '../src/content/types.ts'
-import { dailyPlan, startDailyRun } from '../src/game/logic/daily.ts'
-import { reduceRun, startCityRun, type RunState } from '../src/game/logic/run.ts'
+import type { Locale, Stop } from '../src/content/types.ts'
+import type { GameState } from '../src/game/logic/game.ts'
+import { reduceRun } from '../src/game/logic/run.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
-import { catalog, correctChoice, expectState, installClock, paris, pauseClock, readRoute, recordedEvents, savedSection, seedStorage } from './game.ts'
+import { correctChoice, dailyGame, dailyQuestionResults, expectState, installClock, levelGame, pauseClock, recordedEvents, savedSection, seedStorage, seededStops, stopById } from './game.ts'
+
+type RunState = GameState
+const paris = { stops: seededStops }
 import { expectUsableLayout, layoutSizes } from './layout.ts'
 
 // Skip for a video (brief §3, §10, §12) through the local adapter's `?ad` modes and the real pause.
@@ -29,7 +32,7 @@ const texts = {
   },
 } as const
 
-/** 7.6 s of the third stop's 25 s are gone when the run is saved, so its time shows 18 s. */
+/** 7.6 s of the third question's 25 s are gone when the run is saved, so its time shows 18 s. */
 const savedRemainingMs = 17_400
 
 /** The run as the rules build it: the stops before `stopIndex` answered correctly, then that stop's question begun. */
@@ -46,16 +49,11 @@ function runAt(start: RunState, stopIndex: number, phase: 'question' | 'feedback
   return run
 }
 
-const parisRun = () => startCityRun({ route: paris, runId: 'skip-run', untimed: false, random: () => 0.5 })
+const parisRun = () => levelGame('easy', { gameId: 'skip-game' })
 
-function dailyRun(): { route: Route; run: RunState } {
-  const plan = dailyPlan(catalog, '2026-12-05')
-  if (!plan) throw new Error('The catalog offers no daily challenge on 2026-12-05.')
-  const route = readRoute(plan.cityId)
-  return { route, run: startDailyRun({ route, plan, runId: 'daily-skip-run', untimed: false }) }
-}
+const dailyRun = () => ({ run: dailyGame('2026-12-05', 'daily-skip-game') })
 
-const stopOf = (route: Route, run: RunState): Stop => route.stops.find((stop) => stop.id === run.stops[run.stopIndex].stopId) as Stop
+const stopOf = (run: RunState): Stop => stopById(run.stops[run.stopIndex].stopId)
 
 interface OpenOptions {
   search?: string
@@ -65,18 +63,18 @@ interface OpenOptions {
 
 /** Seeds the run, continues it from the title with a stopped clock and waits in the pause it opens in. */
 async function continueRun(page: Page, run: RunState, { search = '', locale = 'en', shownHintIds = [] }: OpenOptions = {}) {
-  await seedStorage(page, { 'active-run': { ownerTabId: 'closed-tab', run }, settings: { locale, shownHintIds } })
+  await seedStorage(page, { 'active-game': { ownerTabId: 'closed-tab', game: run }, settings: { locale, shownHintIds } })
   await installClock(page)
   await page.goto(`/${search}`)
   await pauseClock(page)
-  await page.getByRole('button', { name: texts[locale].continue, exact: true }).click()
+  await page.locator('.title-play').click()
   await expect(pauseWindow(page, locale)).toBeVisible()
 }
 
 const pauseWindow = (page: Page, locale: Locale = 'en') => page.getByRole('dialog', { name: texts[locale].paused })
 const skipWindow = (page: Page, locale: Locale = 'en') => page.getByRole('dialog', { name: texts[locale].skip })
 const timer = (page: Page) => page.locator('.timer-value')
-const savedRun = async (page: Page) => (await savedSection<{ run: RunState }>(page, 'active-run')).run
+const savedRun = async (page: Page) => (await savedSection<{ game: RunState }>(page, 'active-game')).game
 
 async function openConfirm(page: Page, locale: Locale = 'en') {
   await pauseWindow(page, locale).getByRole('button', { name: texts[locale].skip }).click()
@@ -161,11 +159,11 @@ test('Home in the confirmation saves the run and goes to the title', async ({ pa
   await continueRun(page, runAt(parisRun(), 2))
   await openConfirm(page)
   await skipWindow(page).getByRole('button', { name: 'Home' }).click()
-  await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeVisible()
+  await expect(page.locator('.title-play')).toHaveText(/^Continue · /)
   await expect(page.locator('dialog[open]')).toHaveCount(0)
   const run = await savedRun(page)
   expect(run).toMatchObject({ stopIndex: 2, phase: 'question', paused: true, remainingMs: savedRemainingMs, skipAttemptId: null })
-  expect(await eventsNamed(page, 'route_left')).toEqual([{ name: 'route_left', cityId: 'paris', mode: 'city', index: 3, reason: 'paused' }])
+  expect(await eventsNamed(page, 'game_left')).toEqual([{ name: 'game_left', mode: 'easy', index: 3, reason: 'paused' }])
 })
 
 test('?ad=completed: input is blocked during the spot, then the question is skipped with the streak and score kept', async ({ page }) => {
@@ -199,8 +197,8 @@ test('?ad=completed: input is blocked during the spot, then the question is skip
   const events = await recordedEvents(page)
   expect(events.filter((event) => ['rewarded_ad_outcome', 'lifeline_used', 'question_resolved'].includes(event.name))).toEqual([
     { name: 'rewarded_ad_outcome', outcome: 'completed' },
-    { name: 'question_resolved', cityId: 'paris', index: 3, mode: 'city', outcome: 'skipped' },
-    { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'city' },
+    { name: 'question_resolved', cityId: 'rome', index: 3, mode: 'easy', outcome: 'skipped' },
+    { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'easy' },
   ])
 
   await page.locator('.next').click()
@@ -243,7 +241,7 @@ test('?ad=duplicate skips once', async ({ page }) => {
   await playVideo(page, 3_000)
   await expectState(page, 'result')
   await expect(page.locator('.streak')).toHaveText('Streak 2')
-  expect(await eventsNamed(page, 'question_resolved')).toEqual([{ name: 'question_resolved', cityId: 'paris', index: 3, mode: 'city', outcome: 'skipped' }])
+  expect(await eventsNamed(page, 'question_resolved')).toEqual([{ name: 'question_resolved', cityId: 'rome', index: 3, mode: 'easy', outcome: 'skipped' }])
   expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', outcome: 'completed' }])
   expect(await eventsNamed(page, 'lifeline_used')).toHaveLength(1)
 })
@@ -288,7 +286,7 @@ test('a reload during the blocked spot comes back in the pause with the lifeline
   await playVideo(page, 100)
   await expect(skipWindow(page)).toContainText('Loading the video…')
   await page.reload()
-  await page.getByRole('button', { name: 'Continue', exact: true }).click()
+  await page.locator('.title-play').click()
   await expect(pauseWindow(page)).toBeVisible()
   await expectState(page, 'question')
   await expect(timer(page)).toHaveText('18 s')
@@ -300,13 +298,13 @@ test('a reload during the blocked spot comes back in the pause with the lifeline
   await expect(skipWindow(page)).toContainText('Loading the video…')
 })
 
-test('the daily challenge offers the skip only on its third question, where it works the same and Next ends on the daily summary', async ({ page }) => {
-  const { route, run } = dailyRun()
+test('the daily challenge offers the skip from its third question, where it works the same and the day ends on the daily summary', async ({ page }) => {
+  const { run } = dailyRun()
+  const third = run.stops[2]
   await continueRun(page, runAt(run, 1), { search: '?ad=completed' })
-  await expect(page.locator('.play-title')).toHaveText(`${route.name.en} · 2/3`)
   await expect(pauseWindow(page).getByRole('button', { name: 'Skip with a video' })).toHaveCount(0)
   await pauseWindow(page).getByRole('button', { name: 'Continue' }).click()
-  await correctChoice(page, stopOf(route, runAt(run, 1))).click()
+  await correctChoice(page, stopOf(runAt(run, 1))).click()
   await page.locator('.next').click()
   await expectState(page, 'question')
   await page.getByRole('button', { name: 'Pause' }).click()
@@ -314,19 +312,26 @@ test('the daily challenge offers the skip only on its third question, where it w
   await playVideo(page)
   await expectState(page, 'result')
   await expect(page.locator('.result-word')).toHaveText('Skipped')
-  expect((await eventsNamed(page, 'question_resolved')).at(-1)).toEqual({ name: 'question_resolved', cityId: route.id, index: 3, mode: 'daily', outcome: 'skipped' })
+  expect((await eventsNamed(page, 'question_resolved')).at(-1)).toEqual({ name: 'question_resolved', cityId: third.cityId, index: 3, mode: 'daily', outcome: 'skipped' })
   expect(await eventsNamed(page, 'lifeline_used')).toEqual([{ name: 'lifeline_used', lifeline: 'skipVideo', mode: 'daily' }])
   expect(await savedRun(page)).toMatchObject({ correct: 2, streak: 2 })
 
-  // The skipped last question counts as not correct, so the day ends with the two answered before it.
+  // The skipped question counts as not correct; the fourth and fifth are answered wrong, so the day ends with two.
+  for (const index of [3, 4]) {
+    await page.locator('.next').click()
+    await expectState(page, 'question')
+    const stop = stopById(run.stops[index].stopId)
+    await page.locator('.choice').filter({ hasNot: page.locator('.choice-label').getByText(stop.choices.find((choice) => choice.id === stop.correctChoiceId)?.label.en ?? '', { exact: true }) }).first().click()
+  }
   await page.locator('.next').click()
   await expect(page.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
-  await expect(page.locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/3$/)
+  await expect(page.locator('.summary-score-value')).toHaveText('2/5')
   expect((await recordedEvents(page)).slice(-2)).toEqual([
-    { name: 'route_completed', cityId: route.id, mode: 'daily', correct: 2, stars: 0 },
+    { name: 'game_completed', mode: 'daily', correct: 2, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 2 },
   ])
-  expect(await savedSection(page, 'daily-results')).toEqual({ '2026-12-05': { cityId: route.id, correct: 2 } })
+  const questions = dailyQuestionResults(run, ['correct', 'correct', 'skipped', 'wrong', 'wrong'])
+  expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 2, questionCount: 5, questions } })
 })
 
 const hint = (page: Page) => page.locator('.pause-hint')
@@ -360,7 +365,7 @@ test.describe('the hint by the pause button', () => {
     await expect(hint(page)).toBeHidden()
 
     await page.reload()
-    await page.getByRole('button', { name: 'Continue', exact: true }).click()
+    await page.locator('.title-play').click()
     await pauseWindow(page).getByRole('button', { name: 'Continue' }).click()
     await expectState(page, 'question')
     await page.clock.runFor(100)

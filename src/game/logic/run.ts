@@ -1,15 +1,12 @@
-import type { Route } from '../../content/types.ts'
-import type { LifelineKind, RewardedAdResult, RunMode } from '../../platform/types.ts'
-import { shuffledChoiceIds, type RandomSource } from './choiceOrder.ts'
+import type { LifelineKind, RewardedAdResult } from '../../platform/types.ts'
 
 export type RunPhase = 'loading' | 'question' | 'feedback' | 'summary'
 
 export type StopOutcome = 'correct' | 'wrong' | 'timeout' | 'skipped'
 
-export interface RunStop {
+/** What the reducer needs of a question; level games and the daily challenge add their own fields. */
+export interface PlayStop {
   stopId: string
-  /** 1–10, position of the stop in its route. */
-  routeStopNumber: number
   timeLimitMs: number
   /** Displayed order. */
   choiceIds: string[]
@@ -27,13 +24,10 @@ export interface DailyRunInfo {
   catalogEffectiveUtcDate: string
 }
 
-export interface RunState {
-  runId: string
-  mode: RunMode
-  cityId: string
-  daily: DailyRunInfo | null
+/** The state `reduceRun` plays; the `GameState` of a level game or the daily challenge extends it. */
+export interface PlayState {
   untimed: boolean
-  stops: RunStop[]
+  stops: PlayStop[]
   stopIndex: number
   round: number
   phase: RunPhase
@@ -62,37 +56,18 @@ export type RunAction =
 
 const extraTimeMs = 10_000
 
-/** Skip for a video is offered from the third stop of the run, so the daily run allows it only on its last stop. */
+/** Skip for a video is offered from the third stop of a game, in a level game and in the daily challenge alike. */
 const firstSkippableStopIndex = 2
 
-export function timeLimitMs(routeStopNumber: number): number {
-  if (routeStopNumber <= 4) return 25_000
-  if (routeStopNumber <= 8) return 20_000
-  return 18_000
-}
-
-export function createRun(options: {
-  runId: string
-  mode: RunMode
-  cityId: string
-  untimed: boolean
-  stops: RunStop[]
-  daily?: DailyRunInfo
-}): RunState {
-  const ids = [options.runId, options.cityId, ...options.stops.flatMap((stop) => [stop.stopId, stop.correctChoiceId, ...stop.choiceIds])]
-  // The save rejects empty IDs, so a run with one could not be restored.
-  if (ids.includes('')) throw new Error('Run, city, stop and choice IDs must not be empty.')
+/** The first question loading, no lifelines, results or streak yet. */
+export function initialPlayState<Stop extends PlayStop>(stops: Stop[], untimed: boolean): PlayState & { stops: Stop[] } {
   return {
-    runId: options.runId,
-    mode: options.mode,
-    cityId: options.cityId,
-    daily: options.daily ?? null,
-    untimed: options.untimed,
-    stops: options.stops,
+    untimed,
+    stops,
     stopIndex: 0,
     round: 1,
     phase: 'loading',
-    remainingMs: options.stops[0].timeLimitMs,
+    remainingMs: stops[0].timeLimitMs,
     paused: false,
     hiddenChoiceIds: [],
     usedLifelines: [],
@@ -104,23 +79,7 @@ export function createRun(options: {
   }
 }
 
-export function startCityRun(options: { route: Route; runId: string; untimed: boolean; random: RandomSource }): RunState {
-  return createRun({
-    runId: options.runId,
-    mode: 'city',
-    cityId: options.route.id,
-    untimed: options.untimed,
-    stops: options.route.stops.map((stop, index) => ({
-      stopId: stop.id,
-      routeStopNumber: index + 1,
-      timeLimitMs: timeLimitMs(index + 1),
-      choiceIds: shuffledChoiceIds(stop, options.random),
-      correctChoiceId: stop.correctChoiceId,
-    })),
-  })
-}
-
-export function reduceRun(run: RunState, action: RunAction): RunState {
+export function reduceRun<State extends PlayState>(run: State, action: RunAction): State {
   // An empty ID would not survive the save, and `null` already means no attempt.
   if (action.type === 'requestSkip' && action.attemptId === '') throw new Error('An ad attempt ID must not be empty.')
   if (run.phase === 'summary') return run
@@ -197,19 +156,19 @@ export function reduceRun(run: RunState, action: RunAction): RunState {
 }
 
 /** A saved run always comes back paused; an ad interrupted by the reload counts as not completed. */
-export function restoreRun(run: RunState): RunState {
+export function restoreRun<State extends PlayState>(run: State): State {
   return { ...run, paused: run.phase !== 'summary', skipAttemptId: null }
 }
 
-export function currentStop(run: RunState): RunStop {
+export function currentStop<State extends PlayState>(run: State): State['stops'][number] {
   return run.stops[run.stopIndex]
 }
 
-export function visibleChoiceIds(run: RunState): string[] {
+export function visibleChoiceIds(run: PlayState): string[] {
   return currentStop(run).choiceIds.filter((choiceId) => !run.hiddenChoiceIds.includes(choiceId))
 }
 
-export function canUseSkip(run: RunState): boolean {
+export function canUseSkip(run: PlayState): boolean {
   return (
     run.phase === 'question' &&
     run.paused &&
@@ -218,18 +177,18 @@ export function canUseSkip(run: RunState): boolean {
   )
 }
 
-function isRunning(run: RunState): boolean {
+function isRunning(run: PlayState): boolean {
   return run.phase === 'question' && !run.paused
 }
 
 /** Counts the time before the action itself; reaching zero ends the question before the action applies. */
-function elapse(run: RunState, elapsedMs: number): RunState {
+function elapse<State extends PlayState>(run: State, elapsedMs: number): State {
   if (run.untimed) return run
   if (elapsedMs >= run.remainingMs) return resolveStop({ ...run, remainingMs: 0 }, 'timeout', null)
   return { ...run, remainingMs: run.remainingMs - elapsedMs }
 }
 
-function applyAdResult(run: RunState, result: RewardedAdResult): RunState {
+function applyAdResult<State extends PlayState>(run: State, result: RewardedAdResult): State {
   if (run.skipAttemptId === null || result.attemptId !== run.skipAttemptId) return run
   if (result.outcome !== 'completed') return { ...run, skipAttemptId: null }
   return resolveStop(
@@ -239,7 +198,7 @@ function applyAdResult(run: RunState, result: RewardedAdResult): RunState {
   )
 }
 
-function resolveStop(run: RunState, outcome: StopOutcome, chosenChoiceId: string | null): RunState {
+function resolveStop<State extends PlayState>(run: State, outcome: StopOutcome, chosenChoiceId: string | null): State {
   const streak = outcome === 'correct' ? run.streak + 1 : outcome === 'skipped' ? run.streak : 0
   return {
     ...run,

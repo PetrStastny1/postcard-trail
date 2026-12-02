@@ -177,11 +177,17 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
   const background = await shot(page, true)
   const problems: string[] = []
   let lowestText = Infinity
-  for (const sample of samples) {
-    const points = sample.rects.flatMap((rect) =>
+  const textPoints = samples.map((sample) =>
+    sample.rects.flatMap((rect) =>
       [0.2, 0.5, 0.8].flatMap((fx) => [0.3, 0.5, 0.7].map((fy) => [rect.left + rect.width * fx, rect.top + rect.height * fy] as [number, number])),
-    )
-    const pixels = await readPixels(page, background, points)
+    ),
+  )
+  // One read for all texts, so the screenshot is decoded once per screen rather than once per text.
+  const allPixels = await readPixels(page, background, textPoints.flat())
+  let read = 0
+  for (const [index, sample] of samples.entries()) {
+    const pixels = allPixels.slice(read, read + textPoints[index].length)
+    read += textPoints[index].length
     const [r, g, b, alpha] = sample.color
     const ratio = Math.min(
       ...pixels.map((pixel) => {
@@ -199,7 +205,7 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
   for (const ring of measured) {
     const points = ring.sides.flat(2)
     const [before, after] = await Promise.all([readPixels(page, ring.unfocused, points), readPixels(page, ring.focused, points)])
-    let read = 0
+    let ringRead = 0
     ring.sides.forEach((places, sideIndex) => {
       if (places.length === 0) return
       // Across the band the strongest change counts: the ring, or its halo where the ring itself sits on a dark
@@ -208,8 +214,8 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
         ...places.map((band) =>
           Math.max(
             ...band.map(() => {
-              const change = contrast(before[read], after[read])
-              read++
+              const change = contrast(before[ringRead], after[ringRead])
+              ringRead++
               return change
             }),
           ),
@@ -222,4 +228,48 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
   expect(samples.length, `${where}: texts found`).toBeGreaterThan(0)
   expect(problems, where).toEqual([])
   return { texts: samples.length, rings: measured.length, inactive, lowestText, lowestRing }
+}
+
+/**
+ * WCAG 1.4.11: the edge of every visible control and collection piece matched by `selector` stands out 3:1 from the
+ * ground just outside it, read from the screen at the middle of each side. Returns the lowest ratio.
+ */
+export async function expectEdgesStandOut(page: Page, where: string, selector: string): Promise<number> {
+  const edges = await page.evaluate((selector) => {
+    const parse = (value: string) => (value.match(/[\d.]+/g) ?? []).map(Number)
+    const layer: ParentNode = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document
+    return [...layer.querySelectorAll<HTMLElement>(selector)]
+      .filter((node) => node.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && parseFloat(getComputedStyle(node).borderTopWidth) > 0)
+      .map((node) => {
+        const style = getComputedStyle(node)
+        const box = node.getBoundingClientRect()
+        const outside = 3
+        return {
+          name: `${node.tagName.toLowerCase()}.${node.className} "${(node.getAttribute('aria-label') ?? node.textContent ?? '').trim().slice(0, 30)}"`,
+          edge: parse(style.borderTopColor).slice(0, 3),
+          points: [
+            [box.left + box.width / 2, box.top - outside],
+            [box.left + box.width / 2, box.bottom + outside],
+            [box.left - outside, box.top + box.height / 2],
+            [box.right + outside, box.top + box.height / 2],
+          ].filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight) as [number, number][],
+        }
+      })
+  }, selector)
+  expect(edges.length, `${where}: edges found`).toBeGreaterThan(0)
+  const screen = await shot(page, false)
+  const grounds = await readPixels(page, screen, edges.flatMap((edge) => edge.points))
+  let read = 0
+  let lowest = Infinity
+  const problems: string[] = []
+  for (const edge of edges) {
+    for (const ground of grounds.slice(read, read + edge.points.length)) {
+      const ratio = contrast(edge.edge, ground)
+      lowest = Math.min(lowest, ratio)
+      if (ratio < 3) problems.push(`edge of ${edge.name} ${ratio.toFixed(2)}:1 < 3:1`)
+    }
+    read += edge.points.length
+  }
+  expect(problems, where).toEqual([])
+  return lowest
 }

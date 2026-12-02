@@ -30,8 +30,8 @@
         {
           "id": "a",
           "label": {
-            "en": "Leaning Tower of Pisa",
-            "cs": "Pisa"
+            "en": "Tour Montparnasse",
+            "cs": "Tour Montparnasse"
           }
         },
         {
@@ -44,15 +44,15 @@
         {
           "id": "c",
           "label": {
-            "en": "CN Tower",
-            "cs": "CN Tower"
+            "en": "Tour Saint-Jacques",
+            "cs": "Tour Saint-Jacques"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Petřín Lookout Tower",
-            "cs": "Petřínská rozhledna"
+            "en": "Tour Jean-sans-Peur",
+            "cs": "Tour Jean-sans-Peur"
           }
         }
       ],
@@ -62,7 +62,10 @@
         "cs": "Z Martova pole se díváš na čtyři příhradové nohy Eiffelovy věže."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Eiffel_Tower"
+        "https://en.wikipedia.org/wiki/Eiffel_Tower",
+        "https://en.wikipedia.org/wiki/Tour_Montparnasse",
+        "https://en.wikipedia.org/wiki/Tour_Saint-Jacques",
+        "https://en.wikipedia.org/wiki/Tour_Jean-sans-Peur"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"
@@ -129,7 +132,8 @@
         "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
       ],
       "verifiedOn": "2026-11-26",
-      "stability": "stable"
+      "stability": "stable",
+      "hidesCityBeforeAnswer": true
     },
     {
       "id": "PAR03",
@@ -151,22 +155,22 @@
         {
           "id": "a",
           "label": {
-            "en": "Loire",
-            "cs": "Loira"
+            "en": "Marne",
+            "cs": "Marna"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Thames",
-            "cs": "Temže"
+            "en": "Bièvre",
+            "cs": "Bièvre"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Rhine",
-            "cs": "Rýn"
+            "en": "Oise",
+            "cs": "Oisa"
           }
         },
         {
@@ -184,6 +188,9 @@
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Seine",
+        "https://en.wikipedia.org/wiki/Marne_(river)",
+        "https://en.wikipedia.org/wiki/Bi%C3%A8vre_(river)",
+        "https://en.wikipedia.org/wiki/Oise_(river)",
         "https://en.wikipedia.org/wiki/Pont_de_Bercy"
       ],
       "photoReferenceUrls": [
@@ -541,8 +548,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the quay facing the Île de la Cité, you can see Pont Neuf crossing both arms of the Seine at the island’s western tip.",
-        "cs": "Z nábřeží naproti ostrovu Île de la Cité vidíš Pont Neuf, který u jeho západní špičky překračuje obě ramena Seiny."
+        "en": "From the quay facing the Île de la Cité, you can see Pont Neuf crossing both arms of the river at the island’s western tip.",
+        "cs": "Z nábřeží naproti ostrovu Île de la Cité vidíš Pont Neuf, který u jeho západní špičky překračuje obě ramena řeky."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Pont_Neuf"
@@ -557,8 +564,8 @@
     {
       "id": "PAR10",
       "place": {
-        "en": "From the south bank of the Seine",
-        "cs": "Z jižního břehu Seiny"
+        "en": "From the south bank of the river",
+        "cs": "Z jižního břehu řeky"
       },
       "difficulty": "expert",
       "sceneAsset": "scenes/PAR10.webp",
@@ -602,8 +609,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the south bank of the Seine, you can see the flying buttresses around the east end of Notre-Dame on the Île de la Cité.",
-        "cs": "Z jižního břehu Seiny vidíš opěrné oblouky kolem východního závěru Notre-Dame, která stojí na ostrově Île de la Cité."
+        "en": "From the south bank of the river, you can see the flying buttresses around the east end of Notre-Dame on the Île de la Cité.",
+        "cs": "Z jižního břehu řeky vidíš opěrné oblouky kolem východního závěru Notre-Dame, která stojí na ostrově Île de la Cité."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"

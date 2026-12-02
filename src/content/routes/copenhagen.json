@@ -44,8 +44,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Amalienborg",
-            "cs": "Amalienborg"
+            "en": "Copenhagen Opera House",
+            "cs": "Kodaňská opera"
           }
         },
         {
@@ -62,7 +62,8 @@
         "cs": "Na Radničním náměstí je dobře vidět červené cihlové průčelí s vysokou hodinovou věží."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Copenhagen_City_Hall"
+        "https://en.wikipedia.org/wiki/Copenhagen_City_Hall",
+        "https://en.wikipedia.org/wiki/Copenhagen_Opera_House"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Copenhagen_City_Hall.jpg"
@@ -73,8 +74,8 @@
     {
       "id": "CPH02",
       "place": {
-        "en": "On Vesterbrogade near City Hall Square",
-        "cs": "Na Vesterbrogade u radničního náměstí"
+        "en": "On Vesterbrogade",
+        "cs": "Na Vesterbrogade"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/CPH02.webp",

@@ -1,10 +1,10 @@
 # Převod finálních scén
 
-Záznam převodu finálních scén v `public/scenes/` z 29. 11. 2026. Postup, práh a limit určuje BRIEF §9, odstavec „Převod finálních scén“: nástroj sharp 0.34.5 (libvips 8.17.3, libwebp 1.6.0), reference `resize(1280, 1280, { kernel: 'lanczos3' })`, kódování `webp({ quality: q, effort: 6, smartSubsample: true })`, metrika SSIMULACRA 2 (Python port `ssimulacra2` 0.3.0) a nejnižší celé q v rozsahu 50–100, při kterém má výsledný soubor S2 ≥ 80,0, nejvýš 1 000 000 B.
+Záznam převodu finálních scén v `public/scenes/` z 29. 11. 2026, Vídeň a Varšava z 2. 12. 2026. Postup, práh a limit určuje BRIEF §9, odstavec „Převod finálních scén“: nástroj sharp 0.34.5 (libvips 8.17.3, libwebp 1.6.0), reference `resize(1280, 1280, { kernel: 'lanczos3' })`, kódování `webp({ quality: q, effort: 6, smartSubsample: true })`, metrika SSIMULACRA 2 (Python port `ssimulacra2` 0.3.0) a nejnižší celé q v rozsahu 50–100, při kterém má výsledný soubor S2 ≥ 80,0, nejvýš 1 000 000 B.
 
-Zdroje jsou PNG 1254 × 1254 RGB bez alfa kanálu ze složky `~/Documents/Projekty/hry/postcard-trail-obrazky/`: 170 scén 17 měst z `hotove/`, všech deset scén Stockholmu ze `stockholm-nove/`. Fotografie ani zdrojová PNG nejsou v repozitáři.
+Zdroje jsou PNG 1254 × 1254 RGB bez alfa kanálu ze složky `~/Documents/Projekty/hry/postcard-trail-obrazky/`: 170 scén 17 měst a 20 scén Vídně a Varšavy (dodané 2. 12. 2026) z `hotove/`, všech deset scén Stockholmu ze `stockholm-nove/`. Fotografie ani zdrojová PNG nejsou v repozitáři.
 
-Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsledného souboru proti referenci 1280 px, `bajty` je velikost souboru `public/scenes/<ID>.webp`. Celkem 180 scén, q 78–89 (medián 83), S2 80,001–81,273, 236 470–576 558 B na scénu, dohromady 68 391 960 B. Vídeň a Varšava jsou zástupné (`public/scenes/placeholders.json`) a v tabulce nejsou.
+Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsledného souboru proti referenci 1280 px, `bajty` je velikost souboru `public/scenes/<ID>.webp`. Celkem 200 scén všech 20 měst, q 78–89 (medián 83), S2 80,001–81,273, 236 470–576 558 B na scénu, dohromady 75 870 334 B. Z toho Vídeň a Varšava (2. 12. 2026): 20 scén, q 81–86 (medián 83), S2 80,038–81,151, 247 944–505 158 B na scénu, dohromady 7 478 374 B; u každé má q − 1 S2 pod 80,0. Seznam zástupných scén `public/scenes/placeholders.json` je prázdný.
 
 | ID | q | S2 | bajty | zdroj |
 |---|---:|---:|---:|---|
@@ -188,3 +188,23 @@ Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsl
 | STO08 | 85 | 80,647 | 325360 | `stockholm-nove/STO08.png` |
 | STO09 | 85 | 80,024 | 274252 | `stockholm-nove/STO09.png` |
 | STO10 | 84 | 80,589 | 392300 | `stockholm-nove/STO10.png` |
+| VIE01 | 82 | 80,330 | 354194 | `hotove/VIE01.png` |
+| VIE02 | 85 | 81,151 | 252632 | `hotove/VIE02.png` |
+| VIE03 | 81 | 80,042 | 398334 | `hotove/VIE03.png` |
+| VIE04 | 81 | 80,425 | 365602 | `hotove/VIE04.png` |
+| VIE05 | 84 | 80,074 | 364408 | `hotove/VIE05.png` |
+| VIE06 | 81 | 80,039 | 419972 | `hotove/VIE06.png` |
+| VIE07 | 81 | 80,278 | 417660 | `hotove/VIE07.png` |
+| VIE08 | 83 | 80,363 | 436150 | `hotove/VIE08.png` |
+| VIE09 | 83 | 80,310 | 339280 | `hotove/VIE09.png` |
+| VIE10 | 84 | 80,581 | 259700 | `hotove/VIE10.png` |
+| WAW01 | 85 | 80,500 | 258232 | `hotove/WAW01.png` |
+| WAW02 | 81 | 80,282 | 505158 | `hotove/WAW02.png` |
+| WAW03 | 83 | 80,038 | 370520 | `hotove/WAW03.png` |
+| WAW04 | 84 | 80,567 | 372710 | `hotove/WAW04.png` |
+| WAW05 | 83 | 80,342 | 364794 | `hotove/WAW05.png` |
+| WAW06 | 84 | 80,728 | 313622 | `hotove/WAW06.png` |
+| WAW07 | 84 | 80,140 | 247944 | `hotove/WAW07.png` |
+| WAW08 | 82 | 80,538 | 502290 | `hotove/WAW08.png` |
+| WAW09 | 83 | 80,288 | 441222 | `hotove/WAW09.png` |
+| WAW10 | 86 | 80,798 | 493950 | `hotove/WAW10.png` |
