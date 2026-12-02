@@ -22,7 +22,7 @@ import { storageNotice } from '../ui/storageNotice.ts'
 import { titleScreen } from '../ui/title.ts'
 import { gameMode, type GameCompletion } from './gameController.ts'
 import { completeFinishedGame, gameMatchesStops, nextGameStart } from './games.ts'
-import { activeGameStorageKey, loadPlaceholderSceneIds, loadStops, startPlay, type PlaySession } from './play.ts'
+import { activeGameStorageKey, loadPlaceholderSceneIds, loadStops, reducedMotion, startPlay, type PlaySession } from './play.ts'
 import { changeSettings, type SettingsChange } from './settings.ts'
 import type { GameSession } from './start.ts'
 
@@ -60,6 +60,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       onOpenMap: openMap,
       onOpenCollection: openCollection,
       onOpenSettings: () => openSettings('title-settings'),
+      still: reducedMotion(session),
     })
   }
   let renderScreen = renderTitle
@@ -134,6 +135,12 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     // A route still loading for the screen the player has left is no longer awaited.
     root.removeAttribute('aria-busy')
     screenSlot.replaceChildren(render())
+    // Every screen after the first fades in out of the sandstone; the class is set anew so the fade starts again.
+    screenSlot.classList.remove('is-entering')
+    if (shownScreens > 1) {
+      void screenSlot.offsetWidth
+      screenSlot.classList.add('is-entering')
+    }
   }
 
   /** Draws everything again in the current language and keeps focus on the same control. */

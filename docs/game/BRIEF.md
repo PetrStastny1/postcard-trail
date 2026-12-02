@@ -159,11 +159,12 @@ Počítá se správná odpověď bez přeskočení ze všech her i z denní výz
 |---|---|---|---|
 | Volba | 120 ms, ease-out, zvýraznění rámečku | tlumené kliknutí | žádná |
 | Správně / chybně | 220 ms, ease-out, symbol a změna rámečku | dva tóny / jeden měkký tón | 25 ms jen správně, pokud podporováno a povoleno |
-| Další otázka | přelet tečky po mapě z města do města 400 ms, pak 250 ms opacity ease-in-out a značka na řadě teček o krok | žádný | žádná |
+| Další otázka | přelet tečky po malované mapě z města do města 400 ms, pak příchod scény 500 ms ease-out (vyjde ze světla: z průhlednosti, jasu a lehkého přiblížení) a značka na řadě teček o krok | žádný | žádná |
 | Získání pohlednice nebo razítka | 550 ms, ease-out, kus se vysune | krátký akord | 35 ms podle nastavení |
-| Úvod | smyčka 8 000 ms, odlesky a loď se vrátí přes okraj | bez zvukových podnětů, po prvním vstupu hudba úvodu (§11) | žádná |
+| Přechod mezi obrazovkami | nová obrazovka se 480 ms ease-in-out prolne z pískové plochy; nic pod ní se nehýbe ani nemění velikost | žádný | žádná |
+| Úvod | smyčka ze čtyř denních ilustrací přes celou obrazovku: každá 6 000 ms pod pomalou jízdou kamery (oddálení z 1,12 na 1,02), prolínání 1 200 ms; na další ilustraci až po jejím načtení | bez zvukových podnětů, po prvním vstupu hudba úvodu (§11) | žádná |
 
-Při `prefers-reduced-motion` a v herním nastavení Bez animací nahradí pohyb statický obraz nebo změna stavu do 100 ms.
+Při `prefers-reduced-motion` a v herním nastavení Bez animací nahradí pohyb statický obraz nebo změna stavu do 100 ms. Úvod je pak jediná nehybná ilustrace (přístav CPH06) a ostatní tři se ani nenačtou; když systém omezí pohyb až při otevřeném úvodu, zůstane stát ilustrace, která je právě vidět. Délky jsou tokeny v `src/styles/tokens.css`.
 
 ## 9. Vizuální styl
 
@@ -201,17 +202,26 @@ U všech otázek postavit výstup vedle fotopodkladu daného místa a zkontrolov
 
 ### Rozhraní
 
-Systémové písmo `system-ui`; nadpisy 24–40 px, otázka 18–24 px, volby a ovládání 16 px. Podklad `#FFF4E0`, text a obrys `#151F44`, akcent `#FFBF36` s tmavým textem, správně `#186045` s bílou, chyba `#9C2E32` s bílou. Bílý text na námořnickém pruhu, barvu doprovází symbol. Všechny textové kombinace WCAG AA, fokus s nejméně 3:1 proti sousední ploše. Dotykové cíle nejméně 44 px, mezery 8 px. Podpora od 320 × 568 na výšku a 568 × 320 na šířku. Vysoký text nebo delší překlad dovolí svislé posouvání, 2×2 volby se při kolizi přelomí do jednoho sloupce. V horizontální hře je scéna vlevo a panel s otázkou vpravo.
+Vzhled „Denní přístav“: varianta B z [návrhu stylů](../design/style-variants/) v denních barvách, jako slunečné dopoledne v přístavu ([docs/design/README.md](../design/README.md)). Jediným zdrojem barev, písma, mezer a pohybu je `src/styles/tokens.css`.
+
+- **Písmo.** Logo, titulky lišt, nadpisy oken a oddílů, skóre a čísla voleb mají patkové písmo Bodoni Moda (OFL 1.1, vložené s hrou v `public/fonts/`, latinka a latinka rozšířená A, 45 kB), logo a titulky lišt verzálkami s prostrkáním. Text, otázky, volby a tlačítka mají systémové `system-ui`. Tlačítka nejsou verzálkami, aby se dlouhé popisky nelámaly; verzálky mají jen krátké „Úvod“ v liště a štítky úrovně a série, které se nezalamují.
+- **Velikosti.** Na telefonu a nízkém rámu na šířku nadpisy 24–40 px, otázka 18–24 px, volby a ovládání 16 px, tlačítka 44 px (hlavní 56 px). Na počítači (šířka od 1024 px a výška od 720 px) otázka 26–32 px, volby a ovládání 19 px, popisky 16 px, titulek lišty 20 px, volby 64 px, tlačítka a žolíky 56 px, hlavní tlačítko 64 px.
+- **Barvy.** Podklad pískový kámen `#F7F2E8`, hlubší písek `#ECE2CF`, plocha voleb a karet `#FFFDF8`, lišty světlá obloha `#E4EFF6` se zlatou linkou, text hluboká přístavní modř `#12324D` (11,8:1 na podkladu), tlumený text `#445A6E` (6,4:1), obrys ovládání mořská modř `#1F5F8A` (6,2:1), hlavní tlačítko zlato `#E9B04F` s tmavým textem (6,8:1) a zlacenou hranou `#7A5719`, zlatý text `#7A5719`, dekorativní zlatá linka `#B98A3E`. Správně `#1D6B45` s bílou (6,5:1), chyba `#A83A32` s bílou (6,3:1); barvu vždy doprovází symbol. Razítka: pohlednice okrová `#9A5A2C`, stříbrné chladná modrošedá ocel `#6B7788`, zlaté sytě teplé zlato `#B07A1C` se zlacenou hranou; získaný kus se od nezískaného liší aspoň 3:1, na 8px tečkách mapy je zlato světlé `#E9B04F` se zlacenou hranou, aby se nepletlo s pohlednicí. Hotová karta má na mapě tvar zlatého kosočtverce `#E9B04F`.
+- **Ilustrace v rámu.** Každá ilustrace (hra, výsledek, zvětšení, detail otázky, karty sbírky, detail města a karty, souhrn) visí v galerijním rámu: zlatá linka, světlý paspart `#FFFAF0` s jemnou vnitřní zlatou linkou a měkký stín.
+- **Přístupnost.** Všechny textové kombinace WCAG AA, hrany ovládacích prvků a získaných kusů nejméně 3:1 proti podkladu, fokus s nejméně 3:1 proti sousední ploše (obrys v barvě textu s pískovým okrajem). Dotykové cíle nejméně 44 px, mezery 8 px. Podpora od 320 × 568 na výšku a 568 × 320 na šířku. Vysoký text nebo delší překlad dovolí svislé posouvání, 2×2 volby se při kolizi přelomí do jednoho sloupce. V horizontální hře je scéna vlevo a panel s otázkou vpravo.
 
 ```text
 Úvod na výšku              Úvod na šířku
-┌─────────────────────┐    ┌───────────────────┬────────────────────────┐
-│ Postcard Trail      │    │                   │ Postcard Trail         │
-│ animace Paříže      │    │  animace Paříže   │ [ Hrát · Lehká ]       │
-│ [ Hrát · Lehká ]    │    │                   │ Úrovně / Denní / Mapa  │
-│ Úrovně / Denní      │    │                   │ Sbírka / Nastavení     │
-│ Mapa / Sbírka       │    │                   │ ✉ 0/20 · 0/60 · ★ 0 · 0│
-│ Nastavení           │    └───────────────────┴────────────────────────┘
+┌─────────────────────┐    ┌──────────────────────────────────────────────┐
+│ ilustrace přes      │    │ ilustrace přes celou obrazovku ░ POSTCARD    │
+│ celou obrazovku     │    │ (4 denní scény,              ░   TRAIL       │
+│ (4 denní scény)     │    │  prolínání)                  ░ [Hrát·Lehká] │
+│░░░░░░░░░░░░░░░░░░░░░│    │                              ░ Úrovně/Denní │
+│   POSTCARD TRAIL    │    │                              ░ Mapa/Sbírka  │
+│ [ Hrát · Lehká ]    │    │                              ░ Nastavení    │
+│ Úrovně / Denní      │    │                              ░ ✉ 0/20 · 0/60│
+│ Mapa / Sbírka       │    └──────────────────────────────────────────────┘
+│ Nastavení           │    ░ = písková deska s přechodem do ilustrace
 │ ✉ 0/20 · 0/60 · ★ 0 │
 └─────────────────────┘
 
@@ -226,7 +236,7 @@ Hra na výšku             Hra na šířku
 
 ## 10. Obrazovky a stavy
 
-Úvod je samostatná celoplošná obrazovka. Logo má tučné námořnické bezpatkové písmo ve dvou řádcích, jantarový oblouk jako rám evokuje most. Animovaný záběr vychází ze zastávky PAR03 a ukáže loď na vodě, Eiffelovu věž v pozadí a odrazy u nábřeží. V UI ani v alternativním textu animace se název řeky před hrou nezobrazuje. Text a ovládání zůstávají na stabilním plném pozadí. Jediné plné tlačítko o výšce 56 px „Hrát · Lehká“ / „Play · Easy“ začne novou hru poslední hrané úrovně (na začátku Lehké). Při rozehrané hře je místo něj „Pokračovat · Těžká 4/10“ (u denní výzvy „Pokračovat · Denní výzva 3/5“) a otevře uloženou otázku. Vedlejší ovládání „Úrovně“, „Denní výzva“, „Mapa“, „Sbírka“ a „Nastavení“ je seřazené pod hlavní akcí. Postup ukazuje pohlednice x/20, sbírku x/60 (pohlednice a razítka), celkové hvězdy a sérii dnů. Po migraci z verze s trasami se nad obrazovkou jednou ukáže „Hra má nový formát. Pohlednice a hvězdy zůstávají.“, pokud migrace zahodila rozehranou trasu.
+Úvod je samostatná celoplošná obrazovka. Celou plochu zaplňují čtyři hotové denní ilustrace ze hry, které se pod pomalou jízdou kamery prolínají ve smyčce (§8): slunný přístav s plachetnicemi (CPH06) jako první, kamenná věž u moře (LIS08), zvedací most přes řeku (LON10) a antická aréna (ROM01). Ilustrace jsou v plné kvalitě herních scén jako bajtově shodné kopie v `public/title/`. V počátečním payloadu je jen první (celkem 514,5 kB gzip z limitu 700 kB podle §14), každou další úvod začne stahovat v polovině výdrže předchozí a přejde na ni, až když je načtená a dekódovaná. Soubory scén ze `scenes/` se při úvodu nenačítají. Žádná vlastní kresba. Logo „Postcard Trail“ má patkové písmo Bodoni Moda verzálkami s prostrkáním ve dvou řádcích nad krátkou zlatou linkou. V UI ani v alternativním textu se místa ilustrací nejmenují. Text a ovládání stojí na pískové desce (94 % krytí) s přechodem do ilustrace, takže kontrast nezávisí na obraze: na výšku dole, na šířku vpravo, na nízkém rámu na šířku stojí logo na vlastní malé desce vlevo dole a ovládání vpravo. Jediné plné tlačítko o výšce 56 px (na počítači 64 px) „Hrát · Lehká“ / „Play · Easy“ začne novou hru poslední hrané úrovně (na začátku Lehké). Při rozehrané hře je místo něj „Pokračovat · Těžká 4/10“ (u denní výzvy „Pokračovat · Denní výzva 3/5“) a otevře uloženou otázku. Vedlejší ovládání „Úrovně“, „Denní výzva“, „Mapa“, „Sbírka“ a „Nastavení“ je seřazené pod hlavní akcí. Postup ukazuje pohlednice x/20, sbírku x/60 (pohlednice a razítka), celkové hvězdy a sérii dnů. Po migraci z verze s trasami se nad obrazovkou jednou ukáže „Hra má nový formát. Pohlednice a hvězdy zůstávají.“, pokud migrace zahodila rozehranou trasu.
 
 V ostatních oknech je nahoře viditelný **×** vlevo, název a odkaz **Úvod / Home** vpravo. Křížek v modálním okně vrací do rodiče, u samostatného okna na úvod a na herní ploše uloží hru a vrátí na úvod. Escape z herní plochy otevírá pauzu. V reklamním přehrávači má ovládání spotu SDK.
 
@@ -237,7 +247,7 @@ V ostatních oknech je nahoře viditelný **×** vlevo, název a odkaz **Úvod /
 | Otázka a výsledek | Hlavička „Město · n/10“ (v denní výzvě n/5, u otázky na vlajku jen n/10), řada teček hry, scéna, úroveň, série, otázka, sázka, čtyři volby, čas a žolíky. Výsledek přidá verdikt, větu a Další, žolíky zmizí. Mezi otázkami přelet tečky po mapě Evropy 400 ms, při omezení pohybu okamžitá změna. Křížek ukládá a vrací na úvod. |
 | Pauza a nastavení | Pauza: pozice („Lehká hra · otázka 4 z 10“), Pokračovat, Nastavení, Úvod a Přeskočit za video, pokud je tento žolík dostupný. Nastavení: jazyk, zvuk, hudba, vibrace, omezení pohybu a režim bez časového limitu s termínem účinku. Křížek pauzy pokračuje, křížek nastavení vrátí do rodiče. |
 | Souhrn hry | Titulek „Hra dokončena“, úroveň, skóre z 10, hvězdy, nejlepší série, 10 měst se ✓/✗, nově získané pohlednice a razítka (jinak věta, že tentokrát nic nového), nejbližší cíle sbírky a nově odemčená úroveň. Primární „Další hra“ (stejná úroveň), vedlejší „Jiná úroveň“ a „Sbírka“. Po denní výzvě titulek „Denní výzva hotová“, skóre z 5 bez hvězd, série dnů místo úrovně, 5 měst se ✓/✗, věta, že denní výzva nepřidává hvězdy, ale počítá se do sbírky, primární „Hrát · úroveň“ (nebo „Pokračovat …“ jako na úvodu) a vedlejší jen „Sbírka“. Křížek vede na úvod. |
-| Mapa a detail města | Vlastní schéma Evropy s vydanými městy, u každého počet otázek někdy správně a stav pohlednice a razítek, legenda značek. Blízká města tvoří skupiny s počtem, kliknutí mapu přiblíží; každé město je dosažitelné cílem aspoň 44 × 44 px přímo nebo po přiblížení. Seznam pod mapou má všechna města s x/10. Novému hráči mapa řekne, že se města začnou plnit první hrou. Detail města: pohlednice, tři razítka s podmínkami a 10 dlaždic; odehraná dlaždice otevře scénu, otázku, správnou odpověď a větu. Z mapy se nehraje. |
+| Mapa a detail města | Vlastní schéma Evropy malované ve stylu (světlé moře s přechodem, pískové pevniny s přechodem, zlaté pobřeží s pásem mělké vody) s vydanými městy, u každého počet otázek někdy správně a stav pohlednice a razítek, hotová karta jako zlatý kosočtverec místo kruhu, legenda značek včetně hotové karty. Blízká města tvoří skupiny s počtem, kliknutí mapu přiblíží; každé město je dosažitelné cílem aspoň 44 × 44 px přímo nebo po přiblížení. Seznam pod mapou má všechna města s x/10. Novému hráči mapa řekne, že se města začnou plnit první hrou. Detail města: pohlednice, tři razítka s podmínkami a 10 dlaždic; odehraná dlaždice otevře scénu, otázku, správnou odpověď a větu. Z mapy se nehraje. |
 | Potvrzení změny hry | Název „Nová hra“, otázka „Zahodit rozehranou lehkou hru?“ podle druhu hry, pozice uložené hry a věta, že odpovědi se počítají a nezodpovězené otázky se vrátí do kola. Volby „Ponechat rozehranou hru“ (primární) a „Zahodit a začít lehkou hru“ podle nové hry. Křížek i první volba vracejí do okna výběru, Úvod zachová rozehranou hru. |
 | Sbírka a detail karty | Počet pohlednic a kusů, pravidla razítek, jedna pozice za každé vydané město se stavem slovy (čitelným na všech velikostech). Detail karty: ilustrace, město, věta jen po odehrání zastávky karty, pohlednice a razítka s podmínkami. Detail × vrací do sbírky. |
 | Denní výzva | Datum („Dnes, 1. prosince“), „5 otázek · 5 měst“, pořadí úrovní Lehká, Lehká, Těžká, Těžká, Expert, stav, dnešní skóre a série dnů. Start nebo „Pokračovat 3/5“. Po dokončení dne skóre x/5, dnešní města s ✓/✗ z uložených výsledků otázek dne (u staršího záznamu jen jistý verdikt, §7) a jedno plné tlačítko (Pokračovat, nebo Hrát · úroveň). Před první verzí katalogu datum první výzvy. |

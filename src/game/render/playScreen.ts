@@ -185,13 +185,16 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
   /**
    * The landscape panel scrolls the question away above the result, and its top edge may cut a line of it in half. The
-   * panel covers what is left of that line, so the question leaves line by line and the lines below stay whole.
+   * panel covers what is left of that line, so the question leaves line by line and the lines below stay whole. Only a
+   * panel scrolled away from its top cuts a line: a line box may reach a few pixels above its text (the tall accents of
+   * some fonts), which is not a cut.
    */
   function coverCutQuestionLine(): void {
     const edge = panel.getBoundingClientRect().top + panel.clientTop
     const lines = document.createRange()
     lines.selectNodeContents(question)
-    const cut = [...lines.getClientRects()].find((line) => line.top < edge - 0.5 && line.bottom > edge + 0.5)
+    const overhang = 3
+    const cut = panel.scrollTop > 0 ? [...lines.getClientRects()].find((line) => line.top < edge - overhang && line.bottom > edge + 0.5) : undefined
     panel.style.setProperty('--cut-line', `${cut ? cut.bottom - edge : 0}px`)
   }
 
@@ -413,6 +416,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       svg.append(node)
       return node
     }
+    // The land's paint, coloured by the stop classes from the tokens (see .flight .map-land).
+    svg.innerHTML = '<defs><linearGradient id="flight-land-paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="map-land-top" /><stop offset="1" class="map-land-bottom" /></linearGradient></defs>'
     for (const path of landPaths) shape('path', { class: 'map-land', d: path })
     // A flag question's city has no place yet: the flight ends at a question mark in the middle of the cut.
     const target = to?.point ?? { x: flightCut.x + flightCut.width / 2, y: flightCut.y + flightCut.height / 2 }

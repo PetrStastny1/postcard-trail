@@ -311,6 +311,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       labelledBy: pauseTitleId,
       content: pauseContent(),
       returnFocusId: 'play-pause',
+      className: 'pause-window',
       onClosed: () => {
         if (pauseDialog === dialog) continueFromPause()
       },

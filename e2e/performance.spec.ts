@@ -115,6 +115,8 @@ test('the start payload of the title stays within 700 kB gzip, the build within 
   expect(routeRequests(paths)).toEqual([])
   expect(sceneRequests(paths)).toEqual([])
   expect(paths.filter((file) => file.includes('placeholders.json'))).toEqual([])
+  // Of the title's illustrations only the first is part of the start; the others come while it holds.
+  expect(paths.filter((file) => file.startsWith('title/'))).toEqual(['title/CPH06.webp'])
 
   const buildBytes = directoryBytes(outDir)
   const buildFiles = directoryFiles(outDir).length
@@ -141,6 +143,23 @@ test('the start payload of the title stays within 700 kB gzip, the build within 
   const routeOnly = routeTexts.filter((text) => text.length > 2 && !catalogTexts.some((catalogText) => catalogText.includes(text)))
   report(`route texts checked against the entry chunk: ${routeOnly.length} of ${routeTexts.length}`)
   expect(routeOnly.filter((text) => entryCode.includes(text) || entryCode.includes(JSON.stringify(text).slice(1, -1)))).toEqual([])
+})
+
+test('the title fetches each later illustration while the one before it holds, and moves on once it is decoded', async ({ page }) => {
+  await page.clock.install()
+  const paths = recordRequests(page)
+  await page.goto(`${origin}${base}`)
+  await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+  const titleShots = () => paths.filter((file) => file.startsWith('title/'))
+  await page.clock.runFor(2_900)
+  expect(titleShots()).toEqual(['title/CPH06.webp'])
+  // Halfway through the first hold the second illustration is fetched, and shown at the end of the hold.
+  await page.clock.runFor(200)
+  await expect.poll(titleShots).toEqual(['title/CPH06.webp', 'title/LIS08.webp'])
+  await expect(page.locator('.title-shot')).toHaveCount(2)
+  await page.clock.runFor(3_000)
+  await expect(page.locator('.title-shot.is-shown')).toHaveAttribute('src', /LIS08\.webp$/)
+  expect(sceneRequests(paths)).toEqual([])
 })
 
 /** The saved game, read in the page as the game stored it. */

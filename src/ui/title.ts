@@ -14,14 +14,18 @@ export interface TitleOptions {
   onOpenMap(): void
   onOpenCollection(): void
   onOpenSettings(): void
+  /** Less motion asked for: the title shows one still illustration. */
+  still: boolean
 }
 
 // Same markup as the static logo in index.html, so the loading screen and the title show the same logo; keep them in sync.
-const logoMarkup = `<svg class="logo-arc" viewBox="0 0 240 60" aria-hidden="true"><path d="M12 56 Q120 -22 228 56" /></svg>
-<span class="logo-line">Postcard</span> <span class="logo-line">Trail</span>`
+const logoMarkup = `<span class="logo-line">Postcard</span> <span class="logo-line">Trail</span>`
 
-/** The title screen: the one filled Play or Continue, the ways to the other screens and the progress in a grid. */
-export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings }: TitleOptions): HTMLElement {
+/**
+ * The title screen: the illustrations across the whole screen, and on a sandstone plate the logo, the one filled Play
+ * or Continue, the ways to the other screens and the progress.
+ */
+export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings, still }: TitleOptions): HTMLElement {
   const logo = element('h1', { class: 'logo' })
   logo.innerHTML = logoMarkup
 
@@ -56,5 +60,5 @@ export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDail
   const panel = element('div', { class: 'title-panel' }, play, element('div', { class: 'title-menu' }, ...tiles), progress)
   markMoreContent(panel)
 
-  return element('main', { class: 'title' }, logo, titleScene(), panel)
+  return element('main', { class: 'title' }, titleScene({ still }), element('div', { class: 'title-plate' }, logo, panel))
 }

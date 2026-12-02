@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { contrast, expectReadableScreen, type ContrastReport } from './contrast.ts'
+import { contrast, expectEdgesStandOut, expectReadableScreen, type ContrastReport } from './contrast.ts'
 import { continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
@@ -13,6 +13,45 @@ async function measure(page: Page, where: string, options?: { rings?: boolean })
     type: 'contrast',
     description: `${where}: ${report.texts} texts (lowest ${report.lowestText.toFixed(2)}:1, ${report.inactive} of them on inactive controls), ${report.rings} focus rings (lowest ${report.lowestRing.toFixed(2)}:1)`,
   })
+}
+
+/** Enabled controls and earned collection pieces: their edges on the light ground (WCAG 1.4.11). */
+const edgeSelector = [
+  '.primary:not(:disabled)',
+  '.secondary:not(:disabled)',
+  '.lifeline:not(:disabled)',
+  '.choice:not(:disabled, .is-removed)',
+  '.zoom-button',
+  '.city-row',
+  '.tile:not([data-tile="unplayed"])',
+  '.setting-choice',
+  '.switch-track',
+  '.stamp[data-earned="true"]',
+].join(', ')
+
+async function measureEdges(page: Page, where: string) {
+  const lowest = await expectEdgesStandOut(page, where, edgeSelector)
+  test.info().annotations.push({ type: 'contrast', description: `${where}: control and piece edges (lowest ${lowest.toFixed(2)}:1)` })
+}
+
+/**
+ * The title over each of its four illustrations in turn, as the loop brings them (the page's clock is installed), so
+ * the plate and the logo are measured over every picture the player can see behind them. A shot is measured once it
+ * has decoded and its fade has ended.
+ */
+async function measureTitleOverEachShot(page: Page, where: string) {
+  const shown = page.locator('.title-shot.is-shown')
+  for (let index = 0; index < 4; index++) {
+    if (index > 0) {
+      await page.clock.runFor(3_000)
+      await expect(page.locator('.title-shot')).toHaveCount(index + 1)
+      await page.clock.runFor(3_000)
+      await expect(shown).toHaveAttribute('src', new RegExp(['CPH06', 'LIS08', 'LON10', 'ROM01'][index]))
+    }
+    await shown.evaluate((image) => (image as HTMLImageElement).decode())
+    await page.locator('.title-shot').evaluateAll((shots) => Promise.all(shots.flatMap((shot) => shot.getAnimations()).filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)))
+    await measure(page, `${where} over illustration ${index + 1}`, { rings: index === 0 })
+  }
 }
 
 test('the measure itself: navy on cream passes, the separator colour on cream would not', () => {
@@ -82,9 +121,39 @@ for (const locale of ['en', 'cs'] as const) {
       await page.goto('/?ad=cancelled')
       await pauseClock(page)
       await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
-      await measure(page, 'title')
+      await measureTitleOverEachShot(page, 'title')
+      await measureEdges(page, 'title')
       await page.locator('[data-focus-id="title-settings"]').click()
       await measure(page, 'settings')
+      await measureEdges(page, 'settings')
+    })
+
+    // The short landscape title puts the logo on its own plate over the picture, so it is measured there as well.
+    for (const size of [
+      { width: 568, height: 320 },
+      { width: 375, height: 812 },
+    ]) {
+      test(`the title over its illustrations at ${size.width} × ${size.height}`, async ({ page }) => {
+        await seedStorage(page, { settings })
+        await page.setViewportSize(size)
+        await page.clock.install()
+        await page.goto('/')
+        await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+        await measureTitleOverEachShot(page, `title ${size.width} × ${size.height}`)
+      })
+    }
+
+    test('the edges of choices, lifelines, the zoom and the stake in the game, and the enlarged scene', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, levelGame())
+      await page.goto('/?ad=cancelled')
+      await continueGame(page)
+      await expectState(page, 'question')
+      await page.locator('.scene-art').evaluate((image) => (image as HTMLImageElement).decode())
+      await measureEdges(page, 'question')
+      await page.locator('.scene-frame .zoom-button').click()
+      await expect(page.locator('dialog[open] .zoom-art')).toBeVisible()
+      await measure(page, 'enlarged scene')
     })
 
     test('the game with every result and 50:50', async ({ page }) => {
@@ -163,6 +232,7 @@ for (const locale of ['en', 'cs'] as const) {
       await page.locator('[data-focus-id="title-map"]').click()
       await expect(page.locator('.map-point').first()).toBeVisible()
       await measure(page, 'map')
+      await measureEdges(page, 'map')
       await page.locator('.map-cluster').first().click()
       await expect(page.locator('.map-label').first()).toBeVisible()
       await measure(page, 'zoomed map with names')
@@ -184,6 +254,7 @@ for (const locale of ['en', 'cs'] as const) {
       await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-collection"]').click()
       await measure(page, 'collection')
+      await measureEdges(page, 'collection')
       await page.locator('.postcard-card').first().click()
       await measure(page, 'postcard')
       await page.keyboard.press('Escape')
@@ -202,6 +273,7 @@ for (const locale of ['en', 'cs'] as const) {
       // pieces must have finished sliding in; on a busy machine they may still be moving when the summary shows.
       await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'game summary')
+      await measureEdges(page, 'game summary')
     })
 
     test('the daily challenge in progress, its summary and done', async ({ page }) => {
