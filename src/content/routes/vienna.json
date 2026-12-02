@@ -199,8 +199,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/VIE04.webp",
       "sceneAlt": {
-        "en": "A symmetrical gateway flanked by large sculptural groups",
-        "cs": "Symetrická brána s páry mohutných sochařských sestav u vstupu"
+        "en": "A curved pale façade with a green dome above an arched gateway flanked by large sculptural groups",
+        "cs": "Prohnuté světlé průčelí se zelenou kupolí nad obloukovou branou, kterou lemují mohutná sochařská sousoší"
       },
       "question": {
         "en": "What is the Vienna palace with the curving St Michael’s Wing and sculpted gateway called?",
@@ -238,8 +238,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Michaelerplatz, you can see a symmetrical gateway flanked by large sculptural groups.",
-        "cs": "Na Michaelerplatzu je dobře vidět symetrická brána s páry mohutných sochařských sestav u vstupu."
+        "en": "On Michaelerplatz, you can see the curved façade with its green dome and the large sculptural groups flanking the gateway.",
+        "cs": "Na Michaelerplatzu je dobře vidět prohnuté průčelí se zelenou kupolí a mohutná sousoší po stranách brány."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Hofburg"
@@ -259,12 +259,12 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/VIE05.webp",
       "sceneAlt": {
-        "en": "A curved palace façade beyond a lawn and equestrian statue",
-        "cs": "Prohnutá palácová fasáda za loukou a jezdeckou sochou"
+        "en": "An equestrian statue on a rearing horse in front of a lawn and a curved palace wing",
+        "cs": "Jezdecká socha na vzpínajícím se koni před trávníkem a prohnutým palácovým křídlem"
       },
       "question": {
-        "en": "Which Vienna square has a broad lawn and equestrian statues in front of a curved palace wing?",
-        "cs": "Které vídeňské náměstí má před zakřiveným palácovým křídlem velký trávník s jezdeckými sochami?"
+        "en": "Which Vienna square has a broad lawn with an equestrian statue in front of a curved palace wing?",
+        "cs": "Které vídeňské náměstí má před zakřiveným palácovým křídlem velký trávník s jezdeckou sochou?"
       },
       "choices": [
         {
@@ -298,8 +298,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Heldenplatz, you can see a curved palace façade beyond a lawn and equestrian statue.",
-        "cs": "Na Heldenplatzu je dobře vidět prohnutá palácová fasáda za loukou a jezdeckou sochou."
+        "en": "On Heldenplatz, two equestrian statues stand on the lawn in front of the curved palace wing; one of them is in view.",
+        "cs": "Na Heldenplatzu stojí na trávníku před prohnutým palácovým křídlem dvě jezdecké sochy, v záběru je jedna z nich."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Hofburg"
@@ -319,8 +319,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/VIE06.webp",
       "sceneAlt": {
-        "en": "A Greek-style portico with a tall helmeted figure holding a spear in front",
-        "cs": "Řecký portikus a vysoká socha s přilbou a kopím před ním"
+        "en": "A fountain with a tall helmeted statue holding a spear in front of a Greek-style columned portico reached by curving ramps",
+        "cs": "Kašna s vysokou sochou s přilbou a kopím před řeckým sloupovým portikem, ke kterému stoupají zahnuté rampy"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -344,8 +344,8 @@
         {
           "id": "c",
           "label": {
-            "en": "Austrian Parliament",
-            "cs": "Rakouský parlament"
+            "en": "Parliament Building",
+            "cs": "Budova parlamentu"
           }
         },
         {

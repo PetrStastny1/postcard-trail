@@ -253,14 +253,14 @@
     {
       "id": "WAW05",
       "place": {
-        "en": "Below the steps up to the bell tower lookout",
-        "cs": "Pod schody k vyhlídce na zvonici"
+        "en": "At the edge of Castle Square",
+        "cs": "Na kraji Hradního náměstí"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/WAW05.webp",
       "sceneAlt": {
-        "en": "A freestanding square bell tower next to an old street opening onto a broad square",
-        "cs": "Samostatná hranatá zvonice na hraně staré ulice, která se otevírá do širšího prostranství"
+        "en": "A freestanding square bell tower with a green cupola on the left at the start of a long paved street lined with colourful houses on the right",
+        "cs": "Samostatná hranatá zvonice se zelenou kupolí vlevo na začátku dlouhé dlážděné ulice, kterou vpravo lemují barevné domy"
       },
       "question": {
         "en": "Which Warsaw street reaches Castle Square beside the freestanding St Anne’s bell tower?",
@@ -319,8 +319,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/WAW06.webp",
       "sceneAlt": {
-        "en": "A long red façade with a clock tower above the entrance",
-        "cs": "Dlouhé červené průčelí s hodinovou věží nad vstupem"
+        "en": "A long red façade seen at an angle, with a green-spired clock tower above the entrance gate",
+        "cs": "Dlouhé červené průčelí v šikmém pohledu, nad vstupní branou hodinová věž se zelenou špicí"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -379,12 +379,12 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/WAW07.webp",
       "sceneAlt": {
-        "en": "A smooth tall column beneath a bronze figure with a cross and sword",
-        "cs": "Vysoký hladký sloup pod bronzovou postavou s křížem a mečem"
+        "en": "A bronze figure with a cross and a sword high on a slender smooth shaft above steps, with colourful houses behind",
+        "cs": "Bronzová postava s křížem a mečem vysoko na štíhlém hladkém dříku nad stupni, za ní barevné domy"
       },
       "question": {
-        "en": "Which Warsaw monument is a bronze figure with a sword and a cross on a tall column?",
-        "cs": "Který samostatný varšavský pomník tvoří bronzová postava s mečem a křížem na vysokém sloupu?"
+        "en": "Which freestanding Warsaw monument raises a bronze figure with a sword and a cross high above the square?",
+        "cs": "Který samostatný varšavský pomník nese vysoko nad náměstím bronzovou postavu s mečem a křížem?"
       },
       "choices": [
         {
@@ -560,8 +560,8 @@
       "difficulty": "expert",
       "sceneAsset": "scenes/WAW10.webp",
       "sceneAlt": {
-        "en": "A curved brick belt with battlements and round turrets above a stone passage",
-        "cs": "Oblý cihlový pás s cimbuřím a kulatými věžicemi nad kamenným průchodem"
+        "en": "A curved brick belt with battlements and round turrets above a pointed archway reached by a bridge",
+        "cs": "Oblý cihlový pás s cimbuřím a kulatými věžicemi nad lomeným průchodem, ke kterému vede most"
       },
       "question": {
         "en": "Which Warsaw fortification has a curved brick wall with round turrets above an Old Town gate?",
@@ -592,25 +592,26 @@
         {
           "id": "d",
           "label": {
-            "en": "Modlin Fortress",
-            "cs": "Pevnost Modlin"
+            "en": "Fort Bema",
+            "cs": "Fort Bema"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At the end of Nowomiejska Street, you can see a curved brick belt with battlements and round turrets above a stone passage.",
-        "cs": "Na konci Nowomiejské je dobře vidět oblý cihlový pás s cimbuřím a kulatými věžicemi nad kamenným průchodem."
+        "en": "At the end of Nowomiejska Street, you can see a curved brick belt with battlements and round turrets above a pointed archway.",
+        "cs": "Na konci Nowomiejské je dobře vidět oblý cihlový pás s cimbuřím a kulatými věžicemi nad lomeným průchodem."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Warsaw_Barbican"
+        "https://en.wikipedia.org/wiki/Warsaw_Barbican",
+        "https://pl.wikipedia.org/wiki/Fort_Bema"
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Barbakan_w_Warszawie_-_03.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable",
-      "distinguishingFeature": "Nad bránou se stáčí cihlová obranná zeď s kulatými věžicemi a cimbuřím. Citadela a Modlin mají rozlehlé zemní či cihelné valy, královský hrad dlouhý palácový front."
+      "distinguishingFeature": "Nad bránou se stáčí cihlová obranná zeď s kulatými věžicemi a cimbuřím. Citadela a Fort Bema mají rozlehlé zemní či cihelné valy s příkopy, královský hrad dlouhý palácový front."
     }
   ]
 }

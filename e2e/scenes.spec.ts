@@ -4,14 +4,12 @@ import type { Difficulty } from '../src/content/types.ts'
 import { levels } from '../src/game/logic/levelRounds.ts'
 import { allStops, catalog, continueGame, correctChoice, expectState, levelGame, readRoute, seedGame, storageKey } from './game.ts'
 
-// Brief §9: every stop of the 18 cities with delivered illustrations shows its final scene, decoded at full size and
-// without the description a placeholder carries. Vienna and Warsaw keep their placeholders for now. Stockholm, whose
-// scenes Petr delivered last, is checked on its own together with its postcard scene STO10. Budapest's postcard, B05
-// since 30 November 2026, is checked on its own in the summary, the collection and on the map.
+// Brief §9: every stop of all 20 cities shows its final scene, decoded at full size and without the description a
+// placeholder carries; Vienna and Warsaw were the last to get theirs on 2 December 2026. The description under a
+// placeholder is checked in play.spec.ts and atlas.spec.ts with a substituted list. Stockholm's postcard STO10 and
+// Budapest's postcard, B05 since 30 November 2026, are checked on their own in the summary, the collection and on the map.
 
 const placeholderStopIds: string[] = JSON.parse(readFileSync(new URL('../public/scenes/placeholders.json', import.meta.url), 'utf8')).stopIds
-const placeholderCityIds = ['vienna', 'warsaw']
-const finalCities = catalog.cities.filter((city) => !placeholderCityIds.includes(city.id))
 
 /** The natural size of an image once it has decoded, and the file it came from. */
 const decodedImage = (image: Locator) =>
@@ -23,15 +21,13 @@ const decodedImage = (image: Locator) =>
 const shownScene = (page: Page) => decodedImage(page.locator('.scene-art'))
 const questionsOf = (level: Difficulty) => catalog.cities.flatMap((city) => city.questionIds[level])
 
-test('18 cities are final and only Vienna and Warsaw stay listed as placeholders', () => {
-  expect(finalCities).toHaveLength(18)
-  const placeholderStops = catalog.cities
-    .filter((city) => placeholderCityIds.includes(city.id))
-    .flatMap((city) => readRoute(city.id).stops.map((stop) => stop.id))
-  expect(placeholderStopIds).toEqual(placeholderStops)
+test('all 20 cities are final and no scene is listed as a placeholder', () => {
+  expect(catalog.cities).toHaveLength(20)
+  expect(catalog.cities.flatMap((city) => readRoute(city.id).stops)).toHaveLength(200)
+  expect(placeholderStopIds).toEqual([])
 })
 
-test('every question shows its 1280 px scene, a description only under the Vienna and Warsaw placeholders', async ({ page }) => {
+test('every question shows its 1280 px scene without a description under it', async ({ page }) => {
   test.setTimeout(5 * 60_000)
   await page.goto('/')
   let gameNumber = 0
@@ -48,8 +44,7 @@ test('every question shows its 1280 px scene, a description only under the Vienn
         if (index > 0) await page.locator('.next').click()
         await expectState(page, 'question')
         expect(await shownScene(page)).toEqual({ file: `${stop.id}.webp`, width: 1280, height: 1280 })
-        if (placeholderStopIds.includes(stop.id)) await expect(page.locator('.scene-caption')).toHaveText(stop.sceneAlt.en)
-        else await expect(page.locator('.scene-caption')).toHaveCount(0)
+        await expect(page.locator('.scene-caption')).toHaveCount(0)
         await correctChoice(page, stop).click()
         await expectState(page, 'result')
       }
