@@ -10,11 +10,12 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 - WP7 (2. 12. 2026, Petrův pokyn): finální scény Vídně a Varšavy převedené podle BRIEF §9, `placeholders.json` prázdný, texty podle obrázků a redakční kontrola (LOG 2. 12.), mergnuté do PR #10.
 - WP8 (2. 12. 2026, Petrovo povolení): denní skóre ukládá výsledky otázek dne, „dnes už odehráno“ ukazuje přesné ✓/✗; starší záznamy přes pojistky z WP5. Mergnuté do PR #10.
 - Nový vizuální styl (2. 12. 2026): tři varianty v `docs/design/style-variants/`, Petr zvolil B v denní verzi; WP9 „denní přístav“ (celoplošný denní úvod z ilustrací, galerijní rámy, Bodoni Moda, denní paleta, větší ovládání na počítači, kontrast AA) mergnuté do PR #10 po 2 kolech kontroly.
+- WP10 (2. 12. 2026, Petrův pokyn): písmo nadpisů Source Serif 4 SemiBold (vložené jako Postcard Serif) místo Bodoni Moda, ověřeno na 390 px.
 - Lokálně na release větvi: lint, typecheck, test 540, build, build:poki, build:crazygames, e2e 591 (před opravami) a 607 ve větvi oprav.
 
 ## Běží
 
-- CI PR #10 po WP9. PR #10 je otevřený. Nasazení na GitHub Pages z `release/mixed-runs` provedl Petr 2. 12. 2026 (spuštění z této session zablokoval systém oprávnění). Petr přijal všechny body k potvrzení (LOG 2. 12.).
+- CI PR #10 po WP10, pak nasazení na GitHub Pages z `release/mixed-runs` (Petr povolil pro tento PR). Nasazení na GitHub Pages z `release/mixed-runs` provedl Petr 2. 12. 2026 (spuštění z této session zablokoval systém oprávnění). Petr přijal všechny body k potvrzení (LOG 2. 12.).
 
 ## Čeká
 
