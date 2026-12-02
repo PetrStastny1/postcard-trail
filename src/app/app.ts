@@ -1,7 +1,7 @@
 import type { Catalog, CatalogCity, Difficulty, Stop } from '../content/types.ts'
 import { collection, earnedPieces, titleTotals } from '../game/logic/collection.ts'
 import { dailyStreak, hasDailyResult, utcDateOf } from '../game/logic/daily.ts'
-import { dailyChallenge, startDailyGame, type DailyChallenge } from '../game/logic/dailyChallenge.ts'
+import { dailyChallenge, startDailyGame, type DailyChallenge, type DailyScore } from '../game/logic/dailyChallenge.ts'
 import { levelTimeLimitMs, startLevelGame, type GameState } from '../game/logic/game.ts'
 import { dealLevelGame, levelRoundProgress, levels } from '../game/logic/levelRounds.ts'
 import { isLevelUnlocked, levelStats, starsFor } from '../game/logic/playerProgress.ts'
@@ -517,8 +517,9 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     // A daily game belongs to the day it started, so it is continued whatever today's date.
     else if (active?.kind === 'daily') state = { status: 'inProgress', question: active.stopIndex + 1 }
     else if (hasDailyResult(scores, utcDate)) {
-      const { correct, questionCount } = scores[utcDate]
-      state = { status: 'done', correct, questionCount, cities: questionCount === challenge.slots.length ? dailyCities(challenge, correct) : null }
+      const score = scores[utcDate]
+      const cities = score.questionCount === challenge.slots.length ? (playedDailyCities(score) ?? dailyCities(challenge, score.correct)) : null
+      state = { status: 'done', correct: score.correct, questionCount: score.questionCount, cities }
     } else state = { status: 'available' }
     return dailyScreen({
       utcDate,
@@ -535,8 +536,23 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   }
 
   /**
-   * Today's cities right and wrong, as far as the save can tell: it keeps only the day's score, so the verdicts come
-   * from the questions ever answered right, and only a certain one is shown.
+   * The cities of the day's game right and wrong as saved with its score. `null` for a score saved without its slot
+   * results, or naming a city this catalog does not have, which `dailyCities` then infers from the progress.
+   */
+  function playedDailyCities(score: DailyScore): DailyCity[] | null {
+    if (score.questions === undefined) return null
+    const cities: DailyCity[] = []
+    for (const { cityId, outcome } of score.questions) {
+      const city = catalog.cities.find((candidate) => candidate.id === cityId)
+      if (city === undefined) return null
+      cities.push({ name: city.name[session.settings.locale], correct: outcome === 'correct' })
+    }
+    return cities
+  }
+
+  /**
+   * Today's cities right and wrong for a score saved without its slot results, as far as the progress can tell: the
+   * verdicts come from the questions ever answered right, and only a certain one is shown.
    * - As many ever right as today's score: exactly those were right today, the rest wrong.
    * - More ever right: a question right in an earlier game may have been wrong today, so those have no verdict; one
    *   never answered right was wrong today.

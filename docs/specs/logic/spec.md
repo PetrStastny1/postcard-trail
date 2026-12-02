@@ -115,9 +115,10 @@ Pravidla jsou v [NAVRH-MIX.md](../../game/NAVRH-MIX.md) (oddíly „Co platí ve
 
 - **DC1 Rozvrh.** Verze katalogu podle D1. D = dny od `effectiveUtcDate` verze, n = počet měst verze, kolo R = floor(D / 2n), den v kole k = D mod 2n. Pořadí měst C je Fisherova–Yatesova permutace `orderedCityIds` (`shuffled`) s generátorem mulberry32 se seedem FNV-1a 32bit textu `effectiveUtcDate:R`. Slot j (0–4) má úroveň Lehká, Lehká, Těžká, Těžká, Expert a město C[(k + floor(j · n / 5)) mod n]; t = floor(k / n), sloty 0–3 hrají q-tou otázku `questionIds[úroveň]` s q = 2 · (j mod 2) + t, slot 4 s q = t. Před první verzí `null`.
 - **DC2 Hra.** 5 otázek s časy 25, 25, 20, 20, 18 s, pořadí voleb permutace FNV-1a(`utcDate:cityId:stopId`) mod 24 (D2, CO2, B09 podle CO3). Hra nese datum a `effectiveUtcDate` a své otázky, takže půlnoc ani nová verze katalogu ji nezmění. Přeskočení od 3. otázky (G3).
-- **DC3 Výsledek** je `{ correct, questionCount: 5 }` k datu startu; datum s výsledkem si první výsledek ponechá (i při sloučení dvou karet). Zápis nedokončené hry nebo hry úrovně je chyba. Staré výsledky jsou `questionCount: 3`.
+- **DC3 Výsledek** je `{ correct, questionCount: 5, questions }` k datu startu, kde `questions` jsou výsledky pěti otázek dne v pořadí slotů (`{ cityId, questionId, outcome }`, `outcome` jako ve výsledku reduceru; správně je jen `correct`). Datum s výsledkem si první uložený výsledek ponechá celý, s výsledky otázek i bez nich (i při sloučení dvou karet); výsledky otázek jiné hry téhož dne se k němu nikdy nepřidají. Zápis nedokončené hry nebo hry úrovně je chyba. Staré výsledky jsou `questionCount: 3` bez výsledků otázek; výsledky x/5 uložené před touto změnou (LOG 2. 12. 2026) jsou bez nich také.
 - **DC4 Série dnů** `dailyStreak` (§3, D7) počítá dny se starými i novými výsledky.
 - **DC5** Denní výzva je dostupná od začátku (bez zámku) a nepřidává hvězdy; správné odpovědi se počítají do sbírky a mapy (PM2).
+- **DC6 Přehled odehraného dne** (app) bere města a ✓/✗ z `questions` dnešního výsledku. Výsledek x/5 bez nich (starší záznam) ukáže jen verdikt jistý z otázek „někdy správně“ a jinak město bez značky s poznámkou (LOG 1. 12. 2026), nikdy nepravdivý verdikt.
 
 ### Postup hráče (`playerProgress.ts`)
 
@@ -150,6 +151,7 @@ Pravidla jsou v [NAVRH-MIX.md](../../game/NAVRH-MIX.md) (oddíly „Co platí ve
 - K3: hra na konci kola Expertu se 3 zbývajícími otázkami vezme 3 z kola 1 a 7 z kola 2; po zahození se zobrazené otázky započtou do svých kol a nezobrazené se v další hře vrátí; po dohrání začne kolo 2 s předem odehranými.
 - K4: katalog rozšířený z 20 na 30 měst uprostřed kola → otázky nových měst jen s číslem dalšího kola, hry kola mají 10 různých měst, další kolo má 30 měst.
 - K5: 20, 30, 40, 47 měst × 3 kola → každý den 5 různých měst ve slotech L, L, T, T, E, každá otázka v kole právě jednou; nová verze začne kolo 0 dne 0; pevné otázky pro vydaný katalog; průchod přes půlnoc; mulberry32 shodný s referenční implementací.
+- DC3: zápis dohrané denní výzvy s výsledky otázek po slotech (i vypršení času); sloučení dvou karet ponechá uložený výsledek celý (s výsledky i bez nich); starý záznam x/5 bez výsledků a záznam x/3 z verze s trasami zůstanou beze změny; sloučení sama se sebou je stabilní (`dailyChallenge.test.ts`).
 - K6: Lehká 3 vs 4, Těžká 6 vs 7, zahozená hra se 4 správnými nic neodemkne.
 - K7, K8: tabulka kusů, přeskočení se nepočítá, opakované použití a sloučení dvou karet nic nepřidá, věta karty u pohlednice ze scény Expertu až po jejím odehrání.
 - Souhrn při `applyGame` po každém výsledku přes reducer a s obnovou hry i postupu z JSON uprostřed hry → nové pohlednice a odemčená Těžká; opakované započtení stejné nebo starší hry nezmění poslední město; poslední hraná úroveň od startu hry úrovně, denní výzva ji nemění (K17).
@@ -280,18 +282,19 @@ export function rejectEmptyIds(gameId: string, questions: GameQuestion[]): void 
 export const dailySlotLevels: readonly Difficulty[] // ['easy', 'easy', 'hard', 'hard', 'expert']
 export interface DailySlot { level: Difficulty; cityId: string; questionId: string }
 export interface DailyChallenge { utcDate: string; catalogEffectiveUtcDate: string; roundNumber: number; dayInRound: number; slots: DailySlot[] }
-export interface DailyScore { correct: number; questionCount: 3 | 5 } // 3 = výsledek z verze s trasami, 5 = nový formát
+export interface DailyQuestionResult { cityId: string; questionId: string; outcome: StopOutcome } // výsledek otázky slotu
+export interface DailyScore { correct: number; questionCount: 3 | 5; questions?: DailyQuestionResult[] } // 3 = výsledek z verze s trasami, 5 = nový formát; questions jen u x/5 uložených s výsledky otázek (DC3)
 /** Keyed by the UTC date the game started on; keys are sorted ascending. */
 export type DailyScores = Record<string, DailyScore>
 export const emptyDailyScores: DailyScores
 export function mulberry32(seed: number): RandomSource
 export function dailyChallenge(catalog: Catalog, utcDate: string): DailyChallenge | null // DC1, null před první verzí
 export function startDailyGame(options: { challenge: DailyChallenge; stops: Stop[]; gameId: string; startedAtMs: number; progress: PlayerProgress; catalog: Catalog; untimed: boolean }): DailyGameState // DC2
-export function recordDailyGame(scores: DailyScores, game: GameState): DailyScores // DC3, Error mimo dokončenou denní hru
-export function mergeDailyScores(stored: DailyScores, incoming: DailyScores): DailyScores // uložený výsledek data vyhrává
+export function recordDailyGame(scores: DailyScores, game: GameState): DailyScores // DC3 i s výsledky otázek, Error mimo dokončenou denní hru
+export function mergeDailyScores(stored: DailyScores, incoming: DailyScores): DailyScores // uložený výsledek data vyhrává celý, i s výsledky otázek
 ```
 
-„Dnes už odehráno“ je `hasDailyResult(scores, today)` a série `dailyStreak(scores, today)` z `daily.ts`.
+„Dnes už odehráno“ je `hasDailyResult(scores, today)` a série `dailyStreak(scores, today)` z `daily.ts`; města a ✓/✗ odehraného dne jsou `scores[today].questions` (DC6).
 
 ### `src/game/logic/playerProgress.ts`
 

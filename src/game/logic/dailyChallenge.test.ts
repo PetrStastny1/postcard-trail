@@ -12,13 +12,14 @@ import {
   mulberry32,
   recordDailyGame,
   startDailyGame,
+  type DailyQuestionResult,
   type DailyScores,
 } from './dailyChallenge.ts'
 import type { DailyGameState, GameState } from './game.ts'
 import { levels } from './levelRounds.ts'
 import { firstPlayerProgress } from './playerProgress.ts'
 import { cityId, mixedCatalog, mixedCity, mixedStop, mixedStops } from './mixedCatalog.test.ts'
-import { canUseSkip, currentStop, reduceRun } from './run.ts'
+import { canUseSkip, currentStop, reduceRun, type StopOutcome } from './run.ts'
 
 const releasedCatalog = JSON.parse(readFileSync(new URL('../../content/catalog.json', import.meta.url), 'utf8')) as Catalog
 
@@ -53,6 +54,15 @@ function play(game: DailyGameState, correctAnswers: number): DailyGameState {
     state = reduceRun(state, { type: 'next', round: state.round })
   }
   return state
+}
+
+/** The slot results of the challenge on `utcDate` with `outcomes`, taken from the schedule rather than from a game. */
+function slotResultsOn(catalog: Catalog, utcDate: string, outcomes: StopOutcome[]): DailyQuestionResult[] {
+  return challengeOn(catalog, utcDate).slots.map((slot, index) => ({
+    cityId: slot.cityId,
+    questionId: slot.questionId,
+    outcome: outcomes[index],
+  }))
 }
 
 /** The published mulberry32, written out independently to check `mulberry32`. */
@@ -143,7 +153,9 @@ test('K5: a game started before midnight or before a new catalog keeps its date 
   const game = startOn(catalog, '2026-12-09')
   const finished = play(JSON.parse(JSON.stringify(game)) as DailyGameState, 4)
   assert.deepEqual(finished.stops, game.stops)
-  assert.deepEqual(recordDailyGame(emptyDailyScores, finished), { '2026-12-09': { correct: 4, questionCount: 5 } })
+  const questions = slotResultsOn(catalog, '2026-12-09', ['correct', 'correct', 'correct', 'correct', 'wrong'])
+  assert.deepEqual(recordDailyGame(emptyDailyScores, finished), { '2026-12-09': { correct: 4, questionCount: 5, questions } })
+  assert.deepEqual(questions.map((question) => question.questionId), game.stops.map((question) => question.stopId))
 })
 
 test('the daily game has 5 questions with 25, 25, 20, 20, 18 s and skip for a video from the third question', () => {
@@ -172,7 +184,8 @@ test('the daily game has 5 questions with 25, 25, 20, 20, 18 s and skip for a vi
 test('a daily score is x/5 under the start date; the first saved score of a date stays', () => {
   const catalog = mixedCatalog(20)
   const scores = recordDailyGame(emptyDailyScores, play(startOn(catalog, '2026-12-03'), 3))
-  assert.deepEqual(scores, { '2026-12-03': { correct: 3, questionCount: 5 } })
+  const questions = slotResultsOn(catalog, '2026-12-03', ['correct', 'correct', 'correct', 'wrong', 'wrong'])
+  assert.deepEqual(scores, { '2026-12-03': { correct: 3, questionCount: 5, questions } })
   assert.deepEqual(recordDailyGame(scores, play(startOn(catalog, '2026-12-03'), 5)), scores)
   assert.throws(() => recordDailyGame(scores, startOn(catalog, '2026-12-04')))
   const levelGame = { ...play(startOn(catalog, '2026-12-04'), 1), kind: 'level', level: 'easy', daily: null } as GameState
@@ -197,4 +210,44 @@ test('merging daily scores of two tabs keeps the stored score of each date, with
   assert.deepEqual(merged, { '2026-12-01': { correct: 2, questionCount: 3 }, '2026-12-02': { correct: 1, questionCount: 5 } })
   assert.deepEqual(Object.keys(merged), ['2026-12-01', '2026-12-02'])
   assert.deepEqual(mergeDailyScores(merged, merged), merged)
+})
+
+test('a recorded daily score keeps a timeout and a skipped question as not right, in slot order', () => {
+  const catalog = mixedCatalog(20)
+  let state = startOn(catalog, '2026-12-04')
+  const outcomes: StopOutcome[] = []
+  for (let index = 0; index < 5; index++) {
+    state = reduceRun(state, { type: 'sceneReady', round: state.round })
+    if (index === 1) state = reduceRun(state, { type: 'tick', round: state.round, elapsedMs: state.remainingMs })
+    else state = reduceRun(state, { type: 'choose', round: state.round, choiceId: currentStop(state).correctChoiceId, elapsedMs: 0 })
+    outcomes.push(index === 1 ? 'timeout' : 'correct')
+    state = reduceRun(state, { type: 'next', round: state.round })
+  }
+  assert.deepEqual(recordDailyGame(emptyDailyScores, state), { '2026-12-04': { correct: 4, questionCount: 5, questions: slotResultsOn(catalog, '2026-12-04', outcomes) } })
+})
+
+test('merging two tabs keeps the stored score of a date whole, with or without its slot results', () => {
+  const catalog = mixedCatalog(20)
+  const allRight = slotResultsOn(catalog, '2026-12-02', ['correct', 'correct', 'correct', 'correct', 'correct'])
+  const oneRight = slotResultsOn(catalog, '2026-12-02', ['wrong', 'correct', 'wrong', 'timeout', 'wrong'])
+  const withResults: DailyScores = { '2026-12-02': { correct: 1, questionCount: 5, questions: oneRight } }
+  const otherTab: DailyScores = { '2026-12-02': { correct: 5, questionCount: 5, questions: allRight } }
+  assert.deepEqual(mergeDailyScores(withResults, otherTab), withResults)
+  assert.deepEqual(mergeDailyScores(otherTab, withResults), otherTab)
+
+  // A score saved before the results were kept stays without them, never with another game's results.
+  const scoreOnly: DailyScores = { '2026-12-02': { correct: 1, questionCount: 5 } }
+  assert.deepEqual(mergeDailyScores(scoreOnly, otherTab), scoreOnly)
+  assert.ok(!('questions' in mergeDailyScores(scoreOnly, otherTab)['2026-12-02']))
+  assert.deepEqual(mergeDailyScores({}, withResults), withResults)
+
+  // A route-era x/3 result keeps its date against a new x/5 game of the same date and stays without results.
+  const routeEra: DailyScores = { '2026-12-02': { correct: 2, questionCount: 3 } }
+  assert.deepEqual(mergeDailyScores(routeEra, otherTab), routeEra)
+  assert.deepEqual(recordDailyGame(routeEra, play(startOn(catalog, '2026-12-02'), 5)), routeEra)
+
+  // Merging a value with itself is stable, so an unchanged section is not written again.
+  const merged = mergeDailyScores(mergeDailyScores(scoreOnly, routeEra), { '2026-12-03': otherTab['2026-12-02'] })
+  assert.equal(JSON.stringify(mergeDailyScores(merged, merged)), JSON.stringify(merged))
+  assert.notEqual(mergeDailyScores(withResults, {})['2026-12-02'].questions, oneRight, 'the merge copies the results')
 })

@@ -3,7 +3,7 @@ import { permutedChoiceIds, shuffled, type RandomSource } from './choiceOrder.ts
 import { catalogVersionFor, dayNumber, fnv1a32 } from './daily.ts'
 import { findStop, gameQuestion, progressAtStart, rejectEmptyIds, type DailyGameState, type GameState } from './game.ts'
 import type { PlayerProgress } from './playerProgress.ts'
-import { initialPlayState } from './run.ts'
+import { initialPlayState, type StopOutcome } from './run.ts'
 
 /** The level of each daily slot: Lehká, Lehká, Těžká, Těžká, Expert. */
 export const dailySlotLevels: readonly Difficulty[] = ['easy', 'easy', 'hard', 'hard', 'expert']
@@ -25,10 +25,22 @@ export interface DailyChallenge {
   slots: DailySlot[]
 }
 
+/** How the question of a daily slot went, in slot order. */
+export interface DailyQuestionResult {
+  cityId: string
+  questionId: string
+  outcome: StopOutcome
+}
+
 export interface DailyScore {
   correct: number
   /** 3 for a result of the route-era daily challenge, 5 for the mixed one. */
   questionCount: 3 | 5
+  /**
+   * The five slot results of a mixed score, so the overview shows each city right or wrong. Missing from route-era
+   * scores and from scores saved before the results were kept.
+   */
+  questions?: DailyQuestionResult[]
 }
 
 /** Keyed by the UTC date the game started on; keys are sorted ascending, so equal scores have one JSON form. */
@@ -107,18 +119,25 @@ export function startDailyGame(options: {
   }
 }
 
-/** Records a finished daily game under its start date; a date that already has a score keeps it. */
+/** Records a finished daily game and its slot results under its start date; a date that already has a score keeps it. */
 export function recordDailyGame(scores: DailyScores, game: GameState): DailyScores {
   if (game.kind !== 'daily' || game.phase !== 'summary') throw new Error('Only a finished daily game has a daily score.')
-  return mergeDailyScores(scores, { [game.daily.utcDate]: { correct: game.correct, questionCount: 5 } })
+  const questions = game.results.map((result, index) => ({ cityId: game.stops[index].cityId, questionId: result.stopId, outcome: result.outcome }))
+  return mergeDailyScores(scores, { [game.daily.utcDate]: { correct: game.correct, questionCount: 5, questions } })
 }
 
-/** The stored score wins for each date, so a second tab cannot replace the first saved score. */
+/**
+ * The stored score wins for each date whole, with its slot results or without them, so a second tab cannot replace the
+ * first saved score.
+ */
 export function mergeDailyScores(stored: DailyScores, incoming: DailyScores): DailyScores {
   const merged: DailyScores = {}
   for (const utcDate of [...new Set([...Object.keys(stored), ...Object.keys(incoming)])].sort()) {
-    const { correct, questionCount } = stored[utcDate] ?? incoming[utcDate]
-    merged[utcDate] = { correct, questionCount }
+    const { correct, questionCount, questions } = stored[utcDate] ?? incoming[utcDate]
+    merged[utcDate] =
+      questions === undefined
+        ? { correct, questionCount }
+        : { correct, questionCount, questions: questions.map(({ cityId, questionId, outcome }) => ({ cityId, questionId, outcome })) }
   }
   return merged
 }

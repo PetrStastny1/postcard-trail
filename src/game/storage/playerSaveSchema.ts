@@ -2,7 +2,7 @@ import type { Catalog, Difficulty, Locale } from '../../content/types.ts'
 import type { LifelineKind } from '../../platform/types.ts'
 import { collectionPieces, type CollectionPiece, type EarnedPiece } from '../logic/collection.ts'
 import { utcDateOf } from '../logic/daily.ts'
-import { dailySlotLevels, mergeDailyScores, type DailyScore, type DailyScores } from '../logic/dailyChallenge.ts'
+import { dailySlotLevels, mergeDailyScores, type DailyQuestionResult, type DailyScore, type DailyScores } from '../logic/dailyChallenge.ts'
 import type { GameQuestion, GameState, ProgressAtStart } from '../logic/game.ts'
 import { firstLevelRound, gameQuestionCount, levels, mergeLevelRound, type LevelRound, type LevelRounds } from '../logic/levelRounds.ts'
 import {
@@ -138,12 +138,18 @@ export function parseLastPlayedLevel(data: unknown): LastPlayedLevel | null {
   return { level: data.level, gameStartedAtMs: data.gameStartedAtMs }
 }
 
-/** Keeps every valid date entry, both "x/3" route-era and "x/5" mixed scores, keys sorted. */
+/**
+ * Keeps every valid date entry, both "x/3" route-era and "x/5" mixed scores, keys sorted. A score keeps its slot results
+ * only when they are five valid results whose right answers match the score; otherwise it stays without them, so the
+ * overview never shows a verdict the score contradicts.
+ */
 export function parseDailyScores(data: unknown): DailyScores {
   if (!isRecord(data)) return {}
   const scores: DailyScores = {}
   for (const [utcDate, score] of Object.entries(data)) {
-    if (isUtcDate(utcDate) && isDailyScore(score)) scores[utcDate] = { correct: score.correct, questionCount: score.questionCount }
+    if (!isUtcDate(utcDate) || !isDailyScore(score)) continue
+    const { correct, questionCount, questions } = score
+    scores[utcDate] = areDailyQuestionsOf(questions, score) ? { correct, questionCount, questions } : { correct, questionCount }
   }
   return mergeDailyScores(scores, {})
 }
@@ -256,13 +262,29 @@ function parseLevelRound(value: unknown): LevelRound | null {
   return mergeLevelRound(round, round)
 }
 
-function isDailyScore(value: unknown): value is DailyScore {
+/** Only the score; its slot results are checked by `areDailyQuestionsOf`. */
+function isDailyScore(value: unknown): value is Record<string, unknown> & Pick<DailyScore, 'correct' | 'questionCount'> {
   return (
     isRecord(value) &&
     (value.questionCount === 3 || value.questionCount === 5) &&
     isCount(value.correct) &&
     value.correct <= value.questionCount
   )
+}
+
+/** Five valid slot results of a mixed score, as many right as the score. */
+function areDailyQuestionsOf(questions: unknown, score: DailyScore): questions is DailyQuestionResult[] {
+  return (
+    score.questionCount === dailyQuestionCount &&
+    Array.isArray(questions) &&
+    questions.length === dailyQuestionCount &&
+    questions.every(isDailyQuestionResult) &&
+    questions.filter((question) => question.outcome === 'correct').length === score.correct
+  )
+}
+
+function isDailyQuestionResult(value: unknown): value is DailyQuestionResult {
+  return isRecord(value) && isNonEmptyString(value.cityId) && isNonEmptyString(value.questionId) && isStopOutcome(value.outcome)
 }
 
 export function isDailyRunInfo(value: unknown): value is DailyRunInfo {

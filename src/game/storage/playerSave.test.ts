@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import type { Difficulty } from '../../content/types.ts'
 import type { KeyValueStore } from '../../platform/types.ts'
 import { earnedPieces } from '../logic/collection.ts'
-import { dailyChallenge, startDailyGame, type DailyScores } from '../logic/dailyChallenge.ts'
+import { dailyChallenge, startDailyGame, type DailyQuestionResult, type DailyScores } from '../logic/dailyChallenge.ts'
 import { startLevelGame, type DailyGameState, type GameState, type LevelGameState } from '../logic/game.ts'
 import { cityId, mixedCatalog, mixedStops, nextStart, playOutcomes } from '../logic/mixedCatalog.test.ts'
 import { applyGame, firstPlayerProgress, type PlayerProgress } from '../logic/playerProgress.ts'
@@ -76,6 +76,11 @@ function correct(count: number): StopOutcome[] {
 /** Plays the whole game: the first `correctCount` questions right, the rest wrong. */
 function finished<State extends GameState>(game: State, correctCount: number): State {
   return playOutcomes(game, game.stops.map((_, index) => (index < correctCount ? 'correct' : 'wrong')))
+}
+
+/** The slot results a finished daily game saves with its score, read from the game's own questions and results. */
+function slotResults(game: DailyGameState): DailyQuestionResult[] {
+  return game.stops.map((question, index) => ({ cityId: question.cityId, questionId: question.stopId, outcome: game.results[index].outcome }))
 }
 
 /** Plays `outcomes` through the reducer and checkpoints after each result, as the app does. */
@@ -158,7 +163,7 @@ test('each progress field, the daily scores and the game live under their own ke
     assert.equal((JSON.parse(value) as { version: unknown }).version, 1)
   }
   assert.deepEqual(stored(store, playerSaveKeys.games), { g1: { level: 'easy', correct: 10 } })
-  assert.deepEqual(stored(store, playerSaveKeys.dailyScores), { '2026-12-02': { correct: 5, questionCount: 5 } })
+  assert.deepEqual(stored(store, playerSaveKeys.dailyScores), { '2026-12-02': { correct: 5, questionCount: 5, questions: slotResults(daily) } })
   assert.deepEqual(stored(store, playerSaveKeys.unlockedLevels), ['easy', 'hard'])
   assert.equal(stored(store, playerSaveKeys.activeGame), null)
 })
@@ -201,6 +206,49 @@ test('a damaged section falls back to its default on its own; invalid entries ar
   assert.equal(save.takeUnavailableNotice(), false)
 })
 
+test('a daily score keeps its slot results only when they are five valid results matching the score; the score stays either way', () => {
+  const results = (outcomes: StopOutcome[]) => outcomes.map((outcome, index) => ({ cityId: cityId(index), questionId: `${cityId(index)}E1`, outcome }))
+  const consistent = results(['correct', 'wrong', 'timeout', 'skipped', 'correct'])
+  const scores = {
+    '2026-12-01': { correct: 2, questionCount: 3 },
+    '2026-12-02': { correct: 4, questionCount: 5 },
+    '2026-12-03': { correct: 2, questionCount: 5, questions: consistent },
+    '2026-12-04': { correct: 3, questionCount: 5, questions: consistent },
+    '2026-12-05': { correct: 2, questionCount: 5, questions: consistent.slice(0, 4) },
+    '2026-12-06': { correct: 2, questionCount: 5, questions: [...consistent, consistent[1]] },
+    '2026-12-07': { correct: 2, questionCount: 5, questions: [...consistent.slice(0, 4), { ...consistent[4], outcome: 'right' }] },
+    '2026-12-08': { correct: 2, questionCount: 5, questions: [{ ...consistent[0], cityId: '' }, ...consistent.slice(1)] },
+    '2026-12-09': { correct: 2, questionCount: 5, questions: [{ ...consistent[0], questionId: 7 }, ...consistent.slice(1)] },
+    '2026-12-10': { correct: 2, questionCount: 5, questions: [null, ...consistent.slice(1)] },
+    '2026-12-11': { correct: 2, questionCount: 5, questions: { ...consistent } },
+    '2026-12-12': { correct: 2, questionCount: 3, questions: consistent },
+  }
+  const store = memoryStore({ 'route-migration': v1({ formatNoticePending: false }), 'daily-scores': v1(scores) })
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  const loaded = save.loadDailyScores()
+  assert.deepEqual(loaded['2026-12-03'], { correct: 2, questionCount: 5, questions: consistent })
+  for (const [utcDate, score] of Object.entries(scores)) {
+    if (utcDate !== '2026-12-03') assert.deepEqual(loaded[utcDate], { correct: score.correct, questionCount: score.questionCount }, utcDate)
+  }
+  // Reading leaves the section as stored, still version 1.
+  assert.equal(store.values.get('daily-scores'), v1(scores))
+})
+
+test('a daily game finished on a date whose stored score has no slot results keeps that score without them', () => {
+  const store = memoryStore({ 'route-migration': v1({ formatNoticePending: false }), 'daily-scores': v1({ '2026-12-02': { correct: 1, questionCount: 5 } }) })
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  const daily = finished(dailyGame('2026-12-02', 'd1'), 5)
+  save.startGame(daily)
+  assert.equal(save.completeGame(daily).status, 'completed')
+  const today = finished(dailyGame('2026-12-03', 'd2'), 3)
+  save.startGame(today)
+  assert.equal(save.completeGame(today).status, 'completed')
+  assert.deepEqual(stored(store, playerSaveKeys.dailyScores), {
+    '2026-12-02': { correct: 1, questionCount: 5 },
+    '2026-12-03': { correct: 3, questionCount: 5, questions: slotResults(today) },
+  })
+})
+
 test('a section written by a newer version is neither used nor overwritten and the session keeps its own in memory', () => {
   const newerGames = JSON.stringify({ version: 2, data: { g0: { level: 'expert', correct: 10, medal: 'gold' } } })
   const newerScores = JSON.stringify({ version: 2, data: {} })
@@ -218,7 +266,7 @@ test('a section written by a newer version is neither used nor overwritten and t
   assert.equal(store.values.get('games'), newerGames)
   assert.equal(store.values.get('daily-scores'), newerScores)
   assert.deepEqual(save.loadProgress().games, { g1: { level: 'easy', correct: 4 } })
-  assert.deepEqual(save.loadDailyScores(), { '2026-12-02': { correct: 2, questionCount: 5 } })
+  assert.deepEqual(save.loadDailyScores(), { '2026-12-02': { correct: 2, questionCount: 5, questions: slotResults(daily) } })
   assert.equal(stored(store, playerSaveKeys.activeGame), null)
   assert.equal(save.takeUnavailableNotice(), true)
   assert.equal(save.takeUnavailableNotice(), false)
@@ -401,7 +449,7 @@ test('a stored game that reached its summary completes by itself when the save o
       assert.deepEqual(reloaded.loadProgress().games, { g1: { level: 'easy', correct: 4 } })
       assert.deepEqual(reloaded.loadProgress().unlockedLevels, ['easy', 'hard'])
     } else {
-      assert.deepEqual(reloaded.loadDailyScores(), { '2026-12-02': { correct: 3, questionCount: 5 } })
+      assert.deepEqual(reloaded.loadDailyScores(), { '2026-12-02': { correct: 3, questionCount: 5, questions: slotResults(done) } })
       assert.deepEqual(reloaded.loadProgress().games, {})
     }
     const opened = new Map(store.values)
@@ -522,7 +570,8 @@ test('K11: two tabs saving a daily score of the same date keep the first saved o
   const second = finished(dailyGame('2026-12-02', 'd2'), 1)
   tabB.startGame(second)
   assert.equal(tabB.completeGame(second).status, 'completed')
-  assert.deepEqual(tabA.loadDailyScores(), { '2026-12-02': { correct: 4, questionCount: 5 } } satisfies DailyScores)
+  assert.deepEqual(tabA.loadDailyScores(), { '2026-12-02': { correct: 4, questionCount: 5, questions: slotResults(first) } } satisfies DailyScores)
+  assert.equal(slotResults(first).filter(({ outcome }) => outcome === 'correct').length, 4)
 })
 
 test('K10: a route-era save migrates once into legacy stars, postcards, unlocked levels and x/3 scores, settings unchanged', () => {
