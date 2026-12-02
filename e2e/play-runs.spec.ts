@@ -300,8 +300,8 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       }
     })
     expect(bar.cursor).toBe('progress')
-    expect(bar.track).toEqual(['fixed', '0px', '4px', bar.viewport, 'rgb(21, 31, 68)'])
-    expect(bar.segment).toEqual(['4px', 'rgb(255, 191, 54)', reducedMotion === 'reduce' ? 'none' : 'route-loading-bar'])
+    expect(bar.track).toEqual(['fixed', '0px', '4px', bar.viewport, 'rgb(31, 95, 138)'])
+    expect(bar.segment).toEqual(['4px', 'rgb(233, 176, 79)', reducedMotion === 'reduce' ? 'none' : 'route-loading-bar'])
 
     for (const release of held) release()
     await expectState(page, 'question')
@@ -426,7 +426,7 @@ for (const size of [
       const names = [...document.querySelectorAll('.flight-name')].map((name) => ({ text: name.textContent, box: box(name) }))
       const cities = [...document.querySelectorAll('.flight-city')].map(box)
       const apart = (a: DOMRect, b: DOMRect) => a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom
-      const order = [...document.querySelectorAll('.flight svg > :not(.map-land)')].map((node) => node.getAttribute('class'))
+      const order = [...document.querySelectorAll('.flight svg > :not(.map-land, defs)')].map((node) => node.getAttribute('class'))
       return {
         order,
         names: names.map(({ text }) => text),
@@ -447,5 +447,5 @@ test('the question mark of a flight to a flag question is drawn without the icon
   await page.locator('.next').click()
   await expect(page.locator('.flight-unknown')).toBeVisible()
   expect(await page.locator('.flight-unknown text').evaluate((mark) => getComputedStyle(mark).stroke)).toBe('none')
-  expect(await page.locator('.flight svg > :not(.map-land)').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('class')))).toEqual(['flight-line', 'flight-city', 'flight-unknown', 'flight-dot', 'flight-name'])
+  expect(await page.locator('.flight svg > :not(.map-land, defs)').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('class')))).toEqual(['flight-line', 'flight-city', 'flight-unknown', 'flight-dot', 'flight-name'])
 })

@@ -36,6 +36,7 @@ for (const device of [
       await expect(page.locator('.map-empty')).toHaveText('Play your first game and the cities will start to fill up.')
       await expect(page.locator('.map-key li')).toHaveText([
         '3Questions of the city you’ve answered right, out of 10',
+        '10A complete card: the postcard and both stamps',
         'Postcard, silver and gold stamp. A filled dot is collected.',
         '4 citiesClose cities together. Select to zoom in.',
       ])
@@ -316,7 +317,7 @@ test.describe('the map at 568 × 320', () => {
 
   /**
    * A focused group turns its label light, so its focus ring shows even on a compact label that fills the target; an
-   * unfocused group keeps its navy label.
+   * unfocused group keeps its sea-blue label.
    */
   async function expectFocusedGroupStandsOut(page: Page) {
     const colours = await page.locator('.map-points').evaluate((points) => {
@@ -327,7 +328,7 @@ test.describe('the map at 568 × 320', () => {
       }
     })
     expect(colours.focused).toBe('rgb(255, 255, 255)')
-    if (colours.other !== null) expect(colours.other).toBe('rgb(21, 31, 68)')
+    if (colours.other !== null) expect(colours.other).toBe('rgb(31, 95, 138)')
   }
 
   /** The city's own target inside the map frame: at least 44 × 44 px and on top at its centre. */

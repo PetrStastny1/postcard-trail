@@ -206,7 +206,7 @@ for (const [mode, setting] of [
 test('without reduced motion the check does find the motion', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.title-scene')).toBeVisible()
-  await expect(expectNoLongMotion(page, 'title')).rejects.toThrow(/title-boat|title-bob|title-shimmer/)
+  await expect(expectNoLongMotion(page, 'title')).rejects.toThrow(/title-shot/)
 })
 
 test('without reduced motion the dot flies from city to city for 400 ms after Next', async ({ page }) => {

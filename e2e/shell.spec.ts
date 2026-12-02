@@ -17,12 +17,14 @@ test.describe('title screen', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     const logo = page.getByRole('heading', { level: 1, name: 'Postcard Trail' })
     await expect(logo.locator('.logo-line')).toHaveText(['Postcard', 'Trail'])
-    await expect(logo.locator('.logo-arc')).toBeVisible()
+    await expect(logo).toHaveCSS('font-family', /^"Bodoni Moda"/)
+    await expect(logo).toHaveCSS('text-transform', 'uppercase')
     const lineTops = await logo.locator('.logo-line').evaluateAll((lines) => lines.map((line) => line.getBoundingClientRect().top))
     expect(lineTops[1]).toBeGreaterThan(lineTops[0])
 
+    // A computer (the 1280 × 720 of the test browser) gets the larger primary button.
     const play = page.locator('.title-play')
-    expect((await play.boundingBox())?.height).toBe(56)
+    expect((await play.boundingBox())?.height).toBe(64)
     const menu = page.locator('.title-menu button')
     await expect(play).toHaveText('Play · Easy')
     await expect(menu).toHaveText(['Levels', 'Daily challenge', 'Map', 'Collection', 'Settings'])
@@ -91,37 +93,51 @@ test.describe('title screen', () => {
     await expect(page.locator('.title-progress')).toContainText('7 stars in total')
   })
 
-  test('the animation loops in 8 s and never names the river', async ({ page }) => {
+  test('four daytime illustrations, a sunny harbour first, cross-fade in a 24 s loop without naming a place', async ({ page }) => {
     await openTitle(page)
-    const boat = page.locator('.title-boat')
-    await expect(boat).toHaveCSS('animation-duration', '8s')
-    await expect(boat).toHaveCSS('animation-iteration-count', 'infinite')
-    await expect(page.locator('.title-shimmer').first()).not.toHaveCSS('animation-name', 'none')
-    await expect(page.getByRole('img', { name: /boat/ })).toBeVisible()
+    const shots = page.locator('.title-scene .title-shot')
+    await expect(shots).toHaveCount(4)
+    expect(await shots.evaluateAll((images) => images.map((image) => new URL((image as HTMLImageElement).src).pathname))).toEqual(
+      ['CPH06', 'LIS08', 'LON10', 'ROM01'].map((stopId) => `/title/${stopId}.webp`),
+    )
+    // Finished illustrations only: no drawing of the title's own.
+    await expect(page.locator('.title-scene svg')).toHaveCount(0)
+    for (const shot of await shots.all()) {
+      await expect(shot).toHaveCSS('animation-name', 'title-shot')
+      await expect(shot).toHaveCSS('animation-duration', '24s')
+      await expect(shot).toHaveCSS('animation-iteration-count', 'infinite')
+      await expect(shot).toHaveAttribute('alt', '')
+    }
+    // The first shot is in view from the start, the others wait for their turn in the loop.
+    await expect(shots.first()).toHaveCSS('animation-delay', '-1.2s')
+    await expect(shots.nth(1)).toHaveCSS('animation-delay', '4.8s')
+    await expect(page.getByRole('img', { name: /harbour with sailing ships/ })).toBeVisible()
     const named = await page.evaluate(() =>
       [document.body.innerText, ...[...document.querySelectorAll('[alt], [aria-label], title')].map((node) => node.getAttribute('alt') ?? node.getAttribute('aria-label') ?? node.textContent)].join(' '),
     )
-    expect(named).not.toMatch(/sein/i)
+    expect(named).not.toMatch(/nyhavn|bel[eé]m|tower bridge|colosseum/i)
   })
 
-  test('on a desktop the scene takes the free width and the controls are centred in their column', async ({ page }) => {
+  test('on a desktop the picture fills the screen and the controls are centred on the plate at the right', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await openTitle(page)
     const scene = (await page.locator('.title-scene').boundingBox())!
     const panel = (await page.locator('.title-panel').boundingBox())!
     const logo = (await page.locator('.title .logo').boundingBox())!
-    expect(scene.width).toBeGreaterThan(720)
+    expect(scene).toEqual({ x: 0, y: 0, width: 1440, height: 900 })
+    expect(panel.x).toBeGreaterThan(720)
     expect(Math.abs(logo.x + logo.width / 2 - (panel.x + panel.width / 2))).toBeLessThan(2)
   })
 
-  test('in portrait the title is centred in the height', async ({ page }) => {
+  test('in portrait the picture fills the screen and the plate with the logo and the controls sits at the bottom', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await openTitle(page)
+    expect(await page.locator('.title-scene').boundingBox()).toEqual({ x: 0, y: 0, width: 375, height: 812 })
     const logo = (await page.locator('.title .logo').boundingBox())!
     const progress = (await page.locator('.title-progress').boundingBox())!
-    const above = logo.y
-    const below = 812 - (progress.y + progress.height)
-    expect(Math.abs(above - below)).toBeLessThan(4)
+    // The upper part of the screen is picture only; the plate ends at the bottom edge with its padding.
+    expect(logo.y).toBeGreaterThan(812 * 0.35)
+    expect(812 - (progress.y + progress.height)).toBeLessThan(24)
   })
 
   test('Play keeps its amber on hover', async ({ page }) => {
@@ -132,42 +148,50 @@ test.describe('title screen', () => {
     await expect(play).toHaveCSS('background-color', amber)
   })
 
-  test('in landscape the scene is left of the controls, in portrait above them', async ({ page }) => {
+  test('in landscape the picture lies under the whole screen with the controls right of the logo, in portrait on its lower half', async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 })
     await openTitle(page)
     let scene = (await page.locator('.title-scene').boundingBox())!
     let play = (await page.locator('.title-play').boundingBox())!
-    expect(scene.x + scene.width).toBeLessThanOrEqual(play.x)
+    const logo = (await page.locator('.title .logo').boundingBox())!
+    expect(scene).toEqual({ x: 0, y: 0, width: 844, height: 390 })
+    expect(play.x).toBeGreaterThan(logo.x + logo.width)
 
     await page.setViewportSize({ width: 390, height: 844 })
     scene = (await page.locator('.title-scene').boundingBox())!
     play = (await page.locator('.title-play').boundingBox())!
-    expect(scene.y + scene.height).toBeLessThanOrEqual(play.y)
+    expect(scene).toEqual({ x: 0, y: 0, width: 390, height: 844 })
+    expect(play.y).toBeGreaterThan(844 / 2)
   })
 })
+
+/** The title as one still picture: only the harbour, without animation. */
+async function expectStillTitle(page: Page) {
+  const shots = page.locator('.title-scene .title-shot')
+  await expect(shots).toHaveCount(1)
+  await expect(shots).toHaveAttribute('src', /\/title\/CPH06\.webp$/)
+  await expect(shots).toHaveCSS('animation-name', 'none')
+  await expect(shots).toHaveCSS('opacity', '1')
+}
 
 test.describe('reduced motion from the system', () => {
   test.use({ reducedMotion: 'reduce' })
 
-  test('the title animation stands still', async ({ page }) => {
+  test('the title is one still picture', async ({ page }) => {
     await openTitle(page)
-    for (const animated of await page.locator('.title-boat, .title-boat-bob, .title-shimmer').all()) {
-      await expect(animated).toHaveCSS('animation-name', 'none')
-    }
+    await expectStillTitle(page)
   })
 })
 
-test('the "Reduce motion" setting stops the title animation and survives a reload', async ({ page }) => {
+test('the "Reduce motion" setting makes the title one still picture and survives a reload', async ({ page }) => {
   await openTitle(page)
-  await expect(page.locator('.title-boat')).toHaveCSS('animation-name', 'title-boat')
+  await expect(page.locator('.title-shot').first()).toHaveCSS('animation-name', 'title-shot')
   await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('switch', { name: 'Reduce motion' }).click()
   await page.getByRole('button', { name: 'Close' }).click()
-  for (const animated of await page.locator('.title-boat, .title-boat-bob, .title-shimmer').all()) {
-    await expect(animated).toHaveCSS('animation-name', 'none')
-  }
+  await expectStillTitle(page)
   await page.reload()
-  await expect(page.locator('.title-boat')).toHaveCSS('animation-name', 'none')
+  await expectStillTitle(page)
 })
 
 test('the loading screen offers "Try again" when the entry script fails and reloads into the title', async ({ page }) => {
@@ -422,9 +446,9 @@ test('a focused button shows an ink outline on a paper halo', async ({ page }) =
   await page.keyboard.press('Tab')
   const focused = page.locator(':focus')
   await expect(focused).toHaveCSS('outline-style', 'solid')
-  await expect(focused).toHaveCSS('outline-color', 'rgb(21, 31, 68)')
+  await expect(focused).toHaveCSS('outline-color', 'rgb(18, 50, 77)')
   await expect(focused).toHaveCSS('outline-width', '3px')
-  await expect(focused).toHaveCSS('box-shadow', 'rgb(255, 244, 224) 0px 0px 0px 6px')
+  await expect(focused).toHaveCSS('box-shadow', 'rgb(247, 242, 232) 0px 0px 0px 6px')
 })
 
 /** True when the whole box lies inside the viewport and inside every clipping ancestor, without scrolling. */

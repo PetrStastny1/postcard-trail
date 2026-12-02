@@ -10,7 +10,7 @@
   font-family: var(--font-display);
   font-size: var(--text-title);
   font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+  line-height: var(--leading-display);
 }
 
 .setting-choices {
@@ -21,7 +21,7 @@
 
 .setting-choice,
 .setting-switch {
-  min-height: var(--hit-target);
+  min-height: var(--control-height);
   border: var(--border-control) solid var(--color-sea);
   border-radius: var(--radius-md);
   background: var(--color-surface);

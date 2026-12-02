@@ -56,8 +56,8 @@
 }
 
 .zoom-button svg {
-  width: 24px;
-  height: 24px;
+  width: var(--icon-size);
+  height: var(--icon-size);
 }
 
 /* Portrait: one scrolling column with the action row pinned to the bottom edge. */
@@ -464,8 +464,8 @@
 }
 
 .timer svg {
-  width: 22px;
-  height: 22px;
+  width: var(--icon-size);
+  height: var(--icon-size);
 }
 
 .timer-track {
@@ -520,10 +520,10 @@
 
 .lifeline {
   min-width: var(--hit-target);
-  min-height: var(--hit-target);
+  min-height: var(--control-height);
   padding: 0 var(--space-3);
   border: var(--border-control) solid var(--color-sea);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   font-weight: var(--weight-bold);
 }
@@ -562,8 +562,8 @@
 
 .result-icon svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: var(--icon-size);
+  height: var(--icon-size);
   stroke-width: 3;
 }
 
@@ -1062,7 +1062,7 @@ dialog.window.zoom-window[open] {
 
 .skip-wait-actions {
   justify-self: stretch;
-  min-height: var(--hit-target);
+  min-height: var(--control-height);
 }
 
 .skip-play,
@@ -1081,7 +1081,7 @@ dialog.window.zoom-window[open] {
 
 .skip-wait-bar {
   grid-template-columns: minmax(0, 1fr);
-  min-height: var(--hit-target);
+  min-height: var(--control-height);
 }
 
 /* What the answer is worth for the collection, never with the city's name. */

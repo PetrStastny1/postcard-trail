@@ -135,6 +135,12 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     // A route still loading for the screen the player has left is no longer awaited.
     root.removeAttribute('aria-busy')
     screenSlot.replaceChildren(render())
+    // Every screen after the first fades in out of the sandstone; the class is set anew so the fade starts again.
+    screenSlot.classList.remove('is-entering')
+    if (shownScreens > 1) {
+      void screenSlot.offsetWidth
+      screenSlot.classList.add('is-entering')
+    }
   }
 
   /** Draws everything again in the current language and keeps focus on the same control. */
