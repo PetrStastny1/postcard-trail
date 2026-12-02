@@ -13,7 +13,7 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 
 ## Běží
 
-- CI PR #10 po přidání WP7 a WP8, pak nasazení na GitHub Pages z `release/mixed-runs` (povolil Petr 2. 12.).
+- Nic. PR #10 je otevřený, CI na c215405 zelené. Nasazení na GitHub Pages z `release/mixed-runs` provedl Petr 2. 12. 2026 (spuštění z této session zablokoval systém oprávnění). Petr přijal všechny body k potvrzení (LOG 2. 12.).
 
 ## Čeká
 
