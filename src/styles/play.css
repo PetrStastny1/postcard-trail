@@ -868,6 +868,17 @@
   padding: var(--space-6) var(--window-side);
 }
 
+/* Continue is the one filled action, as tall as every other; the sheet stays as narrow as the confirmation's. */
+.pause-actions .primary {
+  min-height: var(--primary-height);
+}
+
+@media (min-width: 48rem) and (min-height: 28rem) {
+  dialog.window.pause-window {
+    max-width: var(--narrow-sheet-width);
+  }
+}
+
 .elsewhere-body {
   display: grid;
   gap: var(--space-4);

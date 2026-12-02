@@ -254,14 +254,18 @@ test('silver and gold stamps look different, and the map tells a complete card b
 })
 
 test('an earned postcard, silver or gold stamp stands out 3:1 from an empty one, on the map dots and in the collection', async ({ page }) => {
+  // On the map dots the gold is the bright gold, so it is not taken for the ochre postcard: its gilded edge carries the
+  // 3:1 against an empty dot, its fill sets it apart from the postcard.
   await seedStorage(page, { settings: settingsIn('en'), ...progress })
   await page.goto('/')
   const fills = (selector: string) =>
     page.evaluate((selector) => {
-      const fill = (node: Element | null) => (node ? (getComputedStyle(node).backgroundColor.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number) : null)
+      const colour = (value: string) => (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
+      const fill = (node: Element | null) => (node ? colour(getComputedStyle(node).backgroundColor) : null)
       return ['postcard', 'silver', 'gold'].map((piece) => ({
         piece,
         earned: fill(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="true"]`)),
+        edge: colour(getComputedStyle(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="true"]`) ?? document.body).borderTopColor),
         // An empty piece shows the face behind it where its own fill is transparent.
         empty: fill(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="false"]`)),
       }))
@@ -274,16 +278,71 @@ test('an earned postcard, silver or gold stamp stands out 3:1 from an empty one,
   }
   const face = [255, 253, 248]
   await page.locator('[data-focus-id="title-map"]').click()
-  for (const { piece, earned, empty } of await fills('.map-pip')) {
+  await expect(page.locator('[data-city-ids="rome"] .map-pip[data-piece="gold"]')).toBeVisible()
+  const dots = await fills('.map-pip')
+  for (const { piece, earned, edge, empty } of dots) {
     expect(earned, `map ${piece}`).not.toBeNull()
     expect(empty).toEqual(face)
-    expect(ratio(earned as number[], face), `map ${piece}`).toBeGreaterThanOrEqual(3)
+    expect(ratio(piece === 'gold' ? edge : (earned as number[]), face), `map ${piece}`).toBeGreaterThanOrEqual(3)
   }
+  const [postcardDot, , goldDot] = dots
+  expect(goldDot.earned).toEqual([233, 176, 79])
+  expect(ratio(postcardDot.earned as number[], goldDot.earned as number[]), 'map postcard and gold').toBeGreaterThanOrEqual(2.5)
   await page.keyboard.press('Escape')
   await page.locator('[data-focus-id="title-collection"]').click()
   for (const { piece, earned } of await fills('.postcard-card .stamp')) {
     expect(ratio(earned as number[], face), `collection ${piece}`).toBeGreaterThanOrEqual(3)
   }
+})
+
+test('when the system asks for less motion while the title is open, the picture on screen stays', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/')
+  await expect(page.locator('.title-play')).toBeVisible()
+  await page.clock.runFor(3_000)
+  await expect(page.locator('.title-shot')).toHaveCount(2)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.clock.runFor(30_000)
+  await expect(page.locator('.title-shot.is-shown')).toHaveAttribute('src', /CPH06\.webp$/)
+  await expect(page.locator('.title-shot')).toHaveCount(2)
+  await expect(page.locator('.title-shot.is-shown')).toHaveCSS('animation-name', 'none')
+})
+
+test('an illustration of the title that fails to load is left out, and the loop goes on with the others', async ({ page }) => {
+  await page.clock.install()
+  await page.route('**/title/LON10.webp', (route) => route.abort())
+  let lon10Failed = false
+  page.on('requestfailed', (request) => {
+    if (request.url().endsWith('/title/LON10.webp')) lon10Failed = true
+  })
+  await page.goto('/')
+  await expect(page.locator('.title-play')).toBeVisible()
+  const shown = page.locator('.title-shot.is-shown')
+  await page.clock.runFor(3_000)
+  await expect(page.locator('.title-shot')).toHaveCount(2)
+  await page.clock.runFor(3_000)
+  await expect(shown).toHaveAttribute('src', /LIS08\.webp$/)
+  // LON10 fails during LIS08's hold, so the loop returns to the harbour, then LIS08 again.
+  await page.clock.runFor(3_000)
+  await expect.poll(() => lon10Failed).toBe(true)
+  await page.clock.runFor(3_000)
+  await expect(shown).toHaveAttribute('src', /CPH06\.webp$/)
+  await page.clock.runFor(6_000)
+  await expect(shown).toHaveAttribute('src', /LIS08\.webp$/)
+  await expect(page.locator('.title-shot')).toHaveCount(2)
+})
+
+test('on a computer the pause is a narrow sheet with Continue as tall as every filled action', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await seedGame(page, levelGame())
+  await page.goto('/?ad=cancelled')
+  await continueGame(page)
+  await expectState(page, 'question')
+  await page.keyboard.press('Escape')
+  const pause = page.locator('dialog[open]')
+  await expect(pause).toBeVisible()
+  expect((await pause.boundingBox())!.width).toBeLessThanOrEqual(448)
+  expect((await page.locator('[data-focus-id="pause-continue"]').boundingBox())!.height).toBe(64)
 })
 
 for (const size of layoutSizes) {

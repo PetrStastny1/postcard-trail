@@ -28,8 +28,8 @@ Rozvržení klíčové obrazovky (otázka a její výsledek) schválil arbitr 26
 | `--color-gold-line` | `#B98A3E` | dekorativní zlatá linka: lišty, rámy, oddělení řádku akcí; nikdy jediná hrana ovládání | 2,8:1 (jen ozdoba) |
 | `--color-correct` | `#1D6B45` | správně, s bílou | bílá 6,5:1, na podkladu 5,8:1 |
 | `--color-wrong` | `#A83A32` | chybně, s bílou | bílá 6,3:1, na podkladu 5,7:1 |
-| `--color-postcard` / `--color-silver` / `--color-gold-deep` | `#9A5A2C` / `#6B7788` / `#B07A1C` | výplň získané pohlednice (okrová), stříbrného razítka (chladná modrošedá ocel) a zlatého razítka (sytě teplé zlato se zlacenou hranou `#7A5719`); nezískaný kus je prázdný a čárkovaný | výplň proti ploše `#FFFDF8` 5,3:1 / 4,5:1 / 3,7:1, i na 8px tečkách mapy |
-| `--color-gold` | `#E9B04F` | kosočtverec hotové karty na mapě (s tmavým obrysem a číslem) | číslo 6,8:1 |
+| `--color-postcard` / `--color-silver` / `--color-gold-deep` | `#9A5A2C` / `#6B7788` / `#B07A1C` | výplň získané pohlednice (okrová), stříbrného razítka (chladná modrošedá ocel) a zlatého razítka (sytě teplé zlato se zlacenou hranou `#7A5719`); nezískaný kus je prázdný a čárkovaný | výplň proti ploše `#FFFDF8` 5,3:1 / 4,5:1 / 3,7:1 |
+| `--color-gold` | `#E9B04F` | kosočtverec hotové karty na mapě (s tmavým obrysem a číslem) a výplň zlaté tečky na mapě, aby se na 8 px nepletla s okrovou pohlednicí (2,8:1 mezi nimi) | číslo 6,8:1; zlatou tečku od prázdné odliší zlacená hrana `#7A5719` (6,5:1) |
 
 **Písmo.**
 - Logo, titulky lišt, nadpisy oken a oddílů, názvy úrovní a karet, skóre a čísla voleb: Bodoni Moda (patkové ve stylu Didot/Bodoni), řez 500–600, nikdy vlasový 400. Logo a titulky lišt verzálkami s prostrkáním (0,14 em a 0,08 em, do 400 px šířky 0,04 em). Písmo je vložené s hrou: `public/fonts/bodoni-moda.woff2`, 45 104 B, proměnná váha 400–700 a optická velikost, podmnožina latinka + latinka rozšířená A (všechny české znaky); zdroj [google/fonts ofl/bodonimoda](https://github.com/google/fonts/tree/main/ofl/bodonimoda), verze 2.005, licence SIL OFL 1.1 v `public/fonts/OFL.txt`. Žádné Google Fonts ani CDN za běhu. Řádkové metriky písma jsou v `@font-face` zkrácené na jeho skutečné glyfy (`ascent-override` 103 %, `descent-override` 27 %).
@@ -45,7 +45,7 @@ Rozvržení klíčové obrazovky (otázka a její výsledek) schválil arbitr 26
 | Štítky, sázka, popisek scény | 14 px | 16 px |
 | Titulek lišty | 17 px (do 400 px šířky 15 px s menším prostrkáním; na 320 px smí dlouhý titulek na druhý řádek) | 20 px |
 | Text oznámení nad obrazovkou | 14 px | 19 px |
-| Okno nad obrazovkou | šířka do 640 px | šířka do 768 px, sloupec karty v detailu města 272 px |
+| Okno nad obrazovkou | šířka do 640 px; pauza a potvrzení 448 px | šířka do 768 px, sloupec karty v detailu města 272 px; pauza a potvrzení 448 px, „Pokračovat“ 64 px |
 | Nadpisy obrazovek, logo | 24–40 px, logo 36–56 px | stejně |
 | Výška voleb | 44 px | 64 px |
 | Tlačítka, žolíky, přepínače | 44 px | 56 px |

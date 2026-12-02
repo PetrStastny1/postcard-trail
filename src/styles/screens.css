@@ -728,7 +728,7 @@
 /* Over the city detail the route change is a smaller sheet, and only the scrim right under it dims the screen. */
 @media (min-width: 48rem) and (min-height: 28rem) {
   dialog.window.window-narrow {
-    max-width: 28rem;
+    max-width: var(--narrow-sheet-width);
   }
 }
 
@@ -1139,6 +1139,14 @@ dialog.window:has(~ dialog.window-narrow[open])::backdrop {
 
 .map-pip[data-earned='true'] {
   border-color: var(--stamp-edge, var(--color-ink));
+}
+
+/*
+ * On the 8 px dots of the map the deep gold would pass for the ochre postcard beside it; there the gold is the bright
+ * gold, told from an empty dot by its gilded edge.
+ */
+.map-pip[data-piece='gold'] {
+  --stamp-fill: var(--color-gold);
 }
 
 .stamp[data-earned='false'] {

@@ -56,8 +56,11 @@ export function titleScene({ still }: { still: boolean }): HTMLElement {
     image.classList.add('is-filmed', 'is-shown')
   }
 
+  // The system may ask for less motion while the title is open; from then on the picture on screen stays.
+  const lessMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
   function next(): void {
-    if (!figure.isConnected) return
+    if (!figure.isConnected || lessMotion.matches) return
     const following = (shown + 1) % shots.length
     // The next one once it is ready; back to the first when the rest could not load; else the shot on screen stays.
     const target = following < loaded.length ? following : failed ? 0 : shown
@@ -71,7 +74,7 @@ export function titleScene({ still }: { still: boolean }): HTMLElement {
 
   function schedule(): void {
     window.setTimeout(() => {
-      if (figure.isConnected) preloadNext()
+      if (figure.isConnected && !lessMotion.matches) preloadNext()
     }, hold / 2)
     window.setTimeout(next, hold)
   }

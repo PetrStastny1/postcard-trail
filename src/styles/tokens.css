@@ -152,6 +152,7 @@
   --choice-key: 26px;
   --play-max-width: 1360px;
   --sheet-width: 40rem; /* a window over the screen on a tablet or a computer */
+  --narrow-sheet-width: 28rem; /* the pause and the confirmations */
   --city-card-width: 14rem; /* the card column of the city detail in a sheet */
 
   /* Motion from brief §8 */
