@@ -9,11 +9,12 @@ Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.
 - Kontrola celku (`.handoff/TASK.md` z K1–K23): reviewer bez blockeru a majoru, QA 36 scénářů prošlo (2 neověřené v UI, jen unit testy), vizuální kontrola bez blockeru a majoru. Opravy po kontrole celku (`wp/release-fixes`: stabilní contrast a flows testy, K2 při dvou kartách, obrys mapy, vizuální drobnosti) mergnuté (dad45b0).
 - WP7 (2. 12. 2026, Petrův pokyn): finální scény Vídně a Varšavy převedené podle BRIEF §9, `placeholders.json` prázdný, texty podle obrázků a redakční kontrola (LOG 2. 12.), mergnuté do PR #10.
 - WP8 (2. 12. 2026, Petrovo povolení): denní skóre ukládá výsledky otázek dne, „dnes už odehráno“ ukazuje přesné ✓/✗; starší záznamy přes pojistky z WP5. Mergnuté do PR #10.
+- Nový vizuální styl (2. 12. 2026): tři varianty v `docs/design/style-variants/`, Petr zvolil B v denní verzi; WP9 „denní přístav“ (celoplošný denní úvod z ilustrací, galerijní rámy, Bodoni Moda, denní paleta, větší ovládání na počítači, kontrast AA) mergnuté do PR #10 po 2 kolech kontroly.
 - Lokálně na release větvi: lint, typecheck, test 540, build, build:poki, build:crazygames, e2e 591 (před opravami) a 607 ve větvi oprav.
 
 ## Běží
 
-- Nic. PR #10 je otevřený, CI na c215405 zelené. Nasazení na GitHub Pages z `release/mixed-runs` provedl Petr 2. 12. 2026 (spuštění z této session zablokoval systém oprávnění). Petr přijal všechny body k potvrzení (LOG 2. 12.).
+- CI PR #10 po WP9. PR #10 je otevřený. Nasazení na GitHub Pages z `release/mixed-runs` provedl Petr 2. 12. 2026 (spuštění z této session zablokoval systém oprávnění). Petr přijal všechny body k potvrzení (LOG 2. 12.).
 
 ## Čeká
 
@@ -30,6 +31,7 @@ Vyřešené během stavby: specifikace logiky a uložení (WP6), obrys mapy na v
 - Na nízkém rámu na šířku se po posunu výsledku může rozříznout řádek sázky (otázka je ošetřená).
 - Kaspické moře je z obrysu mapy vypuštěné (potvrdil Petr 2. 12.).
 - Test kontrastu souhrnu denní výzvy (`e2e/contrast.spec.ts`) jednou lokálně naměřil nižší kontrast během animace; při opakování 115/115 prošel.
+- Vzhled: tlačítka bez verzálek a bez ikon proti variantě B (k potvrzení Petrem, LOG 2. 12.); přechod obrazovek bez oddálení; na 320 px se titulek „Denní výzva hotová“ zalomí na dva řádky; úvod na skutečných zařízeních neověřený.
 - Obsah: DUB08 (Four Courts mají také kupoli), HEL05 (chybné volby nejsou kašny), ATH01 text otázky napovídá státní budovu, `verifiedOn` měst zůstává 26. 11., PAR03 (Marne a Oise mimo vlastní Paříž, potvrdil Petr 2. 12.).
 - `GameMode` v kontraktu platformy opakuje hodnoty `Difficulty`.
 - Firefox je ověřený jen v CI (lokální Playwright Firefox na macOS 27 se nespustí).
