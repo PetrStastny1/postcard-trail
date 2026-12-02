@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
-import { expectState, recordedEvents, savedSection, seedGame, storageKey } from './game.ts'
+import { dailyQuestionResults, expectState, recordedEvents, savedSection, seedGame, storageKey } from './game.ts'
 import { dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
 /*
@@ -64,7 +64,8 @@ async function expectRewardsOf(tabB: Page, kind: Kind) {
     expect(Object.values((await savedSection(tabB, 'games')) as object)).toEqual([{ level: 'easy', correct: 4 }])
     expect(await savedSection(tabB, 'unlocked-levels')).toEqual(['easy', 'hard'])
   } else {
-    expect(await savedSection(tabB, 'daily-scores')).toEqual({ [today]: { correct: 2, questionCount: 5 } })
+    const questions = dailyQuestionResults(dailyGameBeforeLastNext(today, 2), ['correct', 'correct', 'wrong', 'wrong', 'wrong'])
+    expect(await savedSection(tabB, 'daily-scores')).toEqual({ [today]: { correct: 2, questionCount: 5, questions } })
   }
 }
 

@@ -1,9 +1,10 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { Catalog, Difficulty, Locale, Route, Stop } from '../src/content/types.ts'
-import { dailyChallenge, startDailyGame } from '../src/game/logic/dailyChallenge.ts'
+import { dailyChallenge, startDailyGame, type DailyQuestionResult } from '../src/game/logic/dailyChallenge.ts'
 import { startLevelGame, type GameQuestion, type GameState } from '../src/game/logic/game.ts'
 import { firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
+import type { StopOutcome } from '../src/game/logic/run.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
 
 export const storageKey = (section: string) => `postcard-trail:${section}`
@@ -56,6 +57,11 @@ export function dailyGame(utcDate: string, gameId = 'seeded-daily'): GameState {
   const challenge = dailyChallenge(catalog, utcDate)
   if (!challenge) throw new Error(`No daily challenge on ${utcDate}`)
   return startDailyGame({ challenge, stops: [...allStops.values()], gameId, startedAtMs: 1, progress: firstPlayerProgress(catalog), catalog, untimed: false })
+}
+
+/** The question results a daily score saves for `game` played with `outcomes`, in slot order. */
+export function dailyQuestionResults(game: GameState, outcomes: StopOutcome[]): DailyQuestionResult[] {
+  return game.stops.map((question, index) => ({ cityId: question.cityId, questionId: question.stopId, outcome: outcomes[index] }))
 }
 
 /** The saved game as the page stored it. */

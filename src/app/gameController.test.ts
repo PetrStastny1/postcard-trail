@@ -279,7 +279,8 @@ test('a daily game completes with the daily events', () => {
     { name: 'game_completed', mode: 'daily', correct: 5, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 5 },
   ])
-  assert.deepEqual(storage.loadDailyScores(), { '2026-12-05': { correct: 5, questionCount: 5 } })
+  const questions = challenge.slots.map((slot) => ({ cityId: slot.cityId, questionId: slot.questionId, outcome: 'correct' }))
+  assert.deepEqual(storage.loadDailyScores(), { '2026-12-05': { correct: 5, questionCount: 5, questions } })
   assert.ok(calls.lastIndexOf('gameplayStop') > calls.lastIndexOf('gameplayStart'), 'the summary stops play')
   assert.equal(completions[0].summary.kind, 'daily')
 })

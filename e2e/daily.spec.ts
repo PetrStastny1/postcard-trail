@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { answer, catalog, cityName, correctChoice, dailyGame, expectState, levelGame, recordedEvents, savedGame, savedSection, seedGame, seedStorage, stopById, storageKey, textOutsideChoices, wrongChoice } from './game.ts'
+import { answer, catalog, cityName, correctChoice, dailyGame, dailyQuestionResults, expectState, levelGame, playQuestions, recordedEvents, savedGame, savedSection, seedGame, seedStorage, stopById, storageKey, textOutsideChoices, wrongChoice } from './game.ts'
 import { windowHome } from './screens.ts'
 
 const today = '2026-12-05'
@@ -241,4 +241,58 @@ test('a day done whose right answers are missing from the progress shows no city
   await expect(daily(page).locator('.result-city[data-correct="false"]')).toHaveCount(0)
   await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId, 'cs')}, výsledek neznámý`))
   await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Bez značky: hra si ukládá jen dnešní skóre, ne které odpovědi byly správně.')
+})
+
+test('a day played shows exactly the cities right and wrong today, also where a question right before was wrong today', async ({ page }) => {
+  const slots = dailyGame(today).stops
+  const ids = slots.map((question) => question.stopId)
+  // Every question of the day answered right before: the progress alone could not tell which were wrong today.
+  await seedStorage(page, { 'route-migration': { formatNoticePending: false }, 'correct-questions': ids, 'played-questions': ids })
+  await openDailyOn(page, `${today}T08:00:00Z`)
+  await page.getByRole('button', { name: 'Start' }).click()
+  const outcomes = ['correct', 'wrong', 'correct', 'wrong', 'wrong'] as const
+  await playQuestions(page, [...outcomes])
+  await expect(page.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
+  await expect(page.locator('.summary-score-value')).toHaveText('2/5')
+  expect((await savedSection<Record<string, unknown>>(page, 'daily-scores'))[today]).toEqual({
+    correct: 2,
+    questionCount: 5,
+    questions: dailyQuestionResults(dailyGame(today), [...outcomes]),
+  })
+
+  await windowHome(page).click()
+  await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${outcomes[index] === 'correct' ? ', correct' : ', not correct'}`))
+  await expect(daily(page).locator('.result-city[data-correct="unknown"]')).toHaveCount(0)
+  await expect(daily(page).locator('.daily-unknown-note')).toHaveCount(0)
+  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
+
+  // The verdicts stay after a reload, whatever the progress says.
+  await rewriteAndOpenDaily(page, { 'correct-questions': [] })
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${outcomes[index] === 'correct' ? ', correct' : ', not correct'}`))
+})
+
+test('a day done saved without its question results, or with results that contradict the score, shows no verdict where the progress cannot tell', async ({ page }) => {
+  const slots = dailyGame(today).stops
+  const ids = slots.map((question) => question.stopId)
+  const results = dailyQuestionResults(dailyGame(today), ['correct', 'correct', 'correct', 'wrong', 'wrong'])
+  await seedStorage(page, {
+    'route-migration': { formatNoticePending: false },
+    'daily-scores': { [today]: { correct: 2, questionCount: 5 } },
+    'correct-questions': ids,
+    'played-questions': ids,
+  })
+  await openDailyOn(page, `${today}T08:00:00Z`)
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
+  await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Without a mark: the game keeps only today’s score, not which answers were right.')
+
+  // Three right in the results but a score of two: the results are not used.
+  await rewriteAndOpenDaily(page, { 'daily-scores': { [today]: { correct: 2, questionCount: 5, questions: results } } })
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
+  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
+
+  // The same results with a matching score are shown.
+  await rewriteAndOpenDaily(page, { 'daily-scores': { [today]: { correct: 3, questionCount: 5, questions: results } } })
+  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 3 ? ', correct' : ', not correct'}`))
+  await expect(daily(page).locator('.daily-unknown-note')).toHaveCount(0)
 })

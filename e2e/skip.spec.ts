@@ -3,7 +3,7 @@ import type { Locale, Stop } from '../src/content/types.ts'
 import type { GameState } from '../src/game/logic/game.ts'
 import { reduceRun } from '../src/game/logic/run.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
-import { correctChoice, dailyGame, expectState, installClock, levelGame, pauseClock, recordedEvents, savedSection, seedStorage, seededStops, stopById } from './game.ts'
+import { correctChoice, dailyGame, dailyQuestionResults, expectState, installClock, levelGame, pauseClock, recordedEvents, savedSection, seedStorage, seededStops, stopById } from './game.ts'
 
 type RunState = GameState
 const paris = { stops: seededStops }
@@ -330,7 +330,8 @@ test('the daily challenge offers the skip from its third question, where it work
     { name: 'game_completed', mode: 'daily', correct: 2, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 2 },
   ])
-  expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 2, questionCount: 5 } })
+  const questions = dailyQuestionResults(run, ['correct', 'correct', 'skipped', 'wrong', 'wrong'])
+  expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 2, questionCount: 5, questions } })
 })
 
 const hint = (page: Page) => page.locator('.pause-hint')

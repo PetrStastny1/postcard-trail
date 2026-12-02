@@ -8,6 +8,7 @@ import {
   continueGame,
   correctChoice,
   dailyGame,
+  dailyQuestionResults,
   expectState,
   levelGame,
   playStops,
@@ -130,7 +131,7 @@ test('a saved daily game keeps the place hidden and completes after the fifth Ne
     { name: 'game_completed', mode: 'daily', correct: 5, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 5 },
   ])
-  expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 5, questionCount: 5 } })
+  expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 5, questionCount: 5, questions: dailyQuestionResults(game, ['correct', 'correct', 'correct', 'correct', 'correct']) } })
   await page.locator('.window-bar').getByRole('button', { name: 'Home' }).click()
   await expect(stars(page)).toHaveText('★ 00 stars in total')
   await expect(page.locator('.title-progress li').nth(3)).toHaveText('streak 1 day')
