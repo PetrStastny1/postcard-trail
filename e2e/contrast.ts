@@ -229,3 +229,47 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
   expect(problems, where).toEqual([])
   return { texts: samples.length, rings: measured.length, inactive, lowestText, lowestRing }
 }
+
+/**
+ * WCAG 1.4.11: the edge of every visible control and collection piece matched by `selector` stands out 3:1 from the
+ * ground just outside it, read from the screen at the middle of each side. Returns the lowest ratio.
+ */
+export async function expectEdgesStandOut(page: Page, where: string, selector: string): Promise<number> {
+  const edges = await page.evaluate((selector) => {
+    const parse = (value: string) => (value.match(/[\d.]+/g) ?? []).map(Number)
+    const layer: ParentNode = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document
+    return [...layer.querySelectorAll<HTMLElement>(selector)]
+      .filter((node) => node.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && parseFloat(getComputedStyle(node).borderTopWidth) > 0)
+      .map((node) => {
+        const style = getComputedStyle(node)
+        const box = node.getBoundingClientRect()
+        const outside = 3
+        return {
+          name: `${node.tagName.toLowerCase()}.${node.className} "${(node.getAttribute('aria-label') ?? node.textContent ?? '').trim().slice(0, 30)}"`,
+          edge: parse(style.borderTopColor).slice(0, 3),
+          points: [
+            [box.left + box.width / 2, box.top - outside],
+            [box.left + box.width / 2, box.bottom + outside],
+            [box.left - outside, box.top + box.height / 2],
+            [box.right + outside, box.top + box.height / 2],
+          ].filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight) as [number, number][],
+        }
+      })
+  }, selector)
+  expect(edges.length, `${where}: edges found`).toBeGreaterThan(0)
+  const screen = await shot(page, false)
+  const grounds = await readPixels(page, screen, edges.flatMap((edge) => edge.points))
+  let read = 0
+  let lowest = Infinity
+  const problems: string[] = []
+  for (const edge of edges) {
+    for (const ground of grounds.slice(read, read + edge.points.length)) {
+      const ratio = contrast(edge.edge, ground)
+      lowest = Math.min(lowest, ratio)
+      if (ratio < 3) problems.push(`edge of ${edge.name} ${ratio.toFixed(2)}:1 < 3:1`)
+    }
+    read += edge.points.length
+  }
+  expect(problems, where).toEqual([])
+  return lowest
+}

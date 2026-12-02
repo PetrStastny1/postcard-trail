@@ -217,12 +217,14 @@
   line-height: var(--leading-tight);
 }
 
+/* Over the picture a light ring around the sea-blue edge parts the button from any scene, dark or light. */
 .zoom-button {
   position: absolute;
   right: calc(var(--frame-mat) + var(--space-2));
   bottom: calc(var(--frame-mat) + var(--space-2));
   border: var(--border-control) solid var(--color-sea);
   background: var(--color-surface);
+  box-shadow: 0 0 0 var(--space-1) var(--color-surface);
   color: var(--color-ink);
 }
 

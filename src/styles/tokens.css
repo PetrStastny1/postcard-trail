@@ -101,7 +101,7 @@
   --text-control: 1rem; /* choices and controls 16 px */
   --text-small: 0.875rem;
   --text-mark: 0.8125rem; /* the count in a complete card's diamond on the map */
-  --text-score: clamp(3.5rem, 2.5rem + 5vw, 5rem);
+  --text-score: clamp(3rem, 2rem + 5vmin, 5rem); /* 48–80 px, lower on a short landscape screen */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
