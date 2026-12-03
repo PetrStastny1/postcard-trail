@@ -136,7 +136,11 @@ for (const locale of ['en', 'cs'] as const) {
       test(`the title over its illustrations at ${size.width} × ${size.height}`, async ({ page }) => {
         await seedStorage(page, { settings })
         await page.setViewportSize(size)
-        await page.clock.install()
+        // Paused from the start, the loop moves only by `runFor`: on a slow machine a running clock would bring the next
+        // shot while one is still measured, cancelling the fade the measure waits for.
+        const start = new Date('2026-12-05T08:00:00Z')
+        await page.clock.install({ time: start })
+        await page.clock.pauseAt(start)
         await page.goto('/')
         await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
         await measureTitleOverEachShot(page, `title ${size.width} × ${size.height}`)

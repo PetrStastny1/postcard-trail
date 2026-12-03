@@ -18,16 +18,25 @@ interface RingSample {
    * from just inside to just outside.
    */
   sides: [number, number][][][]
+  /** Both images are cut to this part of the window, so a ring is drawn and decoded around its control only. */
+  clip: Clip
   focused: string
   unfocused: string
 }
 
+interface Clip {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
 /** Draws the screen as it is, or with every text and focus ring made transparent, and returns it as a data URL. */
-async function shot(page: Page, hideText: boolean): Promise<string> {
+async function shot(page: Page, hideText: boolean, clip?: Clip): Promise<string> {
   const style = hideText
     ? await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important }' })
     : null
-  const png = await page.screenshot({ animations: 'disabled', caret: 'hide', scale: 'css' })
+  const png = await page.screenshot({ animations: 'disabled', caret: 'hide', scale: 'css', clip })
   await style?.evaluate((node) => (node as Element).remove())
   return `data:image/png;base64,${png.toString('base64')}`
 }
@@ -74,6 +83,9 @@ async function visibleTexts(page: Page): Promise<{ samples: TextSample[]; inacti
   return found
 }
 
+/** How far around a control its focus ring and halo are read; the outline offset and width are a few pixels. */
+const ringClipMargin = 16
+
 /**
  * Draws every control of the top layer without and with keyboard focus and returns both images and, per side,
  * points across its focus ring: the ring is seen where those pixels change from what was drawn there before.
@@ -93,11 +105,17 @@ async function focusRings(page: Page): Promise<RingSample[]> {
   await page.keyboard.press('Shift')
   for (let index = 0; index < count; index++) {
     const probe = page.locator(`[data-ring-probe="${index}"]`)
-    await probe.evaluate((node) => {
+    const clip = await probe.evaluate((node, margin) => {
       node.scrollIntoView({ block: 'nearest', inline: 'nearest' })
       ;(document.activeElement as HTMLElement | null)?.blur()
-    })
-    const unfocused = await shot(page, false)
+      const box = node.getBoundingClientRect()
+      const left = Math.max(0, Math.floor(box.left - margin))
+      const top = Math.max(0, Math.floor(box.top - margin))
+      const right = Math.min(innerWidth, Math.ceil(box.right + margin))
+      const bottom = Math.min(innerHeight, Math.ceil(box.bottom + margin))
+      return { x: left, y: top, width: right - left, height: bottom - top }
+    }, ringClipMargin)
+    const unfocused = await shot(page, false, clip)
     const ring = await probe.evaluate((node: HTMLElement) => {
       node.focus()
       const style = getComputedStyle(node)
@@ -122,7 +140,9 @@ async function focusRings(page: Page): Promise<RingSample[]> {
       return { name, sides: sides.map((places) => (inside(places) ? places : [])) }
     })
     expect(ring.sides.flat(2).length, `${ring.name} shows a focus ring`).toBeGreaterThan(0)
-    rings.push({ ...ring, unfocused, focused: await shot(page, false) })
+    const outside = ring.sides.flat(2).filter(([x, y]) => x < clip.x || y < clip.y || x >= clip.x + clip.width || y >= clip.y + clip.height)
+    expect(outside, `${ring.name}: the ring lies within ${ringClipMargin} px of the control`).toEqual([])
+    rings.push({ ...ring, clip, unfocused, focused: await shot(page, false, clip) })
   }
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
   return rings
@@ -203,7 +223,7 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
   let lowestRing = Infinity
   const measured = rings ? await focusRings(page) : []
   for (const ring of measured) {
-    const points = ring.sides.flat(2)
+    const points = ring.sides.flat(2).map(([x, y]) => [x - ring.clip.x, y - ring.clip.y] as [number, number])
     const [before, after] = await Promise.all([readPixels(page, ring.unfocused, points), readPixels(page, ring.focused, points)])
     let ringRead = 0
     ring.sides.forEach((places, sideIndex) => {
