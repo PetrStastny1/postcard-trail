@@ -87,6 +87,7 @@ Rozvržení klíčové obrazovky (otázka a její výsledek) schválil arbitr 26
 **Na šířku.**
 - Scéna vlevo, velikost podle výšky.
 - Vpravo panel, ve kterém otázka, sázka, volby a řádek akcí tvoří jednu skupinu svisle na střed. Panel se posouvá jen při dlouhém textu.
+- Na počítači (šířka ≥ 1024 px a výška ≥ 720 px) roste scéna s výškou okna, dokud panelu zbývá aspoň 30rem (panel nejvýš 46rem). Stopa zůstává pod lištou (lícuje s ní nápověda u pauzy), scéna s panelem stojí uprostřed výšky pod ní a nejvýš 32 px od ní, boční okraj bloku roste z 16 px na 1024 px šířky na 32 px od 1280 px. Panel je vysoký jako scéna, takže skupina otázky i výsledku je svisle na středu obrázku. Ověřuje `e2e/play-layout.spec.ts` na 1440 × 900, 1920 × 1080 a 2560 × 1440.
 - Výsledek (K15): hned po odpovědi bez vstupu hráče je celá věta po odpovědi uvnitř viditelné plochy a nezakrývá ji přilepený řádek, stín ani horní pruh; vidět je i verdikt, „Další“, zvolená a správná volba. Na nízkém rámu na šířku (výška do 30rem: 568 × 320, 640 × 360, 844 × 390) proto výsledek ponechá jen zvolenou a správnou volbu (ostatní volby a místa po 50:50 zmizí) a panel posune na konec, otázka smí odjet nahoru. Vyšší obrazovky na šířku (tablet, 1440 × 900) ukazují ve výsledku všechny čtyři volby. Ověřuje `e2e/result-landscape.spec.ts` nad všemi 200 otázkami v EN i CS na 568 × 320, 640 × 360 a 844 × 390 po správné, chybné odpovědi, vypršení a po 50:50, i s fontem DejaVu Sans.
 
 **Stavy.**
