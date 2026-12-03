@@ -2,7 +2,7 @@
 
 **Trasa** — Královský palác → Almudena → Plaza Mayor → Sol → Gran Vía → Paseo del Prado → Retiro.
 **Pohlednice** — scéna MAD09.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: MAD10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: MAD10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Místo a věta po odpovědi MAD08 a věta po odpovědi MAD10 upraveny 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## MAD01 · Lehká
 
@@ -83,13 +83,13 @@
 
 ## MAD08 · Těžká
 
-- **Místo CS / EN** — U vstupu k soše Velázqueze / By the entrance with the Velázquez statue.
+- **Místo CS / EN** — U vchodu se sochou Velázqueze / By the entrance with the Velázquez statue.
 - **Scéna** — Nízké světlé muzeum s klasickým portikem a sedící sochou před vchodem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Světlé muzeum s portikem a sedící sochou před vstupem / A pale museum with a portico and a seated figure before its entrance.
 - **CS** — Kterou stavbu máš před sebou? **Muzeum Prado** · Reina Sofía · Muzeum Thyssen-Bornemisza · Muzeum Sorolla.
 - **EN** — Which building is in front of you? **Prado Museum** · Reina Sofía · Thyssen-Bornemisza Museum · Sorolla Museum.
-- **Po odpovědi CS** — U vstupu k soše Velázqueze je dobře vidět nízké světlé muzeum s klasickým portikem a sedící sochou před vchodem.
-- **After answering EN** — By the entrance with the Velázquez statue, you can see a low pale museum with a classical portico and a seated figure at the entrance.
+- **Po odpovědi CS** — Muzeum Prado má nízké světlé průčelí s klasickým portikem a před vchodem sedící sochu Velázqueze.
+- **After answering EN** — The Prado Museum has a low pale front with a classical portico and a seated statue of Velázquez by the entrance.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Museo_del_Prado>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Museo_del_Prado_2016_(25185969599).jpg>)
 
 ## MAD09 · Expert
@@ -112,7 +112,7 @@
 - **Popis scény CS / EN** — Skleněné stěny a železná konstrukce se třemi rameny u jezírka / Glass walls and a three-armed iron framework beside a pond.
 - **CS** — Která stavba s vysokými štíty stojí u malého jezírka ve velkém madridském parku? **Křišťálový palác** · Palacio de Velázquez · Královská observatoř · Palacio de Cibeles.
 - **EN** — Which building with tall gables stands by a small pond in a large Madrid park? **Crystal Palace** · Palacio de Velázquez · Royal Observatory · Palacio de Cibeles.
-- **Po odpovědi CS** — U malého parkového jezírka jsou dobře vidět skleněné stěny a železná konstrukce se třemi rameny.
-- **After answering EN** — By a small park pond, you can see glass walls and a three-armed iron framework.
+- **Po odpovědi CS** — Křišťálový palác u malého parkového jezírka má skleněné stěny a železnou konstrukci se třemi rameny.
+- **After answering EN** — The Crystal Palace by a small park pond has glass walls and a three-armed iron framework.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Palacio_de_Cristal_del_Retiro>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Palacio_de_Cristal,_Retiro,_Madrid.jpg>)
 - **Rozlišovací znak** — Křišťálový palác je skleněný pavilon s železným rámem a vysokými štíty u jezírka. Palác Velázquez má masivní zdi, hvězdárna a Cibeles jiné siluety.

@@ -1,10 +1,10 @@
 # Převod finálních scén
 
-Záznam převodu finálních scén v `public/scenes/` z 29. 11. 2026, Vídeň a Varšava z 2. 12. 2026. Postup, práh a limit určuje BRIEF §9, odstavec „Převod finálních scén“: nástroj sharp 0.34.5 (libvips 8.17.3, libwebp 1.6.0), reference `resize(1280, 1280, { kernel: 'lanczos3' })`, kódování `webp({ quality: q, effort: 6, smartSubsample: true })`, metrika SSIMULACRA 2 (Python port `ssimulacra2` 0.3.0) a nejnižší celé q v rozsahu 50–100, při kterém má výsledný soubor S2 ≥ 80,0, nejvýš 1 000 000 B.
+Záznam převodu finálních scén v `public/scenes/` z 29. 11. 2026, Vídeň a Varšava z 2. 12. 2026, přegenerované AMS08, ATH02, ATH08, LIS07, P04, P06, PAR03 a REY02 z 3. 12. 2026. Postup, práh a limit určuje BRIEF §9, odstavec „Převod finálních scén“: nástroj sharp 0.34.5 (libvips 8.17.3, libwebp 1.6.0), reference `resize(1280, 1280, { kernel: 'lanczos3' })`, kódování `webp({ quality: q, effort: 6, smartSubsample: true })`, metrika SSIMULACRA 2 (Python port `ssimulacra2` 0.3.0) a nejnižší celé q v rozsahu 50–100, při kterém má výsledný soubor S2 ≥ 80,0, nejvýš 1 000 000 B.
 
 Zdroje jsou PNG 1254 × 1254 RGB bez alfa kanálu ze složky `~/Documents/Projekty/hry/postcard-trail-obrazky/`: 170 scén 17 měst a 20 scén Vídně a Varšavy (dodané 2. 12. 2026) z `hotove/`, všech deset scén Stockholmu ze `stockholm-nove/`. Fotografie ani zdrojová PNG nejsou v repozitáři.
 
-Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsledného souboru proti referenci 1280 px, `bajty` je velikost souboru `public/scenes/<ID>.webp`. Celkem 200 scén všech 20 měst, q 78–89 (medián 83), S2 80,001–81,273, 236 470–576 558 B na scénu, dohromady 75 870 334 B. Z toho Vídeň a Varšava (2. 12. 2026): 20 scén, q 81–86 (medián 83), S2 80,038–81,151, 247 944–505 158 B na scénu, dohromady 7 478 374 B; u každé má q − 1 S2 pod 80,0. Seznam zástupných scén `public/scenes/placeholders.json` je prázdný.
+Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsledného souboru proti referenci 1280 px, `bajty` je velikost souboru `public/scenes/<ID>.webp`. Celkem 200 scén všech 20 měst, q 78–89 (medián 83), S2 80,001–81,273, 236 470–576 558 B na scénu, dohromady 75 668 588 B. Přegenerované scény (3. 12. 2026): 8 scén z `hotove/`, q 80–88, S2 80,031–80,530, 260 214–396 662 B na scénu; u každé má q − 1 S2 pod 80,0. Z toho Vídeň a Varšava (2. 12. 2026): 20 scén, q 81–86 (medián 83), S2 80,038–81,151, 247 944–505 158 B na scénu, dohromady 7 478 374 B; u každé má q − 1 S2 pod 80,0. Seznam zástupných scén `public/scenes/placeholders.json` je prázdný.
 
 | ID | q | S2 | bajty | zdroj |
 |---|---:|---:|---:|---|
@@ -15,17 +15,17 @@ Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsl
 | AMS05 | 86 | 80,899 | 361706 | `hotove/AMS05.png` |
 | AMS06 | 80 | 80,355 | 474204 | `hotove/AMS06.png` |
 | AMS07 | 82 | 80,298 | 393038 | `hotove/AMS07.png` |
-| AMS08 | 85 | 80,630 | 317074 | `hotove/AMS08.png` |
+| AMS08 | 85 | 80,520 | 333122 | `hotove/AMS08.png` (3. 12. 2026) |
 | AMS09 | 84 | 80,562 | 345838 | `hotove/AMS09.png` |
 | AMS10 | 83 | 80,287 | 367600 | `hotove/AMS10.png` |
 | ATH01 | 82 | 80,426 | 264674 | `hotove/ATH01.png` |
-| ATH02 | 81 | 80,330 | 457636 | `hotove/ATH02.png` |
+| ATH02 | 83 | 80,327 | 340324 | `hotove/ATH02.png` (3. 12. 2026) |
 | ATH03 | 83 | 80,101 | 374268 | `hotove/ATH03.png` |
 | ATH04 | 83 | 80,711 | 469782 | `hotove/ATH04.png` |
 | ATH05 | 84 | 80,095 | 323936 | `hotove/ATH05.png` |
 | ATH06 | 82 | 80,293 | 412250 | `hotove/ATH06.png` |
 | ATH07 | 82 | 80,149 | 438148 | `hotove/ATH07.png` |
-| ATH08 | 83 | 80,684 | 381306 | `hotove/ATH08.png` |
+| ATH08 | 85 | 80,462 | 345302 | `hotove/ATH08.png` (3. 12. 2026) |
 | ATH09 | 83 | 80,435 | 410376 | `hotove/ATH09.png` |
 | ATH10 | 82 | 80,636 | 415074 | `hotove/ATH10.png` |
 | B01 | 84 | 80,420 | 399560 | `hotove/B01.png` |
@@ -104,7 +104,7 @@ Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsl
 | LIS04 | 80 | 80,484 | 390634 | `hotove/LIS04.png` |
 | LIS05 | 86 | 80,510 | 428314 | `hotove/LIS05.png` |
 | LIS06 | 82 | 80,146 | 367744 | `hotove/LIS06.png` |
-| LIS07 | 81 | 80,292 | 420616 | `hotove/LIS07.png` |
+| LIS07 | 80 | 80,166 | 396662 | `hotove/LIS07.png` (3. 12. 2026) |
 | LIS08 | 84 | 80,428 | 331684 | `hotove/LIS08.png` |
 | LIS09 | 81 | 80,078 | 401568 | `hotove/LIS09.png` |
 | LIS10 | 85 | 80,384 | 348008 | `hotove/LIS10.png` |
@@ -141,16 +141,16 @@ Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsl
 | P01 | 82 | 80,289 | 317414 | `hotove/P01.png` |
 | P02 | 84 | 81,032 | 344094 | `hotove/P02.png` |
 | P03 | 81 | 80,161 | 464646 | `hotove/P03.png` |
-| P04 | 81 | 80,113 | 383064 | `hotove/P04.png` |
+| P04 | 82 | 80,530 | 375772 | `hotove/P04.png` (3. 12. 2026) |
 | P05 | 84 | 80,222 | 370780 | `hotove/P05.png` |
-| P06 | 82 | 80,782 | 305510 | `hotove/P06.png` |
+| P06 | 83 | 80,385 | 355530 | `hotove/P06.png` (3. 12. 2026) |
 | P07 | 81 | 80,075 | 435752 | `hotove/P07.png` |
 | P08 | 82 | 80,119 | 516970 | `hotove/P08.png` |
 | P09 | 82 | 80,024 | 353098 | `hotove/P09.png` |
 | P10 | 82 | 80,199 | 381542 | `hotove/P10.png` |
 | PAR01 | 85 | 80,182 | 309964 | `hotove/PAR01.png` |
 | PAR02 | 84 | 80,839 | 301162 | `hotove/PAR02.png` |
-| PAR03 | 82 | 80,151 | 346696 | `hotove/PAR03.png` |
+| PAR03 | 84 | 80,031 | 260214 | `hotove/PAR03.png` (3. 12. 2026) |
 | PAR04 | 85 | 80,381 | 241318 | `hotove/PAR04.png` |
 | PAR05 | 85 | 80,506 | 313342 | `hotove/PAR05.png` |
 | PAR06 | 84 | 80,083 | 358832 | `hotove/PAR06.png` |
@@ -159,7 +159,7 @@ Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsl
 | PAR09 | 84 | 80,001 | 373446 | `hotove/PAR09.png` |
 | PAR10 | 82 | 80,524 | 379540 | `hotove/PAR10.png` |
 | REY01 | 84 | 80,271 | 245058 | `hotove/REY01.png` |
-| REY02 | 88 | 80,796 | 262326 | `hotove/REY02.png` |
+| REY02 | 88 | 80,417 | 265556 | `hotove/REY02.png` (3. 12. 2026) |
 | REY03 | 82 | 80,219 | 387862 | `hotove/REY03.png` |
 | REY04 | 83 | 80,441 | 403312 | `hotove/REY04.png` |
 | REY05 | 85 | 80,376 | 347312 | `hotove/REY05.png` |

@@ -2,7 +2,7 @@
 
 **Trasa** — Westminster → Victoria Tower Gardens → Westminster Bridge → South Bank → Bankside → City → Tower Bridge.
 **Pohlednice** — scéna LON10.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby LON03, LON04 a LON09 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: LON04 a LON09. Záběry LON01, LON03 a LON07 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u LON02 odstraněn únik odpovědi z pole Scéna. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby LON03, LON04 a LON09 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: LON04 a LON09. Záběry LON01, LON03 a LON07 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u LON02 odstraněn únik odpovědi z pole Scéna. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi LON08 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LON01 · Lehká
 
@@ -88,8 +88,8 @@
 - **Popis scény CS / EN** — Dvě západní věže rámují pohled na vysokou kupoli / Two west towers frame a tall dome.
 - **CS** — Který londýnský chrám poznáš podle velké kupole mezi západními věžemi? **Katedrála sv. Pavla** · Westminsterské opatství · Westminsterská katedrála · Katedrála v Southwarku.
 - **EN** — Which London church has a great dome framed by two west towers? **St Paul’s Cathedral** · Westminster Abbey · Westminster Cathedral · Southwark Cathedral.
-- **Po odpovědi CS** — U západního průčelí nad City je dobře vidět dvě západní věže rámují pohled na vysokou kupoli.
-- **After answering EN** — By the west front in the City, you can see two west towers frame a tall dome.
+- **Po odpovědi CS** — U západního průčelí katedrály sv. Pavla rámují vysokou kupoli dvě západní věže.
+- **After answering EN** — At the west front of St Paul’s Cathedral, two west towers frame the tall dome.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:St_Pauls_aerial_(cropped).jpg>)
 
 ## LON09 · Expert

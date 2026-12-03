@@ -299,8 +299,8 @@
       ],
       "correctChoiceId": "c",
       "feedback": {
-        "en": "From the Prinsengracht canal, you can see a tall square tower with a colourful crown at its summit beside a canal.",
-        "cs": "Od kanálu Prinsengracht je dobře vidět vysoká hranatá věž s barevnou korunou na vrcholu vedle kanálu."
+        "en": "From the Prinsengracht canal, you can see the tall square tower of the Westerkerk with a colourful crown at its summit.",
+        "cs": "Od kanálu Prinsengracht je dobře vidět vysoká hranatá věž Westerkerk s barevnou korunou na vrcholu."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Westerkerk"
@@ -444,8 +444,8 @@
         "cs": "Nízké oválné kamenné křídlo, vedle něj zaoblený prosklený vstup a vpravo světlá hranatá budova"
       },
       "question": {
-        "en": "Which Amsterdam cultural landmark has a low white wing and a curved glass entrance on Museumplein?",
-        "cs": "Kterou amsterodamskou kulturní stavbu poznáš podle plochého křídla s velkými bílými panely a proskleného zaobleného vstupu na Museumplein?"
+        "en": "Which Amsterdam cultural landmark has a low oval wing and a curved glass entrance on Museumplein?",
+        "cs": "Kterou amsterodamskou kulturní stavbu poznáš podle nízkého oválného křídla a zaobleného proskleného vstupu na Museumplein?"
       },
       "choices": [
         {

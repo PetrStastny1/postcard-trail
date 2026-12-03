@@ -2,7 +2,7 @@
 
 **Trasa** — Hallgrímskirkja → pěší centrum → Harpa → Tjörnin → Austurvöllur → Starý přístav → Sæbraut a Höfði.
 **Pohlednice** — scéna REY01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby REY05 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby REY05 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr REY02 upraven podle přegenerované ilustrace 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## REY01 · Lehká
 
@@ -18,12 +18,12 @@
 ## REY02 · Lehká
 
 - **Místo CS / EN** — U pomníku před kostelem / By the monument outside the church.
-- **Scéna** — Detail sochy zespodu proti modré obloze: bronzová postava bez přilby s dlouhými vlasy, v plášti a kroužkové zbroji, v jedné ruce sekera, druhá ruka na jílci meče, pod ní horní část vysokého žulového podstavce. Kostel ani jméno na soklu nejsou v záběru.
-- **Popis scény CS / EN** — Bronzová postava s dlouhými vlasy, v plášti a kroužkové zbroji, v jedné ruce sekera, druhou rukou na jílci meče, na vysokém podstavci proti modré obloze / A long-haired bronze figure in a cloak and mail shirt, an axe in one hand and the other on a sword hilt, on a tall plinth against a blue sky.
+- **Scéna** — Pohled zespodu proti modré obloze na bronzovou postavu v přilbě, plášti a kroužkové zbroji, v pravé ruce sekera s dlouhou násadou, stojící na žulovém podstavci ve tvaru lodní přídě. Kostel ani jméno na soklu nejsou v záběru.
+- **Popis scény CS / EN** — Bronzová postava v přilbě, plášti a kroužkové zbroji se sekerou na dlouhé násadě, na žulovém podstavci ve tvaru lodní přídě proti modré obloze / A bronze figure in a helmet, cloak and mail shirt holding a long-handled axe, on a granite plinth shaped like a ship’s prow against a blue sky.
 - **CS** — Koho představuje tato reykjavická socha? Ingólfur Arnarson · Jón Sigurðsson · **Leif Eriksson** · Snorri Sturluson.
 - **EN** — Who does this Reykjavík statue depict? Ingólfur Arnarson · Jón Sigurðsson · **Leif Erikson** · Snorri Sturluson.
-- **Po odpovědi CS** — Před kostelem stojí na podstavci socha mořeplavce Leifa Erikssona.
-- **After answering EN** — A statue of the explorer Leif Erikson stands on a tall plinth outside the church.
+- **Po odpovědi CS** — Před kostelem stojí socha mořeplavce Leifa Erikssona na žulovém podstavci ve tvaru lodní přídě.
+- **After answering EN** — A statue of the explorer Leif Erikson stands outside the church on a granite plinth shaped like a ship’s prow.
 - **Stabilní** · [Zdroj](<https://www.hallgrimskirkja.is/en-gb/new-page>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Leif_Erikson_(2753572880).jpg>).
 
 ## REY03 · Lehká

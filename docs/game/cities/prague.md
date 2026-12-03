@@ -2,7 +2,7 @@
 
 **Trasa** — Prašná brána → Staroměstské náměstí → Karlův most → Kampa → Valdštejnská zahrada → Hrad.
 **Pohlednice** — scéna P04.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací a ze Scény P01, P08 a P09 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací a ze Scény P01, P08 a P09 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběry P04 a P06 upraveny podle přegenerovaných ilustrací 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## P01 · Lehká
 
@@ -40,13 +40,13 @@
 ## P04 · Lehká
 
 - **Místo CS / EN** — Z pravého břehu jižně od mostu / From the right bank south of the bridge.
-- **Scéna** — Pohled přes řeku s odlesky slunce na kamenné oblouky mostu se sochami na zábradlí, nad nimi domy na svahu s kupolí kostela a silueta Hradu s vysokou věží, v popředí okraj kamenného nábřeží. Věž na bližším konci mostu je mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem / A river with an arched stone bridge below a castle hill.
+- **Scéna** — Pohled přes řeku s odlesky slunce na kamenné oblouky mostu se sochami na zábradlí; na bližším konci vpravo gotická mostecká věž s průjezdem, nad mostem domy na svahu a silueta Hradu s vysokou věží, v popředí okraj kamenného nábřeží. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem a gotickou věží na bližším konci mostu / A river with an arched stone bridge below a castle hill and a Gothic tower at the near end of the bridge.
 - **CS** — Která řeka protéká Prahou? Labe · **Vltava** · Morava · Ohře.
 - **EN** — Which river flows through Prague? Elbe · **Vltava** · Morava · Ohře.
 - **Po odpovědi CS** — Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami.
 - **After answering EN** — On the Old Town bank, you are above the Vltava, with a stone bridge lined with statues spanning the river.
-- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Charles_Bridge_Hradcany.jpg>)
+- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Panoramatical_view_on_Charles_bridge_and_Prag's_castle_-_panoramio.jpg>)
 
 ## P05 · Těžká
 
@@ -61,14 +61,14 @@
 
 ## P06 · Těžká
 
-- **Místo CS / EN** — V Mostecké ulici pod mosteckými věžemi / In Mostecká Street below the bridge towers.
-- **Scéna** — Pohled dlážděnou ulicí mezi barevnými domy k bráně mezi dvěma různě vysokými věžemi: vyšší gotická se špičatou břidlicovou střechou a nárožními věžičkami vpravo, nižší se zelenou stanovou střechou vlevo, spojené obloukem s cimbuřím a erby; průjezdem jsou vidět sochy na mostě. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dvě různě vysoké věže spojené obloukem brány na konci dlážděné ulice, vyšší se špičatou střechou vpravo, průjezdem jsou vidět sochy / Two unequal towers joined by a gateway arch at the end of a cobbled street, the tall pointed-roof tower on the right, with statues visible through the arch.
+- **Místo CS / EN** — Na mostě před mosteckými věžemi / On the bridge in front of the bridge towers.
+- **Scéna** — Pohled po dlážděné mostovce mezi sochami na zábradlí k bráně mezi dvěma různě vysokými věžemi: nižší s červenou valbovou střechou vlevo, vyšší gotická se špičatou břidlicovou střechou a nárožními věžičkami vpravo, spojené branou s cimbuřím a erby; za nimi zelená kupole kostela, průjezdem je vidět ulice s domy. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dvě různě vysoké věže spojené branou na konci dlážděného mostu se sochami, vyšší se špičatou střechou vpravo / Two unequal towers joined by a gateway at the end of a cobbled bridge lined with statues, the tall pointed-roof tower on the right.
 - **CS** — Kterou pražskou stavbu s průjezdem máš před sebou? Staroměstská mostecká věž · Prašná brána · Vyšehradská Táborská brána · **Malostranské mostecké věže**.
 - **EN** — Which Prague structure with a gateway is in front of you? Old Town Bridge Tower · Powder Gate · Tábor Gate at Vyšehrad · **Lesser Town Bridge Towers**.
-- **Po odpovědi CS** — Na konci Mostecké ulice jsou dvě Malostranské mostecké věže spojené průchodem.
-- **After answering EN** — At the end of Mostecká Street, the two Lesser Town Bridge Towers are joined by a gateway.
-- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:CZE_Prague,_Mostecka_002.jpg>)
+- **Po odpovědi CS** — Z mostu vidíš dvě Malostranské mostecké věže spojené branou, nižší Juditinu a vyšší gotickou.
+- **After answering EN** — From the bridge, you can see the two Lesser Town Bridge Towers joined by a gateway: the lower Judith Tower and the taller Gothic one.
+- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Mala_Strana_from_Charles_Bridge.jpg>)
 
 ## P07 · Těžká
 

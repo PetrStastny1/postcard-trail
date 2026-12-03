@@ -2,7 +2,7 @@
 
 **Trasa** — Syntagma → Národní zahrada → Panathénský stadion → Olympieion → Akropole → Plaka a Monastiraki.
 **Pohlednice** — scéna ATH08.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ATH03 a ATH09 ověřeny týž den. Otázka a volby ATH01 upraveny a ověřeny 1. 12. 2026 podle rozhodnutí arbitra. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ATH03 a ATH09 ověřeny týž den. Otázka a volby ATH01 upraveny a ověřeny 1. 12. 2026 podle rozhodnutí arbitra. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběry ATH02 a ATH08 upraveny podle přegenerovaných ilustrací 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## ATH01 · Lehká
 
@@ -17,14 +17,14 @@
 
 ## ATH02 · Lehká
 
-- **Místo CS / EN** — Na horních schodech náměstí v centru / On the upper steps of a square in central Athens.
-- **Scéna** — Z horní hrany širokých kamenných schodů pohled dolů po ose dlážděného náměstí ke kulaté fontáně, po stranách stromy, lampy, kavárenské slunečníky a světlé domy. Vynechat tabule metra a názvy.
-- **Popis scény CS / EN** — Ze širokých schodů pohled přes dlážděné náměstí ke kulaté fontáně mezi stromy a kavárnami / From broad steps, a view across a paved square to a round fountain among trees and cafés.
+- **Místo CS / EN** — U fontány na dolní části náměstí v centru / By the fountain on the lower part of a square in central Athens.
+- **Scéna** — Z dlážděné dolní části náměstí: vpravo kulatá mramorová fontána, vlevo kavárenské stolky pod slunečníky a pomerančovníky, uprostřed široké mramorové schody nahoru a nad nimi velké bílé průčelí hotelu Grande Bretagne s balkony. Parlament není v záběru. Vynechat tabule metra a názvy.
+- **Popis scény CS / EN** — Kulatá fontána, kavárny pod pomerančovníky a široké schody k velkému bílému hotelu s balkony / A round fountain, cafés under orange trees and broad steps up to a large white hotel with balconies.
 - **CS** — Které aténské náměstí máš před sebou? Monastiraki · Omonia · Kotzia · **Syntagma**.
 - **EN** — Which Athens square is in front of you? Monastiraki · Omonia · Kotzia · **Syntagma**.
-- **Po odpovědi CS** — Z horních schodů náměstí Syntagma se díváš dolů po ose náměstí ke kulaté fontáně.
-- **After answering EN** — From the upper steps of Syntagma Square, you look down along the square to the round fountain.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Syntagma_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Syntagma_Square_at_night_on_August_6,_2020.jpg>).
+- **Po odpovědi CS** — Na náměstí Syntagma vedou od fontány široké schody vzhůru a nad nimi stojí hotel Grande Bretagne.
+- **After answering EN** — On Syntagma Square, broad steps lead up from the fountain, with the Hotel Grande Bretagne above them.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Syntagma_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fountain_of_Syntagma_Square.jpg>).
 
 ## ATH03 · Lehká
 
@@ -84,13 +84,13 @@
 ## ATH08 · Těžká
 
 - **Místo CS / EN** — Pod skálou s chrámy na Dionysiou Areopagitou / Below the ancient citadel rock on Dionysiou Areopagitou.
-- **Scéna** — Večer od kavárenského stolku přes ulici a kovaný plot: hranaté prosklené horní patro se sochami za sklem vyčnívá nad nižšími patry na hranolových sloupech, vlevo nízký starší dům s červenou střechou a obloukovými okny.
-- **Popis scény CS / EN** — Hranaté prosklené horní patro se sochami za sklem vyčnívá nad nižšími patry na sloupech, vlevo nízký dům s červenou střechou / A rectangular glazed top floor with statues behind the glass overhangs the lower floors on pillars, beside a low red-roofed house.
+- **Scéna** — Večer z dlážděné pěší ulice podél nízké zídky se zelení: prosklené horní patro se sochami za sklem je vůči nižším patrům pootočené a vyčnívá nad nimi, nižší patra stojí na válcových sloupech; vpravo v dálce nasvícená skála s chrámy na vrcholu.
+- **Popis scény CS / EN** — Prosklené horní patro se sochami za sklem, pootočené nad nižšími patry na sloupech, a vpravo v dálce skála s chrámy na vrcholu / A glazed top floor with statues behind the glass, turned at an angle above the lower floors on pillars, with a temple-topped rock in the distance on the right.
 - **CS** — Které athénské muzeum má prosklené horní patro pootočené tak, že míří k chrámům na skále? **Muzeum Akropole** · Národní archeologické muzeum · Benaki Museum · Muzeum kykladského umění.
 - **EN** — Which Athens museum has a rotated glazed upper gallery facing the temples on the rock? **Acropolis Museum** · National Archaeological Museum · Benaki Museum · Museum of Cycladic Art.
-- **Po odpovědi CS** — Pod skálou s chrámy stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále.
-- **After answering EN** — Below the ancient citadel rock, the Acropolis Museum has its highest gallery turned towards the rock.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Acropolis_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:20090802_athina62.jpg>)
+- **Po odpovědi CS** — Pod skálou s chrámy stojí Muzeum Akropole, jehož prosklené horní patro je pootočené ke skále.
+- **After answering EN** — Below the ancient citadel rock, the Acropolis Museum has its glazed top floor turned towards the rock.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Acropolis_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:New_Acropolis_Museum_building_in_Athens,_Greece.jpg>)
 
 ## ATH09 · Expert
 

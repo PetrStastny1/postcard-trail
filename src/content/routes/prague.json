@@ -203,8 +203,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/P04.webp",
       "sceneAlt": {
-        "en": "A river with an arched stone bridge below a castle hill",
-        "cs": "Řeka s kamenným mostem pod hradním svahem"
+        "en": "A river with an arched stone bridge below a castle hill and a Gothic tower at the near end of the bridge",
+        "cs": "Řeka s kamenným mostem pod hradním svahem a gotickou věží na bližším konci mostu"
       },
       "question": {
         "en": "Which river flows through Prague?",
@@ -250,7 +250,7 @@
         "https://en.wikipedia.org/wiki/Charles_Bridge"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Charles_Bridge_Hradcany.jpg"
+        "https://commons.wikimedia.org/wiki/File:Panoramatical_view_on_Charles_bridge_and_Prag's_castle_-_panoramio.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -319,14 +319,14 @@
     {
       "id": "P06",
       "place": {
-        "en": "In Mostecká Street below the bridge towers",
-        "cs": "V Mostecké ulici pod mosteckými věžemi"
+        "en": "On the bridge in front of the bridge towers",
+        "cs": "Na mostě před mosteckými věžemi"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/P06.webp",
       "sceneAlt": {
-        "en": "Two unequal towers joined by a gateway arch at the end of a cobbled street, the tall pointed-roof tower on the right, with statues visible through the arch",
-        "cs": "Dvě různě vysoké věže spojené obloukem brány na konci dlážděné ulice, vyšší se špičatou střechou vpravo, průjezdem jsou vidět sochy"
+        "en": "Two unequal towers joined by a gateway at the end of a cobbled bridge lined with statues, the tall pointed-roof tower on the right",
+        "cs": "Dvě různě vysoké věže spojené branou na konci dlážděného mostu se sochami, vyšší se špičatou střechou vpravo"
       },
       "question": {
         "en": "Which Prague structure with a gateway is in front of you?",
@@ -364,14 +364,14 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "At the end of Mostecká Street, the two Lesser Town Bridge Towers are joined by a gateway.",
-        "cs": "Na konci Mostecké ulice jsou dvě Malostranské mostecké věže spojené průchodem."
+        "en": "From the bridge, you can see the two Lesser Town Bridge Towers joined by a gateway: the lower Judith Tower and the taller Gothic one.",
+        "cs": "Z mostu vidíš dvě Malostranské mostecké věže spojené branou, nižší Juditinu a vyšší gotickou."
       },
       "sourceUrls": [
         "https://prague.eu/en/objevujte/lesser-town-bridge-towers-malostranske-mostecke-veze/"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:CZE_Prague,_Mostecka_002.jpg"
+        "https://commons.wikimedia.org/wiki/File:Mala_Strana_from_Charles_Bridge.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

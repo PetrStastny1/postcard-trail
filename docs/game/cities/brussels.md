@@ -2,7 +2,7 @@
 
 **Trasa** — Heysel → metrem do centra → Grand-Place → Bourse → pasáž sv. Huberta → Sablon → Mont des Arts → Place Royale.
 **Pohlednice** — scéna BRU03.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi BRU07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## BRU01 · Lehká
 
@@ -77,7 +77,7 @@
 - **Popis scény CS / EN** — Série drobných bronzových postav s nářadím na jednotlivých sloupcích / A series of small bronze figures carrying tools on the individual posts.
 - **CS** — Který bruselský park poznáš podle figurek řemeslníků na sloupcích obvodového plotu? **Petit Sablon** · Parc du Cinquantenaire · Parc de Bruxelles · Parc de Laeken.
 - **EN** — Which Brussels garden has little figures of craftspeople topping the fence posts? **Petit Sablon** · Parc du Cinquantenaire · Parc de Bruxelles · Parc de Laeken.
-- **Po odpovědi CS** — Při pohledu přes plot Petit Sablon je dobře vidět série drobných bronzových postav s nástroji na jednotlivých sloupcích.
+- **Po odpovědi CS** — Při pohledu přes plot Petit Sablon je dobře vidět série drobných bronzových postav s nářadím na jednotlivých sloupcích.
 - **After answering EN** — Through the railings at Petit Sablon, you can see a series of small bronze figures carrying tools on the individual posts.
 - **Stabilní** · [Soupis bruselských památek – Petit Sablon](<https://monument.heritage.brussels/files/cities/1000/documents/03-vol-c-fr-def_k.pdf>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Bruxelles_-_Square_du_Petit_Sablon.jpg>).
 

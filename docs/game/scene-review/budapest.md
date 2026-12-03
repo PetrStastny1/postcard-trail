@@ -35,4 +35,4 @@ Pole Scéna a Popis scény CS/EN všech 10 zastávek znovu porovnána s názvy s
 
 ## Otevřené otázky pro Petra
 
-- B02 → B03: věta Po odpovědi B02 „… vede po strmých kolejích dolů k Řetězovému mostu / … down towards the Chain Bridge“ prozrazuje odpověď B03 Řetězový most / Chain Bridge. Návrh: „Budínská hradní lanovka Sikló vede po strmých kolejích dolů na náměstí Clarka Ádáma.“ / „The Buda Castle Hill Funicular, Sikló, takes these steep tracks down to Clark Ádám Square.“
+- **Vyřešeno 3. 12. 2026:** Věta po odpovědi už Řetězový most nejmenuje („šplhá po tomto strmém svahu od nábřeží“). Původní bod: B02 → B03: věta Po odpovědi B02 „… vede po strmých kolejích dolů k Řetězovému mostu / … down towards the Chain Bridge“ prozrazuje odpověď B03 Řetězový most / Chain Bridge. Návrh: „Budínská hradní lanovka Sikló vede po strmých kolejích dolů na náměstí Clarka Ádáma.“ / „The Buda Castle Hill Funicular, Sikló, takes these steep tracks down to Clark Ádám Square.“

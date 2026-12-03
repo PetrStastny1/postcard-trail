@@ -2,7 +2,7 @@
 
 **Trasa** — Rådhuspladsen → Tivoli → Strøget a Rundetaarn → Slotsholmen → Nyhavn → Amalienborg → Kastellet → Churchillparken.
 **Pohlednice** — scéna CPH06.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby CPH01 ověřeny týž den. Záběry CPH08 a CPH09 upraveny podle finálních ilustrací 29. 11. 2026, týž den ze Scény a Popisu scény CPH03 a ze Scény CPH04 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby CPH01 ověřeny týž den. Záběry CPH08 a CPH09 upraveny podle finálních ilustrací 29. 11. 2026, týž den ze Scény a Popisu scény CPH03 a ze Scény CPH04 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi CPH07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## CPH01 · Lehká
 
@@ -77,8 +77,8 @@
 - **Popis scény CS / EN** — Obrovská měděná kupole uzavírá ulici mezi světlými paláci / A huge copper dome closing the vista between pale palaces.
 - **CS** — Který chrám vidíš? Kostel Našeho Spasitele · Kostel sv. Albana · Kodaňská katedrála · **Mramorový kostel**.
 - **EN** — Which church can you see? Church of Our Saviour · St Alban’s Church · Copenhagen Cathedral · **Marble Church**.
-- **Po odpovědi CS** — Na ose Frederiksgade je dobře vidět obrovská měděná kupole uzavírá ulici mezi světlými paláci.
-- **After answering EN** — On the Frederiksgade axis, you can see a huge copper dome closing the vista between pale palaces.
+- **Po odpovědi CS** — Na ose Frederiksgade uzavírá ulici mezi světlými paláci obrovská měděná kupole Mramorového kostela.
+- **After answering EN** — On the Frederiksgade axis, the huge copper dome of the Marble Church closes the vista between pale palaces.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Frederik%27s_Church>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Marmor_kirken,_Köpenhamn_juli_2003.jpg>)
 
 ## CPH08 · Těžká

@@ -2,7 +2,7 @@
 
 **Trasa** — Koloseum → Forum → Vittoriano a Kapitol → Fontána di Trevi → Pantheon → Navona → Tiber a Andělský hrad.
 **Pohlednice** — scéna ROM01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ROM01 a ROM03 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: ROM03. Otázka ROM10, záběr ROM02 a ilustrace ROM09 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ROM01 a ROM03 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: ROM03. Otázka ROM10, záběr ROM02 a ilustrace ROM09 upraveny a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Chybné volby ROM10 nahrazeny stavbami na nábřeží Tibery a ověřeny 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## ROM01 · Lehká
 
@@ -110,9 +110,9 @@
 - **Místo CS / EN** — Z druhého břehu Tibery / From the far bank of the Tiber.
 - **Scéna** — Nízká válcová pevnost s nástavbou a okřídlenou sochou na vrcholu, vidět přes Tiberu z protějšího břehu s řekou v popředí. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
 - **Popis scény CS / EN** — Nízká válcová pevnost s nástavbou a okřídlenou sochou na vrcholu / A low cylindrical fortress with an upper block and a winged statue on top.
-- **CS** — Kterou římskou dominantu vidíš na protějším břehu Tibery? **Andělský hrad** · Palazzo Farnese · Justiční palác · Marcellovo divadlo.
-- **EN** — Which Roman landmark can you see across the Tiber? **Castel Sant’Angelo** · Palazzo Farnese · Palazzo di Giustizia · Theatre of Marcellus.
+- **CS** — Kterou římskou dominantu vidíš na protějším břehu Tibery? **Andělský hrad** · Velká synagoga v Římě · Justiční palác · Muzeum Ara Pacis.
+- **EN** — Which Roman landmark can you see across the Tiber? **Castel Sant’Angelo** · Great Synagogue of Rome · Palazzo di Giustizia · Ara Pacis Museum.
 - **Po odpovědi CS** — Z druhého břehu Tibery je dobře vidět nízká válcová pevnost s nástavbou a andělem na vrcholu.
 - **After answering EN** — From the far bank of the Tiber, you can see a low cylindrical fortress with an upper block and an angel on top.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Castel_Sant%27Angelo>), [Justiční palác u Tibery](<https://it.wikipedia.org/wiki/Palazzo_di_Giustizia_(Roma)>), [Marcellovo divadlo u Tibery](<https://it.wikipedia.org/wiki/Teatro_di_Marcello>), [Palazzo Farnese u Tibery](<https://en.wikipedia.org/wiki/Palazzo_Farnese>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg>)
-- **Rozlišovací znak** — Nízký kamenný válec s nástavbou a okřídlenou sochou na vrcholu. Palazzo Farnese a Justiční palác mají obdélná palácová průčelí, Marcellovo divadlo je nízký půlkruh antických arkád bez nástavby a sochy.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Castel_Sant%27Angelo>), [Justiční palác u Tibery](<https://it.wikipedia.org/wiki/Palazzo_di_Giustizia_(Roma)>), [Velká synagoga na nábřeží Tibery](<https://en.wikipedia.org/wiki/Great_Synagogue_of_Rome>), [Muzeum Ara Pacis na nábřeží Tibery](<https://it.wikipedia.org/wiki/Museo_dell%27Ara_Pacis>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg>)
+- **Rozlišovací znak** — Nízký kamenný válec s nástavbou a okřídlenou sochou na vrcholu. Justiční palác má obdélné palácové průčelí, Velká synagoga hranatou kupoli a Muzeum Ara Pacis je nízká moderní stavba ze skla a světlého kamene.

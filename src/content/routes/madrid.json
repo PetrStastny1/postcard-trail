@@ -436,7 +436,7 @@
       "id": "MAD08",
       "place": {
         "en": "By the entrance with the Velázquez statue",
-        "cs": "U vstupu k soše Velázqueze"
+        "cs": "U vchodu se sochou Velázqueze"
       },
       "difficulty": "hard",
       "sceneAsset": "scenes/MAD08.webp",
@@ -480,8 +480,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "By the entrance with the Velázquez statue, you can see a low pale museum with a classical portico and a seated figure at the entrance.",
-        "cs": "U vstupu k soše Velázqueze je dobře vidět nízké světlé muzeum s klasickým portikem a sedící sochou před vchodem."
+        "en": "The Prado Museum has a low pale front with a classical portico and a seated statue of Velázquez by the entrance.",
+        "cs": "Muzeum Prado má nízké světlé průčelí s klasickým portikem a před vchodem sedící sochu Velázqueze."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Museo_del_Prado"
@@ -601,8 +601,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "By a small park pond, you can see glass walls and a three-armed iron framework.",
-        "cs": "U malého parkového jezírka jsou dobře vidět skleněné stěny a železná konstrukce se třemi rameny."
+        "en": "The Crystal Palace by a small park pond has glass walls and a three-armed iron framework.",
+        "cs": "Křišťálový palác u malého parkového jezírka má skleněné stěny a železnou konstrukci se třemi rameny."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Palacio_de_Cristal_del_Retiro"

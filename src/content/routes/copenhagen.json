@@ -420,8 +420,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "On the Frederiksgade axis, you can see a huge copper dome closing the vista between pale palaces.",
-        "cs": "Na ose Frederiksgade je dobře vidět obrovská měděná kupole uzavírá ulici mezi světlými paláci."
+        "en": "On the Frederiksgade axis, the huge copper dome of the Marble Church closes the vista between pale palaces.",
+        "cs": "Na ose Frederiksgade uzavírá ulici mezi světlými paláci obrovská měděná kupole Mramorového kostela."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Frederik%27s_Church"
