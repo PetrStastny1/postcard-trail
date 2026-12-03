@@ -361,8 +361,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Looking from the river towards the yellow wings, you can see yellow arcades forming a U open to the water around an equestrian statue.",
-        "cs": "Při pohledu z nábřeží na žlutá křídla je dobře vidět žluté arkády do tvaru U otevřené k vodě a jezdecká socha."
+        "en": "From the waterfront, you can see the yellow arcaded wings of Praça do Comércio opening to the river, with an equestrian statue in the middle.",
+        "cs": "Z nábřeží vidíš žlutá arkádová křídla Praça do Comércio otevřená k řece a jezdeckou sochu uprostřed."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Pra%C3%A7a_do_Com%C3%A9rcio"
@@ -382,8 +382,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/LIS07.webp",
       "sceneAlt": {
-        "en": "A large arch spanning the street with a clock high above the passage",
-        "cs": "Velký oblouk přes ulici a hodiny vysoko nad průchodem"
+        "en": "A large arch spanning the street with a clock high above the passage, which opens onto a square and a river",
+        "cs": "Velký oblouk přes ulici s hodinami vysoko nad průchodem, kterým je vidět náměstí a řeka"
       },
       "question": {
         "en": "Which building is in front of you?",
@@ -429,7 +429,7 @@
         "https://pt.wikipedia.org/wiki/Arco_das_Amoreiras"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Arco_Triunfal_da_Rua_Augusta_from_Rua_Augusta_55.jpg"
+        "https://commons.wikimedia.org/wiki/File:Empty_Arco_da_Rua_Augusta_during_the_COVID-19_lockdown,_Lisbon,_Portugal_julesvernex2.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

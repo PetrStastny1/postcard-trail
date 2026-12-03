@@ -26,3 +26,5 @@ Prošlo se všech 10 zastávek, pole Scéna a Popis scény CS/EN, proti správn�
 ## Otevřené otázky pro Petra
 
 Žádné nové. Body k ROM10 (volby) a ROM02 (zrcadlení) Petr rozhodl 29. 11. 2026.
+
+- **Vyřešeno 3. 12. 2026:** Chybné volby ROM10 Palazzo Farnese a Marcellovo divadlo, které nestojí přímo u Tibery, nahrazeny podle Petrova pokynu Velkou synagogou v Římě (Lungotevere de’ Cenci, en.wikipedia) a Muzeem Ara Pacis (Lungotevere in Augusta); Justiční palác (Lungotevere) zůstává.

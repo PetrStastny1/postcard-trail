@@ -21,5 +21,5 @@ Porovnáno 29. 11. 2026: `hotove/<ID>.png` (1254 × 1254) proti polím Scéna a 
 
 ## Otevřené otázky pro Petra
 
-- **CPH07: gramatika věty Po odpovědi.** „Na ose Frederiksgade je dobře vidět obrovská měděná kupole uzavírá ulici mezi světlými paláci“ má dvě slovesa bez spojky. Návrh: „Na ose Frederiksgade uzavírá ulici mezi světlými paláci obrovská měděná kupole Mramorového kostela. / On the Frederiksgade axis, the huge copper dome of the Marble Church closes the vista between pale palaces.“
+- **Vyřešeno 3. 12. 2026:** Věta po odpovědi přepsána podle návrhu. Původní bod: **CPH07: gramatika věty Po odpovědi.** „Na ose Frederiksgade je dobře vidět obrovská měděná kupole uzavírá ulici mezi světlými paláci“ má dvě slovesa bez spojky. Návrh: „Na ose Frederiksgade uzavírá ulici mezi světlými paláci obrovská měděná kupole Mramorového kostela. / On the Frederiksgade axis, the huge copper dome of the Marble Church closes the vista between pale palaces.“
 - **CPH06: pohlednice nejmenuje místo.** Věta pohlednice (Po odpovědi CPH06) popisuje „řadu barevných úzkých domů vedle historických lodí“, ale nejmenuje Nyhavn. Návrh: „V Nyhavnu stojí u nábřeží řada barevných úzkých domů a u mola kotví historické lodě. / In Nyhavn, a row of narrow colourful houses lines the quay, with historic boats moored alongside.“

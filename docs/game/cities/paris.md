@@ -2,7 +2,7 @@
 
 **Trasa** — Martovo pole → Trocadéro → Invalidovna → Place de la Concorde → Tuilerie → Île de la Cité → levý břeh.
 **Pohlednice** — scéna PAR01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby PAR01 a PAR03 ověřeny týž den. Záběry PAR03, PAR04, PAR09 a PAR10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby PAR01 a PAR03 ověřeny týž den. Záběry PAR03, PAR04, PAR09 a PAR10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr PAR03 upraven podle přegenerované ilustrace a věta po odpovědi PAR07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## PAR01 · Lehká
 
@@ -28,14 +28,14 @@
 
 ## PAR03 · Lehká
 
-- **Místo CS / EN** — Na dolním nábřeží pod platany / On the lower quay under the plane trees.
-- **Scéna** — Pohled z dlážděného dolního nábřeží s lucernami a lavičkou po široké řece k nízkému kamennému mostu s oblouky a medailony, po jehož horním patře jede souprava metra; uprostřed řeky prosklená vyhlídková loď. Řeku, loď a most držet čitelné v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Široká řeka s prosklenou vyhlídkovou lodí a kamenný obloukový most, po kterém nahoře jede metro / A broad river with a glass-roofed tour boat and a stone arch bridge with a metro train running on top.
+- **Místo CS / EN** — Na nábřeží pod Trocadérem / On the quay below the Trocadéro.
+- **Scéna** — Pohled z dlážděného nábřeží s kamenným zábradlím po široké řece k nízkému kamennému mostu s oblouky a orly na pilířích, který vede na druhý břeh k vysoké železné věži; na řece prosklená vyhlídková loď. Řeku, loď, most a věž držet čitelné v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Široká řeka s prosklenou vyhlídkovou lodí, kamenný obloukový most a za ním vysoká železná věž / A broad river with a glass-roofed tour boat, a stone arch bridge and a tall iron tower beyond it.
 - **CS** — Kterou řeku máš před sebou? Marna · Bièvre · Oisa · **Seina**.
 - **EN** — Which river is in front of you? Marne · Bièvre · Oise · **Seine**.
-- **Po odpovědi CS** — Z dolního nábřeží vidíš Seinu s vyhlídkovou lodí a Pont de Bercy, který kromě silnice nese i linku metra.
-- **After answering EN** — From the lower quay, you can see the Seine with a tour boat and Pont de Bercy, which carries a metro line as well as the road.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Seine>), [Marna u Paříže](<https://en.wikipedia.org/wiki/Marne_(river)>), [Bièvre v Paříži](<https://en.wikipedia.org/wiki/Bi%C3%A8vre_(river)>), [Oisa u Paříže](<https://en.wikipedia.org/wiki/Oise_(river)>), [Pont de Bercy s metrem](<https://en.wikipedia.org/wiki/Pont_de_Bercy>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Pont_de_Bercy,_Paris_(48395374872).jpg>)
+- **Po odpovědi CS** — Z nábřeží vidíš Seinu s vyhlídkovou lodí a most Pont d’Iéna s orly na pilířích, který vede k vysoké železné věži na druhém břehu.
+- **After answering EN** — From the quay, you can see the Seine with a tour boat and the Pont d’Iéna, its piers decorated with eagles, leading to the tall iron tower on the far bank.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Seine>), [Marna u Paříže](<https://en.wikipedia.org/wiki/Marne_(river)>), [Bièvre v Paříži](<https://en.wikipedia.org/wiki/Bi%C3%A8vre_(river)>), [Oisa u Paříže](<https://en.wikipedia.org/wiki/Oise_(river)>), [Pont d’Iéna](<https://en.wikipedia.org/wiki/Pont_d%27I%C3%A9na>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Bateau_Mouche_on_river_Seine_near_the_Pont_d'Iéna_and_Eiffel_Tower_in_Paris,_France.jpg>)
 
 ## PAR04 · Lehká
 
@@ -77,8 +77,8 @@
 - **Popis scény CS / EN** — Přímá alej, pravidelné záhony a osmiboká vodní nádrž v ose / A straight avenue, formal beds and an octagonal pool in line.
 - **CS** — Kterou zahradou procházíš? Lucemburská zahrada · Parc Monceau · Jardin des Plantes · **Tuilerijská zahrada**.
 - **EN** — Which garden are you walking through? Luxembourg Garden · Parc Monceau · Jardin des Plantes · **Tuileries Garden**.
-- **Po odpovědi CS** — Mezi záhony Tuilerií je dobře vidět přímá alej, pravidelné záhony a osmiboká vodní nádrž v ose.
-- **After answering EN** — Among the beds of the Tuileries, you can see a straight avenue, formal beds and an octagonal pool in line.
+- **Po odpovědi CS** — V Tuileriích vidíš přímou alej, pravidelné záhony a osmibokou vodní nádrž v ose.
+- **After answering EN** — In the Tuileries, you can see a straight avenue, formal beds and an octagonal pool in line.
 - **Stabilní** · [Místní či oficiální zdroj](<https://musee.louvre.fr/en/explore/the-palace/from-royal-garden-to-public-park>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tuileries_Garden>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Grand_Bassin_Octogonal_Jardin_Tuileries_Paris_1.jpg>)
 
 ## PAR08 · Těžká

@@ -2,7 +2,7 @@
 
 **Trasa** — Senátní náměstí → tržiště → Katajanokka → Esplanadi → hlavní nádraží → Töölönlahti.
 **Pohlednice** — scéna HEL01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby HEL01 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby HEL01 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi HEL01 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## HEL01 · Lehká
 
@@ -11,8 +11,8 @@
 - **Popis scény CS / EN** — Světlé stěny nad dlouhým schodištěm a zelené kupole / White walls above a long staircase beneath green domes.
 - **CS** — Která helsinská stavba stojí nad širokým schodištěm jako bílá dominanta se zelenými kupolemi? **Helsinská katedrála** · Uspenská katedrála · Chrám Temppeliaukio · Helsinská radnice.
 - **EN** — Which Helsinki landmark has white walls and green domes above this broad flight of steps? **Helsinki Cathedral** · Uspenski Cathedral · Temppeliaukio Church · Helsinki City Hall.
-- **Po odpovědi CS** — Pod schody katedrály je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole.
-- **After answering EN** — At the foot of the cathedral steps, you can see white walls above a long staircase beneath green domes.
+- **Po odpovědi CS** — Helsinská katedrála stojí nad dlouhým schodištěm, nad bílými stěnami se zvedají zelené kupole.
+- **After answering EN** — Helsinki Cathedral stands above a long flight of steps, its white walls topped by green domes.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Helsinki_Cathedral>), [Helsinská radnice](<https://en.wikipedia.org/wiki/Helsinki_City_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kirkko3.png>)
 
 ## HEL02 · Lehká

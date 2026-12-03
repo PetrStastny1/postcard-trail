@@ -138,14 +138,14 @@
     {
       "id": "PAR03",
       "place": {
-        "en": "On the lower quay under the plane trees",
-        "cs": "Na dolním nábřeží pod platany"
+        "en": "On the quay below the Trocadéro",
+        "cs": "Na nábřeží pod Trocadérem"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/PAR03.webp",
       "sceneAlt": {
-        "en": "A broad river with a glass-roofed tour boat and a stone arch bridge with a metro train running on top",
-        "cs": "Široká řeka s prosklenou vyhlídkovou lodí a kamenný obloukový most, po kterém nahoře jede metro"
+        "en": "A broad river with a glass-roofed tour boat, a stone arch bridge and a tall iron tower beyond it",
+        "cs": "Široká řeka s prosklenou vyhlídkovou lodí, kamenný obloukový most a za ním vysoká železná věž"
       },
       "question": {
         "en": "Which river is in front of you?",
@@ -183,18 +183,18 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "From the lower quay, you can see the Seine with a tour boat and Pont de Bercy, which carries a metro line as well as the road.",
-        "cs": "Z dolního nábřeží vidíš Seinu s vyhlídkovou lodí a Pont de Bercy, který kromě silnice nese i linku metra."
+        "en": "From the quay, you can see the Seine with a tour boat and the Pont d’Iéna, its piers decorated with eagles, leading to the tall iron tower on the far bank.",
+        "cs": "Z nábřeží vidíš Seinu s vyhlídkovou lodí a most Pont d’Iéna s orly na pilířích, který vede k vysoké železné věži na druhém břehu."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Seine",
         "https://en.wikipedia.org/wiki/Marne_(river)",
         "https://en.wikipedia.org/wiki/Bi%C3%A8vre_(river)",
         "https://en.wikipedia.org/wiki/Oise_(river)",
-        "https://en.wikipedia.org/wiki/Pont_de_Bercy"
+        "https://en.wikipedia.org/wiki/Pont_d%27I%C3%A9na"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Pont_de_Bercy,_Paris_(48395374872).jpg"
+        "https://commons.wikimedia.org/wiki/File:Bateau_Mouche_on_river_Seine_near_the_Pont_d'Iéna_and_Eiffel_Tower_in_Paris,_France.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -427,8 +427,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "Among the beds of the Tuileries, you can see a straight avenue, formal beds and an octagonal pool in line.",
-        "cs": "Mezi záhony Tuilerií je dobře vidět přímá alej, pravidelné záhony a osmiboká vodní nádrž v ose."
+        "en": "In the Tuileries, you can see a straight avenue, formal beds and an octagonal pool in line.",
+        "cs": "V Tuileriích vidíš přímou alej, pravidelné záhony a osmibokou vodní nádrž v ose."
       },
       "sourceUrls": [
         "https://musee.louvre.fr/en/explore/the-palace/from-royal-garden-to-public-park",

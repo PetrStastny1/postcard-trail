@@ -78,14 +78,14 @@
     {
       "id": "ATH02",
       "place": {
-        "en": "On the upper steps of a square in central Athens",
-        "cs": "Na horních schodech náměstí v centru"
+        "en": "By the fountain in the lower part of a square in central Athens",
+        "cs": "U fontány v dolní části náměstí v centru"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/ATH02.webp",
       "sceneAlt": {
-        "en": "From broad steps, a view across a paved square to a round fountain among trees and cafés",
-        "cs": "Ze širokých schodů pohled přes dlážděné náměstí ke kulaté fontáně mezi stromy a kavárnami"
+        "en": "A round fountain, cafés under orange trees and broad steps up to a large white hotel with balconies",
+        "cs": "Kulatá fontána, kavárny pod pomerančovníky a široké schody k velkému bílému hotelu s balkony"
       },
       "question": {
         "en": "Which Athens square is in front of you?",
@@ -123,14 +123,14 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "From the upper steps of Syntagma Square, you look down along the square to the round fountain.",
-        "cs": "Z horních schodů náměstí Syntagma se díváš dolů po ose náměstí ke kulaté fontáně."
+        "en": "On Syntagma Square, broad steps lead up from the fountain, and the Hotel Grande Bretagne stands at the top of the square.",
+        "cs": "Na náměstí Syntagma vedou od fontány široké schody vzhůru a na horním konci náměstí stojí hotel Grande Bretagne."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Syntagma_Square"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Syntagma_Square_at_night_on_August_6,_2020.jpg"
+        "https://commons.wikimedia.org/wiki/File:Fountain_of_Syntagma_Square.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -446,8 +446,8 @@
       "difficulty": "hard",
       "sceneAsset": "scenes/ATH08.webp",
       "sceneAlt": {
-        "en": "A rectangular glazed top floor with statues behind the glass overhangs the lower floors on pillars, beside a low red-roofed house",
-        "cs": "Hranaté prosklené horní patro se sochami za sklem vyčnívá nad nižšími patry na sloupech, vlevo nízký dům s červenou střechou"
+        "en": "A glazed top floor with statues behind the glass, turned at an angle above the lower floors on pillars, with a temple-topped rock in the distance on the right",
+        "cs": "Prosklené horní patro se sochami za sklem, pootočené nad nižšími patry na sloupech, a vpravo v dálce skála s chrámy na vrcholu"
       },
       "question": {
         "en": "Which Athens museum has a rotated glazed upper gallery facing the temples on the rock?",
@@ -485,14 +485,14 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Below the ancient citadel rock, the Acropolis Museum has its highest gallery turned towards the rock.",
-        "cs": "Pod skálou s chrámy stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále."
+        "en": "Below the ancient citadel rock, the Acropolis Museum has its glazed top floor turned towards the rock.",
+        "cs": "Pod skálou s chrámy stojí Muzeum Akropole, jehož prosklené horní patro je pootočené ke skále."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Acropolis_Museum"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:20090802_athina62.jpg"
+        "https://commons.wikimedia.org/wiki/File:New_Acropolis_Museum_building_in_Athens,_Greece.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

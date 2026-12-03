@@ -2,7 +2,7 @@
 
 **Trasa** — Centraal → Damrak a Dam → západní kanály → Begijnhof → Museumplein.
 **Pohlednice** — scéna AMS06.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, název správné volby AMS01 ověřen týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: AMS01. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, název správné volby AMS01 ověřen týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: AMS01. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr a otázka AMS08 upraveny podle přegenerované ilustrace a věta po odpovědi AMS05 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## AMS01 · Lehká
 
@@ -55,8 +55,8 @@
 - **Popis scény CS / EN** — Vysoká hranatá věž s barevnou korunou na vrcholu vedle kanálu / A tall square tower with a colourful crown at its summit beside a canal.
 - **CS** — Který chrám vidíš? Oude Kerk · Nieuwe Kerk · **Westerkerk** · Zuiderkerk.
 - **EN** — Which church can you see? Oude Kerk · Nieuwe Kerk · **Westerkerk** · Zuiderkerk.
-- **Po odpovědi CS** — Od kanálu Prinsengracht je dobře vidět vysoká hranatá věž s barevnou korunou na vrcholu vedle kanálu.
-- **After answering EN** — From the Prinsengracht canal, you can see a tall square tower with a colourful crown at its summit beside a canal.
+- **Po odpovědi CS** — Od kanálu Prinsengracht je dobře vidět vysoká hranatá věž Westerkerk s barevnou korunou na vrcholu.
+- **After answering EN** — From the Prinsengracht canal, you can see the tall square tower of the Westerkerk with a colourful crown at its summit.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Westerkerk>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Westerkerk_--_2015_--_7186.jpg>)
 
 ## AMS06 · Těžká
@@ -84,10 +84,10 @@
 ## AMS08 · Těžká
 
 - **Místo CS / EN** — Na Museumplein před vstupem do muzea / On Museumplein by the museum entrance.
-- **Scéna** — Z cesty přes trávník Museumplein vlevo nízké oválné kamenné křídlo s plochou převislou střechou, mezi ním a světlou hranatou budovou vpravo zaoblený prosklený vstup, názvy mimo záběr.
+- **Scéna** — Z dlážděného prostranství Museumplein vlevo nízké oválné kamenné křídlo s plochou převislou střechou, uprostřed zaoblený prosklený vstup, vpravo světlá hranatá budova, názvy mimo záběr.
 - **Popis scény CS / EN** — Nízké oválné kamenné křídlo, vedle něj zaoblený prosklený vstup a vpravo světlá hranatá budova / A low oval stone wing, a curved glass entrance beside it and a pale rectangular building on the right.
-- **CS** — Kterou amsterodamskou kulturní stavbu poznáš podle plochého křídla s velkými bílými panely a proskleného zaobleného vstupu na Museumplein? **Muzeum Van Gogha** · Rijksmuseum · Concertgebouw · Muzeum Nemo.
-- **EN** — Which Amsterdam cultural landmark has a low white wing and a curved glass entrance on Museumplein? **Van Gogh Museum** · Rijksmuseum · Concertgebouw · NEMO Science Museum.
+- **CS** — Kterou amsterodamskou kulturní stavbu poznáš podle nízkého oválného křídla a zaobleného proskleného vstupu na Museumplein? **Muzeum Van Gogha** · Rijksmuseum · Concertgebouw · Muzeum Nemo.
+- **EN** — Which Amsterdam cultural landmark has a low oval wing and a curved glass entrance on Museumplein? **Van Gogh Museum** · Rijksmuseum · Concertgebouw · NEMO Science Museum.
 - **Po odpovědi CS** — Na Museumplein vstoupíš do Muzea Van Gogha proskleným oblým vstupem vedle Rietveldova křídla.
 - **After answering EN** — On Museumplein the Van Gogh Museum has its curved glass entrance beside the Rietveld wing.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Van_Gogh_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Van_Gogh_Museum,_Kurokawa_wing.jpg>)

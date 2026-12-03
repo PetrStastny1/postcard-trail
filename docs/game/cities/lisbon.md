@@ -2,7 +2,7 @@
 
 **Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Torre de Belém → Rossio → Padrão dos Descobrimentos.
 **Pohlednice** — scéna LIS07.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby LIS07 ověřeny týž den. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede; týž den upraveny záběry LIS07, LIS08, LIS09 a LIS10 podle finálních ilustrací a ze Scény LIS01 a LIS02 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby LIS07 ověřeny týž den. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede; týž den upraveny záběry LIS07, LIS08, LIS09 a LIS10 podle finálních ilustrací a ze Scény LIS01 a LIS02 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr LIS07 upraven podle přegenerované ilustrace a věta po odpovědi LIS06 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
 
 ## LIS01 · Lehká
 
@@ -66,20 +66,20 @@
 - **Popis scény CS / EN** — Žluté arkády do tvaru U otevřené k vodě a jezdecká socha / Yellow arcades forming a U open to the water around an equestrian statue.
 - **CS** — Které náměstí vidíš? **Praça do Comércio** · Rossio · Praça da Figueira · Praça dos Restauradores.
 - **EN** — Which square can you see? **Praça do Comércio** · Rossio · Praça da Figueira · Praça dos Restauradores.
-- **Po odpovědi CS** — Při pohledu z nábřeží na žlutá křídla je dobře vidět žluté arkády do tvaru U otevřené k vodě a jezdecká socha.
-- **After answering EN** — Looking from the river towards the yellow wings, you can see yellow arcades forming a U open to the water around an equestrian statue.
+- **Po odpovědi CS** — Z nábřeží vidíš žlutá arkádová křídla Praça do Comércio otevřená k řece a jezdeckou sochu uprostřed.
+- **After answering EN** — From the waterfront, you can see the yellow arcaded wings of Praça do Comércio opening to the river, with an equestrian statue in the middle.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Pra%C3%A7a_do_Com%C3%A9rcio>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Plaza_del_Comercio,_Lisboa,_Portugal,_2012-05-12,_DD_01-03_PAN.jpg>)
 
 ## LIS07 · Těžká
 
 - **Místo CS / EN** — Před obloukem v Rua Augusta / In front of the arch on Rua Augusta.
-- **Scéna** — Monumentální oblouk s vysokými sloupy, hodinami na uliční straně a sochami nahoře. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Velký oblouk přes ulici a hodiny vysoko nad průchodem / A large arch spanning the street with a clock high above the passage.
+- **Scéna** — Z dlážděné ulice s vlnitou mozaikou mezi žlutými domy s arkádami pohled na monumentální oblouk s vysokými sloupy, hodinami nad průchodem a sochami nahoře; průchodem je vidět světlé náměstí a za ním řeka s protějším břehem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Velký oblouk přes ulici s hodinami vysoko nad průchodem, kterým je vidět náměstí a řeka / A large arch spanning the street with a clock high above the passage, which opens onto a square and a river.
 - **CS** — Kterou stavbu máš před sebou? Arco de Santo André · **Oblouk Rua Augusta** · Arco das Amoreiras · Vstup do hradu São Jorge.
 - **EN** — Which building is in front of you? Santo André Arch · **Rua Augusta Arch** · Amoreiras Arch · São Jorge Castle Gate.
 - **Po odpovědi CS** — Oblouk Rua Augusta má vysoké sloupy, hodiny nad průchodem a sousoší nahoře.
 - **After answering EN** — The Rua Augusta Arch has tall columns, a clock above the passage and a sculpture group on top.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Rua_Augusta_Arch>), [Arco das Amoreiras](<https://pt.wikipedia.org/wiki/Arco_das_Amoreiras>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Arco_Triunfal_da_Rua_Augusta_from_Rua_Augusta_55.jpg>)
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Rua_Augusta_Arch>), [Arco das Amoreiras](<https://pt.wikipedia.org/wiki/Arco_das_Amoreiras>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Empty_Arco_da_Rua_Augusta_during_the_COVID-19_lockdown,_Lisbon,_Portugal_julesvernex2.jpg>)
 
 ## LIS08 · Těžká
 

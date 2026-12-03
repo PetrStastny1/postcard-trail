@@ -58,8 +58,8 @@
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "At the foot of the cathedral steps, you can see white walls above a long staircase beneath green domes.",
-        "cs": "Pod schody katedrály je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole."
+        "en": "Helsinki Cathedral stands above a long flight of steps, its white walls topped by green domes.",
+        "cs": "Helsinská katedrála stojí nad dlouhým schodištěm, nad bílými stěnami se zvedají zelené kupole."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Helsinki_Cathedral",

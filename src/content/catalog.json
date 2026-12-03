@@ -236,8 +236,8 @@
         "stopId": "ATH08",
         "sceneAsset": "scenes/ATH08.webp",
         "sentence": {
-          "en": "Below the ancient citadel rock, the Acropolis Museum has its highest gallery turned towards the rock.",
-          "cs": "Pod skálou s chrámy stojí Muzeum Akropole s nejvyšší galerií natočenou ke skále."
+          "en": "Below the ancient citadel rock, the Acropolis Museum has its glazed top floor turned towards the rock.",
+          "cs": "Pod skálou s chrámy stojí Muzeum Akropole, jehož prosklené horní patro je pootočené ke skále."
         }
       },
       "questionIds": {
@@ -680,8 +680,8 @@
         "stopId": "HEL01",
         "sceneAsset": "scenes/HEL01.webp",
         "sentence": {
-          "en": "At the foot of the cathedral steps, you can see white walls above a long staircase beneath green domes.",
-          "cs": "Pod schody katedrály je dobře vidět světlé stěny nad dlouhým schodištěm a zelené kupole."
+          "en": "Helsinki Cathedral stands above a long flight of steps, its white walls topped by green domes.",
+          "cs": "Helsinská katedrála stojí nad dlouhým schodištěm, nad bílými stěnami se zvedají zelené kupole."
         }
       },
       "questionIds": {
