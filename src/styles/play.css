@@ -982,6 +982,51 @@ dialog.window.zoom-window[open] {
   display: none;
 }
 
+/*
+ * A computer: the scene grows with the window height as far as the panel's minimum width allows. The route line stays
+ * under the bar, level with the pause hint, and the scene with the panel centres in the height below it, so a large
+ * monitor keeps no empty band under them; the panel centres on the scene rather than on the whole column.
+ * `contain: size` keeps the panel out of the row height, so the row is as tall as the scene and a long result scrolls
+ * inside the panel as before. The sizes live on `.play`, so the pause hint in the bar lines up with the block.
+ */
+@media (orientation: landscape) and (min-width: 64rem) and (min-height: 45rem) {
+  .play {
+    --panel-min: 30rem;
+    --panel-max: 46rem;
+    /* Clear of the window edges as on the approved 1440 × 900 screen; a 1024 px window keeps its room for the scene. */
+    --block-side: clamp(var(--side), (100vw - 64rem) / 8, var(--space-8));
+    --scene-side: min(100dvh - var(--landscape-reserve) - var(--space-6), 100vw - 2 * var(--block-side) - var(--space-6) - var(--panel-min));
+    --panel-width: clamp(var(--panel-min), 100vw - 2 * var(--block-side) - var(--space-6) - var(--scene-side), var(--panel-max));
+    --block-width: calc(var(--scene-side) + var(--space-6) + var(--panel-width));
+  }
+
+  .play-main {
+    grid-template-areas: 'trail trail' '. .' 'scene panel' '. .';
+    grid-template-columns: var(--scene-side) var(--panel-width);
+    /* Where the panel's width, not the height, limits the scene, the scene keeps close under the route line. */
+    grid-template-rows: auto minmax(0, var(--space-8)) auto minmax(0, 1fr);
+    justify-content: center;
+    gap: 0 var(--space-6);
+    max-width: none;
+  }
+
+  .trail-row {
+    margin-bottom: var(--space-2);
+  }
+
+  .scene-box {
+    width: 100%;
+  }
+
+  .panel {
+    contain: size;
+  }
+
+  .pause-hint {
+    --hint-right: calc((100% - var(--block-width)) / 2);
+  }
+}
+
 /* Skip for a video: the confirmation, the blocked wait and the outcome take the place of the pause. */
 .skip-body {
   display: grid;

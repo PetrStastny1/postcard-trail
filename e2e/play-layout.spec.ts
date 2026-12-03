@@ -42,7 +42,10 @@ const sizes: Size[] = [
   { width: 640, height: 360 },
   { width: 836, height: 470 },
   { width: 1031, height: 580 },
+  { width: 1280, height: 720 },
   { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
+  { width: 2560, height: 1440 },
 ]
 
 const allStates: PlayLayoutState[] = ['question', 'result', 'result-correct', 'result-timeout', 'result-skipped', 'loading', 'error', 'fifty', 'untimed']
@@ -134,6 +137,41 @@ for (const { lang, size, scene, states } of runs) {
       await page.context().close()
     }
     expect([...sceneSizes], 'the scene keeps its size in every state').toHaveLength(1)
+  })
+}
+
+// A computer: the scene grows with the window height, the scene with the panel sits in the middle of the height under the
+// route line, and the question, choices and result sit in the middle of the scene's height (Kuba, 2560 × 1440).
+const computerSizes: Size[] = [
+  { width: 1440, height: 900 },
+  { width: 1920, height: 1080 },
+  { width: 2560, height: 1440 },
+]
+for (const size of computerSizes) {
+  test(`at ${size.width} × ${size.height} the game block fills the window height and the panel centres on the scene`, async ({ browser, baseURL }) => {
+    for (const state of ['question', 'result'] as const) {
+      const page = await openState(browser, baseURL ?? '', size, 'en', 'final', state)
+      const boxes = await page.evaluate(() => {
+        const box = (selector: string) => {
+          const node = document.querySelector(selector)
+          if (!node) throw new Error(`${selector} is missing`)
+          const { top, bottom } = node.getBoundingClientRect()
+          return { top, bottom }
+        }
+        const shown = [...document.querySelectorAll('.panel > *')].filter((node) => node.getBoundingClientRect().height > 0)
+        return {
+          main: box('.play-main'),
+          trail: box('.trail-row'),
+          scene: box('.scene-box'),
+          group: { top: Math.min(...shown.map((node) => node.getBoundingClientRect().top)), bottom: Math.max(...shown.map((node) => node.getBoundingClientRect().bottom)) },
+        }
+      })
+      const middle = (box: { top: number; bottom: number }) => (box.top + box.bottom) / 2
+      expect(Math.abs(middle(boxes.group) - middle(boxes.scene)), `${state}: the panel group centres on the scene`).toBeLessThanOrEqual(2)
+      expect(Math.abs(boxes.scene.top - boxes.trail.bottom - (boxes.main.bottom - boxes.scene.bottom)), `${state}: the scene centres under the route line`).toBeLessThanOrEqual(2)
+      expect(boxes.scene.bottom - boxes.scene.top, `${state}: the scene takes most of the window height`).toBeGreaterThanOrEqual(size.height * 0.8)
+      await page.context().close()
+    }
   })
 }
 
