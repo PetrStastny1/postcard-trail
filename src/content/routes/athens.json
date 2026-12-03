@@ -78,8 +78,8 @@
     {
       "id": "ATH02",
       "place": {
-        "en": "By the fountain on the lower part of a square in central Athens",
-        "cs": "U fontány na dolní části náměstí v centru"
+        "en": "By the fountain in the lower part of a square in central Athens",
+        "cs": "U fontány v dolní části náměstí v centru"
       },
       "difficulty": "easy",
       "sceneAsset": "scenes/ATH02.webp",
@@ -123,8 +123,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "On Syntagma Square, broad steps lead up from the fountain, with the Hotel Grande Bretagne above them.",
-        "cs": "Na náměstí Syntagma vedou od fontány široké schody vzhůru a nad nimi stojí hotel Grande Bretagne."
+        "en": "On Syntagma Square, broad steps lead up from the fountain, and the Hotel Grande Bretagne stands at the top of the square.",
+        "cs": "Na náměstí Syntagma vedou od fontány široké schody vzhůru a na horním konci náměstí stojí hotel Grande Bretagne."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Syntagma_Square"

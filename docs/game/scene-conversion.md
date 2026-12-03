@@ -4,7 +4,7 @@ Záznam převodu finálních scén v `public/scenes/` z 29. 11. 2026, Vídeň a 
 
 Zdroje jsou PNG 1254 × 1254 RGB bez alfa kanálu ze složky `~/Documents/Projekty/hry/postcard-trail-obrazky/`: 170 scén 17 měst a 20 scén Vídně a Varšavy (dodané 2. 12. 2026) z `hotove/`, všech deset scén Stockholmu ze `stockholm-nove/`. Fotografie ani zdrojová PNG nejsou v repozitáři.
 
-Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsledného souboru proti referenci 1280 px, `bajty` je velikost souboru `public/scenes/<ID>.webp`. Celkem 200 scén všech 20 měst, q 78–89 (medián 83), S2 80,001–81,273, 236 470–576 558 B na scénu, dohromady 75 668 588 B. Přegenerované scény (3. 12. 2026): 8 scén z `hotove/`, q 80–88, S2 80,031–80,530, 260 214–396 662 B na scénu; u každé má q − 1 S2 pod 80,0. Z toho Vídeň a Varšava (2. 12. 2026): 20 scén, q 81–86 (medián 83), S2 80,038–81,151, 247 944–505 158 B na scénu, dohromady 7 478 374 B; u každé má q − 1 S2 pod 80,0. Seznam zástupných scén `public/scenes/placeholders.json` je prázdný.
+Sloupce: `q` je zvolená kvalita WebP, `S2` je SSIMULACRA 2 dekódovaného výsledného souboru proti referenci 1280 px, `bajty` je velikost souboru `public/scenes/<ID>.webp`. Celkem 200 scén všech 20 měst, q 78–89 (medián 83), S2 80,001–81,273, 236 470–576 558 B na scénu, dohromady 75 668 588 B. Z toho Vídeň a Varšava (2. 12. 2026): 20 scén, q 81–86 (medián 83), S2 80,038–81,151, 247 944–505 158 B na scénu, dohromady 7 478 374 B; u každé má q − 1 S2 pod 80,0. Přegenerované scény (3. 12. 2026): 8 scén z `hotove/`, q 80–88, S2 80,031–80,530, 260 214–396 662 B na scénu; u každé má q − 1 S2 pod 80,0. Seznam zástupných scén `public/scenes/placeholders.json` je prázdný.
 
 | ID | q | S2 | bajty | zdroj |
 |---|---:|---:|---:|---|

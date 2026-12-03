@@ -33,8 +33,8 @@
 - **Popis scény CS / EN** — Široká řeka s prosklenou vyhlídkovou lodí, kamenný obloukový most a za ním vysoká železná věž / A broad river with a glass-roofed tour boat, a stone arch bridge and a tall iron tower beyond it.
 - **CS** — Kterou řeku máš před sebou? Marna · Bièvre · Oisa · **Seina**.
 - **EN** — Which river is in front of you? Marne · Bièvre · Oise · **Seine**.
-- **Po odpovědi CS** — Z nábřeží vidíš Seinu s vyhlídkovou lodí a most Pont d’Iéna s orly na pilířích, který vede k věži na Martově poli.
-- **After answering EN** — From the quay, you can see the Seine with a tour boat and the Pont d’Iéna, its piers topped with eagles, leading to the tower on the Champ de Mars.
+- **Po odpovědi CS** — Z nábřeží vidíš Seinu s vyhlídkovou lodí a most Pont d’Iéna s orly na pilířích, který vede k vysoké železné věži na druhém břehu.
+- **After answering EN** — From the quay, you can see the Seine with a tour boat and the Pont d’Iéna, its piers decorated with eagles, leading to the tall iron tower on the far bank.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Seine>), [Marna u Paříže](<https://en.wikipedia.org/wiki/Marne_(river)>), [Bièvre v Paříži](<https://en.wikipedia.org/wiki/Bi%C3%A8vre_(river)>), [Oisa u Paříže](<https://en.wikipedia.org/wiki/Oise_(river)>), [Pont d’Iéna](<https://en.wikipedia.org/wiki/Pont_d%27I%C3%A9na>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Bateau_Mouche_on_river_Seine_near_the_Pont_d'Iéna_and_Eiffel_Tower_in_Paris,_France.jpg>)
 
 ## PAR04 · Lehká

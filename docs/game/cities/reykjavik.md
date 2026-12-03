@@ -19,7 +19,7 @@
 
 - **Místo CS / EN** — U pomníku před kostelem / By the monument outside the church.
 - **Scéna** — Pohled zespodu proti modré obloze na bronzovou postavu v přilbě, plášti a kroužkové zbroji, v pravé ruce sekera s dlouhou násadou, stojící na žulovém podstavci ve tvaru lodní přídě. Kostel ani jméno na soklu nejsou v záběru.
-- **Popis scény CS / EN** — Bronzová postava v přilbě, plášti a kroužkové zbroji se sekerou na dlouhé násadě, na žulovém podstavci ve tvaru lodní přídě proti modré obloze / A bronze figure in a helmet, cloak and mail shirt holding a long-handled axe, on a granite plinth shaped like a ship’s prow against a blue sky.
+- **Popis scény CS / EN** — Bronzová postava v přilbě, plášti a kroužkové zbroji, se sekerou na dlouhé násadě, na žulovém podstavci ve tvaru lodní přídě proti modré obloze / A bronze figure in a helmet, cloak and mail shirt holding a long-handled axe, on a granite plinth shaped like a ship’s prow against a blue sky.
 - **CS** — Koho představuje tato reykjavická socha? Ingólfur Arnarson · Jón Sigurðsson · **Leif Eriksson** · Snorri Sturluson.
 - **EN** — Who does this Reykjavík statue depict? Ingólfur Arnarson · Jón Sigurðsson · **Leif Erikson** · Snorri Sturluson.
 - **Po odpovědi CS** — Před kostelem stojí socha mořeplavce Leifa Erikssona na žulovém podstavci ve tvaru lodní přídě.

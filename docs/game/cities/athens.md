@@ -17,13 +17,13 @@
 
 ## ATH02 · Lehká
 
-- **Místo CS / EN** — U fontány na dolní části náměstí v centru / By the fountain on the lower part of a square in central Athens.
+- **Místo CS / EN** — U fontány v dolní části náměstí v centru / By the fountain in the lower part of a square in central Athens.
 - **Scéna** — Z dlážděné dolní části náměstí: vpravo kulatá mramorová fontána, vlevo kavárenské stolky pod slunečníky a pomerančovníky, uprostřed široké mramorové schody nahoru a nad nimi velké bílé průčelí hotelu Grande Bretagne s balkony. Parlament není v záběru. Vynechat tabule metra a názvy.
 - **Popis scény CS / EN** — Kulatá fontána, kavárny pod pomerančovníky a široké schody k velkému bílému hotelu s balkony / A round fountain, cafés under orange trees and broad steps up to a large white hotel with balconies.
 - **CS** — Které aténské náměstí máš před sebou? Monastiraki · Omonia · Kotzia · **Syntagma**.
 - **EN** — Which Athens square is in front of you? Monastiraki · Omonia · Kotzia · **Syntagma**.
-- **Po odpovědi CS** — Na náměstí Syntagma vedou od fontány široké schody vzhůru a nad nimi stojí hotel Grande Bretagne.
-- **After answering EN** — On Syntagma Square, broad steps lead up from the fountain, with the Hotel Grande Bretagne above them.
+- **Po odpovědi CS** — Na náměstí Syntagma vedou od fontány široké schody vzhůru a na horním konci náměstí stojí hotel Grande Bretagne.
+- **After answering EN** — On Syntagma Square, broad steps lead up from the fountain, and the Hotel Grande Bretagne stands at the top of the square.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Syntagma_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fountain_of_Syntagma_Square.jpg>).
 
 ## ATH03 · Lehká

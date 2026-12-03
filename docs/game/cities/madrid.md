@@ -88,7 +88,7 @@
 - **Popis scény CS / EN** — Světlé muzeum s portikem a sedící sochou před vstupem / A pale museum with a portico and a seated figure before its entrance.
 - **CS** — Kterou stavbu máš před sebou? **Muzeum Prado** · Reina Sofía · Muzeum Thyssen-Bornemisza · Muzeum Sorolla.
 - **EN** — Which building is in front of you? **Prado Museum** · Reina Sofía · Thyssen-Bornemisza Museum · Sorolla Museum.
-- **Po odpovědi CS** — Muzeum Prado má nízké světlé průčelí s klasickým portikem a před vchodem sedící sochu Velázqueze.
+- **Po odpovědi CS** — Muzeum Prado má nízké světlé průčelí s klasickým portikem a před vchodem sochu sedícího Velázqueze.
 - **After answering EN** — The Prado Museum has a low pale front with a classical portico and a seated statue of Velázquez by the entrance.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Museo_del_Prado>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Museo_del_Prado_2016_(25185969599).jpg>)
 

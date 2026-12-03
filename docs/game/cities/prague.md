@@ -41,7 +41,7 @@
 
 - **Místo CS / EN** — Z pravého břehu jižně od mostu / From the right bank south of the bridge.
 - **Scéna** — Pohled přes řeku s odlesky slunce na kamenné oblouky mostu se sochami na zábradlí; na bližším konci vpravo gotická mostecká věž s průjezdem, nad mostem domy na svahu a silueta Hradu s vysokou věží, v popředí okraj kamenného nábřeží. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem a gotickou věží na bližším konci mostu / A river with an arched stone bridge below a castle hill and a Gothic tower at the near end of the bridge.
+- **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem, na bližším konci mostu gotická věž / A river with an arched stone bridge below a castle hill, with a Gothic tower at its near end.
 - **CS** — Která řeka protéká Prahou? Labe · **Vltava** · Morava · Ohře.
 - **EN** — Which river flows through Prague? Elbe · **Vltava** · Morava · Ohře.
 - **Po odpovědi CS** — Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami.

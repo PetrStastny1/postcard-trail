@@ -183,8 +183,8 @@
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "From the quay, you can see the Seine with a tour boat and the Pont d’Iéna, its piers topped with eagles, leading to the tower on the Champ de Mars.",
-        "cs": "Z nábřeží vidíš Seinu s vyhlídkovou lodí a most Pont d’Iéna s orly na pilířích, který vede k věži na Martově poli."
+        "en": "From the quay, you can see the Seine with a tour boat and the Pont d’Iéna, its piers decorated with eagles, leading to the tall iron tower on the far bank.",
+        "cs": "Z nábřeží vidíš Seinu s vyhlídkovou lodí a most Pont d’Iéna s orly na pilířích, který vede k vysoké železné věži na druhém břehu."
       },
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/Seine",

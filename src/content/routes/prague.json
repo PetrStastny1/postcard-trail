@@ -203,8 +203,8 @@
       "difficulty": "easy",
       "sceneAsset": "scenes/P04.webp",
       "sceneAlt": {
-        "en": "A river with an arched stone bridge below a castle hill and a Gothic tower at the near end of the bridge",
-        "cs": "Řeka s kamenným mostem pod hradním svahem a gotickou věží na bližším konci mostu"
+        "en": "A river with an arched stone bridge below a castle hill, with a Gothic tower at its near end",
+        "cs": "Řeka s kamenným mostem pod hradním svahem, na bližším konci mostu gotická věž"
       },
       "question": {
         "en": "Which river flows through Prague?",
