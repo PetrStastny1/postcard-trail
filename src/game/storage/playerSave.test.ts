@@ -603,6 +603,43 @@ test('K10: a route-era save migrates once into legacy stars, postcards, unlocked
   assert.deepEqual(later.games, { g1: { level: 'easy', correct: 9 } })
 })
 
+for (const failure of [
+  { call: 'write', key: playerSaveKeys.legacyPostcards },
+  { call: 'read', key: 'progress' },
+] as const) {
+  test(`K10: a migration whose ${failure.call} of "${failure.key}" fails is not marked done and completes in a later session`, () => {
+    const store = memoryStore({
+      progress: v1(routeProgress),
+      'daily-results': v1(routeDailyResults),
+      'active-run': v1({ ownerTabId: 'old-tab', run: routeRun('c05', 'r1') }),
+    })
+    let healed = false
+    const failing: TestStore = {
+      values: store.values,
+      read: (key) => {
+        if (failure.call === 'read' && key === failure.key && !healed) throw new Error('SecurityError')
+        return store.read(key)
+      },
+      write: (key, value) => {
+        if (failure.call === 'write' && key === failure.key && !healed) throw new Error('QuotaExceededError')
+        store.write(key, value)
+      },
+    }
+    const save = new PlayerSave(failing, 'tab-a', catalog)
+    assert.equal(save.takeUnavailableNotice(), true)
+    assert.equal(save.formatNoticePending(), true)
+    assert.equal(store.values.has(playerSaveKeys.routeMigration), false)
+
+    healed = true
+    const reloaded = new PlayerSave(failing, 'tab-b', catalog)
+    const progress = reloaded.loadProgress()
+    assert.deepEqual(progress.legacyPostcardCityIds, ['c00', 'c01'])
+    assert.equal(progress.legacyStars, 3)
+    assert.equal(reloaded.formatNoticePending(), true)
+    assert.deepEqual(stored(store, playerSaveKeys.routeMigration), { formatNoticePending: true })
+  })
+}
+
 test('K10: one completed city with 1 star unlocks only Hard; no completed city keeps only Easy', () => {
   const oneStar = new PlayerSave(memoryStore({ progress: v1({ completedCityIds: ['c00'], bestStars: { c00: 1 }, postcardCityIds: ['c00'] }) }), 'tab-a', catalog)
   assert.deepEqual(oneStar.loadProgress().unlockedLevels, ['easy', 'hard'])
