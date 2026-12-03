@@ -139,7 +139,7 @@ export async function expectState(page: Page, state: 'loading' | 'error' | 'ques
   await expect(playState(page)).toHaveAttribute('data-state', state)
 }
 
-const clockStart = new Date('2026-12-05T08:00:00Z').getTime()
+export const clockStart = new Date('2026-12-05T08:00:00Z').getTime()
 
 /** A fake clock that moves only by `page.clock.runFor`, so the countdown is exact. Call before the first navigation. */
 export async function installClock(page: Page) {
