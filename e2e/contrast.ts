@@ -115,6 +115,7 @@ async function focusRings(page: Page): Promise<RingSample[]> {
       const bottom = Math.min(innerHeight, Math.ceil(box.bottom + margin))
       return { x: left, y: top, width: right - left, height: bottom - top }
     }, ringClipMargin)
+    expect(clip.width > 0 && clip.height > 0, `control ${index} lies in the window after scrolling it into view`).toBe(true)
     const unfocused = await shot(page, false, clip)
     const ring = await probe.evaluate((node: HTMLElement) => {
       node.focus()

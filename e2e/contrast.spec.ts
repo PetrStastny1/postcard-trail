@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { contrast, expectEdgesStandOut, expectReadableScreen, type ContrastReport } from './contrast.ts'
-import { continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
+import { clockStart, continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
 const paris = { stops: seededStops }
@@ -138,9 +138,8 @@ for (const locale of ['en', 'cs'] as const) {
         await page.setViewportSize(size)
         // Paused from the start, the loop moves only by `runFor`: on a slow machine a running clock would bring the next
         // shot while one is still measured, cancelling the fade the measure waits for.
-        const start = new Date('2026-12-05T08:00:00Z')
-        await page.clock.install({ time: start })
-        await page.clock.pauseAt(start)
+        await page.clock.install({ time: clockStart })
+        await page.clock.pauseAt(clockStart)
         await page.goto('/')
         await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
         await measureTitleOverEachShot(page, `title ${size.width} × ${size.height}`)
