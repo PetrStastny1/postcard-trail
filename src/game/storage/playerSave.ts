@@ -59,6 +59,17 @@ const rewardKeys: readonly PlayerSaveKey[] = [
   playerSaveKeys.dailyScores,
 ]
 
+/** The route-era sections the migration reads and the sections it writes. */
+const routeMigrationKeys: readonly string[] = [
+  storageKeys.progress,
+  storageKeys.dailyResults,
+  storageKeys.activeRun,
+  playerSaveKeys.legacyStars,
+  playerSaveKeys.unlockedLevels,
+  playerSaveKeys.legacyPostcards,
+  playerSaveKeys.dailyScores,
+]
+
 /**
  * The mixed-format save of one tab (NAVRH-MIX "Ukládání a dvě karty"). Every write of a progress section reads the
  * stored section and merges into it with the logic's merge function, so two tabs never lose or double anything. It
@@ -220,6 +231,10 @@ export class PlayerSave {
     this.#merge(playerSaveKeys.unlockedLevels, parseUnlockedLevels, mergeUnlockedLevels, migrated.unlockedLevels)
     this.#merge(playerSaveKeys.legacyPostcards, parseIdSet, mergeIdSet, migrated.legacyPostcardCityIds)
     this.#merge(playerSaveKeys.dailyScores, parseDailyScores, mergeDailyScores, migrateRouteDailyResults(routeDailyResults))
+    // Marking the save migrated after a failed read or write would lose the route-era data for good. The mark then stays
+    // in this session's memory, so the format notice still shows, and the next session migrates again, which merging
+    // makes harmless.
+    if (routeMigrationKeys.some((key) => this.#sections.failed(key))) this.#sections.detach(playerSaveKeys.routeMigration)
     // A tab that opened the save at the same time may have migrated and the player confirmed the notice meanwhile.
     if (this.#routeMigration() !== null) return
     const migration: RouteMigration = { formatNoticePending: run !== null && run.phase !== 'summary' }
