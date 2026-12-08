@@ -1,4 +1,4 @@
-import type { Catalog } from '../../content/types.ts'
+import type { Catalog, Locale } from '../../content/types.ts'
 import type { KeyValueStore } from '../../platform/types.ts'
 import { summarizeGame, type GameSummary } from '../logic/collection.ts'
 import { mergeDailyScores, recordDailyGame, type DailyScores } from '../logic/dailyChallenge.ts'
@@ -92,8 +92,8 @@ export class PlayerSave {
     if (stored?.game.phase === 'summary') this.#complete(stored.game)
   }
 
-  loadSettings(): Settings {
-    return parseSettings(this.#sections.read(playerSaveKeys.settings))
+  loadSettings(fallbackLocale?: Locale): Settings {
+    return parseSettings(this.#sections.read(playerSaveKeys.settings), fallbackLocale)
   }
 
   /** Settings are not merged between tabs; the last write wins. */

@@ -104,8 +104,8 @@ function vp8xHeader(width: number, height: number): Buffer {
   return riffChunk('VP8X', payload)
 }
 
-/** A placeholder-sized scene: a valid 1280 × 1280 VP8 header and nothing else. */
-const smallScene = () => riffWebp(vp8Header(1280, 1280))
+/** A placeholder-sized scene: a valid 1024 × 1024 VP8 header and nothing else. */
+const smallScene = () => riffWebp(vp8Header(1024, 1024))
 
 function runValidator(root: string) {
   return spawnSync(process.execPath, [validateScript, '--root', root], { encoding: 'utf8' })
@@ -151,12 +151,12 @@ describe('the validator as a process', () => {
 
   test('fails a broken scene with exit code 1 and the stop ID and size, without a stack trace', () => {
     const root = copyContent()
-    writeFileSync(scenePath(root, 'PAR01'), riffWebp(vp8Header(1280, 720)))
+    writeFileSync(scenePath(root, 'PAR01'), riffWebp(vp8Header(1024, 720)))
     const result = runValidator(root)
     assert.equal(result.status, 1)
     assert.equal(
       result.stderr,
-      'Content validation failed:\nparis PAR01: scene public/scenes/PAR01.webp is 1280 × 720, expected 1280 × 1280\n',
+      'Content validation failed:\nparis PAR01: scene public/scenes/PAR01.webp is 1024 × 720, expected 1024 × 1024\n',
     )
   })
 })
@@ -830,23 +830,23 @@ describe('scenes', () => {
   })
 
   // The generated placeholders are VP8X, the delivered illustrations a plain VP8 frame.
-  test('VP8, VP8L and VP8X scenes of 1280 × 1280 pass', () => {
+  test('VP8, VP8L and VP8X scenes of 1024 × 1024 pass', () => {
     const root = copyContent()
-    writeFileSync(scenePath(root, 'PAR02'), riffWebp(vp8lHeader(1280, 1280)))
-    writeFileSync(scenePath(root, 'PAR03'), riffWebp(vp8xHeader(1280, 1280)))
+    writeFileSync(scenePath(root, 'PAR02'), riffWebp(vp8lHeader(1024, 1024)))
+    writeFileSync(scenePath(root, 'PAR03'), riffWebp(vp8xHeader(1024, 1024)))
     assert.equal(readFileSync(scenePath(root, 'PAR01')).toString('latin1', 12, 16), 'VP8 ')
     assert.deepEqual(validateContent(root), [])
   })
 
   test('scenes of another size are reported with the measured size', () => {
     const root = copyContent()
-    writeFileSync(scenePath(root, 'PAR03'), riffWebp(vp8xHeader(1279, 1280)))
-    writeFileSync(scenePath(root, 'PAR01'), riffWebp(vp8Header(640, 1280)))
-    writeFileSync(scenePath(root, 'PAR02'), riffWebp(vp8lHeader(1280, 1281)))
+    writeFileSync(scenePath(root, 'PAR03'), riffWebp(vp8xHeader(1023, 1024)))
+    writeFileSync(scenePath(root, 'PAR01'), riffWebp(vp8Header(640, 1024)))
+    writeFileSync(scenePath(root, 'PAR02'), riffWebp(vp8lHeader(1024, 1025)))
     assert.deepEqual(validateContent(root), [
-      'paris PAR01: scene public/scenes/PAR01.webp is 640 × 1280, expected 1280 × 1280',
-      'paris PAR02: scene public/scenes/PAR02.webp is 1280 × 1281, expected 1280 × 1280',
-      'paris PAR03: scene public/scenes/PAR03.webp is 1279 × 1280, expected 1280 × 1280',
+      'paris PAR01: scene public/scenes/PAR01.webp is 640 × 1024, expected 1024 × 1024',
+      'paris PAR02: scene public/scenes/PAR02.webp is 1024 × 1025, expected 1024 × 1024',
+      'paris PAR03: scene public/scenes/PAR03.webp is 1023 × 1024, expected 1024 × 1024',
     ])
   })
 
@@ -858,14 +858,14 @@ describe('scenes', () => {
     return padded
   }
 
-  test('a final scene of exactly 1 000 000 bytes passes, one byte more is reported with its size', () => {
+  test('a final scene of exactly 350 000 bytes passes, one byte more is reported with its size', () => {
     const root = copyContent()
     assert.ok(!readJson<{ stopIds: string[] }>(root, placeholdersPath).stopIds.includes('PAR01'))
-    padScene(root, 'PAR01', 1_000_000)
+    padScene(root, 'PAR01', 350_000)
     assert.deepEqual(validateContent(root), [])
-    padScene(root, 'PAR01', 1_000_001)
+    padScene(root, 'PAR01', 350_001)
     assert.deepEqual(validateContent(root), [
-      'paris PAR01: scene public/scenes/PAR01.webp has 1000001 bytes, at most 1000000 allowed',
+      'paris PAR01: scene public/scenes/PAR01.webp has 350001 bytes, at most 350000 allowed',
     ])
   })
 
@@ -894,21 +894,21 @@ describe('scenes', () => {
   test('another format and damaged or truncated headers are reported with the stop', () => {
     const root = copyContent()
     const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d, 0x49, 0x48, 0x44, 0x52])
-    const vp8x = riffWebp(vp8xHeader(1280, 1280), riffChunk('JUNK', Buffer.alloc(2000)))
+    const vp8x = riffWebp(vp8xHeader(1024, 1024), riffChunk('JUNK', Buffer.alloc(2000)))
     writeFileSync(scenePath(root, 'PAR01'), png)
     writeFileSync(scenePath(root, 'PAR02'), 'RIFF')
     writeFileSync(scenePath(root, 'PAR03'), vp8x.subarray(0, 1000))
     writeFileSync(scenePath(root, 'PAR04'), riffWebp(Buffer.from('VP8X', 'latin1'), Buffer.alloc(4)))
-    writeFileSync(scenePath(root, 'PAR05'), riffWebp(vp8Header(1280, 1280, [0, 0, 0])))
-    writeFileSync(scenePath(root, 'PAR06'), riffWebp(vp8lHeader(1280, 1280, 0)))
+    writeFileSync(scenePath(root, 'PAR05'), riffWebp(vp8Header(1024, 1024, [0, 0, 0])))
+    writeFileSync(scenePath(root, 'PAR06'), riffWebp(vp8lHeader(1024, 1024, 0)))
     writeFileSync(scenePath(root, 'PAR07'), riffWebp(riffChunk('ALPH', Buffer.alloc(10))))
-    const shortVp8 = riffWebp(vp8Header(1280, 1280))
+    const shortVp8 = riffWebp(vp8Header(1024, 1024))
     shortVp8.writeUInt32LE(9, 16)
     writeFileSync(scenePath(root, 'PAR08'), shortVp8)
-    const shortVp8x = riffWebp(vp8xHeader(1280, 1280))
+    const shortVp8x = riffWebp(vp8xHeader(1024, 1024))
     shortVp8x.writeUInt32LE(0, 16)
     writeFileSync(scenePath(root, 'PAR09'), shortVp8x)
-    const shortVp8l = riffWebp(vp8lHeader(1280, 1280))
+    const shortVp8l = riffWebp(vp8lHeader(1024, 1024))
     shortVp8l.writeUInt32LE(4, 16)
     writeFileSync(scenePath(root, 'PAR10'), shortVp8l)
     assert.deepEqual(validateContent(root), [

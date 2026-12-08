@@ -94,11 +94,14 @@ export function createFeedback(settings: FeedbackSettings, musicUrls: Readonly<R
 
 ### P2 Lokální úložiště
 
-`store` všech tří adaptérů je `localStorage` s prefixem klíče `postcard-trail:` (rozhodnutí „Platform: úložiště na CrazyGames“). Adaptér nedělá schéma ani validaci.
+`store` všech tří adaptérů je `localStorage` s prefixem klíče `postcard-trail:`. Na CrazyGames se po `init()` přepne na SDK.data se stejnými klíči, když datový modul odpoví na čtení (ve formuláři zvolené Progress Save); jinak zůstává `localStorage` (LOG 8. 12. 2026). Hra čte úložiště až po `init()`. Adaptér nedělá schéma ani validaci.
 
 - **S2.1** `store.write('save', 'x')` zapíše hodnotu pod klíč `postcard-trail:save` a `store.read('save')` ji vrátí. Neexistující klíč vrátí `null`.
 - **S2.2** Když přístup k `localStorage` nebo zápis hází (soukromý režim, plná kvóta, zablokované cookies), `read` i `write` výjimku propustí dál. Náhradu v paměti řeší `src/game/storage`.
 - **S2.3** Úložiště se otevírá až při volání `read`/`write`, takže vytvoření adaptéru neháže ani bez přístupu k `localStorage`.
+- **S2.4** CrazyGames: když `SDK.data.getItem` po úspěšném `init()` odpoví, `store` od té chvíle čte a zapisuje SDK.data se stejnými klíči; `localStorage` se nepoužije ani nepřevede.
+- **S2.5** CrazyGames: když čtení z SDK.data vyhodí (`dataModuleDisabled` bez Progress Save, jiná chyba SDK) nebo SDK nenaběhne, `store` zůstane `localStorage`.
+- **S2.6** CrazyGames Basic Launch (`launch: 'basic'`, `build:crazygames`): `rewardedAdsOffered()` je vždy `false`, `requestRewardedAd` skončí `unavailable` bez volání SDK; loading, gameplay a ztlumení portálem fungují beze změny.
 
 ### P3 Záznam událostí měření
 
@@ -148,7 +151,7 @@ Platí pro adaptéry Poki a CrazyGames.
 ### P6 Reklama za odměnu na portálech
 
 - **S6.1** Poki: `rewardedAdsOffered()` je `true` po vyřešeném `init()` adaptéru, ve kterém se `PokiSDK.init()` vyřešilo do 5 000 ms (S5.8), jinak `false`. `requestRewardedAd` zavolá `PokiSDK.rewardedBreak(onStart)`. Výsledek `true` → `completed`; `false` po spuštění spotu → `cancelled`; `false` bez spuštění nebo zamítnutý promise → `unavailable`. Když `rewardedBreak` synchronně vyhodí výjimku, požadavek skončí `unavailable`.
-- **S6.2** CrazyGames: `rewardedAdsOffered()` je `true` po vyřešeném `init()` adaptéru, ve kterém `SDK.init()` uspělo do 5 000 ms (S5.8) v prostředí `crazygames` nebo `local`, jinak `false`. Po prvním `adError` s kódem `adsDisabled` je `false` až do konce relace. `requestRewardedAd` zavolá `SDK.ad.requestAd('rewarded', { adStarted, adFinished, adError })`: `adStarted` → `onStart`, `adFinished` → `completed`, `adError` po `adStarted` → `cancelled`, `adError` bez `adStarted` → `unavailable`. `adError` nikdy nevede na `completed`. Když `requestAd` synchronně vyhodí výjimku, požadavek skončí `unavailable`.
+- **S6.2** CrazyGames Full Launch (`launch: 'full'`): `rewardedAdsOffered()` je `true` po vyřešeném `init()` adaptéru, ve kterém `SDK.init()` uspělo do 5 000 ms (S5.8) v prostředí `crazygames` nebo `local`, jinak `false`. Po prvním `adError` s kódem `adsDisabled` je `false` až do konce relace. `requestRewardedAd` zavolá `SDK.ad.requestAd('rewarded', { adStarted, adFinished, adError })`: `adStarted` → `onStart`, `adFinished` → `completed`, `adError` po `adStarted` → `cancelled`, `adError` bez `adStarted` → `unavailable`. `adError` nikdy nevede na `completed`. Když `requestAd` synchronně vyhodí výjimku, požadavek skončí `unavailable`.
 - **S6.3** Když `rewardedAdsOffered()` je `false`, požadavek skončí `unavailable` bez volání reklamy v SDK a bez `onStart`, asynchronně. Běžící hraní se i tak zastaví podle S5.2.
 - **S6.4** Adaptér předá každý callback, který SDK zavolá, i opakovaně nebo pozdě, vždy s `attemptId` požadavku. Odfiltrování řeší logic.
 - **S6.5** Když přijde nový požadavek, zatímco předchozí na portálu ještě nemá výsledek, nový skončí `unavailable` bez volání SDK.

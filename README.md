@@ -21,7 +21,8 @@ npm run typecheck
 npm test               # validace obsahu + unit testy (node --test)
 npm run build          # validace obsahu + build pro GitHub Pages (base /postcard-trail/)
 npm run build:poki     # portálové buildy (VITE_PLATFORM, relativní base)
-npm run build:crazygames
+npm run build:crazygames        # Basic Launch bez reklam → dist/crazygames/
+npm run build:crazygames:full   # Full Launch s odměněnou reklamou → dist/crazygames-full/
 npx playwright install chromium
 E2E_PORT=43301 npm run test:e2e
 ```
@@ -60,4 +61,4 @@ Push do `main` spustí workflow `Deploy to GitHub Pages` a hra je na https://pet
 - Ověřit měnící se fakta: B09 proti statickému plánu GTFS BKK, LIS03 proti trase Carris 28E a ověřit, že Carris 24E kolem Sé nevede. Při změně upravit městský soubor a znovu spustit `npm run content:import`.
 - Ověřit podmínky pro kresbu Atomia (BRIEF §17) a název Postcard Trail.
 - Při nahrávání na Poki a CrazyGames ověřit v jejich náhledových nástrojích, že SDK stihne inicializaci do limitu 5 s, a že CDN odpovídá na `Range` u hudby stavem 206 (BRIEF §12).
-- Na CrazyGames se v první verzi ukládá do `localStorage`. Cloudové ukládání (Data module) je plánované později.
+- Na CrazyGames se postup ukládá do SDK.data, když je při nahrání ve formuláři zvolené **Progress Save**; jinak do `localStorage`. Postup odevzdání je v [docs/plan/PORTALS.md](docs/plan/PORTALS.md).

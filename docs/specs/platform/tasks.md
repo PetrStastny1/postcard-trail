@@ -6,6 +6,7 @@ Požadavky a scénáře jsou ve [spec.md](spec.md). Vývojář zaškrtává hoto
 
 - [x] Typ `VITE_PLATFORM` pro `import.meta.env` v `src/platform/` (bez `any`).
 - [x] Úložiště s prefixem `postcard-trail:` nad `localStorage` (P2, S2.1–S2.3).
+- [x] CrazyGames: SDK.data při Progress Save a Basic Launch bez reklam (S2.4–S2.6).
 - [x] Záznam událostí měření pro všechny adaptéry (P3, S3.1–S3.3).
 - [x] Lokální adaptér se simulací reklamy podle tabulky P4 (S4.1–S4.5).
 - [x] `createPlatform()` v `src/platform/index.ts` vybírá lokální adaptér (P1).

@@ -285,7 +285,7 @@ describe('committed scenes', () => {
     assert.ok(!listing.endsWith('\n\n'))
   })
 
-  test('are a 1280 × 1280 WebP for every stop and nothing else, at most 150 kB for a placeholder and 1 MB otherwise', () => {
+  test('are a 1024 × 1024 WebP for every stop and nothing else, at most 150 kB for a placeholder and 350 kB otherwise', () => {
     assert.deepEqual(
       readdirSync(scenesDirectory)
         .filter((file) => !file.startsWith('.'))

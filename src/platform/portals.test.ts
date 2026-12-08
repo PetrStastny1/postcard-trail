@@ -82,8 +82,14 @@ type RequestAdCallbacks = Parameters<CrazyGamesSdk['ad']['requestAd']>[1]
  * Stands in for the CrazyGames SDK v3 script; records each call. In `disabled` calls throw like the real SDK.
  * Settings listeners are kept apart from `calls`; `changeSettings` notifies them like the SDK, on every change.
  */
-function fakeCrazyGames(environment: CrazyGamesEnvironment = 'crazygames', init: InitBehaviour = 'resolves', muteAudio = false) {
+function fakeCrazyGames(
+  environment: CrazyGamesEnvironment = 'crazygames',
+  init: InitBehaviour = 'resolves',
+  muteAudio = false,
+  progressSave = true,
+) {
   const calls: string[] = []
+  const savedData = new Map<string, string>()
   const ads: RequestAdCallbacks[] = []
   const settingsListeners: ((settings: CrazyGamesSettings) => void)[] = []
   let settings: CrazyGamesSettings = { muteAudio, disableChat: false }
@@ -112,6 +118,16 @@ function fakeCrazyGames(environment: CrazyGamesEnvironment = 'crazygames', init:
         settingsListeners.push(listener)
       },
     },
+    data: {
+      getItem(key) {
+        if (!progressSave) throw { code: 'dataModuleDisabled', message: 'Data module is disabled' }
+        return savedData.get(key) ?? null
+      },
+      setItem(key, value) {
+        if (!progressSave) throw { code: 'dataModuleDisabled', message: 'Data module is disabled' }
+        savedData.set(key, value)
+      },
+    },
     ad: {
       requestAd(type: string, callbacks: RequestAdCallbacks) {
         call(`requestAd ${type}`)
@@ -119,7 +135,7 @@ function fakeCrazyGames(environment: CrazyGamesEnvironment = 'crazygames', init:
       },
     },
   }
-  return { sdk, calls, ads, settingsListeners, changeSettings }
+  return { sdk, calls, ads, settingsListeners, changeSettings, savedData }
 }
 
 const adError = (code: string): CrazyGamesAdError => ({ code, message: code })
@@ -163,11 +179,12 @@ const portals: { name: string; create(development?: boolean): Portal; withoutSdk
   },
   {
     name: 'crazygames',
-    withoutSdk: (options) => createCrazyGamesAdapter({ development: true, ...options }),
+    withoutSdk: (options) => createCrazyGamesAdapter({ development: true, launch: 'full', ...options }),
     create(development = true) {
       const crazyGames = fakeCrazyGames()
       const adapter = createCrazyGamesAdapter({
         development,
+        launch: 'full',
         openStorage: () => new MemoryStorage(),
         loadSdk: () => Promise.resolve(crazyGames.sdk),
       })
@@ -597,11 +614,12 @@ test('poki: a whole session never calls commercialBreak', async () => {
 })
 
 for (const environment of ['crazygames', 'local'] as const) {
-  test(`crazygames: ads are offered after init in the ${environment} environment`, async () => {
+  test(`crazygames: Full Launch offers ads after init in the ${environment} environment`, async () => {
     const crazyGames = fakeCrazyGames(environment)
     let loads = 0
     const adapter = createCrazyGamesAdapter({
       development: true,
+      launch: 'full',
       openStorage: () => new MemoryStorage(),
       loadSdk: () => {
         loads++
@@ -626,6 +644,7 @@ for (const [environment, init] of [
     const crazyGames = fakeCrazyGames(environment, init)
     const adapter = createCrazyGamesAdapter({
       development: true,
+      launch: 'full',
       openStorage: () => new MemoryStorage(),
       loadSdk: () => Promise.resolve(crazyGames.sdk),
     })
@@ -648,7 +667,7 @@ for (const [environment, init] of [
 
 test('crazygames: loading signals are merged', async () => {
   const crazyGames = fakeCrazyGames()
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
   await adapter.init()
 
   adapter.loadingStarted()
@@ -662,7 +681,7 @@ test('crazygames: loading signals are merged', async () => {
 
 test('crazygames: a loadingStarted before init() is sent once the SDK is connected, and loadingStop follows once', async () => {
   const crazyGames = fakeCrazyGames()
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
 
   adapter.loadingStarted()
   assert.deepEqual(crazyGames.calls, [])
@@ -677,7 +696,7 @@ test('crazygames: a loadingStarted before init() is sent once the SDK is connect
 
 test('crazygames: loading that finished before init() resolves sends nothing on connect', async () => {
   const crazyGames = fakeCrazyGames()
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
 
   adapter.loadingStarted()
   const initialised = adapter.init()
@@ -737,7 +756,7 @@ const crazyGamesOutcomes: { name: string; play(callbacks: RequestAdCallbacks): v
 for (const row of crazyGamesOutcomes) {
   test(`crazygames: ${row.name}`, async () => {
     const crazyGames = fakeCrazyGames()
-    const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+    const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
     await adapter.init()
     const callbacks: Callback[] = []
 
@@ -756,7 +775,7 @@ for (const row of crazyGamesOutcomes) {
 test('crazygames: callbacks called synchronously inside requestAd still arrive later', async () => {
   const crazyGames = fakeCrazyGames()
   crazyGames.sdk.ad.requestAd = (_type, ad) => ad.adError(adError('adCooldown'))
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
   await adapter.init()
   const callbacks: Callback[] = []
 
@@ -771,7 +790,7 @@ test('crazygames: callbacks called synchronously inside requestAd still arrive l
 
 test('crazygames: a late result of an earlier attempt keeps its attempt ID and does not end the next spot', async () => {
   const crazyGames = fakeCrazyGames()
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
   await adapter.init()
   const callbacks: Callback[] = []
 
@@ -796,7 +815,7 @@ test('crazygames: a late result of an earlier attempt keeps its attempt ID and d
 
 test('crazygames: after adsDisabled ads stay off for the session without calling the SDK', async () => {
   const crazyGames = fakeCrazyGames()
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
   await adapter.init()
   const callbacks: Callback[] = []
 
@@ -816,7 +835,7 @@ test('crazygames: after adsDisabled ads stay off for the session without calling
 
 test('crazygames: a request after adsDisabled stops running gameplay and ends unavailable', async () => {
   const crazyGames = fakeCrazyGames()
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
   await adapter.init()
   const callbacks: Callback[] = []
 
@@ -840,7 +859,7 @@ test('crazygames: a requestAd that throws ends unavailable and frees the SDK', a
   crazyGames.sdk.ad.requestAd = () => {
     throw new Error('requestAd failed')
   }
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
   await adapter.init()
   const callbacks: Callback[] = []
 
@@ -871,7 +890,7 @@ test('crazygames: a script that defines CrazyGames without SDK counts as an SDK 
 
   await assert.rejects(loadCrazyGamesSdk(), /did not define CrazyGames\.SDK/)
 
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: loadCrazyGamesSdk })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: loadCrazyGamesSdk })
   await adapter.init()
   const callbacks: Callback[] = []
   requestAd(adapter, 'a1', callbacks)
@@ -883,7 +902,7 @@ test('crazygames: a script that defines CrazyGames without SDK counts as an SDK 
 
 test('crazygames: sends no custom events and never requests a midgame ad', async () => {
   const crazyGames = fakeCrazyGames()
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
   await adapter.init()
 
   adapter.loadingStarted()
@@ -913,7 +932,7 @@ for (const portal of portals) {
 
 test('crazygames: sends no custom events for the game format', async () => {
   const crazyGames = fakeCrazyGames()
-  const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
   await adapter.init()
 
   for (const event of gameEvents) adapter.track(event)
@@ -967,7 +986,7 @@ const slowPortals: { name: string; create(): SlowPortal }[] = [
         return sdkInit.promise
       }
       return {
-        adapter: createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => script.promise }),
+        adapter: createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => script.promise }),
         calls: crazyGames.calls,
         rewardedCall: 'requestAd rewarded',
         finishScript: () => script.resolve(crazyGames.sdk),
@@ -1057,7 +1076,7 @@ for (const portal of slowPortals) {
 }
 
 function crazyGamesAdapter(sdk: CrazyGamesSdk): PlatformAdapter {
-  return createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(sdk) })
+  return createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(sdk) })
 }
 
 function recordPortalMute(adapter: PlatformAdapter): boolean[] {
@@ -1186,6 +1205,7 @@ for (const breakage of ['game.settings is missing', 'addSettingsChangeListener t
 test('S10.3 crazygames: without a loaded SDK portalAudioMuted() stays false', async () => {
   const adapter = createCrazyGamesAdapter({
     development: true,
+    launch: 'full',
     openStorage: () => new MemoryStorage(),
     loadSdk: () => Promise.reject(new Error('Failed to load the SDK script')),
   })
@@ -1204,7 +1224,7 @@ for (const hanging of ['script', 'SDK init'] as const) {
     const script = deferred<CrazyGamesSdk>()
     const sdkInit = deferred<unknown>()
     crazyGames.sdk.init = () => sdkInit.promise
-    const adapter = createCrazyGamesAdapter({ development: true, openStorage: () => new MemoryStorage(), loadSdk: () => script.promise })
+    const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => script.promise })
     const changes = recordPortalMute(adapter)
     if (hanging === 'SDK init') script.resolve(crazyGames.sdk)
 
@@ -1275,5 +1295,62 @@ for (const [setup, init, loads] of [
 
     assert.equal(adapter.portalAudioMuted(), false)
     assert.deepEqual(changes, [])
+  })
+}
+
+test('crazygames: Basic Launch never offers or requests ads, yet reports loading and gameplay', async () => {
+  const crazyGames = fakeCrazyGames()
+  const adapter = createCrazyGamesAdapter({
+    development: true,
+    launch: 'basic',
+    openStorage: () => new MemoryStorage(),
+    loadSdk: () => Promise.resolve(crazyGames.sdk),
+  })
+  const callbacks: Callback[] = []
+
+  adapter.loadingStarted()
+  await adapter.init()
+  adapter.loadingFinished()
+  adapter.gameplayStart()
+  requestAd(adapter, 'a1', callbacks)
+  await settle()
+
+  assert.equal(adapter.rewardedAdsOffered(), false)
+  assert.deepEqual(crazyGames.calls, ['loadingStart', 'loadingStop', 'gameplayStart', 'gameplayStop'])
+  assert.deepEqual(callbacks, [{ attemptId: 'a1', call: 'result', outcome: 'unavailable' }])
+})
+
+test('crazygames: with Progress Save the saves go to the data module after init, not to localStorage', async () => {
+  const crazyGames = fakeCrazyGames()
+  const storage = new MemoryStorage()
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'basic', openStorage: () => storage, loadSdk: () => Promise.resolve(crazyGames.sdk) })
+
+  await adapter.init()
+  adapter.store.write('settings', '{"version":1}')
+
+  assert.equal(adapter.store.read('settings'), '{"version":1}')
+  assert.deepEqual([...crazyGames.savedData], [['postcard-trail:settings', '{"version":1}']])
+  assert.equal(storage.length, 0)
+})
+
+for (const [setup, sdkBehaviour] of [
+  ['Progress Save is not selected', 'dataModuleDisabled'],
+  ['the SDK does not load', 'missing'],
+] as const) {
+  test(`crazygames: when ${setup} the saves stay in localStorage`, async () => {
+    const crazyGames = fakeCrazyGames('crazygames', 'resolves', false, false)
+    const storage = new MemoryStorage()
+    const adapter = createCrazyGamesAdapter({
+      development: true,
+      launch: 'basic',
+      openStorage: () => storage,
+      loadSdk: () => (sdkBehaviour === 'missing' ? Promise.reject(new Error('Failed to load the SDK script')) : Promise.resolve(crazyGames.sdk)),
+    })
+
+    await adapter.init()
+    adapter.store.write('settings', '{"version":1}')
+
+    assert.equal(storage.getItem('postcard-trail:settings'), '{"version":1}')
+    assert.equal(adapter.store.read('settings'), '{"version":1}')
   })
 }

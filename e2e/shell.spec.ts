@@ -10,9 +10,35 @@ async function openTitle(page: Page) {
 }
 
 test.describe('title screen', () => {
-  test.use({ locale: 'cs-CZ' })
+  test.use({ locale: 'en-US' })
 
-  test('a fresh start shows the English title whatever the browser language', async ({ page }) => {
+  test.describe('in a Czech browser', () => {
+    test.use({ locale: 'cs-CZ' })
+
+    test('a fresh start shows the Czech title', async ({ page }) => {
+      await openTitle(page)
+      await expect(page.locator('html')).toHaveAttribute('lang', 'cs')
+      await expect(page.locator('.title-play')).toHaveText('Hrát · Lehká')
+    })
+
+    test('a language the player chose wins over the browser', async ({ page }) => {
+      await seedStorage(page, { settings: { locale: 'en' } })
+      await openTitle(page)
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+      await expect(page.locator('.title-play')).toHaveText('Play · Easy')
+    })
+  })
+
+  test.describe('in a browser without a game language', () => {
+    test.use({ locale: 'de-DE' })
+
+    test('a fresh start shows the English title', async ({ page }) => {
+      await openTitle(page)
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    })
+  })
+
+  test('a fresh start in an English browser shows the English title', async ({ page }) => {
     await openTitle(page)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     const logo = page.getByRole('heading', { level: 1, name: 'Postcard Trail' })
