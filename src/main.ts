@@ -27,6 +27,7 @@ void startGame({
     if (import.meta.env.DEV) window.__postcardTrail = { recordedEvents: () => adapter.recordedEvents() }
     return adapter
   },
+  browserLanguages: navigator.languages,
   createTabId: () => crypto.randomUUID(),
   createFeedback: (settings) => createFeedback(settings, musicUrls),
   showTitle: (session) => {

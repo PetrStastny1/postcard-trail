@@ -27,7 +27,7 @@ test('all 20 cities are final and no scene is listed as a placeholder', () => {
   expect(placeholderStopIds).toEqual([])
 })
 
-test('every question shows its 1280 px scene without a description under it', async ({ page }) => {
+test('every question shows its 1024 px scene without a description under it', async ({ page }) => {
   test.setTimeout(5 * 60_000)
   await page.goto('/')
   let gameNumber = 0
@@ -43,7 +43,7 @@ test('every question shows its 1280 px scene without a description under it', as
         if (!stop) throw new Error(`No stop ${question.stopId}`)
         if (index > 0) await page.locator('.next').click()
         await expectState(page, 'question')
-        expect(await shownScene(page)).toEqual({ file: `${stop.id}.webp`, width: 1280, height: 1280 })
+        expect(await shownScene(page)).toEqual({ file: `${stop.id}.webp`, width: 1024, height: 1024 })
         await expect(page.locator('.scene-caption')).toHaveCount(0)
         await correctChoice(page, stop).click()
         await expectState(page, 'result')
@@ -63,7 +63,7 @@ for (const { cityId, postcardStopId } of [
     const postcardStop = allStops.get(postcardStopId)
     if (!postcardStop) throw new Error(`No stop ${postcardStopId}.`)
     expect(city.postcard).toEqual({ stopId: postcardStopId, sceneAsset: `scenes/${postcardStopId}.webp`, sentence: postcardStop.feedback })
-    const finalPostcard = { file: `${postcardStopId}.webp`, width: 1280, height: 1280 }
+    const finalPostcard = { file: `${postcardStopId}.webp`, width: 1024, height: 1024 }
     const [firstEasy, secondEasy] = city.questionIds.easy
     // One Easy question of the city already right and its postcard stop played, so this game earns the postcard.
     const others = catalog.cities.filter((candidate) => ![cityId, 'prague'].includes(candidate.id)).slice(0, 9)

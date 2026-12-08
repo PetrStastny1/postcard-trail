@@ -76,12 +76,15 @@ export interface RouteMigration {
   formatNoticePending: boolean
 }
 
-/** Each field falls back to its default on its own, so one bad field keeps the others. */
-export function parseSettings(data: unknown): Settings {
+/**
+ * Each field falls back to its default on its own, so one bad field keeps the others. A player who never chose a
+ * language gets `fallbackLocale`, the browser's.
+ */
+export function parseSettings(data: unknown, fallbackLocale: Locale = defaultSettings.locale): Settings {
   const fields = isRecord(data) ? data : {}
   const { locale, soundEnabled, musicEnabled, volume, vibrationEnabled, reducedMotion, untimed, shownHintIds } = fields
   return {
-    locale: locale === 'en' || locale === 'cs' ? locale : defaultSettings.locale,
+    locale: locale === 'en' || locale === 'cs' ? locale : fallbackLocale,
     soundEnabled: typeof soundEnabled === 'boolean' ? soundEnabled : defaultSettings.soundEnabled,
     musicEnabled: typeof musicEnabled === 'boolean' ? musicEnabled : defaultSettings.musicEnabled,
     volume: typeof volume === 'number' && volume >= 0 && volume <= 1 ? volume : defaultSettings.volume,

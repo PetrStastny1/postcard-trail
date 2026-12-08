@@ -11,7 +11,7 @@ Sdílené soubory `package.json`, `package-lock.json`, `vite.config.ts`, `playwr
 | `npm run validate:content` | `tools/content/validate.ts`, neplatný obsah ukončí proces s chybou. Je součástí `test` i `build`. |
 | `npm run content:import` | `tools/content/import.ts`, převede `docs/game/cities/*.md` do `src/content/routes/*.json` a `src/content/catalog.json`. |
 | `npm run content:placeholders` | `tools/content/placeholders.ts`, vytvoří zástupné scény a `public/scenes/placeholders.json`. |
-| `npm run build:poki`, `npm run build:crazygames` | Portálový build (`VITE_PLATFORM`), relativní `base`. |
+| `npm run build:poki`, `npm run build:crazygames`, `npm run build:crazygames:full` | Portálový build (`VITE_PLATFORM`), relativní `base`. CrazyGames: Basic Launch bez reklam do `dist/crazygames/`, Full Launch do `dist/crazygames-full/` (`VITE_CRAZYGAMES_LAUNCH`). |
 | `npm test` | Validace obsahu a `node --test` nad `src/**/*.test.ts` a `tools/**/*.test.ts`. |
 | `npm run test:e2e` | Playwright, port z `E2E_PORT`. |
 
@@ -22,7 +22,7 @@ Sdílené soubory `package.json`, `package-lock.json`, `vite.config.ts`, `playwr
 - `Stop.place` je text výsledku. U 30 zastávek obsahuje název správné volby, proto se na obrazovce otázky nesmí objevit v textu ani v přístupných názvech (BRIEF §10, rozhodnutí arbitra v LOG). Validátor ho na únik nekontroluje.
 - Souřadnice měst jsou v `tools/content/city-coordinates.json` (Wikidata P625). Městské soubory je nemají; každý nový balík měst doplní řádek do této tabulky.
 - `src/content/index.ts`: `loadRoute(cityId: string): Promise<Route>`, každá trasa ve vlastním chunku (lazy-load).
-- `public/scenes/<stopId>.webp`: scéna WebP 1280 × 1280. Finální nejvýš 1 000 000 B s kvalitou volenou po scénách na SSIMULACRA 2 ≥ 80 (BRIEF §9), zástupné nejvýš 150 000 B. Zástupné i finální mají stejnou cestu a formát.
+- `public/scenes/<stopId>.webp`: scéna WebP 1024 × 1024. Finální nejvýš 350 000 B s kvalitou volenou po scénách na SSIMULACRA 2 ≥ 70 (BRIEF §9), zástupné nejvýš 150 000 B. Zástupné i finální mají stejnou cestu a formát.
 - `public/scenes/placeholders.json`: `{ "stopIds": string[] }`, seznam scén, které jsou zatím zástupné. Po dodání finální scény se ID ze seznamu odebere. Aplikace podle něj zobrazí pod scénou viditelný `sceneAlt`.
 - Validátor kontroluje i texty `src/i18n/*.json`, pokud existují (žádný text před odpovědí neobsahuje název správné volby). Oblast app ho musí udržet zelený.
 - `CatalogCity.questionIds: Record<Difficulty, string[]>`: ID zastávek města po úrovních (`easy` 4, `hard` 4, `expert` 2), každý seznam v pořadí městského souboru. Generuje ho importér z tras a validátor ověří, že přesně odpovídá `stops` trasy (stejná ID, úrovně i pořadí). Pole je povinné. Pořadí v úrovni je pořadí, se kterým počítá denní výzva ([NAVRH-MIX.md](../game/NAVRH-MIX.md), „Denní výzva“: q-tá otázka města v úrovni).
@@ -43,7 +43,7 @@ Logika je čistá: bez DOM, bez `Date.now()`, `Math.random()` a bez přístupu k
 
 - `src/platform/index.ts`: `createPlatform(): PlatformAdapter` podle `import.meta.env.VITE_PLATFORM` (`local` výchozí, `poki`, `crazygames`).
 - Lokální adaptér ve vývojovém režimu (`import.meta.env.DEV`, tedy i v e2e) čte chování reklamy z parametru adresy `?ad=completed|cancelled|unavailable|interrupted|duplicate|late` a `?ads=none` pro předem známou nedostupnost. V produkčním buildu bez SDK hlásí nedostupnost. Události měření drží v paměti a ve vývojovém režimu je vystaví pro export a testy.
-- `store` lokálního adaptéru je `localStorage` pod klíčem s prefixem `postcard-trail:`.
+- `store` lokálního adaptéru je `localStorage` pod klíčem s prefixem `postcard-trail:`. Adaptér CrazyGames po `init()` přepne na SDK.data se stejnými klíči, když je zapnuté Progress Save; hra proto čte úložiště až po `init()`.
 - Měření (`AnalyticsEvent` v `src/platform/types.ts`, kroky C2 a C2b): `GameMode = 'easy' | 'hard' | 'expert' | 'daily'` (hra úrovně nebo denní výzva).
   - `game_started` (`mode`, `resumed`: nová hra, nebo obnovená),
   - `question_resolved` (`cityId`, `index` 1–10 u hry úrovně a 1–5 u denní výzvy, `mode`, `outcome`),

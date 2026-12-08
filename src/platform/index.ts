@@ -11,7 +11,8 @@ export function createPlatform(): PlatformAdapter {
     return createPokiAdapter({ development, openStorage, loadSdk: loadPokiSdk })
   }
   if (import.meta.env.VITE_PLATFORM === 'crazygames') {
-    return createCrazyGamesAdapter({ development, openStorage, loadSdk: loadCrazyGamesSdk })
+    const launch = import.meta.env.VITE_CRAZYGAMES_LAUNCH === 'full' ? 'full' : 'basic'
+    return createCrazyGamesAdapter({ development, launch, openStorage, loadSdk: loadCrazyGamesSdk })
   }
   return createLocalAdapter({ development, search: location.search, openStorage })
 }

@@ -2,7 +2,7 @@ import { createAnalyticsRecorder } from './analytics.ts'
 import { connectWithinLimit, createPortalSession } from './portal.ts'
 import { loadScript } from './script.ts'
 import { createLocalStorageStore } from './storage.ts'
-import type { PlatformAdapter } from './types.ts'
+import type { KeyValueStore, PlatformAdapter } from './types.ts'
 
 export const CRAZYGAMES_SDK_URL = 'https://sdk.crazygames.com/crazygames-sdk-v3.js'
 
@@ -14,6 +14,13 @@ export interface CrazyGamesAdError {
 export interface CrazyGamesSettings {
   muteAudio: boolean
   disableChat: boolean
+}
+
+/** The SDK v3 data module: synchronous, kept per CrazyGames account (or per browser for guests). */
+export interface CrazyGamesDataModule {
+  /** Throws `{ code: 'dataModuleDisabled' }` until the submission selects Progress Save. */
+  getItem(key: string): string | null
+  setItem(key: string, value: string): void
 }
 
 /** The part of the CrazyGames SDK v3 the game uses. */
@@ -31,6 +38,7 @@ export interface CrazyGamesSdk {
     /** Called on every settings change, also when only `disableChat` changes. */
     addSettingsChangeListener(listener: (settings: CrazyGamesSettings) => void): void
   }
+  readonly data: CrazyGamesDataModule
   readonly ad: {
     requestAd(
       type: 'rewarded',
@@ -52,16 +60,40 @@ export async function loadCrazyGamesSdk(): Promise<CrazyGamesSdk> {
   return sdk
 }
 
+/** Basic Launch runs without ads; Full Launch offers the rewarded skip. */
+export type CrazyGamesLaunch = 'basic' | 'full'
+
+const DATA_KEY_PREFIX = 'postcard-trail:'
+
+/**
+ * The data module once it answers a read. Without Progress Save it throws `dataModuleDisabled`; any failing read
+ * leaves the saves in localStorage, because the save layer cannot use a module that does not answer.
+ */
+function dataModuleStore(data: CrazyGamesDataModule): KeyValueStore | null {
+  try {
+    data.getItem(DATA_KEY_PREFIX + 'settings')
+  } catch {
+    return null
+  }
+  return {
+    read: (key) => data.getItem(DATA_KEY_PREFIX + key),
+    write: (key, value) => data.setItem(DATA_KEY_PREFIX + key, value),
+  }
+}
+
 export interface CrazyGamesAdapterOptions {
   /** `import.meta.env.DEV`. */
   development: boolean
+  launch: CrazyGamesLaunch
   openStorage: () => Storage
   /** Injects the SDK script; called from `init()` only. */
   loadSdk: () => Promise<CrazyGamesSdk>
 }
 
-export function createCrazyGamesAdapter({ development, openStorage, loadSdk }: CrazyGamesAdapterOptions): PlatformAdapter {
+export function createCrazyGamesAdapter({ development, launch, openStorage, loadSdk }: CrazyGamesAdapterOptions): PlatformAdapter {
   const analytics = createAnalyticsRecorder(development)
+  // The game reads the store only after init(), which may switch it to the data module.
+  let store = createLocalStorageStore(openStorage)
   const session = createPortalSession<CrazyGamesSdk>()
   let adsOffered = false
   let loadingSignal: 'start' | 'stop' | null = null
@@ -81,7 +113,10 @@ export function createCrazyGamesAdapter({ development, openStorage, loadSdk }: C
 
   return {
     name: 'crazygames',
-    store: createLocalStorageStore(openStorage),
+    store: {
+      read: (key) => store.read(key),
+      write: (key, value) => store.write(key, value),
+    },
     async init() {
       const sdk = await connectWithinLimit(async (expired) => {
         try {
@@ -95,7 +130,8 @@ export function createCrazyGamesAdapter({ development, openStorage, loadSdk }: C
         }
       })
       if (!sdk || sdk.environment === 'disabled') return
-      adsOffered = true
+      adsOffered = launch === 'full'
+      store = dataModuleStore(sdk.data) ?? store
       session.connect(sdk, sdk.game)
       if (loadingStartPending) sendLoadingStart()
       // Read before subscribing: an SDK that calls the listener on registration must not report the start value as a change.

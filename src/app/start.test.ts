@@ -89,6 +89,7 @@ function startOptions(calls: string[], adapter: PlatformAdapter, overrides: Part
   return {
     catalog,
     createAdapter: () => adapter,
+    browserLanguages: ['en-US'],
     createTabId: () => 'tab-1',
     createFeedback: fakeFeedback(calls).create,
     showTitle: () => calls.push('showTitle'),
@@ -231,12 +232,13 @@ function fakeCrazyGamesSdk(calls: string[], environment: CrazyGamesSdk['environm
       settings: { muteAudio: false, disableChat: false },
       addSettingsChangeListener: () => undefined,
     },
+    data: { getItem: () => null, setItem: () => undefined },
     ad: { requestAd: call('requestAd') },
   }
 }
 
 const crazyGamesStart = (calls: string[], loadSdk: () => Promise<CrazyGamesSdk>) =>
-  startOptions(calls, createCrazyGamesAdapter({ development: false, openStorage: memoryStorage, loadSdk }))
+  startOptions(calls, createCrazyGamesAdapter({ development: false, launch: 'full', openStorage: memoryStorage, loadSdk }))
 
 test('on CrazyGames the start sends loadingStart once after the SDK connects and loadingStop once after the title', async () => {
   const calls: string[] = []
@@ -272,4 +274,22 @@ test('on Poki the start sends only gameLoadingFinished, once, after the title', 
   const adapter = createPokiAdapter({ development: false, openStorage: memoryStorage, loadSdk: () => Promise.resolve(sdk) })
   await startGame(startOptions(calls, adapter))
   assert.deepEqual(calls.filter((call) => call !== 'createFeedback' && !call.startsWith('setPortalMuted')), ['showTitle', 'gameLoadingFinished'])
+})
+
+test('a player who never chose a language gets the first supported browser language, otherwise English', async () => {
+  for (const [languages, locale] of [
+    [['cs-CZ', 'en-US'], 'cs'],
+    [['de-DE', 'en-GB'], 'en'],
+    [['de-DE', 'fr'], 'en'],
+    [[], 'en'],
+  ] as const) {
+    const session = await startGame(startOptions([], fakeAdapter([], memoryStore()).adapter, { browserLanguages: languages }))
+    assert.equal(session.settings.locale, locale, languages.join(','))
+  }
+})
+
+test('a language the player chose wins over the browser language', async () => {
+  const store = memoryStore({ [storageKeys.settings]: savedSettings({ locale: 'en' }) })
+  const session = await startGame(startOptions([], fakeAdapter([], store).adapter, { browserLanguages: ['cs-CZ'] }))
+  assert.equal(session.settings.locale, 'en')
 })
