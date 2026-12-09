@@ -1,6 +1,10 @@
 # Varianty vzhledu: herní obrazovka a souhrn hry
 
-Fáze Design, 9. 12. 2026. Každá varianta odpovídá na Petrovu výtku „působí jako webový formulář, ne hra“ jiným směrem. Společná pravidla a závazné hodnoty jsou v [../STYLE.md](../STYLE.md), průzkum v [../RESEARCH.md](../RESEARCH.md).
+Fáze Design, 9. 12. 2026.
+
+**Vybráno: B s úpravami** (Petr, 9. 12. 2026: na počítači normálně velké dlaždice voleb, postup nahoře jako trasa s kroužky ✓/✗ z A). Prototyp `b/index.html` už obsahuje úpravy, nízký rám a stavy; snímky v `b/screens/` ukazují B ve stavu na bráně. Závazné jsou [../STYLE.md](../STYLE.md) a [../approved/](../approved/).
+
+Každá varianta odpovídá na Petrovu výtku „působí jako webový formulář, ne hra“ jiným směrem. Společná pravidla a závazné hodnoty jsou v [../STYLE.md](../STYLE.md), průzkum v [../RESEARCH.md](../RESEARCH.md).
 
 Každá varianta má ve své složce klikací prototyp `index.html` (jeden soubor bez buildu, do hry se nekopíruje) a snímky ve `screens/`. Pořízené jsou na 390 × 844 a 1440 × 900 s omezeným pohybem, takže ukazují konečný stav animací.
 - `?screen=game`: otázka před odpovědí (výchozí). Klik na volbu nebo klávesa 1–4 ukáže výsledek.

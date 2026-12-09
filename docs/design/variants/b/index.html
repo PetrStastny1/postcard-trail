@@ -21,6 +21,7 @@
   --mist: #EEF4F9;
   --tile: #1F5F8A;
   --tile-ledge: #123F5E;
+  --tile-rim: rgba(255, 255, 255, .9);
   --accent: #FFC83D;
   --accent-ledge: #B9830C;
   --correct: #1D6B45;
@@ -29,12 +30,20 @@
   --wrong-ledge: #7A2822;
   --muted-rim: #8B9BAA;
   --silver: #6B7788;
+  --flame: #D9480F;
   --glass: rgba(255, 255, 255, .8);
+  --route-line: rgba(18, 50, 77, .35);
+  --scrim: rgba(18, 50, 77, .55);
   --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
   --font-display: "Postcard Serif", Georgia, serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --side: 16px;
+  --gap: 10px;
+  --hud: 64px;
+  --bottom: max(12px, env(safe-area-inset-bottom));
+  --dot: 24px;
+  --dot-now: 32px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -52,7 +61,7 @@ svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-widt
 .backdrop .mosaic img { position: static; width: 100%; height: 100%; filter: none; }
 body[data-screen="result"] .backdrop > img, body:not([data-screen="result"]) .backdrop .mosaic { display: none; }
 
-.screen { display: none; height: 100dvh; flex-direction: column; padding: 0 var(--side) max(12px, env(safe-area-inset-bottom)); gap: 10px; }
+.screen { display: none; height: 100dvh; overflow: clip; flex-direction: column; padding: 0 var(--side) var(--bottom); gap: var(--gap); }
 body[data-screen="game"] .play, body[data-screen="answer"] .play, body[data-screen="result"] .summary { display: flex; }
 
 .btn {
@@ -65,27 +74,39 @@ body[data-screen="game"] .play, body[data-screen="answer"] .play, body[data-scre
 }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ledge); }
 .btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ledge); }
+.btn:disabled { cursor: default; transform: none; box-shadow: 0 5px 0 var(--ledge); }
 .btn.primary { --face: var(--accent); --rim: var(--accent-ledge); --ledge: var(--accent-ledge); color: var(--ink); font-size: 19px; min-height: 58px; font-weight: 800; }
 .glass { background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid rgba(255,255,255,.7); }
 .icon-btn { width: 48px; min-width: 48px; padding: 0; }
 .icon-btn.glass { --face: var(--glass); --rim: rgba(255,255,255,.7); }
 
 /* ---------- HUD ---------- */
-.hud { display: flex; align-items: center; gap: 10px; height: 64px; flex: none; }
-.hud .title { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px; height: 48px; border-radius: 24px; padding: 0 18px; min-width: 0; }
-.hud .title .row { display: flex; align-items: baseline; gap: 8px; font-weight: 800; font-size: 17px; }
-.hud .title .row span { color: var(--ink-soft); font-weight: 700; font-size: 14px; margin-left: auto; }
-.segs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
-.segs i { height: 6px; border-radius: 3px; background: rgba(18,50,77,.18); }
-.segs .ok { background: var(--correct); }
-.segs .no { background: var(--wrong); }
-.segs .now { background: var(--accent); box-shadow: 0 0 0 1.5px var(--accent-ledge); }
-body[data-screen="answer"] .segs .now { background: var(--correct); box-shadow: none; }
-body[data-screen="answer"][data-outcome="wrong"] .segs .now { background: var(--wrong); }
+.hud { display: flex; align-items: center; gap: 10px; height: var(--hud); flex: none; }
+.hud .title { flex: 1; display: flex; align-items: center; gap: 12px; height: 48px; border-radius: 24px; padding: 0 18px; min-width: 0; }
+.hud .city { font-weight: 800; font-size: 17px; white-space: nowrap; }
+.hud .pos { margin-left: auto; color: var(--ink-soft); font-weight: 700; font-size: 14px; white-space: nowrap; }
+
+/* Route of the game: ten stops on a dashed travel line, results as ticks and crosses. */
+.route { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.route::before { content: ""; position: absolute; left: calc(var(--dot) / 2); right: calc(var(--dot) / 2); top: 50%; border-top: 2px dashed var(--route-line); }
+.route li { position: relative; width: var(--dot); height: var(--dot); flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 0 0 2px var(--white); }
+.route li svg.i { width: 58%; height: 58%; stroke-width: 3; }
+.route .ok { background: var(--correct); }
+.route .no { background: var(--wrong); }
+.route .ahead { width: calc(var(--dot) * .6); height: calc(var(--dot) * .6); background: var(--white); box-shadow: inset 0 0 0 2px var(--route-line); }
+.route .now { width: var(--dot-now); height: var(--dot-now); background: var(--accent); color: var(--ink); box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px rgba(255,200,61,.45); }
+.route .now svg.i { stroke-width: 2.25; }
+body[data-screen="answer"] .route .now { background: var(--correct); color: #fff; box-shadow: 0 0 0 2px var(--white), 0 0 0 5px rgba(29,107,69,.3); animation: pop 260ms var(--spring); }
+body[data-screen="answer"][data-outcome="wrong"] .route .now, body[data-screen="answer"][data-outcome="timeout"] .route .now { background: var(--wrong); box-shadow: 0 0 0 2px var(--white), 0 0 0 5px rgba(168,58,50,.3); }
+.route .now .tick, .route .now .cross, body[data-screen="answer"] .route .now .plane { display: none; }
+body[data-screen="answer"][data-outcome="right"] .route .now .tick, body[data-screen="answer"]:not([data-outcome="right"]) .route .now .cross { display: block; }
+.route.strip { flex: none; height: 40px; border-radius: 20px; padding: 0 10px; }
+.route.strip::before { left: 22px; right: 22px; }
+.hud .route { display: none; }
 
 /* ---------- Question card (flips to the answer card) ---------- */
 .card {
-  position: relative; flex: none; min-height: 136px; border-radius: 24px; background: var(--sheet); padding: 16px 18px 20px;
+  position: relative; min-height: 136px; border-radius: 24px; background: var(--sheet); padding: 16px 18px 20px;
   box-shadow: 0 6px 0 rgba(18,50,77,.35); overflow: hidden; display: flex; flex-direction: column; justify-content: center;
 }
 .card .q { margin: 0; font-size: 22px; line-height: 1.22; font-weight: 800; letter-spacing: -.01em; }
@@ -99,27 +120,31 @@ body[data-screen="answer"] .ans { display: block; animation: flip 380ms var(--ea
 body[data-screen="answer"] .fuse { display: none; }
 @keyframes flip { from { opacity: 0; transform: perspective(600px) rotateX(-70deg); } to { opacity: 1; transform: none; } }
 .ans .verdict { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 850; color: var(--correct); margin-bottom: 4px; }
-.ans .verdict svg.i { width: 28px; height: 28px; stroke-width: 3; padding: 4px; border-radius: 50%; background: var(--correct); color: #fff; }
+.ans .verdict > svg.i { width: 28px; height: 28px; stroke-width: 3; padding: 4px; border-radius: 50%; background: var(--correct); color: #fff; }
 .ans .verdict .plus { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 4px; }
-.ans .verdict .plus svg.i { width: 22px; height: 22px; padding: 0; background: none; color: #D9480F; stroke-width: 2; }
+.ans .verdict .plus svg.i { width: 22px; height: 22px; color: var(--flame); }
 .ans p { margin: 0; font-size: 16px; line-height: 1.4; }
-body[data-outcome="wrong"] .ans .verdict { color: var(--wrong); }
-body[data-outcome="wrong"] .ans .verdict svg.i { background: var(--wrong); }
-body[data-outcome="wrong"] .ans .verdict .plus { display: none; }
-.when-wrong, body[data-outcome="wrong"] .when-right { display: none; }
-body[data-outcome="wrong"] .when-wrong { display: inline; }
+body[data-outcome="wrong"] .ans .verdict, body[data-outcome="timeout"] .ans .verdict { color: var(--wrong); }
+body[data-outcome="wrong"] .ans .verdict > svg.i, body[data-outcome="timeout"] .ans .verdict > svg.i { background: var(--wrong); }
+body[data-outcome="timeout"] .ans .verdict { color: var(--ink); }
+body[data-outcome="timeout"] .ans .verdict > svg.i { background: var(--ink-soft); }
+body:not([data-outcome="right"]) .ans .verdict .plus { display: none; }
+.when-wrong, .when-timeout, body[data-outcome="wrong"] .when-right, body[data-outcome="timeout"] .when-right { display: none; }
+body[data-outcome="wrong"] .when-wrong, body[data-outcome="timeout"] .when-timeout { display: inline; }
+body[data-outcome="wrong"] svg.when-wrong, body[data-outcome="timeout"] svg.when-timeout { display: block; }
 
-/* ---------- Stage ---------- */
-.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
-.scene { position: relative; margin: 0; width: min(100%, calc(100dvh - 486px)); aspect-ratio: 1; align-self: center; flex: none; }
+/* ---------- Stage: phone portrait stacks card, scene, choices, bar ---------- */
+.stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--gap); }
+.scene { position: relative; margin: 0; width: min(100%, calc(100dvh - 500px)); aspect-ratio: 1; justify-self: center; }
 .scene img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 24px; box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 24px 40px -16px rgba(0,0,0,.55); }
 .streak { position: absolute; right: 10px; top: 10px; height: 40px; padding: 0 14px 0 10px; border-radius: 20px; display: flex; align-items: center; gap: 6px; font-weight: 850; font-size: 17px; }
-.streak svg.i { color: #D9480F; width: 22px; height: 22px; }
+.streak svg.i { color: var(--flame); width: 22px; height: 22px; }
 .streak .n5, body[data-screen="answer"] .streak .n4 { display: none; }
 body[data-screen="answer"] .streak .n5 { display: inline; }
-body[data-outcome="wrong"] .streak { display: none; }
+body[data-outcome="wrong"][data-screen="answer"] .streak, body[data-outcome="timeout"][data-screen="answer"] .streak { display: none; }
 .stake { position: absolute; left: 10px; bottom: 10px; height: 40px; padding: 0 14px 0 6px; border-radius: 20px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
 .stake b { font-weight: 850; }
+.stake .short { display: none; }
 body[data-screen="answer"] .stake { display: none; }
 .enlarge { position: absolute; right: 10px; bottom: 10px; }
 .stamp {
@@ -143,30 +168,66 @@ body[data-screen="answer"] .stake { display: none; }
 body[data-screen="answer"][data-outcome="right"] .sticker { display: flex; animation: slap 480ms var(--spring) 160ms both; }
 @keyframes slap { from { opacity: 0; transform: rotate(-20deg) scale(1.6); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
 
-.choices { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(60px, 1fr); gap: 10px; }
+/* Scene states: loading skeleton and load error. */
+.scene .skeleton, .scene .failed { display: none; position: absolute; inset: 0; border-radius: 24px; box-shadow: 0 0 0 3px rgba(255,255,255,.9); }
+.scene .skeleton { background: linear-gradient(100deg, #DCE6EE 30%, #EEF4F9 50%, #DCE6EE 70%) 0 0 / 300% 100%; animation: shimmer 1400ms linear infinite; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+.scene .failed { background: var(--sheet); flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; }
+.scene .failed p { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; max-width: 26ch; }
+.scene .failed .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+body[data-state="loading"] .scene .skeleton { display: block; }
+body[data-state="error"] .scene .failed { display: flex; }
+/* Load error shows only the route, the message and its two actions; nothing moves. */
+body[data-state="error"] .card, body[data-state="error"] .choices, body[data-state="error"] .bar { visibility: hidden; }
+body[data-state="loading"] .scene > img, body[data-state="error"] .scene > img,
+body[data-state="loading"] .scene .glass, body[data-state="error"] .scene .glass { visibility: hidden; }
+
+.choices { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(60px, 1fr); gap: var(--gap); }
 .choice {
-  --face: var(--tile); --rim: var(--tile); --ledge: var(--tile-ledge); color: #fff; border-radius: 20px;
-  justify-content: flex-start; text-align: left; padding: 8px 12px 8px 8px; font-size: 17px; line-height: 1.2; font-weight: 750; height: auto;
+  --face: var(--tile); --rim: var(--tile-rim); --ledge: var(--tile-ledge); color: #fff; border-radius: 20px;
+  justify-content: flex-start; text-align: left; padding: 8px 12px 8px 8px; font-size: 17px; line-height: 1.2; font-weight: 750; height: auto; min-width: 0;
 }
 .num { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--tile); font-family: var(--font-display); font-weight: 700; font-size: 17px; }
 body[data-screen="answer"] .choice { pointer-events: none; --face: rgba(255,255,255,.88); --rim: transparent; --ledge: rgba(18,50,77,.35); color: var(--ink-soft); }
 body[data-screen="answer"] .choice .num { background: var(--mist); color: var(--ink-soft); }
-body[data-screen="answer"] .choice.is-correct { --face: var(--correct); --ledge: var(--correct-ledge); color: #fff; animation: pop 260ms var(--spring); }
-body[data-screen="answer"] .choice.is-wrong { --face: var(--wrong); --ledge: var(--wrong-ledge); color: #fff; }
+body[data-screen="answer"] .choice.is-correct { --rim: var(--tile-rim); --face: var(--correct); --ledge: var(--correct-ledge); color: #fff; animation: pop 260ms var(--spring); }
+body[data-screen="answer"] .choice.is-wrong { --rim: var(--tile-rim); --face: var(--wrong); --ledge: var(--wrong-ledge); color: #fff; }
 body[data-screen="answer"] .choice.is-correct .num { background: #fff; color: var(--correct); }
 body[data-screen="answer"] .choice.is-wrong .num { background: #fff; color: var(--wrong); }
 @keyframes pop { 50% { transform: scale(1.05); } }
+/* 50:50 leaves the removed positions as dashed empty slots; the grid never reflows. */
+.choice.is-removed { --face: transparent; --rim: transparent; --ledge: transparent; color: transparent; pointer-events: none; outline: 2px dashed rgba(255,255,255,.75); outline-offset: -2px; }
+.choice.is-removed .num { visibility: hidden; }
+/* Loading: the choices are there but inactive. */
+body[data-state="loading"] .choice, body[data-state="error"] .choice { --face: rgba(255,255,255,.55); --rim: transparent; --ledge: rgba(18,50,77,.25); color: var(--ink-soft); pointer-events: none; }
+body[data-state="loading"] .choice .num, body[data-state="error"] .choice .num { background: var(--mist); color: var(--ink-soft); }
 
-.bar { display: flex; align-items: center; gap: 10px; min-height: 58px; flex: none; }
+.bar { display: flex; align-items: center; gap: 10px; min-height: 58px; }
 .bar .tool { min-width: 84px; }
+.bar .tool.is-used { --face: var(--glass); --rim: var(--ink-soft); --ledge: transparent; color: var(--ink-soft); text-decoration: line-through; border-style: dashed; pointer-events: none; }
+body[data-state="loading"] .bar .tool, body[data-state="error"] .bar .tool { --face: rgba(255,255,255,.55); --ledge: rgba(18,50,77,.25); color: var(--ink-soft); pointer-events: none; }
 .tally { display: none; }
-.bar .timer { margin-left: auto; height: 48px; padding: 0 16px; border-radius: 24px; display: flex; align-items: center; gap: 6px; font-weight: 850; font-size: 18px; }
+.bar .timer { margin-left: auto; height: 48px; padding: 0 16px; border-radius: 24px; display: flex; align-items: center; gap: 6px; font-weight: 850; font-size: 18px; white-space: nowrap; }
 .bar .next { display: none; flex: 1; }
 body[data-screen="answer"] .bar .tool, body[data-screen="answer"] .bar .timer { display: none; }
 body[data-screen="answer"] .bar .next { display: inline-flex; }
 
+/* ---------- Dialog over the game (pause, video not available) ---------- */
+.dialog { position: fixed; inset: 0; display: none; place-items: center; padding: 16px; background: var(--scrim); }
+body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-error { display: grid; }
+.sheet { width: min(100%, 448px); border-radius: 28px; background: var(--sheet); padding: 20px; box-shadow: 0 6px 0 rgba(18,50,77,.35), 0 24px 48px -16px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 12px; animation: rise 280ms var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.sheet header { display: flex; align-items: center; gap: 12px; }
+.sheet h2 { margin: 0; font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1.1; flex: 1; }
+.sheet p { margin: 0; font-size: 16px; line-height: 1.4; }
+.sheet .sub { color: var(--ink-soft); font-weight: 700; font-size: 14px; }
+.sheet .btn:not(.primary):not(.icon-btn) { --face: var(--mist); --rim: var(--mist); --ledge: rgba(18,50,77,.3); }
+.sheet .icon-btn { --face: var(--mist); --rim: var(--mist); --ledge: rgba(18,50,77,.3); }
+.sheet .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
 /* ---------- Summary ---------- */
 .sum-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.sum-a, .sum-b { display: contents; }
 .wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 8px; order: 2; }
 .wall li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-size: 13px; font-weight: 750; text-shadow: 0 1px 2px rgba(0,0,0,.6); white-space: nowrap; }
 .wall .pic { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 8px 14px -6px rgba(0,0,0,.5); }
@@ -189,8 +250,8 @@ body[data-screen="answer"] .bar .next { display: inline-flex; }
 .score { font-family: var(--font-display); font-size: 64px; font-weight: 700; line-height: 1; margin-left: auto; }
 .score small { font-size: 26px; color: var(--ink-soft); }
 .result .facts { display: flex; gap: 8px; flex-wrap: wrap; }
-.fact { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--mist); font-weight: 750; font-size: 14px; }
-.fact svg.i { width: 18px; height: 18px; color: #D9480F; }
+.fact { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--mist); font-weight: 750; font-size: 14px; white-space: nowrap; }
+.fact svg.i { width: 18px; height: 18px; color: var(--flame); }
 .fact.unlock { background: var(--accent); }
 .fact.unlock svg.i { color: var(--ink); }
 .gains { order: 3; display: flex; gap: 12px; }
@@ -203,57 +264,153 @@ body[data-screen="answer"] .bar .next { display: inline-flex; }
 .sum-actions .primary { grid-column: 1 / -1; }
 .sum-actions .glass { --face: var(--glass); --rim: rgba(255,255,255,.7); }
 
-/* ---------- Desktop: a stage with the scene in the middle ---------- */
+/* ---------- Every landscape frame: scene on the left sized by height, panel on the right ---------- */
+@media (min-aspect-ratio: 1/1) {
+  :root { --gap: 8px; --hud: 60px; --bottom: max(10px, env(safe-area-inset-bottom)); --dot: 18px; --dot-now: 24px; --col-gap: 16px; --panel-min: 260px; --panel-max: 720px; --tile-row: clamp(44px, 14dvh, 64px); }
+  .hud .title { flex: 1 1 auto; max-width: 560px; margin: 0 auto; height: 44px; border-radius: 22px; padding: 0 16px; gap: 14px; }
+  .hud .icon-btn { width: 44px; min-width: 44px; min-height: 44px; }
+  .hud .city { font-size: 16px; }
+  .hud .route { display: flex; flex: 1; min-width: 0; }
+  .route.strip { display: none; }
+  .stage {
+    --scene: min(calc(100dvh - var(--hud) - var(--gap) - var(--bottom)), calc(100vw - 2 * var(--side) - var(--col-gap) - var(--panel-min)));
+    grid-template-columns: var(--scene) minmax(var(--panel-min), var(--panel-max)); grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "scene card" "scene choices" "scene bar"; justify-content: center; column-gap: var(--col-gap);
+  }
+  .card { grid-area: card; min-height: 0; padding: 12px 16px 16px; }
+  .card .q { font-size: clamp(17px, 4.8dvh, 22px); }
+  .ans p { font-size: 15px; line-height: 1.38; }
+  .ans .verdict { font-size: 20px; }
+  .scene { grid-area: scene; width: var(--scene); align-self: center; }
+  .scene img, .scene .skeleton, .scene .failed { border-radius: 20px; }
+  .choices { grid-area: choices; grid-auto-rows: var(--tile-row); gap: 8px; }
+  .choice { font-size: 16px; border-radius: 16px; padding: 6px 10px 6px 6px; gap: 6px; }
+  .num { width: 28px; height: 28px; font-size: 15px; }
+  .bar { grid-area: bar; min-height: 48px; gap: 8px; }
+  .bar .tool { min-width: 72px; min-height: 44px; padding: 0 12px; }
+  .bar .timer { height: 44px; font-size: 16px; padding: 0 12px; }
+  .bar .timer svg.i { width: 20px; height: 20px; }
+  .bar .next { min-height: 48px; font-size: 17px; }
+  .streak { height: 36px; font-size: 15px; right: 8px; top: 8px; padding: 0 12px 0 8px; }
+  .stake { height: 36px; font-size: 13px; left: 8px; bottom: 8px; }
+  .enlarge { right: 8px; bottom: 8px; width: 44px; min-width: 44px; min-height: 44px; }
+  .sticker { left: 10px; bottom: 10px; font-size: 14px; }
+  .sticker .stamp { --size: 32px; }
+
+  .summary .sum-body { flex-direction: row; gap: var(--col-gap); }
+  .sum-a { display: flex; flex-direction: column; gap: 8px; flex: 5 1 0; min-width: 0; }
+  .sum-b { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 6 1 0; min-width: 0; }
+  .result { flex: 1; justify-content: center; padding: 14px 16px; gap: 10px; }
+  .stars svg { width: 48px; height: 48px; }
+  .stars svg:nth-child(2) { width: 60px; height: 60px; margin-bottom: 8px; }
+  .score { font-size: 64px; }
+  .score small { font-size: 26px; }
+  .fact { height: 30px; font-size: 13px; padding: 0 10px; }
+  .fact svg.i { width: 16px; height: 16px; }
+  .sum-actions { gap: 8px; }
+  .sum-actions .btn { min-height: 44px; font-size: 16px; }
+  .sum-actions .primary { min-height: 48px; font-size: 17px; }
+  .wall { gap: 8px; }
+  .wall li { font-size: 13px; }
+  .gain { font-size: 13px; padding: 6px 10px 6px 6px; }
+  .gain .stamp { --size: 32px; padding: 3px; }
+  .goal { font-size: 13px; padding: 6px 12px; }
+}
+
+/* Low landscape frame (height under 30rem): K15 keeps only the picked and the correct choice after the answer. */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  body[data-screen="answer"] .choice:not(.is-correct):not(.is-wrong) { display: none; }
+  body[data-screen="answer"] .choices { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+/* A medium landscape frame (tablet, CrazyGames 1077 × 606) has room for one column of tiles, like the computer. */
+@media (min-aspect-ratio: 1/1) and (min-height: 560px) {
+  :root { --tile-row: clamp(52px, 10.5dvh, 72px); }
+  .choices { grid-template-columns: minmax(0, 1fr); }
+}
+/* The smallest frames list the ten cities instead of a wall of circles, so the names never collide. */
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  :root { --hud: 52px; --bottom: max(8px, env(safe-area-inset-bottom)); --col-gap: 12px; --panel-min: 316px; --tile-row: 48px; }
+  .choice { line-height: 1.15; padding: 3px 6px; }
+  .num { width: 24px; height: 24px; font-size: 14px; }
+  .stake .long { display: none; }
+  .stake .short { display: inline; }
+  .wall { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 4px 12px; }
+  .wall li { flex-direction: row; gap: 8px; }
+  .wall .pic { width: 24px; flex: none; box-shadow: 0 0 0 2px #fff; }
+  .wall .mark { position: static; order: -1; width: 20px; height: 20px; border-width: 0; }
+  .wall .mark svg.i { width: 12px; height: 12px; }
+  .wall .label { padding: 1px 6px; }
+  .card .meta { margin-bottom: 2px; }
+  .result .facts { gap: 6px; }
+  .result { padding: 10px 12px; gap: 8px; }
+  .stars svg { width: 32px; height: 32px; }
+  .stars svg:nth-child(2) { width: 40px; height: 40px; margin-bottom: 6px; }
+  .score { font-size: 44px; }
+  .score small { font-size: 20px; }
+  .fact { height: 28px; }
+  .sum-actions .btn { padding: 0 8px; white-space: nowrap; }
+  .sum-actions .primary { min-height: 44px; }
+}
+
+/* ---------- Desktop: big scene by height, panel with normal-size tiles in one column ---------- */
 @media (min-width: 1024px) and (min-height: 700px) {
-  :root { --side: 32px; }
-  .screen { gap: 16px; padding-bottom: 24px; }
-  .hud { height: 84px; gap: 16px; }
-  .icon-btn { width: 56px; min-width: 56px; }
+  :root { --side: 32px; --gap: 16px; --hud: 84px; --bottom: 24px; --dot: 28px; --dot-now: 36px; --col-gap: 32px; --panel-min: 480px; --panel-max: 736px; --tile-row: clamp(72px, calc((100dvh - 476px) / 4), 120px); }
   .btn { min-height: 56px; font-size: 19px; }
   .btn.primary { min-height: 64px; font-size: 22px; }
-  .hud .title { flex: none; width: 560px; margin: 0 auto; height: 56px; border-radius: 28px; }
-  .hud .title .row { font-size: 20px; }
-  .hud .title .row span { font-size: 16px; }
-  .segs i { height: 8px; }
-  .play .stage { --scene: calc(100dvh - 84px - 16px - 120px - 18px - 24px - 16px); display: grid; grid-template-columns: 1fr var(--scene) 1fr; grid-template-rows: auto 1fr auto; gap: 18px 28px; }
-  .card { grid-column: 2; height: 120px; min-height: 0; text-align: center; padding: 14px 24px 18px; }
-  .card .meta { justify-content: center; font-size: 15px; }
-  .card .q { font-size: 34px; }
-  .ans p { font-size: 18px; line-height: 1.35; }
-  .ans .verdict { margin-bottom: 2px; }
-  .ans .verdict { justify-content: center; font-size: 28px; }
-  .ans .verdict .plus { margin-left: 16px; font-size: 18px; }
-  .scene { grid-column: 2; grid-row: 2 / 4; width: var(--scene); height: var(--scene); }
-  .stake { height: 48px; font-size: 17px; left: 14px; bottom: 14px; }
-  .stake .stamp { --size: 34px; }
-  .streak { height: 48px; font-size: 20px; right: 14px; top: 14px; }
-  .enlarge { right: 14px; bottom: 14px; }
-  .sticker { font-size: 19px; left: 18px; bottom: 18px; padding: 12px 22px 12px 12px; }
-  .sticker .stamp { --size: 52px; }
-  .choices { display: contents; }
-  .col { grid-row: 1 / 3; display: grid; grid-auto-rows: 1fr; gap: 18px; }
-  .col.left { grid-column: 1; } .col.right { grid-column: 3; }
-  .choice { font-size: 26px; border-radius: 28px; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 18px 22px; }
-  .num { width: 52px; height: 52px; font-size: 26px; }
-  .bar { display: contents; }
-  .bar .tools-l { grid-column: 1; grid-row: 3; display: flex; gap: 12px; }
-  .bar .tools-r { grid-column: 3; grid-row: 3; display: flex; justify-content: flex-end; }
-  .bar .tool { flex: 1; }
-  .bar .timer { height: 56px; font-size: 22px; padding: 0 22px; flex: 1; justify-content: center; border-radius: 28px; }
-  .bar .next { grid-column: 3; grid-row: 3; }
-  .tally { display: none; flex: 1; height: 56px; border-radius: 28px; align-items: center; justify-content: center; gap: 8px; font-weight: 850; font-size: 19px; }
+  .icon-btn, .hud .icon-btn { width: 56px; min-width: 56px; min-height: 56px; }
+  .hud { gap: 16px; }
+  .hud .title { max-width: 760px; height: 56px; border-radius: 28px; padding: 0 24px; gap: 20px; }
+  .hud .city { font-size: 20px; }
+  .hud .pos { font-size: 16px; }
+  .stage { row-gap: 20px; }
+  .card { padding: 20px 28px 24px; border-radius: 28px; }
+  .card .meta { font-size: 15px; margin-bottom: 10px; }
+  .card .q { font-size: 34px; line-height: 1.2; }
+  .ans .verdict { font-size: 28px; margin-bottom: 8px; }
+  .ans .verdict > svg.i { width: 34px; height: 34px; }
+  .ans .verdict .plus { font-size: 18px; margin-left: 16px; }
+  .ans p { font-size: 19px; line-height: 1.4; }
+  .fuse { height: 10px; }
+  .scene img, .scene .skeleton, .scene .failed { border-radius: 24px; }
+  .scene .failed p { font-size: 19px; }
+  .choices { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .choice { font-size: 24px; border-radius: 22px; padding: 10px 24px 10px 14px; gap: 16px; }
+  .num { width: 44px; height: 44px; font-size: 22px; }
+  .bar { min-height: 64px; gap: 12px; }
+  .bar .tool { min-width: 120px; min-height: 56px; padding: 0 22px; }
+  .bar .timer { height: 56px; font-size: 22px; padding: 0 22px; }
+  .bar .timer svg.i { width: 28px; height: 28px; }
+  .bar .next { min-height: 64px; font-size: 22px; }
+  .tally { flex: 1; height: 56px; border-radius: 28px; align-items: center; justify-content: center; gap: 8px; font-weight: 850; font-size: 19px; }
   .tally svg.i { color: var(--correct); stroke-width: 3; }
   body[data-screen="answer"] .tally { display: flex; }
+  .streak { height: 48px; font-size: 20px; right: 14px; top: 14px; padding: 0 14px 0 10px; }
+  .stake { height: 48px; font-size: 17px; left: 14px; bottom: 14px; }
+  .stake .stamp { --size: 34px; }
+  .enlarge { right: 14px; bottom: 14px; width: 56px; min-width: 56px; min-height: 56px; }
+  .sticker { font-size: 19px; left: 18px; bottom: 18px; padding: 12px 22px 12px 12px; }
+  .sticker small { font-size: 15px; }
+  .sticker .stamp { --size: 52px; }
+  .sheet { padding: 28px; gap: 16px; }
+  .sheet h2 { font-size: 32px; }
+  .sheet p { font-size: 19px; }
+  .sheet .sub { font-size: 16px; }
 
-  .summary .sum-body { flex-direction: row; gap: 32px; }
-  .wall { order: 1; flex: 1; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 24px; align-content: stretch; }
+  /* Summary keeps the gallery wall on the left and the result column on the right. */
+  .summary .sum-body { display: grid; grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: minmax(0, 1fr) auto auto auto; grid-template-areas: "wall result" "wall gains" "wall goal" "wall actions"; gap: 18px 32px; }
+  .sum-a, .sum-b { display: contents; }
+  .wall { grid-area: wall; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 24px; align-content: stretch; }
   .wall li { font-size: 18px; gap: 10px; min-height: 0; }
   .wall .pic { flex: 1; aspect-ratio: auto; min-height: 0; border-radius: 24px; }
   .wall .mark { width: 36px; height: 36px; right: -8px; top: -8px; }
   .wall .mark svg.i { width: 20px; height: 20px; }
   .wall .label { padding: 4px 12px; border-radius: 12px; }
-  .side { order: 2; width: 460px; flex: none; display: flex; flex-direction: column; gap: 18px; }
-  .result { flex: 1; justify-content: center; padding: 28px; gap: 18px; }
+  .result { grid-area: result; flex: 1; justify-content: center; padding: 28px; gap: 18px; }
+  .gains { grid-area: gains; }
+  .goal { grid-area: goal; }
+  .sum-actions { grid-area: actions; gap: 10px; }
+  .sum-actions .btn { min-height: 56px; font-size: 19px; }
+  .sum-actions .primary { min-height: 64px; font-size: 22px; }
   .result .top { flex-direction: column; }
   .stars svg { width: 84px; height: 84px; }
   .stars svg:nth-child(2) { width: 108px; height: 108px; margin-bottom: 18px; }
@@ -261,14 +418,11 @@ body[data-screen="answer"] .bar .next { display: inline-flex; }
   .score small { font-size: 48px; }
   .result .facts { justify-content: center; }
   .fact { height: 42px; font-size: 17px; padding: 0 16px; border-radius: 21px; }
-  .gain { font-size: 17px; }
-  .gain .stamp { --size: 54px; }
-  .goal { font-size: 17px; }
-}
-@media (max-width: 1023px), (max-height: 699px) {
-  .side { display: contents; }
-  .col { display: contents; }
-  .bar .tools-l, .bar .tools-r { display: contents; }
+  .fact svg.i { width: 18px; height: 18px; }
+  .gain { font-size: 17px; padding: 8px 12px 8px 8px; }
+  .gain small { font-size: 15px; }
+  .gain .stamp { --size: 54px; padding: 4px; }
+  .goal { font-size: 17px; padding: 8px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -284,11 +438,14 @@ body[data-screen="answer"] .bar .next { display: inline-flex; }
   <symbol id="maximize" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
   <symbol id="timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol>
   <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
   <symbol id="lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
   <symbol id="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
   <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
 </svg>
 
 <div class="backdrop" aria-hidden="true"><img src="../../../../public/scenes/PAR05.webp" alt=""><div class="mosaic" id="mosaic"></div></div>
@@ -297,9 +454,10 @@ body[data-screen="answer"] .bar .next { display: inline-flex; }
 <main class="screen play" aria-label="Otázka">
   <header class="hud">
     <button class="btn icon-btn glass" aria-label="Uložit a odejít na úvod"><svg class="i"><use href="#x"/></svg></button>
-    <div class="title glass"><div class="row">Paříž <span>Otázka 10 z 10</span></div><div class="segs" id="segs" aria-label="Postup hry: 7 správně, 2 vedle"></div></div>
+    <div class="title glass"><span class="city">Paříž</span><ol class="route" data-route aria-label="Postup hry: 7 správně, 2 vedle"></ol><span class="pos">Otázka 10 z 10</span></div>
     <button class="btn icon-btn glass" aria-label="Pauza"><svg class="i"><use href="#pause"/></svg></button>
   </header>
+  <ol class="route strip glass" data-route aria-label="Postup hry: 7 správně, 2 vedle"></ol>
   <div class="stage">
     <section class="card" aria-live="polite">
       <div class="ask">
@@ -308,49 +466,61 @@ body[data-screen="answer"] .bar .next { display: inline-flex; }
         <div class="fuse" role="timer" aria-label="Zbývá 14 sekund"></div>
       </div>
       <div class="ans">
-        <div class="verdict"><svg class="i when-right"><use href="#check"/></svg><svg class="i when-wrong"><use href="#x"/></svg><span class="when-right">Správně!</span><span class="when-wrong">Vedle</span><span class="plus"><svg class="i"><use href="#flame"/></svg>Série 5</span></div>
+        <div class="verdict"><svg class="i when-right"><use href="#check"/></svg><svg class="i when-wrong"><use href="#x"/></svg><svg class="i when-timeout"><use href="#timer"/></svg><span class="when-right">Správně!</span><span class="when-wrong">Vedle</span><span class="when-timeout">Čas vypršel</span><span class="plus"><svg class="i"><use href="#flame"/></svg>Série 5</span></div>
         <p>Na mostě Alexandra III. procházíš mezi vysokými sloupy s pozlacenými okřídlenými sochami.</p>
       </div>
     </section>
-    <figure class="scene" style="margin:0">
+    <figure class="scene">
       <img src="../../../../public/scenes/PAR05.webp" alt="Široký nízký most s pozlacenými okřídlenými sochami na vysokých sloupech">
+      <div class="skeleton" role="status" aria-label="Načítám scénu"></div>
+      <div class="failed" role="alert"><p>Scénu 10. otázky se nepodařilo načíst.</p><div class="row"><button class="btn primary">Zkusit znovu<svg class="i"><use href="#rotate-ccw"/></svg></button><button class="btn">Úvod</button></div></div>
       <div class="streak glass"><svg class="i"><use href="#flame"/></svg><span class="n4">4</span><span class="n5">5</span></div>
-      <div class="stake glass"><span class="stamp"><svg class="i"><use href="#award"/></svg></span><span>V sázce: <b>stříbrné razítko 1/2</b></span></div>
+      <div class="stake glass" aria-label="V sázce: stříbrné razítko 1/2"><span class="stamp"><svg class="i"><use href="#award"/></svg></span><span class="long">V sázce: <b>stříbrné razítko 1/2</b></span><span class="short"><b>Razítko 1/2</b></span></div>
       <button class="btn icon-btn glass enlarge" aria-label="Zvětšit scénu"><svg class="i"><use href="#maximize"/></svg></button>
       <div class="sticker"><span class="stamp"><svg class="i"><use href="#award"/></svg></span><span>Nové stříbrné razítko!<small>Paříž · 2/2</small></span></div>
     </figure>
     <div class="choices" role="group" aria-label="Odpovědi">
-      <div class="col left">
-        <button class="btn choice" data-id="a"><span class="num">1</span>Pont Neuf</button>
-        <button class="btn choice" data-id="d"><span class="num">2</span>Pont d’Alma</button>
-      </div>
-      <div class="col right">
-        <button class="btn choice" data-id="b"><span class="num">3</span>Most Alexandra III.</button>
-        <button class="btn choice" data-id="c"><span class="num">4</span>Pont des Arts</button>
-      </div>
+      <button class="btn choice" data-id="a"><span class="num">1</span>Pont Neuf</button>
+      <button class="btn choice" data-id="d"><span class="num">2</span>Pont d’Alma</button>
+      <button class="btn choice" data-id="b"><span class="num">3</span>Most Alexandra III.</button>
+      <button class="btn choice" data-id="c"><span class="num">4</span>Pont des Arts</button>
     </div>
     <div class="bar">
-      <div class="tools-l">
-        <button class="btn tool" aria-label="Žolík 50:50, odebere dvě volby">50:50</button>
-        <button class="btn tool" aria-label="Žolík plus 10 sekund">+10 s</button>
-        <div class="tally glass"><svg class="i"><use href="#check"/></svg>8 z 10 správně</div>
-      </div>
-      <div class="tools-r"><div class="timer glass" aria-hidden="true"><svg class="i"><use href="#timer"/></svg>14 s</div></div>
+      <button class="btn tool" id="fifty" aria-label="Žolík 50:50, odebere dvě volby">50:50</button>
+      <button class="btn tool" aria-label="Žolík plus 10 sekund">+10 s</button>
+      <div class="timer glass" aria-hidden="true"><svg class="i"><use href="#timer"/></svg><span id="seconds">14 s</span></div>
+      <div class="tally glass"><svg class="i"><use href="#check"/></svg>8 z 10 správně</div>
       <button class="btn primary next" id="next">Další<svg class="i"><use href="#arrow-right"/></svg></button>
     </div>
   </div>
 </main>
 
+<div class="dialog pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+  <section class="sheet">
+    <header><h2 id="pause-title">Pauza</h2><button class="btn icon-btn" aria-label="Pokračovat"><svg class="i"><use href="#x"/></svg></button></header>
+    <p class="sub">Těžká hra · otázka 10 z 10</p>
+    <button class="btn primary">Pokračovat</button>
+    <button class="btn"><svg class="i"><use href="#clapperboard"/></svg>Přeskočit za video</button>
+    <div class="pair"><button class="btn">Nastavení</button><button class="btn">Úvod</button></div>
+  </section>
+</div>
+<div class="dialog ad-error" role="dialog" aria-modal="true" aria-labelledby="ad-title">
+  <section class="sheet">
+    <header><h2 id="ad-title">Video není k dispozici</h2><button class="btn icon-btn" aria-label="Zpět do pauzy"><svg class="i"><use href="#x"/></svg></button></header>
+    <p>Video se teď nepodařilo pustit. Otázka i žolík ti zůstávají, čas stojí.</p>
+    <button class="btn primary">Zpět k odpovědi</button>
+  </section>
+</div>
+
 <!-- Game summary -->
 <main class="screen summary" aria-label="Souhrn hry">
   <header class="hud">
     <button class="btn icon-btn glass" aria-label="Na úvod"><svg class="i"><use href="#x"/></svg></button>
-    <div class="title glass"><div class="row">Hra dokončena <span>Těžká</span></div></div>
-    <span style="width:48px"></span>
+    <div class="title glass"><span class="city">Hra dokončena</span><span class="pos">Těžká</span></div>
+    <span class="icon-btn" aria-hidden="true"></span>
   </header>
   <div class="sum-body">
-    <ol class="wall" id="wall" aria-label="Tvoje cesta"></ol>
-    <div class="side">
+    <div class="sum-a">
       <section class="result" aria-label="Výsledek">
         <div class="top">
           <div class="stars" aria-label="2 hvězdy ze 3"><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="off"><use href="#star"/></svg></div>
@@ -358,16 +528,19 @@ body[data-screen="answer"] .bar .next { display: inline-flex; }
         </div>
         <div class="facts"><span class="fact"><svg class="i"><use href="#flame"/></svg>Nejlepší série 5</span><span class="fact unlock"><svg class="i"><use href="#lock-open"/></svg>Odemčeno: Expert · 18 s</span></div>
       </section>
-      <div class="gains">
-        <div class="gain"><span class="stamp"><img src="../../../../public/scenes/PAR01.webp" alt=""></span><span>Paříž<small>stříbrné razítko</small></span></div>
-        <div class="gain"><span class="stamp"><img src="../../../../public/scenes/B01.webp" alt=""></span><span>Budapešť<small>stříbrné razítko</small></span></div>
-      </div>
-      <p class="goal glass">Nejblíž: Kodaň a Lisabon · stříbrné razítko 1/2</p>
       <div class="sum-actions">
         <button class="btn primary" id="again">Další hra · Těžká</button>
         <button class="btn glass">Jiná úroveň</button>
         <button class="btn glass">Sbírka</button>
       </div>
+    </div>
+    <div class="sum-b">
+      <ol class="wall" id="wall" aria-label="Tvoje cesta"></ol>
+      <div class="gains">
+        <div class="gain"><span class="stamp"><img src="../../../../public/scenes/PAR01.webp" alt=""></span><span>Paříž<small>stříbrné razítko</small></span></div>
+        <div class="gain"><span class="stamp"><img src="../../../../public/scenes/B01.webp" alt=""></span><span>Budapešť<small>stříbrné razítko</small></span></div>
+      </div>
+      <p class="goal glass">Nejblíž: Kodaň a Lisabon · stříbrné razítko 1/2</p>
     </div>
   </div>
 </main>
@@ -379,29 +552,44 @@ const trip = [
 ]
 const scene = (id) => `../../../../public/scenes/${id}.webp`
 const icon = (id) => `<svg class="i"><use href="#${id}"/></svg>`
-document.getElementById('segs').innerHTML = trip.map(([, , ok], index) => `<i class="${index === 9 ? 'now' : ok ? 'ok' : 'no'}"></i>`).join('')
+const routeNodes = trip.map(([city, , ok], index) => index === 9
+  ? `<li class="now" title="${city}"><svg class="i plane"><use href="#plane"/></svg><svg class="i tick"><use href="#check"/></svg><svg class="i cross"><use href="#x"/></svg></li>`
+  : `<li class="${ok ? 'ok' : 'no'}" title="${city}">${icon(ok ? 'check' : 'x')}</li>`).join('')
+document.querySelectorAll('[data-route]').forEach((route) => { route.innerHTML = routeNodes })
 document.getElementById('wall').innerHTML = trip.map(([city, id, ok]) =>
   `<li class="${ok ? 'ok' : 'no'}"><span class="pic"><img src="${scene(id)}" alt=""></span><span class="mark">${icon(ok ? 'check' : 'x')}</span><span class="label">${city}</span></li>`).join('')
 document.getElementById('mosaic').innerHTML = trip.map(([, id]) => `<img src="${scene(id)}" alt="">`).join('')
 
 const params = new URLSearchParams(location.search)
-function show(screen, pick) {
+function show(screen, pick, fromKeyboard = false) {
   document.body.dataset.screen = screen
   document.querySelectorAll('.choice').forEach((choice) => choice.classList.remove('is-correct', 'is-wrong'))
   if (screen === 'answer') {
     const picked = pick || 'b'
-    document.body.dataset.outcome = picked === 'b' ? 'right' : 'wrong'
+    document.body.dataset.outcome = picked === 'b' ? 'right' : picked === 'none' ? 'timeout' : 'wrong'
     document.querySelector('.choice[data-id="b"]').classList.add('is-correct')
-    if (picked !== 'b') document.querySelector(`.choice[data-id="${picked}"]`).classList.add('is-wrong')
-    document.getElementById('next').focus({ preventScroll: true })
+    if (picked !== 'b' && picked !== 'none') document.querySelector(`.choice[data-id="${picked}"]`).classList.add('is-wrong')
+    if (fromKeyboard) document.getElementById('next').focus({ preventScroll: true })
   }
 }
+function fifty() {
+  // 50:50 keeps the first wrong choice in display order (Pont Neuf) and removes the other two.
+  document.querySelectorAll('.choice[data-id="d"], .choice[data-id="c"]').forEach((choice) => choice.classList.add('is-removed'))
+  document.getElementById('fifty').classList.add('is-used')
+}
 document.querySelectorAll('.choice').forEach((choice) => choice.addEventListener('click', () => show('answer', choice.dataset.id)))
+document.getElementById('fifty').addEventListener('click', fifty)
 document.getElementById('next').addEventListener('click', () => show('result'))
 document.getElementById('again').addEventListener('click', () => show('game'))
 addEventListener('keydown', (event) => {
-  if (document.body.dataset.screen === 'game' && /^[1-4]$/.test(event.key)) document.querySelectorAll('.choice')[event.key - 1].click()
+  if (document.body.dataset.screen !== 'game' || !/^[1-4]$/.test(event.key)) return
+  const choice = document.querySelectorAll('.choice')[event.key - 1]
+  if (!choice.classList.contains('is-removed')) show('answer', choice.dataset.id, true)
 })
+const state = params.get('state')
+if (state) document.body.dataset.state = state
+if (state === 'fifty') fifty()
+if (state === 'loading') document.getElementById('seconds').textContent = '20 s'
 show(params.get('screen') || 'game', params.get('pick'))
 </script>
 </body>
