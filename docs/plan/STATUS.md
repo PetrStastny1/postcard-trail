@@ -4,7 +4,7 @@ Zadání: Petrův pilot fáze Design, výtka „působí jako webový formulář
 
 - Hotovo: větev z `origin/main` (b581472), zadání a předpoklady.
 - Běží: designér (průzkum, bible, varianty herní obrazovky a souhrnu hry).
-- Čeká: kontrola manažera (nejvýš 2 kola), pak brána vzhledu u Petra. Žádný kód do výběru varianty.
+- Hotovo: průzkum, bible a 3 varianty (A, B, C), kontrola manažera ve 2 kolech bez blockerů a majorů. Čeká: brána vzhledu u Petra (doporučení B, alternativa A). Žádný kód do výběru varianty.
 
 ---
 
