@@ -9,7 +9,7 @@ Zadání: Petrův pilot fáze Design, výtka „působí jako webový formulář
 
 # Stav: stavba nového formátu hry (varianta A)
 
-Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.worktrees/release-mix`) z `origin/main` (PR #9 mergnutý) s mergnutou `design/mixed-difficulty-runs`. Předchozí stav mockupu: [status-mockup.md](status-mockup.md).
+Plán: [plan-mixed-runs.md](plan-mixed-runs.md). Integrační větev `release/mixed-runs` (worktree `.worktrees/release-mix`) z `origin/main` (PR #9 mergnutý) s mergnutou `design/mixed-difficulty-runs`. Předchozí stav mockupu: [status-mockup.md](status-mockup.md).
 
 ## Hotovo
 
