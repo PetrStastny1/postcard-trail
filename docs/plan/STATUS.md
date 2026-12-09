@@ -1,3 +1,13 @@
+# Stav: fáze Design, vizuální směr (větev `design/visual-direction`)
+
+Zadání: Petrův pilot fáze Design, výtka „působí jako webový formulář, ne hra“. Kritéria v `.handoff/TASK.md` (lokálně), rozhodnutí v LOG 9. 12. 2026.
+
+- Hotovo: větev z `origin/main` (b581472), zadání a předpoklady.
+- Běží: designér (průzkum, bible, varianty herní obrazovky a souhrnu hry).
+- Čeká: kontrola manažera (nejvýš 2 kola), pak brána vzhledu u Petra. Žádný kód do výběru varianty.
+
+---
+
 # Stav: stavba nového formátu hry (varianta A)
 
 Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.worktrees/release-mix`) z `origin/main` (PR #9 mergnutý) s mergnutou `design/mixed-difficulty-runs`. Předchozí stav mockupu: [status-mockup.md](status-mockup.md).
