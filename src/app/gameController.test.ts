@@ -416,7 +416,7 @@ test('a completed spot skips the question with the streak kept, once, and sends 
   assert.deepEqual(takeCalls(), ['muteForAd', 'restoreAfterAd', 'track rewarded_ad_outcome', 'track question_resolved', 'track lifeline_used'])
   assert.deepEqual(spot, ['started', 'finished completed'])
   assert.deepEqual(events, [
-    { name: 'rewarded_ad_outcome', outcome: 'completed' },
+    { name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'completed' },
     { name: 'question_resolved', cityId: controller.game.stops[2].cityId, index: 3, mode: 'easy', outcome: 'skipped' },
     { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'easy' },
   ])
@@ -433,7 +433,7 @@ for (const outcome of ['cancelled', 'unavailable'] as const) {
     takeCalls()
     if (outcome === 'cancelled') adRequests[0].onStart()
     answer(adRequests[0], outcome)
-    assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', outcome }])
+    assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', placement: 'skip', outcome }])
     assert.ok(takeCalls().includes('restoreAfterAd'))
     assert.deepEqual(spot.at(-1), `finished ${outcome}`)
     assert.equal(controller.game.paused, true)
@@ -457,7 +457,7 @@ test('a late completed after a cancelled spot skips nothing and is not reported 
   controller.resume()
   answer(adRequests[0], 'completed')
   assert.equal(controller.game.phase, 'question')
-  assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', outcome: 'cancelled' }])
+  assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'cancelled' }])
 })
 
 test('a result with a foreign attempt ID changes nothing', () => {

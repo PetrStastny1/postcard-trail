@@ -196,7 +196,7 @@ test('?ad=completed: input is blocked during the spot, then the question is skip
   expect(run.results.at(-1)).toMatchObject({ outcome: 'skipped', chosenChoiceId: null })
   const events = await recordedEvents(page)
   expect(events.filter((event) => ['rewarded_ad_outcome', 'lifeline_used', 'question_resolved'].includes(event.name))).toEqual([
-    { name: 'rewarded_ad_outcome', outcome: 'completed' },
+    { name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'completed' },
     { name: 'question_resolved', cityId: 'rome', index: 3, mode: 'easy', outcome: 'skipped' },
     { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'easy' },
   ])
@@ -221,7 +221,7 @@ for (const { search, outcome, sentence } of [
     await expect(outcomeWindow.locator('.skip-text')).toHaveText(sentence)
     await expect(outcomeWindow).not.toContainText(/block/i)
     await expect(outcomeWindow.getByRole('button', { name: 'Back to the answer' })).toBeFocused()
-    expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', outcome }])
+    expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', placement: 'skip', outcome }])
     await outcomeWindow.getByRole('button', { name: 'Close' }).click()
     await expect(pauseWindow(page)).toBeVisible()
 
@@ -242,7 +242,7 @@ test('?ad=duplicate skips once', async ({ page }) => {
   await expectState(page, 'result')
   await expect(page.locator('.streak')).toHaveText('Streak 2')
   expect(await eventsNamed(page, 'question_resolved')).toEqual([{ name: 'question_resolved', cityId: 'rome', index: 3, mode: 'easy', outcome: 'skipped' }])
-  expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', outcome: 'completed' }])
+  expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'completed' }])
   expect(await eventsNamed(page, 'lifeline_used')).toHaveLength(1)
 })
 
@@ -256,7 +256,7 @@ test('?ad=late: a completed after the cancelled result does not skip the questio
   await page.clock.runFor(2_500)
   await expectState(page, 'question')
   expect(await eventsNamed(page, 'question_resolved')).toEqual([])
-  expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', outcome: 'cancelled' }])
+  expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'cancelled' }])
   expect((await savedRun(page)).usedLifelines).not.toContain('skipVideo')
 })
 

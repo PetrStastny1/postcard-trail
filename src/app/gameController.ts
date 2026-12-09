@@ -204,6 +204,7 @@ export function createGameController({ game: initialGame, storage, adapter, feed
       let answered = false
       adapter.requestRewardedAd({
         attemptId,
+        placement: 'skip',
         onStart() {
           if (!current()) return
           feedback.muteForAd()
@@ -220,7 +221,7 @@ export function createGameController({ game: initialGame, storage, adapter, feed
             return
           }
           feedback.restoreAfterAd()
-          adapter.track({ name: 'rewarded_ad_outcome', outcome: result.outcome })
+          adapter.track({ name: 'rewarded_ad_outcome', placement: 'skip', outcome: result.outcome })
           spot.finished(result.outcome)
           dispatch({ type: 'adResult', result })
         },

@@ -40,6 +40,7 @@ type Callback = { at: number; attemptId: string; call: 'start' } | { at: number;
 function requestAd(adapter: PlatformAdapter, attemptId: string, callbacks: Callback[]): void {
   adapter.requestRewardedAd({
     attemptId,
+    placement: 'skip',
     onStart: () => callbacks.push({ at: Date.now(), attemptId, call: 'start' }),
     onResult: (result) => callbacks.push({ at: Date.now(), attemptId: result.attemptId, call: 'result', outcome: result.outcome }),
   })
