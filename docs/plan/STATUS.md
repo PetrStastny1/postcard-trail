@@ -2,9 +2,8 @@
 
 Zadání: Petrův pilot fáze Design, výtka „působí jako webový formulář, ne hra“. Kritéria v `.handoff/TASK.md` (lokálně), rozhodnutí v LOG 9. 12. 2026.
 
-- Hotovo: větev z `origin/main` (b581472), zadání a předpoklady.
-- Běží: designér (průzkum, bible, varianty herní obrazovky a souhrnu hry).
 - Hotovo: průzkum, bible a 3 varianty (A, B, C), kontrola manažera ve 2 kolech bez blockerů a majorů. Čeká: brána vzhledu u Petra (doporučení B, alternativa A). Žádný kód do výběru varianty.
+- Po výběru doplnit: FEEL.md, ASSETS.md, approved/, nízký rám na šířku a portálovou velikost 821 × 462; odchylky od BRIEF/README podle tabulky ve STYLE.md.
 
 ---
 
