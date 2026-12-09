@@ -32,6 +32,11 @@
   --silver: #6B7788;
   --flame: #D9480F;
   --glass: rgba(255, 255, 255, .8);
+  --brass: #C9973F;
+  --brass-deep: #7A5719;
+  --airmail-red: #C8423A;
+  --airmail-blue: #1F3F73;
+  --airmail: repeating-linear-gradient(-45deg, var(--airmail-red) 0 6px, #FFFFFF 6px 12px, var(--airmail-blue) 12px 18px, #FFFFFF 18px 24px);
   --route-line: rgba(18, 50, 77, .35);
   --scrim: rgba(18, 50, 77, .55);
   --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
@@ -226,9 +231,9 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
 .sheet .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* ---------- Summary ---------- */
-.sum-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.sum-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
 .sum-a, .sum-b { display: contents; }
-.wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 8px; order: 2; }
+.wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 8px; order: 3; }
 .wall li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-size: 13px; font-weight: 750; text-shadow: 0 1px 2px rgba(0,0,0,.6); white-space: nowrap; }
 .wall .pic { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 8px 14px -6px rgba(0,0,0,.5); }
 .wall .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -238,34 +243,164 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
 .wall .no .mark { background: var(--wrong); }
 .wall .no .pic img { filter: grayscale(.7); }
 .wall .label { padding: 2px 8px; border-radius: 10px; background: rgba(18,50,77,.82); text-shadow: none; }
-.result { order: 1; position: relative; border-radius: 28px; background: var(--sheet); padding: 18px 18px 16px; box-shadow: 0 6px 0 rgba(18,50,77,.35); display: flex; flex-direction: column; gap: 12px; }
+.result { order: 1; position: relative; border-radius: 28px; background: var(--sheet); padding: 14px 16px 14px; box-shadow: 0 6px 0 rgba(18,50,77,.35); display: flex; flex-direction: column; gap: 12px; }
 .result .top { display: flex; align-items: center; gap: 14px; }
+.result { gap: 10px; }
 .stars { display: flex; align-items: flex-end; gap: 0; }
-.stars svg { width: 54px; height: 54px; stroke: var(--accent-ledge); stroke-width: 1.5; stroke-linejoin: round; }
-.stars svg:nth-child(2) { width: 68px; height: 68px; margin-bottom: 10px; }
+.stars svg { width: 46px; height: 46px; stroke: var(--accent-ledge); stroke-width: 1.5; stroke-linejoin: round; }
+.stars svg:nth-child(2) { width: 58px; height: 58px; margin-bottom: 8px; }
 .stars .on { fill: var(--accent); animation: star 420ms var(--spring) both; }
 .stars .on:nth-child(2) { animation-delay: 180ms; }
 .stars .off { fill: var(--mist); stroke: var(--muted-rim); }
 @keyframes star { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
-.score { font-family: var(--font-display); font-size: 64px; font-weight: 700; line-height: 1; margin-left: auto; }
+.score { font-family: var(--font-display); font-size: 56px; font-weight: 700; line-height: 1; margin-left: auto; }
 .score small { font-size: 26px; color: var(--ink-soft); }
 .result .facts { display: flex; gap: 8px; flex-wrap: wrap; }
 .fact { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--mist); font-weight: 750; font-size: 14px; white-space: nowrap; }
 .fact svg.i { width: 18px; height: 18px; color: var(--flame); }
 .fact.unlock { background: var(--accent); }
+.fact .short { display: none; }
 .fact.unlock svg.i { color: var(--ink); }
-.gains { order: 3; display: flex; gap: 12px; }
+.gains { order: 4; display: flex; gap: 12px; }
 .gain { flex: 1; display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 18px; background: var(--white); box-shadow: 0 0 0 3px var(--accent); font-size: 14px; font-weight: 850; line-height: 1.2; }
 .gain:nth-child(1) { transform: rotate(-2deg); } .gain:nth-child(2) { transform: rotate(1.5deg); }
 .gain small { display: block; color: var(--ink-soft); font-weight: 700; font-size: 13px; }
-.gain .stamp { --size: 40px; padding: 4px; }
-.goal { order: 4; margin: 0; align-self: flex-start; padding: 8px 14px; border-radius: 18px; font-size: 14px; font-weight: 700; }
-.sum-actions { order: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gain .stamp { --size: 34px; padding: 3px; }
+.goal { order: 5; margin: 0; align-self: flex-start; padding: 8px 14px; border-radius: 18px; font-size: 14px; font-weight: 700; }
+.sum-actions { order: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sum-actions .primary { grid-column: 1 / -1; }
 .sum-actions .glass { --face: var(--glass); --rim: rgba(255,255,255,.7); }
 
+
+/* ---------- Coins, help, earnings, shop, daily reward ---------- */
+.coin { width: 1.15em; height: 1.15em; flex: none; }
+.wallet { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 8px; border-radius: 18px; background: var(--mist); font-weight: 850; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wallet .coin { width: 22px; height: 22px; }
+.tool .price { display: none; align-items: center; gap: 3px; height: 24px; padding: 0 7px 0 4px; border-radius: 12px; background: var(--mist); font-size: 14px; font-weight: 850; }
+.tool .price .coin { width: 18px; height: 18px; }
+.tool.is-paid .price { display: inline-flex; }
+
+/* Help in need: coins first (the plain option), the video below it, never green. */
+body[data-state^="help"] .dialog.help { display: grid; }
+.sheet header .wallet { flex: none; }
+.sheet .pay .coin { width: 24px; height: 24px; }
+.pay .amount { display: inline-flex; align-items: center; gap: 4px; }
+.sheet .pay:disabled { --face: var(--mist); --rim: var(--ink-soft); --ledge: transparent; color: var(--ink-soft); border-style: dashed; cursor: default; }
+.when-poor, body[data-state="help-poor"] .when-rich { display: none; }
+body[data-state="help-poor"] .when-poor { display: inline; }
+body[data-state="help-noads"] .help .video, body[data-ads="0"] .help .video { display: none; }
+
+/* Earnings of the game on the summary. */
+.earn { order: 2; border-radius: 24px; background: var(--sheet); padding: 12px 14px; box-shadow: 0 6px 0 rgba(18,50,77,.35); display: flex; flex-direction: column; gap: 10px; }
+.earn-row { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.earn-row > .coin { width: 36px; height: 36px; }
+.earn-sum { display: flex; flex-direction: column; line-height: 1.15; }
+.earn-sum b { font-size: 20px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.earn-sum small { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.earn .double { margin-left: auto; min-height: 44px; padding: 0 14px; font-size: 15px; --face: var(--mist); --rim: var(--mist); --ledge: rgba(18,50,77,.3); }
+.earn .double svg.i { width: 20px; height: 20px; }
+.earn-why { display: none; margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.doubled-tag { display: none; margin-left: auto; align-items: center; gap: 4px; font-weight: 850; font-size: 15px; color: var(--correct); }
+.doubled-tag svg.i { width: 20px; height: 20px; stroke-width: 3; }
+body[data-doubled] .earn .double, body[data-ads="0"] .earn .double { display: none; }
+body[data-doubled] .doubled-tag { display: inline-flex; }
+.next-reward { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 10px 6px 6px; border: 0; border-radius: 16px; background: var(--mist); text-align: left; }
+.next-reward .thumb { position: relative; width: 36px; height: 36px; flex: none; }
+.next-reward .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px; }
+.nr-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.nr-text b { font-size: 15px; font-weight: 800; white-space: nowrap; }
+.nr-text small { font-size: 13px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.nr-text .ready, body[data-doubled] .nr-text .short { display: none; }
+body[data-doubled] .nr-text .ready { display: inline; }
+.track { flex: 1; min-width: 56px; height: 10px; border-radius: 5px; background: rgba(18,50,77,.14); overflow: hidden; }
+.track i { display: block; height: 100%; width: var(--fill, 94%); border-radius: 5px; background: var(--accent); box-shadow: inset 0 -2px 0 var(--accent-ledge); transition: width 600ms var(--ease); }
+.next-reward > svg.i { width: 20px; height: 20px; color: var(--ink-soft); }
+body[data-doubled] .next-reward { background: #FFF3CF; box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* Cosmetics: scene frames, question card motifs, route markers. None of them covers the scene or looks like a stamp. */
+.f-white img { box-shadow: 0 0 0 3px rgba(255,255,255,.9); }
+.f-brass img { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 5px var(--brass), 0 0 0 6px var(--brass-deep); }
+.f-airmail { position: relative; isolation: isolate; }
+.f-airmail::before { content: ""; position: absolute; inset: calc(var(--ring, 6px) * -1); z-index: -1; border-radius: calc(var(--r, 14px) + var(--ring, 6px)); background: var(--airmail); }
+.f-airmail img { box-shadow: 0 0 0 2px #FFFFFF; }
+.m-ticket { position: relative; overflow: hidden; }
+.m-ticket::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--airmail); }
+.m-grid { background-color: #FFFFFF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%2312324D' stroke-opacity='.1' stroke-width='1'%3E%3Cpath d='M100 0C60 30 60 70 100 100M100 0C140 30 140 70 100 100M100 0C25 30 25 70 100 100M100 0C175 30 175 70 100 100M0 28Q100 18 200 28M0 50H200M0 72Q100 82 200 72'/%3E%3C/g%3E%3C/svg%3E"); background-size: 100% 100%; }
+
+/* Shop. */
+body[data-screen="shop"] .shop, body[data-screen="daily"] .daily { display: flex; }
+.backdrop .alt, body[data-screen="shop"] .backdrop > img:first-child, body[data-screen="daily"] .backdrop > img:first-child { display: none; }
+body[data-screen="shop"] .backdrop .alt, body[data-screen="daily"] .backdrop .alt { display: block; }
+.shop-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.preview { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 24px; flex: none; }
+.mini-scene { --r: 14px; --ring: 6px; margin: 0; width: 156px; aspect-ratio: 1; flex: none; }
+.mini-scene img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--r); }
+.mini-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.route.mini { --dot: 20px; --dot-now: 30px; height: 30px; padding: 0 2px; }
+.route.mini::before { left: 10px; right: 10px; }
+.mini-card { position: relative; border-radius: 16px; background-color: var(--sheet); padding: 14px 12px 12px; box-shadow: 0 4px 0 rgba(18,50,77,.35); }
+.mini-card .lvl { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--accent); border-radius: 6px; padding: 2px 8px; }
+.mini-card b { display: block; margin-top: 6px; font-size: 16px; font-weight: 800; line-height: 1.2; }
+.catalog { flex: 1; min-height: 0; overflow: auto; border-radius: 24px; background: var(--sheet); padding: 14px 14px 0; box-shadow: 0 6px 0 rgba(18,50,77,.35); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.sec { display: flex; flex-direction: column; gap: 8px; }
+.catalog h2 { margin: 2px 0 0; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.item { width: 100%; height: 100%; min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 4px 8px; border-radius: 16px; background: var(--mist); border: 2px solid transparent; color: var(--ink); transition: transform 90ms var(--ease); }
+.item:active { transform: scale(.97); }
+.item .art { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.item .name { font-size: 13px; font-weight: 800; line-height: 1.15; text-align: center; }
+.item .state { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.item .state .coin { width: 16px; height: 16px; }
+.item .state svg.i { width: 15px; height: 15px; stroke-width: 2.5; }
+.item.is-equipped { background: var(--sheet); border-color: var(--mist); }
+.item.is-equipped .state { color: var(--correct); }
+.item.is-short .state { color: var(--ink-soft); }
+.item.is-previewed { background: var(--sheet); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-ledge); }
+.art.marker { border-radius: 50%; background: var(--accent); color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.art.marker svg.i { width: 24px; height: 24px; }
+.art.frame { --r: 8px; --ring: 4px; width: 40px; height: 40px; }
+.art.frame img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px; }
+.art.motif { width: 48px; height: 34px; border-radius: 8px; background-color: var(--sheet); box-shadow: 0 0 0 1px rgba(18,50,77,.2), 0 3px 0 rgba(18,50,77,.3); }
+.art.motif::after { content: ""; position: absolute; left: 8px; right: 12px; bottom: 9px; height: 4px; border-radius: 2px; background: var(--ink); opacity: .55; }
+.art.motif { position: relative; }
+.shop-foot { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0 14px; background: linear-gradient(rgba(255,255,255,0), #FFFFFF 24%); }
+.shop-foot .sel { flex: 1; min-width: 0; margin: 0; font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--ink-soft); }
+.shop-foot .sel b { display: block; font-size: 16px; font-weight: 800; color: var(--ink); }
+.shop-foot .primary { min-height: 52px; padding: 0 20px; font-size: 18px; }
+.shop-foot .primary .coin { width: 22px; height: 22px; }
+.shop-foot .primary:disabled { --face: var(--mist); --rim: var(--ink-soft); --ledge: transparent; color: var(--ink-soft); border-style: dashed; cursor: default; }
+
+/* Daily reward over the title. */
+.daily { align-items: center; justify-content: center; padding: 16px; background: linear-gradient(var(--scrim), var(--scrim)), url("../../approved/title.cs.375x812.jpg") center / cover; }
+.days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 84px; border-radius: 16px; background: var(--mist); font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.day b { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 850; color: var(--ink); }
+.day b .coin { width: 20px; height: 20px; }
+.day.done { background: var(--sheet); box-shadow: inset 0 0 0 2px var(--mist); }
+.day.done b { color: var(--ink-soft); }
+.day .tick { position: absolute; right: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--correct); color: #fff; box-shadow: 0 0 0 2px #fff; }
+.day .tick svg.i { width: 13px; height: 13px; stroke-width: 3; }
+.day.today { background: var(--sheet); box-shadow: 0 0 0 3px var(--accent), 0 0 0 5px var(--accent-ledge); color: var(--ink); }
+.day.big { grid-column: span 2; flex-direction: row; gap: 10px; }
+.day.big > svg.i { width: 30px; height: 30px; color: var(--ink); }
+.day.big span { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.sheet .video svg.i { width: 22px; height: 22px; }
+body[data-ads="0"] .daily .video { display: none; }
+.daily-sheet h2 { font-size: 23px; white-space: nowrap; }
+.daily-acts { display: grid; gap: 12px; }
+
 /* ---------- Every landscape frame: scene on the left sized by height, panel on the right ---------- */
 @media (min-aspect-ratio: 1/1) {
+  /* Shop: preview on the left, catalog scrolls on the right with its footer pinned. */
+  .shop-body { flex-direction: row; gap: var(--col-gap); }
+  .preview { width: clamp(200px, 32vw, 340px); flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; padding: 12px; }
+  .mini-scene { width: min(100%, calc(100dvh - 250px)); align-self: center; }
+  .mini-card { padding: 10px 12px; }
+  .mini-card b { font-size: 15px; }
+  .item { min-height: 96px; padding: 8px 4px 6px; gap: 4px; }
+  .item .art { width: 40px; height: 40px; }
+  .shop-foot { padding: 8px 0 10px; }
+  .shop-foot .primary { min-height: 48px; font-size: 17px; }
   :root { --gap: 8px; --hud: 60px; --bottom: max(10px, env(safe-area-inset-bottom)); --dot: 18px; --dot-now: 24px; --col-gap: 16px; --panel-min: 260px; --panel-max: 720px; --tile-row: clamp(44px, 14dvh, 64px); }
   .hud .title { flex: 1 1 auto; max-width: 560px; margin: 0 auto; height: 44px; border-radius: 22px; padding: 0 16px; gap: 14px; }
   .hud .icon-btn { width: 44px; min-width: 44px; min-height: 44px; }
@@ -308,6 +443,14 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
   .fact { height: 30px; font-size: 13px; padding: 0 10px; }
   .fact svg.i { width: 16px; height: 16px; }
   .sum-actions { gap: 8px; }
+  .earn { padding: 10px 12px; gap: 8px; }
+  .earn-row { min-height: 40px; gap: 8px; }
+  .earn-row > .coin { width: 30px; height: 30px; }
+  .earn-sum b { font-size: 18px; }
+  .earn-sum small { font-size: 13px; }
+  .earn .double { min-height: 40px; padding: 0 12px; font-size: 14px; }
+  .next-reward { min-height: 44px; }
+  .next-reward .thumb { width: 32px; height: 32px; }
   .sum-actions .btn { min-height: 44px; font-size: 16px; }
   .sum-actions .primary { min-height: 48px; font-size: 17px; }
   .wall { gap: 8px; }
@@ -320,26 +463,72 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
 /* Low landscape frame (height under 30rem): K15 keeps only the picked and the correct choice after the answer. */
 @media (min-aspect-ratio: 1/1) and (max-height: 479px) {
   body[data-screen="answer"] .choice:not(.is-correct):not(.is-wrong) { display: none; }
+  /* Daily reward: the week in one row, the two buttons side by side. */
+  .daily { padding: 8px 16px; }
+  .daily-sheet { width: min(100%, 680px); padding: 14px 18px; gap: 8px; }
+  .days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .day { min-height: 64px; }
+  .day.big { grid-column: auto; flex-direction: column; gap: 2px; }
+  .day.big > svg.i { display: none; }
+  .day.big span { align-items: center; }
+  .daily-acts { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .daily-acts .btn { min-height: 48px; }
   body[data-screen="answer"] .choices { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  /* After the answer the card hugs the verdict and the sentence; the group stands centred beside the scene. */
+  body[data-screen="answer"] .play .stage { grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr); grid-template-areas: "scene ." "scene card" "scene choices" "scene bar" "scene ."; }
+  /* The summary column holds result, coins and actions in 384 px. */
+  .result { padding: 10px 14px; gap: 8px; }
+  .stars svg { width: 40px; height: 40px; }
+  .stars svg:nth-child(2) { width: 50px; height: 50px; margin-bottom: 6px; }
+  .score { font-size: 52px; }
+  .score small { font-size: 22px; }
+  .result .facts { gap: 6px; }
+  .earn { padding: 8px 12px; gap: 6px; }
 }
 /* A medium landscape frame (tablet, CrazyGames 1077 × 606) has room for one column of tiles, like the computer. */
 @media (min-aspect-ratio: 1/1) and (min-height: 560px) {
   :root { --tile-row: clamp(52px, 10.5dvh, 72px); }
   .choices { grid-template-columns: minmax(0, 1fr); }
 }
-/* The smallest frames list the ten cities instead of a wall of circles, so the names never collide. */
+
+/* Phone portrait and low landscape frames: the ten cities are a list on glass, so long names never touch. */
+@media (max-aspect-ratio: 1/1), (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  .wall { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 2px 14px; padding: 8px 12px; border-radius: 20px; background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  .wall li { flex-direction: row; gap: 8px; min-height: 32px; color: var(--ink); text-shadow: none; font-size: 15px; }
+  .wall .pic { width: 28px; flex: none; box-shadow: 0 0 0 2px #FFFFFF; }
+  .wall .label { padding: 0; background: none; }
+  .wall .mark { position: static; order: 3; margin-left: auto; width: 20px; height: 20px; border: 0; }
+  .wall .mark svg.i { width: 12px; height: 12px; }
+}
+/* Low landscape summary: result and pieces beside the journey, coins and actions as full-width strips. */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  .summary .sum-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "result wall" "gains wall" "gains goal" "earn earn" "actions actions"; gap: 8px var(--col-gap); }
+  .sum-a, .sum-b { display: contents; }
+  .result { grid-area: result; }
+  .wall { grid-area: wall; align-self: start; }
+  .gains { grid-area: gains; align-self: end; gap: 10px; }
+  .goal { grid-area: goal; align-self: end; }
+  .earn { grid-area: earn; flex-direction: row; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; border-radius: 20px; }
+  .earn-row { display: contents; }
+  .next-reward { order: 3; flex: 1; width: auto; min-width: 0; }
+  .earn .double, .doubled-tag { order: 4; margin-left: 0; }
+  .sum-actions { grid-area: actions; grid-template-columns: 2fr 1fr 1fr; }
+  .sum-actions .primary { grid-column: auto; }
+  .result .facts { flex-wrap: nowrap; }
+  .fact .long { display: none; }
+  .fact .short { display: inline; }
+  .wall li { min-height: 26px; }
+}
+/* The smallest frames are compact. */
 @media (min-aspect-ratio: 1/1) and (max-height: 359px) {
   :root { --hud: 52px; --bottom: max(8px, env(safe-area-inset-bottom)); --col-gap: 12px; --panel-min: 316px; --tile-row: 48px; }
   .choice { line-height: 1.15; padding: 3px 6px; }
   .num { width: 24px; height: 24px; font-size: 14px; }
   .stake .long { display: none; }
   .stake .short { display: inline; }
-  .wall { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 4px 12px; }
-  .wall li { flex-direction: row; gap: 8px; }
-  .wall .pic { width: 24px; flex: none; box-shadow: 0 0 0 2px #fff; }
-  .wall .mark { position: static; order: -1; width: 20px; height: 20px; border-width: 0; }
-  .wall .mark svg.i { width: 12px; height: 12px; }
-  .wall .label { padding: 1px 6px; }
+  .wall { padding: 4px 10px; gap: 0 12px; }
+  .wall li { min-height: 25px; font-size: 13px; }
+  .wall .pic { width: 22px; }
   .card .meta { margin-bottom: 2px; }
   .result .facts { gap: 6px; }
   .result { padding: 10px 12px; gap: 8px; }
@@ -350,6 +539,12 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
   .fact { height: 28px; }
   .sum-actions .btn { padding: 0 8px; white-space: nowrap; }
   .sum-actions .primary { min-height: 44px; }
+  .summary .sum-body { gap: 6px var(--col-gap); }
+  .gain { padding: 4px 8px 4px 4px; font-size: 13px; }
+  .gain small, .goal { display: none; }
+  .gain .stamp { --size: 26px; padding: 2px; }
+  .earn { padding: 2px 4px 2px 10px; }
+  .earn-row > .coin { width: 26px; height: 26px; }
 }
 
 /* ---------- Desktop: big scene by height, panel with normal-size tiles in one column ---------- */
@@ -397,7 +592,50 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
   .sheet .sub { font-size: 16px; }
 
   /* Summary keeps the gallery wall on the left and the result column on the right. */
-  .summary .sum-body { display: grid; grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: minmax(0, 1fr) auto auto auto; grid-template-areas: "wall result" "wall gains" "wall goal" "wall actions"; gap: 18px 32px; }
+  .summary .sum-body { display: grid; grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: minmax(0, 1fr) auto auto auto auto; grid-template-areas: "wall result" "wall earn" "wall gains" "wall goal" "wall actions"; gap: 16px 32px; }
+  .earn { grid-area: earn; padding: 16px 18px; gap: 12px; }
+  .earn-why { display: block; }
+  .earn-sum b { font-size: 24px; }
+  .earn-sum small { font-size: 16px; }
+  .earn .double { min-height: 52px; font-size: 17px; }
+  .nr-text b { font-size: 17px; }
+  .nr-text small { font-size: 15px; }
+  .next-reward .thumb { width: 44px; height: 44px; }
+
+  .shop-body { flex-direction: row; gap: 32px; }
+  .preview { width: 560px; flex-direction: column; align-items: stretch; justify-content: center; gap: 18px; padding: 20px; }
+  .mini-scene { --r: 22px; --ring: 8px; width: 100%; }
+  .route.mini { --dot: 28px; --dot-now: 38px; height: 40px; }
+  .route.mini::before { left: 14px; right: 14px; }
+  .mini-card { padding: 20px 22px 18px; border-radius: 22px; }
+  .mini-card .lvl { font-size: 15px; }
+  .mini-card b { font-size: 26px; margin-top: 8px; }
+  .catalog { padding: 24px 28px 0; gap: 12px; border-radius: 28px; }
+  .catalog h2 { font-size: 15px; }
+  .items { gap: 14px; }
+  .item { min-height: 172px; gap: 10px; border-radius: 20px; }
+  .sec { gap: 12px; }
+  .item .art { width: 68px; height: 68px; }
+  .art.marker svg.i { width: 34px; height: 34px; }
+  .art.frame { --r: 12px; --ring: 6px; width: 64px; height: 64px; }
+  .art.frame img { border-radius: 12px; }
+  .art.motif { width: 72px; height: 50px; border-radius: 10px; }
+  .item .name { font-size: 16px; }
+  .item .state { font-size: 15px; }
+  .item .state .coin { width: 18px; height: 18px; }
+  .shop-foot { padding: 16px 0 24px; }
+  .shop-foot .sel { font-size: 16px; }
+  .shop-foot .sel b { font-size: 19px; }
+  .shop-foot .primary { min-height: 64px; font-size: 22px; padding: 0 28px; }
+  .wallet { height: 40px; font-size: 18px; padding: 0 14px 0 10px; border-radius: 20px; }
+  .wallet .coin { width: 26px; height: 26px; }
+  .daily-sheet { width: 560px; }
+  .daily { background: linear-gradient(var(--scrim), var(--scrim)), url("../../approved/title.cs.1440x900.jpg") center / cover; }
+  .day { min-height: 108px; font-size: 15px; }
+  .day b { font-size: 22px; }
+  .day b .coin { width: 24px; height: 24px; }
+  .tool .price { height: 28px; font-size: 17px; }
+  .tool .price .coin { width: 20px; height: 20px; }
   .sum-a, .sum-b { display: contents; }
   .wall { grid-area: wall; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 24px; align-content: stretch; }
   .wall li { font-size: 18px; gap: 10px; min-height: 0; }
@@ -405,19 +643,17 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
   .wall .mark { width: 36px; height: 36px; right: -8px; top: -8px; }
   .wall .mark svg.i { width: 20px; height: 20px; }
   .wall .label { padding: 4px 12px; border-radius: 12px; }
-  .result { grid-area: result; flex: 1; justify-content: center; padding: 28px; gap: 18px; }
+  .result { grid-area: result; flex: 1; justify-content: center; padding: 22px 26px; gap: 16px; }
   .gains { grid-area: gains; }
   .goal { grid-area: goal; }
   .sum-actions { grid-area: actions; gap: 10px; }
   .sum-actions .btn { min-height: 56px; font-size: 19px; }
   .sum-actions .primary { min-height: 64px; font-size: 22px; }
-  .result .top { flex-direction: column; }
-  .stars svg { width: 84px; height: 84px; }
-  .stars svg:nth-child(2) { width: 108px; height: 108px; margin-bottom: 18px; }
-  .score { margin: 0; font-size: 112px; }
-  .score small { font-size: 48px; }
-  .result .facts { justify-content: center; }
-  .fact { height: 42px; font-size: 17px; padding: 0 16px; border-radius: 21px; }
+  .stars svg { width: 68px; height: 68px; }
+  .stars svg:nth-child(2) { width: 86px; height: 86px; margin-bottom: 14px; }
+  .score { font-size: 96px; }
+  .score small { font-size: 40px; }
+  .fact { height: 40px; font-size: 16px; padding: 0 14px; border-radius: 20px; }
   .fact svg.i { width: 18px; height: 18px; }
   .gain { font-size: 17px; padding: 8px 12px 8px 8px; }
   .gain small { font-size: 15px; }
@@ -445,10 +681,18 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
   <symbol id="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
   <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="train-front" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></symbol>
+  <symbol id="sailboat" viewBox="0 0 24 24"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M21 14 10 2 3 14h18Z"/><path d="M10 2v16"/></symbol>
+  <symbol id="cable-car" viewBox="0 0 24 24"><path d="M10 3h.01"/><path d="M14 2h.01"/><path d="m2 9 20-5"/><path d="M12 12V6.5"/><rect width="16" height="10" x="4" y="12" rx="3"/><path d="M9 12v5"/><path d="M15 12v5"/><path d="M4 17h16"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <!-- The coin is a game object like the stars, not an interface icon. -->
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.25" fill="#FFC83D" stroke="#B9830C" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#B9830C" stroke-width="1.5"/><path d="M12 8.75v6.5" fill="none" stroke="#B9830C" stroke-width="1.75" stroke-linecap="round"/></symbol>
   <symbol id="clapperboard" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
 </svg>
 
-<div class="backdrop" aria-hidden="true"><img src="../../../../public/scenes/PAR05.webp" alt=""><div class="mosaic" id="mosaic"></div></div>
+<div class="backdrop" aria-hidden="true"><img src="../../../../public/scenes/PAR05.webp" alt=""><img class="alt" src="../../../../public/title/CPH06.webp" alt=""><div class="mosaic" id="mosaic"></div></div>
 
 <!-- Question and its result -->
 <main class="screen play" aria-label="Otázka">
@@ -486,7 +730,7 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
       <button class="btn choice" data-id="c"><span class="num">4</span>Pont des Arts</button>
     </div>
     <div class="bar">
-      <button class="btn tool" id="fifty" aria-label="Žolík 50:50, odebere dvě volby">50:50</button>
+      <button class="btn tool" id="fifty" aria-label="Žolík 50:50, odebere dvě volby">50:50<span class="price"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>30</span></button>
       <button class="btn tool" aria-label="Žolík plus 10 sekund">+10 s</button>
       <div class="timer glass" aria-hidden="true"><svg class="i"><use href="#timer"/></svg><span id="seconds">14 s</span></div>
       <div class="tally glass"><svg class="i"><use href="#check"/></svg>8 z 10 správně</div>
@@ -500,8 +744,16 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
     <header><h2 id="pause-title">Pauza</h2><button class="btn icon-btn" aria-label="Pokračovat"><svg class="i"><use href="#x"/></svg></button></header>
     <p class="sub">Těžká hra · otázka 10 z 10</p>
     <button class="btn primary">Pokračovat</button>
-    <button class="btn"><svg class="i"><use href="#clapperboard"/></svg>Přeskočit za video</button>
+    <button class="btn">Přeskočit otázku<svg class="i"><use href="#chevron-right"/></svg></button>
     <div class="pair"><button class="btn">Nastavení</button><button class="btn">Úvod</button></div>
+  </section>
+</div>
+<div class="dialog help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <section class="sheet">
+    <header><h2 id="help-title">50:50</h2><span class="wallet" aria-label="Máš 53 mincí" id="help-purse"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><span id="help-wallet">53</span></span><button class="btn icon-btn" aria-label="Zpět ke hře"><svg class="i"><use href="#x"/></svg></button></header>
+    <p>Odebere dvě špatné volby. Čas stojí, dokud se nerozhodneš.</p>
+    <button class="btn primary pay"><span class="when-rich">Použít za</span><span class="when-rich amount"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>30</span><span class="when-poor">Chybí 12 mincí</span></button>
+    <button class="btn video"><svg class="i"><use href="#clapperboard"/></svg>50:50 za video</button>
   </section>
 </div>
 <div class="dialog ad-error" role="dialog" aria-modal="true" aria-labelledby="ad-title">
@@ -526,7 +778,22 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
           <div class="stars" aria-label="2 hvězdy ze 3"><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="off"><use href="#star"/></svg></div>
           <div class="score">8<small>/10</small></div>
         </div>
-        <div class="facts"><span class="fact"><svg class="i"><use href="#flame"/></svg>Nejlepší série 5</span><span class="fact unlock"><svg class="i"><use href="#lock-open"/></svg>Odemčeno: Expert · 18 s</span></div>
+        <div class="facts"><span class="fact"><svg class="i"><use href="#flame"/></svg><span class="long">Nejlepší série 5</span><span class="short">Série 5</span></span><span class="fact unlock"><svg class="i"><use href="#lock-open"/></svg><span class="long">Odemčeno: Expert · 18 s</span><span class="short">Expert · 18 s</span></span></div>
+      </section>
+      <section class="earn" aria-label="Mince z této hry">
+        <div class="earn-row">
+          <svg class="coin" aria-hidden="true"><use href="#coin"/></svg>
+          <div class="earn-sum"><b>+<span id="earned">71</span> mincí</b><small>máš <span id="balance">94</span></small></div>
+          <button class="btn double" id="double"><svg class="i"><use href="#clapperboard"/></svg>Zdvojit +26</button>
+          <span class="doubled-tag"><svg class="i"><use href="#check"/></svg>Zdvojeno</span>
+        </div>
+        <p class="earn-why">Odpovědi a hvězdy 26 · nové kusy 20 · odemčený Expert 25</p>
+        <button class="next-reward" id="next-reward" aria-label="Do obchodu. Další odměna: Mosazná lišta, 94 ze 100 mincí">
+          <span class="thumb f-brass"><img src="../../../../public/scenes/PAR05.webp" alt=""></span>
+          <span class="nr-text"><b>Mosazná lišta</b><small class="short">zbývá 6 mincí</small><small class="ready">je na tebe, do obchodu</small></span>
+          <span class="track"><i></i></span>
+          <svg class="i"><use href="#chevron-right"/></svg>
+        </button>
       </section>
       <div class="sum-actions">
         <button class="btn primary" id="again">Další hra · Těžká</button>
@@ -545,6 +812,70 @@ body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-e
   </div>
 </main>
 
+<!-- Shop of looks -->
+<main class="screen shop" aria-label="Obchod">
+  <header class="hud">
+    <button class="btn icon-btn glass" aria-label="Zpět"><svg class="i"><use href="#x"/></svg></button>
+    <div class="title glass"><span class="city">Obchod</span><span class="pos wallet" aria-label="Máš 120 mincí"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>120</span></div>
+    <span class="icon-btn" aria-hidden="true"></span>
+  </header>
+  <div class="shop-body">
+    <section class="preview glass" aria-label="Náhled">
+      <figure class="mini-scene f-brass" id="preview-frame"><img src="../../../../public/scenes/PAR05.webp" alt=""></figure>
+      <div class="mini-side">
+        <ol class="route mini" id="preview-route" aria-hidden="true"></ol>
+        <div class="mini-card" id="preview-card"><span class="lvl">Těžká</span><b>Jak se jmenuje most v záběru?</b></div>
+      </div>
+    </section>
+    <section class="catalog" aria-label="Vzhledy">
+      <div class="sec"><h2>Značka na trase</h2>
+      <ul class="items">
+        <li><button class="item " data-slot="marker" data-look="plane"><span class="art marker"><svg class="i"><use href="#plane"/></svg></span><span class="name">Letadlo</span><span class="state">Máš</span></button></li>
+        <li><button class="item is-equipped" data-slot="marker" data-look="train-front"><span class="art marker"><svg class="i"><use href="#train-front"/></svg></span><span class="name">Vlak</span><span class="state"><svg class="i"><use href="#check"/></svg>Používáš</span></button></li>
+        <li><button class="item is-short" data-slot="marker" data-look="sailboat" data-price="200"><span class="art marker"><svg class="i"><use href="#sailboat"/></svg></span><span class="name">Jachta</span><span class="state"><svg class="i"><use href="#lock"/></svg>200</span></button></li>
+        <li><button class="item is-short" data-slot="marker" data-look="cable-car" data-price="400"><span class="art marker"><svg class="i"><use href="#cable-car"/></svg></span><span class="name">Lanovka</span><span class="state"><svg class="i"><use href="#lock"/></svg>400</span></button></li>
+      </ul></div>
+      <div class="sec"><h2>Rám scény</h2>
+      <ul class="items">
+        <li><button class="item is-equipped" data-slot="frame" data-look="f-white"><span class="art frame f-white"><img src="../../../../public/scenes/PAR05.webp" alt=""></span><span class="name">Bílý okraj</span><span class="state"><svg class="i"><use href="#check"/></svg>Používáš</span></button></li>
+        <li><button class="item is-previewed" data-slot="frame" data-look="f-brass" data-price="100"><span class="art frame f-brass"><img src="../../../../public/scenes/PAR05.webp" alt=""></span><span class="name">Mosazná lišta</span><span class="state"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>100</span></button></li>
+        <li><button class="item is-short" data-slot="frame" data-look="f-airmail" data-price="500"><span class="art frame f-airmail"><img src="../../../../public/scenes/PAR05.webp" alt=""></span><span class="name">Letecká pošta</span><span class="state"><svg class="i"><use href="#lock"/></svg>500</span></button></li>
+      </ul></div>
+      <div class="sec"><h2>Motiv karty otázky</h2>
+      <ul class="items">
+        <li><button class="item is-equipped" data-slot="motif" data-look=""><span class="art motif "></span><span class="name">Bílá</span><span class="state"><svg class="i"><use href="#check"/></svg>Používáš</span></button></li>
+        <li><button class="item is-short" data-slot="motif" data-look="m-ticket" data-price="150"><span class="art motif m-ticket"></span><span class="name">Letenka</span><span class="state"><svg class="i"><use href="#lock"/></svg>150</span></button></li>
+        <li><button class="item is-short" data-slot="motif" data-look="m-grid" data-price="300"><span class="art motif m-grid"></span><span class="name">Poledníky</span><span class="state"><svg class="i"><use href="#lock"/></svg>300</span></button></li>
+      </ul></div>
+      <footer class="shop-foot">
+        <p class="sel"><b>Mosazná lišta</b>rám scény</p>
+        <button class="btn primary" id="shop-act">Koupit za <svg class="coin" aria-hidden="true"><use href="#coin"/></svg>100</button>
+      </footer>
+    </section>
+  </div>
+</main>
+
+<!-- Daily reward, shown over the title on the first visit of a day -->
+<main class="screen daily" aria-label="Denní odměna">
+  <section class="sheet daily-sheet" role="dialog" aria-modal="true" aria-labelledby="daily-title">
+    <header><h2 id="daily-title">Denní odměna</h2><span class="wallet" aria-label="Máš 120 mincí"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>120</span><button class="btn icon-btn" aria-label="Zavřít a vyzvednout"><svg class="i"><use href="#x"/></svg></button></header>
+    <p class="sub">3. den v řadě · zítra 25 mincí</p>
+    <ol class="days">
+      <li class="day done">Den 1<b><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>10</b><span class="tick"><svg class="i"><use href="#check"/></svg></span></li>
+      <li class="day done">Den 2<b><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>15</b><span class="tick"><svg class="i"><use href="#check"/></svg></span></li>
+      <li class="day today">Dnes<b><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>20</b></li>
+      <li class="day">Den 4<b><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>25</b></li>
+      <li class="day">Den 5<b><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>30</b></li>
+      <li class="day">Den 6<b><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>40</b></li>
+      <li class="day big"><svg class="i"><use href="#gift"/></svg><span>Den 7<b><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>100</b></span></li>
+    </ol>
+    <div class="daily-acts">
+      <button class="btn primary">Vyzvednout <svg class="coin" aria-hidden="true"><use href="#coin"/></svg>20</button>
+      <button class="btn video"><svg class="i"><use href="#clapperboard"/></svg>40 mincí za video</button>
+    </div>
+  </section>
+</main>
+
 <script>
 const trip = [
   ['Lisabon', 'LIS06', 1], ['Kodaň', 'CPH05', 0], ['Řím', 'ROM07', 1], ['Budapešť', 'B06', 1], ['Oslo', 'OSL06', 0],
@@ -558,6 +889,37 @@ const routeNodes = trip.map(([city, , ok], index) => index === 9
 document.querySelectorAll('[data-route]').forEach((route) => { route.innerHTML = routeNodes })
 document.getElementById('wall').innerHTML = trip.map(([city, id, ok]) =>
   `<li class="${ok ? 'ok' : 'no'}"><span class="pic"><img src="${scene(id)}" alt=""></span><span class="mark">${icon(ok ? 'check' : 'x')}</span><span class="label">${city}</span></li>`).join('')
+const previewRoute = (look) => trip.slice(5).map(([city, , ok], index) => index === 4
+  ? `<li class="now" title="${city}">${icon(look)}</li>`
+  : `<li class="${ok ? 'ok' : 'no'}">${icon(ok ? 'check' : 'x')}</li>`).join('')
+const looks = { marker: 'train-front', frame: 'f-brass', motif: '' }
+function preview() {
+  document.getElementById('preview-route').innerHTML = previewRoute(looks.marker)
+  document.getElementById('preview-frame').className = `mini-scene ${looks.frame}`
+  document.getElementById('preview-card').className = `mini-card ${looks.motif}`
+}
+document.querySelectorAll('.item').forEach((item) => item.addEventListener('click', () => {
+  document.querySelectorAll('.item').forEach((other) => other.classList.remove('is-previewed'))
+  item.classList.add('is-previewed')
+  looks[item.dataset.slot] = item.dataset.look
+  document.querySelector('.shop-foot .sel').innerHTML = `<b>${item.querySelector('.name').textContent}</b>${item.closest('.items').previousElementSibling.textContent.toLowerCase()}`
+  const action = document.getElementById('shop-act')
+  const price = Number(item.dataset.price ?? 0)
+  action.disabled = item.classList.contains('is-equipped') || item.classList.contains('is-short')
+  action.innerHTML = item.classList.contains('is-equipped') ? 'Používáš'
+    : item.classList.contains('is-short') ? `Chybí ${price - 120} mincí`
+    : price ? `Koupit za <svg class="coin" aria-hidden="true"><use href="#coin"/></svg>${price}` : 'Použít'
+  preview()
+}))
+preview()
+function double() {
+  document.body.dataset.doubled = ''
+  document.getElementById('earned').textContent = '97'
+  document.getElementById('balance').textContent = '120'
+  document.querySelector('.track').style.setProperty('--fill', '100%')
+}
+document.getElementById('double').addEventListener('click', double)
+document.getElementById('next-reward').addEventListener('click', () => show('shop'))
 document.getElementById('mosaic').innerHTML = trip.map(([, id]) => `<img src="${scene(id)}" alt="">`).join('')
 
 const params = new URLSearchParams(location.search)
@@ -588,6 +950,11 @@ addEventListener('keydown', (event) => {
 })
 const state = params.get('state')
 if (state) document.body.dataset.state = state
+document.body.dataset.ads = params.get('ads') ?? '1'
+if (params.has('doubled')) double()
+if (state?.startsWith('help')) document.getElementById('fifty').classList.add('is-paid')
+if (state === 'help-poor') { document.getElementById('help-wallet').textContent = '18'; document.getElementById('help-purse').setAttribute('aria-label', 'Máš 18 mincí') }
+if (state === 'help-poor') document.querySelector('.help .pay').disabled = true
 if (state === 'fifty') fifty()
 if (state === 'loading') document.getElementById('seconds').textContent = '20 s'
 show(params.get('screen') || 'game', params.get('pick'))

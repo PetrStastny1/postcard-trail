@@ -2,13 +2,13 @@
 
 Bible je závazná pro vývojáře i kontrolu. Napsal ji `visual-designer` ve fázi Design (agent kit, skill `ui-direction`) a schvaluje ji projektový manažer.
 
-Stav: **schváleno 9. 12. 2026, varianta B „Okno do města“** s Petrovými úpravami: na počítači dlaždice voleb normální velikosti místo obřích bloků a postup nahoře jako trasa s kroužky ✓ a ✗ (LOG 9. 12. 2026).
+Stav: **schváleno 9. 12. 2026, varianta B „Okno do města“** s Petrovými úpravami: na počítači dlaždice voleb normální velikosti místo obřích bloků a postup nahoře jako trasa s kroužky ✓ a ✗ (LOG 9. 12. 2026). **10. 12. 2026 doplněny odměny** podle `~/Documents/Projekty/hry/pruzkum/ODMENY.md` (§ Odměny). Čísla ekonomiky jsou návrh.
 
 - Předloha: prototyp [variants/b/index.html](variants/b/index.html) (jeden soubor, do hry se nekopíruje, přebírá se jen vzhled).
 - Schválené snímky: [approved/](approved/), pocit a stavy: [FEEL.md](FEEL.md), obrázky: [assets/ASSETS.md](assets/ASSETS.md).
 - Podklady: zadání [BRIEF.md](../game/BRIEF.md), průzkum [RESEARCH.md](RESEARCH.md), požadavky portálů `~/Documents/Projekty/hry/pruzkum/PORTALY-POZADAVKY.md`.
 
-**Rozsah.** Bible platí pro herní obrazovku (otázka, výsledek, stavy, pauza a okna nad hrou) a souhrn hry. Úvod se nemění (snímky `approved/title.*`). Úrovně, mapa, sbírka, denní výzva a ostatní okna zůstávají, jak jsou postavené, dokud pro ně nevznikne návrh podle této bible (otevřený bod na konci). Vývojář je podle bible sám nepřebarvuje.
+**Rozsah.** Bible platí pro herní obrazovku (otázka, výsledek, stavy, pauza a okna nad hrou včetně okna pomoci), souhrn hry, obchod a okno denní odměny. Úvod se nemění (snímky `approved/title.*`) kromě jednoho tlačítka „Obchod“ (§ Odměny). Úrovně, mapa, sbírka, denní výzva a ostatní okna zůstávají, jak jsou postavené, dokud pro ně nevznikne návrh podle této bible (otevřený bod na konci). Vývojář je podle bible sám nepřebarvuje.
 
 ## Principy proti „formuláři“
 
@@ -41,6 +41,9 @@ Kontrast podle WCAG 2.x. „Sklo“ je počítané nad nejtmavším místem rozo
 | `--muted-rim` | `#8B9BAA` | obrys prázdné hvězdy | dekorace |
 | `--route-line` | `rgba(18,50,77,.35)` | čárkovaná čára trasy | dekorace |
 | `--scrim` | `rgba(18,50,77,.55)` | ztmavení hry pod oknem | – |
+| mince | výplň `--accent`, obrys a vnitřní kruh `--accent-ledge` | vlastní SVG symbol mince (§ Odměny), jen u čísel mincí | dekorace, číslo vedle nese `--ink` |
+| `--brass` / `--brass-deep` | `#C9973F` / `#7A5719` | jen vzhled „Mosazná lišta“ (prstenec kolem scény) | dekorace |
+| `--airmail-red` / `--airmail-blue` | `#C8423A` / `#1F3F73` | jen pruhy letecké pošty (`--airmail`: šikmé pruhy 6 px červená, bílá, modrá, bílá) ve vzhledech | dekorace, nikdy plná plocha |
 | štítek města | `rgba(18,50,77,.82)` | jména měst v souhrnu | bílá 13:1 |
 | pozadí | aktuální scéna, `blur(34px) saturate(1.35)`, závoj `rgba(18,50,77,.18)` nahoře až `.5` dole | celá plocha za vším; v souhrnu mozaika 10 scén (`blur(30px)`) | text na něm nikdy nestojí |
 
@@ -68,7 +71,9 @@ Pravidla:
 | Štítek úrovně | 13 px / 800, verzálky | 13 px | 15 px | 1,2 |
 | Čas v čipu | 18 px / 850 | 16 px | 22 px | 1 |
 | Hlavní tlačítko | 19 px / 800 | 17 px | 22 px | 1 |
-| Skóre v souhrnu | 64 px Postcard Serif (jmenovatel 26 px) | 64 px, do výšky 359 px 44 px | 112 px (48 px) | 1 |
+| Skóre v souhrnu | 56 px Postcard Serif (jmenovatel 26 px) | 64 px, nízký rám 52 px, do výšky 359 px 44 px | 96 px (40 px) | 1 |
+| Mince v souhrnu „+71 mincí“ | 20 px / 850, tabulkové číslice | 18 px | 24 px | 1,15 |
+| Cena v obchodě a na žolíku | 13–14 px / 800–850 | 13 px | 15 px | 1 |
 
 Nejmenší písmo je 13 px na všech velikostech včetně 568 × 320 při `devicePixelRatio` 1. Volba se láme nejvýš na dva řádky a nikdy uvnitř slova. Když se popisek nevejde ani na dva řádky, mřížka přejde do jednoho sloupce (`is-stacked`) a panel se smí posouvat.
 
@@ -100,8 +105,9 @@ Nejmenší písmo je 13 px na všech velikostech včetně 568 × 320 při `devic
 ## Ikony
 
 - Lucide (ISC), inline SVG, tah 2 (v kroužcích trasy 3), zaoblené konce. Velikost 24 px (telefon), 20–24 px (na šířku), 28 px (počítač).
-- Použité ikony: `x`, `pause`, `maximize-2`, `check`, `flame`, `plane`, `timer`, `award`, `lock-open`, `star`, `arrow-right`, `rotate-ccw`, `clapperboard`. Hra dnes kreslí vlastní podobné ikony v `src/ui/element.ts`; stavba je nahradí originály z Lucide, aby šlo o jednu sadu.
-- Ikona stojí jen tam, kde nese význam (série, čas, sázka, odemčení, video, opakování). Emoji se nepoužívají ani u videa (místo 🎬 `clapperboard`).
+- Použité ikony: `x`, `pause`, `maximize-2`, `check`, `flame`, `plane`, `timer`, `award`, `lock-open`, `star`, `arrow-right`, `rotate-ccw`, `clapperboard`, pro odměny `train-front`, `sailboat`, `cable-car` (značky na trase), `lock` (nedostatek mincí), `gift` (7. den), `chevron-right` (řádek do obchodu).
+- Mince není ikona Lucide, ale herní předmět jako hvězda: vlastní SVG (kruh `--accent` s obrysem 1,5 px a vnitřním kruhem `--accent-ledge`, svislá čárka uprostřed), 16–36 px. Hra dnes kreslí vlastní podobné ikony v `src/ui/element.ts`; stavba je nahradí originály z Lucide, aby šlo o jednu sadu.
+- Ikona stojí jen tam, kde nese význam (série, čas, sázka, odemčení, video, opakování). Emoji se nepoužívají ani u videa (místo (video) `clapperboard`).
 
 ## Trasa (postup hry)
 
@@ -147,11 +153,12 @@ Animuje se jen průhlednost, posun, natočení a měřítko vrstvy nad obsahem, 
 
 ## Zvuk a vibrace
 
-Beze změny proti hře (`src/game/feedback/`), žádný nový zvuk. Syntéza Web Audio, hlasitost 60 %, hudba 25 % pod podněty.
+Beze změny proti hře (`src/game/feedback/`) kromě jednoho nového podnětu `coin` pro připsání mincí (§ Odměny). Syntéza Web Audio, hlasitost 60 %, hudba 25 % pod podněty.
 - Volba: krátké kliknutí 660 Hz (30 ms). Správně: C5 a G5 za sebou (90 + 140 ms). Chybně a timeout: jeden měkký tón 196 Hz (220 ms), nikdy bzučák.
 - Nálepka odměny (nová pohlednice nebo razítko): akord C5-E5-G5 500 ms (`postcard`), zní spolu s tóny správné odpovědi.
+- Mince připsané činem hráče (zdvojení, denní odměna, nákup, platba za pomoc): `coin`, dva krátké vysoké tóny (trojúhelník E6 50 ms, pak A6 90 ms, zisk 0,2). Mince na konci hry naběhnou potichu.
 - Hvězdy, okna, trasa a přechody jsou bez zvuku.
-- Vibrace: 25 ms za správnou odpověď, 35 ms za nový kus, podle nastavení. Při chybě nevibruje.
+- Vibrace: 25 ms za správnou odpověď, 35 ms za nový kus, 15 ms za připsané nebo utracené mince, podle nastavení. Při chybě nevibruje.
 - Každý zvuk má viditelný ekvivalent. Podrobně v [FEEL.md](FEEL.md).
 
 ## Rozvržení
@@ -162,10 +169,12 @@ Telefon na výšku a počítač jsou rovnocenné. Obsah se skládá do výšky o
 - **Na šířku (všechny rámy s poměrem stran ≥ 1:1)**: lišta přes celou šířku s trasou v pilulce, pod ní scéna vlevo podle výšky a vpravo panel stejné výšky: karta otázky (bere zbytek výšky), volby, řádek žolíků a času. Po odpovědi: karta výsledku, volby, „Další“ přes šířku panelu.
 - **Nízký rám (výška do 479 px: 568 × 320, 640 × 360, 844 × 390, 821 × 462, 800 × 450), K15**: výsledek ponechá jen zvolenou a správnou volbu vedle sebe (při správné nebo timeoutu jen správnou přes celou šířku), ostatní volby a prázdná místa po 50:50 zmizí. Celá věta, verdikt, „Další“, zvolená a správná volba jsou vidět bez posouvání. Do výšky 359 px má čip sázky krátký text „Razítko 1/2“ (čtečka dostane celý).
 - **Počítač (≥ 1024 × 700)**: scéna vlevo podle výšky okna (1440 × 900: 776 px), panel vpravo (568 px): karta otázky, čtyři dlaždice v jednom sloupci s číslem vlevo, řádek žolíků a času. Po odpovědi je dole vlevo průběžné skóre „8 z 10 správně“ (sklo) a vpravo „Další“.
-- **Souhrn**:
-  - telefon: karta s hvězdami, skóre a fakty, 10 kulatých obrázků měst 5 × 2 se ✓/✗ a jménem, nálepky nových kusů, nejbližší cíl, „Další hra · Těžká“ a pod ním „Jiná úroveň“ a „Sbírka“,
-  - na šířku: vlevo karta výsledku a akce, vpravo města, nálepky a cíl; do výšky 359 px jsou města seznam ve dvou sloupcích (miniatura 24 px, ✓/✗, jméno),
-  - počítač: vlevo galerijní stěna 5 × 2 scén, vpravo sloupec 460 px s kartou výsledku, nálepkami, cílem a akcemi.
+- **Souhrn** (snímky `result` bez reklam, `result-rewards` s reklamou):
+  - telefon: karta s hvězdami, skóre a fakty; karta mincí (§ Odměny); města jako seznam na skle ve dvou sloupcích po pěti (miniatura 28 px, jméno 15 px, ✓/✗ na konci řádku, řádek 32 px), takže se dlouhá jména nikdy nedotknou; nálepky nových kusů; nejbližší cíl; „Další hra · Těžká“ a pod ním „Jiná úroveň“ a „Sbírka“,
+  - na šířku od výšky 480 px: vlevo karta výsledku, karta mincí a akce, vpravo kulaté obrázky měst 5 × 2, nálepky a cíl,
+  - nízký rám (výška do 479 px): vlevo karta výsledku (fakta krátce „Série 5“, „Expert · 18 s“, čtečka dostane celé) a pod ní nálepky; vpravo seznam měst (řádek 26 px) a cíl; pod tím přes celou šířku pruh mincí (mince · řádek do další odměny · „Zdvojit“) a řádek akcí 2 : 1 : 1. Do výšky 359 px mají nálepky jen město (druh kusu dostane čtečka) a cíl se skryje,
+  - počítač: vlevo galerijní stěna 5 × 2 scén, vpravo sloupec 460 px: karta výsledku (hvězdy 68/86 px a skóre v řádku), karta mincí s rozpisem, nálepky, cíl a akce.
+- **Obchod a denní odměna**: § Odměny.
 
 ## Portály
 
@@ -176,7 +185,104 @@ Požadavky z `PORTALY-POZADAVKY.md`, které se týkají vzhledu:
 - Text je čitelný při `devicePixelRatio` 1 na 821 × 462 až 1920 × 1080 a na 800 × 450 (§5); nejmenší písmo 13 px. Snímek `approved/*.821x462.png` je pořízený při DPR 1.
 - `user-select: none`, pod rámem hry se nic neroluje, písmo i ikony jsou přibalené (§2).
 - Pauza má vlastní tlačítko a klávesy P, mezerník a Escape (§1).
-- Video za odměnu (v pauze „Přeskočit za video“): tlačítko nikdy zelené, s ikonou `clapperboard`. V okně před spotem jsou „Zpět k odpovědi“ a „Pustit video“ stejně velká a stejné barvy (žlutá `--accent`), „Zpět k odpovědi“ vlevo nebo nahoře (§4, BRIEF §10). Během žádosti o spot je hra pod ztmavením zablokovaná se stavem načítání.
+- Video za odměnu (pomoc, přeskočení, zdvojení, denní odměna): vždy dobrovolné, vedlejší tlačítko `--mist` pod obyčejnou možností za mince, která je na hlavním místě a stejně velká nebo větší. Na tlačítku je ikona `clapperboard` a konkrétní odměna („50:50 za video“, „Zdvojit +26“, „40 mincí za video“), nikdy „Zhlédnout reklamu“. Nikdy zelené (§4, ODMENY §4). Během žádosti o spot je hra pod ztmavením zablokovaná se stavem načítání.
+- Jedna reklama na jednu odměnu; po chybě, cooldownu nebo nedokončení se neodměňuje a mince zůstávají. Po odměněném videu nenásleduje vložená reklama (hra je nemá, BRIEF §12).
+- Bez reklam (CrazyGames Basic Launch, `supportsAd` je `false`, známé blokování) se tlačítka videa vůbec nezobrazí a vše jde za mince. Snímky `result.*` a `help-noads.*` ukazují tento stav.
+- Jedna měna (mince), žádné nákupy v aplikaci.
+
+## Odměny
+
+Podle schváleného `~/Documents/Projekty/hry/pruzkum/ODMENY.md` §5 (Petr, 10. 12. 2026): jedna měna, obchod se vzhledy, pomoc v nouzi za mince nebo video, zdvojení mincí ve výsledku, ukazatel „do další odměny“, denní odměna. **Všechna čísla v této sekci jsou návrh.** V textech tlačítek níže „(mince)“ značí symbol mince a „(video)“ ikonu `clapperboard`. Ověří se po Basic Launch na metrikách CrazyGames (doba hraní, návrat druhý den).
+
+Mince nikdy neobejdou sbírku: za mince ani za video nejde koupit pohlednici, razítko, hvězdu, odemčení úrovně ani správnou odpověď. Pomoc jen usnadní odpověď, kterou hráč dá sám (BRIEF §3: 50:50 i +10 s nechají správnou započítat). Přeskočená otázka nedá mince, hvězdu ani posun ve sbírce.
+
+### Mince
+
+| Za co | Kolik | Poznámka |
+|---|---|---|
+| správná odpověď (hra úrovně i denní výzva) | 2 | i s pomocí; přeskočení nic |
+| hvězda za hru úrovně | 5 za každou (0–15) | hvězdy počítá BRIEF §7 za každou hru, ne jen nové |
+| nový kus sbírky (pohlednice, stříbrné, zlaté razítko) | 10 | jednou za kus, s ním |
+| odemčení úrovně (Těžká, Expert) | 25 | jednou |
+| denní odměna | 10, 15, 20, 25, 30, 40, 100 | 7denní řada, viz níže |
+
+- Mince se připíšou na konci hry jedním zápisem spolu s hvězdami a sbírkou (BRIEF §3 „Hra uložená ve fázi souhrnu“), takže obnovení stránky nic nepřipíše dvakrát. Během hry se zůstatek nemění kromě plateb za pomoc.
+- Příklad ze snímku: Těžká 8/10, 2 ★, dva nová razítka, odemčený Expert = 16 + 10 + 20 + 25 = 71. Běžná hra dá 20–45 mincí za 3–4 minuty. První koupě (50) vychází po 2 hrách, celý obchod (1 700) zhruba po 45 hrách a 3 týdnech denních odměn (ODMENY §5).
+- **Zdvojení** za video zdvojí jen mince za odpovědi a hvězdy („Zdvojit +26“), ne kusy ani odemčení. Nabízí se jen když je tato část větší než 0, nejvýš 1× za výsledek, jako vedlejší tlačítko. Po obnovení stránky se nenabídne znovu (zapisuje se k výsledku).
+
+### Kde je co
+
+| Místo | Co ukazuje | Zůstatek mincí |
+|---|---|---|
+| Herní obrazovka | nic nového; cena se objeví jen na žolíku, který už je placený (čip „(mince) 30“ v tlačítku) | ne, hra nesmí působit jako formulář |
+| Okno pomoci (nad hrou) | žolík, věta, „Použít za (mince) 30“, „50:50 za video“ | ano, v hlavičce |
+| Souhrn | karta mincí: „+71 mincí“, „máš 94“, „Zdvojit +26“, řádek do další odměny | ano |
+| Obchod | náhled, katalog, koupě | ano, v pilulce lišty |
+| Úvod | nové tlačítko **„Obchod“** se zůstatkem („Obchod · (mince) 120“) v mřížce vedlejších tlačítek vedle „Nastavení“ (mřížka je pak 2 × 3 a ubude osamělé tlačítko přes celou šířku); styl úvodu se jinak nemění | ano, na tlačítku |
+| Okno denní odměny (nad úvodem) | 7 dnů, „Vyzvednout“, video | ano |
+
+**Proč obchod tady.** Hlavní vstup je řádek „do další odměny“ v souhrnu: hráč vidí cíl hned po výdělku a jedním tapem otevře obchod s tou položkou v náhledu. Druhý vstup je úvod, kde hráč přirozeně volí, co dál. Ve hře ani v pauze obchod není, aby nic neodvádělo od otázky.
+
+### Pomoc v nouzi
+
+| Pomoc | Zdarma | Pak za mince | Nebo video | Omezení |
+|---|---|---|---|---|
+| 50:50 | první použití ve hře (jako dnes, BRIEF §3) | 30 | ano | 1× na otázku |
+| +10 s | první použití ve hře | 20 | ano | 1× na otázku |
+| Přeskočit otázku (pauza, od 3. otázky) | ne | 60 | ano | 1× za hru (BRIEF §12); nedá mince ani posun ve sbírce, sérii zachová |
+
+- Žolík, který má hráč zdarma, vypadá jako dnes a tapem se rovnou použije. Po prvním použití se nevypne, ale nese čip ceny (mince a číslo na `--mist`). Tap na placený žolík otevře **okno pomoci** a čas stojí, dokud je okno otevřené. Na stejné otázce už použitý žolík má stav „použitý“ (FEEL § Stavy tlačítek).
+- **Okno pomoci** (úzké okno 448 px jako pauza, snímky `help`): nadpis (název žolíku, Postcard Serif), zůstatek, ×. Věta, co pomoc udělá („Odebere dvě špatné volby. Čas stojí, dokud se nerozhodneš.“). Hlavní žluté tlačítko „Použít za (mince) 30“ (obyčejná možnost na hlavním místě). Pod ním vedlejší `--mist` „(video) 50:50 za video“.
+  - Málo mincí (`?state=help-poor`): hlavní tlačítko je zakázané, čárkovaný okraj `--ink-soft`, text „Chybí 12 mincí“. Video zůstává.
+  - Bez reklam (`help-noads`): jen hlavní tlačítko. Bez reklam a bez mincí: zakázané hlavní tlačítko a × (hráč se dozví cenu, žádná slepá reklama).
+- **Přeskočení** používá stejné okno: „Přeskočit otázku“, věta „Přeskočíš tuto otázku a zachováš sérii. Správná odpověď se nepřičte.“, „Přeskočit za (mince) 60“ a „(video) Přeskočit za video“. Nahrazuje dosavadní potvrzení se dvěma žlutými tlačítky; návrat je × a Escape („Zpět ke hře“).
+
+### Obchod (snímky `shop`)
+
+Samostatná obrazovka na rozostřeném pozadí úvodu. Lišta: × · pilulka „Obchod“ se zůstatkem.
+- **Náhled** (sklo): výřez scény s rámem, posledních 5 zastávek trasy se značkou na aktuální zastávce a malá karta otázky s motivem. Ukazuje vybranou položku na skutečné herní situaci, ať ji hráč má, nebo ne.
+- **Katalog** (bílá karta): tři oddíly s nadpisem (13 px, 800, verzálky, prostrkání 0,08 em, `--ink-soft`), dlaždice v mřížce 4 sloupců (počítač 4 sloupce, 172 px na výšku). Dlaždice: obrázek vzhledu 44 px (počítač 68 px), název, stav.
+- **Stavy dlaždice**: používáš (bílá, okraj `--mist`, „✓ Používáš“ v `--correct`), máš („Máš“), dostupná (mince a cena), chybí mince (zámek `lock` a cena v `--ink-soft`), vybraná k náhledu (okraj 2 px `--accent` a prstenec `--accent-ledge`). Zámek znamená jen „málo mincí“; vzhledy se jinak neodemykají.
+- **Patička** (lepivá u spodní hrany karty): název a druh vybrané položky a jedno hlavní tlačítko podle stavu: „Koupit za (mince) 100“, „Použít“, zakázané „Používáš“, zakázané čárkované „Chybí 80 mincí“. Koupě je jeden tap bez potvrzení a vzhled se rovnou použije.
+- Na telefonu je náhled nahoře a katalog pod ním. Na šířku je náhled vlevo (`clamp(200px, 32vw, 340px)`, scéna, trasa a karta pod sebou) a katalog vpravo, na počítači náhled 560 px. Nic se neposouvá na 390 × 844, 1077 × 606 ani 1440 × 900; na nízkém rámu se katalog posouvá uvnitř karty a patička zůstává.
+
+**Katalog** (ODMENY §5: výchozí zdarma, pak 50–500, celkem 1 700):
+
+| Oddíl | Vzhled | Cena | Jak vypadá | Kde se projeví |
+|---|---|---|---|---|
+| Značka na trase | Letadlo | výchozí | Lucide `plane` | ikona v aktuálním (žlutém) kroužku trasy ve všech hrách |
+| | Vlak | 50 | Lucide `train-front` | |
+| | Jachta | 200 | Lucide `sailboat` | |
+| | Lanovka | 400 | Lucide `cable-car` | |
+| Rám scény | Bílý okraj | výchozí | bílý prstenec 3 px (dnešní) | kolem scény na herní obrazovce |
+| | Mosazná lišta | 100 | bílá linka 2 px, `--brass` 3 px, `--brass-deep` 1 px | |
+| | Letecká pošta | 500 | bílá linka 2 px a pruh `--airmail` 6 px | |
+| Motiv karty otázky | Bílá | výchozí | dnešní karta | karta otázky i výsledku |
+| | Letenka | 150 | pruh `--airmail` 7 px u horní hrany karty | |
+| | Poledníky | 300 | síť poledníků a rovnoběžek, SVG, `--ink` 10 % | |
+
+Pravidla pro vzhledy:
+- Nikdy nemění velikost, polohu ani cíle dotyku, nezakrývají scénu (rám je vně čtverce scény, scéna má dál stejnou velikost) a nezlehčují hru.
+- Nikdy nepřipomínají stav sbírky: žádný tvar známky, perforace ani razítka, žádná výplň barvami kusů (`--postcard`, `--silver`, `--gold-deep`) a název bez „zlatý“ či „stříbrný“. Mosaz je jen tenký prstenec kolem scény, nikdy plocha.
+- Nepoužívají `--accent` jako rám ani barvy výsledku jako plochu; pruhy letecké pošty jsou vždy šikmý vzor, nikdy plná červená.
+- Text na kartě s motivem drží kontrast z § Paleta (síť 10 % `--ink` na bílé: `--ink` dál 12:1).
+- Na zvětšení scény, v souhrnu a na ostatních obrazovkách se vzhledy neprojeví.
+
+### Ukazatel „do další odměny“
+
+Řádek v kartě mincí v souhrnu (tlačítko, celé vede do obchodu s položkou v náhledu): miniatura vzhledu 36 px (výřez s rámem nebo značka), název, „zbývá 6 mincí“, pruh 10 px (`--mist`, výplň `--accent` se spodní hranou `--accent-ledge`) a `chevron-right`. Cíl je nejlevnější nekoupená položka (při shodě první v katalogu). Když zůstatek stačí: plný pruh a „je na tebe, do obchodu“. Když hráč má všechno, řádek se nezobrazí.
+
+### Denní odměna (snímky `daily`)
+
+- Okno nad úvodem (ztmavení `--scrim`), otevře se samo při prvním zobrazení úvodu v novém dni, **od druhého dne hraní** (první návštěvu nic neruší). Hranice dne je stejná jako u denní výzvy.
+- Řada 7 dnů 10, 15, 20, 25, 30, 40, 100 (240 za týden). Po 7. dni začíná znovu od 1. dne, vynechaný den vrací na 1. den.
+- Nadpis „Denní odměna“, zůstatek, ×. Řádek „3. den v řadě · zítra 25 mincí“. Mřížka 4 sloupců: vyzvednuté dny s ✓ (bílé), dnešek s okrajem `--accent` a slovem „Dnes“, budoucí dny `--mist`, 7. den přes dva sloupce s ikonou `gift`.
+- Hlavní „Vyzvednout (mince) 20“, vedlejší „(video) 40 mincí za video“ (dvojnásobek místo základu, ne navíc). × a Escape dnešní odměnu také vyzvednou, nic se neztratí. Bez reklam jen hlavní tlačítko.
+- Okno je 448 px (počítač 560 px). Na nízkém rámu je týden v jednom řádku 7 dnů (7. den bez ikony dárku) a obě tlačítka vedle sebe, hlavní vlevo.
+
+### Prototyp
+
+`?screen=shop|daily`, `?state=help|help-poor|help-noads`, `&ads=0` (bez reklam, Basic Launch), `&doubled` (po zdvojení). V souhrnu vede řádek do další odměny do obchodu a „Zdvojit“ předvede stav po videu.
 
 ## Rozhodnutí o odchylkách od BRIEF a README
 
@@ -197,7 +303,7 @@ Rozhodnuto podle varianty B a Petrových úprav (LOG 9. 12. 2026). „README“ 
 | 11 | Galerijní rám (zlatá linka, paspart) nahrazuje bílý prstenec 3 px a stín | Platí pro herní obrazovku a souhrn. |
 | 12 | Tlačítka jsou plné pilulky místo poloměru 22 px; fokus bílý obrys s prstencem `--ink` místo obrysu `--ink` s pískovým okrajem | Platí. Obrys sleduje zaoblení ve všech podporovaných prohlížečích. |
 | 13 | Rozpoznání ovládání obsahem místo hrany 3:1 proti podkladu (§ Paleta) | Platí pro obrazovky na rozostřeném pozadí. Ostatní obrazovky na pevném podkladu drží hranu 3:1. |
-| 14 | Nové zvuky „plesk“ a cinknutí hvězd z návrhu variant | Neplatí. Nálepka používá akord `postcard`, hvězdy jsou tiché, kód zvuku se nemění. |
+| 14 | Nové zvuky „plesk“ a cinknutí hvězd z návrhu variant | Neplatí. Nálepka používá akord `postcard`, hvězdy jsou tiché. Jediný nový zvuk je `coin` pro odměny (§ Odměny). |
 | 15 | Popisek hlavního tlačítka | Beze změny: „Další“. |
 
 ### Dopad na stavbu
@@ -207,6 +313,15 @@ Rozhodnuto podle varianty B a Petrových úprav (LOG 9. 12. 2026). „README“ 
 - §9 Barvy, Velikosti a drátěný model „Hra na výšku / na šířku“: paleta B, velikosti a rozvržení podle této bible (trasa, karta otázky, sázka na scéně, volby v jednom sloupci na počítači).
 - §10 Otázka a výsledek: „řada teček hry“ → „trasa s ✓ a ✗“; „otázka + sázka“ → sázka jako čip na scéně; výsledek nahradí text otázky; Chyba načtení: „jen tečky hry“ → „jen trasa“.
 
+**Změna BRIEF kvůli odměnám** (návrh čísel z § Odměny; ředitel nebo manažer rozhodne, co jde do první verze):
+- §3 Žolíky: první použití 50:50 a +10 s ve hře zdarma, další za mince (30, 20) nebo video, každý nejvýš 1× na otázku. Přeskočení za 60 mincí nebo video, dál 1× za hru a od 3. otázky. Okno pomoci zastaví čas. Potvrzení přeskočení přejde na okno pomoci (zmizí dvě žlutá tlačítka „Zpět k odpovědi“ a „Pustit video“; návrat je ×). Upozornění na přeskočení v pauze (§6) platí i bez reklam, protože přeskočení jde vždy za mince.
+- §7 Skóre a odměny: nový odstavec **Mince** (tabulka výdělku, zdvojení, katalog vzhledů a ceny, ukazatel do další odměny, denní odměna). Mince nekupují sbírku ani hvězdy.
+- §8 a §10: okno pomoci, karta mincí v souhrnu, obchod (nová obrazovka), okno denní odměny nad úvodem, tlačítko „Obchod“ na úvodu. Stavy bez reklam a málo mincí.
+- §11 Zvuk: nový podnět `coin` (§ Zvuk a vibrace) a vibrace 15 ms.
+- §12 Portál a monetizace: odměněné video nově i pro 50:50, +10 s, zdvojení a denní odměnu, vždy s alternativou za mince; bez reklam se tlačítka skryjí. Průběžné reklamy zůstávají 0, po videu žádná vložená reklama.
+- §13 Měření: výdělek a útrata mincí (důvod), koupě a použití vzhledu, nabídka a výsledek videa podle místa (`help_fifty`, `help_time`, `skip`, `double`, `daily`), vyzvednutí denní odměny.
+- §14 Uložení: zůstatek, vlastněné a použité vzhledy (3 sloty), řada denní odměny a den posledního vyzvednutí, u výsledku příznak zdvojení; mince se zapíšou stejným zápisem jako hvězdy a sbírka. Kontrakt adaptéru (`src/platform/types.ts`) ověří ředitel: odměněné video s místem odměny; změna jen na release větvi.
+
 **Změna testů** (projít a upravit podle bible, neoslabovat):
 - `e2e/harbour-style.spec.ts`: světlé plochy, galerijní rám hry a souhrnu, prolnutí z písku, velikosti panelu na počítači (volby ≥ 64 px, nově 72–120 px), pauza jako úzké okno.
 - `e2e/shell.spec.ts` („a focused button shows an ink outline on a paper halo“): nový fokus na herní obrazovce.
@@ -215,9 +330,14 @@ Rozhodnuto podle varianty B a Petrových úprav (LOG 9. 12. 2026). „README“ 
 - `e2e/result-landscape.spec.ts`: K15 nově i na 821 × 462 a 800 × 450 (výška pod 30rem); výsledek beze změny pravidla.
 - Testy, které hledají tečky hry, text lišty „Město · n/10“ nebo zvětšení ve výsledkovém pásu (`e2e/game.ts`, `play.spec.ts`, `keyboard.spec.ts`, `motion.spec.ts`).
 
-**Beze změny**: pravidla hry, klávesy 1–4, K15, zvuk a vibrace (`src/game/feedback/`), obsah a scény, úvod.
+- Nové testy odměn: výdělek a zdvojení 1× za výsledek (i po obnovení), platba za pomoc a stav málo mincí, okna bez reklam (`supportsAd` `false`), nedokončené video bez odměny, koupě a použití vzhledu, denní odměna (řada, vynechaný den, × vyzvedne), vzhledy nemění rozměry herní obrazovky.
+
+**Beze změny**: pravidla odpovídání, klávesy 1–4, K15, stávající zvuky, obsah a scény, úvod kromě tlačítka „Obchod“.
 
 ## Otevřené body
+
+- Čísla ekonomiky (§ Odměny) jsou návrh podle ODMENY §5. Ověřit po Basic Launch a případně upravit ceny, ne strukturu.
+- Nabídka „chybí ti X mincí, zhlédni video“ v obchodě (ODMENY §4) a týdenní vzhled za video na úvodu (ODMENY §5, druhý krok) v první verzi nejsou.
 
 - Úrovně, mapa, sbírka, denní výzva, nastavení a ostatní okna nemají návrh ve stylu B. Do té doby zůstávají, jak jsou postavené. Manažer rozhodne, jestli je návrh má dostat před vydáním.
 - Kontrast textu na skle se měří nad nejtmavším místem pozadí. Stavba ho ověří nad všemi 200 scénami (stačí vzorek pod lištou, čipy a dlaždicemi).

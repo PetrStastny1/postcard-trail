@@ -2,13 +2,14 @@
 
 Závazné jsou jen tyto zdroje:
 
-- [STYLE.md](STYLE.md): bible vzhledu (varianta B „Okno do města“, schváleno 9. 12. 2026), včetně rozhodnutí o odchylkách od BRIEF a seznamu „Dopad na stavbu“.
+- [STYLE.md](STYLE.md): bible vzhledu (varianta B „Okno do města“, schváleno 9. 12. 2026, odměny doplněny 10. 12. 2026), včetně § Odměny, rozhodnutí o odchylkách od BRIEF a seznamu „Dopad na stavbu“.
 - [approved/](approved/): schválené snímky, název `<obrazovka>.<jazyk>.<šířka>x<výška>.png`.
-  - `game`: otázka před odpovědí; `answer`: výsledek po správné odpovědi; `answer-wrong`: výsledek po chybné odpovědi; `result`: souhrn hry.
+  - `game`: otázka před odpovědí; `answer`: výsledek po správné odpovědi; `answer-wrong`: výsledek po chybné odpovědi; `result`: souhrn hry bez reklam (Basic Launch); `result-rewards`: souhrn s nabídkou „Zdvojit“.
+  - Odměny: `help`: okno pomoci (mince a video); `help-noads`: okno pomoci bez reklam; `shop`: obchod se vzhledy; `daily`: denní odměna nad úvodem.
   - Velikosti 390 × 844 a 844 × 390 (pořízené při DPR 2), 1440 × 900, 821 × 462 a 568 × 320 (při DPR 1, aby šla ověřit čitelnost na portálu). Vše s omezeným pohybem, tedy v konečném stavu animací.
   - `title.*.jpg`: úvod, platí beze změny.
 - [FEEL.md](FEEL.md): odezva, přechody, odměny, stavy a zvuky.
-- [assets/ASSETS.md](assets/ASSETS.md): obrázky (B žádné nové nepotřebuje).
-- Předloha vzhledu: klikací prototyp [variants/b/index.html](variants/b/index.html). Parametry `?screen=game|answer|result`, `&pick=a|b|c|d|none` (b je správně, none je timeout) a `&state=fifty|loading|error|pause|ad-error`. Do hry se nekopíruje, přebírá se jen vzhled.
+- [assets/ASSETS.md](assets/ASSETS.md): obrázky (B ani odměny žádné nové nepotřebují).
+- Předloha vzhledu: klikací prototyp [variants/b/index.html](variants/b/index.html). Parametry `?screen=game|answer|result|shop|daily`, `&pick=a|b|c|d|none` (b je správně, none je timeout), `&state=fifty|loading|error|pause|ad-error|help|help-poor|help-noads`, `&ads=0` (bez reklam) a `&doubled` (souhrn po zdvojení). Do hry se nekopíruje, přebírá se jen vzhled.
 
-Obrazovky, které bible zatím nepokrývá (úrovně, mapa, sbírka, denní výzva, nastavení a ostatní okna), zůstávají, jak jsou postavené. Dřívější směr „Denní přístav“ a jeho podklady (`style-variants/`, `mockup-mix/`, `prototype/`, `check-layout.mjs`) už nejsou předlohou. Jeho popis a snímky jsou v historii gitu.
+Obrazovky, které bible zatím nepokrývá (úrovně, mapa, sbírka, denní výzva, nastavení a ostatní okna; úvod jen dostane tlačítko „Obchod“), zůstávají, jak jsou postavené. Dřívější směr „Denní přístav“ a jeho podklady (`style-variants/`, `mockup-mix/`, `prototype/`, `check-layout.mjs`) už nejsou předlohou. Jeho popis a snímky jsou v historii gitu.

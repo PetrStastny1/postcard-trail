@@ -1,6 +1,6 @@
-# Pocit ze hry: herní obrazovka, výsledek a souhrn
+# Pocit ze hry: herní obrazovka, výsledek, souhrn a odměny
 
-Specifikace odezvy pro schválenou variantu B. Hodnoty a tokeny jsou v [STYLE.md](STYLE.md) (§ Pohyb, § Zvuk), vzhled stavů v prototypu [variants/b/index.html](variants/b/index.html) (`?state=…`) a ve snímcích [approved/](approved/). Zvuky jsou ty, které hra už má (`src/game/feedback/index.ts`): `choice`, `correct`, `wrong`, `postcard`. Žádný nový zvuk nevzniká.
+Specifikace odezvy pro schválenou variantu B. Hodnoty a tokeny jsou v [STYLE.md](STYLE.md) (§ Pohyb, § Zvuk), vzhled stavů v prototypu [variants/b/index.html](variants/b/index.html) (`?state=…`) a ve snímcích [approved/](approved/). Zvuky jsou ty, které hra už má (`src/game/feedback/index.ts`): `choice`, `correct`, `wrong`, `postcard`. Jediný nový zvuk je `coin` pro připsané a utracené mince (§ Odměny).
 
 Zkratky: `--ease` = `cubic-bezier(.2,.8,.2,1)`, `--spring` = `cubic-bezier(.34,1.56,.64,1)`. Vibrace jen když je zapnutá v nastavení a zařízení ji umí. Zvuk jen po prvním vstupu hráče a když není ztlumený hrou ani portálem.
 
@@ -12,7 +12,10 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 |---|---|---|---|---|---|
 | Dlaždice volby | `--tile`, okraj `--tile-rim` 2 px, hrana `--tile-ledge` 5 px, bílý text, bílé číslo s `--tile` | zvedne se o 2 px, hrana 7 px, 90 ms `--ease` | klesne o 5 px, hrana 0, 90 ms | bílý obrys 3 px + prstenec `--ink` 6 px | při načítání: `rgba(255,255,255,.55)`, text a číslo `--ink-soft`, bez kurzoru a bez posunu |
 | Hlavní tlačítko („Další“, „Další hra“, „Pokračovat“, „Zkusit znovu“) | `--accent`, okraj a hrana `--accent-ledge` | jako dlaždice | jako dlaždice | jako dlaždice | nevyskytuje se; hlavní akce je vždy povolená, jinak se nezobrazí |
-| Bílé tlačítko (žolíky 50:50, +10 s, „Úvod“) | bílá plocha, hrana `rgba(18,50,77,.45)` | jako dlaždice | jako dlaždice | jako dlaždice | při načítání jako dlaždice; použitý žolík: sklo, čárkovaný okraj `--ink-soft`, přeškrtnutý text `--ink-soft`, bez hrany |
+| Bílé tlačítko (žolíky 50:50, +10 s, „Úvod“) | bílá plocha, hrana `rgba(18,50,77,.45)`; placený žolík navíc čip ceny (mince a číslo na `--mist`) | jako dlaždice | jako dlaždice | jako dlaždice | při načítání jako dlaždice; žolík použitý na této otázce: sklo, čárkovaný okraj `--ink-soft`, přeškrtnutý text `--ink-soft`, bez hrany |
+| Tlačítko za mince v okně („Použít za 30“, „Koupit za 100“, „Vyzvednout 20“) | jako hlavní tlačítko | jako dlaždice | jako dlaždice | jako dlaždice | málo mincí nebo už používáš: `--mist`, čárkovaný okraj 2 px `--ink-soft`, text `--ink-soft` („Chybí 12 mincí“, „Používáš“), bez hrany a bez odezvy na stisk |
+| Tlačítko videa („50:50 za video“, „Zdvojit +26“, „40 mincí za video“) | `--mist`, hrana `rgba(18,50,77,.3)`, ikona `clapperboard`, nikdy zelené | jako dlaždice | jako dlaždice | jako dlaždice | nezešediví; bez reklam se nezobrazí |
+| Dlaždice obchodu | `--mist`, okraj 2 px průhledný | zvedne se o 2 px | zmenší se na 0,97, 90 ms | jako dlaždice | nevyskytuje se; i nedostupná se dá vybrat k náhledu |
 | Skleněné ikonové tlačítko (×, pauza, zvětšení) | sklo, ikona `--ink` | jako dlaždice | jako dlaždice | jako dlaždice | nevyskytuje se |
 | Tlačítko v okně (Nastavení, Úvod, Přeskočit za video) | `--mist`, hrana `rgba(18,50,77,.3)` | jako dlaždice | jako dlaždice | jako dlaždice | „Přeskočit za video“ se při nedostupném žolíku nezobrazí, nezešediví |
 | Místo po 50:50 | čárkovaný bílý obrys 2 px, bez plochy a textu | nic | nic | nedostává fokus | – |
@@ -36,7 +39,7 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | Žolík 50:50 | dvě volby se změní na prázdná čárkovaná místa, mřížka se nepřeskládá, jejich čísla nereagují; žolík je použitý | žádný | žádná | průhlednost 200 ms `--ease` |
 | Žolík +10 s | doutnák se doplní o 10 s, číslo v čipu přeskočí na nový čas a čip jednou poskočí; žolík je použitý | žádný | žádná | doutnák 300 ms `--ease`, čip 260 ms `--spring` |
 | Zvětšení scény | okno se scénou přes celou dostupnou plochu bez čipů, čas stojí, volby jsou zakryté; × a Escape vrací | žádný | žádná | 280 ms `--ease` (průhlednost a měřítko z 0,96), zavření 200 ms |
-| Pauza (tlačítko, Escape, P, mezerník, skrytí karty) | ztmavení `--scrim`, uprostřed okno „Pauza“ (448 px): pozice „Těžká hra · otázka 10 z 10“, „Pokračovat“, „Přeskočit za video“ (od 3. otázky, je-li žolík dostupný), „Nastavení“, „Úvod“; čas stojí, fokus na „Pokračovat“ | žádný, hudba hraje dál (při skrytí karty mlčí) | žádná | ztmavení 200 ms, okno 280 ms `--ease` (posun 16 px a průhlednost) |
+| Pauza (tlačítko, Escape, P, mezerník, skrytí karty) | ztmavení `--scrim`, uprostřed okno „Pauza“ (448 px): pozice „Těžká hra · otázka 10 z 10“, „Pokračovat“, „Přeskočit otázku“ (od 3. otázky, dokud ve hře nebyla přeskočená; otevře okno pomoci), „Nastavení“, „Úvod“; čas stojí, fokus na „Pokračovat“ | žádný, hudba hraje dál (při skrytí karty mlčí) | žádná | ztmavení 200 ms, okno 280 ms `--ease` (posun 16 px a průhlednost) |
 | Zavření okna (Pokračovat, ×, Escape) | okno zmizí, ztmavení odejde, fokus se vrátí na otevírací prvek, čas pokračuje | žádný | žádná | 200 ms `--ease` |
 
 ## Stavy
@@ -47,10 +50,10 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | Chyba načtení scény | jen lišta s trasou; ve čtverci scény bílá karta „Scénu 10. otázky se nepodařilo načíst.“, „Zkusit znovu“ (hlavní, ikona `rotate-ccw`) a „Úvod“. Karta otázky, volby a žolíky jsou skryté, ale drží místo. „Zkusit znovu“ vrací do načítání. Platí i bez připojení. | žádný | žádná | okamžitě |
 | Chyba načtení otázek | stejné uspořádání s větou „Otázky se nepodařilo načíst.“ | žádný | žádná | okamžitě |
 | Pauza | viz tabulka výše | – | – | – |
-| Přeskočit za video: potvrzení | okno „Přeskočit otázku?“ s větou „Přeskočíš tuto otázku a zachováš sérii. Správná odpověď se nepřičte.“ a dvěma stejně velkými žlutými tlačítky: „Zpět k odpovědi“ vlevo (nahoře na úzkém okně) a „Pustit video“ s ikonou `clapperboard`. Nikdy zelené. | žádný | žádná | okno 280 ms `--ease` |
+| Přeskočit otázku: okno | okno pomoci „Přeskočit otázku“ se zůstatkem a větou „Přeskočíš tuto otázku a zachováš sérii. Správná odpověď se nepřičte.“: hlavní „Přeskočit za (mince) 60“, pod ním „(video) Přeskočit za video“; × a Escape vrací do pauzy. Málo mincí a bez reklam jako u okna pomoci (§ Odměny). | žádný | žádná | okno 280 ms `--ease` |
 | Čekání na spot | okno se zavře, hra zůstane pod ztmavením, uprostřed skleněný čip s točícím se kroužkem a „Načítám video…“; vstup je zablokovaný až do výsledku SDK. Zvuk se ztlumí, až spot opravdu začne. | ztlumení při začátku spotu | žádná | kroužek 1 000 ms lineárně ve smyčce |
-| Spot doběhl | otázka se uzavře jako přeskočená: karta „Přeskočeno“ s ikonou `clapperboard` v kroužku `--ink-soft`, věta, zvýrazněná správná volba, série beze změny, kroužek trasy bílý s čárkovaným okrajem; „Další“ | zvuk se obnoví, bez podnětu | žádná | jako výsledek |
-| Reklama nedostupná (chyba, cooldown, adblock, nedokončený spot) | okno „Video není k dispozici“: „Video se teď nepodařilo pustit. Otázka i žolík ti zůstávají, čas stojí.“ a jediné tlačítko „Zpět k odpovědi“; × vrací do pauzy. Žádná odměna, žádná hláška o adblocku. | zvuk se obnoví | žádná | okno 280 ms `--ease` |
+| Spot doběhl (přeskočení) | otázka se uzavře jako přeskočená: karta „Přeskočeno“ s ikonou `clapperboard` v kroužku `--ink-soft`, věta, zvýrazněná správná volba, série beze změny, kroužek trasy bílý s čárkovaným okrajem; „Další“ | zvuk se obnoví, bez podnětu | žádná | jako výsledek |
+| Reklama nedostupná (chyba, cooldown, adblock, nedokončený spot) | okno „Video není k dispozici“: „Video se teď nepodařilo pustit. Nic ti neubylo, čas stojí.“ a jediné tlačítko „Zpět“, které vrací do okna, odkud video vzešlo (pomoc, přeskočení, souhrn, denní odměna); tam zůstává možnost za mince. Žádná odměna, žádná hláška o adblocku. | zvuk se obnoví | žádná | okno 280 ms `--ease` |
 | Hra pokračuje v jiné kartě | okno „Hra pozastavena“, věta „Hra pokračuje v jiné kartě.“ a „Úvod“ | žádný | žádná | okno 280 ms |
 | Uložená hra po obnovení stránky | obrazovka v uloženém stavu pod oknem pauzy, čas stojí | žádný | žádná | bez animace příchodu |
 | `prefers-reduced-motion` a „Bez animací“ | nic se nehýbe: stisk se projeví okamžitě (posun o hranu bez přechodu), karta, nálepka, kroužek trasy, hvězdy a okna jsou rovnou v konečném stavu do 100 ms, přelet se přeskočí, skeleton nemá lesk, točící se kroužek je nahrazen statickou ikonou `timer` a textem | zvuky beze změny | beze změny | do 100 ms |
@@ -67,6 +70,32 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | Denní výzva | stejné uspořádání: skóre z 5 bez hvězd, „Série dnů 4“ místo úrovně, 5 měst, hlavní „Hrát · úroveň“ a vedlejší jen „Sbírka“ | – | – | – |
 | Tap na akci | stavy tlačítek výše; „Další hra“ vede rovnou do přeletu první otázky | žádný | žádná | 90 ms, přechod 480 ms |
 
+## Odměny
+
+Čísla a místa jsou v [STYLE.md](STYLE.md) § Odměny. Odměněné video vždy: obyčejná možnost za mince na hlavním místě, video jako vedlejší tlačítko s konkrétní odměnou, jedna reklama na jednu odměnu, po videu žádná vložená reklama, bez reklam se tlačítko nezobrazí.
+
+| Spouštěč | Vizuální odezva | Zvuk | Vibrace | Délka a křivka |
+|---|---|---|---|---|
+| Tap na žolík zdarma | jako dosud (50:50, +10 s), žolík pak dostane čip ceny | žádný | žádná | jako dosud |
+| Tap na placený žolík | ztmavení a okno pomoci (snímek `help`); čas stojí, fokus na hlavní tlačítko | žádný | žádná | ztmavení 200 ms, okno 280 ms `--ease` |
+| „Použít za 30“ | zůstatek v hlavičce odpočítá 53 → 23, okno se zavře a pomoc se projeví jako u žolíku zdarma; žolík dostane stav „použitý“ do další otázky; čas pokračuje | `coin` | 15 ms | odpočet 400 ms `--ease`, zavření 200 ms po něm |
+| Málo mincí (snímek `help-poor`) | hlavní tlačítko je od otevření zakázané „Chybí 12 mincí“; tap nic nedělá (žádné třesení) | žádný | žádná | – |
+| „50:50 za video“ (stejně „+10 s za video“, „Přeskočit za video“) | okno se zavře, hra pod ztmavením se stavem „Načítám video…“; po dokončení se pomoc projeví stejně jako po platbě, zůstatek se nemění | ztlumení po dobu spotu, pak `coin` | 15 ms | jako „Čekání na spot“ v § Stavy |
+| Video přerušené, nedostupné, cooldown | okno „Video není k dispozici“ (§ Stavy), pak návrat do okna pomoci se stejnou nabídkou za mince | žádný | žádná | 280 ms |
+| Bez reklam (snímek `help-noads`, Basic Launch) | v okně jen hlavní tlačítko za mince; v souhrnu chybí „Zdvojit“, v denní odměně „za video“; nikde nezůstává prázdné místo | – | – | – |
+| Příchod souhrnu: karta mincí | po hvězdách naběhne „+71 mincí“ od 0 a „máš 94“, pruh do další odměny se doplní z předchozího zůstatku | žádný | žádná | čísla 600 ms `--ease` po posledním skoku hvězdy, pruh 600 ms `--ease` |
+| „Zdvojit +26“ | stav načítání videa; po dokončení číslo naběhne 71 → 97 a zůstatek 94 → 120, tlačítko se vymění za „✓ Zdvojeno“ (`--correct`, poskočí), pruh se doplní na 100 % a text se změní na „je na tebe, do obchodu“ | `coin` | 15 ms | čísla 600 ms `--ease`, poskočení 260 ms `--spring` |
+| Zdvojení po obnovení stránky | „✓ Zdvojeno“ bez animace, nabídka se neopakuje | – | – | – |
+| Tap na řádek do další odměny | přechod do obchodu s touto položkou vybranou v náhledu | žádný | žádná | přechod obrazovky 480 ms |
+| Obchod: tap na dlaždici | dlaždice dostane okraj `--accent`, náhled se hned změní (rám, značka nebo motiv), patička ukáže název a akci podle stavu | `choice` | žádná | náhled 200 ms prolnutím |
+| Obchod: „Koupit za 100“ | zůstatek v liště odpočítá 120 → 20, dlaždice poskočí a změní stav na „✓ Používáš“, předchozí vzhled oddílu na „Máš“, patička „Používáš“ (zakázané) | `coin` | 15 ms | odpočet 400 ms, poskočení 260 ms `--spring` |
+| Obchod: „Použít“ (vlastněný vzhled) | stav dlaždic se vymění, patička „Používáš“ | `choice` | žádná | 120 ms |
+| Obchod: nedostatek mincí | dlaždice ukazuje zámek a cenu, patička zakázané „Chybí 80 mincí“; náhled funguje | žádný | žádná | – |
+| Denní odměna: příchod | při prvním zobrazení úvodu v novém dni (od 2. dne hraní) ztmavení a okno; dnešní den má žlutý okraj | žádný | žádná | 280 ms `--ease` |
+| „Vyzvednout 20“ (nebo ×, Escape) | dnešní den dostane ✓ (poskočí), zůstatek naběhne 120 → 140, okno se po 600 ms samo zavře na úvod; tlačítko „Obchod“ na úvodu ukáže nový zůstatek | `coin` | 15 ms | ✓ 260 ms `--spring`, čísla 600 ms, zavření 200 ms |
+| „40 mincí za video“ | načítání videa; po dokončení jako „Vyzvednout“, jen +40; po přerušení návrat do okna se stejnou nabídkou | ztlumení, pak `coin` | 15 ms | jako výše |
+| `prefers-reduced-motion` a „Bez animací“ | čísla mincí a pruh jsou rovnou v konečném stavu, okna bez posunu | beze změny | beze změny | do 100 ms |
+
 ## Zvuky
 
 | Podnět | Kdy | Syntéza (beze změny) | Viditelný ekvivalent |
@@ -75,5 +104,6 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | `correct` | správná odpověď | sinus C5 90 ms, pak G5 140 ms, zisk 0,3 | zelená volba, ✓ na kartě a trase |
 | `wrong` | chybná odpověď, timeout | trojúhelník 196 Hz, 220 ms, zisk 0,3 | červená volba nebo „Čas vypršel“, ✗ na trase |
 | `postcard` | nový kus sbírky | akord C5-E5-G5, 500 ms, 3 × 0,18 | nálepka na scéně |
+| `coin` (nový) | mince připsané nebo utracené činem hráče: platba za pomoc, pomoc po videu, zdvojení, denní odměna, nákup | trojúhelník E6 50 ms, pak A6 90 ms, zisk 0,2 | odpočet nebo náběh zůstatku |
 
-Hlasitost 60 %, hudba 25 %. Přechody, okna, hvězdy, trasa a čas jsou bez zvuku. Reklama ztlumí zvuk i hudbu po dobu spotu.
+Hlasitost 60 %, hudba 25 %. Přechody, okna, hvězdy, trasa, čas a náběh mincí na konci hry jsou bez zvuku. Reklama ztlumí zvuk i hudbu po dobu spotu.
