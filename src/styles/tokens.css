@@ -511,8 +511,10 @@
     --col-gap: 32px;
     --panel-min: 480px;
     --panel-max: 736px;
-    --tile-row: clamp(72px, calc((100dvh - 476px) / 4), 120px);
     --tile-row-min: 72px;
+    --tile-row-max: 120px;
+    --tile-room: 476px; /* the height of a computer frame kept for everything but the four tiles */
+    --tile-row: clamp(var(--tile-row-min), calc((100dvh - var(--tile-room)) / 4), var(--tile-row-max));
     --tile-padding: 10px 24px 10px 14px;
     --key-gap: 16px;
     --card-pad: 20px 28px 24px;

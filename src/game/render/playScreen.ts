@@ -241,7 +241,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
   new ResizeObserver(() => {
     fitChoices()
-    if (lastView && root.dataset.state !== 'result') measureAnswerRoom(lastView)
+    if (lastView && root.dataset.state !== 'result') measureCardRoom(lastView)
     if (lastView) drawStake(lastView)
   }).observe(root)
   markMoreContent(main)
@@ -339,16 +339,23 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   }
 
   /**
-   * The height the result will take in the card, measured before the answer with the longest verdict and a streak, and
-   * kept by the question card on a phone so the scene does not move when the card turns. The probe is gone before the
-   * frame is painted, so the sentence is never on screen before the answer.
+   * The height the card needs for both its sides: the question, and the result measured before the answer with the
+   * longest verdict and a streak. A phone keeps this card height through the turn, so the scene does not move, and a
+   * computer gives it to the card before the tiles. The probe is gone before the frame is painted, so the sentence is
+   * never on screen before the answer.
    */
-  function measureAnswerRoom(view: PlayView): void {
+  function measureCardRoom(view: PlayView): void {
+    const padding = (node: HTMLElement) => {
+      const style = getComputedStyle(node)
+      return parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+    }
     const probeResult = element('div', { class: 'result', style: 'display: block' }, ...resultLines('timeout', view.game.streak + 1, view.stop.feedback[view.locale]))
     const probe = element('section', { class: 'card', 'aria-hidden': 'true', style: `position: absolute; visibility: hidden; width: ${card.offsetWidth}px` }, probeResult)
     main.append(probe)
-    card.style.setProperty('--answer-room', `${probe.getBoundingClientRect().height}px`)
+    const answer = probe.getBoundingClientRect().height
     probe.remove()
+    const asked = ask.getBoundingClientRect().height + padding(card)
+    root.style.setProperty('--card-room', `${Math.max(asked, answer)}px`)
   }
 
   /** The new piece is slapped onto the scene as a sticker, in the place of the stake chip. */
@@ -440,9 +447,6 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const state: PlayState =
       sceneState.status !== 'ready' ? sceneState.status : run.phase === 'feedback' ? 'result' : run.phase === 'question' ? 'question' : 'loading'
     const enteringResult = state === 'result' && (root.dataset.state !== 'result' || rebuilt)
-    // The result card keeps at least the question card's height, so on a phone the scene stays where it was.
-    if (enteringResult) card.style.setProperty('--asked-height', `${card.getBoundingClientRect().height}px`)
-    else if (state !== 'result') card.style.removeProperty('--asked-height')
     root.dataset.state = state
     root.dataset.untimed = String(run.untimed)
     root.dataset.frame = view.appearance.frame
@@ -491,7 +495,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     if (enteringResult) showResult(view)
     // Before the scroll: measuring unstacks the choices for a moment, and the shorter content would clamp it.
     fitChoices()
-    if (state !== 'result') measureAnswerRoom(view)
+    if (state !== 'result') measureCardRoom(view)
     if (enteringResult) {
       main.scrollTo(0, main.scrollHeight)
       next.focus({ preventScroll: true })
