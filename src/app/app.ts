@@ -5,7 +5,7 @@ import { dailyChallenge, startDailyGame, type DailyChallenge, type DailyScore } 
 import { levelTimeLimitMs, startLevelGame, type GameState } from '../game/logic/game.ts'
 import { dealLevelGame, levelRoundProgress, levels } from '../game/logic/levelRounds.ts'
 import { isLevelUnlocked, levelStats, starsFor } from '../game/logic/playerProgress.ts'
-import type { DailyRewardOffer } from '../game/logic/rewards.ts'
+import { dailyRewardSeries, type DailyRewardOffer } from '../game/logic/rewards.ts'
 import { routeErrorScreen } from '../game/render/playScreen.ts'
 import { plural, setLocale, t, type MessageKey } from '../i18n/index.ts'
 import type { GameMode } from '../platform/types.ts'
@@ -45,6 +45,9 @@ const dayMs = 86_400_000
 /** How long the daily reward says an amount other than the one on its button, before the window closes by itself. */
 const unexpectedClaimMs = 3_000
 
+/** How long a line for a screen reader stays on the page. */
+const announcementMs = 5_000
+
 /** What a game start shows once its routes have loaded: the game to play, or another screen when it cannot begin. */
 type GameStart = GameState | (() => void)
 
@@ -60,8 +63,6 @@ function gameName(mode: GameMode): string {
 export function mountApp(root: HTMLElement, session: GameSession, catalog: Catalog): void {
   const screenSlot = element('div', { class: 'screen' })
   const noticeSlot = element('div', { class: 'notice-slot' })
-  // Says what a window that closes by itself said, since its own line leaves the page with it.
-  const announcer = element('p', { class: 'visually-hidden', role: 'status' })
   const renderTitle = () => {
     titlePlayText = playText()
     titleCoins = session.storage.loadRewards().balance
@@ -96,6 +97,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   let shop: Shop | null = null
   let shopSelected = ''
   let dailyRewardOpen = false
+  let announcer: HTMLElement | null = null
   // Counts the screens shown, so routes that finish loading after the player has left do not start their game.
   let shownScreens = 0
   // Game starts still loading their routes, cancelled ones included; the app is busy until each has been handled.
@@ -152,6 +154,19 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     if (completed || titleChanged) redraw()
   })
 
+  /**
+   * Says to a screen reader what a window that went too fast said, since its own line left the page with it. The line
+   * comes in empty and is filled in the next frame, so the reader hears it as a change, and leaves after a while.
+   */
+  function announce(message: string): void {
+    announcer?.remove()
+    const line = element('p', { class: 'visually-hidden', role: 'status' })
+    announcer = line
+    root.append(line)
+    requestAnimationFrame(() => (line.textContent = message))
+    setTimeout(() => line.remove(), announcementMs)
+  }
+
   /** The balance on the title's Shop button, drawn only when it changed. */
   function showTitleCoins(): void {
     const coins = session.storage.loadRewards().balance
@@ -172,7 +187,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     summaryCard = null
     shop?.stopNumbers()
     shop = null
-    announcer.textContent = ''
+    announcer?.remove()
     renderScreen = render
     shownScreens++
     // A route still loading for the screen the player has left is no longer awaited.
@@ -616,6 +631,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     let claimed = false
     let view: DailyRewardWindow | null = null
     let dialog: OpenDialog | null = null
+    let closing: ReturnType<typeof setTimeout> | undefined
     const keys = new AbortController()
 
     const today = (): string => utcDateOf(Date.now())
@@ -629,22 +645,38 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       }
       return current
     }
+    /** The day of the series claimed today, which the offer of tomorrow follows; a reward claimed in another tab has no other trace here. */
+    const claimedDay = (): number => {
+      const tomorrow = session.storage.dailyRewardOffer(utcDateOf(Date.now() + dayMs))
+      return tomorrow === null ? shownOffer.day : tomorrow.day === 1 ? dailyRewardSeries.length : tomorrow.day - 1
+    }
     let message = ''
+    let messageRead = false
     /** `promised` is the amount on the button; a claim that paid another one stays on screen long enough to be read. */
     const finish = (result: DailyResult, promised: number): void => {
       claimed = true
       const { balance } = session.storage.loadRewards()
       message = `${result.status === 'claimed' ? t('dailyReward.claimed', { coins: result.coins }) : t('dailyReward.claimedElsewhere')} ${plural('summary.balanceSpoken', balance)}`
-      view?.showClaimed({ day: result.status === 'claimed' ? result.day : shownOffer.day, balance, message }, !reducedMotion(session))
+      view?.showClaimed({ day: result.status === 'claimed' ? result.day : claimedDay(), balance, message }, !reducedMotion(session))
       showStorageNoticeOnce()
       const asPromised = result.status === 'claimed' && result.coins === promised
-      setTimeout(() => dialog?.close(), !asPromised ? unexpectedClaimMs : reducedMotion(session) ? 100 : 800)
+      closing = setTimeout(
+        () => {
+          messageRead = !asPromised
+          dialog?.close()
+        },
+        !asPromised ? unexpectedClaimMs : reducedMotion(session) ? 100 : 800,
+      )
     }
     const claimBase = (): void => {
       if (claimed || videoWait.active) return
       const promised = shownOffer.coins
       showTodaysOffer()
       finish(claimDaily(rewardServices, today(), 'coins'), promised)
+    }
+    const closeOrClaim = (): void => {
+      if (claimed) dialog?.close()
+      else claimBase()
     }
     const claimWithVideo = (): void => {
       if (claimed) return
@@ -660,7 +692,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       })
     }
 
-    view = dailyRewardWindow({ offer, balance: session.storage.loadRewards().balance, videoOffered, onClaim: claimBase, onVideo: claimWithVideo })
+    view = dailyRewardWindow({ offer, balance: session.storage.loadRewards().balance, videoOffered, onClaim: claimBase, onClose: closeOrClaim, onVideo: claimWithVideo })
     const midnight = setTimeout(() => {
       if (!claimed) showTodaysOffer()
     }, dayMs - (Date.now() % dayMs))
@@ -671,7 +703,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
         if (event.key !== 'Escape' || topDialog()?.getAttribute('aria-labelledby') !== dailyRewardTitleId) return
         event.preventDefault()
         event.stopImmediatePropagation()
-        claimBase()
+        if (!event.repeat) closeOrClaim()
       },
       { capture: true, signal: keys.signal },
     )
@@ -688,7 +720,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
         // The browser closed the window itself (the Back gesture of a phone): the base is claimed, nothing is lost.
         if (!claimed) finish(claimDaily(rewardServices, today(), 'coins'), shownOffer.coins)
         view?.stopNumbers()
-        announcer.textContent = message
+        clearTimeout(closing)
+        if (!messageRead) announce(message)
         showStorageNoticeOnce()
         showTitleCoins()
       },
@@ -949,7 +982,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
 
   completeGameFinishedElsewhere()
   applySettings()
-  root.replaceChildren(noticeSlot, screenSlot, announcer)
+  root.replaceChildren(noticeSlot, screenSlot)
   showTitle()
   showFormatNotice()
   showStorageNoticeOnce()

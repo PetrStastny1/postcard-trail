@@ -483,7 +483,8 @@ button.reward-row {
 }
 
 .reward-thumb[data-item='meridians'] {
-  background-image: repeating-linear-gradient(90deg, transparent 0 var(--space-2), var(--separator) var(--space-2) calc(var(--space-2) + var(--hairline)));
+  background-image: var(--meridians);
+  background-size: 100% 100%;
 }
 
 .reward-text {

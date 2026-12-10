@@ -237,15 +237,11 @@
 .shop-tile .reward-thumb[data-slot='cardTheme']::after {
   content: '';
   position: absolute;
-  inset: auto 18% 22%;
-  height: var(--space-0-5);
+  inset: auto 25% 26% 16%;
+  height: var(--space-1);
   border-radius: var(--radius-label);
-  background: var(--ink-soft);
+  background: var(--ink);
   opacity: 0.55;
-}
-
-.shop-tile .reward-thumb[data-item='meridians'] {
-  background-image: radial-gradient(circle at 50% 50%, transparent 0 34%, var(--separator) 34% calc(34% + var(--hairline)), transparent calc(34% + var(--hairline)) 62%, var(--separator) 62% calc(62% + var(--hairline)), transparent calc(62% + var(--hairline)));
 }
 
 .shop-tile .reward-thumb[data-item='white-border'] img {
@@ -281,7 +277,14 @@
 }
 
 .shop-tile[data-state='using'] .shop-status {
+  gap: var(--space-0-5);
   color: var(--correct);
+  font-size: var(--shop-using);
+}
+
+.shop-tile[data-state='using'] .shop-status svg {
+  width: var(--shop-check);
+  height: var(--shop-check);
 }
 
 .shop-tile[data-state='locked'] .shop-status {
@@ -326,6 +329,10 @@
 .shop-action .coin {
   width: var(--glyph);
   height: var(--glyph);
+}
+
+.shop-footer > .shop-action {
+  padding-inline: var(--space-4);
 }
 
 .shop-action[data-disabled] {
@@ -425,7 +432,7 @@ dialog.window.daily-reward-window {
 .daily-days {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--daily-gap);
+  gap: var(--daily-reward-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -514,7 +521,7 @@ dialog.window.daily-reward-window {
   animation: shop-bought var(--duration-pop) var(--spring);
 }
 
-.daily-actions {
+.daily-reward-actions {
   display: flex;
   flex-direction: column;
   gap: var(--space-2-5);
@@ -556,11 +563,11 @@ dialog.window.daily-reward-window {
     display: none;
   }
 
-  .daily-actions {
+  .daily-reward-actions {
     flex-direction: row;
   }
 
-  .daily-actions > * {
+  .daily-reward-actions > * {
     flex: 1;
     min-width: 0;
   }

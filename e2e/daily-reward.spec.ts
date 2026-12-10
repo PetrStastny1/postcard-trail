@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { Wallet } from '../src/game/logic/rewards.ts'
-import { recordedEvents, savedSection, seedRewards, seedStorage, storedBalance, type RewardsSeed } from './game.ts'
+import { recordedEvents, savedSection, seedRewards, seedStorage, storageKey, storedBalance, type RewardsSeed } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
 
 const today = '2026-12-10'
@@ -99,6 +99,8 @@ test.describe('claiming', () => {
     await expect(reward(page).locator('.daily-day[data-day="1"]')).toHaveAttribute('data-state', 'claimed')
     await expect(reward(page).locator('[role="status"]')).toHaveText('Claimed 10 coins. You have 130 coins')
     await expect(reward(page)).toHaveCount(0)
+    // The window went too fast for a reader, so the page says it again for a while.
+    await expect(page.getByRole('status')).toHaveText('Claimed 10 coins. You have 130 coins')
     await expect(page.locator('.title-shop')).toContainText('130')
     await expect(page.locator('.title-shop')).toHaveAccessibleName('Shop. You have 130 coins')
     expect(await storedBalance(page)).toBe(130)
@@ -217,7 +219,7 @@ test.describe('a day that turns under the open window', () => {
     expect(await storedBalance(page)).toBe(60)
   })
 
-  test('the base claimed for the old offer says what was really paid, long enough to read, and a reader hears it after the window too', async ({ page }) => {
+  test('the base claimed for the old offer says what was really paid, long enough to read, and a reader is not told again after it', async ({ page }) => {
     await seedStorage(page, { settings: settings(true) })
     await openTitle(page, seventh)
     await expect(claim(page)).toHaveAccessibleName('Claim 100 coins')
@@ -229,9 +231,38 @@ test.describe('a day that turns under the open window', () => {
     await expect(line(page)).toBeInViewport()
     await expect(reward(page)).toHaveCount(0)
     expect(await storedBalance(page)).toBe(50)
-    await expect(page.getByRole('status').filter({ hasText: 'Claimed 10 coins. You have 50 coins' })).toHaveCount(1)
-    await page.locator('[data-focus-id="title-levels"]').click()
-    await expect(page.getByRole('status').filter({ hasText: 'Claimed' })).toHaveCount(0)
+    await page.waitForTimeout(200)
+    await expect(page.getByRole('status')).toHaveCount(0)
+  })
+
+  for (const way of ['×', 'Escape'])
+    test(`${way} closes the window that says what was really paid at once`, async ({ page }) => {
+      await openTitle(page, seventh)
+      await page.clock.pauseAt(new Date('2026-12-10T09:00:00Z'))
+      await page.clock.setSystemTime(new Date('2026-12-11T00:00:05Z'))
+      await claim(page).click()
+      await expect(line(page)).toHaveText('Claimed 10 coins. You have 50 coins')
+      // The clock stands, so only the player closes it.
+      if (way === '×') await reward(page).locator('[data-focus-id="window-close"]').click()
+      else await page.keyboard.press('Escape')
+      await expect(reward(page)).toHaveCount(0)
+      expect(await storedBalance(page)).toBe(50)
+      expect(await events(page, 'coins_earned')).toHaveLength(1)
+    })
+
+  test('a new day another tab claimed first shows the ticks of that day, not of the old one', async ({ page }) => {
+    await openTitle(page, seventh)
+    await expect(reward(page).locator('.daily-day[data-state="claimed"]')).toHaveCount(6)
+    await page.clock.setSystemTime(new Date('2026-12-11T00:00:05Z'))
+    await page.evaluate((key) => {
+      const stored = JSON.parse(localStorage.getItem(key) as string) as { data: { dailyClaims: Record<string, unknown> } }
+      stored.data.dailyClaims['2026-12-11'] = { day: 1, coins: 10, video: false }
+      localStorage.setItem(key, JSON.stringify(stored))
+    }, storageKey('wallet'))
+    await claim(page).click()
+    await expect(line(page)).toHaveText('Claimed already in another tab. You have 50 coins')
+    await expect(reward(page).locator('.daily-day[data-state="claimed"]')).toHaveCount(1)
+    await expect(reward(page).locator('.daily-day[data-day="1"]')).toHaveAttribute('data-state', 'claimed')
   })
 
   test('a video that midnight passes pays the new day, and the window says so', async ({ page }) => {
@@ -315,7 +346,7 @@ test.describe('the video', () => {
     await openTitle(page, { firstPlayed: '2026-12-09' }, { search: '?ads=none' })
     await expect(claim(page)).toBeVisible()
     await expect(video(page)).toHaveCount(0)
-    await expect(reward(page).locator('.daily-actions > *')).toHaveCount(1)
+    await expect(reward(page).locator('.daily-reward-actions > *')).toHaveCount(1)
     expect(await events(page, 'rewarded_ad_offered')).toEqual([])
   })
 

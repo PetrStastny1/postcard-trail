@@ -332,6 +332,24 @@ test.describe('motion, sound and languages', () => {
 })
 
 test.describe('the layout', () => {
+  for (const locale of ['en', 'cs'])
+    test(`390 × 844 in ${locale}: "Using" keeps 4 px from the edge of its tile and the chosen name is one line`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await seedStorage(page, { settings: settings(locale, true) })
+      await openShop(page)
+      await tile(page, 'brass-rail').click()
+      const rooms = await page.locator('.shop-tile[data-state="using"]').evaluateAll((tiles) =>
+        tiles.map((node) => {
+          const box = node.getBoundingClientRect()
+          const status = (node.querySelector('.shop-status') as HTMLElement).getBoundingClientRect()
+          return Math.min(status.left - box.left, box.right - status.right)
+        }),
+      )
+      expect(rooms).toHaveLength(3)
+      for (const room of rooms) expect(room).toBeGreaterThanOrEqual(4)
+      expect((await page.locator('.shop-selected b').boundingBox())?.height).toBeLessThan(24)
+    })
+
   for (const [width, height, fits] of [
     [390, 844, true],
     [1077, 606, true],

@@ -11,8 +11,10 @@ export interface DailyRewardOptions {
   balance: number
   /** The portal shows rewarded videos; without them the window offers only the base. */
   videoOffered: boolean
-  /** "Claim" and × (Escape is the app's): the base of the day. */
+  /** "Claim": the base of the day. */
   onClaim(): void
+  /** × (Escape is the app's): claims like the button, and leaves a window whose day is claimed. */
+  onClose(): void
   onVideo(): void
 }
 
@@ -27,7 +29,7 @@ export interface DailyRewardWindow {
   content: HTMLElement[]
   /** The day turned under the open window: the offer of the new one takes the place of the old. */
   showOffer(offer: DailyRewardOffer, balance: number): void
-  /** The day is claimed: its cell gets the tick, the line says what was paid, the balance runs up and the buttons stop. */
+  /** The day is claimed: its cell gets the tick, the line says what was paid, the balance runs up and its two buttons stop. */
   showClaimed(claim: DailyClaimShown, animate: boolean): void
   stopNumbers(): void
 }
@@ -47,12 +49,12 @@ type DayState = 'claimed' | 'today' | 'future'
  * pays double instead of the base. The window is built from the parts of the help window (sheet head, wallet, the
  * coin button), so the two read alike.
  */
-export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onVideo }: DailyRewardOptions): DailyRewardWindow {
+export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onClose, onVideo }: DailyRewardOptions): DailyRewardWindow {
   let stopCount = (): void => undefined
   const balanceAmount = element('span', { class: 'wallet-amount', 'aria-hidden': 'true' }, String(balance))
   const wallet = element('span', { class: 'wallet', role: 'img', 'aria-label': t('help.balance', { coins: balance }) }, playIcon('coin'), balanceAmount)
   const close = playIconButton('close', t('window.close'), { class: 'play-icon-button sheet-close', 'data-focus-id': 'window-close' })
-  close.addEventListener('click', onClaim)
+  close.addEventListener('click', onClose)
 
   const days = dailyRewardSeries.map((_coins, index) => element('li', { class: 'daily-day', 'data-day': String(index + 1) }))
   const dayContent = (cell: HTMLElement, state: DayState): void => {
@@ -107,7 +109,7 @@ export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onVid
       { class: 'sheet-body daily-body' },
       line,
       element('ol', { class: 'daily-days' }, ...days),
-      element('div', { class: 'daily-actions' }, claim, ...(video ? [video] : [])),
+      element('div', { class: 'daily-reward-actions' }, claim, ...(video ? [video] : [])),
     ),
   ]
 
@@ -124,7 +126,7 @@ export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onVid
         else dayContent(cell, 'future')
         cell.classList.toggle('is-claiming', animate && cellDay === day)
       }
-      for (const button of [claim, video, close]) {
+      for (const button of [claim, video]) {
         button?.setAttribute('aria-disabled', 'true')
         button?.setAttribute('data-disabled', '')
       }
