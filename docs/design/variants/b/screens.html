@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Varianta B · Ostatní obrazovky · Postcard Trail</title>
+<style>
+/* Design prototype only: developers copy the look, never this code. Same tokens and parts as index.html. */
+@font-face {
+  font-family: "Postcard Serif";
+  src: url("../../../../public/fonts/postcard-serif.woff2") format("woff2");
+  font-weight: 600 700;
+  ascent-override: 93%;
+  descent-override: 27%;
+}
+:root {
+  --ink: #12324D;
+  --ink-soft: #445A6E;
+  --white: #FFFFFF;
+  --sheet: #FFFFFF;
+  --mist: #EEF4F9;
+  --tile: #1F5F8A;
+  --tile-ledge: #123F5E;
+  --tile-rim: rgba(255, 255, 255, .9);
+  --accent: #FFC83D;
+  --accent-ledge: #B9830C;
+  --correct: #1D6B45;
+  --correct-ledge: #124A2F;
+  --wrong: #A83A32;
+  --wrong-ledge: #7A2822;
+  --muted-rim: #8B9BAA;
+  --silver: #6B7788;
+  --postcard: #9A5A2C;
+  --gold-deep: #B07A1C;
+  --flame: #D9480F;
+  --glass: rgba(255, 255, 255, .8);
+  --route-line: rgba(18, 50, 77, .35);
+  --separator: rgba(18, 50, 77, .12);
+  --sea: #CFE2F0;
+  --scrim: rgba(18, 50, 77, .55);
+  --sheet-ledge: 0 6px 0 rgba(18, 50, 77, .35);
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  --font-display: "Postcard Serif", Georgia, serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --side: 16px;
+  --gap: 12px;
+  --hud: 64px;
+  --bottom: max(12px, env(safe-area-inset-bottom));
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font-text); color: var(--ink); background: #2C4A63; -webkit-font-smoothing: antialiased; user-select: none; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
+ol, ul { list-style: none; padding: 0; }
+svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Backdrop of every menu screen: the first title illustration, blurred and washed, like the shop. */
+.backdrop { position: fixed; inset: 0; overflow: hidden; z-index: -1; }
+.backdrop img { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(34px) saturate(1.35); }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,50,77,.18), rgba(18,50,77,.5)); }
+
+.screen { display: none; height: 100dvh; overflow: clip; flex-direction: column; padding: 0 var(--side) var(--bottom); gap: var(--gap); }
+
+/* ---------- Buttons: solid faces with a ledge (index.html) ---------- */
+.btn {
+  --face: var(--white); --rim: var(--white); --ledge: rgba(18,50,77,.45);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 18px; border-radius: 999px;
+  background: var(--face); border: 2px solid var(--rim); box-shadow: 0 5px 0 var(--ledge);
+  font-weight: 750; font-size: 16px; line-height: 1.15; white-space: nowrap;
+  transition: transform 90ms var(--ease), box-shadow 90ms var(--ease);
+}
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ledge); } }
+.btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ledge); }
+.btn.primary { --face: var(--accent); --rim: var(--accent-ledge); --ledge: var(--accent-ledge); color: var(--ink); font-size: 19px; min-height: 58px; font-weight: 800; }
+.btn.soft { --face: var(--mist); --rim: var(--mist); --ledge: rgba(18,50,77,.3); }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border: 1px solid rgba(255,255,255,.7); }
+.btn.glass { --face: var(--glass); --rim: rgba(255,255,255,.7); }
+.icon-btn { width: 48px; min-width: 48px; padding: 0; }
+.coin { width: 1.15em; height: 1.15em; flex: none; }
+
+/* ---------- Bar of every window screen: × · pill with the name · Home ---------- */
+.hud { display: flex; align-items: center; gap: 10px; height: var(--hud); flex: none; }
+.hud .title { flex: 1; display: flex; align-items: center; gap: 12px; height: 48px; border-radius: 24px; padding: 0 18px; min-width: 0; }
+.hud .name { font-weight: 800; font-size: 17px; white-space: nowrap; }
+.hud .pos { margin-left: auto; color: var(--ink-soft); font-weight: 700; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hud .home { padding: 0 16px; }
+
+/* Shared parts on the backdrop: white sheets with a ledge, section labels, stamps, stars. */
+.sheet { background: var(--sheet); border-radius: 24px; box-shadow: var(--sheet-ledge); }
+.label { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.stamp {
+  --size: 28px; --face: #DCE6EE; width: var(--size); height: calc(var(--size) * 1.18); padding: 3px; flex: none; background: var(--face); display: grid; place-items: center; color: var(--ink-soft);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
+          mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
+}
+.stamp svg.i { width: 62%; height: 62%; }
+.stamp.on { color: #fff; }
+.stamp.on.postcard { --face: var(--postcard); }
+.stamp.on.silver { --face: var(--silver); }
+.stamp.on.gold { --face: var(--gold-deep); }
+.stamps { display: inline-flex; gap: 4px; }
+.stars-row { display: inline-flex; gap: 1px; vertical-align: middle; }
+.stars-row svg { width: 20px; height: 20px; stroke: var(--accent-ledge); stroke-width: 1.5; stroke-linejoin: round; }
+.stars-row .on { fill: var(--accent); }
+.stars-row .off { fill: var(--mist); stroke: var(--muted-rim); }
+
+/* Scroller of a window body: a fade and a glass chevron say "more below" (has-more). */
+.scroll-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.scroll { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--gap); padding: 0 2px 10px; margin: 0 -2px; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+.scroll.has-more { -webkit-mask: linear-gradient(#000 calc(100% - 56px), transparent); mask: linear-gradient(#000 calc(100% - 56px), transparent); }
+.more-cue { display: none; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 50%; place-items: center; pointer-events: none; }
+.more-cue svg.i { width: 20px; height: 20px; }
+.scroll.has-more + .more-cue { display: grid; }
+
+/* ---------- Windows over a screen: one sheet like the pause ---------- */
+.dialog { position: fixed; inset: 0; display: none; place-items: center; padding: 12px; background: var(--scrim); z-index: 5; }
+.dialog.is-open { display: grid; }
+.dialog.stacked { background: rgba(18,50,77,.3); z-index: 6; }
+.win { width: min(100%, 448px); max-height: calc(100dvh - 24px); border-radius: 28px; background: var(--sheet); box-shadow: 0 6px 0 rgba(18,50,77,.35), 0 24px 48px -16px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; animation: rise 280ms var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.win > header { display: flex; align-items: center; gap: 10px; padding: 16px 16px 4px 20px; flex: none; }
+.win h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1.1; flex: 1; min-width: 0; }
+.win .btn { --face: var(--mist); --rim: var(--mist); --ledge: rgba(18,50,77,.3); }
+.win .btn.primary { --face: var(--accent); --rim: var(--accent-ledge); --ledge: var(--accent-ledge); }
+.win header .btn { min-height: 44px; }
+.win header .icon-btn { width: 44px; min-width: 44px; }
+.win-body { overflow: auto; padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
+.win p { font-size: 16px; line-height: 1.4; }
+.win .sub { color: var(--ink-soft); font-weight: 700; font-size: 14px; }
+.win-actions { display: grid; gap: 12px; }
+.win.wide { width: min(100%, 560px); }
+.win.full { width: 100%; }
+
+/* ---------- Title: the illustrations across the screen, the controls on one glass panel ---------- */
+.title-scr { position: relative; padding: 0; }
+.shots { position: absolute; inset: 0; overflow: hidden; margin: 0; }
+.shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: shot 24s linear infinite; }
+.shots img:nth-child(1) { animation-delay: 0s; } .shots img:nth-child(2) { animation-delay: 6s; } .shots img:nth-child(3) { animation-delay: 12s; } .shots img:nth-child(4) { animation-delay: 18s; }
+@keyframes shot { 0% { opacity: 0; transform: scale(1.06); } 5% { opacity: 1; } 25% { opacity: 1; } 30% { opacity: 0; transform: scale(1); } 100% { opacity: 0; } }
+.panel { position: absolute; left: 12px; right: 12px; bottom: var(--bottom); display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 16px; border-radius: 28px; }
+.logo { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding-left: .1em; }
+.logo span { display: block; }
+.logo-route { display: flex; align-items: center; gap: 8px; width: 132px; margin: 2px auto 2px; color: var(--ink); }
+.logo-route::before, .logo-route::after { content: ""; flex: 1; border-top: 2px dashed var(--route-line); }
+.logo-route svg.i { width: 18px; height: 18px; }
+.panel .primary { width: 100%; }
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+.menu .btn { width: 100%; min-width: 0; padding: 0 12px; }
+.menu .btn .coin { width: 20px; height: 20px; }
+.menu .shop-btn b { font-weight: 850; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 4px; }
+.progress { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 2px 4px 0; font-size: 15px; font-weight: 700; }
+.progress li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.progress svg.i { width: 18px; height: 18px; }
+.progress .star { fill: var(--accent); stroke: var(--accent-ledge); stroke-width: 1.5; }
+.progress .flame { color: var(--flame); }
+/* Storage notice: a sheet in the page flow above the screen, so it pushes the controls down. */
+.notice { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; margin: max(8px, env(safe-area-inset-top)) 12px 0; padding: 8px 8px 8px 14px; border-radius: 20px; background: var(--sheet); box-shadow: var(--sheet-ledge); }
+.notice > svg.i { color: var(--ink); }
+.notice p { flex: 1; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.notice .btn { width: 44px; min-width: 44px; min-height: 44px; }
+.title-scr.has-notice { display: flex; flex-direction: column; }
+
+/* ---------- Levels ---------- */
+.intro { padding: 12px 16px; border-radius: 20px; font-size: 15px; line-height: 1.4; font-weight: 600; }
+.levels { display: flex; flex-direction: column; gap: 14px; }
+.level { position: relative; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px 14px; padding: 14px; }
+.lv-pic { position: relative; width: 88px; height: 88px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 10px 18px -10px rgba(0,0,0,.5); }
+.lv-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lv-text { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; }
+.level h3 { font-family: var(--font-display); font-size: 26px; font-weight: 700; line-height: 1.05; display: flex; align-items: center; gap: 8px; }
+.lv-facts { font-size: 14px; font-weight: 700; color: var(--ink-soft); line-height: 1.3; }
+.lv-best { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
+.lv-best.none { color: var(--ink-soft); font-weight: 700; }
+.level > .btn { grid-column: 1 / -1; }
+.level > .btn:not(.primary) { --face: var(--mist); --rim: var(--mist); --ledge: rgba(18,50,77,.3); }
+.level.locked { background: var(--mist); box-shadow: 0 6px 0 rgba(18,50,77,.2); }
+.level.locked .lv-pic img { filter: grayscale(.85) brightness(1.05); opacity: .75; }
+.lock-chip { position: absolute; inset: 0; display: grid; place-items: center; }
+.lock-chip span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); border: 1px solid rgba(255,255,255,.7); }
+.lock-chip svg.i { width: 22px; height: 22px; }
+.lv-cond { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 16px; border: 2px dashed var(--muted-rim); font-size: 15px; font-weight: 750; line-height: 1.25; }
+.lv-cond svg.i { width: 20px; height: 20px; }
+.lv-cond .star-in { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+
+/* ---------- Map ---------- */
+.map-layout { display: flex; flex-direction: column; gap: var(--gap); }
+.map-sheet { padding: 6px; flex: none; }
+.map-frame { position: relative; width: 100%; aspect-ratio: 314 / 316.5; border-radius: 18px; overflow: hidden; background: var(--sea); }
+.map-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-frame .land { fill: #FFFFFF; stroke: rgba(18,50,77,.28); stroke-width: .6; stroke-linejoin: round; }
+.pts { position: absolute; inset: 0; }
+.pt { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; padding: 0; }
+.dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 2px var(--ink), 0 4px 8px -2px rgba(0,0,0,.35); font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1; }
+.dot.done { border-radius: 6px; transform: rotate(45deg); width: 26px; height: 26px; background: var(--correct); color: #fff; box-shadow: 0 0 0 2px #fff, 0 4px 8px -2px rgba(0,0,0,.35); }
+.dot.done span { transform: rotate(-45deg); }
+.pips { position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); display: flex; gap: 2px; padding: 1px 3px; border-radius: 6px; background: #fff; }
+.pip { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--muted-rim); }
+.pip.on.postcard { background: var(--postcard); box-shadow: none; } .pip.on.silver { background: var(--silver); box-shadow: none; } .pip.on.gold { background: var(--gold-deep); box-shadow: none; }
+.grp { position: absolute; transform: translate(-50%, -50%); min-height: 36px; padding: 0 12px; border-radius: 18px; font-size: 14px; font-weight: 800; color: #fff; background: var(--tile); border: 2px solid var(--tile-rim); box-shadow: 0 3px 0 var(--tile-ledge); white-space: nowrap; display: grid; place-items: center; }
+.map-side { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+.legend { padding: 12px 16px; display: grid; gap: 8px; }
+.legend li { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.legend .mark { display: grid; place-items: center; position: relative; height: 32px; }
+.legend .grp, .legend .pips { position: static; transform: none; }
+.legend .grp { min-height: 28px; padding: 0 8px; font-size: 13px; box-shadow: 0 2px 0 var(--tile-ledge); }
+.cities { padding: 6px 0; }
+.cities h3 { padding: 8px 16px 4px; }
+.city-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 12px 0 16px; border: 0; background: none; text-align: left; position: relative; }
+.city-row::after { content: ""; position: absolute; left: 16px; right: 0; bottom: 0; border-bottom: 1px solid var(--separator); }
+.cities li:last-child .city-row::after { display: none; }
+@media (hover: hover) { .city-row:hover { background: var(--mist); } }
+.city-row:active { background: var(--mist); }
+.city-row .cn { flex: 1; font-size: 17px; font-weight: 750; }
+.city-row .sc { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+.city-row .stamp { --size: 20px; padding: 2px; }
+.city-row > svg.i { width: 18px; height: 18px; color: var(--ink-soft); }
+
+/* ---------- City detail and question review (windows) ---------- */
+.cd-top { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: center; }
+.pc { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--separator), 0 14px 24px -14px rgba(0,0,0,.55); }
+.pc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc.blank { box-shadow: none; border: 2px dashed var(--muted-rim); background: var(--mist); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--ink-soft); font-size: 14px; font-weight: 700; text-align: center; padding: 12px; }
+.score-big { font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1; }
+.score-big small { font-size: 24px; color: var(--ink-soft); }
+.score-word { font-size: 16px; font-weight: 700; color: var(--ink-soft); }
+.lines { display: flex; flex-direction: column; }
+.line { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--separator); }
+.line:last-child { border-bottom: 0; }
+.line .stamp { --size: 32px; grid-row: span 2; }
+.line b { font-size: 16px; font-weight: 800; }
+.line small { grid-column: 2; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.line .st { grid-row: 1 / span 2; grid-column: 3; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 4px; }
+.line .st.got { color: var(--correct); }
+.line .st svg.i { width: 18px; height: 18px; stroke-width: 3; }
+.tiles { display: grid; gap: 10px; }
+.tile-group { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 10px; }
+.tile-group h3 { font-size: 15px; font-weight: 800; }
+.tile-row { display: flex; gap: 10px; }
+.tq { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; flex: none; border: 2px solid transparent; padding: 0; }
+.tq svg.i { width: 24px; height: 24px; stroke-width: 3; }
+.tq.ok { background: var(--correct); color: #fff; box-shadow: 0 4px 0 var(--correct-ledge); }
+.tq.no { background: var(--wrong); color: #fff; box-shadow: 0 4px 0 var(--wrong-ledge); }
+@media (hover: hover) { .tq.ok:hover, .tq.no:hover { transform: translateY(-2px); } }
+.tq.ok:active, .tq.no:active { transform: translateY(4px); box-shadow: none; }
+.tq.un { border: 2px dashed var(--muted-rim); color: var(--ink-soft); font-weight: 800; font-size: 18px; }
+.tile-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.tile-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.tile-legend i { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; color: #fff; font-style: normal; font-size: 13px; }
+.tile-legend i svg.i { width: 14px; height: 14px; stroke-width: 3; }
+.tile-legend .ok { background: var(--correct); } .tile-legend .no { background: var(--wrong); } .tile-legend .un { border: 2px dashed var(--muted-rim); color: var(--ink-soft); font-weight: 800; }
+.hint { font-size: 15px !important; color: var(--ink-soft); }
+.review-figure { aspect-ratio: 1; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--separator); flex: none; }
+.review-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.verdict { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 850; color: var(--correct); }
+.verdict > svg.i { width: 28px; height: 28px; stroke-width: 3; padding: 4px; border-radius: 50%; background: var(--correct); color: #fff; }
+.review-q { font-size: 22px; font-weight: 800; line-height: 1.22; }
+.answer-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--mist); }
+.answer-row small { display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.answer-row b { font-size: 17px; font-weight: 800; }
+.answer-row .tq { width: 32px; height: 32px; border-radius: 10px; box-shadow: none; }
+.answer-row .tq svg.i { width: 18px; height: 18px; }
+.review-text { display: flex; flex-direction: column; gap: 12px; }
+.caption { padding: 12px 14px; border-radius: 16px; background: var(--mist); font-size: 16px; line-height: 1.4; }
+
+/* ---------- Collection ---------- */
+.col-head { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.col-count { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.15; }
+.col-rules { font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ink-soft); }
+.col-rules .stamp { --size: 16px; padding: 1px; display: inline-grid; vertical-align: -3px; margin-right: 2px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pcard { position: relative; width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 8px 10px; border: 0; border-radius: 20px; background: var(--sheet); box-shadow: 0 5px 0 rgba(18,50,77,.35); text-align: center; transition: transform 90ms var(--ease), box-shadow 90ms var(--ease); }
+@media (hover: hover) { .pcard:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(18,50,77,.35); } }
+.pcard:active { transform: translateY(5px); box-shadow: none; }
+.pcard .art { aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; }
+.pcard .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcard .art.blank { background: var(--mist); border: 2px dashed var(--muted-rim); display: grid; place-items: center; color: var(--ink-soft); }
+.pcard .art.blank svg.i { width: 26px; height: 26px; }
+.pcard .nm { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.1; }
+.pcard .stamps { justify-content: center; }
+.pcard .stamp { --size: 20px; padding: 2px; }
+.tag { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px 0 8px; border-radius: 13px; font-size: 13px; font-weight: 800; }
+.tag svg.i { width: 15px; height: 15px; stroke-width: 3; }
+.tag.done { background: var(--correct); color: #fff; box-shadow: 0 0 0 2px #fff; }
+.tag.wait { background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 2px var(--mist); }
+.postcard-win .pc { box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--separator), 0 18px 28px -16px rgba(0,0,0,.55); }
+
+/* ---------- Daily challenge ---------- */
+.ch { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.ch-head { display: flex; align-items: center; gap: 14px; }
+.cal { width: 72px; flex: none; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px var(--mist), 0 4px 0 rgba(18,50,77,.25); text-align: center; }
+.cal .top { display: block; background: var(--tile); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 0; }
+.cal b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.05; padding-top: 4px; }
+.cal small { display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); padding-bottom: 6px; }
+.ch-head .date { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.ch h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.1; }
+/* The five slots as the route of the game: vertical on the phone, across on the computer. */
+.ch-route { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.ch-route::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; border-left: 2px dashed var(--route-line); }
+.ch-route li { position: relative; display: flex; align-items: center; gap: 14px; min-height: 48px; }
+.ch-stop { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 2px var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 19px; }
+.ch-stop.ok { background: var(--correct); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--separator); }
+.ch-stop.no { background: var(--wrong); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--separator); }
+.ch-stop.unknown { background: #fff; box-shadow: none; border: 2px dashed var(--muted-rim); }
+.ch-stop svg.i { width: 22px; height: 22px; stroke-width: 3; }
+.ch-slot { display: flex; align-items: baseline; gap: 8px; font-size: 17px; font-weight: 800; }
+.ch-slot small { font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+.ch-state { font-size: 16px; line-height: 1.4; }
+.facts { border-radius: 16px; background: var(--mist); }
+.facts div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 14px; position: relative; }
+.facts div + div::before { content: ""; position: absolute; left: 14px; right: 0; top: 0; border-top: 1px solid var(--separator); }
+.facts dt { font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+.facts dd { margin: 0; font-size: 17px; font-weight: 850; display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.facts dd svg.i { width: 20px; height: 20px; color: var(--flame); }
+.ch-actions { flex: none; display: grid; }
+.ch-note { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+
+/* ---------- Settings ---------- */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: var(--mist); }
+.seg button { min-height: 44px; border: 0; border-radius: 999px; background: none; font-size: 16px; font-weight: 750; color: var(--ink-soft); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 3px 0 rgba(18,50,77,.3); }
+.seg button svg.i { width: 18px; height: 18px; stroke-width: 3; }
+.group { border-radius: 18px; background: var(--mist); }
+.group > li { position: relative; }
+.group > li + li::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; border-top: 1px solid var(--separator); }
+.group.pair { display: grid; grid-template-columns: 1fr; }
+.sw { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 14px 0 16px; border: 0; background: none; text-align: left; font-size: 17px; font-weight: 700; }
+.sw span:first-child { flex: 1; }
+.track { width: 52px; height: 32px; border-radius: 16px; flex: none; position: relative; background: #fff; box-shadow: inset 0 0 0 2px var(--ink-soft); transition: background 160ms var(--ease); }
+.track::after { content: ""; position: absolute; top: 5px; left: 5px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink-soft); transition: transform 160ms var(--ease); }
+.sw[aria-checked="true"] .track { background: var(--tile); box-shadow: inset 0 0 0 2px var(--tile-ledge); }
+.sw[aria-checked="true"] .track::after { transform: translateX(20px); background: #fff; }
+.set-note { padding: 0 16px 12px; font-size: 14px !important; color: var(--ink-soft); margin-top: -6px !important; }
+
+/* ---------- Every landscape frame ---------- */
+@media (min-aspect-ratio: 1/1) {
+  :root { --gap: 10px; --hud: 60px; --bottom: max(10px, env(safe-area-inset-bottom)); }
+  .hud .title { flex: 1 1 auto; max-width: 560px; margin: 0 auto; height: 44px; border-radius: 22px; padding: 0 16px; }
+  .hud .icon-btn { width: 44px; min-width: 44px; min-height: 44px; }
+  .hud .home { min-height: 44px; }
+  .hud .name { font-size: 16px; }
+  .btn.primary { min-height: 48px; font-size: 17px; }
+  /* Title: the panel stands on the right, the illustration fills the rest. */
+  .panel { left: auto; right: 16px; top: 10px; bottom: 10px; width: 360px; justify-content: center; gap: 10px; padding: 14px 16px; overflow: auto; }
+  .logo { font-size: 28px; }
+  .logo span { display: inline; }
+  .menu { gap: 10px 8px; }
+  .menu .btn { min-height: 44px; font-size: 15px; }
+  .progress { font-size: 13px; }
+  .progress svg.i { width: 16px; height: 16px; }
+  /* Levels: three cards side by side. */
+  /* Subgrid lines the three cards up: pictures, names and actions on the same rows. */
+  .levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(64px, 1fr) auto auto; column-gap: var(--gap); row-gap: 0; flex: 1; min-height: 0; }
+  .level { grid-row: span 3; min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 8px; padding: 10px; border-radius: 20px; }
+  .lv-pic { width: 100%; height: 100%; border-radius: 12px; }
+  .lv-text { justify-content: flex-start; }
+  .level h3 { font-size: 22px; }
+  .lv-facts { font-size: 13px; }
+  .lv-best { font-size: 14px; }
+  .level > .btn, .lv-cond { align-self: end; min-height: 44px; }
+  .lv-cond { font-size: 13px; padding: 0 10px; }
+  .intro { padding: 8px 14px; font-size: 13px; }
+  .levels-scr .scroll { gap: 8px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 1023px), (min-aspect-ratio: 1/1) and (max-height: 699px) {
+  /* Map beside its legend and list, collection in four columns, the audio pair side by side. */
+  .map-layout { flex-direction: row; flex: 1; min-height: 0; }
+  .map-scr .scroll { overflow: hidden; }
+  .map-sheet { height: 100%; aspect-ratio: 314 / 316.5; }
+  .map-frame { height: 100%; width: auto; }
+  .map-side { width: clamp(300px, 42vw, 568px); flex: none; }
+  .cities { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  #city-list { flex: 1; min-height: 0; overflow: auto; }
+  #city-list.has-more { -webkit-mask: linear-gradient(#000 calc(100% - 56px), transparent); mask: linear-gradient(#000 calc(100% - 56px), transparent); }
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .group.pair { grid-template-columns: 1fr 1fr; }
+  .group.pair > li + li::before { left: 0; right: auto; top: 12px; bottom: 12px; border-top: 0; border-left: 1px solid var(--separator); }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  .panel { width: 460px; }
+  .menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .menu .btn { padding: 0 8px; font-size: 14px; }
+  .logo-route { display: none; }
+}
+
+/* ---------- Computer ---------- */
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root { --side: 32px; --gap: 16px; --hud: 84px; --bottom: 24px; }
+  .btn { min-height: 56px; font-size: 19px; }
+  .btn.primary { min-height: 64px; font-size: 22px; }
+  .icon-btn, .hud .icon-btn { width: 56px; min-width: 56px; min-height: 56px; }
+  .hud { gap: 16px; }
+  .hud .title { max-width: 760px; height: 56px; border-radius: 28px; padding: 0 24px; }
+  .hud .name { font-size: 20px; }
+  .hud .pos { font-size: 16px; }
+  .hud .home { min-height: 56px; padding: 0 22px; }
+  .label { font-size: 15px; }
+
+  .panel { right: 48px; top: 50%; bottom: auto; transform: translateY(-50%); max-height: calc(100dvh - 96px); width: 464px; gap: 16px; padding: 36px 28px 28px; border-radius: 32px; }
+  .logo { font-size: 52px; }
+  .logo span { display: block; }
+  .logo-route { width: 180px; }
+  .menu { gap: 14px 12px; }
+  .menu .btn { min-height: 56px; font-size: 18px; }
+  .progress { font-size: 16px; gap: 6px 16px; padding: 4px 6px 0; }
+  .progress svg.i { width: 20px; height: 20px; }
+  .notice { margin: 24px auto 0; width: min(100% - 64px, 760px); padding: 10px 10px 10px 18px; }
+  .notice p { font-size: 17px; }
+
+  .levels-scr .scroll { width: min(100%, 1200px); margin: 0 auto; gap: 16px; }
+  .intro { padding: 14px 20px; font-size: 17px; text-align: center; }
+  .levels { grid-template-rows: minmax(160px, 1fr) auto auto; column-gap: 16px; }
+  .level { padding: 16px; gap: 16px; border-radius: 28px; }
+  .lv-pic { border-radius: 18px; }
+  .level h3 { font-size: 36px; }
+  .lv-facts { font-size: 16px; }
+  .lv-best { font-size: 18px; }
+  .stars-row svg { width: 26px; height: 26px; }
+  .lv-cond { min-height: 56px; font-size: 17px; padding: 0 18px; }
+  .lock-chip span { width: 64px; height: 64px; }
+  .lock-chip svg.i { width: 32px; height: 32px; }
+
+  .win > header { padding: 24px 24px 4px 32px; gap: 12px; }
+  .win h2 { font-size: 32px; }
+  .win header .btn { min-height: 56px; font-size: 18px; }
+  .win header .icon-btn { width: 56px; min-width: 56px; }
+  .win-body { padding: 12px 32px 32px; gap: 20px; }
+  .win p { font-size: 18px; }
+  .win.wide { width: 560px; }
+  .win.full { width: min(100%, 1040px); height: auto; }
+
+  .map-layout { flex-direction: row; flex: 1; min-height: 0; justify-content: center; gap: 32px; }
+  .map-scr .scroll { overflow: hidden; }
+  .map-sheet { height: 100%; aspect-ratio: 314 / 316.5; padding: 8px; border-radius: 28px; }
+  .map-frame { height: 100%; width: auto; border-radius: 22px; }
+  .map-side { width: 568px; flex: none; }
+  .legend { padding: 16px 20px; }
+  .legend li { font-size: 15px; }
+  .cities { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  #city-list { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; }
+  .pt { width: 48px; height: 48px; }
+  .dot { width: 36px; height: 36px; font-size: 19px; }
+  .dot.done { width: 30px; height: 30px; }
+  .pip { width: 8px; height: 8px; }
+  .grp { min-height: 40px; font-size: 16px; padding: 0 14px; }
+  #city-list.has-more { -webkit-mask: linear-gradient(#000 calc(100% - 56px), transparent); mask: linear-gradient(#000 calc(100% - 56px), transparent); }
+  .city-row { min-height: 56px; }
+  .city-row .cn { font-size: 19px; }
+  .city-row .sc { font-size: 17px; }
+  .city-row .stamp { --size: 24px; }
+
+  .review-win .win-body, .postcard-win .win-body { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .postcard-win .cd-left { display: flex; flex-direction: column; gap: 16px; }
+  /* City detail: postcard beside the score and the stamps, the ten questions by level across the width below. */
+  .city-win .win-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "pic score" "pic lines" "rest rest"; gap: 8px 32px; }
+  .city-win .cd-left, .city-win .cd-top { display: contents; }
+  .city-win .pc { grid-area: pic; }
+  .city-win .cd-top > p { grid-area: score; }
+  .city-win .lines { grid-area: lines; }
+  .city-win .cd-right { grid-area: rest; margin-top: 20px; }
+  .city-win .tiles { grid-template-columns: auto auto auto; justify-content: start; column-gap: 48px; }
+  .city-win .tile-group { grid-template-columns: none; align-content: start; gap: 10px; }
+  .hint { font-size: 17px !important; }
+  .cd-right { display: flex; flex-direction: column; gap: 20px; }
+  .score-big { font-size: 64px; }
+  .tq { width: 64px; height: 64px; border-radius: 16px; }
+  .tq svg.i { width: 30px; height: 30px; }
+  .tile-group { grid-template-columns: 96px 1fr; }
+  .tile-group h3 { font-size: 18px; }
+  .tile-row { gap: 12px; }
+  .tiles { gap: 14px; }
+  .line .stamp { --size: 40px; }
+  .line b { font-size: 18px; }
+  .line small { font-size: 15px; }
+  .review-q { font-size: 30px; }
+  .verdict { font-size: 22px; }
+  .caption { font-size: 18px; }
+  .win.review-win { width: min(100%, 960px); }
+  .win.postcard-win { width: min(100%, 900px); }
+  .postcard-win .win-body { align-items: center; }
+  .postcard-win .cd-right { gap: 16px; }
+  .review-win .win-body { align-items: center; }
+  .review-text { gap: 18px; }
+  .answer-row { padding: 14px 16px; gap: 14px; }
+  .answer-row small { font-size: 15px; }
+  .answer-row b { font-size: 22px; }
+  .answer-row .tq { width: 44px; height: 44px; }
+  .answer-row .tq svg.i { width: 24px; height: 24px; }
+
+  .col-scr .scroll { overflow: hidden; }
+  .cards { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; min-height: 0; }
+  .cards li { min-height: 0; }
+  .pcard { height: 100%; }
+  .pcard .art { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .col-head { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 14px 24px; gap: 24px; }
+  .col-count { font-size: 26px; white-space: nowrap; }
+  .col-rules { font-size: 16px; text-align: right; }
+  .pcard { padding: 10px 10px 12px; border-radius: 22px; gap: 10px; }
+  .pcard .nm { font-size: 20px; }
+  .pcard .stamp { --size: 24px; }
+
+  .ch-scr .scroll-wrap { flex: none; margin-top: auto; }
+  .ch-scr .scroll { overflow: visible; }
+  .ch-scr .ch-actions { margin-bottom: auto; }
+  .ch { width: min(100%, 1120px); margin: 0 auto; padding: 32px 40px 36px; gap: 28px; border-radius: 32px; }
+  .ch-head { gap: 24px; }
+  .cal { width: 120px; border-radius: 20px; }
+  .cal .top { font-size: 15px; padding: 6px 0; }
+  .cal b { font-size: 56px; }
+  .cal small { font-size: 16px; padding-bottom: 10px; }
+  .ch-head .date { font-size: 18px; }
+  .ch h2 { font-size: 48px; }
+  .ch-route { flex-direction: row; justify-content: space-between; gap: 0; padding: 8px 0; }
+  .ch-route::before { left: 10%; right: 10%; top: 44px; bottom: auto; border-left: 0; border-top: 2px dashed var(--route-line); }
+  .ch-route li { flex: 1; flex-direction: column; gap: 12px; }
+  .ch-stop { width: 72px; height: 72px; font-size: 30px; }
+  .ch-stop svg.i { width: 34px; height: 34px; }
+  .ch-slot { flex-direction: column; align-items: center; gap: 2px; font-size: 22px; }
+  .ch-slot small { font-size: 18px; }
+  .ch-bottom { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 32px; align-items: center; }
+  .ch-state { font-size: 19px; }
+  .facts dt { font-size: 17px; }
+  .facts dd { font-size: 20px; }
+  .facts div { min-height: 56px; padding: 0 18px; }
+  .ch-actions { width: min(100%, 1120px); margin: 0 auto; grid-template-columns: 1fr 420px; }
+  .ch-actions .primary { grid-column: 2; }
+  .ch-note { font-size: 16px; }
+
+  .seg button { min-height: 52px; font-size: 18px; }
+  .sw { min-height: 64px; font-size: 19px; padding: 0 18px 0 20px; }
+  .group.pair { grid-template-columns: 1fr 1fr; }
+  .group.pair > li + li::before { left: 0; right: auto; top: 12px; bottom: 12px; border-top: 0; border-left: 1px solid var(--separator); }
+  .set-note { font-size: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .shots img:first-child { opacity: 1; }
+}
+</style>
+</head>
+<body data-screen="title">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+  <symbol id="rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.25" fill="#FFC83D" stroke="#B9830C" stroke-width="1.5"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#B9830C" stroke-width="1.5"/><path d="M12 8.75v6.5" fill="none" stroke="#B9830C" stroke-width="1.75" stroke-linecap="round"/></symbol>
+</svg>
+<div class="backdrop" aria-hidden="true"><img src="../../../../public/title/CPH06.webp" alt=""></div>
+
+<!-- Title -->
+<main class="screen title-scr" aria-label="Úvod">
+  <div class="notice" role="status" hidden><svg class="i"><use href="#info"/></svg><p>Prohlížeč hru neukládá. Můžeš hrát dál, ale postup se nemusí uložit.</p><button class="btn soft icon-btn" aria-label="Zavřít upozornění"><svg class="i"><use href="#x"/></svg></button></div>
+  <figure class="shots" role="img" aria-label="Slunečná dopoledne ve městech ze hry: přístav s plachetnicemi, kamenná věž u moře, most přes řeku a antická aréna">
+    <img src="../../../../public/title/CPH06.webp" alt=""><img src="../../../../public/title/LIS08.webp" alt=""><img src="../../../../public/title/LON10.webp" alt=""><img src="../../../../public/title/ROM01.webp" alt="">
+  </figure>
+  <div class="panel glass">
+    <h1 class="logo"><span>Postcard</span> <span>Trail</span></h1>
+    <div class="logo-route" aria-hidden="true"><svg class="i"><use href="#plane"/></svg></div>
+    <button class="btn primary" data-go="game">Pokračovat · Těžká 4/10</button>
+    <div class="menu">
+      <button class="btn" data-go="levels">Úrovně</button>
+      <button class="btn" data-go="challenge">Denní výzva</button>
+      <button class="btn" data-go="map">Mapa</button>
+      <button class="btn" data-go="collection">Sbírka</button>
+      <button class="btn" data-go="settings">Nastavení</button>
+      <button class="btn shop-btn" aria-label="Obchod, máš 120 mincí" data-href="index.html?screen=shop">Obchod · <b><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>120</b></button>
+    </div>
+    <ul class="progress" aria-label="Tvůj postup">
+      <li>pohlednice 7/20</li>
+      <li>sbírka 12/60</li>
+      <li aria-label="9 hvězd celkem"><svg class="i star" aria-hidden="true"><use href="#star"/></svg>9</li>
+      <li><svg class="i flame" aria-hidden="true"><use href="#flame"/></svg>série 4 dny</li>
+    </ul>
+  </div>
+</main>
+
+<!-- Levels -->
+<main class="screen levels-scr" aria-label="Úrovně">
+  <header class="hud">
+    <button class="btn icon-btn glass" aria-label="Zavřít" data-go="title"><svg class="i"><use href="#x"/></svg></button>
+    <div class="title glass"><h1 class="name">Úrovně</h1></div>
+    <button class="btn glass home" data-go="title">Úvod</button>
+  </header>
+  <div class="scroll-wrap">
+    <div class="scroll">
+      <p class="intro sheet">Každá hra má 10 otázek z 10 různých měst. Otázky se neopakují, dokud neprojdeš celé kolo úrovně.</p>
+      <ol class="levels">
+        <li class="level sheet">
+          <span class="lv-pic"><img src="../../../../public/title/LIS08.webp" alt=""></span>
+          <div class="lv-text"><h3>Lehká</h3><p class="lv-facts">25 s na otázku · kolo 2 · 23 z 80 · 6 her</p><p class="lv-best">nejlepší 9/10 <span class="stars-row" aria-label="3 hvězdy"><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg></span></p></div>
+          <button class="btn" data-dialog="change">Hrát</button>
+        </li>
+        <li class="level sheet">
+          <span class="lv-pic"><img src="../../../../public/title/LON10.webp" alt=""></span>
+          <div class="lv-text"><h3>Těžká</h3><p class="lv-facts">20 s na otázku · kolo 1 · 34 z 80 · 4 hry</p><p class="lv-best">nejlepší 7/10 <span class="stars-row" aria-label="1 hvězda"><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="off"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="off"><use href="#star"/></svg></span></p></div>
+          <button class="btn primary">Pokračovat 4/10</button>
+        </li>
+        <li class="level sheet locked">
+          <span class="lv-pic"><img src="../../../../public/title/ROM01.webp" alt=""><span class="lock-chip" aria-hidden="true"><span><svg class="i"><use href="#lock"/></svg></span></span></span>
+          <div class="lv-text"><h3>Expert</h3><p class="lv-facts">18 s na otázku · kolo 1 · 0 z 40</p></div>
+          <p class="lv-cond"><svg class="i"><use href="#lock"/></svg>Odemkne se za Těžkou hru se 2 <svg class="i star-in" aria-label="hvězdami"><use href="#star"/></svg></p>
+        </li>
+      </ol>
+    </div>
+    <span class="more-cue glass" aria-hidden="true"><svg class="i"><use href="#chevron-down"/></svg></span>
+  </div>
+</main>
+
+<!-- Map -->
+<main class="screen map-scr" aria-label="Mapa">
+  <header class="hud">
+    <button class="btn icon-btn glass" aria-label="Zavřít" data-go="title"><svg class="i"><use href="#x"/></svg></button>
+    <div class="title glass"><h1 class="name">Mapa</h1></div>
+    <button class="btn glass home" data-go="title">Úvod</button>
+  </header>
+  <div class="scroll-wrap">
+    <div class="scroll">
+      <div class="map-layout">
+        <div class="map-sheet sheet"><div class="map-frame" id="map-frame" role="img" aria-label="Mapa Evropy"><svg id="map-svg" aria-hidden="true"></svg><div class="pts" id="map-pts"></div></div></div>
+        <div class="map-side">
+          <ul class="legend sheet" aria-label="Legenda mapy">
+            <li><span class="mark"><span class="dot">3</span></span><span>Otázky města, které jsi zodpověděl správně, z 10</span></li>
+            <li><span class="mark"><span class="dot done"><span>8</span></span></span><span>Hotová karta: pohlednice i obě razítka</span></li>
+            <li><span class="mark"><span class="pips"><i class="pip on postcard"></i><i class="pip"></i><i class="pip"></i></span></span><span>Pohlednice, stříbrné a zlaté razítko. Plná tečka je získaná.</span></li>
+            <li><span class="mark"><span class="grp">4 města</span></span><span>Blízká města pohromadě. Vyber a mapa se přiblíží.</span></li>
+          </ul>
+          <section class="cities sheet" aria-labelledby="map-list-title">
+            <h3 class="label" id="map-list-title">Města</h3>
+            <ol id="city-list"></ol>
+          </section>
+        </div>
+      </div>
+    </div>
+    <span class="more-cue glass" aria-hidden="true"><svg class="i"><use href="#chevron-down"/></svg></span>
+  </div>
+</main>
+
+<!-- Collection -->
+<main class="screen col-scr" aria-label="Sbírka">
+  <header class="hud">
+    <button class="btn icon-btn glass" aria-label="Zavřít" data-go="title"><svg class="i"><use href="#x"/></svg></button>
+    <div class="title glass"><h1 class="name">Sbírka</h1></div>
+    <button class="btn glass home" data-go="title">Úvod</button>
+  </header>
+  <div class="scroll-wrap">
+    <div class="scroll">
+      <div class="col-head sheet">
+        <p class="col-count">Pohlednice 7/20 · sbírka 12/60</p>
+        <p class="col-rules"><span class="stamp on postcard"><svg class="i"><use href="#mail"/></svg></span> Pohlednice za 2 lehké otázky města správně, <span class="stamp on silver"><svg class="i"><use href="#award"/></svg></span> stříbro za 2 těžké, <span class="stamp on gold"><svg class="i"><use href="#award"/></svg></span> zlato za obě expertní.</p>
+      </div>
+      <ul class="cards" id="cards"></ul>
+    </div>
+    <span class="more-cue glass" aria-hidden="true"><svg class="i"><use href="#chevron-down"/></svg></span>
+  </div>
+</main>
+
+<!-- Daily challenge -->
+<main class="screen ch-scr" aria-label="Denní výzva">
+  <header class="hud">
+    <button class="btn icon-btn glass" aria-label="Zavřít" data-go="title"><svg class="i"><use href="#x"/></svg></button>
+    <div class="title glass"><h1 class="name">Denní výzva</h1></div>
+    <button class="btn glass home" data-go="title">Úvod</button>
+  </header>
+  <div class="scroll-wrap">
+    <div class="scroll">
+      <section class="ch sheet">
+        <div class="ch-head">
+          <span class="cal" aria-hidden="true"><span class="top">Dnes</span><b>10.</b><small>prosince</small></span>
+          <div><p class="vh">Dnes, 10. prosince</p><h2>5 otázek · 5 měst</h2></div>
+        </div>
+        <ol class="ch-route" id="ch-route" aria-label="Pořadí otázek"></ol>
+        <div class="ch-bottom">
+          <p class="ch-state" id="ch-state">Stejné otázky dnes dostanou všichni hráči.</p>
+          <dl class="facts">
+            <div><dt>Dnešní skóre</dt><dd id="ch-score">zatím nehráno</dd></div>
+            <div><dt>Série dnů</dt><dd><svg class="i" aria-hidden="true"><use href="#flame"/></svg><span id="ch-streak">4 dny</span></dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="ch-actions"><button class="btn primary" id="ch-act">Start</button></div>
+</main>
+
+<!-- Windows -->
+<div class="dialog" id="d-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <section class="win wide">
+    <header><h2 id="settings-title">Nastavení</h2><button class="btn" data-go="title">Úvod</button><button class="btn icon-btn" aria-label="Zavřít" data-close><svg class="i"><use href="#x"/></svg></button></header>
+    <div class="win-body">
+      <div role="group" aria-labelledby="set-lang" style="display:grid;gap:8px"><h3 class="label" id="set-lang">Jazyk</h3>
+        <div class="seg"><button aria-pressed="false" lang="en">English</button><button aria-pressed="true"><svg class="i"><use href="#check"/></svg>Čeština</button></div></div>
+      <ul class="group pair">
+        <li><button class="sw" role="switch" aria-checked="true"><span>Zvuk</span><span class="track"></span></button></li>
+        <li><button class="sw" role="switch" aria-checked="true"><span>Hudba</span><span class="track"></span></button></li>
+      </ul>
+      <ul class="group">
+        <li><button class="sw" role="switch" aria-checked="true"><span>Vibrace</span><span class="track"></span></button></li>
+        <li><button class="sw" role="switch" aria-checked="false"><span>Bez animací</span><span class="track"></span></button></li>
+        <li><button class="sw" role="switch" aria-checked="false" aria-describedby="untimed-note"><span>Bez časového limitu</span><span class="track"></span></button><p class="set-note" id="untimed-note">Platí od příští nové hry.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="dialog" id="d-change" role="dialog" aria-modal="true" aria-labelledby="change-title">
+  <section class="win">
+    <header><h2 id="change-bar">Nová hra</h2><button class="btn" data-go="title">Úvod</button><button class="btn icon-btn" aria-label="Zavřít" data-close><svg class="i"><use href="#x"/></svg></button></header>
+    <div class="win-body">
+      <h3 id="change-title" style="font-size:22px;font-weight:800;line-height:1.22">Zahodit rozehranou těžkou hru?</h3>
+      <p>Máš rozehranou těžkou hru na otázce 4 z 10. Odpovědi, které už padly, se počítají. Nezodpovězené otázky se vrátí do kola.</p>
+      <div class="win-actions"><button class="btn primary" data-close>Ponechat rozehranou hru</button><button class="btn">Zahodit a začít lehkou hru</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="dialog" id="d-city" role="dialog" aria-modal="true" aria-labelledby="city-title">
+  <section class="win full city-win">
+    <header><h2 id="city-title">Londýn</h2><button class="btn" data-go="title">Úvod</button><button class="btn icon-btn" aria-label="Zavřít" data-close><svg class="i"><use href="#x"/></svg></button></header>
+    <div class="win-body">
+      <div class="cd-left">
+        <div class="cd-top">
+          <figure class="pc"><img src="../../../../public/scenes/LON10.webp" alt="Londýn"></figure>
+          <p><span class="score-big">5<small>/10</small></span> <span class="score-word">správně</span></p>
+        </div>
+        <ul class="lines" id="city-lines"></ul>
+      </div>
+      <div class="cd-right">
+        <div class="tiles">
+          <div class="tile-group"><h3>Lehká</h3><ol class="tile-row"><li><button class="tq ok"><svg class="i"><use href="#check"/></svg><span class="vh">Lehká 1, správně</span></button></li><li><button class="tq ok"><svg class="i"><use href="#check"/></svg></button></li><li><button class="tq ok" data-dialog="review"><svg class="i"><use href="#check"/></svg></button></li><li><button class="tq no"><svg class="i"><use href="#x"/></svg></button></li></ol></div>
+          <div class="tile-group"><h3>Těžká</h3><ol class="tile-row"><li><button class="tq ok"><svg class="i"><use href="#check"/></svg></button></li><li><button class="tq ok" data-dialog="review"><svg class="i"><use href="#check"/></svg></button></li><li><button class="tq no"><svg class="i"><use href="#x"/></svg></button></li><li><span class="tq un">?</span></li></ol></div>
+          <div class="tile-group"><h3>Expert</h3><ol class="tile-row"><li><span class="tq un">?</span></li><li><span class="tq un">?</span></li></ol></div>
+        </div>
+        <p class="tile-legend" aria-hidden="true"><span><i class="ok"><svg class="i"><use href="#check"/></svg></i>správně</span><span><i class="no"><svg class="i"><use href="#x"/></svg></i>zatím ne</span><span><i class="un">?</i>ještě nehraná</span></p>
+        <p class="hint">Otevři odehranou otázku a uvidíš scénu, otázku, správnou odpověď a větu po odpovědi. Z mapy se nehraje.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="dialog stacked" id="d-review" role="dialog" aria-modal="true" aria-labelledby="review-title">
+  <section class="win full review-win">
+    <header><h2 id="review-title">Londýn · Těžká</h2><button class="btn" data-go="title">Úvod</button><button class="btn icon-btn" aria-label="Zavřít" data-close><svg class="i"><use href="#x"/></svg></button></header>
+    <div class="win-body">
+      <figure class="review-figure"><img src="../../../../public/scenes/LON07.webp" alt="Ocelová lávka pro pěší nízko nad řekou"></figure>
+      <div class="review-text">
+        <p class="verdict"><svg class="i" aria-hidden="true"><use href="#check"/></svg>Zodpovězeno správně</p>
+        <h3 class="review-q">Jak se jmenuje most v záběru?</h3>
+        <div class="answer-row"><span class="tq ok" aria-hidden="true"><svg class="i"><use href="#check"/></svg></span><span><small>Správná odpověď</small><b>Millennium Bridge</b></span></div>
+        <p>Millennium Bridge spojuje Bankside se severním břehem. Nosná lana se táhnou nízko podél mostovky, ne vysoko nad ní, a most má proto velmi plochý profil.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="dialog" id="d-postcard" role="dialog" aria-modal="true" aria-labelledby="postcard-title">
+  <section class="win full postcard-win">
+    <header><h2 id="postcard-title">Paříž</h2><button class="btn" data-go="title">Úvod</button><button class="btn icon-btn" aria-label="Zavřít" data-close><svg class="i"><use href="#x"/></svg></button></header>
+    <div class="win-body">
+      <div class="cd-left"><figure class="pc"><img src="../../../../public/scenes/PAR01.webp" alt="Paříž"></figure></div>
+      <div class="cd-right">
+        <p class="caption">Z Martova pole se díváš na čtyři příhradové nohy Eiffelovy věže.</p>
+        <ul class="lines" id="postcard-lines"></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const icon = (id) => `<svg class="i"><use href="#${id}"/></svg>`
+const pieceIcon = { postcard: 'mail', silver: 'award', gold: 'award' }
+const stamp = (piece, on) => `<span class="stamp ${piece}${on ? ' on' : ''}">${icon(pieceIcon[piece])}</span>`
+// The player of the snapshots: 7 postcards, 12 pieces, a saved Hard game at question 4.
+const cities = [
+  ['Paříž', 'PAR01', 8, 'psg'], ['Londýn', 'LON10', 5, 'ps'], ['Řím', 'ROM01', 4, 'ps'], ['Berlín', 'BER01', 1, ''], ['Madrid', 'MAD09', 0, ''],
+  ['Amsterdam', 'AMS06', 2, 'p'], ['Atény', 'ATH08', 0, ''], ['Bratislava', 'BRA04', 1, ''], ['Vídeň', 'VIE01', 2, 'p'], ['Praha', 'P04', 3, 'p'],
+  ['Lisabon', 'LIS07', 1, ''], ['Dublin', 'DUB10', 0, ''], ['Kodaň', 'CPH06', 2, 'p'], ['Stockholm', 'STO10', 0, ''], ['Brusel', 'BRU03', 1, ''],
+  ['Budapešť', 'B05', 3, 's'], ['Varšava', 'WAW08', 0, ''], ['Oslo', 'OSL03', 1, ''], ['Helsinky', 'HEL01', 0, ''], ['Reykjavík', 'REY01', 0, ''],
+]
+const map = {"view":{"x":2.4,"y":46.1,"width":314.1,"height":316.6},"land":["M96.9 345.0L114.3 353.0L116.8 355.0L138.4 348.0L147.4 332.0L151.7 320.0L169.7 296.0L169.1 285.0L179.3 281.0L195.6 277.0L204.0 271.0L212.4 280.0L222.7 297.0L244.3 315.0L244.9 335.0L250.4 326.0L253.4 321.0L252.2 311.0L261.8 314.0L249.8 302.0L235.9 291.0L232.3 279.0L224.5 261.0L232.9 259.0L237.7 263.0L246.1 280.0L261.8 291.0L267.2 297.0L267.2 311.0L275.0 327.0L280.4 345.0L288.3 351.0L290.1 341.0L295.5 338.0L294.9 332.0L288.3 320.0L288.9 309.0L297.9 306.0L306.9 307.0L309.3 313.0L311.7 330.0L315.4 345.0L320.2 348.0L325.6 349.0L329.2 353.0L334.0 351.0L335.2 346.5L340.6 348.0L344.8 353.0L347.8 355.0L354.5 352.0L358.7 347.0L363.5 349.5L366.5 347.0L368.3 346.0L368.0 349.5L366.5 351.5L365.9 356.5L365.6 360.0L366.5 366.0L365.9 370.5L364.1 376.0L362.3 382.5L360.8 387.0L359.6 394.0L356.9 401.0L353.9 403.5L349.1 404.0L344.8 402.0L337.0 399.0L330.4 403.0L319.0 404.0L302.1 399.0L288.9 389.0L276.8 387.0L270.8 396.0L270.8 406.0L264.8 412.0L244.3 399.0L241.9 391.0L228.7 386.0L219.7 383.0L211.2 377.0L216.1 363.0L217.3 356.0L212.4 347.0L216.7 344.0L208.8 342.0L202.2 346.0L181.7 348.0L169.1 346.0L152.3 356.0L139.0 364.0L133.0 362.0L118.0 356.0L114.3 361.0L109.5 374.0L99.3 382.0L92.7 410.0L89.1 422.0L72.2 440.0L48.1 505.0L48.1 715.0L692.1 715.0L692.1 -15.0L565.7 -13.0L547.7 20.0L511.5 17.0L475.4 29.0L415.3 31.0L394.2 38.0L367.1 25.0L337.0 13.0L305.7 4.0L288.9 9.0L264.8 15.0L246.7 25.0L234.7 35.0L225.7 55.0L213.6 70.0L198.6 85.0L180.5 95.0L180.5 110.0L184.2 126.0L192.6 135.0L198.6 134.0L214.2 125.0L218.5 126.0L221.5 135.0L226.3 149.0L228.1 161.0L235.9 161.0L246.7 153.0L250.4 140.0L251.0 129.0L262.4 122.0L263.6 113.0L254.0 105.0L255.8 90.0L272.6 77.0L284.1 59.0L303.3 65.0L297.9 75.0L279.8 85.0L279.2 105.0L285.9 113.0L300.3 115.0L312.9 111.0L330.4 114.0L319.0 121.0L291.9 123.0L291.3 133.0L296.1 142.0L280.4 141.0L277.4 155.0L278.0 163.0L270.2 171.0L262.4 171.0L246.7 172.0L235.9 176.0L216.7 175.0L210.6 167.0L214.2 155.0L213.6 139.0L202.2 144.0L199.2 155.0L202.2 165.0L202.2 179.0L192.6 181.0L179.3 185.0L176.3 195.0L170.9 201.0L165.5 204.0L160.1 206.0L159.5 214.0L151.1 220.0L142.6 219.0L140.8 229.0L122.2 231.0L124.6 237.0L137.2 243.0L143.2 255.0L142.0 269.0L139.6 281.0L126.4 280.0L102.3 278.0L94.5 285.0L97.5 295.0L98.1 305.0L93.3 327.0L97.5 335.0ZM325.6 303.0L337.0 303.0L355.1 295.0L362.3 295.0L368.9 302.0L379.1 306.0L389.4 305.0L400.2 300.0L401.4 289.0L390.6 281.0L380.3 271.0L372.5 264.0L364.1 264.0L355.1 271.0L351.5 269.0L346.0 261.0L352.1 255.0L341.2 249.0L335.2 250.0L328.6 263.0L322.6 281.0L319.0 295.0L319.0 299.0Z","M116.2 214.0L125.2 211.0L132.4 208.0L144.4 207.0L158.9 203.0L160.7 189.0L152.3 181.0L149.3 175.0L140.8 159.0L138.4 155.0L139.6 139.0L132.4 129.0L120.4 129.0L113.1 140.0L116.8 151.0L116.8 162.0L121.0 167.0L130.0 166.0L132.4 176.0L131.2 182.0L122.8 182.0L125.2 192.0L119.2 198.0L131.2 201.0L123.4 205.0Z","M111.9 193.0L114.3 181.0L114.9 169.0L108.3 162.0L99.9 163.0L98.7 172.0L90.3 173.0L90.9 181.0L94.5 189.0L87.9 196.0L92.7 200.0L101.1 197.0Z","M13.8 76.0L24.1 77.0L42.1 81.0L60.2 72.0L68.6 64.0L63.2 53.0L54.2 50.0L40.9 53.0L27.1 54.0L15.6 51.0L6.0 60.0L7.2 66.0L16.2 69.0L15.6 73.0Z","M216.7 163.0L223.9 166.0L226.9 161.0L226.3 154.0L221.5 155.0L216.1 158.0Z","M225.1 334.0L244.3 332.0L241.3 348.0L226.3 339.0Z","M201.0 305.0L209.4 305.0L208.2 324.0L201.0 325.0Z","M202.2 285.0L207.6 286.0L206.4 301.0L202.8 299.0Z","M291.9 360.0L308.7 362.0L306.9 365.0L294.9 363.0Z","M344.8 364.0L348.5 361.0L355.1 360.0L358.7 358.0L354.5 364.0L355.1 369.0L349.1 369.0L345.4 367.0Z"],"pts":[{"x":164.6,"y":226.4},{"x":149.7,"y":199.9},{"x":225.6,"y":296.1},{"x":231,"y":189.8},{"x":128.2,"y":310.8},{"x":179.8,"y":191.3},{"x":293.3,"y":335.2},{"x":253.4,"y":233.5},{"x":249,"y":232.9},{"x":237.2,"y":214.1},{"x":95.5,"y":327.9},{"x":112.8,"y":181.5},{"x":226.1,"y":158.2},{"x":259.2,"y":121.7},{"x":176.6,"y":206.5},{"x":265,"y":240},{"x":276.9,"y":192.7},{"x":215.1,"y":115.9},{"x":300.5,"y":113.3},{"x":18.4,"y":73.5}]}
+const has = (pieces, letter) => pieces.includes(letter)
+const stampsOf = (pieces) => stamp('postcard', has(pieces, 'p')) + stamp('silver', has(pieces, 's')) + stamp('gold', has(pieces, 'g'))
+
+// City list of the map.
+document.getElementById('city-list').innerHTML = cities.map(([name, , correct, pieces]) =>
+  `<li><button class="city-row"><span class="cn">${name}</span><span class="sc">${correct}/10</span><span class="stamps" aria-hidden="true">${stampsOf(pieces)}</span>${icon('chevron-right')}</button></li>`).join('')
+document.querySelectorAll('.city-row').forEach((row, index) => { if (index === 1) row.dataset.dialog = 'city' })
+
+// The map: land, and the cities grouped when closer than one target.
+document.getElementById('map-svg').setAttribute('viewBox', `${map.view.x} ${map.view.y} ${map.view.width} ${map.view.height}`)
+document.getElementById('map-svg').innerHTML = map.land.map((d) => `<path class="land" d="${d}"/>`).join('')
+function drawMap() {
+  const frame = document.getElementById('map-frame')
+  const width = frame.clientWidth
+  if (!width) return
+  const k = width / map.view.width
+  const placed = map.pts.map((p, i) => ({ i, x: (p.x - map.view.x) * k, y: (p.y - map.view.y) * k }))
+  // Groups merge while their targets would touch: a city needs 46 px, a group label about 96 × 40 px.
+  let groups = placed.map((p) => [p])
+  const centre = (g) => ({ x: g.reduce((s, p) => s + p.x, 0) / g.length, y: g.reduce((s, p) => s + p.y, 0) / g.length })
+  const half = (g) => (g.length > 1 ? { w: 52, h: 24 } : { w: 25, h: 25 })
+  for (let merged = true; merged; ) {
+    merged = false
+    outer: for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {
+      const a = centre(groups[i]), b = centre(groups[j]), ha = half(groups[i]), hb = half(groups[j])
+      if (Math.abs(a.x - b.x) < ha.w + hb.w && Math.abs(a.y - b.y) < ha.h + hb.h) { groups[i] = groups[i].concat(groups[j]); groups.splice(j, 1); merged = true; break outer }
+    }
+  }
+  document.getElementById('map-pts').innerHTML = groups.map((g) => {
+    const x = g.reduce((s, p) => s + p.x, 0) / g.length, y = g.reduce((s, p) => s + p.y, 0) / g.length
+    if (g.length > 1) return `<button class="grp" style="left:${x}px;top:${y}px">${g.length} ${g.length < 5 ? 'města' : 'měst'}</button>`
+    const [name, , correct, pieces] = cities[g[0].i]
+    const done = pieces === 'psg'
+    return `<button class="pt" style="left:${x}px;top:${y}px" aria-label="${name}: ${correct} z 10 správně"><span class="dot${done ? ' done' : ''}"><span>${correct}</span></span><span class="pips"><i class="pip postcard${has(pieces, 'p') ? ' on' : ''}"></i><i class="pip silver${has(pieces, 's') ? ' on' : ''}"></i><i class="pip gold${has(pieces, 'g') ? ' on' : ''}"></i></span></button>`
+  }).join('')
+}
+
+// Collection cards.
+document.getElementById('cards').innerHTML = cities.map(([name, scene, , pieces]) => {
+  const art = has(pieces, 'p') ? `<span class="art"><img src="../../../../public/scenes/${scene}.webp" alt=""></span>` : `<span class="art blank">${icon('mail')}</span>`
+  const tag = pieces === 'psg' ? `<span class="tag done">${icon('check')}hotová</span>` : pieces === 's' ? '<span class="tag wait">čeká na pohlednici</span>' : ''
+  return `<li><button class="pcard${has(pieces, 'p') ? '' : ' missing'}"${name === 'Paříž' ? ' data-dialog="postcard"' : ''}>${art}<span class="nm">${name}</span><span class="stamps" aria-hidden="true">${stampsOf(pieces)}</span>${tag}</button></li>`
+}).join('')
+
+// Stamp lines of the city detail and the postcard.
+const line = (piece, name, cond, state) => `<li class="line">${stamp(piece, state === 'got')}<b>${name}</b><small>${cond}</small><span class="st${state === 'got' ? ' got' : ''}">${state === 'got' ? icon('check') + 'získáno' : state}</span></li>`
+document.getElementById('city-lines').innerHTML = line('postcard', 'Pohlednice', '2 lehké otázky správně', 'got') + line('silver', 'Stříbrné razítko', '2 těžké otázky správně', 'got') + line('gold', 'Zlaté razítko', 'obě expertní otázky správně', '0/2')
+document.getElementById('postcard-lines').innerHTML = line('postcard', 'Pohlednice', '2 lehké otázky správně', 'got') + line('silver', 'Stříbrné razítko', '2 těžké otázky správně', 'got') + line('gold', 'Zlaté razítko', 'obě expertní otázky správně', 'got')
+
+// Daily challenge: five slots before play, five cities after.
+const slots = [['Lehká', 25], ['Lehká', 25], ['Těžká', 20], ['Těžká', 20], ['Expert', 18]]
+const done = [['Lisabon', 1], ['Kodaň', 0], ['Řím', 1], ['Budapešť', 1], ['Oslo', 1]]
+function challenge(isDone) {
+  document.getElementById('ch-route').innerHTML = isDone
+    ? done.map(([city, ok]) => `<li><span class="ch-stop ${ok ? 'ok' : 'no'}" aria-hidden="true">${icon(ok ? 'check' : 'x')}</span><span class="ch-slot">${city}<span class="vh">, ${ok ? 'správně' : 'chybně'}</span></span></li>`).join('')
+    : slots.map(([level, s], i) => `<li><span class="ch-stop" aria-hidden="true">${i + 1}</span><span class="ch-slot">${level}<small>${s} s</small></span></li>`).join('')
+  document.getElementById('ch-route').setAttribute('aria-label', isDone ? 'Města dnešní výzvy' : 'Pořadí otázek')
+  document.getElementById('ch-state').textContent = isDone ? 'Dnešní výzva je hotová. Nová bude zítra.' : 'Stejné otázky dnes dostanou všichni hráči.'
+  document.getElementById('ch-score').textContent = isDone ? '4/5' : 'zatím nehráno'
+  document.getElementById('ch-streak').textContent = isDone ? '5 dní' : '4 dny'
+  document.getElementById('ch-act').textContent = isDone ? 'Pokračovat · Těžká 4/10' : 'Start'
+}
+
+// Navigation between the screens of this prototype.
+const dialogs = { settings: 'title', change: 'levels', city: 'map', review: 'map', postcard: 'collection' }
+function show(screen) {
+  document.querySelectorAll('.dialog').forEach((d) => d.classList.remove('is-open'))
+  let base = screen
+  if (screen in dialogs) {
+    base = dialogs[screen]
+    if (screen === 'review') document.getElementById('d-city').classList.add('is-open')
+    document.getElementById(`d-${screen}`).classList.add('is-open')
+  }
+  if (screen === 'storage') base = 'title'
+  if (base.startsWith('challenge')) challenge(base === 'challenge-done')
+  document.querySelector('.title-scr .notice').hidden = screen !== 'storage'
+  document.querySelector('.title-scr').classList.toggle('has-notice', screen === 'storage')
+  document.body.dataset.screen = base
+  document.querySelectorAll('.screen').forEach((s) => { s.style.display = 'none' })
+  const shown = document.querySelector({ title: '.title-scr', levels: '.levels-scr', map: '.map-scr', collection: '.col-scr', challenge: '.ch-scr', 'challenge-done': '.ch-scr' }[base])
+  shown.style.display = 'flex'
+  document.querySelector('.backdrop').style.display = base === 'title' ? 'none' : ''
+  requestAnimationFrame(() => { drawMap(); markMore() })
+}
+function markMore() {
+  document.querySelectorAll('.scroll, #city-list').forEach((s) => s.classList.toggle('has-more', s.scrollHeight > s.clientHeight + 1 && s.scrollTop + s.clientHeight < s.scrollHeight - 1))
+}
+document.querySelectorAll('.scroll, #city-list').forEach((s) => s.addEventListener('scroll', markMore, { passive: true }))
+addEventListener('resize', () => { drawMap(); markMore() })
+document.addEventListener('click', (event) => {
+  const go = event.target.closest('[data-go]'), open = event.target.closest('[data-dialog]'), close = event.target.closest('[data-close]'), href = event.target.closest('[data-href]')
+  if (href) location.href = href.dataset.href
+  else if (go) go.dataset.go === 'game' ? (location.href = 'index.html') : show(go.dataset.go)
+  else if (open) document.getElementById(`d-${open.dataset.dialog}`).classList.add('is-open')
+  else if (close) close.closest('.dialog').classList.remove('is-open')
+})
+addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return
+  const top = [...document.querySelectorAll('.dialog.is-open')].at(-1)
+  if (top) top.classList.remove('is-open')
+})
+show(new URLSearchParams(location.search).get('screen') || 'title')
+</script>
+</body>
+</html>
