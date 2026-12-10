@@ -14,9 +14,11 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Do Petrova schv�
 - WP-V4a společné části, úvod, úrovně, nastavení (sonnet, opravy opus; reviewer sonnet 2 kola bez blockeru a majoru): sloučeno.
 - WP-V2 souhrn se zdvojením (sonnet, opravy opus; reviewer opus 2 kola + 2× Codex, majory opravené): merge 12955ff, lint, typecheck, test, build na release zelené. Celá e2e se pustí po sloučení V4b.
 
+- WP-V4b mapa, sbírka, denní výzva (sonnet, opravy opus; reviewer sonnet 2 kola): sloučeno. Celá e2e na release: 792 prošlo, 4 padly (2× `scenes`, `skip`, `performance`; zastaralá očekávání a klíč i18n, opravuje WP-T).
+
 ## Běží
-- WP-V4b mapa, sbírka, denní výzva (`.worktrees/v4b`): postavené (sonnet), opravuje opus podle `.handoff/FINDINGS-1.md` (včetně dokončení sloučení release).
 - WP-V3 obchod a denní odměna (`.worktrees/v3`, `wp/v3-shop-daily`, E2E_PORT 43451): staví sonnet, zadání v `.handoff/TASK.md`.
+- WP-T úklid tokenů a drobné opravy (`.worktrees/t`, `wp/t-token-cleanup`, E2E_PORT 43481): sonnet.
 
 ## Čeká
 - Po V3 kontrola (citlivý: reviewer opus + Codex), WP-T, kontrola celku, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
