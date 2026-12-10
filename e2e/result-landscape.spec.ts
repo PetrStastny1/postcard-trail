@@ -3,7 +3,7 @@ import type { Difficulty, Locale, Stop } from '../src/content/types.ts'
 import { startLevelGame, type GameState } from '../src/game/logic/game.ts'
 import { levels } from '../src/game/logic/levelRounds.ts'
 import { firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
-import { catalog, readRoute, storageKey } from './game.ts'
+import { catalog, readRoute, seedStorage, storageKey } from './game.ts'
 
 /**
  * K15: right after an answer, with no input from the player, the whole sentence of the result lies inside the visible
@@ -153,24 +153,19 @@ for (const { locale, size, checkedOutcomes } of runs) {
       test.setTimeout(Number(process.env.K15_TIMEOUT ?? 20 * 60_000))
       await page.setViewportSize(size)
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
-      await page.addInitScript(
-        ([key, settings]) => {
-          if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ version: 1, data: settings }))
+      // `seedStorage` also keeps the window of the daily reward from covering the title the test comes back to.
+      await seedStorage(page, {
+        settings: {
+          locale,
+          soundEnabled: false,
+          musicEnabled: false,
+          volume: 0.6,
+          vibrationEnabled: false,
+          reducedMotion: true,
+          untimed: false,
+          shownHintIds: ['fifty-fifty', 'skip-video'],
         },
-        [
-          storageKey('settings'),
-          {
-            locale,
-            soundEnabled: false,
-            musicEnabled: false,
-            volume: 0.6,
-            vibrationEnabled: false,
-            reducedMotion: true,
-            untimed: false,
-            shownHintIds: ['fifty-fifty', 'skip-video'],
-          },
-        ] as const,
-      )
+      })
       await page.goto('/')
       await expect(page.locator('.title-play')).toBeVisible()
       await page.clock.pauseAt(new Date('2026-12-05T08:01:00Z'))
