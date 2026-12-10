@@ -1,6 +1,6 @@
 import type { Stars } from '../game/logic/playerProgress.ts'
 import { t } from '../i18n/index.ts'
-import { element } from './element.ts'
+import { element, icon } from './element.ts'
 
 const maxStars = 3
 
@@ -12,7 +12,11 @@ export function starRating(stars: Stars, { withCount = false } = {}): HTMLSpanEl
   return element(
     'span',
     { class: 'star-rating' },
-    element('span', { 'aria-hidden': 'true' }, '★'.repeat(stars) + '☆'.repeat(maxStars - stars)),
+    element(
+      'span',
+      { class: 'star-row', 'aria-hidden': 'true' },
+      ...Array.from({ length: maxStars }, (_, index) => icon('star', { class: index < stars ? 'star is-earned' : 'star' })),
+    ),
     ...(withCount ? [element('span', { class: 'star-count', 'aria-hidden': 'true' }, t('result.outOf', { count: stars, total: maxStars }))] : []),
     element('span', { class: 'visually-hidden' }, t('stars.spoken', { stars })),
   )

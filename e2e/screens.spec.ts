@@ -70,6 +70,26 @@ test.describe('levels', () => {
     })
   }
 
+  for (const { state, seed, yellow } of [
+    { state: 'no saved game', seed: null, yellow: ['level-hard'] },
+    { state: 'a saved level game', seed: () => levelGame('easy'), yellow: ['level-easy'] },
+    { state: 'a saved daily challenge', seed: () => dailyGame('2026-12-05'), yellow: [] },
+  ])
+    test(`the yellow action of the levels with ${state}: ${yellow.join() || 'none'}`, async ({ page }) => {
+      await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
+      const unlocked = { 'unlocked-levels': ['easy', 'hard'] }
+      if (seed) await seedGame(page, seed(), unlocked)
+      else await seedStorage(page, unlocked)
+      await page.goto('/')
+      await page.locator('[data-focus-id="title-levels"]').click()
+      await expect(page.locator('.level-play')).toHaveCount(2)
+      const actions = await page.locator('.level-play').evaluateAll((buttons) =>
+        buttons.map((button) => ({ id: button.getAttribute('data-focus-id'), color: getComputedStyle(button).backgroundColor })),
+      )
+      const [accent, mist] = ['rgb(255, 200, 61)', 'rgb(238, 244, 249)']
+      expect(actions).toEqual(['level-easy', 'level-hard'].map((id) => ({ id, color: yellow.includes(id) ? accent : mist })))
+    })
+
   test('Discard and start removes only the saved game, counts its answers, reports it abandoned and starts the chosen level', async ({ page }) => {
     await seedGame(page, levelGameBeforeLastNext(3), { 'unlocked-levels': ['easy', 'hard'] })
     await page.goto('/')

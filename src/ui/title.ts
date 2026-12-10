@@ -1,6 +1,6 @@
 import type { TitleTotals } from '../game/logic/collection.ts'
 import { plural, t } from '../i18n/index.ts'
-import { element } from './element.ts'
+import { element, icon } from './element.ts'
 import { markMoreContent } from './moreContent.ts'
 import { titleScene } from './titleScene.ts'
 
@@ -22,8 +22,8 @@ export interface TitleOptions {
 const logoMarkup = `<span class="logo-line">Postcard</span> <span class="logo-line">Trail</span>`
 
 /**
- * The title screen: the illustrations across the whole screen, and on a sandstone plate the logo, the one filled Play
- * or Continue, the ways to the other screens and the progress.
+ * The title screen: the illustrations across the whole screen, and on a glass panel the logo, the one filled Play or
+ * Continue, the ways to the other screens and the progress. The grid has room for a sixth button, Shop, in the last place.
  */
 export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings, still }: TitleOptions): HTMLElement {
   const logo = element('h1', { class: 'logo' })
@@ -45,20 +45,21 @@ export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDail
     return tile
   })
 
-  const fact = (shown: string, spoken: string) =>
-    element('li', {}, element('span', { 'aria-hidden': 'true' }, shown), element('span', { class: 'visually-hidden' }, spoken))
+  const fact = (shown: string | (Node | string)[], spoken: string) =>
+    element('li', {}, element('span', { class: 'title-fact', 'aria-hidden': 'true' }, ...(typeof shown === 'string' ? [shown] : shown)), element('span', { class: 'visually-hidden' }, spoken))
   const progress = element(
     'ul',
     { class: 'title-progress', 'aria-label': t('title.progress') },
     fact(t('title.postcards', { count: totals.postcards, total: totals.cities }), t('title.postcardsSpoken', { count: totals.postcards, total: totals.cities })),
     fact(t('title.pieces', { count: totals.pieces, total: totals.maxPieces }), t('title.piecesSpoken', { count: totals.pieces, total: totals.maxPieces })),
-    fact(t('title.stars', { stars: totals.stars }), plural('title.starsSpoken', totals.stars)),
-    element('li', {}, plural('title.streak', totals.dailyStreak)),
+    fact([icon('star', { class: 'title-star' }), t('title.stars', { stars: totals.stars })], plural('title.starsSpoken', totals.stars)),
+    element('li', { class: 'title-streak' }, icon('flame', { class: 'title-flame' }), plural('title.streak', totals.dailyStreak)),
   )
 
-  // In landscape the panel scrolls on its own when a short viewport cannot hold it.
-  const panel = element('div', { class: 'title-panel' }, play, element('div', { class: 'title-menu' }, ...tiles), progress)
+  // The panel scrolls on its own when a short viewport cannot hold it.
+  const route = element('span', { class: 'title-route', 'aria-hidden': 'true' }, icon('plane'))
+  const panel = element('div', { class: 'title-panel' }, logo, route, play, element('div', { class: 'title-menu' }, ...tiles), progress)
   markMoreContent(panel)
 
-  return element('main', { class: 'title' }, titleScene({ still }), element('div', { class: 'title-plate' }, logo, panel))
+  return element('main', { class: 'title' }, titleScene({ still }), panel)
 }

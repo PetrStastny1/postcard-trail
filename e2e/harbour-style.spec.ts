@@ -79,9 +79,11 @@ test('the headings font, Source Serif 4, is served with the game in SemiBold to 
     }
   })
   expect(font).toEqual({ faces: [{ status: 'loaded', weight: '600 700' }], missing: [], fallback: true })
-  for (const selector of ['.title .logo']) await expect(page.locator(selector)).toHaveCSS('font-family', /^"Postcard Serif"/)
+  // The logo has the same file under a name with a block period, so it is never shown in a fallback face (STYLE § Úvod).
+  await expect(page.locator('.title .logo')).toHaveCSS('font-family', /^"Postcard Logo", "Postcard Serif"/)
   await page.locator('[data-focus-id="title-levels"]').click()
-  await expect(page.locator('.window-title')).toHaveCSS('font-family', /^"Postcard Serif"/)
+  // The name of a screen in the bar's glass pill is set in the system font (STYLE § Obrazovky mimo hru).
+  await expect(page.locator('.window-title')).toHaveCSS('font-family', /^system-ui/)
   await expect(page.locator('.level-name').first()).toHaveCSS('font-family', /^"Postcard Serif"/)
   // Text that is read and pressed stays in the system sans.
   await expect(page.locator('.level-play').first()).toHaveCSS('font-family', /^system-ui/)
@@ -98,7 +100,7 @@ test('every text in the serif, on every screen that has one, is SemiBold or heav
   const collect = async () => {
     const texts = await page.evaluate(() =>
       [...document.querySelectorAll('body *')]
-        .filter((node) => getComputedStyle(node).fontFamily.startsWith('"Postcard Serif"') && node.checkVisibility())
+        .filter((node) => /^"Postcard (Serif|Logo)"/.test(getComputedStyle(node).fontFamily) && node.checkVisibility())
         .filter((node) => [...node.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim()))
         .map((node) => ({ name: node.classList[0] ?? `${node.parentElement?.classList[0]} ${node.localName}`, weight: Number(getComputedStyle(node).fontWeight) })),
     )
@@ -144,10 +146,8 @@ test('every text in the serif, on every screen that has one, is SemiBold or heav
   expect([...found.keys()].sort()).toEqual(
     expect.arrayContaining([
       'logo-line',
-      'window-title',
       'level-name',
-      'game-change-title',
-      'setting-heading',
+      'sheet-title',
       'section-title',
       'city-score strong',
       'postcard-name',

@@ -156,7 +156,7 @@ for (const [mode, setting] of [
       await page.locator('[data-focus-id="level-hard"]').click()
       await expect(page.getByRole('dialog', { name: 'Discard your Easy game in progress?' })).toBeVisible()
       await expectNoLongMotion(page, 'discard confirmation')
-      await page.locator('.window-bar').getByRole('button', { name: 'Home' }).last().click()
+      await page.locator('.window-bar, .sheet-head').getByRole('button', { name: 'Home' }).last().click()
       await expect(page.locator('dialog')).toHaveCount(0)
 
       await page.locator('[data-focus-id="title-collection"]').click()

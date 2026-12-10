@@ -5,7 +5,7 @@
   "title.collection": "Collection",
   "title.daily": "Daily challenge",
   "title.progress": "Your progress",
-  "title.stars": "★ {stars}",
+  "title.stars": "{stars}",
   "title.scene": "Sunny mornings in the cities of the game: a harbour with sailing ships, a stone tower by the sea, a bridge over a river and an ancient arena",
   "title.sceneStill": "A sunny morning in a harbour with sailing ships and colourful houses along the quay",
   "window.close": "Close",

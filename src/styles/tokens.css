@@ -25,6 +25,21 @@
   line-gap-override: 0%;
 }
 
+/*
+ * The same file for the logo only, with a block period: until it arrives the logo is invisible rather than set in a
+ * fallback face (STYLE § Úvod). The rest of the serif keeps `swap`.
+ */
+@font-face {
+  font-family: 'Postcard Logo';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: block;
+  src: url('/fonts/postcard-serif.woff2') format('woff2');
+  ascent-override: 93%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
 
@@ -605,5 +620,231 @@
     --radius-tile: 22px;
     --radius-sheet: 28px;
     --radius-scene: 24px;
+  }
+}
+
+/*
+ * Screens outside the game, shared (STYLE § Obrazovky mimo hru, Společné části). The bar, the tiles and the type come
+ * from the game tokens above; these are the sizes only the cards, rows and windows of the other screens use.
+ */
+:root {
+  --screen-gap: 12px; /* between the cards of a screen */
+  --screen-title-max: 100%; /* the pill of the bar: it fills the room between the buttons on a phone */
+  --row-height: 52px;
+  --row-switch-height: 56px;
+  --row-indent: 16px; /* the separator starts this far from the left */
+  --type-section: 13px;
+  --tracking-section: 0.08em;
+  --star-size: 20px;
+  --more-fade: 56px;
+  --more-ring: 36px;
+  --more-glyph: 20px;
+  --more-inset: 4px;
+  --window-pad: 20px;
+  --window-margin: 12px;
+  --window-narrow: 448px;
+  --window-medium: 560px;
+  --window-wide: 960px;
+  --window-button: 44px;
+  --window-gap: 12px;
+  --type-window-text: 16px;
+  --type-window-question: 22px;
+  --window-head-pad: 16px 16px 0 20px;
+  --window-head-gap: 10px;
+  --window-part-gap: 16px; /* between the parts of a window's body: the groups of the settings, a question and its text */
+  --bar-home-pad: 16px;
+  --bar-title-pad: 18px;
+  --mist-radius: 18px; /* a group of rows inside a card */
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --screen-gap: 10px;
+    --screen-title-max: 560px;
+    --bar-title-pad: 16px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --screen-gap: 16px;
+    --screen-title-max: 760px;
+    --row-height: 56px;
+    --row-switch-height: 64px;
+    --type-section: 15px;
+    --star-size: 26px;
+    --window-pad: 32px;
+    --window-button: 56px;
+    --window-gap: 16px;
+    --type-window-text: 18px;
+    --type-window-question: 22px;
+    --window-head-pad: 24px 24px 0 32px;
+    --window-head-gap: 12px;
+    --window-part-gap: 20px;
+    --bar-home-pad: 22px;
+    --bar-title-pad: 24px;
+  }
+}
+
+/* Title (STYLE § Úvod): a glass panel over the illustrations. Phone upright first, then landscape, short landscape, computer. */
+:root {
+  --title-inset: 12px; /* from the sides and the bottom of a phone held upright */
+  --title-radius: 28px;
+  --title-panel-width: 100%;
+  --title-pad: 20px 16px 16px;
+  --title-gap: 12px;
+  --type-logo: 40px;
+  --route-width: 132px;
+  --route-plane: 18px;
+  --type-progress: 15px;
+  --title-glyph: 18px;
+  --type-title-menu: 16px;
+  --title-menu-gap: 12px 10px;
+  --title-progress-gap: 4px 12px;
+  --title-progress-pad: 2px 4px 0;
+  --tracking-logo-b: 0.1em;
+  --boot-text: 15px;
+  --boot-error-text: 16px;
+  --boot-route-width: 180px;
+  --type-notice: 15px;
+  --notice-max: none;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --title-inset: 16px;
+    --title-panel-width: 360px;
+    --title-pad: 14px 16px;
+    --title-gap: 10px;
+    --type-logo: 28px;
+    --type-progress: 13px;
+    --title-glyph: 16px;
+    --type-title-menu: 15px;
+    --title-menu-gap: 10px 8px;
+  }
+}
+
+/* A low frame trades air for height, so the panel shows whole (640 x 360 and 844 x 390 hold everything). */
+@media (min-aspect-ratio: 1/1) and (max-height: 399px) {
+  :root {
+    --title-pad: 10px 16px;
+    --title-gap: 6px;
+  }
+}
+
+/* The smallest landscape frames: three columns of smaller tiles, no route line. */
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  :root {
+    --title-panel-width: 460px;
+    --title-pad: 8px 12px;
+    --title-gap: 8px;
+    --type-title-menu: 14px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --title-inset: 48px;
+    --title-radius: 32px;
+    --title-panel-width: 464px;
+    --title-pad: 36px 28px 28px;
+    --title-gap: 16px;
+    --type-logo: 52px;
+    --route-width: 180px;
+    --type-progress: 16px;
+    --title-glyph: 20px;
+    --type-title-menu: 18px;
+    --title-menu-gap: 14px 12px;
+    --title-progress-gap: 6px 16px;
+    --title-progress-pad: 4px 6px 0;
+    --boot-text: 17px;
+    --boot-error-text: 18px;
+    --boot-route-width: 240px;
+    --type-notice: 17px;
+    --notice-max: 760px;
+  }
+}
+
+/* Levels (STYLE § Úrovně): a phone has the picture beside the text, landscape and a computer three tall cards. */
+:root {
+  --level-art: 88px;
+  --level-art-radius: 16px;
+  --type-level-name: 26px;
+  --type-level-facts: 14px;
+  --type-level-best: 15px;
+  --type-level-condition: 15px;
+  --level-lock-ring: 40px;
+  --level-art-min: 64px;
+  --levels-max: 1200px;
+  --ledge-locked: rgb(18 50 77 / 20%);
+  --type-levels-intro: 15px;
+  --levels-intro-pad: 12px 16px;
+  --levels-intro-radius: 20px;
+  --level-pad: 14px;
+  --level-gap: 12px 14px;
+  --level-radius: 24px;
+  --level-list-gap: 14px;
+  --level-condition-pad: 14px;
+  --level-lock-glyph: 22px;
+  --art-desaturate: 0.85;
+  --art-locked-opacity: 0.75;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --type-level-name: 22px;
+    --type-level-facts: 13px;
+    --type-level-best: 14px;
+    --type-level-condition: 13px;
+    --type-levels-intro: 13px;
+    --levels-intro-pad: 8px 14px;
+    --level-pad: 10px;
+    --level-gap: 8px;
+    --level-radius: 20px;
+    --level-condition-pad: 10px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --type-level-name: 36px;
+    --type-level-facts: 16px;
+    --type-level-best: 18px;
+    --type-level-condition: 17px;
+    --level-lock-ring: 64px;
+    --level-art-min: 160px;
+    --type-levels-intro: 17px;
+    --levels-intro-pad: 14px 20px;
+    --level-pad: 16px;
+    --level-gap: 16px;
+    --level-radius: 28px;
+    --level-condition-pad: 18px;
+    --level-lock-glyph: 32px;
+  }
+}
+
+/* Settings (STYLE § Nastavení). */
+:root {
+  --segment-height: 44px;
+  --type-segment: 16px;
+  --type-setting: 17px;
+  --type-setting-note: 14px;
+  --switch-width: 52px;
+  --switch-height: 32px;
+  --switch-thumb: 22px;
+  --segment-pad: 4px;
+  --segment-glyph: 18px;
+  --switch-pad: 14px; /* right of a switch */
+  --switch-indent: 16px; /* left of its name */
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --segment-height: 52px;
+    --type-segment: 18px;
+    --switch-pad: 18px;
+    --switch-indent: 20px;
+    --type-setting: 19px;
+    --type-setting-note: 16px;
   }
 }

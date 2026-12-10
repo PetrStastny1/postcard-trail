@@ -26,9 +26,11 @@ const edgeSelector = [
   '.zoom-button',
   '.city-row',
   '.tile:not([data-tile="unplayed"])',
-  '.setting-choice',
+  '.setting-choices',
   '.switch-track',
   '.stamp[data-earned="true"]',
+  'dialog:not(.game-window) > .sheet-head button',
+  '.storage-notice .icon-button',
 ].join(', ')
 
 /** The icons of the game screen's controls and chips, each drawn in its control's text colour. */
@@ -126,8 +128,9 @@ for (const locale of ['en', 'cs'] as const) {
       await page.goto('/?ad=cancelled')
       await pauseClock(page)
       await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+      // The title stands over pictures, so its controls are told by their content, not by an edge against the picture
+      // (STYLE § Paleta, decision 13): `measure` reads their text. The settings are a white card, so there the edges count.
       await measureTitleOverEachShot(page, 'title')
-      await measureEdges(page, 'title')
       await page.locator('[data-focus-id="title-settings"]').click()
       await measure(page, 'settings')
       await measureEdges(page, 'settings')
@@ -251,9 +254,11 @@ for (const locale of ['en', 'cs'] as const) {
       await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-levels"]').click()
       await measure(page, 'levels')
+      await measureEdges(page, 'levels')
       await page.locator('[data-focus-id="level-hard"]').click()
       await expect(page.locator('dialog[open]')).toHaveCount(1)
       await measure(page, 'discard confirmation')
+      await measureEdges(page, 'discard confirmation')
     })
 
     test('map, its names, the city detail and played questions', async ({ page }) => {

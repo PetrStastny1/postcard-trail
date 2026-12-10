@@ -75,7 +75,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   let shownScreens = 0
   // Game starts still loading their routes, cancelled ones included; the app is busy until each has been handled.
   let loadingRoutes = 0
-  markMoreContent(screenSlot)
+  // The fade alone: the game has its own bars and a ring would stand over them.
+  markMoreContent(screenSlot, { ring: false })
 
   // Capturing on window runs before any other handler, so a cue played by that handler can already sound, and the
   // handler already works with the stored state settled.
