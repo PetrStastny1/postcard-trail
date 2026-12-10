@@ -17,8 +17,11 @@ type HelpStep = { name: 'offer' } | { name: 'wait'; hung: boolean } | { name: 'u
 export interface HelpOptions {
   controller: GameController
   help: LifelineKind
-  /** The portal shows rewarded videos (`rewardedAdsOffered()`); without them the window offers only the coins. */
-  videoOffered: boolean
+  /**
+   * The portal shows rewarded videos (`rewardedAdsOffered()`); without them the window offers only the coins. It may stop
+   * during the session, also by the result of a spot, so it is read each time the offer is drawn.
+   */
+  videoOffered(): boolean
   reducedMotion: boolean
   /** A new ID for each attempt. */
   createAttemptId(): string
@@ -26,7 +29,12 @@ export interface HelpOptions {
   returnFocusId: string
   /** × and Escape: this window is already closed. 50:50 and +10 s resume the question, the skip opens the pause again. */
   backToGame(): void
-  /** The window closed for any reason, before `backToGame` or `helped`. */
+  /**
+   * The browser closed the window while a video was awaited (a repeated Back gesture of a phone): the spot may still
+   * play, so the attempt is given up and the question waits in the pause instead of running under it.
+   */
+  closedUnderSpot(): void
+  /** The window closed for any reason, before `backToGame`, `closedUnderSpot` or `helped`. */
   closed(): void
   /** The help was used (paid or by video) or the question skipped: this window is already closed. */
   helped(): void
@@ -45,7 +53,7 @@ export interface HelpWindow {
  * cancelled or unavailable video costs nothing and ends in a window that leads back to the offer. The question stays
  * paused throughout; only leaving the window or a used help resumes it.
  */
-export function openHelp({ controller, help, videoOffered, reducedMotion, createAttemptId, returnFocusId, backToGame, closed, helped }: HelpOptions): HelpWindow {
+export function openHelp({ controller, help, videoOffered, reducedMotion, createAttemptId, returnFocusId, backToGame, closedUnderSpot, closed, helped }: HelpOptions): HelpWindow {
   const listeners = new AbortController()
   let step: HelpStep = { name: 'offer' }
   let hungTimer: ReturnType<typeof setTimeout> | undefined
@@ -63,7 +71,7 @@ export function openHelp({ controller, help, videoOffered, reducedMotion, create
       help,
       balance: balance,
       price,
-      onVideo: videoOffered ? watchVideo : null,
+      onVideo: videoOffered() ? watchVideo : null,
       onPay: pay,
       onClose: leave,
     })
@@ -171,21 +179,24 @@ export function openHelp({ controller, help, videoOffered, reducedMotion, create
     { capture: true, signal: listeners.signal },
   )
 
-  if (videoOffered) controller.videoOffered(help)
+  if (videoOffered()) controller.videoOffered(help)
   const opened: OpenDialog = openDialog({
     labelledBy: helpTitleId,
     content: content(),
     returnFocusId,
     className: 'help-window game-window',
+    holdsOpen: () => step.name === 'wait',
     onClosed: () => {
       // The window hands focus back to its opener, but a skipped question has its result with Next by then and a used
       // help has disabled its button. Next is pinned in view, and scrolling to it would carry the stage past the result
       // to where the pinned row would stand in the flow.
       if (finished && help === 'skipVideo') document.querySelector<HTMLElement>('[data-focus-id="play-next"]')?.focus({ preventScroll: true })
       else if (finished) document.querySelector<HTMLElement>('#question')?.focus()
-      // Escape: the window closed itself, which acts like ×.
       if (dialog !== opened) return
-      leave()
+      // Escape: the window closed itself, which acts like ×.
+      if (step.name !== 'wait') return leave()
+      close()
+      closedUnderSpot()
     },
   })
   dialog = opened

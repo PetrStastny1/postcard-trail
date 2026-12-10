@@ -10,9 +10,11 @@ export interface VideoWaitOptions<Result extends { status: string }> {
   /** What the window of a video that was not played says the screen below still offers. */
   unavailableText: MessageKey
   /** Starts the attempt; its `started` and `finished` are the ones given. */
-  request(handlers: { started(): void; finished(result: Result | { status: 'unavailable' }): void }): { giveUp(): void }
+  request(handlers: { started(): void; finished(result: Result | { status: 'unavailable' }): void; late(): void }): { giveUp(): void }
   /** The video was played: the window is closed already. */
   done(result: Exclude<Result, { status: 'unavailable' }>): void
+  /** The window of a video that was not played closed; the portal may offer no more of them, so the offer is drawn again. */
+  notPlayed(): void
 }
 
 export interface VideoWait {
@@ -25,15 +27,15 @@ export interface VideoWait {
  * The wait for a rewarded video over a blocked screen: input does nothing until the spot has its result, and only a
  * spot that never answers gets the quiet way back (as in the help window). A video that was not played ends in the
  * window "Video unavailable" and the offer stays. While a route loads there is no video, so a game never starts under
- * the spot.
+ * the spot. `late` hears the result of an attempt the player gave up, which frees the portal's gameplay signals.
  */
-export function createVideoWait(root: HTMLElement): VideoWait {
+export function createVideoWait(root: HTMLElement, late: () => void): VideoWait {
   let active = false
   return {
     get active() {
       return active
     },
-    play<Result extends { status: string }>({ returnFocusId, unavailableText, request, done }: VideoWaitOptions<Result>): void {
+    play<Result extends { status: string }>({ returnFocusId, unavailableText, request, done, notPlayed }: VideoWaitOptions<Result>): void {
       if (active || root.hasAttribute('aria-busy')) return
       active = true
       const keys = new AbortController()
@@ -93,14 +95,17 @@ export function createVideoWait(root: HTMLElement): VideoWait {
         content: videoWaitWindow({ hung: false, onBack: giveUp }),
         returnFocusId,
         className: 'help-window game-window is-waiting',
+        holdsOpen: () => active,
         onClosed: () => {
-          // The browser closed the window itself (the Back gesture of a phone), which gives the attempt up like "Back".
+          // Left after a video that was not played, or closed by the browser itself (a repeated Back gesture of a phone
+          // may close even a held window), which gives the attempt up like "Back".
           if (dialog === null) return
           dialog = null
           giveUp()
+          notPlayed()
         },
       })
-      attempt = request({ started: waitForSpot, finished })
+      attempt = request({ started: waitForSpot, finished, late })
       if (active) waitForSpot()
     },
   }

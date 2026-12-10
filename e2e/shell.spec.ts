@@ -65,7 +65,7 @@ test.describe('title screen', () => {
     ['en', 'streak 0 days'],
     ['cs', 'série 0 dní'],
   ] as const) {
-    test(`the five tiles keep two columns (three on a low frame) with the sixth place free, and the progress two whole pairs per row down to 320 px in ${locale}`, async ({ page }) => {
+    test(`the six tiles with Shop last keep two columns (three on a low frame), and the progress two whole pairs per row down to 320 px in ${locale}`, async ({ page }) => {
       await seedStorage(page, { settings: { locale } })
       for (const size of [
         { width: 320, height: 568 },
@@ -77,10 +77,11 @@ test.describe('title screen', () => {
         await page.goto('/')
         await expect(page.locator('.title-play')).toBeVisible()
         const tiles = await page.locator('.title-menu button').evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().toJSON() as DOMRect))
-        const [levels, daily, map, collection, settings] = tiles
+        expect(tiles).toHaveLength(6)
+        const [levels, daily, map, collection, settings, shop] = tiles
         expect(Math.abs(daily.top - levels.top)).toBeLessThan(1)
         if (size.height < 360) {
-          // The smallest landscape frame sets three tiles in a row; the shop's place, the sixth, stays free.
+          // The smallest landscape frame sets three tiles in a row; Shop, the sixth, ends the second one.
           expect(Math.abs(map.top - levels.top)).toBeLessThan(1)
           expect(collection.top).toBeGreaterThan(levels.top)
           expect(Math.abs(settings.top - collection.top)).toBeLessThan(1)
@@ -88,9 +89,11 @@ test.describe('title screen', () => {
           expect(Math.abs(collection.top - map.top)).toBeLessThan(1)
           expect(map.top).toBeGreaterThan(levels.top)
           expect(Math.abs(settings.left - levels.left)).toBeLessThan(1)
-          // Settings keeps one column's width: the sixth place, for Shop, is free beside it.
+          // Settings keeps one column's width: Shop, the sixth, stands beside it.
           expect(Math.abs(settings.width - levels.width)).toBeLessThan(1)
         }
+        expect(Math.abs(shop.top - settings.top)).toBeLessThan(1)
+        expect(shop.left).toBeGreaterThan(settings.left)
         const facts = await page.locator('.title-progress li').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON() as DOMRect))
         expect(Math.abs(facts[0].top - facts[1].top), `${size.width} × ${size.height}`).toBeLessThan(1)
         expect(Math.abs(facts[2].top - facts[3].top)).toBeLessThan(1)

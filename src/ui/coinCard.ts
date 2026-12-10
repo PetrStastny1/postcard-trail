@@ -31,6 +31,8 @@ export interface CoinCard {
   element: HTMLElement
   /** The doubling went through: the numbers run up to the new ones, the button turns into "Doubled". */
   showDoubled(state: CoinCardState, animate: boolean): void
+  /** The portal stopped offering videos: the button goes. */
+  withdrawDouble(): void
   /** Stops numbers still running, for a card that leaves the screen. */
   stopNumbers(): void
 }
@@ -170,6 +172,7 @@ export function coinCard(options: CoinCardOptions): CoinCard {
       announcer.textContent = `${t('summary.doubled')}. ${spoken.textContent}`
       if (animate) runNumbers(previous, 0)
     },
+    withdrawDouble: () => drawAction(0),
     stopNumbers,
   }
 }

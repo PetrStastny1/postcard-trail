@@ -92,7 +92,7 @@ function doubling(adsOffered = true, store: KeyValueStore = memoryStore()) {
   assert.equal(completion.status, 'completed')
   const results: DoubleResult[] = []
   const request = (attemptId = 'attempt-1') =>
-    requestDouble({ storage, adapter, feedback, gameId: finished.gameId, attemptId, started: () => cues.push('started'), finished: (result) => results.push(result) })
+    requestDouble({ storage, adapter, feedback, gameId: finished.gameId, attemptId, started: () => cues.push('started'), finished: (result) => results.push(result), late: () => cues.push('late') })
   const answer = (outcome: RewardedAdOutcome, attemptId = 'attempt-1') => requests.at(-1)?.onResult({ attemptId, outcome })
   return { storage, adapter, events, cues, requests, results, request, answer, gameId: finished.gameId }
 }
@@ -168,7 +168,8 @@ test('a result of another attempt, or one that arrives after the attempt was giv
   answer('completed')
   assert.deepEqual(results, [])
   assert.equal(storage.loadRewards().balance, before)
-  assert.deepEqual(cues, ['restore'], 'the sound came back once, with the give-up')
+  answer('completed')
+  assert.deepEqual(cues, ['restore', 'late'], 'the sound came back once, with the give-up, and the late result is told once')
 })
 
 test('the spot starting mutes the sound', () => {

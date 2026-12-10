@@ -7,6 +7,8 @@ export interface DialogOptions {
   returnFocusId: string
   /** Extra class next to `window`, e.g. for a window that fills the whole viewport. */
   className?: string
+  /** While it answers `true`, a close request of the browser (the Back gesture of a phone, Escape) does not close the window. */
+  holdsOpen?(): boolean
   onClosed(): void
 }
 
@@ -23,7 +25,7 @@ export function topDialog(): HTMLDialogElement | null {
 }
 
 /** A modal window. Escape closes it like ×, Tab and Shift+Tab stay inside, focus returns to the opener. */
-export function openDialog({ labelledBy, content, returnFocusId, className, onClosed }: DialogOptions): OpenDialog {
+export function openDialog({ labelledBy, content, returnFocusId, className, holdsOpen, onClosed }: DialogOptions): OpenDialog {
   const dialog = element('dialog', { class: className ? `window ${className}` : 'window', 'aria-labelledby': labelledBy }, ...content)
 
   dialog.addEventListener('keydown', (event) => {
@@ -38,6 +40,9 @@ export function openDialog({ labelledBy, content, returnFocusId, className, onCl
       event.preventDefault()
       first.focus()
     }
+  })
+  dialog.addEventListener('cancel', (event) => {
+    if (holdsOpen?.()) event.preventDefault()
   })
   // Escape fires `cancel` and then `close`; × calls `close()`. Both end here.
   dialog.addEventListener('close', () => {

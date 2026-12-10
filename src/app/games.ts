@@ -69,13 +69,15 @@ export interface DoubleRequest {
   started(): void
   /** The first result of the attempt, once the coins are stored; later ones never reach it. */
   finished(result: DoubleResult): void
+  /** The result of an attempt that was given up. */
+  late(): void
 }
 
 /**
  * Asks for the video that doubles the coins of the finished game. The doubling itself is stored once per game
  * (`doubleResult`), so a reload or a second tab cannot add it again.
  */
-export function requestDouble({ storage, adapter, feedback, gameId, attemptId, started, finished }: DoubleRequest): { giveUp(): void } {
+export function requestDouble({ storage, adapter, feedback, gameId, attemptId, started, finished, late }: DoubleRequest): { giveUp(): void } {
   return requestRewardedVideo<DoubleResult>({
     adapter,
     feedback,
@@ -83,6 +85,7 @@ export function requestDouble({ storage, adapter, feedback, gameId, attemptId, s
     attemptId,
     started,
     finished,
+    late,
     reward() {
       const doubled = storage.doubleResult(gameId)
       if (doubled.status !== 'doubled') return { status: 'settled' }

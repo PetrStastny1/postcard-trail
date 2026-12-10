@@ -262,6 +262,21 @@ export async function wrongChoice(page: Page, stop: Stop, locale: Locale = 'en')
   throw new Error(`No wrong choice is shown for ${stop.id}.`)
 }
 
+/**
+ * Gives the local adapter a portal that can stop offering videos in the session (CrazyGames `adsDisabled`); call it
+ * before the page opens. The function returned stops them, together with the result of the next spot.
+ */
+export async function stoppableAds(page: Page): Promise<() => Promise<void>> {
+  await page.route('**/src/platform/local.ts*', async (route) => {
+    const response = await route.fetch()
+    const source = await response.text()
+    const offered = 'rewardedAdsOffered: () => adsOffered'
+    expect(source).toContain(offered)
+    await route.fulfill({ response, body: source.replace(offered, 'rewardedAdsOffered: () => adsOffered && !window.adsStopped') })
+  })
+  return () => page.evaluate(() => void Object.assign(window, { adsStopped: true }))
+}
+
 export async function recordedEvents(page: Page): Promise<AnalyticsEvent[]> {
   return page.evaluate(() => (window as unknown as { __postcardTrail: { recordedEvents(): AnalyticsEvent[] } }).__postcardTrail.recordedEvents())
 }
