@@ -2,8 +2,11 @@ import { playIcons } from './playIcons.ts'
 
 /** How the frame of one question is drawn, so that all of it shows at once; chosen when the question comes. */
 interface QuestionFit {
-  /** `compact`: 16 px, a smaller number and padding; `bare`: no number either; `tight`: the name close to the edge. */
-  tiles: 'full' | 'compact' | 'bare' | 'tight'
+  /**
+   * `snug`: smaller gaps and lower tiles on a computer, elsewhere the same as `full`; `compact`: smaller type, number and
+   * padding; `bare`: no number either; `tight`: the name close to the edge.
+   */
+  tiles: 'full' | 'snug' | 'compact' | 'bare' | 'tight'
   /** How much smaller the scene is, in px; the stylesheet keeps it above the floor of the frame. */
   sceneCut: number
   stacked: boolean
@@ -60,15 +63,15 @@ function measuringCopy({ root, bar, main, card, scene, sceneBox, frame, caption,
     const mark = button.querySelector('.choice-mark')
     if (mark) mark.innerHTML = playIcons.check
   }
-  // The form of the question before, or of another size of the window, would be measured with it.
+  // The copy would otherwise start from the form of the question before, or of another size of the window.
   applyFit(copied.root, copied.choices, fullFit)
   return { ...copied, caption: copiedCaption, buttons }
 }
 
 /**
  * Draws the question in the first form in which the whole question, all four choices and the worst result show without
- * scrolling: full tiles, compact ones, tiles without the number, a smaller scene; one column of tiles only for a word
- * that fits no other way. Measured on a copy that is gone before the frame is painted, so the result's sentence is never
+ * scrolling: full tiles, snug ones, compact ones, tiles without the number, a smaller scene; one column of tiles only
+ * for a word that fits no other way. Measured on a copy that is gone before the frame is painted, so the result's sentence is never
  * on screen before the answer. `resultText` is the longest verdict with the sentence.
  */
 export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], correctIndex: number): void {
@@ -159,7 +162,7 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   }
 
   const choose = (): QuestionFit => {
-    for (const tiles of ['full', 'compact', 'bare', 'tight'] as const) {
+    for (const tiles of ['full', 'snug', 'compact', 'bare', 'tight'] as const) {
       const tried = tryFit(tiles, 0)
       if (tried.shows) return tried.fit
     }

@@ -216,6 +216,26 @@ test('a short question after a long one gets the same card as on its own', async
   await expect.poll(() => boxes(page)).toEqual(alone)
 })
 
+// The least scene and tiles of a low frame do not follow the window to a larger one, whose question fits as it is.
+test('a question fitted to a low frame takes the form of a larger window when the window grows', async ({ page }) => {
+  const form = async () => ({ tiles: await page.locator('.play').getAttribute('data-tiles'), boxes: await boxes(page), choices: await page.locator('.choice').evaluateAll((all) => all.map((choice) => Math.round(choice.getBoundingClientRect().bottom))) })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await seedStorage(page, {
+    settings: { locale: 'cs', reducedMotion: true, shownHintIds: ['fifty-fifty', 'skip-video'] },
+    'active-game': { ownerTabId: 'fit', game: gameStartingWith('ATH08') },
+  })
+  await page.goto('/')
+  await page.locator('.title-play').click()
+  await page.locator('[data-focus-id="pause-continue"]').click()
+  await expectState(page, 'question')
+  const wide = await form()
+  expect(wide.tiles).toBe('full')
+  await page.setViewportSize({ width: 568, height: 320 })
+  await expect(page.locator('.play')).toHaveAttribute('data-tiles', 'tight')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect.poll(form).toEqual(wide)
+})
+
 test('the form of a question holds through 50:50, more time and a pause', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await seedStorage(page, { settings: { locale: 'cs', reducedMotion: true, shownHintIds: ['fifty-fifty', 'skip-video'] } })

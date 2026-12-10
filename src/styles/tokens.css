@@ -554,6 +554,9 @@
     --card-pad: 20px 28px 24px;
     --fuse: 10px;
     --key: 44px;
+    --snug-tile-row: 60px;
+    --snug-tile-padding: 8px 24px 8px 12px;
+    --snug-key: 40px;
     --compact-type-choice: 20px;
     --compact-leading-choice: 1.15;
     --compact-type-question: 28px;

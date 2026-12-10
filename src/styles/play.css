@@ -1196,7 +1196,7 @@
     min-height: max(var(--card-min), var(--card-room, 0px));
   }
 
-  /* Lower than its row, so it keeps 8 px from the ledge of the tiles; the row itself keeps its height through the answer. */
+  /* Lower than its row, so it keeps its 8 px from the ledge of the tiles; the row itself keeps its height through the answer. */
   .play .play-button.next {
     align-self: end;
     min-height: calc(var(--primary-hit) - var(--space-1));
@@ -1667,10 +1667,19 @@
     --tile-gap: var(--space-4);
   }
 
-  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
-    --tile-row-min: var(--compact-tile-row);
+  .play:is([data-tiles='snug'], [data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
     --stage-gap: var(--space-3);
     --tile-gap: var(--space-2-5);
+  }
+
+  .play[data-tiles='snug'] {
+    --tile-row-min: var(--snug-tile-row);
+    --tile-padding: var(--snug-tile-padding);
+    --key: var(--snug-key);
+  }
+
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
+    --tile-row-min: var(--compact-tile-row);
     --type-question: var(--compact-type-question);
   }
 
