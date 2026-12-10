@@ -5,6 +5,7 @@ import type { Stars } from '../game/logic/playerProgress.ts'
 import { playIcon, playIconButton } from '../game/render/playIcons.ts'
 import { t } from '../i18n/index.ts'
 import { element } from './element.ts'
+import { markMoreContent } from './moreContent.ts'
 
 export interface GameSummaryOptions {
   summary: GameSummary
@@ -170,20 +171,17 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
   const collection = element('button', { class: 'summary-button', type: 'button', 'data-focus-id': 'summary-collection' }, t('summary.collection'))
   collection.addEventListener('click', options.onCollection)
 
-  return element(
-    'div',
-    { class: 'summary-screen', 'data-kind': summary.kind },
-    backdrop,
-    bar,
-    element(
-      'main',
-      { class: 'summary-body' },
-      result,
-      options.coinCard,
-      wall,
-      news,
-      ...goal,
-      element('div', { class: 'summary-actions' }, next, ...(daily ? [] : [levels]), collection),
-    ),
+  const body = element(
+    'main',
+    { class: 'summary-body' },
+    result,
+    options.coinCard,
+    wall,
+    news,
+    ...goal,
+    element('div', { class: 'summary-actions' }, next, ...(daily ? [] : [levels]), collection),
   )
+  // A frame too low for everything scrolls the body, which says so (the signal every scroller of the game gives).
+  markMoreContent(body)
+  return element('div', { class: 'summary-screen', 'data-kind': summary.kind }, backdrop, bar, body)
 }

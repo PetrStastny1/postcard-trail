@@ -22,6 +22,7 @@ import {
   storageKey,
   textOutsideChoices,
 } from './game.ts'
+import { summaryClose } from './screens.ts'
 
 /** A game answered with the given outcome up to its summary phase (or only up to the last result), as the rules play it. */
 function playedGame(game: GameState, outcome: 'correct' | 'wrong', { untilLastResult = false } = {}): GameState {
@@ -121,18 +122,19 @@ test('a saved daily game keeps the place hidden and completes after the fifth Ne
   }
   await expect(page.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
   await expect(page.locator('.summary-score-value')).toHaveText('5/5')
-  await expect(page.locator('.summary-stats')).toContainText('Day streak1 day')
+  await expect(page.locator('.summary-facts .fact-long')).toHaveText(['Day streak 1'])
   const events = await recordedEvents(page)
   expect(events[0]).toEqual({ name: 'game_started', mode: 'daily', resumed: true })
   expect(events.filter((event) => event.name === 'question_resolved').map((event) => event.name === 'question_resolved' && [event.index, event.mode])).toEqual(
     [1, 2, 3, 4, 5].map((index) => [index, 'daily']),
   )
-  expect(events.slice(-2)).toEqual([
+  expect(events.slice(-3)).toEqual([
     { name: 'game_completed', mode: 'daily', correct: 5, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 5 },
+    { name: 'coins_earned', amount: 10, reason: 'answer' },
   ])
   expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 5, questionCount: 5, questions: dailyQuestionResults(game, ['correct', 'correct', 'correct', 'correct', 'correct']) } })
-  await page.locator('.window-bar').getByRole('button', { name: 'Home' }).click()
+  await summaryClose(page).click()
   await expect(stars(page)).toHaveText('★ 00 stars in total')
   await expect(page.locator('.title-progress li').nth(3)).toHaveText('streak 1 day')
 })
@@ -213,8 +215,8 @@ for (const viewport of [
       }
       await expect(page.getByRole('heading', { name: 'Game complete' })).toBeVisible()
       await expect(page.getByRole('button', { name: 'Next game' })).toBeInViewport()
-      await expect(page.locator('.summary-unlocked')).toHaveText('Unlocked: Hard (20 s per question)')
-      await page.getByRole('button', { name: 'Home' }).tap()
+      await expect(page.locator('.summary-unlocked .fact-long')).toHaveText('Unlocked: Hard · 20 s')
+      await summaryClose(page).tap()
       await expect(stars(page)).toHaveText('★ 33 stars in total')
     })
   })

@@ -15,10 +15,10 @@ const playedSave = {
   'unlocked-levels': ['easy', 'hard'],
 }
 
-/** The pinned Next game in view and the summary title whole, never cut or shortened. */
+/** "Next game" in view and the summary title whole, never cut or shortened. */
 async function expectSummaryHead(page: Page) {
   await expect(control(page, 'summary-next')).toBeInViewport({ ratio: 1 })
-  const title = page.locator('.summary-screen .window-title')
+  const title = page.locator('.summary-title')
   expect(await title.evaluate((node) => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight)).toBe(true)
 }
 const control = (page: Page, focusId: string) => page.locator(`[data-focus-id="${focusId}"]`)
@@ -174,7 +174,7 @@ for (const locale of ['en', 'cs'] as const) {
         await continueToSummary(page)
         // The seeded game started before the postcards of the previous version and Prague's silver stamp, so they count
         // as new with Paris: five.
-        await expect(page.locator('.new-item')).toHaveCount(5)
+        await expect(page.locator('.summary-gain')).toHaveCount(5)
         await expect(page.locator('.summary-unlocked')).toBeVisible()
         await expectSummaryHead(page)
         await expectUsableLayout(page)

@@ -297,10 +297,10 @@ for (const locale of ['en', 'cs'] as const) {
     test('the game summary', async ({ page }) => {
       await openTitleWithProgress(page)
       await continueToSummary(page)
-      await expect(page.locator('.new-item').first()).toBeVisible()
-      // The texts are located on the page but read from a screenshot that jumps animations to their end, so the new
-      // pieces must have finished sliding in; on a busy machine they may still be moving when the summary shows.
-      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
+      await expect(page.locator('.summary-gain').first()).toBeVisible()
+      // The texts are located on the page but read from a screenshot that jumps animations to their end, so the stars
+      // must have finished jumping; on a busy machine they may still be moving when the summary shows.
+      await page.locator('.summary-screen').evaluate((screen) => Promise.all(screen.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'game summary')
       await measureEdges(page, 'game summary')
     })
@@ -317,8 +317,7 @@ for (const locale of ['en', 'cs'] as const) {
       await page.keyboard.press('Escape')
       await continueToSummary(page)
       await expect(page.locator('.summary-note')).toBeVisible()
-      // As in the game summary: the new pieces fade in over 550 ms, and while they do, their texts are drawn translucent.
-      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
+      await page.locator('.summary-screen').evaluate((screen) => Promise.all(screen.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'daily summary')
       await page.keyboard.press('Escape')
       await page.locator('[data-focus-id="title-daily"]').click()

@@ -201,7 +201,7 @@ for (const device of [
       await seedGame(page, levelGameBeforeLastNext(4), { 'correct-questions': ['PAR03'], 'played-questions': ['PAR03'] })
       await page.goto('/')
       await continueToSummary(page)
-      await expect(page.locator('.new-item')).toHaveText(['ParispostcardNew postcard'])
+      await expect(page.locator('.summary-gain')).toHaveText(['Parispostcard'])
 
       await page.getByRole('button', { name: 'Collection' }).click()
       await expect(page.locator('.collection-count')).toHaveText('Postcards 1/20 · collection 1/60')

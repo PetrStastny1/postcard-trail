@@ -33,6 +33,9 @@ export async function continueToSummary(page: Page) {
   await page.locator('.next').click()
 }
 
+/** × of the game summary, which has no "Home" of its own: it leads to the title like Home does. */
+export const summaryClose = (page: Page) => page.locator('.summary-bar [data-focus-id="window-close"]')
+
 export const windowHome = (page: Page) => page.locator('.window-bar').getByRole('button', { name: /^(Home|Úvod)$/ })
 
 /**

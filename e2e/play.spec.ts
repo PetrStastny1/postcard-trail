@@ -19,6 +19,7 @@ import {
   textOutsideChoices,
   wrongChoice,
 } from './game.ts'
+import { summaryClose } from './screens.ts'
 
 const timer = (page: Page) => page.locator('.timer-value')
 const verdict = (page: Page) => page.locator('.result-verdict')
@@ -694,8 +695,12 @@ test('a game in progress is played through to the end with every event once', as
     })),
     { name: 'game_completed', mode: 'easy', correct: 5, stars: 1 },
     { name: 'level_unlocked', level: 'hard' },
+    // 10 for the five right answers, 5 for the star and 25 for the unlock.
+    { name: 'coins_earned', amount: 10, reason: 'answer' },
+    { name: 'coins_earned', amount: 5, reason: 'star' },
+    { name: 'coins_earned', amount: 25, reason: 'level_unlock' },
   ])
-  await page.getByRole('button', { name: 'Home' }).click()
+  await summaryClose(page).click()
   await expect(page.locator('.title-progress li').nth(2)).toHaveText('★ 11 star in total')
 })
 
@@ -707,8 +712,10 @@ test('an Easy game with three right answers adds a star but unlocks nothing, and
   await expect(page.locator('.summary-unlocked')).toHaveCount(0)
   expect(await savedSection(page, 'active-game')).toBeNull()
   const events = await recordedEvents(page)
-  expect(events.at(-1)).toEqual({ name: 'game_completed', mode: 'easy', correct: 3, stars: 0 })
-  await page.getByRole('button', { name: 'Home' }).click()
+  expect(events.filter((event) => event.name === 'game_completed')).toEqual([{ name: 'game_completed', mode: 'easy', correct: 3, stars: 0 }])
+  // Three right answers earn 6 coins and no star; the game adds no postcard or unlock.
+  expect(events.filter((event) => event.name === 'coins_earned')).toEqual([{ name: 'coins_earned', amount: 6, reason: 'answer' }])
+  await summaryClose(page).click()
   await page.getByRole('button', { name: 'Levels' }).click()
   await expect(page.locator('.level-card[data-locked="true"]')).toHaveCount(2)
   await page.getByRole('button', { name: 'Home' }).click()

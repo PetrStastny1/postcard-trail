@@ -611,7 +611,7 @@
   --summary-coin: 36px;
   --summary-earned: 20px;
   --summary-balance: 14px;
-  --summary-double-hit: 44px;
+  --summary-double-hit: 44px; /* never under the 44 px of a control */
   --summary-double-type: 15px;
   --summary-reward-hit: 48px;
   --summary-reward-thumb: 36px;
@@ -651,7 +651,6 @@
     --summary-coin: 30px;
     --summary-earned: 18px;
     --summary-balance: 13px;
-    --summary-double-hit: 40px;
     --summary-double-type: 14px;
     --summary-reward-hit: 44px;
     --summary-reward-thumb: 32px;

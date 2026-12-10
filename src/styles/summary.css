@@ -138,6 +138,15 @@
 
 .summary-actions {
   grid-area: actions;
+  /* When the frame is too low for everything, "Next game" stays in view while the rest scrolls under it. */
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* The fade of a scroller that continues would dim the pinned buttons. */
+.summary-body.has-more {
+  mask-image: none;
 }
 
 /* ---------- Cards ---------- */
@@ -318,10 +327,12 @@
   font-weight: 600;
 }
 
-.coins-double {
+.summary-button.coins-double {
   --face: var(--mist);
   --rim: var(--mist);
   --ledge-color: var(--ledge-soft);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   min-height: var(--summary-double-hit);
   padding: 0 var(--space-3-5);
   font-size: var(--summary-double-type);
@@ -766,11 +777,6 @@ button.reward-row {
   backdrop-filter: none;
   font-size: var(--type-primary);
   font-weight: var(--weight-strong);
-}
-
-.coins-double {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 /* ---------- Landscape: result and coins left, the journey and the news right ---------- */
