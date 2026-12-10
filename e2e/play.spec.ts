@@ -204,6 +204,27 @@ test('a placeholder scene shows its description under the image once for screen 
   expect(snapshot.split(stop.sceneAlt.en).length - 1).toBe(1)
 })
 
+test('the bar of the scene zoom on a computer has the sizes of the approved screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await startParis(page)
+  await page.locator('.scene-frame .zoom-button').click()
+  const dialog = page.getByRole('dialog', { name: 'Scene' })
+  await dialog.evaluate((node) => Promise.all(node.getAnimations().map((animation) => animation.finished)))
+  const box = async (name: string | RegExp) => {
+    const found = await dialog.getByRole('button', { name }).boundingBox()
+    if (!found) throw new Error(`No ${name} in the zoom.`)
+    return found
+  }
+  const close = await box('Close')
+  const home = await box('Home')
+  const title = await dialog.getByRole('heading', { name: 'Scene' }).boundingBox()
+  // approved/zoom.cs.1440x900.png: × 56 px, "Home" a pill of 56 px, the title pill 760 px in the middle of the frame.
+  expect([close.width, close.height, home.height]).toEqual([56, 56, 56])
+  expect(home.width).toBeLessThan(100)
+  expect(title?.width).toBe(760)
+  expect(Math.abs((title?.x ?? 0) + (title?.width ?? 0) / 2 - 720)).toBeLessThanOrEqual(1)
+})
+
 test('a final scene, not listed in placeholders.json, has no description under it', async ({ page }) => {
   await page.route('**/scenes/placeholders.json', (route) => route.fulfill({ json: { stopIds: [seededStops[1].id] } }))
   await startParis(page)

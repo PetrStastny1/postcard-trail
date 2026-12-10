@@ -515,12 +515,15 @@ dialog.window:not(.game-window) :focus-visible,
   height: var(--glyph);
 }
 
-.window-bar.window-bar-glass .window-home {
+.window-screen > .window-bar.window-bar-glass .window-home {
   padding-inline: var(--bar-home-pad);
 }
 
 .window-bar .window-title {
   margin: 0;
+}
+
+.window-screen > .window-bar .window-title {
   line-height: 1.1;
 }
 
@@ -538,6 +541,18 @@ dialog.window:not(.game-window) :focus-visible,
   }
 
   .window-screen > .window-bar .window-home {
+    justify-self: end;
+  }
+
+  .zoom-window > .window-bar {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--screen-title-max)) minmax(max-content, 1fr);
+  }
+
+  .zoom-window > .window-bar .icon-button {
+    justify-self: start;
+  }
+
+  .zoom-window > .window-bar .window-home {
     justify-self: end;
   }
 }
