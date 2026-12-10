@@ -660,8 +660,52 @@ body[data-ads="0"] .daily .video { display: none; }
   .gain .stamp { --size: 54px; padding: 4px; }
   .goal { font-size: 17px; padding: 8px 14px; }
 }
+
+/* ---------- Zoomed scene: the scene over the whole viewport, no chips ---------- */
+body[data-state="zoom"] .zoom { display: flex; }
+.zoom { position: fixed; inset: 0; display: none; flex-direction: column; padding: 0 var(--side) var(--bottom); gap: var(--gap); background: var(--scrim); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); z-index: 5; animation: grow 280ms var(--ease) both; }
+@keyframes grow { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.zoom .hud .home { padding: 0 16px; }
+.zoom-stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+.zoom-stage figure { margin: 0; width: min(100cqw, 100cqh); aspect-ratio: 1; display: flex; flex-direction: column; gap: 8px; }
+.zoom-stage img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 24px; box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 24px 40px -16px rgba(0,0,0,.55); }
+
+/* ---------- Loading screen before the app starts (static index.html, English) ---------- */
+body[data-screen="loading"] .boot { display: block; }
+.boot { position: fixed; inset: 0; display: none; overflow: hidden; }
+.boot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.boot-panel { position: absolute; left: 12px; right: 12px; bottom: var(--bottom); display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 16px 22px; border-radius: 28px; }
+.boot-logo { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding-left: .1em; }
+.boot-logo span { display: block; }
+.boot-route { --run: 162px; position: relative; width: 180px; height: 24px; }
+.boot-route::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--route-line); }
+.boot-route svg.i { position: absolute; top: 3px; left: 0; width: 18px; height: 18px; background: transparent; rotate: 45deg; animation: fly 1400ms linear infinite; }
+@keyframes fly { from { transform: translateX(0); } to { transform: translateX(var(--run)); } }
+.boot-status { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+.boot-error { display: none; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.boot-error p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; max-width: 30ch; }
+.boot-error .btn { width: 100%; }
+body[data-state="boot-error"] .boot-error { display: flex; }
+body[data-state="boot-error"] .boot-status, body[data-state="boot-error"] .boot-route { display: none; }
+@media (min-aspect-ratio: 1/1) {
+  .boot-panel { left: auto; right: 16px; top: 50%; bottom: auto; transform: translateY(-50%); width: 360px; padding: 18px 16px; }
+  .boot-logo { font-size: 28px; }
+  .boot-logo span { display: inline; }
+}
+@media (min-width: 1024px) and (min-height: 700px) {
+  .zoom .hud { display: grid; grid-template-columns: 1fr minmax(0, 760px) 1fr; }
+  .zoom .hud .title { max-width: none; width: 100%; }
+  .zoom .hud .home { justify-self: end; }
+  .boot-panel { right: 48px; width: 464px; padding: 40px 28px 36px; border-radius: 32px; gap: 18px; }
+  .boot-logo { font-size: 52px; }
+  .boot-route { --run: 222px; width: 240px; }
+  .boot-logo span { display: block; }
+  .boot-status { font-size: 17px; }
+  .boot-error p { font-size: 18px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .boot-route svg.i { left: calc(50% - 9px); }
 }
 </style>
 </head>
@@ -863,6 +907,27 @@ body[data-ads="0"] .daily .video { display: none; }
 </main>
 
 <!-- Daily reward, shown over the title on the first visit of a day -->
+<!-- Zoomed scene over the game -->
+<div class="zoom" role="dialog" aria-modal="true" aria-labelledby="zoom-title">
+  <header class="hud">
+    <button class="btn icon-btn glass" aria-label="Zavřít"><svg class="i"><use href="#x"/></svg></button>
+    <div class="title glass"><h2 class="city" id="zoom-title" style="margin:0">Scéna</h2></div>
+    <button class="btn glass home">Úvod</button>
+  </header>
+  <div class="zoom-stage"><figure><img src="../../../../public/scenes/PAR05.webp" alt="Široký nízký most s pozlacenými okřídlenými sochami na vysokých sloupech"></figure></div>
+</div>
+
+<!-- Loading screen of index.html, before the app starts (English only, static) -->
+<div class="boot" aria-label="Postcard Trail">
+  <img src="../../../../public/title/CPH06.webp" alt="">
+  <div class="boot-panel glass">
+    <h1 class="boot-logo"><span>Postcard</span> <span>Trail</span></h1>
+    <div class="boot-route" aria-hidden="true"><svg class="i"><use href="#plane"/></svg></div>
+    <p class="boot-status" role="status">Loading…</p>
+    <div class="boot-error" role="alert"><p>The game could not load. Check your connection and try again.</p><button class="btn primary">Try again<svg class="i"><use href="#rotate-ccw"/></svg></button></div>
+  </div>
+</div>
+
 <main class="screen daily" aria-label="Denní odměna">
   <section class="sheet daily-sheet" role="dialog" aria-modal="true" aria-labelledby="daily-title">
     <header><h2 id="daily-title">Denní odměna</h2><span class="wallet" aria-label="Máš 120 mincí"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>120</span><button class="btn icon-btn" aria-label="Zavřít a vyzvednout"><svg class="i"><use href="#x"/></svg></button></header>
