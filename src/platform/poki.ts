@@ -49,8 +49,14 @@ function pokiMeasurement(event: AnalyticsEvent): Measurement | null {
       return ['stamp', event.cityId, event.stamp]
     case 'level_unlocked':
       return ['level', event.level, 'unlocked']
+    case 'rewarded_ad_offered':
     case 'rewarded_ad_outcome':
     case 'daily_completed':
+    case 'coins_earned':
+    case 'coins_spent':
+    case 'cosmetic_bought':
+    case 'cosmetic_equipped':
+    case 'daily_reward_claimed':
       return null
   }
 }

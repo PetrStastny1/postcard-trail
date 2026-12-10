@@ -145,6 +145,7 @@ type Callback = { attemptId: string; call: 'start' } | { attemptId: string; call
 function requestAd(adapter: PlatformAdapter, attemptId: string, callbacks: Callback[]): void {
   adapter.requestRewardedAd({
     attemptId,
+    placement: 'skip',
     onStart: () => callbacks.push({ attemptId, call: 'start' }),
     onResult: (result) => callbacks.push({ attemptId: result.attemptId, call: 'result', outcome: result.outcome }),
   })
@@ -542,8 +543,14 @@ test('poki: measure follows the S7.1 table and skips ad outcomes and daily compl
     { name: 'question_resolved', cityId: 'oslo', index: 1, mode: 'daily', outcome: 'skipped' },
     { name: 'lifeline_used', lifeline: 'fiftyFifty', mode: 'expert' },
     { name: 'postcard_unlocked', cityId: 'prague' },
-    { name: 'rewarded_ad_outcome', outcome: 'completed' },
+    { name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'completed' },
     { name: 'daily_completed', utcDate: '2026-11-26', correct: 3 },
+    { name: 'rewarded_ad_offered', placement: 'daily' },
+    { name: 'coins_earned', amount: 20, reason: 'daily' },
+    { name: 'coins_spent', amount: 30, reason: 'help_fifty' },
+    { name: 'cosmetic_bought', cosmeticId: 'marker-train', price: 50 },
+    { name: 'cosmetic_equipped', cosmeticId: 'marker-train', slot: 'marker' },
+    { name: 'daily_reward_claimed', day: 3, coins: 40, doubled: true },
   ]
 
   for (const event of events) adapter.track(event)
