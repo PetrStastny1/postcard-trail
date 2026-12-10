@@ -111,13 +111,13 @@ for (const [mode, setting] of [
       await expectState(page, 'question')
       await page.keyboard.press('Escape')
       await page.locator('[data-focus-id="pause-skip"]').click()
-      await page.locator('dialog[open] .skip-play').click()
-      await expect(page.locator('dialog[open] .scene-loading-bar')).toBeVisible()
+      await page.locator('dialog[open] [data-focus-id="help-video"]').click()
+      await expect(page.locator('dialog[open] .help-wait-text')).toBeVisible()
       await expectNoLongMotion(page, 'wait for the spot')
     })
 
     for (const outcome of ['cancelled', 'unavailable'] as const) {
-      test(`the skip confirmation and the ${outcome} spot window stand still`, async ({ page }) => {
+      test(`the skip offer and the ${outcome} spot window stand still`, async ({ page }) => {
         await seedStorage(page, { settings: settings(setting) })
         await seedGame(page, levelGame())
         await installClock(page)
@@ -131,11 +131,11 @@ for (const [mode, setting] of [
         await expectState(page, 'question')
         await page.keyboard.press('Escape')
         await page.locator('[data-focus-id="pause-skip"]').click()
-        await expect(page.locator('dialog[open] .skip-play')).toBeVisible()
-        await expectNoLongMotion(page, 'skip confirmation')
-        await page.locator('dialog[open] .skip-play').click()
+        await expect(page.locator('dialog[open] [data-focus-id="help-video"]')).toBeVisible()
+        await expectNoLongMotion(page, 'skip offer')
+        await page.locator('dialog[open] [data-focus-id="help-video"]').click()
         await page.clock.runFor(600)
-        await expect(page.locator('dialog[open] [data-focus-id="skip-back"]')).toBeVisible()
+        await expect(page.locator('dialog[open] [data-focus-id="help-back"]')).toBeVisible()
         await expectNoLongMotion(page, `spot ${outcome}`)
       })
     }

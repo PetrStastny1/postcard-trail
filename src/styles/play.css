@@ -2315,7 +2315,11 @@ dialog.window.zoom-window::backdrop {
   .play *::after,
   .game-window,
   .game-window *,
+  .game-window *::before,
+  .game-window *::after,
   .game-window::backdrop,
+  .zoom-window,
+  .zoom-window::backdrop,
   .window-bar-glass,
   .window-bar-glass * {
     animation: none !important;
@@ -2331,7 +2335,18 @@ dialog.window.zoom-window::backdrop {
   }
 }
 
-:root[data-reduced-motion='true'] :is(.play *, .play *::before, .play *::after, .game-window, .game-window *, .game-window::backdrop, .window-bar-glass, .window-bar-glass *) {
+:root[data-reduced-motion='true'] .play *,
+:root[data-reduced-motion='true'] .play *::before,
+:root[data-reduced-motion='true'] .play *::after,
+:root[data-reduced-motion='true'] .game-window,
+:root[data-reduced-motion='true'] .game-window *,
+:root[data-reduced-motion='true'] .game-window *::before,
+:root[data-reduced-motion='true'] .game-window *::after,
+:root[data-reduced-motion='true'] .game-window::backdrop,
+:root[data-reduced-motion='true'] .zoom-window,
+:root[data-reduced-motion='true'] .zoom-window::backdrop,
+:root[data-reduced-motion='true'] .window-bar-glass,
+:root[data-reduced-motion='true'] .window-bar-glass * {
   animation: none !important;
   transition: none !important;
 }
