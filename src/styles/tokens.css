@@ -1006,6 +1006,7 @@
   --shop-tile-pad: 6px 2px;
   --shop-tile-radius: 18px;
   --shop-thumb: 44px;
+  --shop-lock: 16px;
   --shop-name: 13.5px;
   --shop-status: 14px;
   --shop-footer-gap: 10px;
@@ -1080,13 +1081,13 @@
 
 @media (min-width: 1024px) and (min-height: 700px) {
   :root {
-    --shop-gap: 16px;
+    --shop-gap: 32px;
     --shop-preview-col: 560px;
-    --shop-preview-pad: 16px;
+    --shop-preview-pad: 20px;
     --shop-scene: 330px;
     --shop-route-dot: 32px;
-    --shop-card-pad: 28px;
-    --shop-question: 26px;
+    --shop-card-pad: 20px;
+    --shop-question: 24px;
     --shop-section-gap: 16px;
     --shop-heading-gap: 10px;
     --shop-tile-gap: 14px;

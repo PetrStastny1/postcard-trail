@@ -220,6 +220,25 @@
   --thumb: var(--shop-thumb);
 }
 
+.shop-tile .reward-thumb[data-slot='cardTheme'] {
+  width: calc(var(--thumb) * 1.1);
+  height: calc(var(--thumb) * 0.78);
+}
+
+.shop-tile .reward-thumb[data-slot='cardTheme']::after {
+  content: '';
+  position: absolute;
+  inset: auto 18% 22%;
+  height: var(--space-0-5);
+  border-radius: var(--radius-label);
+  background: var(--ink-soft);
+  opacity: 0.55;
+}
+
+.shop-tile .reward-thumb[data-item='meridians'] {
+  background-image: radial-gradient(circle at 50% 50%, transparent 0 34%, var(--separator) 34% calc(34% + var(--hairline)), transparent calc(34% + var(--hairline)) 62%, var(--separator) 62% calc(62% + var(--hairline)), transparent calc(62% + var(--hairline)));
+}
+
 .shop-tile .reward-thumb[data-item='white-border'] img {
   box-shadow: 0 0 0 var(--scene-rim) var(--tile-rim);
 }
@@ -243,8 +262,8 @@
 }
 
 .shop-status svg {
-  width: var(--glyph-chip);
-  height: var(--glyph-chip);
+  width: var(--shop-lock);
+  height: var(--shop-lock);
 }
 
 .shop-status .coin {
