@@ -4,7 +4,7 @@ import { playIcon } from '../game/render/playIcons.ts'
 import { plural, t, type MessageKey } from '../i18n/index.ts'
 import { appearanceThumb } from './appearanceThumb.ts'
 import { countUp } from './countUp.ts'
-import { element } from './element.ts'
+import { element, icons } from './element.ts'
 
 /** What the card shows, and changes when the player doubles the coins. */
 export interface CoinCardState {
@@ -80,7 +80,9 @@ export function coinCard(options: CoinCardOptions): CoinCard {
     reward.addEventListener('click', () => {
       if (goal) onShop(goal.itemId)
     })
-    reward.append(playIcon('arrowRight', 'reward-go'))
+    const go = element('span', { class: 'play-icon reward-go' })
+    go.innerHTML = icons.chevronRight
+    reward.append(go)
   }
 
   const card = element(

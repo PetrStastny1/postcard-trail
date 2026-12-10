@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import catalog from '../src/content/catalog.json' with { type: 'json' }
 import { appearanceItems } from '../src/game/logic/appearances.ts'
 import type { Difficulty } from '../src/content/types.ts'
 import type { Wallet } from '../src/game/logic/rewards.ts'
@@ -390,6 +391,16 @@ test.describe('motion', () => {
   })
 })
 
+/** Seeds the other questions answered right before, so that the first `count` cities of the game each give a new piece. */
+async function seedNewPieces(page: Page, count: number, locale: 'en' | 'cs' = 'en') {
+  const asked = levelGameBeforeLastNext(8).stops.map(({ stopId }) => stopId)
+  const others = asked.slice(0, count).map((questionId) => {
+    const easy = catalog.cities.map((city) => city.questionIds.easy).find((ids) => ids.includes(questionId)) ?? []
+    return easy.find((id) => id !== questionId)
+  })
+  await seedStorage(page, { settings: { ...settings(true), locale }, 'correct-questions': others, 'played-questions': others })
+}
+
 test.describe('the layout of each frame', () => {
   const frames = [
     { width: 390, height: 844 },
@@ -471,6 +482,87 @@ test.describe('the layout of each frame', () => {
       await expectUsableLayout(page)
     })
   }
+
+  /** What of the result card lies past its edges, and what of the summary lies over the card. */
+  const collapsed = (page: Page) =>
+    page.locator('.summary-body').evaluate((body) => {
+      const result = body.querySelector('.summary-result') as HTMLElement
+      const card = result.getBoundingClientRect()
+      const past = [...result.querySelectorAll('.summary-stars > [aria-hidden], .summary-star svg, .summary-score, .summary-score-value, .summary-fact')].filter((node) => {
+        const rect = node.getBoundingClientRect()
+        return rect.top < card.top || rect.left < card.left || rect.right > card.right || rect.bottom > card.bottom
+      })
+      const onCard = [...body.querySelectorAll('.summary-coins, .summary-wall, .summary-gain, .summary-gain-more')].filter((node) => {
+        const rect = node.getBoundingClientRect()
+        const shown = getComputedStyle(node).clipPath === 'none' && rect.height > 0
+        return shown && rect.top < card.bottom && rect.bottom > card.top && rect.left < card.right && rect.right > card.left
+      })
+      return [...past, ...onCard].map((node) => `${node.getAttribute('class')}: ${node.textContent}`)
+    })
+
+  for (const locale of ['en', 'cs'] as const)
+    for (const pieces of [0, 2, 3, 5])
+      for (const frame of [
+        { width: 1024, height: 768 },
+        { width: 1280, height: 720 },
+        { width: 1280, height: 800 },
+        { width: 1366, height: 768 },
+        { width: 1440, height: 900 },
+        { width: 1077, height: 606 },
+        { width: 821, height: 462 },
+        { width: 844, height: 390 },
+        { width: 568, height: 320 },
+      ])
+        test(`${frame.width} × ${frame.height} in ${locale} with ${pieces} new pieces: the result card holds its stars, score and facts`, async ({ page }) => {
+          await page.setViewportSize(frame)
+          await seedNewPieces(page, pieces, locale)
+          await openSummary(page)
+          await expect(page.locator('.summary-gain')).toHaveCount(pieces)
+          expect(await collapsed(page)).toEqual([])
+          if (frame.width >= 1024 && frame.height >= 700) expect(await page.locator('.summary-body').evaluate((node) => node.scrollHeight - node.clientHeight)).toBe(0)
+          await expectUsableLayout(page)
+        })
+
+  test('568 × 320 with five new pieces: two stickers and a chip on one line, and a reader gets all five', async ({ page }) => {
+    await page.setViewportSize({ width: 568, height: 320 })
+    await seedNewPieces(page, 5)
+    await openSummary(page)
+    const chip = page.locator('.summary-gain-more')
+    await expect(chip).toBeVisible()
+    await expect(chip).toHaveText('+3')
+    const seen = await page.locator('.summary-gain').evaluateAll((items) => items.filter((item) => getComputedStyle(item).clipPath === 'none').length)
+    expect(seen).toBe(2)
+    await expect(page.getByRole('list', { name: 'New in your collection' }).getByRole('listitem')).toHaveCount(5)
+  })
+
+  for (const locale of ['en', 'cs'] as const)
+    for (const pieces of [3, 4])
+      test(`390 × 844 in ${locale} with ${pieces} new pieces: all of them are above the buttons without scrolling`, async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await seedNewPieces(page, pieces, locale)
+        await openSummary(page)
+        expect(await page.locator('.summary-body').evaluate((node) => node.scrollHeight - node.clientHeight)).toBe(0)
+        const actions = await page.locator('.summary-actions').boundingBox()
+        for (const sticker of await page.locator('.summary-gain').all()) {
+          const box = await sticker.boundingBox()
+          expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(actions?.y ?? 0)
+        }
+        await expect(page.locator('.summary-goal')).toBeHidden()
+        expect(await cutTexts(page)).toEqual([])
+      })
+
+  test('390 × 844 with five new pieces: the summary says that it goes on under the buttons, until it is scrolled to its end', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await seedNewPieces(page, 5)
+    await openSummary(page)
+    const body = page.locator('.summary-body')
+    await expect(body).toHaveClass(/has-more/)
+    const ring = await page.locator('.summary-screen > .more-indicator').boundingBox()
+    const actions = await page.locator('.summary-actions').boundingBox()
+    expect((ring?.y ?? 0) + (ring?.height ?? 0)).toBeLessThanOrEqual(actions?.y ?? 0)
+    await body.evaluate((node) => node.scrollTo(0, node.scrollHeight))
+    await expect(body).not.toHaveClass(/has-more/)
+  })
 
   test('on a phone the ten cities are two columns of five, and only one button is yellow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
