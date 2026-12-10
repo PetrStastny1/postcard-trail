@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import {
   createCrazyGamesAdapter,
@@ -8,7 +9,7 @@ import {
   type CrazyGamesSettings,
 } from './crazygames.ts'
 import { createPokiAdapter, loadPokiSdk, type PokiSdk } from './poki.ts'
-import type { AnalyticsEvent, PlatformAdapter, RewardedAdOutcome } from './types.ts'
+import type { AnalyticsEvent, PlatformAdapter, RewardedAdOutcome, RewardPlacement } from './types.ts'
 
 class MemoryStorage implements Storage {
   readonly entries = new Map<string, string>();
@@ -142,10 +143,12 @@ const adError = (code: string): CrazyGamesAdError => ({ code, message: code })
 
 type Callback = { attemptId: string; call: 'start' } | { attemptId: string; call: 'result'; outcome: RewardedAdOutcome }
 
-function requestAd(adapter: PlatformAdapter, attemptId: string, callbacks: Callback[]): void {
+const placements: RewardPlacement[] = ['help_fifty', 'help_time', 'skip', 'double', 'daily']
+
+function requestAd(adapter: PlatformAdapter, attemptId: string, callbacks: Callback[], placement: RewardPlacement = 'skip'): void {
   adapter.requestRewardedAd({
     attemptId,
-    placement: 'skip',
+    placement,
     onStart: () => callbacks.push({ attemptId, call: 'start' }),
     onResult: (result) => callbacks.push({ attemptId: result.attemptId, call: 'result', outcome: result.outcome }),
   })
@@ -288,6 +291,39 @@ for (const portal of portals) {
       { attemptId: 'a1', call: 'result', outcome: 'completed' },
     ])
     assert.deepEqual(calls, ['gameplayStart', 'gameplayStop', rewardedCall, 'gameplayStart'])
+  })
+
+  test(`${portal.name}: every reward placement gets one result per request and frees the SDK for the next`, async () => {
+    const { adapter, calls, rewardedCall, startSpot, completeSpot } = portal.create()
+    await adapter.init()
+    const callbacks: Callback[] = []
+
+    for (const placement of placements) {
+      requestAd(adapter, placement, callbacks, placement)
+      startSpot()
+      completeSpot()
+      await settle()
+    }
+
+    assert.deepEqual(
+      callbacks,
+      placements.flatMap((placement) => [
+        { attemptId: placement, call: 'start' },
+        { attemptId: placement, call: 'result', outcome: 'completed' },
+      ]),
+    )
+    assert.deepEqual(calls, placements.map(() => rewardedCall))
+  })
+
+  test(`${portal.name}: a request while another spot plays does not reach the SDK, whatever the placement`, async () => {
+    const { adapter, calls, rewardedCall } = portal.create()
+    await adapter.init()
+
+    requestAd(adapter, 'a1', [], 'help_fifty')
+    requestAd(adapter, 'a2', [], 'double')
+    await settle()
+
+    assert.deepEqual(calls, [rewardedCall])
   })
 
   test(`${portal.name}: a spot requested while gameplay is stopped sends no extra stop`, async () => {
@@ -543,7 +579,10 @@ test('poki: measure follows the S7.1 table and skips ad outcomes and daily compl
     { name: 'question_resolved', cityId: 'oslo', index: 1, mode: 'daily', outcome: 'skipped' },
     { name: 'lifeline_used', lifeline: 'fiftyFifty', mode: 'expert' },
     { name: 'postcard_unlocked', cityId: 'prague' },
-    { name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'completed' },
+    ...placements.flatMap((placement): AnalyticsEvent[] => [
+      { name: 'rewarded_ad_offered', placement },
+      { name: 'rewarded_ad_outcome', placement, outcome: 'completed' },
+    ]),
     { name: 'daily_completed', utcDate: '2026-11-26', correct: 3 },
     { name: 'rewarded_ad_offered', placement: 'daily' },
     { name: 'coins_earned', amount: 20, reason: 'daily' },
@@ -601,6 +640,13 @@ test('poki: measure maps the game format events', async () => {
     'measure level hard unlocked',
     'measure level expert unlocked',
   ])
+})
+
+test('no adapter source calls a fullscreen (midroll, commercial break or interstitial) ad API', async () => {
+  for (const file of ['poki.ts', 'crazygames.ts', 'local.ts', 'portal.ts']) {
+    const source = await readFile(new URL(`./${file}`, import.meta.url), 'utf8')
+    assert.doesNotMatch(source, /commercialBreak|midgame|midroll|interstitial/i, file)
+  }
 })
 
 test('poki: a whole session never calls commercialBreak', async () => {

@@ -63,7 +63,7 @@ Logika je čistá: bez DOM, bez `Date.now()`, `Math.random()` a bez přístupu k
   - `coins_spent` (`amount`, `reason`): `reason` je `help_fifty` | `help_time` | `skip` | `cosmetic`. Koupě vzhledu posílá `coins_spent` s `cosmetic` i `cosmetic_bought`.
   - `cosmetic_bought` (`cosmeticId`, `price`): `cosmeticId` je id z katalogu vzhledů.
   - `cosmetic_equipped` (`cosmeticId`, `slot`): `slot` je `marker` (značka na trase) | `frame` (rám scény) | `card` (motiv karty otázky). Posílá se při každém použití, tedy i hned po koupi.
-  - `daily_reward_claimed` (`day` 1–7, `coins` = připsaná částka včetně případného zdvojení, `doubled`). Vedle ní jde `coins_earned` s `reason: 'daily'` a stejnou částkou.
+  - `daily_reward_claimed` (`day` 1–7, `coins` = připsaná částka včetně případného zdvojení, `doubled`). Vedle ní jde `coins_earned` s `reason: 'daily'` a stejnou částkou. Zdvojení denní odměny se hlásí jen jako `daily_reward_claimed` a `coins_earned` s `reason: 'daily'` a celou částkou; `reason: 'double'` je jen pro zdvojení odměny za hru.
 
   Lokální adaptér i oba portály události ve vývojovém buildu zaznamenají (`recordedEvents()`), CrazyGames vlastní události neposílá (S7.2). Poki je posílá přes `measure(category, what, action)` jako ostatní události v S7.1; signály `gameplayStart`/`gameplayStop` posílá app sama, události měření je nespouštějí:
 

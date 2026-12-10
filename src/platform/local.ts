@@ -1,6 +1,6 @@
 import { createAnalyticsRecorder } from './analytics.ts'
 import { createLocalStorageStore } from './storage.ts'
-import type { PlatformAdapter, RewardedAdOutcome, RewardedAdRequest } from './types.ts'
+import type { PlatformAdapter, RewardedAdOutcome, RewardedAdRequest, RewardPlacement } from './types.ts'
 
 export const SIMULATED_SPOT_MS = 500
 export const LATE_RESULT_DELAY_MS = 2000
@@ -24,11 +24,19 @@ export interface LocalAdapterOptions {
 export function createLocalAdapter({ development, search, openStorage }: LocalAdapterOptions): PlatformAdapter {
   const params = new URLSearchParams(search)
   const adsOffered = development && params.get('ads') !== 'none'
-  const requestedAd = params.get('ad')
-  const simulatedAd: SimulatedAd = adsOffered && isSimulatedAd(requestedAd) ? requestedAd : 'unavailable'
   const analytics = createAnalyticsRecorder(development)
 
-  function playSpot({ attemptId, onStart, onResult }: RewardedAdRequest): void {
+  /** `?ad.<placement>=` overrides `?ad=` for its spot; an unknown value falls through to `?ad=`. */
+  function simulatedAdFor(placement: RewardPlacement): SimulatedAd {
+    if (!adsOffered) return 'unavailable'
+    const forPlacement = params.get(`ad.${placement}`)
+    if (isSimulatedAd(forPlacement)) return forPlacement
+    const requestedAd = params.get('ad')
+    return isSimulatedAd(requestedAd) ? requestedAd : 'unavailable'
+  }
+
+  function playSpot({ attemptId, placement, onStart, onResult }: RewardedAdRequest): void {
+    const simulatedAd = simulatedAdFor(placement)
     const finish = (outcome: RewardedAdOutcome) => onResult({ attemptId, outcome })
     if (simulatedAd === 'unavailable') {
       finish('unavailable')
