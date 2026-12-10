@@ -710,6 +710,8 @@
   min-height: 0;
   margin: 0;
   container-type: size;
+  /* The confetti round the sticker of a new piece is paint only; it must not make the stage scroll. */
+  contain: layout;
 }
 
 .scene-box {
@@ -854,10 +856,6 @@
 
 .play .stake[data-form='icon'] .stamp {
   display: grid;
-}
-
-.play .stake[data-form='icon'] .stake-text > [aria-hidden] {
-  display: none;
 }
 
 [data-state='result'] .stake {
