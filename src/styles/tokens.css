@@ -210,6 +210,7 @@
  */
 :root {
   --ink: #12324d;
+  --ink-deep: #05111c;
   --ink-soft: #445a6e;
   --sheet: #ffffff;
   --glass: rgb(255 255 255 / 80%);
@@ -245,7 +246,7 @@
   --airmail: repeating-linear-gradient(-45deg, var(--airmail-red) 0 6px, #fff 6px 12px, var(--airmail-blue) 12px 18px, #fff 18px 24px);
   --backdrop-fallback: #2c4a63;
   --after-choice: rgb(255 255 255 / 88%);
-  --loading-choice: rgb(255 255 255 / 55%);
+  --loading-choice: rgb(255 255 255 / 88%);
 
   --font-text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);

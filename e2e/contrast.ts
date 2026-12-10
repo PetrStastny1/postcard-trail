@@ -194,6 +194,11 @@ export interface ContrastReport {
  * changes the pixels it is drawn on by at least 3:1 on every side, so it stands out from the surface next to it.
  */
 export async function expectReadableScreen(page: Page, where: string, { rings = true } = {}): Promise<ContrastReport> {
+  // A window that is still fading in is drawn pale, so it is measured once it has settled.
+  await page.evaluate(() => {
+    const animations = document.querySelector('dialog[open]')?.getAnimations({ subtree: true }) ?? []
+    return Promise.allSettled(animations.filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished))
+  })
   const { samples, inactive } = await visibleTexts(page)
   const background = await shot(page, true)
   const problems: string[] = []

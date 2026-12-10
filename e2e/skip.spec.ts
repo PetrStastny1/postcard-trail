@@ -113,22 +113,6 @@ async function playVideo(page: Page, ms = 600) {
 
 const eventsNamed = async (page: Page, name: AnalyticsEvent['name']) => (await recordedEvents(page)).filter((event) => event.name === name)
 
-/** The question is back, the time runs again and nothing was taken or used up. */
-async function expectQuestionBackUntouched(page: Page) {
-  await expect(helpWindow(page)).toHaveCount(0)
-  await expectState(page, 'question')
-  await expect(timer(page)).toHaveText('18 s')
-  const run = await savedRun(page)
-  expect(run.remainingMs).toBe(savedRemainingMs)
-  expect(run.usedLifelines).not.toContain('skipVideo')
-  expect(run.coinsSpent).toBe(0)
-  expect(run.skipAttemptId).toBeNull()
-  await page.clock.runFor(1_000)
-  await expect(timer(page)).toHaveText('17 s')
-  await page.keyboard.press('Escape')
-  await expect(pauseWindow(page).getByRole('button', { name: texts.en.skip })).toBeVisible()
-}
-
 test('the pause offers the skip from the third stop of a city run only', async ({ page }) => {
   await continueRun(page, runAt(parisRun(), 1))
   await expect(pauseWindow(page).getByRole('button', { name: texts.en.skip })).toHaveCount(0)
