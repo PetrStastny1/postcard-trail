@@ -418,7 +418,7 @@ Rozhodnuto podle varianty B a Petrových úprav (LOG 9. 12. 2026). „README“ 
 
 **Změna testů** (projít a upravit podle bible, neoslabovat):
 - Obrazovky mimo hru: `e2e/screens-layout.spec.ts`, `e2e/windows-layout.spec.ts`, `e2e/atlas.spec.ts`, `e2e/daily.spec.ts`, `e2e/harbour-style.spec.ts` (pískový podklad, deska úvodu, zlatá linka) a `e2e/contrast.spec.ts` (hrany na pevném podkladu) podle § Obrazovky mimo hru.
-- `e2e/harbour-style.spec.ts`: světlé plochy, galerijní rám hry a souhrnu, prolnutí z písku, velikosti panelu na počítači (volby ≥ 64 px, nově 72–120 px), pauza jako úzké okno.
+- `e2e/harbour-style.spec.ts`: světlé plochy, galerijní rám hry a souhrnu, vyjasnění z rozostření nové obrazovky, velikosti panelu na počítači (volby ≥ 64 px, nově 72–120 px), pauza jako úzké okno.
 - `e2e/shell.spec.ts` („a focused button shows an ink outline on a paper halo“): nový fokus na herní obrazovce.
 - `e2e/contrast.spec.ts` (hrany voleb, žolíků, zvětšení a sázky na světlém podkladu): na rozostřeném pozadí měřit text a ikonu proti vlastní ploše (§ Paleta).
 - `e2e/play-layout.spec.ts` a `e2e/screens-layout.spec.ts`: rozvržení telefonu, na šířku a počítače, velikost scény (tabulka v § Mezery), dlaždice v jednom sloupci na počítači.
