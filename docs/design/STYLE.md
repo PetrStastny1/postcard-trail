@@ -80,28 +80,29 @@ Pravidla:
 | Mince v souhrnu „+71 mincí“ | 20 px / 850, tabulkové číslice | 18 px | 24 px | 1,15 |
 | Cena v obchodě a na žolíku | 13–14 px / 800–850 | 13 px | 15 px | 1 |
 
-Nejmenší písmo je 13 px na všech velikostech včetně 568 × 320 při `devicePixelRatio` 1. Volba se láme nejvýš na tři řádky a nikdy uvnitř slova; písmo volby ani věty neklesne pod 16 px (krátký telefon do výšky 640 px má větu 14 px). Jak se dlaždice na telefonu a nízkém rámu přizpůsobí dlouhým názvům, je v § Mezery; jeden sloupec (`is-stacked`) je až poslední možnost pro slovo, které se jinak nevejde, a panel se pak smí posouvat.
+Nejmenší písmo je 13 px na všech velikostech včetně 568 × 320 při `devicePixelRatio` 1. Volba se láme nejvýš na tři řádky a nikdy uvnitř slova; písmo volby ani věty neklesne pod 16 px (krátký telefon do výšky 640 px má větu 14 px). Jak se dlaždice a karta přizpůsobí dlouhým otázkám a dlouhým názvům, je v § Mezery; jeden sloupec (`is-stacked`) je až poslední možnost pro slovo, které se jinak nevejde, a panel se pak smí posouvat.
 
 ## Mezery, rozměry, zaoblení
 
 - Mřížka 4 px. Prototyp má mezery 10 px (telefon) a 8 px (na šířku); stavba je zaokrouhlí na 8 a 12 px.
 - Boční okraj 16 px (telefon a na šířku), 32 px (počítač). Spodní okraj `max(12px, env(safe-area-inset-bottom))`, na šířku 10 px (do výšky 359 px 8 px), na počítači 24 px. Horní okraj přičítá `env(safe-area-inset-top)`.
-- **Cíle dotyku**: ikonová tlačítka 48 px (telefon), 44 px (na šířku), 56 px (počítač). Hlavní tlačítko 58 / 48 / 64 px. Žolíky 48 / 44 / 56 px. Mezi cíli aspoň 8 px.
+- **Cíle dotyku**: ikonová tlačítka 48 px (telefon), 44 px (na šířku), 56 px (počítač). Hlavní tlačítko 58 / 48 / 64 px, „Další“ na telefonu 54 px (o 4 px méně než jeho řádek, ať má od hrany dlaždic aspoň 8 px). Žolíky 48 / 44 / 56 px. Mezi cíli aspoň 8 px.
 - **Dlaždice voleb** (výška řádku):
   - telefon na výšku: 2 × 2, aspoň 60 px, rostou do zbylého místa (na 390 × 844 vychází 65 px),
   - na šířku do výšky 559 px: 2 × 2, `clamp(44px, 14dvh, 64px)`, do výšky 359 px pevně 48 px,
   - na šířku od výšky 560 px (tablet, 1077 × 606): jeden sloupec, `clamp(52px, 10.5dvh, 72px)`,
-  - počítač: jeden sloupec, `clamp(72px, (100dvh − 476px) / 4, 120px)` (na 1440 × 900 106 px). Dlaždice dál nerostou, zbytek výšky panelu bere karta otázky (na 1440 × 900 200 px).
+  - počítač: jeden sloupec, `clamp(72px, (100dvh − 476px) / 4, 120px)` (na 1440 × 900 106 px), u dlouhého názvu řádek vyroste. Dlaždice dál nerostou, zbytek výšky panelu bere karta otázky (na 1440 × 900 200 px).
 - **Spodní hrana (ledge)** tlačítek 5 px. Při najetí myší se tlačítko zvedne o 2 px (hrana 7 px), při stisku klesne o 5 px.
 - **Zaoblení**: tlačítka a čipy jsou plné pilulky; dlaždice 20 px (na šířku 16 px, počítač 22 px); karta otázky 24 px (počítač 28 px); scéna 24 px (na šířku 20 px); karta souhrnu a okna 28 px; nálepka 18 px.
-- **Přizpůsobení otázce** (telefon na výšku a nízký rám do výšky 479 px, rozhodnutí arbitra 10. 12. 2026): při příchodu otázky se jednou pro všechny čtyři dlaždice zvolí první krok, při kterém je bez posunu vidět celá otázka, čtyři volby i nejhorší výsledek. Během otázky se nemění, přepočítá se jen při změně velikosti okna.
+- **Přizpůsobení otázce** (všechny rámy; telefon a nízký rám rozhodnutí arbitra, na šířku od výšky 480 px rozhodnutí manažera 10. 12. 2026; 1440 × 900 a 1920 × 1080 mají u všech 200 otázek krok 1): při příchodu otázky se jednou pro všechny čtyři dlaždice zvolí první krok, při kterém je bez posunu vidět celá otázka, čtyři volby i nejhorší výsledek. Během otázky se nemění, přepočítá se jen při změně velikosti okna.
   1. podoba podle tabulek výše,
-  2. kompaktní dlaždice: 16 px, kroužek 22 px (nízký rám do 380 px 20 px), řádek od 48 px (na šířku 44 px), mezery 8 px (nízký rám do 380 px 6 px a tam i menší odsazení karty a „Další“ 44 px),
-  3. dlaždice bez čísla v kruhu (klávesy zůstávají), nakonec s textem blízko kraje a prostrkáním −0,02 em (úzký telefon −0,03 em, mezi sloupci 6 px a „Další“ 52 px). Po odpovědi nese ✓ nebo ✗ v rohu (kroužek 20 px),
-  4. menší scéna, jen o kolik je potřeba,
-  5. jeden sloupec.
+  2. jen počítač: těsnější rozestupy. Mezera mezi kartou, volbami a žolíky 12 px (jinak 20), mezi dlaždicemi 10 px (jinak 16), řádek od 60 px, kroužek 40 px. Písmo zůstává,
+  3. kompaktní dlaždice: 16 px, kroužek 22 px (nízký rám do 380 px 20 px), řádek od 48 px (na šířku 44 px), mezery 8 px (nízký rám do 380 px 6 px a tam i menší odsazení karty a „Další“ 44 px). Na šířku od výšky 480 px i menší odsazení karty a řádkování otázky 1,15; na počítači volba 20 px, otázka 28 px, kroužek 34 px, řádek od 52 px a mezery z kroku 2,
+  4. dlaždice bez čísla v kruhu (klávesy zůstávají), nakonec s textem blízko kraje a prostrkáním −0,02 em (úzký telefon −0,03 em, mezi sloupci 6 px a „Další“ 52 px). Po odpovědi nese ✓ nebo ✗ v rohu (kroužek 20 px),
+  5. menší scéna, jen o kolik je potřeba,
+  6. jeden sloupec.
   Na nízkém rámu do 380 px smí dlaždice výsledku přijít o číslo, i když ho v otázce má. Na malé scéně, kde by čip sázky zajel pod zvětšení, se čip zkrátí: krátký text, bez známky, nebo jen známka.
-- **Scéna**: čtverec, velikost závisí na viewportu a na telefonu a nízkém rámu na otázce (krok 4), nikdy na stavu: před odpovědí a po ní je stejná, bez animace velikosti. Nejmenší scéna kroku 4: na výšku `max(200px, 100dvh − 580px)` (390 × 844 264 px, 360 × 740 200 px), na šířku do výšky 380 px `50dvh` (568 × 320 160 px), do 479 px 320 px. Scéna, která je menší už sama, se nezmenšuje.
+- **Scéna**: čtverec, velikost závisí na viewportu, a když se otázka jinak nevejde, na otázce (krok 5), nikdy na stavu: před odpovědí a po ní je stejná, bez animace velikosti. Nejmenší scéna kroku 5: na výšku `max(200px, 100dvh − 580px)` (390 × 844 264 px, 360 × 740 200 px), na šířku do výšky 380 px `50dvh` (568 × 320 160 px), jinak na šířku 320 px. Na rámech na šířku od výšky 480 px ji zatím žádná otázka nepotřebuje. Scéna, která je menší už sama, se nezmenšuje.
   - telefon na výšku: `min(100%, 100dvh − 500px)`, na 390 × 844 344 px,
   - na šířku: výška okna bez lišty a okrajů, ale tak, aby panelu zbylo aspoň 260 px (do výšky 359 px 316 px, na počítači 480 px). Panel je nejvýš 720 px (počítač 736 px) a celý blok stojí na středu,
   - vychází: 568 × 320 208 px, 844 × 390 312 px, 821 × 462 384 px, 1077 × 606 528 px, 1024 × 768 448 px, 1440 × 900 776 px, 1920 × 1080 956 px.
