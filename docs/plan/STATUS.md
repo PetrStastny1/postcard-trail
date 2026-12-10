@@ -1,9 +1,21 @@
-# Stav: fáze Design, vizuální směr (větev `design/visual-direction`)
+# Stav: stavba vzhledu B a odměn (větev `release/style-b-rewards`, jen lokálně)
 
-Zadání: Petrův pilot fáze Design, výtka „působí jako webový formulář, ne hra“. Kritéria v `.handoff/TASK.md` (lokálně), rozhodnutí v LOG 9. 12. 2026.
+Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Nic se nepushuje do Petrova schválení snímků a videa buildu.
 
-- Hotovo: průzkum, bible a 3 varianty (A, B, C), kontrola manažera ve 2 kolech bez blockerů a majorů. Čeká: brána vzhledu u Petra (doporučení B, alternativa A). Žádný kód do výběru varianty.
-- Po výběru doplnit: FEEL.md, ASSETS.md, approved/, nízký rám na šířku a portálovou velikost 821 × 462; odchylky od BRIEF/README podle tabulky ve STYLE.md.
+## Hotovo
+- Fáze Design: B s Petrovými úpravami a odměnami v `docs/design/approved/`, ceny a katalog potvrzené Petrem (LOG 10. 12.).
+- WP-C kontrakt místa odměny (merge e56c38c), WP-R2 reklama podle místa (merge 1847165), WP-D návrh zbylých obrazovek schválený manažerem (merge a5cd1b2).
+
+## Běží
+- WP-R1 logika a uložení odměn: opus (pojistka po majorech Codexu), 3. kolo oprav. Denní odměna ve dvou kartách jde k arbitrovi (spor s Codexem).
+- WP-D2 designér: zvětšení scény, načítací obrazovka, mapa nového hráče.
+
+## Čeká
+- WP-V1 (po R1), WP-V2, WP-V3, WP-V4a/b, WP-T, kontrola celku, snímky a video pro Petra.
+
+## Otevřené body (minor)
+- WP-C/R2: `?ad.<místo>` je popsané jen ve `docs/specs/platform/spec.md`, ne v API.md; S7.3 ve spec duplikuje API.md.
+- WP-R1: dvě karty platící pomoc ze stejného zůstatku ho mohou přečerpat (zůstatek se ukáže 0); +10 s z verze 1 nejde poznat, když čas klesl pod limit (U15).
 
 ---
 
