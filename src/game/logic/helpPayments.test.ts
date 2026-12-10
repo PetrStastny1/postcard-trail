@@ -128,6 +128,18 @@ test('a help video is not offered for a free help or one already used on the que
   assert.equal(reduceRun(paused, { type: 'requestHelp', round: 1, help: 'fiftyFifty', attemptId: 'a1' }), paused)
 })
 
+test('a help video is requested only for a paused question, not while the scene loads or the answer shows', () => {
+  const used = play(atQuestion(0), { type: 'useFiftyFifty', round: 1, elapsedMs: 0 })
+  const loading = play(nextQuestion(used), { type: 'pause', round: 2, elapsedMs: 0 })
+  assert.equal(loading.phase, 'loading')
+  assert.equal(loading.paused, true)
+  assert.equal(reduceRun(loading, { type: 'requestHelp', round: 2, help: 'fiftyFifty', attemptId: 'a1' }), loading)
+  const feedback = play(loading, { type: 'resume', round: 2 }, { type: 'sceneReady', round: 2 }, { type: 'choose', round: 2, choiceId: 'S1-a', elapsedMs: 0 }, { type: 'pause', round: 2, elapsedMs: 0 })
+  assert.equal(feedback.phase, 'feedback')
+  assert.equal(feedback.paused, true)
+  assert.equal(reduceRun(feedback, { type: 'requestHelp', round: 2, help: 'fiftyFifty', attemptId: 'a1' }), feedback)
+})
+
 test('skipping costs 60 coins, in the pause from the third question, once per game, and keeps the streak', () => {
   let run = atQuestion(0)
   run = nextQuestion(run)

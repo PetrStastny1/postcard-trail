@@ -164,7 +164,7 @@ export function reduceRun<State extends PlayState>(run: State, action: RunAction
     }
 
     case 'requestHelp': {
-      if (!run.paused || hasPendingAttempt(run) || helpAvailability(run, action.help) !== 'paid') return run
+      if (run.phase !== 'question' || !run.paused || hasPendingAttempt(run) || helpAvailability(run, action.help) !== 'paid') return run
       return { ...run, helpAttempt: { attemptId: action.attemptId, help: action.help } }
     }
 
