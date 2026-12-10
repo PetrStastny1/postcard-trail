@@ -26,7 +26,6 @@ dialog {
  */
 :root {
   --window-side: max(var(--space-4), env(safe-area-inset-left), env(safe-area-inset-right));
-  --landscape-reserve: 8.5rem;
 }
 
 body {
