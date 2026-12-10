@@ -50,7 +50,7 @@ export function helpOfferWindow({ help, balance, price, onVideo, onPay, onClose 
   const pay = element('button', { class: 'play-button primary pay', type: 'button', 'data-focus-id': 'help-pay' })
   if (missing === 0) {
     pay.append(element('span', {}, t(`help.pay.${help === 'skipVideo' ? 'skip' : help}` as MessageKey)), playIcon('coin'), element('span', { class: 'pay-price' }, String(price)))
-    pay.setAttribute('aria-label', t(`help.payLabel.${help === 'skipVideo' ? 'skip' : help}` as MessageKey, { price }))
+    pay.setAttribute('aria-label', t(`help.payName.${help === 'skipVideo' ? 'skip' : help}` as MessageKey, { price }))
     pay.autofocus = true
     pay.addEventListener('click', onPay)
   } else {
