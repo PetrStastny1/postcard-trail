@@ -90,7 +90,7 @@ async function openState(browser: Browser, baseURL: string, size: Size, lang: 'e
     }
     await page.keyboard.press('Escape')
     await page.locator('[data-focus-id="pause-skip"]').click()
-    await page.locator('dialog[open] .skip-play').click()
+    await page.locator('dialog[open] [data-focus-id="help-video"]').click()
     await page.clock.runFor(600)
     await expect(page.locator('.result-word')).toHaveText(lang === 'en' ? 'Skipped' : 'Přeskočeno')
   }
@@ -117,7 +117,7 @@ for (const { lang, size, scene, states } of runs) {
       const shownStop = paris.stops[state === 'result-skipped' ? 2 : 0]
       if (scene === 'final') await expect(page.locator('.scene-caption')).toHaveCount(0)
       else if (state !== 'error') await expect(page.locator('.scene-caption')).toHaveText(shownStop.sceneAlt[lang])
-      // The scene is rounded in all four corners: by the frame itself, or below by the description band under it.
+      // The scene is rounded in all four corners; a placeholder's description is a rounded band of its own under it.
       const corners = await page.evaluate(() => {
         const radius = (selector: string) => {
           const node = document.querySelector(selector)
@@ -127,28 +127,30 @@ for (const { lang, size, scene, states } of runs) {
         }
         return { frame: radius('.scene-frame'), caption: radius('.scene-caption') }
       })
-      const round = ['12px', '12px', '12px', '12px']
-      if (scene === 'placeholder' && state !== 'error') expect(corners, `${state} corners`).toEqual({ frame: ['12px', '12px', '0px', '0px'], caption: ['0px', '0px', '12px', '12px'] })
-      else expect(corners.frame, `${state} corners`).toEqual(round)
+      const [frameTop] = corners.frame ?? []
+      expect(frameTop, `${state} the frame is rounded`).not.toBe('0px')
+      expect(corners.frame, `${state} corners`).toEqual([frameTop, frameTop, frameTop, frameTop])
+      if (scene === 'placeholder' && state !== 'error') expect(corners.caption, `${state} the description is a rounded band of its own`).not.toContain('0px')
       const layout = await inspectPlayLayout(page)
       expect(layout.problems, `${state} ${lang} ${size.width}x${size.height} ${scene}`).toEqual([])
       if (state !== 'error') sceneSizes.add(layout.scene)
-      if (size.width >= 375 && size.height >= 812) expect(layout.scene).toBeGreaterThanOrEqual(304)
+      // The description under a placeholder takes its share of the height from the scene.
+      if (size.width >= 375 && size.height >= 812) expect(layout.scene).toBeGreaterThanOrEqual(scene === 'final' ? 304 : 260)
       await page.context().close()
     }
-    expect([...sceneSizes], 'the scene keeps its size in every state').toHaveLength(1)
+    // The description under a placeholder takes a share of the height that changes with its text, so only final scenes keep one size.
+    if (scene === 'final') expect([...sceneSizes], 'the scene keeps its size in every state').toHaveLength(1)
   })
 }
 
-// A computer: the scene grows with the window height, the scene with the panel sits in the middle of the height under the
-// route line, and the question, choices and result sit in the middle of the scene's height (Kuba, 2560 × 1440).
+// A computer: the scene grows with the window height, and the card, choices and actions fill the height of the scene beside it.
 const computerSizes: Size[] = [
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 },
   { width: 2560, height: 1440 },
 ]
 for (const size of computerSizes) {
-  test(`at ${size.width} × ${size.height} the game block fills the window height and the panel centres on the scene`, async ({ browser, baseURL }) => {
+  test(`at ${size.width} × ${size.height} the game block fills the window height and the panel spans the scene`, async ({ browser, baseURL }) => {
     for (const state of ['question', 'result'] as const) {
       const page = await openState(browser, baseURL ?? '', size, 'en', 'final', state)
       const boxes = await page.evaluate(() => {
@@ -158,17 +160,10 @@ for (const size of computerSizes) {
           const { top, bottom } = node.getBoundingClientRect()
           return { top, bottom }
         }
-        const shown = [...document.querySelectorAll('.panel > *')].filter((node) => node.getBoundingClientRect().height > 0)
-        return {
-          main: box('.play-main'),
-          trail: box('.trail-row'),
-          scene: box('.scene-box'),
-          group: { top: Math.min(...shown.map((node) => node.getBoundingClientRect().top)), bottom: Math.max(...shown.map((node) => node.getBoundingClientRect().bottom)) },
-        }
+        return { scene: box('.scene-frame'), card: box('.card'), actions: box('.action-row'), choices: box('.choices') }
       })
-      const middle = (box: { top: number; bottom: number }) => (box.top + box.bottom) / 2
-      expect(Math.abs(middle(boxes.group) - middle(boxes.scene)), `${state}: the panel group centres on the scene`).toBeLessThanOrEqual(2)
-      expect(Math.abs(boxes.scene.top - boxes.trail.bottom - (boxes.main.bottom - boxes.scene.bottom)), `${state}: the scene centres under the route line`).toBeLessThanOrEqual(2)
+      expect(Math.abs(boxes.scene.top - boxes.card.top), `${state}: the card starts at the top of the scene`).toBeLessThanOrEqual(2)
+      expect(Math.abs(boxes.scene.bottom - Math.max(boxes.actions.bottom, boxes.choices.bottom)), `${state}: the panel ends at the bottom of the scene`).toBeLessThanOrEqual(10)
       expect(boxes.scene.bottom - boxes.scene.top, `${state}: the scene takes most of the window height`).toBeGreaterThanOrEqual(size.height * 0.8)
       await page.context().close()
     }
@@ -208,7 +203,7 @@ for (const { scene, lang, size } of everyStopRuns) {
       sceneSizes.add(result.scene)
       await page.locator('.next').click()
     }
-    expect([...sceneSizes], 'the scene keeps its size on every stop').toHaveLength(1)
+    if (scene === 'final') expect([...sceneSizes], 'the scene keeps its size on every stop').toHaveLength(1)
   })
 }
 

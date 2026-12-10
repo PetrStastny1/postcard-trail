@@ -212,12 +212,15 @@ export async function playStops(page: Page, stops: Stop[], outcome: 'correct' | 
  * lifelines, Next, verdict and zoom button in view without scrolling, no word broken inside a choice name, the
  * `has-more` signal when choices are cut, 44 px targets and no horizontal scrolling. The prototype's `markMore()` is
  * the game's scroll listener here. On top of those: the scene caption is reachable, uncovered and not cut; the result's
- * verdict and sentence are in view, never faded by a mask, and the result covers no choice; the 50:50 hint lies only
- * over the action row and the time bar, never over a choice, a control or the seconds, and its text stays inside it;
+ * verdict and sentence are in view, never faded by a mask, and the result covers no choice; the 50:50 hint lies inside
+ * the card, clear of the level and the question, and its text stays inside it;
  * exactly one zoom button is shown in the question and the result, none while the scene loads or failed.
  */
 export async function inspectPlayLayout(page: Page) {
-  return page.evaluate(() => {
+  return page.evaluate(async () => {
+    // The card turning into the result and the scene coming in move the boxes; measure what they come to rest on.
+    // A cancelled animation rejects: it is gone, which is as good as finished.
+    await Promise.allSettled(document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished))
     const visible = (el: Element) => {
       const s = getComputedStyle(el)
       const r = el.getBoundingClientRect()
@@ -238,8 +241,13 @@ export async function inspectPlayLayout(page: Page) {
       })
     }
     const className = (el: Element) => (typeof el.className === 'string' ? el.className : el.getAttribute('class') ?? '')
-    const targets = [...document.querySelectorAll('.choice, .lifeline, .timer, .next, .scene-error button, .icon-button, .zoom-button, .question, .result-verdict, .result-sentence')].filter(shown).concat(captions)
-    const scrollers = [...document.querySelectorAll<HTMLElement>('.play-main, .panel')]
+    // After the answer the question stays only for a screen reader, clipped to a pixel under the result.
+    const resultShown = document.querySelector<HTMLElement>('.play')?.dataset.state === 'result'
+    const targets = [...document.querySelectorAll('.choice, .lifeline, .timer, .next, .scene-error button, .icon-button, .zoom-button, .question, .result-verdict, .result-sentence')]
+      .filter(shown)
+      .filter((el) => !(resultShown && el.classList.contains('question')))
+      .concat(captions)
+    const scrollers = [...document.querySelectorAll<HTMLElement>('.play-main')]
     const reachable = (el: Element) => {
       if (!covered(el)) return true
       for (const block of ['nearest', 'center', 'start', 'end'] as const) {
@@ -273,18 +281,15 @@ export async function inspectPlayLayout(page: Page) {
     const resultOverChoices =
       play?.dataset.state === 'result' && result && [...document.querySelectorAll('.choice')].some((choice) => overlapping(choice, result))
     const captionCut = captions.filter((el) => el.scrollHeight > el.clientHeight + 1)
-    // The hint lets clicks through, so `elementFromPoint` finds what lies under it: only the action row and the time bar may.
+    // The hint sits in the card's meta row, beside the level: inside the card, clear of the level chip and of the question.
     const hint = document.querySelector('.lifeline-hint')
     const hintOver = new Set<string>()
     if (hint && visible(hint)) {
+      const card = document.querySelector('.card')
       const r = hint.getBoundingClientRect()
-      for (const fx of [0.05, 0.25, 0.5, 0.75, 0.95]) {
-        for (const fy of [0.05, 0.5, 0.95]) {
-          const under = document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy)
-          const allowed = under && (under.classList.contains('action-row') || under.classList.contains('timer') || under.closest('.timer-track'))
-          if (!allowed) hintOver.add(under ? className(under.closest('.choice, button, .timer-value, .timer-icon, .timer, .question') ?? under) : 'outside the page')
-        }
-      }
+      const box = card?.getBoundingClientRect()
+      if (!box || r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom) hintOver.add('outside the card')
+      for (const other of document.querySelectorAll('.difficulty, .question')) if (overlapping(hint, other)) hintOver.add(className(other))
     }
     // Every word of the hint stays inside its padding, so no letter touches or leaves the edge of the label. Words, not
     // lines: the space at the end of a wrapped line may hang into the padding.
@@ -320,7 +325,7 @@ export async function inspectPlayLayout(page: Page) {
       if (label.scrollWidth > label.clientWidth + 1) brokenWords.push('overflow:' + text)
     }
     const choicesOut = [...document.querySelectorAll('.choice')].filter(shown).filter(covered).length
-    const unsignalled = play?.dataset.state !== 'result' && choicesOut > 0 && !document.querySelector('.action-row')?.classList.contains('has-more')
+    const unsignalled = play?.dataset.state !== 'result' && choicesOut > 0 && !document.querySelector('.play-main')?.classList.contains('has-more')
     const small = [...document.querySelectorAll('button')]
       .filter(shown)
       .filter((b) => {

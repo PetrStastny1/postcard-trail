@@ -473,7 +473,8 @@
   border-radius: 24px;
   background-color: var(--sheet);
   box-shadow: 0 6px 0 var(--ledge-card);
-  overflow: hidden;
+  /* Clipped, not hidden: a card that is not a scroller never shrinks below its content. */
+  overflow: clip;
 }
 
 .card-meta {
@@ -662,7 +663,7 @@
 .scene {
   grid-area: scene;
   justify-self: center;
-  width: min(100%, max(304px, 100dvh - 500px));
+  width: 100%;
   margin: 0;
 }
 
@@ -698,6 +699,34 @@
   from {
     opacity: 0;
     transform: scale(1.04);
+  }
+}
+
+/* The scene takes the height the other parts leave and is square as far as it fits; a description under it takes its share. */
+.scene {
+  container-type: size;
+  min-height: 0;
+}
+
+.scene-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.scene-frame {
+  flex: 0 1 min(100cqw, 100cqh);
+  width: auto;
+  min-height: 96px;
+  max-width: 100%;
+}
+
+/* A phone: the scene row is what the card, tiles and helps leave. */
+@media (max-aspect-ratio: 1/1) {
+  .play-main {
+    grid-template-rows: auto minmax(96px, 1fr) auto auto;
   }
 }
 
@@ -1013,6 +1042,135 @@
   stroke-width: 3;
 }
 
+/* Two columns of a narrow phone: a smaller key and name keep "Alexandre III" on two lines, so the tiles stay one row high. */
+@media (max-aspect-ratio: 1/1) and (max-width: 23.75rem) {
+  .play .play-button.choice {
+    gap: 6px;
+    padding-right: 8px;
+    font-size: 16px;
+  }
+
+  .choice-key {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+}
+
+/* The short phone: a slim pill, trail and card, and a scene that takes what is left. */
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+  .play-pill {
+    height: 44px;
+  }
+
+  .trail {
+    height: 32px;
+  }
+
+  .card {
+    height: 126px;
+    min-height: 0;
+    padding: 10px 14px 14px;
+  }
+
+  .card-meta {
+    margin-bottom: 4px;
+  }
+
+  .question {
+    font-size: 18px;
+  }
+
+  .play-pill {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .play-count {
+    font-size: 12px;
+  }
+
+  .result-verdict {
+    font-size: 19px;
+  }
+
+  .result-sentence {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .scene-frame {
+    min-height: 64px;
+  }
+
+  .scene-caption {
+    margin-top: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .stake {
+    gap: 0;
+    padding: 0 10px;
+  }
+
+  .stake .stamp {
+    display: none;
+  }
+
+  .choices {
+    grid-auto-rows: var(--tile-row);
+  }
+
+  .play .play-button.choice {
+    gap: 4px;
+    min-height: 0;
+    padding: 3px 4px;
+    font-size: 14px;
+    line-height: 1.1;
+  }
+
+  .choice-key {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+}
+
+/* A name too long for two columns at the usual size is tried smaller before the grid stacks. */
+.play .choices.is-small .play-button.choice {
+  gap: 4px;
+  font-size: 12px;
+}
+
+.play .choices.is-small .choice-key {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+}
+
+.play .choices.is-tiny .play-button.choice {
+  gap: 3px;
+  padding-right: 2px;
+  padding-left: 2px;
+  font-size: 11px;
+}
+
+.play .choices.is-tiny .choice-key {
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+}
+
+/* K15 on the short phone as well: after the answer only the correct tile and the one chosen show, and the others leave their
+   place empty, so the scene keeps the size it had in the question. */
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+  .play[data-state='result'] .choices li:not(:has(.is-correct, .is-wrong)) {
+    visibility: hidden;
+  }
+}
+
 /* Locked while the scene loads and after the answer: pale tiles, text still AA. */
 .play[data-state='loading'] .play-button.choice,
 .play[data-state='error'] .play-button.choice,
@@ -1021,7 +1179,6 @@
   --rim: transparent;
   --ledge-color: var(--ledge-soft);
   color: var(--ink-soft);
-  pointer-events: none;
 }
 
 .play[data-state='result'] .play-button.choice {
@@ -1074,7 +1231,6 @@
   color: transparent;
   outline: 2px dashed rgb(255 255 255 / 75%);
   outline-offset: -2px;
-  pointer-events: none;
   transition: opacity var(--duration-scrim) var(--ease);
 }
 
@@ -1130,7 +1286,6 @@
   border-style: dashed;
   color: var(--ink-soft);
   text-decoration: line-through;
-  pointer-events: none;
 }
 
 .play[data-state='loading'] .play-button.lifeline,
@@ -1139,7 +1294,6 @@
   --rim: transparent;
   --ledge-color: var(--ledge-soft);
   color: var(--ink-soft);
-  pointer-events: none;
 }
 
 .timer {
@@ -1210,6 +1364,31 @@
 [data-untimed='true'] .timer,
 [data-untimed='true'] [data-lifeline='time'] {
   display: none;
+}
+
+/* A card that is too small for its text: a smaller type, so a long question or result stays whole. */
+.card.is-tight {
+  padding-top: 6px;
+  padding-bottom: 10px;
+}
+
+.card.is-tight .card-meta {
+  margin-bottom: 0;
+}
+
+.card.is-tight .question {
+  font-size: 14px;
+  line-height: 1.12;
+}
+
+.card.is-tight .result-verdict {
+  margin-bottom: 2px;
+  font-size: 17px;
+}
+
+.card.is-tight .result-sentence {
+  font-size: 13px;
+  line-height: 1.25;
 }
 
 /* ---------- Route that could not load ---------- */
@@ -1314,7 +1493,7 @@
   }
 
   .scene {
-    align-self: center;
+    align-self: stretch;
     width: var(--scene);
   }
 
@@ -1408,9 +1587,11 @@
 }
 
 /* The smallest landscape frames: tighter tiles and the stake chip shortened by the screen. */
-@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+@media (min-aspect-ratio: 1/1) and (max-height: 380px) {
   .play .play-button.choice {
+    gap: 6px;
     padding: 3px 6px;
+    font-size: 15px;
     line-height: 1.15;
   }
 

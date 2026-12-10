@@ -109,7 +109,7 @@ type PlayState = 'loading' | 'error' | 'question' | 'result'
 const markerIcons: Record<string, PlayIcon> = { plane: 'plane', train: 'train', yacht: 'yacht', 'cable-car': 'cableCar' }
 
 /** Below this height a landscape frame has no room for the long stake text. */
-const lowFrame = '(orientation: landscape) and (max-height: 359px)'
+const lowFrame = '(orientation: landscape) and (max-height: 380px), (orientation: portrait) and (max-height: 640px)'
 
 const lastSeconds = 5000
 
@@ -198,11 +198,28 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   let backdropSource = ''
   let lastView: PlayView | undefined
 
-  /** A choice name never breaks inside a word: when one does not fit two columns, the grid stacks. */
+  /** A card that is too small for its question or result (a long text on a low frame) sets its text smaller. */
+  function fitCard(): void {
+    card.classList.remove('is-tight')
+    const style = getComputedStyle(card)
+    const shown = result.hasChildNodes() ? result : ask
+    const needed = shown.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+    card.classList.toggle('is-tight', needed > card.clientHeight + 1)
+  }
+
+  /** A choice name never breaks inside a word: one that does not fit two columns is set smaller, in two steps, and then the grid stacks. */
   function fitChoices(): void {
-    choices.classList.remove('is-stacked')
-    const overflowing = [...choices.querySelectorAll<HTMLElement>('.choice-label')].some((label) => label.scrollWidth > label.clientWidth + 1)
-    choices.classList.toggle('is-stacked', overflowing)
+    const overflowing = () =>
+      [...choices.querySelectorAll<HTMLElement>('.choice-label')].some((label) => getComputedStyle(label).visibility !== 'hidden' && label.scrollWidth > label.clientWidth + 1)
+    choices.classList.remove('is-small', 'is-tiny', 'is-stacked')
+    for (const size of ['is-small', 'is-tiny']) {
+      if (!overflowing()) return
+      choices.classList.remove('is-small')
+      choices.classList.add(size)
+    }
+    if (!overflowing()) return
+    choices.classList.remove('is-tiny')
+    choices.classList.add('is-stacked')
   }
 
   const lowFrameQuery = matchMedia(lowFrame)
@@ -217,6 +234,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   }
 
   new ResizeObserver(() => {
+    fitCard()
     fitChoices()
     if (lastView) drawStake(lastView)
   }).observe(root)
@@ -463,6 +481,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     if (state !== 'result') result.replaceChildren()
     if (enteringResult) showResult(view)
     // Before the scroll: measuring unstacks the choices for a moment, and the shorter content would clamp it.
+    fitCard()
     fitChoices()
     if (enteringResult) {
       main.scrollTo(0, main.scrollHeight)
