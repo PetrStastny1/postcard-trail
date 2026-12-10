@@ -58,7 +58,7 @@ function calendarLeaf(utcDate: string, locale: Locale): HTMLElement {
     'div',
     { class: 'daily-calendar' },
     element('span', { class: 'daily-date visually-hidden' }, t('daily.today', { date: formatUtcDate(utcDate, locale, { day: 'numeric', month: 'long' }) })),
-    element('span', { class: 'daily-calendar-top', 'aria-hidden': 'true' }, t('daily.todayLabel')),
+    element('span', { class: 'daily-calendar-top', 'aria-hidden': 'true' }, t('daily.todayCaption')),
     element('b', { class: 'daily-calendar-day', 'aria-hidden': 'true' }, `${day}${stop}`),
     element('small', { class: 'daily-calendar-month', 'aria-hidden': 'true' }, month),
   )

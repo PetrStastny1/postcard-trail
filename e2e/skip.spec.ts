@@ -434,9 +434,11 @@ test('the daily challenge offers the skip from its third question, where it work
   await page.locator('.next').click()
   await expect(page.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
   await expect(page.locator('.summary-score-value')).toHaveText('2/5')
-  expect((await recordedEvents(page)).slice(-2)).toEqual([
+  expect((await recordedEvents(page)).slice(-4)).toEqual([
     { name: 'game_completed', mode: 'daily', correct: 2, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 2 },
+    { name: 'coins_earned', amount: 4, reason: 'answer' },
+    { name: 'rewarded_ad_offered', placement: 'double' },
   ])
   const questions = dailyQuestionResults(run, ['correct', 'correct', 'skipped', 'wrong', 'wrong'])
   expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 2, questionCount: 5, questions } })
