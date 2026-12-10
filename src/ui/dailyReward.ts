@@ -73,7 +73,7 @@ export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onVid
   days.forEach((cell, index) => dayContent(cell, index + 1 < offer.day ? 'claimed' : index + 1 === offer.day ? 'today' : 'future'))
 
   const claim = element('button', { class: 'play-button primary pay daily-claim', type: 'button', autofocus: true, 'data-focus-id': 'daily-claim' }, t('dailyReward.claim'), playIcon('coin'), element('span', { class: 'pay-price' }, String(offer.coins)))
-  claim.setAttribute('aria-label', t('dailyReward.claimLabel', { coins: offer.coins }))
+  claim.setAttribute('aria-label', t('dailyReward.claimAria', { coins: offer.coins }))
   claim.addEventListener('click', onClaim)
   const video = videoOffered
     ? element('button', { class: 'play-button video daily-video', type: 'button', 'data-focus-id': 'daily-video' }, playIcon('clapperboard'), t('dailyReward.video', { coins: offer.videoCoins }))

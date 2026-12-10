@@ -157,7 +157,7 @@ export function shopScreen(options: ShopOptions): Shop {
     else if (state === 'owned') action.replaceChildren(t('shop.use'))
     else if (state === 'affordable') {
       action.replaceChildren(t('shop.buyFor'), playIcon('coin'), element('span', { class: 'pay-price' }, String(item.price)))
-      action.setAttribute('aria-label', t('shop.buyLabel', { item: itemName(item.id), price: item.price }))
+      action.setAttribute('aria-label', t('shop.buyAria', { item: itemName(item.id), price: item.price }))
     } else action.replaceChildren(plural('help.missing', item.price - balance))
   }
 

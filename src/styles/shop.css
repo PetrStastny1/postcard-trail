@@ -135,7 +135,7 @@
   flex-direction: column;
   gap: var(--shop-footer-gap);
   min-height: 0;
-  padding: var(--shop-card-pad);
+  padding: var(--shop-catalog-pad);
 }
 
 .shop-sections {
@@ -389,7 +389,7 @@
 
 @media (min-width: 1024px) and (min-height: 700px) {
   .shop-scene {
-    padding: var(--shop-preview-pad);
+    padding: 0;
   }
 
   .shop-sections {
@@ -571,4 +571,11 @@ dialog.window.daily-reward-window {
 :root[data-reduced-motion='true'] .daily-reward-window * {
   animation: none !important;
   transition: none !important;
+}
+
+/* The row that leads to the shop has the arrow beside its text, so a long note wraps instead of being cut. */
+button.reward-row .reward-text small {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
 }

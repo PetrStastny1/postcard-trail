@@ -1106,6 +1106,7 @@
   --shop-scene: 164px;
   --shop-route-dot: 24px;
   --shop-card-pad: 12px;
+  --shop-catalog-pad: 12px;
   --shop-question: 16px;
   --shop-section-gap: 10px;
   --shop-heading-gap: 8px;
@@ -1195,6 +1196,7 @@
     --shop-scene: 330px;
     --shop-route-dot: 32px;
     --shop-card-pad: 20px;
+    --shop-catalog-pad: 28px;
     --shop-question: 24px;
     --shop-section-gap: 16px;
     --shop-heading-gap: 10px;

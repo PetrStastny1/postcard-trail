@@ -193,7 +193,7 @@ export interface ContrastReport {
 function settle(page: Page) {
   return page.evaluate(() => {
     const animations = [...document.querySelectorAll('dialog[open], .play, .screen')].flatMap((node) => node.getAnimations({ subtree: true }))
-    return Promise.allSettled(animations.filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished))
+    return Promise.allSettled(animations.filter((animation) => Number(animation.effect?.getComputedTiming().endTime ?? Infinity) <= 2000).map((animation) => animation.finished))
   })
 }
 

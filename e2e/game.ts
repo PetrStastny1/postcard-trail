@@ -176,12 +176,19 @@ export async function seedRewards(page: Page, { coins = 0, purchases = {}, daily
   if (firstPlayed) sections.push([storageKey('first-played'), firstPlayed])
   if (appearance) sections.push([storageKey('appearance'), appearance])
   await page.addInitScript(
-    ([flag, entries]) => {
+    ([flag, entries, walletKey, clockDays, offered]) => {
       if (sessionStorage.getItem(flag)) return
       sessionStorage.setItem(flag, '1')
-      for (const [key, data] of entries) localStorage.setItem(key, JSON.stringify({ version: 2, data }))
+      for (const [key, data] of entries) {
+        // A test that does not name the first day of playing is not about the daily reward: see `seedStorage`.
+        if (key === walletKey && !offered) {
+          const today = new Date().toISOString().slice(0, 10)
+          const quiet = Object.fromEntries([today, ...clockDays].map((day) => [day, { day: 1, coins: 0, video: false }]))
+          localStorage.setItem(key, JSON.stringify({ version: 2, data: { ...(data as object), dailyClaims: { ...quiet, ...(data as { dailyClaims: object }).dailyClaims } } }))
+        } else localStorage.setItem(key, JSON.stringify({ version: 2, data }))
+      }
     },
-    [`seeded-${++seedings}`, sections] as const,
+    [`seeded-${++seedings}`, sections, storageKey('wallet'), seededClockDays, firstPlayed !== undefined] as const,
   )
 }
 
