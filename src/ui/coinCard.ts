@@ -68,19 +68,18 @@ export function coinCard(options: CoinCardOptions): CoinCard {
   const bar = element('span', { class: 'reward-bar', 'aria-hidden': 'true' }, element('i'))
   const rewardName = element('b')
   const rewardNote = element('small')
-  const reward =
-    goal === null
-      ? null
-      : element(
-          onShop ? 'button' : 'div',
-          { class: 'reward-row', ...(onShop ? { type: 'button', 'data-focus-id': 'summary-shop' } : {}) },
-          appearanceThumb(goal.itemId, sceneSrc),
-          element('span', { class: 'reward-text' }, rewardName, rewardNote),
-          bar,
-        )
-  if (reward && onShop && goal) {
-    const itemId = goal.itemId
-    reward.addEventListener('click', () => onShop(itemId))
+  // Another tab may buy the goal while the summary shows, so everything in the row is drawn from the current `goal`.
+  const reward = element(
+    onShop ? 'button' : 'div',
+    { class: 'reward-row', ...(onShop ? { type: 'button', 'data-focus-id': 'summary-shop' } : {}) },
+    ...(goal ? [appearanceThumb(goal.itemId, sceneSrc)] : []),
+    element('span', { class: 'reward-text' }, rewardName, rewardNote),
+    bar,
+  )
+  if (onShop) {
+    reward.addEventListener('click', () => {
+      if (goal) onShop(goal.itemId)
+    })
     reward.append(playIcon('arrowRight', 'reward-go'))
   }
 
@@ -89,7 +88,7 @@ export function coinCard(options: CoinCardOptions): CoinCard {
     { class: 'summary-coins', 'aria-label': t('summary.coinsCaption') },
     element('div', { class: 'coins-row' }, playIcon('coin', 'coin coins-badge'), element('div', { class: 'coins-sum' }, element('b', {}, earnedNumber), balanceNumber, spoken), action),
     why,
-    ...(reward ? [reward] : []),
+    reward,
     announcer,
   )
 
@@ -104,7 +103,8 @@ export function coinCard(options: CoinCardOptions): CoinCard {
   }
 
   function drawGoal(): void {
-    if (!reward || !goal) return
+    if (!goal) return reward.remove()
+    reward.firstElementChild?.replaceWith(appearanceThumb(goal.itemId, sceneSrc))
     const ready = goal.remainingCoins === 0
     const item = t(`appearance.${goal.itemId}` as MessageKey)
     rewardName.textContent = item

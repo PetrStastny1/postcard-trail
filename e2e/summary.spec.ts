@@ -229,6 +229,30 @@ test.describe('doubling with a rewarded video', () => {
     expect(await storedBalance(page)).toBe(before + earned + bonus)
   })
 
+  for (const bought of ['the goal', 'everything'] as const)
+    test(`after another tab bought ${bought}, the doubling redraws the whole row toward the next reward`, async ({ page }) => {
+      await openSummary(page, { search: '?ad=completed', coins: 2000 })
+      const row = card(page).locator('.reward-row')
+      await expect(row).toContainText('Train')
+      const purchases = Object.fromEntries(appearanceItems.filter((item) => (bought === 'the goal' ? item.id === 'train' : item.price > 0)).map((item) => [item.id, item.price]))
+      await page.evaluate(
+        ([key, purchases]) => {
+          const stored = JSON.parse(localStorage.getItem(key) as string) as { data: { purchases: Record<string, number> } }
+          stored.data.purchases = purchases
+          localStorage.setItem(key, JSON.stringify(stored))
+        },
+        [storageKey('wallet'), purchases] as const,
+      )
+      await doubleButton(page).click()
+      await expect(card(page).locator('.coins-doubled')).toBeVisible()
+      if (bought === 'everything') return expect(row).toHaveCount(0)
+      await expect(row).toContainText('Brass rail')
+      await expect(row.locator('.reward-thumb')).toHaveCount(1)
+      await expect(row.locator('.reward-thumb')).toHaveAttribute('data-item', 'brass-rail')
+      await row.click()
+      await expect(page.locator('.shop-tile[data-item="brass-rail"]')).toHaveAttribute('aria-pressed', 'true')
+    })
+
   test('a game another tab doubles during the video is doubled once', async ({ page }) => {
     await openSummary(page, { search: '?ad=completed' })
     await page.evaluate((key) => {
