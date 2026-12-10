@@ -1,6 +1,7 @@
 import type { GameMode } from '../platform/types.ts'
 import { t } from '../i18n/index.ts'
 import { element } from './element.ts'
+import { markMoreContent } from './moreContent.ts'
 import { sheetHeader } from './windowBar.ts'
 
 /** The question in the body names the dialog; the bar keeps a short name that fits a narrow phone. */
@@ -25,18 +26,17 @@ export function gameChangeWindow({ savedMode, savedQuestion, savedTotal, newMode
   keep.addEventListener('click', onKeep)
   const discard = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'change-discard' }, t(`change.start.${newMode}`))
   discard.addEventListener('click', onDiscard)
-  return [
-    sheetHeader({ titleId: 'game-change-bar', title: t('change.bar'), onClose: onKeep, onHome, focusClose: false }),
+  const body = element(
+    'div',
+    { class: 'window-body' },
     element(
       'div',
-      { class: 'window-body' },
-      element(
-        'div',
-        { class: 'game-change' },
-        element('h3', { id: gameChangeTitleId, class: 'game-change-title' }, t(`change.title.${savedMode}`)),
-        element('p', { class: 'game-change-text' }, t(`change.state.${savedMode}`, { question: savedQuestion, total: savedTotal }), ' ', t('change.text')),
-        element('div', { class: 'window-actions' }, keep, discard),
-      ),
+      { class: 'game-change' },
+      element('h3', { id: gameChangeTitleId, class: 'game-change-title' }, t(`change.title.${savedMode}`)),
+      element('p', { class: 'game-change-text' }, t(`change.state.${savedMode}`, { question: savedQuestion, total: savedTotal }), ' ', t('change.text')),
+      element('div', { class: 'window-actions' }, keep, discard),
     ),
-  ]
+  )
+  markMoreContent(body)
+  return [sheetHeader({ titleId: 'game-change-bar', title: t('change.bar'), onClose: onKeep, onHome, focusClose: false }), body]
 }

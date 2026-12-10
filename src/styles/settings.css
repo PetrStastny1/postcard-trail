@@ -9,7 +9,7 @@ dialog.window:has(> .window-body > .settings) {
 .settings {
   display: flex;
   flex-direction: column;
-  gap: var(--window-gap);
+  gap: var(--window-part-gap);
 }
 
 .setting-language {
@@ -20,7 +20,9 @@ dialog.window:has(> .window-body > .settings) {
 .setting-choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: var(--segment-pad);
+  gap: var(--segment-pad);
+  padding: calc(var(--segment-pad) - var(--border));
+  border: var(--border) solid var(--sheet-edge);
   border-radius: var(--radius-full);
   background: var(--mist);
 }
@@ -50,7 +52,6 @@ dialog.window:has(> .window-body > .settings) {
   box-shadow: 0 3px 0 var(--ledge-soft);
 }
 
-
 .setting-choice:focus-visible {
   position: relative;
   z-index: 1;
@@ -58,8 +59,9 @@ dialog.window:has(> .window-body > .settings) {
 
 .setting-check svg {
   display: block;
-  width: var(--glyph-small);
-  height: var(--glyph-small);
+  width: var(--segment-glyph);
+  height: var(--segment-glyph);
+  stroke-width: 3;
 }
 
 .setting-group {
@@ -69,6 +71,7 @@ dialog.window:has(> .window-body > .settings) {
 .setting-switch {
   justify-content: space-between;
   min-height: var(--row-switch-height);
+  padding: 0 var(--switch-pad) 0 var(--switch-indent);
   font-size: var(--type-setting);
   font-weight: var(--weight-label);
   line-height: 1.2;
@@ -108,7 +111,8 @@ dialog.window:has(> .window-body > .settings) {
 }
 
 .setting-note {
-  margin: 0;
+  /* Drawn up into the free foot of the row above, beside the name it explains. */
+  margin: calc(var(--space-1-5) * -1) 0 0;
   padding: 0 var(--space-4) var(--space-3);
   color: var(--ink-soft);
   font-size: var(--type-setting-note);
@@ -127,7 +131,7 @@ dialog.window:has(> .window-body > .settings) {
   }
 
   .setting-group.is-audio > li + li {
-    border-inline-start: var(--hairline) solid var(--separator);
+    background: linear-gradient(var(--separator), var(--separator)) left center / var(--hairline) calc(100% - 2 * var(--space-3)) no-repeat;
   }
 }
 

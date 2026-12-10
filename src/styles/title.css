@@ -108,6 +108,11 @@
 
 .title-route {
   width: var(--route-width);
+  margin-block: var(--space-0-5);
+}
+
+.title-route > span {
+  display: grid;
 }
 
 .title-route::before,
@@ -132,7 +137,7 @@
   display: grid;
   /* Two columns while a tile is wide enough for its longest word (7.5em grows with the text size), else one. */
   grid-template-columns: repeat(auto-fill, minmax(max(7.5em, calc(50% - var(--space-1-5))), 1fr));
-  gap: var(--space-2-5);
+  gap: var(--title-menu-gap);
 }
 
 /* White buttons with a grey ledge stand on glass; a button on a card is mist (app.css). */
@@ -142,6 +147,7 @@
   --ledge-color: var(--ledge-white);
   width: 100%;
   padding-inline: var(--space-2);
+  font-size: var(--type-title-menu);
   text-align: center;
 }
 
@@ -149,9 +155,9 @@
   display: grid;
   /* Two pairs per row while a pair fits its column (7.5em grows with the text), else one under another. */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.5em, calc(50% - var(--space-2)))), 1fr));
-  gap: var(--space-1) var(--space-4);
+  gap: var(--title-progress-gap);
   margin: 0;
-  padding: 0 var(--space-2);
+  padding: var(--title-progress-pad);
   list-style: none;
   color: var(--ink);
   font-size: var(--type-progress);
@@ -175,8 +181,8 @@
 .title-star svg,
 .title-flame svg {
   display: block;
-  width: var(--star-size);
-  height: var(--star-size);
+  width: var(--title-glyph);
+  height: var(--title-glyph);
 }
 
 .title-star svg {
@@ -189,11 +195,10 @@
   color: var(--flame);
 }
 
-/* Landscape: the panel on the right, centred on the height, scrolling on its own when the height runs out. */
+/* Landscape: the panel on the right over the whole height, its content in the middle, scrolling on its own when the height runs out. */
 @media (min-aspect-ratio: 1/1) {
   .title {
     flex-direction: row;
-    align-items: center;
     height: 100%;
     min-height: 0;
     padding: var(--space-2-5) var(--title-inset);
@@ -224,11 +229,6 @@
 
 /* A low frame trades air for height, so the panel shows whole (640 × 360 and 844 × 390 hold everything). */
 @media (min-aspect-ratio: 1/1) and (max-height: 399px) {
-  .title-panel {
-    --title-pad: 10px 16px;
-    --title-gap: 6px;
-  }
-
   .title-menu,
   .title-progress {
     gap: var(--space-1) var(--space-1-5);
@@ -244,13 +244,14 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .title-menu .secondary {
-    font-size: var(--type-count);
-  }
 }
 
-/* A computer sets the logo on two lines again. */
+/* A computer sets the logo on two lines again, in a panel as tall as its content. */
 @media (min-width: 1024px) and (min-height: 700px) {
+  .title {
+    align-items: center;
+  }
+
   .title-panel {
     max-height: calc(100% - 2 * var(--space-3));
   }

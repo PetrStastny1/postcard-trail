@@ -649,6 +649,11 @@
   --window-gap: 12px;
   --type-window-text: 16px;
   --type-window-question: 22px;
+  --window-head-pad: 16px 16px 0 20px;
+  --window-head-gap: 10px;
+  --window-part-gap: 16px; /* between the parts of a window's body: the groups of the settings, a question and its text */
+  --bar-home-pad: 16px;
+  --bar-title-pad: 18px;
   --mist-radius: 18px; /* a group of rows inside a card */
 }
 
@@ -656,6 +661,7 @@
   :root {
     --screen-gap: 10px;
     --screen-title-max: 560px;
+    --bar-title-pad: 16px;
   }
 }
 
@@ -672,6 +678,11 @@
     --window-gap: 16px;
     --type-window-text: 18px;
     --type-window-question: 22px;
+    --window-head-pad: 24px 24px 0 32px;
+    --window-head-gap: 12px;
+    --window-part-gap: 20px;
+    --bar-home-pad: 22px;
+    --bar-title-pad: 24px;
   }
 }
 
@@ -686,6 +697,11 @@
   --route-width: 132px;
   --route-plane: 18px;
   --type-progress: 15px;
+  --title-glyph: 18px;
+  --type-title-menu: 16px;
+  --title-menu-gap: 12px 10px;
+  --title-progress-gap: 4px 12px;
+  --title-progress-pad: 2px 4px 0;
   --tracking-logo-b: 0.1em;
   --boot-text: 15px;
   --boot-error-text: 16px;
@@ -698,10 +714,21 @@
   :root {
     --title-inset: 16px;
     --title-panel-width: 360px;
-    --title-pad: 16px;
+    --title-pad: 14px 16px;
     --title-gap: 10px;
     --type-logo: 28px;
     --type-progress: 13px;
+    --title-glyph: 16px;
+    --type-title-menu: 15px;
+    --title-menu-gap: 10px 8px;
+  }
+}
+
+/* A low frame trades air for height, so the panel shows whole (640 x 360 and 844 x 390 hold everything). */
+@media (min-aspect-ratio: 1/1) and (max-height: 399px) {
+  :root {
+    --title-pad: 10px 16px;
+    --title-gap: 6px;
   }
 }
 
@@ -711,6 +738,7 @@
     --title-panel-width: 460px;
     --title-pad: 8px 12px;
     --title-gap: 8px;
+    --type-title-menu: 14px;
   }
 }
 
@@ -724,6 +752,11 @@
     --type-logo: 52px;
     --route-width: 180px;
     --type-progress: 16px;
+    --title-glyph: 20px;
+    --type-title-menu: 18px;
+    --title-menu-gap: 14px 12px;
+    --title-progress-gap: 6px 16px;
+    --title-progress-pad: 4px 6px 0;
     --boot-text: 17px;
     --boot-error-text: 18px;
     --boot-route-width: 240px;
@@ -745,6 +778,14 @@
   --levels-max: 1200px;
   --ledge-locked: rgb(18 50 77 / 20%);
   --type-levels-intro: 15px;
+  --levels-intro-pad: 12px 16px;
+  --levels-intro-radius: 20px;
+  --level-pad: 14px;
+  --level-gap: 12px 14px;
+  --level-radius: 24px;
+  --level-list-gap: 14px;
+  --level-condition-pad: 14px;
+  --level-lock-glyph: 22px;
   --art-desaturate: 0.85;
   --art-locked-opacity: 0.75;
 }
@@ -755,6 +796,12 @@
     --type-level-facts: 13px;
     --type-level-best: 14px;
     --type-level-condition: 13px;
+    --type-levels-intro: 13px;
+    --levels-intro-pad: 8px 14px;
+    --level-pad: 10px;
+    --level-gap: 8px;
+    --level-radius: 20px;
+    --level-condition-pad: 10px;
   }
 }
 
@@ -767,6 +814,12 @@
     --level-lock-ring: 64px;
     --level-art-min: 160px;
     --type-levels-intro: 17px;
+    --levels-intro-pad: 14px 20px;
+    --level-pad: 16px;
+    --level-gap: 16px;
+    --level-radius: 28px;
+    --level-condition-pad: 18px;
+    --level-lock-glyph: 32px;
   }
 }
 
@@ -780,12 +833,17 @@
   --switch-height: 32px;
   --switch-thumb: 22px;
   --segment-pad: 4px;
+  --segment-glyph: 18px;
+  --switch-pad: 14px; /* right of a switch */
+  --switch-indent: 16px; /* left of its name */
 }
 
 @media (min-width: 1024px) and (min-height: 700px) {
   :root {
     --segment-height: 52px;
     --type-segment: 18px;
+    --switch-pad: 18px;
+    --switch-indent: 20px;
     --type-setting: 19px;
     --type-setting-note: 16px;
   }

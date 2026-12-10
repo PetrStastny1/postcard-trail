@@ -47,7 +47,7 @@ export function zoomWindow({ image, caption, onClose, onHome }: { image: HTMLIma
   const enlarged = image.cloneNode() as HTMLImageElement
   enlarged.className = 'zoom-art'
   return [
-    windowBar({ titleId: zoomTitleId, title: t('zoom.title'), onClose, onHome, glass: true }),
+    windowBar({ titleId: zoomTitleId, title: t('zoom.title'), onClose, onHome }),
     element(
       'figure',
       { class: 'zoom-scene' },

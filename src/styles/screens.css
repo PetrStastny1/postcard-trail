@@ -683,7 +683,7 @@
 /* "New game" (STYLE § Úrovně): the question, a sentence, the kept game in yellow and the discard under it in mist. */
 .game-change {
   display: grid;
-  gap: var(--window-gap);
+  gap: var(--window-part-gap);
 }
 
 .game-change-title {
@@ -700,7 +700,11 @@
 }
 
 .game-change .window-actions {
-  gap: var(--window-gap);
+  gap: var(--space-3);
+}
+
+.game-change .window-actions .primary {
+  min-height: var(--primary-hit);
 }
 
 /* Game summary: the score as the headline, the cities, the news and the goals; the next game stays pinned in view. */
@@ -958,14 +962,16 @@
 /* Levels: a card each, with its picture, facts and one action, or its unlock condition behind a dashed edge. */
 .levels-intro {
   margin: 0;
+  padding: var(--levels-intro-pad);
+  border-radius: var(--levels-intro-radius);
   font-size: var(--type-levels-intro);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .level-list {
   display: grid;
-  gap: var(--screen-gap);
+  gap: var(--level-list-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -975,8 +981,10 @@
 .level-card {
   display: grid;
   grid-template-columns: var(--level-art) minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: var(--level-gap);
   align-items: center;
+  padding: var(--level-pad);
+  border-radius: var(--level-radius);
 }
 
 .level-card[data-locked='true'] {
@@ -1031,6 +1039,7 @@
   width: var(--level-lock-ring);
   height: var(--level-lock-ring);
   margin: auto;
+  border: var(--hairline) solid var(--glass-rim);
   border-radius: var(--radius-full);
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -1038,8 +1047,9 @@
 }
 
 .level-lock svg {
-  width: var(--glyph);
-  height: var(--glyph);
+  display: block;
+  width: var(--level-lock-glyph);
+  height: var(--level-lock-glyph);
 }
 
 .level-main {
@@ -1053,7 +1063,7 @@
   font-family: var(--font-display);
   font-size: var(--type-level-name);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .level-facts {
@@ -1071,6 +1081,7 @@
   align-items: center;
   gap: 0 var(--space-2);
   font-size: var(--type-level-best);
+  line-height: 1.3;
   font-weight: var(--weight-strong);
 }
 
@@ -1089,7 +1100,7 @@
   gap: var(--space-2);
   min-height: var(--window-button);
   margin: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-0-5) var(--level-condition-pad);
   border: 2px dashed var(--muted-rim);
   border-radius: var(--level-art-radius);
   font-size: var(--type-level-condition);
@@ -1109,13 +1120,17 @@
 }
 
 .star-mark {
-  display: inline-block;
-  vertical-align: middle;
+  position: relative; /* holds the hidden ★ of a screen reader */
+  flex: none;
+}
+
+.star-mark-icon {
+  display: grid;
 }
 
 .star-mark svg {
   fill: var(--ink);
-  stroke: var(--ink);
+  stroke: none;
 }
 
 /* Landscape and a computer: three tall cards in equal rows; the picture takes the height that is left. */
@@ -1123,25 +1138,20 @@
   .levels-screen > .window-body {
     grid-template-rows: auto minmax(0, 1fr);
     padding-inline: max(var(--bar-side), calc((100% - var(--levels-max)) / 2));
-  }
-
-  .levels-intro {
-    padding-block: var(--space-2-5);
-    text-align: center;
+    /* The ledge of the cards stays clear of the bottom edge. */
+    padding-bottom: calc(var(--bar-bottom) + var(--space-2-5));
   }
 
   .level-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: minmax(var(--level-art-min), 1fr) auto auto;
-    column-gap: var(--screen-gap);
-    row-gap: 0;
+    grid-template-rows: minmax(min-content, 1fr) auto auto;
+    gap: 0 var(--screen-gap);
   }
 
   .level-card {
     grid-row: span 3;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
-    row-gap: var(--space-2);
     align-items: stretch;
   }
 
@@ -1159,6 +1169,12 @@
 
   .level-main {
     align-content: start;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .levels-intro {
+    text-align: center;
   }
 }
 
