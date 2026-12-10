@@ -160,7 +160,7 @@ for (const [locale, words] of [
     await expect(sound).toBeChecked()
     await expect(music).toBeFocused()
     const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), storageKey('settings'))
-    expect(saved).toMatchObject({ version: 2, data: { musicEnabled: false, soundEnabled: true } })
+    expect(saved).toMatchObject({ version: 1, data: { musicEnabled: false, soundEnabled: true } })
 
     // Requests the first page made after its first input may still finish, so the count is taken once it is quiet.
     await page.waitForLoadState('networkidle')

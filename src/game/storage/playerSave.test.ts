@@ -158,9 +158,10 @@ test('each progress field, the daily scores and the game live under their own ke
     [...store.values.keys()].sort(),
     ['active-game', 'correct-questions', 'daily-scores', 'first-played', 'games', 'last-played-city', 'last-played-level', 'level-rounds', 'played-questions', 'route-migration', 'settings', 'unlocked-levels', 'wallet'],
   )
-  for (const value of store.values.values()) {
+  for (const [key, value] of store.values) {
     assert.deepEqual(Object.keys(JSON.parse(value) as object).sort(), ['data', 'version'])
-    assert.equal((JSON.parse(value) as { version: unknown }).version, 2)
+    // Only the reward sections have the format of version 2; the rest stays readable by a version 1 build.
+    assert.equal((JSON.parse(value) as { version: unknown }).version, ['wallet', 'first-played'].includes(key) ? 2 : 1, key)
   }
   assert.deepEqual(stored(store, playerSaveKeys.games), { g1: { level: 'easy', correct: 10 } })
   assert.deepEqual(stored(store, playerSaveKeys.dailyScores), { '2026-12-02': { correct: 5, questionCount: 5, questions: slotResults(daily) } })

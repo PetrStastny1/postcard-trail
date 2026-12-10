@@ -56,7 +56,7 @@ Fáze: `loading` (scéna se načítá, čas neběží; zbývající čas je limi
 - **R17 Nová hra.** Každá nová hra („Další hra“, „Hrát“) je nový stav s novým ID hry, novými otázkami a permutacemi a bez žolíků, výsledků a série předchozí hry.
 - **R18 Jazyk.** Stav neobsahuje texty ani jazyk. Změna jazyka pořadí voleb nemění.
 - **R19 Platba mincemi.** Akce `useFiftyFifty` a `useExtraTime` s `payment: { method: 'coins', balance }` a akce `skipWithCoins { balance }` použijí pomoc, jen když zůstatek (od volajícího, logika úložiště nečte) pokryje cenu (`helpPrices`: 30, 20, 60). Cena se přičte k `coinsSpent` stejnou změnou stavu, která pomoc použije, takže jeden zápis hry nese obojí. Placená pomoc smí i v pauze ve fázi `question`, protože okno pomoci drží čas (čas se nepočítá, hra zůstane v pauze); u přeskočení pauza platí podle R12 a otázka se po něm uzavře. Při nedostatku mincí, už použité pomoci na otázce nebo nedostupné pomoci se stav nemění (po započtení času podle R3). Platba za pomoc, která je ještě zdarma, nic nestrhne. `helpOffer(run, help, balance)` vrátí `unavailable`, `free`, nebo `paid` s cenou a chybějícími mincemi (`max(0, cena − zůstatek)`), podle kterých UI okno pomoci ukáže.
-- **R20 Platba videem.** `requestHelp { help, attemptId }` (jen 50:50 a +10 s, v pauze, jen pro placenou pomoc, bez jiného pokusu) uloží pokus; `adResult` s `completed` a ID pokusu pomoc použije bez mincí a hra zůstane v pauze, `cancelled`, `unavailable` a cizí nebo opakované ID pokus zruší nebo ignorují jako u přeskočení (R13). Pokračování z pauzy pokus zruší.
+- **R20 Platba videem.** `requestHelp { help, attemptId }` (jen 50:50 a +10 s, v pauze ve fázi `question`, jen pro placenou pomoc, bez jiného pokusu) uloží pokus; `adResult` s `completed` a ID pokusu pomoc použije bez mincí a hra zůstane v pauze, `cancelled`, `unavailable` a cizí nebo opakované ID pokus zruší nebo ignorují jako u přeskočení (R13). Pokračování z pauzy pokus zruší.
 - **R21 Bez nákupu výsledku.** Žádná platba nepřidá správnou odpověď, hvězdu, kus sbírky ani odemčení: pomoc jen usnadní odpověď, přeskočená otázka je `skipped` a nic nedá.
 
 ### Scénáře (tabulka BRIEF §3)
@@ -75,7 +75,7 @@ Fáze: `loading` (scéna se načítá, čas neběží; zbývající čas je limi
 - Pauza s `elapsedMs` rovným zbývajícímu času → timeout, fáze `feedback` v pauze, „Další“ ignorováno do pokračování.
 - Pauza, obnova ze serializovaného JSON a pokračování → stejný zbývající čas a pořadí voleb.
 - Deset timeoutů hry úrovně → `summary`, 0 správných.
-- Pomoc a platby (`helpPayments.test.ts`): první 50:50 a +10 s zdarma, další za 30 a 20 mincí jen s dostatečným zůstatkem (o minci méně nic), každá 1× na otázku; placená pomoc v pauze bez odečtu času; platba za pomoc zdarma nic nestrhne; +10 s v nečasované hře nejde; video pro pomoc: pokus v pauze, `completed` použije pomoc bez mincí, `cancelled`, cizí a opakované ID nic, pokračování z pauzy a obnova pokus zruší; přeskočení za 60 od 3. otázky v pauze, 1× za hru, zachová sérii a nic nepřičte; po obnově zaplacená pomoc zůstane zaplacená.
+- Pomoc a platby (`helpPayments.test.ts`): první 50:50 a +10 s zdarma, další za 30 a 20 mincí jen s dostatečným zůstatkem (o minci méně nic), každá 1× na otázku; placená pomoc v pauze bez odečtu času; platba za pomoc zdarma nic nestrhne; +10 s v nečasované hře nejde; video pro pomoc: pokus jen v pauze otázky (ne při načítání scény ani ve zpětné vazbě), `completed` použije pomoc bez mincí, `cancelled`, cizí a opakované ID nic, pokračování z pauzy a obnova pokus zruší; přeskočení za 60 od 3. otázky v pauze, 1× za hru, zachová sérii a nic nepřičte; po obnově zaplacená pomoc zůstane zaplacená.
 
 ## 3. Datum, verze katalogu a série dnů (`src/game/logic/daily.ts`)
 
@@ -170,7 +170,7 @@ Pravidla jsou v [NAVRH-MIX.md](../../game/NAVRH-MIX.md) (oddíly „Co platí ve
 - **RW4 Ceny pomoci** `helpPrices`: 50:50 30, +10 s 20, přeskočení 60 (R19).
 - **RW5 Katalog vzhledů** (`appearanceItems`): tři sloty `marker` (letadlo zdarma, vlak 50, jachta 200, lanovka 400), `frame` (bílý okraj zdarma, mosazná lišta 100, letecká pošta 500) a `cardTheme` (bílá karta zdarma, letenka 150, poledníky 300). Výchozí tři jsou vždy vlastněné, sedm placených stojí 1 700. `buyAppearance` s dostatečným zůstatkem vrátí novou peněženku (cena v `purchases`) a vzhled použitý ve svém slotu; při nedostatku `insufficient` s chybějící částkou; vlastněný vzhled `owned` bez jakékoli změny. Neznámé ID je chyba volajícího (`Error`). `selectAppearance` změní slot jen pro vlastněný vzhled, jinak `null`.
 - **RW6 Cíl „do další odměny“** `rewardGoal`: nejlevnější nekoupený vzhled (při shodě první v katalogu), `remainingCoins = max(0, cena − zůstatek)`; `null`, když je koupené všechno.
-- **RW7 Denní odměna** `dailyRewardOffer(wallet, firstPlayedUtcDate, today)`: nabídne se, jen když hráč už hrál (`firstPlayedUtcDate` není `null`), `today` je jiný (pozdější) den UTC než první den hraní a dnešek nemá vyzvednutí. Den řady je následující po dni včerejšího vyzvednutí (po 7. začíná 1.), bez včerejšího vyzvednutí 1. Řada 10, 15, 20, 25, 30, 40, 100. Nabídka nese `coins`, `videoCoins` (dvojnásobek místo základu, ne navíc) a `nextDayCoins`. `claimDailyReward` zapíše vyzvednutí pod dnešní datum. Hranice dne je UTC jako u denní výzvy (`previousUtcDate` z `daily.ts`). `earliestPlayedUtcDate` určí první den hraní hráči z verze před mincemi z nejstaršího data výsledku denní výzvy nebo startu poslední hry.
+- **RW7 Denní odměna** `dailyRewardOffer(wallet, firstPlayedUtcDate, today)`: nabídne se, jen když hráč už hrál (`firstPlayedUtcDate` není `null`), `today` je jiný (pozdější) den UTC než první den hraní a dnešek nemá vyzvednutí. Den řady je následující po dni včerejšího vyzvednutí (po 7. začíná 1.), bez včerejšího vyzvednutí 1. Řada 10, 15, 20, 25, 30, 40, 100. Nabídka nese `coins`, `videoCoins` (dvojnásobek místo základu, ne navíc) a `nextDayCoins`. `claimDailyReward` zapíše vyzvednutí pod dnešní datum. Hranice dne je UTC jako u denní výzvy (`previousUtcDate` z `daily.ts`). `earliestPlayedUtcDate` určí první den hraní hráči z verze před mincemi z nejstaršího data výsledku denní výzvy, startu poslední hry nebo startu rozehrané hry; čas startu mimo rozsah `Date` přeskočí (`playedUtcDate` vrátí `null`).
 
 Scénáře (`rewards.test.ts`): příklad STYLE.md (8/10, 2 ★, dvě razítka, Expert) = 71; zdvojení 26; peněženka a sloučení; hranice dne 23:59:59.999 a 00:00:00.000 včetně přechodu roku; vynechaný den; řada po sedmi dnech; katalog 10 položek za 1 700; cíl při shodě cen; koupě a použití.
 
@@ -437,7 +437,8 @@ export function mergeWallet(a: Wallet, b: Wallet): Wallet
 export function dailyRewardOffer(wallet: Wallet, firstPlayedUtcDate: string | null, todayUtcDate: string): DailyRewardOffer | null // RW7
 export function claimDailyReward(wallet: Wallet, offer: DailyRewardOffer, method: RewardMethod): Wallet
 export function mergeFirstPlayed(a: string | null, b: string | null): string | null // dřívější
-export function earliestPlayedUtcDate(progress: PlayerProgress, dailyScores: DailyScores): string | null
+export function playedUtcDate(startedAtMs: number): string | null // null mimo rozsah Date (±8,64e15 ms)
+export function earliestPlayedUtcDate(progress: PlayerProgress, dailyScores: DailyScores, activeGameStartedAtMs: number | null): string | null
 ```
 
 ### `src/game/logic/appearances.ts`
