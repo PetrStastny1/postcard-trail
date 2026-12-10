@@ -297,7 +297,7 @@ test.describe('doubling with a rewarded video', () => {
     expect(await storedBalance(page)).toBe(before + earned)
   })
 
-  test('during the video "Next game" and × do nothing', async ({ page }) => {
+  test('during the video "Next game" does nothing', async ({ page }) => {
     await openSummary(page, { search: '?ad=completed' })
     await doubleButton(page).click()
     await expect(waiting(page)).toBeVisible()
