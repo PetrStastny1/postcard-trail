@@ -756,3 +756,24 @@
     --type-levels-intro: 17px;
   }
 }
+
+/* Settings (STYLE § Nastavení). */
+:root {
+  --segment-height: 44px;
+  --type-segment: 16px;
+  --type-setting: 17px;
+  --type-setting-note: 14px;
+  --switch-width: 52px;
+  --switch-height: 32px;
+  --switch-thumb: 22px;
+  --segment-pad: 4px;
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --segment-height: 52px;
+    --type-segment: 18px;
+    --type-setting: 19px;
+    --type-setting-note: 16px;
+  }
+}

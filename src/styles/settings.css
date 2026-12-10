@@ -1,124 +1,139 @@
+/*
+ * Settings window (STYLE § Nastavení): a middle-width sheet over the title, the pause or the screen it was opened from.
+ * The language is a segmented switch, the options are switches in two mist groups.
+ */
+dialog.window:has(> .window-body > .settings) {
+  --window-width: var(--window-medium);
+}
+
 .settings {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--space-4) var(--window-side) max(var(--space-4), env(safe-area-inset-bottom));
+  gap: var(--window-gap);
 }
 
-.setting-heading {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-display);
-  font-size: var(--text-title);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-display);
+.setting-language {
+  display: grid;
+  gap: var(--space-2);
 }
 
 .setting-choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+  padding: var(--segment-pad);
+  border-radius: var(--radius-full);
+  background: var(--mist);
 }
 
-.setting-choice,
-.setting-switch {
-  min-height: var(--control-height);
-  border: var(--border-control) solid var(--color-sea);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  font-weight: var(--weight-semibold);
+.setting-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  min-height: var(--segment-height);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--ink-soft);
+  font-size: var(--type-segment);
+  font-weight: var(--weight-control);
   line-height: var(--leading-tight);
+  transition:
+    box-shadow var(--duration-press) var(--ease),
+    transform var(--duration-press) var(--ease);
 }
 
 .setting-choice[aria-pressed='true'] {
-  background: var(--color-sea);
-  color: var(--color-on-sea);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ledge-soft);
 }
 
-.setting-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+
+.setting-check svg {
+  display: block;
+  width: var(--glyph-small);
+  height: var(--glyph-small);
+}
+
+.setting-group {
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .setting-switch {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-2) var(--space-3);
-  text-align: left;
+  min-height: var(--row-switch-height);
+  font-size: var(--type-setting);
+  font-weight: var(--weight-label);
+  line-height: 1.2;
 }
 
+/* On: a filled track with the thumb on the right. Off: a white track with a grey thumb on the left. Never green. */
 .switch-track {
   position: relative;
   flex: none;
-  width: var(--hit-target);
-  height: var(--space-6);
-  border: var(--border) solid var(--color-sea);
+  width: var(--switch-width);
+  height: var(--switch-height);
+  border: var(--border) solid var(--ink-soft);
   border-radius: var(--radius-full);
-  background: var(--color-paper);
+  background: var(--sheet);
 }
 
 .switch-thumb {
   position: absolute;
   top: 50%;
-  left: var(--border);
-  width: var(--space-4);
-  height: var(--space-4);
+  left: var(--space-1);
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
   border-radius: var(--radius-full);
-  background: var(--color-sea);
+  background: var(--ink-soft);
   transform: translateY(-50%);
-  transition: left var(--duration-choice) var(--ease-out);
+  transition: left var(--duration-press) var(--ease);
 }
 
 [aria-checked='true'] .switch-track {
-  background: var(--color-sea);
+  border-color: var(--tile-ledge);
+  background: var(--tile);
 }
 
 [aria-checked='true'] .switch-thumb {
-  left: calc(100% - var(--space-4) - var(--border));
-  background: var(--color-on-ink);
+  left: calc(100% - var(--switch-thumb) - var(--space-1));
+  background: var(--on-fill);
 }
 
 .setting-note {
-  margin: var(--space-1) 0 0;
-  padding: 0 var(--space-3);
-  color: var(--color-ink-soft);
-  font-size: var(--text-small);
-  line-height: var(--leading-tight);
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--type-setting-note);
+  line-height: 1.3;
 }
 
-/* Short landscape: language beside the switches, so every option fits under the bar without scrolling. */
-@media (orientation: landscape) and (max-height: 30rem) {
-  .settings {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: start;
-    gap: var(--space-4);
-    padding-top: var(--space-3);
-  }
-
-  .setting-list {
+/* A wide frame sets sound and music side by side with a vertical line between them. */
+@media (min-aspect-ratio: 1/1) {
+  .setting-group.is-audio {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
   }
 
-  .setting-list > li:not(.setting-audio) {
-    grid-column: 1 / -1;
+  .setting-group.is-audio > li {
+    background: none;
+  }
+
+  .setting-group.is-audio > li + li {
+    border-inline-start: var(--hairline) solid var(--separator);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .switch-thumb {
+  .switch-thumb,
+  .setting-choice {
     transition: none;
   }
 }
 
-:root[data-reduced-motion='true'] .switch-thumb {
+:root[data-reduced-motion='true'] .switch-thumb,
+:root[data-reduced-motion='true'] .setting-choice {
   transition: none;
 }

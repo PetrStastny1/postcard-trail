@@ -337,8 +337,7 @@
 /* City detail: the card with its stamps beside or above the ten questions by level. */
 .city-detail,
 .card-detail,
-.review,
-.game-change {
+.review {
   display: grid;
   gap: var(--space-4);
   margin: 0;
@@ -679,33 +678,29 @@
   .tile-group {
     grid-template-columns: 4rem minmax(0, 1fr);
   }
-
-  .game-change {
-    padding-block: var(--space-3);
-  }
 }
 
-.game-change-text {
-  margin: 0;
+/* "New game" (STYLE § Úrovně): the question, a sentence, the kept game in yellow and the discard under it in mist. */
+.game-change {
+  display: grid;
+  gap: var(--window-gap);
 }
 
 .game-change-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-title);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-display);
+  font-size: var(--type-window-question);
+  font-weight: var(--weight-strong);
+  line-height: 1.25;
 }
 
-/* Over the city detail the route change is a smaller sheet, and only the scrim right under it dims the screen. */
-@media (min-width: 48rem) and (min-height: 28rem) {
-  dialog.window.window-narrow {
-    max-width: var(--narrow-sheet-width);
-  }
+.game-change-text {
+  margin: 0;
+  font-size: var(--type-window-text);
+  line-height: 1.4;
 }
 
-dialog.window:has(~ dialog.window-narrow[open])::backdrop {
-  background: transparent;
+.game-change .window-actions {
+  gap: var(--window-gap);
 }
 
 /* Game summary: the score as the headline, the cities, the news and the goals; the next game stays pinned in view. */
