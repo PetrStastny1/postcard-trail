@@ -167,16 +167,25 @@ export function mergeFirstPlayed(a: string | null, b: string | null): string | n
   return a <= b ? a : b
 }
 
+/** The highest time `Date` can hold; a stored time beyond it is damaged data. */
+const maxEpochMs = 8_640_000_000_000_000
+
+/** The UTC date of a stored game start, `null` for a time `Date` cannot hold. */
+export function playedUtcDate(startedAtMs: number): string | null {
+  return Math.abs(startedAtMs) <= maxEpochMs ? utcDateOf(startedAtMs) : null
+}
+
 /**
- * The first UTC date of playing that the save of a player from before the rewards still shows: a daily result, or the
- * start of the last game, since the player played at least on that day.
+ * The first UTC date of playing that the save of a player from before the rewards still shows: a daily result, the
+ * start of the last game or of the game left unfinished, since the player played at least on that day. A start time
+ * that is no date is skipped.
  */
-export function earliestPlayedUtcDate(progress: PlayerProgress, dailyScores: DailyScores): string | null {
+export function earliestPlayedUtcDate(progress: PlayerProgress, dailyScores: DailyScores, activeGameStartedAtMs: number | null): string | null {
   const dates = [
     ...Object.keys(dailyScores),
-    ...[progress.lastPlayedCity?.gameStartedAtMs, progress.lastPlayedLevel?.gameStartedAtMs]
+    ...[progress.lastPlayedCity?.gameStartedAtMs, progress.lastPlayedLevel?.gameStartedAtMs, activeGameStartedAtMs ?? undefined]
       .filter((startedAtMs) => startedAtMs !== undefined)
-      .map(utcDateOf),
+      .map(playedUtcDate),
   ]
   return dates.reduce<string | null>((earliest, date) => mergeFirstPlayed(earliest, date), null)
 }

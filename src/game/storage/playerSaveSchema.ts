@@ -46,6 +46,17 @@ export const playerSaveKeys = {
 
 export type PlayerSaveKey = (typeof playerSaveKeys)[keyof typeof playerSaveKeys]
 
+/**
+ * The sections whose format is version 2 (`SectionStore`): the reward sections, which version 1 does not know. Every
+ * other section keeps format 1, so a player who goes back to a version 1 build keeps progress and settings; the active
+ * game only gained fields, which version 1 accepts and carries along.
+ */
+export const sectionFormatVersions: Readonly<Record<string, number>> = {
+  [playerSaveKeys.wallet]: 2,
+  [playerSaveKeys.appearance]: 2,
+  [playerSaveKeys.firstPlayed]: 2,
+}
+
 export interface Settings {
   locale: Locale
   soundEnabled: boolean
@@ -207,16 +218,18 @@ export function parseActiveGame(data: unknown): ActiveGame | null {
 }
 
 /**
- * A game saved by version 1, or a route-era run, has no help fields. It gets none spent and no help used on the
- * question, except the 50:50 its hidden choices show.
+ * A game saved by version 1, or a route-era run, has no help fields. It gets none spent and as used on the question the
+ * 50:50 its hidden choices show and the +10 s its time above the question's limit shows. A +10 s whose time already ran
+ * below the limit leaves no trace, so it counts as not used on that question.
  */
 export function withHelpFields(game: unknown): unknown {
-  if (!isRecord(game)) return game
-  const { hiddenChoiceIds } = game
-  const hasHidden = Array.isArray(hiddenChoiceIds) && hiddenChoiceIds.length > 0
+  if (!isRecord(game) || !isRunShape(game)) return game
+  const questionHelp: QuestionHelp[] = []
+  if (game.hiddenChoiceIds.length > 0) questionHelp.push('fiftyFifty')
+  if (game.remainingMs > game.stops[game.stopIndex].timeLimitMs) questionHelp.push('extraTime')
   return {
     ...game,
-    questionHelp: game.questionHelp ?? (hasHidden ? ['fiftyFifty'] : []),
+    questionHelp: game.questionHelp ?? questionHelp,
     coinsSpent: game.coinsSpent ?? 0,
     helpAttempt: game.helpAttempt ?? null,
   }

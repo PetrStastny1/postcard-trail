@@ -8,6 +8,9 @@ import { startLevelGame, type DailyGameState, type GameState, type LevelGameStat
 import { cityId, mixedCatalog, mixedStops, nextStart, playOutcomes } from '../logic/mixedCatalog.test.ts'
 import { firstPlayerProgress, type PlayerProgress } from '../logic/playerProgress.ts'
 import { currentStop, helpOffer, reduceRun, type PlayState, type RunAction, type StopOutcome } from '../logic/run.ts'
+import { version1Saves } from './fixtures/saveVersion1.test.ts'
+import * as version1 from './fixtures/version1/playerSaveSchema.ts'
+import { decodeSection as decodeVersion1Section } from './fixtures/version1/sectionStore.ts'
 import { PlayerSave } from './playerSave.ts'
 import { playerSaveKeys } from './playerSaveSchema.ts'
 
@@ -120,10 +123,13 @@ test('a skipped, wrong or timed out question earns nothing, and a daily game ear
 test('a game reaching the summary and completed after a reload, in a second tab or twice credits its coins once', () => {
   const store = memoryStore()
   const first = new PlayerSave(store, 'tab-a', catalog)
-  const game = finished(levelGame('easy', 'g1'), 7)
-  first.startGame(game)
+  const start = levelGame('easy', 'g1')
+  first.startGame(start)
+  assert.equal(first.loadRewards().balance, 0)
+  const game = finished(start, 7)
   first.saveGameCheckpoint(game)
-  assert.equal(first.loadRewards().balance, 0, 'nothing is credited before the game is completed')
+  // The checkpoint of the summary counts the game's record and unlock, so it credits the coins with them.
+  assert.equal(first.loadRewards().balance, 49)
 
   // The reload and the second tab open the save with the finished game stored: both complete it by opening.
   const reloaded = new PlayerSave(store, 'tab-a', catalog)
@@ -152,6 +158,45 @@ test('a completion the store failed to finish credits the coins once when it is 
   assert.equal(first.loadRewards().balance, 38)
   const reloaded = new PlayerSave(store, 'tab-a', catalog)
   assert.equal(reloaded.loadRewards().balance, 38)
+})
+
+test('a completion interrupted after any write never shows the game counted without its coins, and the reload credits them once', () => {
+  for (const withCheckpoint of [true, false]) {
+    for (let allowedWrites = 0; ; allowedWrites++) {
+      const store = memoryStore()
+      const save = new PlayerSave(store, 'tab-a', catalog)
+      const start = levelGame('easy', 'g1', { startedAtMs: day1 })
+      save.startGame(start)
+      const game = finished(start, 7)
+      const write = store.write
+      let writes = 0
+      // The tab is closed after `allowedWrites` writes: nothing it writes later reaches the store.
+      store.write = (key, value) => {
+        if (writes++ < allowedWrites) write(key, value)
+      }
+      if (withCheckpoint) save.saveGameCheckpoint(game)
+      save.completeGame(game)
+      store.write = write
+
+      const label = `${withCheckpoint ? 'checkpoint and completion' : 'completion'}, ${allowedWrites} writes`
+      const credited = (stored(store, playerSaveKeys.wallet) as { earned?: Record<string, unknown> } | undefined)?.earned?.g1 !== undefined
+      const counted = Object.hasOwn((stored(store, playerSaveKeys.games) ?? {}) as object, 'g1')
+      const unlocked = ((stored(store, playerSaveKeys.unlockedLevels) ?? []) as string[]).includes('hard')
+      assert.ok(credited || (!counted && !unlocked), `${label}: the record or the unlock without the coins`)
+
+      const reloaded = new PlayerSave(store, 'tab-a', catalog)
+      const balance = reloaded.loadRewards().balance
+      const progress = reloaded.loadProgress()
+      // 7 right: 14 for answers, 2 stars 10, Hard unlocked 25.
+      assert.equal(balance, Object.hasOwn(progress.games, 'g1') ? 49 : 0, label)
+      assert.equal(progress.unlockedLevels.includes('hard'), balance === 49, label)
+      if (balance === 0) assert.equal(reloaded.loadActiveGame()?.gameId, 'g1', `${label}: the game stays to be played`)
+      if (writes <= allowedWrites) {
+        assert.equal(balance, 49, label)
+        break
+      }
+    }
+  }
 })
 
 test('doubling doubles only the answers and stars, once, and a reload does not offer it again', () => {
@@ -232,6 +277,31 @@ test('paid helps stay paid when the game is discarded or replaced by a new game'
     else save.startGame(levelGame('hard', 'g2'))
     assert.equal(stored(store, playerSaveKeys.wallet) !== undefined, true)
     assert.equal(new PlayerSave(store, 'tab-b', catalog).loadRewards().balance, 70, ending)
+  }
+})
+
+test('a discarded or replaced game stays stored with its payments while the wallet cannot be written, so a reload refunds nothing', () => {
+  for (const ending of ['discard', 'replace'] as const) {
+    const store = memoryStore({ wallet: section(2, { earned: { old: { answers: 100, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases: {} }) })
+    const save = new PlayerSave(store, 'tab-a', catalog)
+    let game = gameWithPaidHelp(save)
+    game = reduceRun(game, { type: 'useFiftyFifty', round: 2, elapsedMs: 0, payment: { method: 'coins', balance: 100 } })
+    save.saveGameCheckpoint(game)
+    const write = store.write
+    store.write = (key, value) => {
+      if (key === playerSaveKeys.wallet) throw new Error('quota exceeded')
+      write(key, value)
+    }
+    if (ending === 'discard') assert.equal(save.discardGame(game), 'written')
+    else save.startGame(levelGame('hard', 'g2'))
+    assert.equal(save.loadActiveGame()?.gameId, ending === 'discard' ? undefined : 'g2', `${ending}: the session goes on without the game`)
+    assert.equal(save.loadRewards().balance, 70, ending)
+    assert.equal(save.takeUnavailableNotice(), true)
+    store.write = write
+
+    const reloaded = new PlayerSave(store, 'tab-a', catalog)
+    assert.equal(reloaded.loadActiveGame()?.gameId, 'g1', `${ending}: the stored game keeps the payment`)
+    assert.equal(reloaded.loadRewards().balance, 70, ending)
   }
 })
 
@@ -358,73 +428,132 @@ test('damaged wallet entries are dropped one by one and the valid ones stay', ()
   assert.equal(damaged.takeUnavailableNotice(), false)
 })
 
-/** The shape the previous build stored: every section version 1, the active game without the paid-help fields. */
-function savedByPreviousVersion(): { store: TestStore; progressBefore: ReturnType<PlayerSave['loadProgress']> } {
-  const writer = memoryStore()
-  const first = new PlayerSave(writer, 'tab-a', catalog)
-  completed(first, finished(levelGame('easy', 'g1', { startedAtMs: day1 }), 7))
-  const open = levelGame('hard', 'g2', { startedAtMs: day2 })
-  const playing = play(open, { type: 'sceneReady', round: 1 }, { type: 'useFiftyFifty', round: 1, elapsedMs: 0 })
-  first.startGame(playing)
-  first.saveGameCheckpoint(playing)
-  const progressBefore = first.loadProgress()
-
-  const old: Record<string, string> = {}
-  for (const [key, value] of writer.values) {
-    const parsed = JSON.parse(value) as { version: number; data: unknown }
-    if (['wallet', 'appearance', 'first-played'].includes(key)) continue
-    if (key === 'active-game') {
-      const { questionHelp, coinsSpent, helpAttempt, ...game } = (parsed.data as { game: Record<string, unknown> }).game
-      assert.deepEqual([questionHelp, coinsSpent, helpAttempt], [['fiftyFifty'], 0, null])
-      old[key] = section(1, { ...(parsed.data as object), game })
-    } else {
-      old[key] = section(1, parsed.data)
-    }
-  }
-  return { store: memoryStore(old), progressBefore }
+function savedByVersion1(name: keyof typeof version1Saves): TestStore {
+  return memoryStore(version1Saves[name])
 }
 
-test('a save of the previous version keeps all progress, starts with 0 coins and default looks, and plays on with the stored game', () => {
-  const { store, progressBefore } = savedByPreviousVersion()
+/** What a version 1 build reads from the store, with its own frozen parsers. */
+function readByVersion1(store: TestStore) {
+  const data = (key: string) => {
+    const decoded = decodeVersion1Section(store.values.get(key) ?? null)
+    assert.notEqual(decoded.status, 'newer', `version 1 reads ${key}`)
+    return decoded.status === 'usable' ? decoded.data : undefined
+  }
+  return {
+    settings: version1.parseSettings(data('settings')),
+    progress: {
+      correctQuestionIds: version1.parseIdSet(data('correct-questions')),
+      playedQuestionIds: version1.parseIdSet(data('played-questions')),
+      levelRounds: version1.parseLevelRounds(data('level-rounds'), catalog),
+      games: version1.parseGames(data('games')),
+      legacyStars: version1.parseLegacyStars(data('legacy-stars')),
+      unlockedLevels: version1.parseUnlockedLevels(data('unlocked-levels')),
+      legacyPostcardCityIds: version1.parseIdSet(data('legacy-postcards')),
+      lastPlayedCity: version1.parseLastPlayedCity(data('last-played-city')),
+      lastPlayedLevel: version1.parseLastPlayedLevel(data('last-played-level')),
+    },
+    dailyScores: version1.parseDailyScores(data('daily-scores')),
+    activeGame: version1.parseActiveGame(data('active-game')),
+    routeMigration: version1.parseRouteMigration(data('route-migration')),
+  }
+}
+
+test('a save of version 1 keeps all progress and settings, starts with 0 coins and default looks, and plays on with the stored game', () => {
+  const store = savedByVersion1('playedAndPlaying')
+  const before = readByVersion1(store)
   const save = new PlayerSave(store, 'tab-b', catalog)
-  assert.deepEqual(save.loadProgress(), progressBefore)
-  const rewards = save.loadRewards()
-  assert.equal(rewards.balance, 0)
-  assert.deepEqual(rewards.appearance, defaultAppearance)
+  assert.deepEqual(save.loadProgress(), before.progress)
+  assert.deepEqual(save.loadSettings(), before.settings)
+  assert.deepEqual(save.loadDailyScores(), before.dailyScores)
+  assert.equal(save.formatNoticePending(), false)
+  assert.equal(save.loadRewards().balance, 0)
+  assert.deepEqual(save.loadRewards().appearance, defaultAppearance)
+  assert.equal(save.dailyRewardOffer('2026-12-04')?.day, 1)
 
   const resumed = save.resumeGame()
   assert.ok(resumed)
+  assert.equal(resumed.gameId, 'g2')
   assert.equal(resumed.coinsSpent, 0)
-  assert.deepEqual(resumed.questionHelp, ['fiftyFifty'], 'the 50:50 of the stored question counts as used on it')
   assert.equal(resumed.helpAttempt, null)
-  assert.equal(resumed.usedLifelines.includes('fiftyFifty'), true)
-  assert.equal(helpOffer(resumed, 'extraTime', 0).status, 'free')
+  assert.deepEqual(resumed.questionHelp, ['extraTime'], 'the +10 s above the time limit counts as used on the question, the 50:50 of the first question does not')
+  assert.deepEqual(helpOffer(resumed, 'fiftyFifty', 0), { status: 'paid', price: 30, missingCoins: 30 })
+  assert.deepEqual(helpOffer(resumed, 'extraTime', 100), { status: 'unavailable' })
 })
 
-test('a player of the previous version is offered the daily reward from the day after the first day the save shows', () => {
-  const { store } = savedByPreviousVersion()
+test('a player of version 1 is offered the daily reward from the day after the first day the save shows', () => {
+  const store = savedByVersion1('playedAndPlaying')
   const save = new PlayerSave(store, 'tab-b', catalog)
-  // The save shows games on 2 and 3 December, so the first day known is the 2nd.
+  // The save shows the daily result of 2 December and the start of a game on the 3rd.
   assert.equal(save.dailyRewardOffer('2026-12-02'), null)
   assert.equal(save.dailyRewardOffer('2026-12-03')?.day, 1)
   assert.equal(stored(store, playerSaveKeys.firstPlayed), '2026-12-02')
 })
 
-test('sections of the previous version stay as they are until they are written, then they are written as version 2', () => {
-  const { store } = savedByPreviousVersion()
-  const versions = () => Object.fromEntries([...store.values].map(([key, value]) => [key, (JSON.parse(value) as { version: number }).version]))
-  const before = versions()
+test('a player of version 1 who only started the daily challenge yesterday is offered the daily reward today', () => {
+  const store = savedByVersion1('dailyStartedOnly')
   const save = new PlayerSave(store, 'tab-b', catalog)
-  save.loadProgress()
-  save.loadRewards()
-  assert.equal(versions().games, before.games, 'reading changes no version')
-  assert.equal(versions()['active-game'], 1)
+  assert.equal(stored(store, playerSaveKeys.firstPlayed), '2026-12-02')
+  assert.equal(save.dailyRewardOffer('2026-12-03')?.day, 1)
+})
+
+test('a stored start time beyond the range of a date is skipped by the migration and by the counting of the game', () => {
+  const beyondDate = 8_640_000_000_000_001
+  const saved = version1Saves.playedAndPlaying
+  const activeGame = JSON.parse(saved['active-game']) as { version: number; data: { game: Record<string, unknown> } }
+  const store = memoryStore({
+    ...saved,
+    'last-played-level': section(1, { level: 'hard', gameStartedAtMs: beyondDate }),
+    'last-played-city': section(1, { cityId: 'c00', gameStartedAtMs: beyondDate, questionNumber: 1 }),
+    'daily-scores': section(1, {}),
+    'active-game': section(1, { ...activeGame.data, game: { ...activeGame.data.game, startedAtMs: beyondDate } }),
+  })
+  const save = new PlayerSave(store, 'tab-b', catalog)
+  assert.equal(stored(store, playerSaveKeys.firstPlayed), undefined, 'no date is known')
+  assert.equal(save.dailyRewardOffer('2026-12-03'), null)
   const game = save.resumeGame()
   assert.ok(game)
-  assert.equal(versions()['active-game'], 2)
-  save.claimDailyReward('2026-12-04', 'coins')
-  assert.equal(versions().wallet, 2)
-  assert.equal(versions().games, 1)
+  assert.equal(save.saveGameCheckpoint(play(game, { type: 'resume', round: 2 })), 'written')
+  assert.equal(stored(store, playerSaveKeys.firstPlayed), undefined)
+
+  const next = levelGame('easy', 'g3', { startedAtMs: day2 })
+  save.startGame(next)
+  assert.equal(stored(store, playerSaveKeys.firstPlayed), '2026-12-03')
+})
+
+test('only the reward sections are written as version 2, and a version 1 build reads the rest after playing on version 2', () => {
+  const store = savedByVersion1('playedAndPlaying')
+  const versions = () => Object.fromEntries([...store.values].map(([key, value]) => [key, (JSON.parse(value) as { version: number }).version]))
+  const save = new PlayerSave(store, 'tab-b', catalog)
+
+  // Version 2 finishes the stored game, plays a new one with a paid 50:50, claims the daily reward and changes settings.
+  let resumed: GameState | null = save.resumeGame()
+  assert.ok(resumed)
+  resumed = playOutcomes(play(resumed, { type: 'resume', round: 2 }), Array.from({ length: 9 }, (): StopOutcome => 'correct'))
+  assert.equal(save.completeGame(resumed).status, 'completed')
+  assert.equal(save.claimDailyReward('2026-12-04', 'coins').status, 'claimed')
+  let game = gameWithPaidHelp(save)
+  game = reduceRun(game, { type: 'useFiftyFifty', round: 2, elapsedMs: 0, payment: { method: 'coins', balance: save.loadRewards().balance } })
+  assert.equal(game.coinsSpent, 30)
+  assert.equal(save.saveGameCheckpoint(game), 'written')
+  save.saveSettings({ ...save.loadSettings(), volume: 0.7 })
+
+  assert.deepEqual(
+    Object.entries(versions())
+      .filter(([, version]) => version !== 1)
+      .sort(),
+    [
+      ['first-played', 2],
+      ['wallet', 2],
+    ],
+  )
+  const read = readByVersion1(store)
+  assert.deepEqual(read.progress, save.loadProgress())
+  assert.deepEqual(read.settings, save.loadSettings())
+  assert.deepEqual(read.dailyScores, save.loadDailyScores())
+  assert.deepEqual(read.routeMigration, { formatNoticePending: false })
+  assert.ok(read.activeGame, 'version 1 continues the game version 2 left')
+  assert.equal(read.activeGame.game.gameId, game.gameId)
+  assert.deepEqual(read.activeGame.game, game, 'and carries its help fields along')
 })
 
 test('a stored game with an inconsistent help state is no game', () => {

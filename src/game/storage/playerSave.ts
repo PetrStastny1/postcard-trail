@@ -2,7 +2,6 @@ import type { Catalog, Locale } from '../../content/types.ts'
 import type { KeyValueStore } from '../../platform/types.ts'
 import { buyAppearance, ownedAppearanceIds, rewardGoal, selectAppearance, type Appearance, type RewardGoal } from '../logic/appearances.ts'
 import { summarizeGame, type GameSummary } from '../logic/collection.ts'
-import { utcDateOf } from '../logic/daily.ts'
 import { mergeDailyScores, recordDailyGame, type DailyScores } from '../logic/dailyChallenge.ts'
 import type { GameState } from '../logic/game.ts'
 import { mergeLevelRounds } from '../logic/levelRounds.ts'
@@ -26,9 +25,11 @@ import {
   emptyWallet,
   mergeFirstPlayed,
   mergeWallet,
+  playedUtcDate,
   walletBalance,
   type CoinBreakdown,
   type DailyRewardOffer,
+  type GameCoins,
   type RewardMethod,
   type Wallet,
 } from '../logic/rewards.ts'
@@ -49,6 +50,7 @@ import {
   parseSettings,
   parseUnlockedLevels,
   playerSaveKeys,
+  sectionFormatVersions,
   type ActiveGame,
   type PlayerSaveKey,
   type RouteMigration,
@@ -126,7 +128,7 @@ export class PlayerSave {
   readonly #catalog: Catalog
 
   constructor(store: KeyValueStore, tabId: string, catalog: Catalog) {
-    this.#sections = new SectionStore(store)
+    this.#sections = new SectionStore(store, sectionFormatVersions)
     this.#tabId = tabId
     this.#catalog = catalog
     this.#migrateRouteSave()
@@ -264,9 +266,13 @@ export class PlayerSave {
     return game
   }
 
-  /** Counts every result the game shows so far into the progress, then saves the game. */
+  /** Counts every result the game shows so far into the progress, then saves the game; a finished game goes first. */
   saveGameCheckpoint(game: GameState): GameWriteResult {
     if (!this.#owns(game.gameId)) return 'notOwner'
+    if (game.phase === 'summary') {
+      this.#storeSummary(game)
+      return 'written'
+    }
     this.#record(game)
     // Another tab may have started or resumed a game while the sections were merged.
     if (!this.#owns(game.gameId)) return 'notOwner'
@@ -285,12 +291,13 @@ export class PlayerSave {
   }
 
   /**
-   * Counts the finished game (a level game's record and unlocking, a daily game's score) and its coins, and only then
-   * removes it, so a reload in between cannot lose or double anything.
+   * Stores the finished game unless its summary is stored already, credits its coins, then counts it (a level game's
+   * record and unlocking, a daily game's score), and only then removes it (`#storeSummary` explains the order).
    */
   completeGame(game: GameState): GameCompletion {
     if (game.phase !== 'summary') throw new Error('Only a finished game can be completed.')
     if (!this.#owns(game.gameId)) return { status: 'notOwner' }
+    if (this.#activeGame()?.game.phase !== 'summary') this.#writeActiveGame(game)
     return this.#complete(game)
   }
 
@@ -299,10 +306,21 @@ export class PlayerSave {
     return this.#sections.takeUnavailableNotice()
   }
 
+  /**
+   * Stores the finished game before anything counts it, so from that write on a reload completes it (U8). Then its coins
+   * go before its record, pieces and unlock: an interruption after any write never leaves the store showing the game
+   * without its coins, and completing it again credits nothing twice.
+   */
+  #storeSummary(game: GameState): void {
+    this.#writeActiveGame(game)
+    this.#creditGame(game)
+    this.#record(game)
+  }
+
   #complete(game: GameState): GameCompletion {
+    const coins = this.#creditGame(game)
     const progress = this.#record(game)
     const summary = summarizeGame(progress, game, this.#catalog)
-    const coins = this.#creditGame(game, summary.coins)
     // Rewards that failed to reach the store leave the stored game in place, so a reload completes it again; the
     // session no longer sees it. A newer rewards section never takes this build's rewards, so there it is removed.
     if (rewardKeys.some((key) => this.#sections.failed(key))) this.#sections.detach(playerSaveKeys.activeGame)
@@ -311,13 +329,14 @@ export class PlayerSave {
   }
 
   /**
-   * Credits the coins of the finished game under its ID, together with what its helps cost, in one write. A game that
-   * is credited already (a completion the store failed to finish) keeps its first amounts and its doubling.
+   * Credits the coins of the finished game under its ID, together with what its helps cost, in one write, before any
+   * section counts the game. The coins are those of the summary over the stored progress with the game applied. A game
+   * that is credited already (its summary checkpoint, or a completion that was interrupted) keeps its first amounts and
+   * its doubling.
    */
-  #creditGame(game: GameState, computed: CoinBreakdown): CoinBreakdown {
+  #creditGame(game: GameState): CoinBreakdown {
     const stored = this.#loadWallet().earned[game.gameId]
-    const { answers, stars, pieces, unlock } = computed
-    const earned = stored ?? { answers, stars, pieces, unlock, doubled: false }
+    const earned = stored ?? this.#earnedCoins(game)
     this.#mergeWallet({
       ...emptyWallet,
       earned: stored === undefined ? { [game.gameId]: earned } : {},
@@ -326,9 +345,20 @@ export class PlayerSave {
     return coinBreakdown(earned)
   }
 
-  /** A game that ends without completion (discarded, replaced) keeps its payments: they move to the wallet. */
+  #earnedCoins(game: GameState): GameCoins {
+    const { answers, stars, pieces, unlock } = summarizeGame(applyGame(this.loadProgress(), game, this.#catalog), game, this.#catalog).coins
+    return { answers, stars, pieces, unlock, doubled: false }
+  }
+
+  /**
+   * A game that ends without completion (discarded, replaced) keeps its payments: they move to the wallet. Until they
+   * are stored there the stored game holds them, so when the wallet write fails the game stays in the store and this
+   * session goes on without it (as `#complete` does); otherwise a reload would refund the payments.
+   */
   #settleHelpSpending(game: GameState): void {
-    if (game.coinsSpent > 0) this.#mergeWallet({ ...emptyWallet, helpSpent: { [game.gameId]: game.coinsSpent } })
+    if (game.coinsSpent === 0) return
+    this.#mergeWallet({ ...emptyWallet, helpSpent: { [game.gameId]: game.coinsSpent } })
+    if (this.#sections.failed(playerSaveKeys.wallet)) this.#sections.detach(playerSaveKeys.activeGame)
   }
 
   #loadWallet(): Wallet {
@@ -353,12 +383,14 @@ export class PlayerSave {
   }
 
   /**
-   * A player from before the rewards has no first-play date; the earliest date the save still shows stands for it, so
-   * the daily reward is offered from the next day on. Without any date the first game started sets it (`#record`).
+   * A player from before the rewards has no first-play date; the earliest date the save still shows, the unfinished game
+   * included, stands for it, so the daily reward is offered from the next day on. Without any date the first game
+   * started sets it (`#record`).
    */
   #recordFirstPlayedOfExistingSave(): void {
     if (this.#firstPlayed() !== null) return
-    this.#mergeFirstPlayed(earliestPlayedUtcDate(this.loadProgress(), this.loadDailyScores()))
+    const activeGameStartedAtMs = this.#activeGame()?.game.startedAtMs ?? null
+    this.#mergeFirstPlayed(earliestPlayedUtcDate(this.loadProgress(), this.loadDailyScores(), activeGameStartedAtMs))
   }
 
   /** `applyGame` over the stored progress, merged into each stored section; a finished daily game adds its score. */
@@ -371,7 +403,7 @@ export class PlayerSave {
     this.#merge(playerSaveKeys.unlockedLevels, parseUnlockedLevels, mergeUnlockedLevels, progress.unlockedLevels)
     this.#merge(playerSaveKeys.lastPlayedCity, parseLastPlayedCity, mergeLastPlayedCity, progress.lastPlayedCity)
     this.#merge(playerSaveKeys.lastPlayedLevel, parseLastPlayedLevel, mergeLastPlayedLevel, progress.lastPlayedLevel)
-    this.#mergeFirstPlayed(utcDateOf(game.startedAtMs))
+    this.#mergeFirstPlayed(playedUtcDate(game.startedAtMs))
     if (game.kind === 'daily' && game.phase === 'summary') {
       this.#merge(playerSaveKeys.dailyScores, parseDailyScores, mergeDailyScores, recordDailyGame({}, game))
     }
