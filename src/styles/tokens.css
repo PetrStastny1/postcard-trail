@@ -358,6 +358,18 @@
   --scene-ring: 6px; /* the airmail ring of the frame appearance */
   --scene-min: 96px;
   --scene-phone-room: 500px; /* the height a phone held upright keeps for everything but the scene */
+  --scene-floor: max(200px, calc(100dvh - 580px)); /* the least scene a long question leaves; a scene already under it stays as it is */
+  --compact-type-choice: 16px;
+  --compact-leading-choice: 1.1;
+  --compact-gap: 8px; /* between the tiles */
+  --compact-type-key: 13px;
+  --compact-key: 22px;
+  --compact-key-gap: 6px;
+  --compact-tile-row: 48px;
+  --compact-tile-padding: 4px;
+  --bare-tile-padding: 4px;
+  --bare-tracking: -0.02em; /* a long word keeps its 16 px between two columns */
+  --corner-mark: 20px; /* the mark of the answer on the corner of a tile without its number */
   --card-min: 136px;
   --card-pad: 16px 18px 20px;
   --fuse: 8px;
@@ -382,14 +394,19 @@
   --spinner-stroke: 3px;
 }
 
-/* A narrow phone (up to 380 px): two helps with their prices and the time share the row. */
-@media (max-aspect-ratio: 1/1) and (max-width: 23.75rem) {
+/* A narrow phone (up to 389 px): two helps with their prices and the time share the row. */
+@media (max-aspect-ratio: 1/1) and (max-width: 24.3125rem) {
   :root {
     --type-choice: 16px;
     --type-key: 15px;
     --key: 28px;
     --tile-padding: 8px;
     --key-gap: 6px;
+    --bare-tile-padding: 2px;
+    --bare-tracking: -0.03em;
+    --bare-radius: 16px;
+    --bare-gap: 8px 6px; /* between the rows and the columns of the tiles */
+    --bare-primary-hit: 52px;
     --type-price: 13px;
     --glyph-price: 14px;
     --price-height: 20px;
@@ -442,6 +459,8 @@
     --col-gap: 16px;
     --panel-min: 260px;
     --panel-max: 720px;
+    --scene-floor: 320px;
+    --compact-tile-row: 44px;
     --tile-row: clamp(44px, 14dvh, 64px);
     --tile-padding: 6px 10px 6px 6px;
     --key-gap: 6px;
@@ -486,6 +505,15 @@
     --card-pad: 8px 12px 12px;
     --col-gap: 12px;
     --panel-min: 316px;
+    --scene-floor: 50dvh;
+    --compact-key: 20px;
+    --compact-key-gap: 4px;
+    --compact-tile-padding: 2px 4px;
+    --bare-tile-padding: 2px 4px;
+    --compact-gap: 6px;
+    --compact-primary-hit: 44px;
+    --compact-card-pad: 6px 12px 10px;
+    --compact-leading-question: 1.15;
     --tile-row: 48px;
     --tile-padding: 4px 6px;
     --leading-choice: 1.15;

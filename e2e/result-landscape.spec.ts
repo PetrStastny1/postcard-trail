@@ -72,7 +72,7 @@ function resultProblems(page: Page) {
     const bar = document.querySelector('.play-bar')?.getBoundingClientRect()
     const top = bar ? bar.bottom : 0
     // Pinned rows with the shadow above them; the shadow reaches 12 px up.
-    const shadows = [...document.querySelectorAll('.has-more')].filter((node) => getComputedStyle(node).boxShadow !== 'none')
+    const shadows = [...document.querySelectorAll('.has-more > .action-row')].filter((node) => getComputedStyle(node).boxShadow !== 'none')
     const scrollers = (node: Element) => {
       const list: Element[] = []
       for (let parent = node.parentElement; parent; parent = parent.parentElement) {

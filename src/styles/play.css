@@ -32,7 +32,10 @@
 
 /* ---------- Frame ---------- */
 
-/* Full-height frame inside the screen slot. The scene size depends only on the viewport, never on the state. */
+/*
+ * Full-height frame inside the screen slot. The scene's size depends on the viewport and, on a small frame, on the
+ * question (questionFit.ts); never on the state.
+ */
 .play {
   position: relative;
   isolation: isolate;
@@ -45,6 +48,18 @@
   font-family: var(--font-text);
   -webkit-user-select: none;
   user-select: none;
+}
+
+/* The copy of the screen that questionFit.ts measures on; it is never painted. */
+.play.is-measured {
+  position: fixed;
+  inset: 0 auto auto 0;
+  visibility: hidden;
+}
+
+.play.is-measured * {
+  animation: none !important;
+  transition: none !important;
 }
 
 /* The city itself is the backdrop: the scene, blurred and washed, behind everything. */
@@ -475,6 +490,8 @@
 /* The stage scrolls only where a small frame leaves no other way; the signal is a soft shade over the pinned row, not a fade. */
 .play-main.has-more {
   mask-image: none;
+  /* A choice that Tab scrolls into view stops above the pinned row, with room for its ledge and focus ring. */
+  scroll-padding-bottom: calc(var(--primary-hit) + var(--bar-bottom) + var(--ledge) + var(--focus-width) + var(--focus-gap));
 }
 
 .play-main.has-more > .action-row {
@@ -572,14 +589,16 @@
   transition: none;
 }
 
-/* After the answer the question stays for a screen reader, above the result. */
+/*
+ * After the answer the question stays for a screen reader, above the result. It keeps its width and wrapping: Chrome broke
+ * the lines of a later question by the widths of a text squeezed to a pixel.
+ */
 [data-state='result'] .card-ask {
   position: absolute;
-  width: 1px;
+  inset: 0 0 auto;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .result {
@@ -1001,7 +1020,7 @@
   list-style: none;
 }
 
-/* A name with a word too long for two columns takes the whole width; the stage scrolls if the tiles then do not fit. */
+/* The last resort for a name with a word too long for two columns: the stage scrolls if the tiles then do not fit. */
 .choices.is-stacked {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -1059,17 +1078,70 @@
 }
 
 /*
- * A phone held upright: the scene's size comes from the viewport alone (STYLE § Mezery: 100dvh − 500px, on 390 × 844
- * 344 px; on the short phone 100dvh − 424px), so it never moves between the question and the answer nor from stop to
- * stop; the tiles take the rest. A placeholder's description comes on top of that room. Names or texts too long for the
- * frame scroll the stage under the pinned action row instead of shrinking the scene.
+ * A small frame fits its tiles to the question (STYLE § Mezery, questionFit.ts): compact ones first, then without the
+ * number. After the answer a tile without its number carries the mark on its corner, where it moves no text.
+ */
+.play:is([data-tiles='compact'], [data-tiles='bare']) {
+  --type-choice: var(--compact-type-choice);
+  --leading-choice: var(--compact-leading-choice);
+  --tile-row: var(--compact-tile-row);
+  --tile-padding: var(--compact-tile-padding);
+  --key: var(--compact-key);
+  --type-key: var(--compact-type-key);
+  --key-gap: var(--compact-key-gap);
+}
+
+.play[data-tiles='bare'],
+.play[data-bare-result][data-state='result'] {
+  --tile-padding: var(--bare-tile-padding);
+}
+
+.play[data-tiles='bare'] .choice-label {
+  letter-spacing: var(--bare-tracking);
+}
+
+.play:is([data-tiles='compact'], [data-tiles='bare']) .choices {
+  gap: var(--compact-gap);
+}
+
+.play:is([data-tiles='bare'], [data-bare-result][data-state='result']) .choice-key {
+  display: none;
+}
+
+.play[data-state='result']:is([data-tiles='bare'], [data-bare-result]) .play-button.choice:is(.is-correct, .is-wrong) .choice-mark {
+  position: absolute;
+  top: calc(var(--corner-mark) / -2);
+  right: calc(var(--corner-mark) / -2);
+  display: block;
+  width: var(--corner-mark);
+  height: var(--corner-mark);
+  margin: 0;
+  padding: var(--space-0-5);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--correct);
+}
+
+.play[data-state='result']:is([data-tiles='bare'], [data-bare-result]) .play-button.choice.is-wrong .choice-mark {
+  color: var(--wrong);
+}
+
+.play[data-state='result']:is([data-tiles='bare'], [data-bare-result]) .choice-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * A phone held upright: the scene's size comes from the viewport (STYLE § Mezery: 100dvh − 500px, on 390 × 844 344 px;
+ * on the short phone 100dvh − 424px), less what a long question needs, down to the floor; the tiles take the rest. It
+ * never moves between the question and the answer. A placeholder's description comes on top of that room.
  */
 @media (max-aspect-ratio: 1/1) {
   .play-main {
     --scene-room: min(calc(100vw - 2 * var(--bar-side)), calc(100dvh - var(--scene-phone-room)));
     grid-template-rows:
       minmax(min-content, max-content)
-      calc(max(var(--scene-min), var(--scene-room)) + var(--caption-room, 0px))
+      calc(max(var(--scene-min), min(var(--scene-room), var(--scene-floor)), var(--scene-room) - var(--scene-cut, 0px)) + var(--caption-room, 0px))
       auto
       minmax(min-content, max-content);
   }
@@ -1114,10 +1186,26 @@
 }
 
 /* On a narrow phone and in a low landscape frame a paid help stacks its name over its price, so two helps and the time share the width. */
-@media (max-aspect-ratio: 1/1) and (max-width: 23.75rem), (min-aspect-ratio: 1/1) and (max-height: 380px) {
+@media (max-aspect-ratio: 1/1) and (max-width: 24.3125rem), (min-aspect-ratio: 1/1) and (max-height: 380px) {
   .play .play-button.lifeline.is-paid {
     flex-direction: column;
     gap: 0;
+  }
+}
+
+/* On a narrow phone a question with long names also takes from the gaps and the row of the helps. */
+@media (max-aspect-ratio: 1/1) and (max-width: 24.3125rem) {
+  .play[data-tiles='bare'] {
+    --primary-hit: var(--bare-primary-hit);
+    --radius-tile: var(--bare-radius);
+  }
+
+  .play[data-tiles='bare'] .play-main {
+    row-gap: var(--compact-gap);
+  }
+
+  .play[data-tiles='bare'] .choices {
+    gap: var(--bare-gap);
   }
 }
 
@@ -1403,10 +1491,11 @@
   }
 
   .play-main {
-    --scene: min(
+    --scene-room: min(
       calc(100dvh - env(safe-area-inset-top) - var(--bar-height) - var(--bar-gap) - var(--bar-bottom)),
       calc(100vw - 2 * var(--bar-side) - var(--col-gap) - var(--panel-min))
     );
+    --scene: max(min(var(--scene-room), var(--scene-floor)), var(--scene-room) - var(--scene-cut, 0px));
     grid-template-columns: var(--scene) minmax(var(--panel-min), var(--panel-max));
     /*
      * The card's row takes what the tiles and the helps leave, but never less than its text; then the stage scrolls.
@@ -1429,6 +1518,19 @@
 
   .action-row {
     gap: var(--space-2);
+  }
+}
+
+/* On the smallest low frames a long question also takes from the card's padding, the gaps and the row of the helps. */
+@media (min-aspect-ratio: 1/1) and (max-height: 380px) {
+  .play:is([data-tiles='compact'], [data-tiles='bare']) {
+    --primary-hit: var(--compact-primary-hit);
+    --card-pad: var(--compact-card-pad);
+    --leading-question: var(--compact-leading-question);
+  }
+
+  .play:is([data-tiles='compact'], [data-tiles='bare']) .play-main {
+    row-gap: var(--compact-gap);
   }
 }
 

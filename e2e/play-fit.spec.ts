@@ -73,6 +73,7 @@ const paidGame = () => ({ ...levelGame(), usedLifelines: ['fiftyFifty' as const,
 for (const locale of locales) {
   for (const size of [
     { width: 320, height: 568 },
+    { width: 384, height: 832 },
     { width: 390, height: 844 },
   ]) {
     test(`both price chips and the time fit the action row at ${size.width} × ${size.height} in ${locale}`, async ({ page }) => {

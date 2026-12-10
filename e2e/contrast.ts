@@ -279,7 +279,8 @@ export async function expectEdgesStandOut(page: Page, where: string, selector: s
         const ledge = Number(style.boxShadow.match(/\) 0px ([\d.]+)px 0px 0px/)?.[1] ?? 0)
         return {
           name: `${node.tagName.toLowerCase()}.${node.className} "${(node.getAttribute('aria-label') ?? node.textContent ?? '').trim().slice(0, 30)}"`,
-          edge: parse(style.borderTopColor).slice(0, 3),
+          // The edge is drawn over the control's own background, and what is see-through shows the ground.
+          layers: [parse(style.backgroundColor), parse(style.borderTopColor)],
           points: [
             [box.left + box.width / 2, box.top - outside],
             [box.left + box.width / 2, box.bottom + ledge + outside],
@@ -297,7 +298,8 @@ export async function expectEdgesStandOut(page: Page, where: string, selector: s
   const problems: string[] = []
   for (const edge of edges) {
     for (const ground of grounds.slice(read, read + edge.points.length)) {
-      const ratio = contrast(edge.edge, ground)
+      const drawn = edge.layers.reduce<number[]>((under, [red, green, blue, alpha = 1]) => [red, green, blue].map((value, channel) => value * alpha + under[channel] * (1 - alpha)), ground)
+      const ratio = contrast(drawn, ground)
       lowest = Math.min(lowest, ratio)
       if (ratio < 3) problems.push(`edge of ${edge.name} ${ratio.toFixed(2)}:1 < 3:1`)
     }

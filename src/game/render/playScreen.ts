@@ -7,6 +7,7 @@ import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
 import { currentStop, type HelpOffer, type QuestionHelp, type StopOutcome } from '../logic/run.ts'
 import { playIcon, playIconButton, playIcons, type PlayIcon } from './playIcons.ts'
+import { fitQuestion } from './questionFit.ts'
 
 export type SceneStatus = 'loading' | 'ready' | 'error'
 
@@ -210,22 +211,11 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   const svgNamespace = 'http://www.w3.org/2000/svg'
 
   let builtKey = ''
+  let fittedKey = ''
   let choiceButtons: { choiceId: string; button: HTMLButtonElement; mark: HTMLElement }[] = []
   let caption: HTMLElement | null = null
   let backdropSource = ''
   let lastView: PlayView | undefined
-
-  /**
-   * A choice name never breaks inside a word and the type never gets smaller: a tile grows with a name of more lines, and
-   * a name with a word too long for two columns stacks the grid into one column.
-   */
-  function fitChoices(): void {
-    choices.classList.remove('is-stacked')
-    const tooWide = [...choices.querySelectorAll<HTMLElement>('.choice-label')].some(
-      (label) => getComputedStyle(label).visibility !== 'hidden' && label.scrollWidth > label.clientWidth + 1,
-    )
-    choices.classList.toggle('is-stacked', tooWide)
-  }
 
   const lowFrameQuery = matchMedia(lowFrame)
   /** The low frame shows the stake short; a screen reader still gets the whole line. */
@@ -239,9 +229,9 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   }
 
   new ResizeObserver(() => {
-    fitChoices()
-    if (lastView && root.dataset.state !== 'result') measureRooms(lastView)
-    if (lastView) drawStake(lastView)
+    if (!lastView) return
+    fit(lastView)
+    drawStake(lastView)
   }).observe(root)
   /**
    * The stage shows `has-more` while content continues under the pinned action row or below the bottom edge, so a cut
@@ -348,27 +338,15 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     result.replaceChildren(...resultLines(outcome, run.streak, stop.feedback[locale]))
   }
 
-  /**
-   * The height the card needs for both its sides: the question, and the result measured before the answer with the
-   * longest verdict and a streak. A phone keeps this card height through the turn, so the scene does not move, and a
-   * computer gives it to the card before the tiles. The probe is gone before the frame is painted, so the sentence is
-   * never on screen before the answer. A placeholder's description is measured as well: a phone adds it to the scene's
-   * row, so the description never takes from the frame nor runs under the tiles.
-   */
-  function measureRooms(view: PlayView): void {
-    const padding = (node: HTMLElement) => {
-      const style = getComputedStyle(node)
-      return parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
-    }
-    const probeResult = element('div', { class: 'result', style: 'display: block' }, ...resultLines('timeout', view.game.streak + 1, view.stop.feedback[view.locale]))
-    const probe = element('section', { class: 'card', 'aria-hidden': 'true', style: `position: absolute; visibility: hidden; width: ${card.offsetWidth}px` }, probeResult)
-    main.append(probe)
-    const answer = probe.getBoundingClientRect().height
-    probe.remove()
-    const asked = ask.getBoundingClientRect().height + padding(card)
-    root.style.setProperty('--card-room', `${Math.max(asked, answer)}px`)
-    const captionRoom = caption ? caption.getBoundingClientRect().height + parseFloat(getComputedStyle(caption).marginTop) : 0
-    root.style.setProperty('--caption-room', `${captionRoom}px`)
+  /** Chosen once for a question in a frame of this size, so nothing about it changes until the next question (STYLE § Mezery). */
+  function fit(view: PlayView): void {
+    const key = `${builtKey}:${root.offsetWidth}x${root.offsetHeight}`
+    if (key === fittedKey || root.offsetWidth === 0) return
+    fittedKey = key
+    const correctIndex = choiceButtons.findIndex(({ choiceId }) => choiceId === currentStop(view.game).correctChoiceId)
+    const resultText = resultLines('timeout', view.game.streak, view.stop.feedback[view.locale])
+    fitQuestion({ root, bar, main, card, scene, sceneBox, frame, caption, choices, actionRow }, resultText, correctIndex)
+    markMore()
   }
 
   /** The new piece is slapped onto the scene as a sticker, in the place of the stake chip. */
@@ -506,8 +484,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
     if (state !== 'result') result.replaceChildren()
     if (enteringResult) showResult(view)
-    fitChoices()
-    if (state !== 'result') measureRooms(view)
+    fit(view)
     // The result starts at its verdict; Next is pinned in view.
     if (enteringResult) {
       main.scrollTo(0, 0)
