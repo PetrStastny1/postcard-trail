@@ -26,6 +26,7 @@ Kontrast podle WCAG 2.x. „Sklo“ je počítané nad nejtmavším místem rozo
 | Token | Hodnota | Role | Kontrast |
 |---|---|---|---|
 | `--ink` | `#12324D` | text, ikony, prstenec aktuální zastávky, obrys fokusu | na bílé 13,2:1, na skle 9,2–11,8:1 |
+| `--ink-deep` | `#05111C` | vnější prstenec fokusu, aby měl 3:1 na skle, kartách i na každé scéně | na bílé 19,0:1 |
 | `--ink-soft` | `#445A6E` | tlumený text, volby po odpovědi, použitý žolík | na skle 5,0:1, na `--mist` 6,5:1 |
 | `--sheet` | `#FFFFFF` | karta otázky a výsledku, karta souhrnu, okna | `--ink` 13,2:1 |
 | `--glass` | `rgba(255,255,255,.8)` + `blur(16px) saturate(1.4)` | lišta, pás trasy, čipy na scéně, čas, vedlejší tlačítka | viz `--ink` a `--ink-soft` |
@@ -66,10 +67,10 @@ Pravidla:
 
 | Role | Telefon na výšku | Na šířku (nízký a střední rám) | Počítač (≥ 1024 × 700) | Řádkování |
 |---|---|---|---|---|
-| Otázka | 22 px / 800 | `clamp(17px, 4.8dvh, 22px)` / 800 | 34 px / 800 | 1,22 |
+| Otázka | 22 px / 800 | `clamp(18px, 4.8dvh, 22px)` / 800 | 34 px / 800 | 1,22 |
 | Volba | 17 px / 750 | 16 px / 750 (do výšky 359 px řádkování 1,15) | 24 px / 750 | 1,2 |
 | Verdikt | 22 px / 850 | 20 px | 28 px | 1,2 |
-| Věta po odpovědi | 16 px / 400 | 15 px | 19 px | 1,4 |
+| Věta po odpovědi | 16 px / 400 | 16 px | 19 px | 1,4 |
 | Město v liště | 17 px / 800 | 16 px | 20 px | 1,1 |
 | „Otázka 10 z 10“, popisky čipů | 14 px / 700 | 13–14 px | 16–17 px | 1,2 |
 | Štítek úrovně | 13 px / 800, verzálky | 13 px | 15 px | 1,2 |
