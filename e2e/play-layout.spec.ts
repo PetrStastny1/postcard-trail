@@ -110,6 +110,8 @@ async function openState(browser: Browser, baseURL: string, size: Size, lang: 'e
 
 for (const { lang, size, scene, states } of runs) {
   test(`game screen layout at ${size.width} × ${size.height} in ${lang} with a ${scene} scene`, async ({ browser, baseURL }) => {
+    // Nine states, each in a fresh page and waiting for the card's flip and fades, take longer than the default limit when the suite runs in parallel.
+    test.slow()
     const sceneSizes = new Set<number>()
     for (const state of states) {
       const page = await openState(browser, baseURL ?? '', size, lang, scene, state)
