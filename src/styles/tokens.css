@@ -222,6 +222,7 @@
   --glass-rim: rgb(255 255 255 / 70%);
   --glass-blur: blur(16px) saturate(1.4);
   --mist: #eef4f9;
+  --sheet-edge: rgb(18 50 77 / 55%); /* the edge of a secondary button on a white sheet, 3.4:1 on white (WCAG 1.4.11) */
   --tile: #1f5f8a;
   --tile-ledge: #123f5e;
   --tile-rim: rgb(255 255 255 / 90%);
@@ -262,7 +263,7 @@
   --shadow-scene: 0 24px 40px -16px rgb(0 0 0 / 55%);
   --shadow-sticker: 0 10px 20px -6px rgb(0 0 0 / 45%);
   --shadow-window: 0 24px 48px -16px rgb(0 0 0 / 50%);
-  --shade-more: inset 0 -14px 14px -14px rgb(0 0 0 / 45%); /* a stage that scrolls on: a soft shade at its lower edge */
+  --shade-more: 0 -14px 14px -14px rgb(0 0 0 / 45%); /* a stage that scrolls on: a soft shade over its pinned row */
 
   --font-text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -411,6 +412,7 @@
     --tile-padding: 4px;
     --key-gap: 4px;
     --scene-min: 64px;
+    --scene-phone-room: 424px; /* on 320 × 568 a scene of 144 px beside a two-line question and two rows of tiles */
     --card-min: 126px;
     --card-pad: 10px 14px 14px;
     --type-question: 18px;

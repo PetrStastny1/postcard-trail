@@ -2,7 +2,6 @@ import type { Locale, Stop } from '../../content/types.ts'
 import { t, type MessageKey } from '../../i18n/index.ts'
 import { element } from '../../ui/element.ts'
 import { landPaths, type MapPoint } from '../../ui/europeMap.ts'
-import { markMoreContent } from '../../ui/moreContent.ts'
 import type { Appearance } from '../logic/appearances.ts'
 import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
@@ -241,10 +240,21 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
   new ResizeObserver(() => {
     fitChoices()
-    if (lastView && root.dataset.state !== 'result') measureCardRoom(lastView)
+    if (lastView && root.dataset.state !== 'result') measureRooms(lastView)
     if (lastView) drawStake(lastView)
   }).observe(root)
-  markMoreContent(main)
+  /**
+   * The stage shows `has-more` while content continues under the pinned action row or below the bottom edge, so a cut
+   * tile reads as "scroll for more". The pinned row itself never ends below the edge, so it is measured against it.
+   */
+  function markMore(): void {
+    const scrolls = main.scrollHeight > main.clientHeight + 1
+    const pinnedTop = actionRow.getBoundingClientRect().top
+    const below = [card, scene, choices].some((part) => part.getBoundingClientRect().bottom - pinnedTop > 1)
+    main.classList.toggle('has-more', scrolls && below)
+  }
+  new ResizeObserver(markMore).observe(main)
+  main.addEventListener('scroll', markMore, { passive: true })
 
   function build(view: PlayView): void {
     // A new node for every question: changing only the text left a stroke of the previous title's diacritics (the
@@ -342,9 +352,10 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
    * The height the card needs for both its sides: the question, and the result measured before the answer with the
    * longest verdict and a streak. A phone keeps this card height through the turn, so the scene does not move, and a
    * computer gives it to the card before the tiles. The probe is gone before the frame is painted, so the sentence is
-   * never on screen before the answer.
+   * never on screen before the answer. A placeholder's description is measured as well: a phone adds it to the scene's
+   * row, so the description never takes from the frame nor runs under the tiles.
    */
-  function measureCardRoom(view: PlayView): void {
+  function measureRooms(view: PlayView): void {
     const padding = (node: HTMLElement) => {
       const style = getComputedStyle(node)
       return parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
@@ -356,6 +367,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     probe.remove()
     const asked = ask.getBoundingClientRect().height + padding(card)
     root.style.setProperty('--card-room', `${Math.max(asked, answer)}px`)
+    const captionRoom = caption ? caption.getBoundingClientRect().height + parseFloat(getComputedStyle(caption).marginTop) : 0
+    root.style.setProperty('--caption-room', `${captionRoom}px`)
   }
 
   /** The new piece is slapped onto the scene as a sticker, in the place of the stake chip. */
@@ -493,13 +506,14 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
     if (state !== 'result') result.replaceChildren()
     if (enteringResult) showResult(view)
-    // Before the scroll: measuring unstacks the choices for a moment, and the shorter content would clamp it.
     fitChoices()
-    if (state !== 'result') measureCardRoom(view)
+    if (state !== 'result') measureRooms(view)
+    // The result starts at its verdict; Next is pinned in view.
     if (enteringResult) {
-      main.scrollTo(0, main.scrollHeight)
+      main.scrollTo(0, 0)
       next.focus({ preventScroll: true })
     }
+    markMore()
   }
 
   function fly(from: FlightCity, to: FlightCity | null): Promise<void> {

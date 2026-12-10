@@ -179,8 +179,10 @@ export function openHelp({ controller, help, videoOffered, reducedMotion, create
     className: 'help-window game-window',
     onClosed: () => {
       // The window hands focus back to its opener, but a skipped question has its result with Next by then and a used
-      // help has disabled its button.
-      if (finished) document.querySelector<HTMLElement>(help === 'skipVideo' ? '[data-focus-id="play-next"]' : '#question')?.focus()
+      // help has disabled its button. Next is pinned in view, and scrolling to it would carry the stage past the result
+      // to where the pinned row would stand in the flow.
+      if (finished && help === 'skipVideo') document.querySelector<HTMLElement>('[data-focus-id="play-next"]')?.focus({ preventScroll: true })
+      else if (finished) document.querySelector<HTMLElement>('#question')?.focus()
       // Escape: the window closed itself, which acts like ×.
       if (dialog !== opened) return
       leave()

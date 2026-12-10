@@ -125,6 +125,23 @@
   }
 }
 
+/*
+ * A raised button keeps its hit area down to where it stood, so a pointer resting on its lower edge does not drop it
+ * and lift it again in a loop.
+ */
+:is(.play .play-button, .game-window .play-button, .play-icon-button:not(.zoom-button), .window-bar-glass :is(.icon-button, .window-home)) {
+  position: relative;
+}
+
+@media (hover: hover) {
+  :is(.play .play-button, .game-window .play-button, .play-icon-button, .window-bar-glass :is(.icon-button, .window-home)):not(:disabled):hover::after {
+    content: '';
+    position: absolute;
+    /* The inset counts from inside the border, so the border is added to reach the button's outer edge. */
+    inset: calc(var(--border) * -1) calc(var(--border) * -1) calc((var(--lift) + var(--border)) * -1);
+  }
+}
+
 .play .play-button:not(:disabled):active,
 .game-window .play-button:not(:disabled):active {
   transform: translateY(var(--ledge));
@@ -455,9 +472,12 @@
   overscroll-behavior: none;
 }
 
-/* The stage scrolls only where a small frame leaves no other way; the signal is a soft shade, not a fade. */
+/* The stage scrolls only where a small frame leaves no other way; the signal is a soft shade over the pinned row, not a fade. */
 .play-main.has-more {
   mask-image: none;
+}
+
+.play-main.has-more > .action-row {
   box-shadow: var(--shade-more);
 }
 
@@ -998,7 +1018,6 @@
   justify-content: flex-start;
   gap: var(--key-gap);
   height: 100%;
-  min-height: 0;
   padding: var(--tile-padding);
   border-radius: var(--radius-tile);
   color: var(--on-fill);
@@ -1040,15 +1059,17 @@
 }
 
 /*
- * A phone held upright: the scene's size comes from the viewport (STYLE § Mezery: 100dvh − 500px, on 390 × 844 344 px),
- * so it keeps its place between the question and the answer; the tiles, the only stretched row, take the rest. Only
- * names or texts too long for that room take height from the scene.
+ * A phone held upright: the scene's size comes from the viewport alone (STYLE § Mezery: 100dvh − 500px, on 390 × 844
+ * 344 px; on the short phone 100dvh − 424px), so it never moves between the question and the answer nor from stop to
+ * stop; the tiles take the rest. A placeholder's description comes on top of that room. Names or texts too long for the
+ * frame scroll the stage under the pinned action row instead of shrinking the scene.
  */
-@media (max-aspect-ratio: 1/1) and (min-height: 641px) {
+@media (max-aspect-ratio: 1/1) {
   .play-main {
+    --scene-room: min(calc(100vw - 2 * var(--bar-side)), calc(100dvh - var(--scene-phone-room)));
     grid-template-rows:
       minmax(min-content, max-content)
-      minmax(var(--scene-min), min(calc(100vw - 2 * var(--bar-side)), calc(100dvh - var(--scene-phone-room))))
+      calc(max(var(--scene-min), var(--scene-room)) + var(--caption-room, 0px))
       auto
       minmax(min-content, max-content);
   }
@@ -1059,7 +1080,7 @@
   }
 }
 
-/* The short phone: a slim card and a scene that takes what is left. */
+/* The short phone: a slim card. */
 @media (max-aspect-ratio: 1/1) and (max-height: 640px) {
   .card-meta {
     margin-bottom: var(--space-1);
@@ -1169,8 +1190,12 @@
 
 /* ---------- Action row: helps and time, or the tally and Next after the answer ---------- */
 
+/* Pinned to the bottom of the stage: where a small frame makes the stage scroll, the helps, the time and Next stay in view. */
 .action-row {
   grid-area: bar;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -1441,9 +1466,23 @@
     grid-auto-columns: minmax(0, 1fr);
   }
 
+  /* A name with a word too long for half the panel puts the two tiles one over the other. */
+  .play[data-state='result'] .choices.is-stacked {
+    grid-auto-flow: row;
+  }
+
+  /*
+   * Chrome lets an auto row under a scene spanning all rows shrink below the result's text; min-content holds it. The
+   * empty rows only centre the panel, so the gaps stand between the card, the choices and Next alone.
+   */
   .play[data-state='result'] .play-main {
-    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) min-content auto auto minmax(0, 1fr);
     grid-template-areas: 'scene .' 'scene card' 'scene choices' 'scene bar' 'scene .';
+    row-gap: 0;
+  }
+
+  .play[data-state='result'] :is(.card, .choices) {
+    margin-bottom: var(--bar-gap);
   }
 }
 
@@ -1669,12 +1708,12 @@ dialog.window.game-window::backdrop {
 .game-window .play-button:not(.primary),
 .game-window .sheet-close {
   --face: var(--mist);
-  --rim: var(--mist);
+  --rim: var(--sheet-edge);
   --ledge-color: var(--ledge-soft);
 }
 
 .game-window .sheet-close {
-  border-color: var(--mist);
+  border-color: var(--sheet-edge);
   background: var(--mist);
   box-shadow: 0 var(--ledge) 0 var(--ledge-soft);
 }
