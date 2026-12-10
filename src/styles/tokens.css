@@ -51,7 +51,6 @@
   --color-gold-line: #b98a3e; /* decorative gold rules and the gallery frame, never the only edge of a control */
   --color-focus: #12324d;
   --color-focus-halo: var(--color-paper);
-  --color-scrim: rgb(18 50 77 / 55%);
 
   /*
    * Collection pieces: an ochre postcard, a cool steel silver stamp and a deep warm gold stamp, each filled at 3:1 or more
@@ -94,7 +93,6 @@
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Postcard Serif', Georgia, serif;
   --text-control: 1rem; /* choices and controls 16 px */
-  --text-small: 0.875rem;
   --weight-semibold: 600;
   --weight-bold: 800;
   --weight-display: 600; /* the serif is served from 600 up only, so its thin strokes hold on a phone */
@@ -142,7 +140,6 @@
 @media (min-width: 64rem) and (min-height: 45rem) {
   :root {
     --text-control: 1.1875rem; /* 19 px */
-    --text-small: 1rem; /* 16 px */
     --primary-height: 64px;
     --icon-size: 28px;
   }

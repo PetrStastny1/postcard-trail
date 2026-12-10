@@ -344,7 +344,7 @@ test.describe('the map, the collection and the windows on a computer', () => {
     await row(page, 'rome').click()
     const detail = page.getByRole('dialog', { name: 'Rome', exact: true })
     await expect(detail).toBeVisible()
-    const scrim = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--color-scrim').trim())
+    const scrim = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--scrim').trim())
     const backdropOf = (dialog: Locator) => dialog.evaluate((node) => getComputedStyle(node, '::backdrop').backgroundColor)
     const expected = await page.evaluate((color) => {
       const probe = document.createElement('span')
