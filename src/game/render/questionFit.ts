@@ -1,7 +1,7 @@
 /** How the frame of one question is drawn, so that all of it shows at once; chosen when the question comes. */
 interface QuestionFit {
-  /** `compact`: 16 px, a smaller number and padding; `bare`: no number either. */
-  tiles: 'full' | 'compact' | 'bare'
+  /** `compact`: 16 px, a smaller number and padding; `bare`: no number either; `tight`: the name close to the edge. */
+  tiles: 'full' | 'compact' | 'bare' | 'tight'
   /** How much smaller the scene is, in px; the stylesheet keeps it above the floor of the frame. */
   sceneCut: number
   stacked: boolean
@@ -120,7 +120,7 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   }
   /** How much of the scene the frame lets go. */
   const largestCut = () => {
-    applyFit(probe.root, probe.choices, { tiles: 'bare', sceneCut: 0, stacked: false, bareResult: false })
+    applyFit(probe.root, probe.choices, { tiles: 'tight', sceneCut: 0, stacked: false, bareResult: false })
     const whole = probe.frame.offsetWidth
     probe.root.style.setProperty('--scene-cut', `${whole}px`)
     return whole - probe.frame.offsetWidth
@@ -128,12 +128,12 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   /** The least cut of the scene with which all shows, or the largest one when none is enough. */
   const cutScene = (stacked: boolean) => {
     let most = largestCut()
-    let best = tryFit('bare', most, stacked)
+    let best = tryFit('tight', most, stacked)
     if (!best.shows) return best
     let least = 0
     while (most - least > 1) {
       const middle = Math.floor((least + most) / 2)
-      const tried = tryFit('bare', middle, stacked)
+      const tried = tryFit('tight', middle, stacked)
       if (tried.shows) {
         best = tried
         most = middle
@@ -147,7 +147,7 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
       const full = tryFit('full', 0)
       return { ...full.fit, stacked: !full.words }
     }
-    for (const tiles of ['full', 'compact', 'bare'] as const) {
+    for (const tiles of ['full', 'compact', 'bare', 'tight'] as const) {
       const tried = tryFit(tiles, 0)
       if (tried.shows) return tried.fit
     }

@@ -72,6 +72,8 @@ function measure(page: Page) {
         if (!numbered && !marked) problems.push('a choice with neither its number nor its mark')
       }
     }
+    const stake = (document.querySelector('.stake') as HTMLElement).getBoundingClientRect()
+    if (stake.width > 0 && stake.right > (document.querySelector('.zoom-button') as HTMLElement).getBoundingClientRect().left) problems.push('the stake runs under the zoom button')
     const text = document.querySelector(result ? '.result-sentence' : '.question') as HTMLElement
     const textBox = text.getBoundingClientRect()
     if (textBox.top < top - 1 || textBox.bottom > bottom + 1) problems.push('the text of the card is not whole')
@@ -206,7 +208,7 @@ test('the form of a question holds through 50:50, more time and a pause', async 
   await expectState(page, 'question')
   const form = async () => ({ tiles: await page.locator('.play').getAttribute('data-tiles'), boxes: await boxes(page), choices: await page.locator('.choices li').evaluateAll((places) => places.map((place) => Math.round(place.getBoundingClientRect().top))) })
   const asked = await form()
-  expect(asked.tiles).toBe('bare')
+  expect(asked.tiles).toBe('tight')
   await page.locator('[data-lifeline="fifty"]').click()
   await expect(page.locator('.choice.is-removed')).toHaveCount(2)
   await page.locator('[data-lifeline="time"]').click()

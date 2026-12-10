@@ -367,8 +367,9 @@
   --compact-key-gap: 6px;
   --compact-tile-row: 48px;
   --compact-tile-padding: 4px;
-  --bare-tile-padding: 4px;
-  --bare-tracking: -0.02em; /* a long word keeps its 16 px between two columns */
+  --bare-tile-padding: 4px 10px;
+  --tight-tile-padding: 4px;
+  --tight-tracking: -0.02em; /* a long word keeps its 16 px between two columns */
   --corner-mark: 20px; /* the mark of the answer on the corner of a tile without its number */
   --card-min: 136px;
   --card-pad: 16px 18px 20px;
@@ -402,11 +403,11 @@
     --key: 28px;
     --tile-padding: 8px;
     --key-gap: 6px;
-    --bare-tile-padding: 2px;
-    --bare-tracking: -0.03em;
-    --bare-radius: 16px;
-    --bare-gap: 8px 6px; /* between the rows and the columns of the tiles */
-    --bare-primary-hit: 52px;
+    --tight-tile-padding: 2px;
+    --tight-tracking: -0.03em;
+    --tight-radius: 16px;
+    --tight-gap: 8px 6px; /* between the rows and the columns of the tiles */
+    --tight-primary-hit: 52px;
     --type-price: 13px;
     --glyph-price: 14px;
     --price-height: 20px;
@@ -509,7 +510,8 @@
     --compact-key: 20px;
     --compact-key-gap: 4px;
     --compact-tile-padding: 2px 4px;
-    --bare-tile-padding: 2px 4px;
+    --bare-tile-padding: 2px 10px;
+    --tight-tile-padding: 2px 4px;
     --compact-gap: 6px;
     --compact-primary-hit: 44px;
     --compact-card-pad: 6px 12px 10px;

@@ -218,14 +218,21 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   let lastView: PlayView | undefined
 
   const lowFrameQuery = matchMedia(lowFrame)
-  /** The low frame shows the stake short; a screen reader still gets the whole line. */
+  /**
+   * The low frame shows the stake short, and a scene too small for its chip beside the zoom button the first shorter form
+   * that fits: the short text, without the stamp, or the stamp alone. A screen reader always gets the whole line.
+   */
   function drawStake(view: PlayView): void {
     const full = stakeText(view.stake)
-    stakeLine.replaceChildren(
-      ...(lowFrameQuery.matches
-        ? [element('span', { 'aria-hidden': 'true' }, shortStakeText(view.stake, full)), element('span', { class: 'visually-hidden' }, t('stake.label') + full)]
-        : [element('span', { class: 'visually-hidden' }, t('stake.label')), element('span', {}, full)]),
-    )
+    for (const form of lowFrameQuery.matches ? (['short', 'text', 'icon'] as const) : (['full', 'short', 'text', 'icon'] as const)) {
+      stake.dataset.form = form
+      stakeLine.replaceChildren(
+        ...(form === 'full'
+          ? [element('span', { class: 'visually-hidden' }, t('stake.label')), element('span', {}, full)]
+          : [element('span', { 'aria-hidden': 'true' }, shortStakeText(view.stake, full)), element('span', { class: 'visually-hidden' }, t('stake.label') + full)]),
+      )
+      if (stake.getBoundingClientRect().right < zoom.getBoundingClientRect().left) return
+    }
   }
 
   new ResizeObserver(() => {
@@ -451,7 +458,6 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     stakeStamp.dataset.piece = view.stake.piece
     stake.dataset.done = String(view.stake.progress?.earned ?? false)
     stakeStamp.replaceChildren(playIcon('award'))
-    drawStake(view)
     drawSticker(view, state)
     if (state !== 'result') delete root.dataset.verdict
     drawTrail(view)
@@ -485,6 +491,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     if (state !== 'result') result.replaceChildren()
     if (enteringResult) showResult(view)
     fit(view)
+    drawStake(view)
     // The result starts at its verdict; Next is pinned in view.
     if (enteringResult) {
       main.scrollTo(0, 0)
