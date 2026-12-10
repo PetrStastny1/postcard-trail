@@ -743,6 +743,10 @@ dialog.window:not(.zoom-window)::backdrop {
   animation: scrim-in var(--duration-scrim) var(--ease) both;
 }
 
+dialog.window:not(.game-window, .zoom-window) ~ dialog.window:not(.game-window, .zoom-window)::backdrop {
+  background: var(--scrim-over-window);
+}
+
 dialog.window:not(.game-window, .zoom-window) > .sheet-head {
   flex: none;
   gap: var(--window-head-gap);

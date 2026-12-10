@@ -257,6 +257,7 @@
   --muted-rim: #8b9baa;
   --route-line: rgb(18 50 77 / 35%);
   --scrim: rgb(18 50 77 / 55%);
+  --scrim-over-window: rgb(18 50 77 / 30%);
   --separator: rgb(18 50 77 / 12%);
   --skeleton: #dce6ee;
   --ledge-white: rgb(18 50 77 / 45%);
