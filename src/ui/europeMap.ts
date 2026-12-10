@@ -124,22 +124,31 @@ export const landPaths: string[] = [[mainland, ...inlandSeas].map(outlinePath).j
  * A city's target is a square of `target` px; a group's target is `groupWidth` px wide (its count in words) and `target`
  * px high. Every target is kept whole inside the frame. Two targets touch when they are closer than half their widths
  * added on the horizontal axis and `target` on the vertical one, so no two drawn targets ever overlap. Positions are the
- * centres of the targets in px within the frame.
+ * centres of the targets in px within the frame. `keepClear` is a box in the top left corner (the zoom-out button) that
+ * no target may cover: one that would is moved down just below it, or right of it where that is closer.
  */
 export function clusterCities(
   cities: PlacedCity[],
   view: MapView,
-  frame: { width: number; height: number; target: number; groupWidth: number },
+  frame: { width: number; height: number; target: number; groupWidth: number; keepClear?: { width: number; height: number } },
 ): MapCluster[] {
   const pixelsPerUnit = frame.width / view.width
   const widthOf = (group: PlacedCity[]) => (group.length > 1 ? Math.max(frame.groupWidth, frame.target) : frame.target)
   const clamp = (value: number, size: number, room: number) => Math.min(Math.max(value, size / 2), room - size / 2)
   const inView = cities.filter(({ x, y }) => x >= view.x && x <= view.x + view.width && y >= view.y && y <= view.y + view.height)
   let groups = inView.map((city) => [city])
-  const centre = (group: PlacedCity[]): MapPoint => ({
-    x: clamp(((group.reduce((sum, city) => sum + city.x, 0) / group.length) - view.x) * pixelsPerUnit, widthOf(group), frame.width),
-    y: clamp(((group.reduce((sum, city) => sum + city.y, 0) / group.length) - view.y) * pixelsPerUnit, frame.target, frame.height),
-  })
+  const centre = (group: PlacedCity[]): MapPoint => {
+    const width = widthOf(group)
+    const point = {
+      x: clamp(((group.reduce((sum, city) => sum + city.x, 0) / group.length) - view.x) * pixelsPerUnit, width, frame.width),
+      y: clamp(((group.reduce((sum, city) => sum + city.y, 0) / group.length) - view.y) * pixelsPerUnit, frame.target, frame.height),
+    }
+    const { keepClear } = frame
+    if (!keepClear || point.x - width / 2 >= keepClear.width || point.y - frame.target / 2 >= keepClear.height) return point
+    const rightOf = keepClear.width + width / 2
+    const below = keepClear.height + frame.target / 2
+    return rightOf - point.x <= below - point.y ? { x: rightOf, y: point.y } : { x: point.x, y: below }
+  }
   // Merging moves a group's centre and widens it, which may bring it close to another group, so the merge repeats until none touch.
   for (let merged = true; merged; ) {
     merged = false

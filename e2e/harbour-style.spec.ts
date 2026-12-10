@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { continueGame, correctChoice, expectState, levelGame, seedGame, seedStorage, seededStops } from './game.ts'
+import { catalog, continueGame, correctChoice, expectState, levelGame, seedGame, seedStorage, seededStops } from './game.ts'
 import { layoutSizes } from './layout.ts'
 import { continueToSummary, levelGameBeforeLastNext } from './screens.ts'
 
@@ -37,18 +37,18 @@ async function expectSceneRing(page: Page, selector: string) {
   expect(look.shadow, selector).toContain('rgba(255, 255, 255, 0.9) 0px 0px 0px 3px')
 }
 
-/** The gallery frame: a gold line, a light mat of at least 3 px and the fine inner line drawn by an inset shadow. */
-async function expectGalleryFrame(page: Page, selector: string) {
+/** A postcard or scene in a window (STYLE § Mapa a detail města): a white ring of 3 px, a hairline and a soft shadow, no gold line or mat. */
+async function expectWhiteRing(page: Page, selector: string) {
   const frames = page.locator(selector)
   await expect(frames.first()).toBeVisible()
   for (const frame of await frames.all()) {
     const look = await frame.evaluate((node) => {
       const style = getComputedStyle(node)
-      return { line: style.borderTopColor, width: parseFloat(style.borderTopWidth), mat: parseFloat(style.paddingTop), mount: style.backgroundColor, inner: style.boxShadow }
+      return { line: parseFloat(style.borderTopWidth), mat: parseFloat(style.paddingTop), radius: parseFloat(style.borderTopLeftRadius), shadow: style.boxShadow }
     })
-    expect(look, selector).toMatchObject({ line: 'rgb(185, 138, 62)', width: 1, mount: 'rgb(255, 250, 240)' })
-    expect(look.mat, selector).toBeGreaterThanOrEqual(3)
-    expect(look.inner, selector).toContain('inset')
+    expect(look, selector).toMatchObject({ line: 0, mat: 0 })
+    expect(look.radius, selector).toBeGreaterThanOrEqual(18)
+    expect(look.shadow, selector).toContain('rgb(255, 255, 255) 0px 0px 0px 3px')
   }
 }
 
@@ -148,9 +148,11 @@ test('every text in the serif, on every screen that has one, is SemiBold or heav
       'logo-line',
       'level-name',
       'sheet-title',
-      'section-title',
+      'map-dot-number',
       'city-score strong',
+      'collection-count',
       'postcard-name',
+      'daily-calendar-day',
       'daily-heading',
       'choice-key',
       'summary-score-value',
@@ -180,7 +182,7 @@ test('every surface is light: the ground, the bars, the plate of the title, the 
   expect(sea).toContain('rgb(194, 219, 236)')
 })
 
-test('every illustration hangs in its frame: game, result and enlarged scene in a white ring, question detail, collection and summary in a gallery frame', async ({ page }) => {
+test('every illustration hangs in its frame: game, result, enlarged scene, city detail and question from the map in a white ring, the collection card without one', async ({ page }) => {
   await seedStorage(page, { settings: settingsIn('en'), ...progress })
   await seedGame(page, levelGame())
   await page.goto('/?ad=cancelled')
@@ -197,15 +199,34 @@ test('every illustration hangs in its frame: game, result and enlarged scene in 
 
   await page.locator('[data-focus-id="title-map"]').click()
   await page.locator('.city-row').first().click()
-  await expectGalleryFrame(page, 'dialog[open] .city-detail-card .postcard-art')
+  await expectWhiteRing(page, 'dialog[open] .city-detail-art .postcard-art')
   await page.locator('[data-focus-id="tile-PAR03"]').click()
-  await expectGalleryFrame(page, 'dialog[open] .review-scene .postcard-art')
+  await expectWhiteRing(page, 'dialog[open] .review-scene .postcard-art')
   await page.keyboard.press('Escape')
   await page.keyboard.press('Escape')
   await page.keyboard.press('Escape')
 
   await page.locator('[data-focus-id="title-collection"]').click()
-  await expectGalleryFrame(page, '.postcard-card .postcard-art')
+  // STYLE § Sbírka: the picture fills a 3 : 2 place with corners of 14 px at the top of its card, without a line or a mat.
+  await expect(page.locator('.postcard-card .postcard-art').first()).toBeVisible()
+  for (const card of await page.locator('.postcard-card:has(.postcard-art)').all()) {
+    const look = await card.evaluate((node) => {
+      const frame = node.querySelector('.postcard-frame') as HTMLElement
+      const art = node.querySelector('.postcard-art') as HTMLElement
+      const [cardBox, frameBox, artBox, nameBox] = [node, frame, art, node.querySelector('.postcard-name') as HTMLElement].map((part) => part.getBoundingClientRect())
+      const style = getComputedStyle(art)
+      return {
+        line: parseFloat(style.borderTopWidth),
+        mat: parseFloat(style.paddingTop),
+        corners: getComputedStyle(frame).borderTopLeftRadius,
+        clipped: getComputedStyle(frame).overflow,
+        edges: [frameBox.left - cardBox.left, cardBox.right - frameBox.right, frameBox.top - cardBox.top].map(Math.round),
+        filled: Math.abs(artBox.width - frameBox.width) < 1 && Math.abs(artBox.height - frameBox.height) < 1,
+        aboveName: frameBox.bottom <= nameBox.top,
+      }
+    })
+    expect(look).toEqual({ line: 0, mat: 0, corners: '14px', clipped: 'hidden', edges: [10, 10, 10], filled: true, aboveName: true })
+  }
 })
 
 test('the summary shows its new pieces as stickers with a perforated stamp (STYLE § Materiály)', async ({ page }) => {
@@ -327,36 +348,38 @@ test('silver and gold stamps look different, and the map tells a complete card b
   await page.locator('[data-focus-id="title-collection"]').click()
   const silver = page.locator('.stamp[data-piece="silver"][data-earned="true"]').first()
   const gold = page.locator('.stamp[data-piece="gold"][data-earned="true"]').first()
-  const look = (stamp: typeof silver) => stamp.evaluate((node) => ({ fill: getComputedStyle(node).backgroundColor, edge: getComputedStyle(node).borderTopColor }))
-  const [silverLook, goldLook] = [await look(silver), await look(gold)]
-  expect(silverLook).toEqual({ fill: 'rgb(107, 119, 136)', edge: 'rgb(18, 50, 77)' })
-  expect(goldLook).toEqual({ fill: 'rgb(176, 122, 28)', edge: 'rgb(122, 87, 25)' })
+  const fill = (stamp: typeof silver) => stamp.evaluate((node) => getComputedStyle(node).backgroundColor)
+  expect(await fill(silver)).toBe('rgb(107, 119, 136)')
+  expect(await fill(gold)).toBe('rgb(176, 122, 28)')
+  // The order tells the pieces apart too: the postcard, silver, gold in every row.
+  const orders = await page.locator('.postcard-card .stamp-row-icons').evaluateAll((rows) => rows.map((row) => [...row.children].map((stamp) => stamp.getAttribute('data-piece')).join(' ')))
+  expect(orders).toEqual(catalog.cities.map(() => 'postcard silver gold'))
   await page.keyboard.press('Escape')
 
   await page.locator('[data-focus-id="title-map"]').click()
-  const shape = (selector: string) =>
-    page.locator(selector).first().evaluate((node) => ({ radius: getComputedStyle(node).borderTopLeftRadius, diamond: getComputedStyle(node, '::before').transform }))
+  const shape = (selector: string) => page.locator(selector).first().evaluate((node) => ({ radius: getComputedStyle(node).borderTopLeftRadius, turned: getComputedStyle(node).transform }))
   // Rome has the postcard and both stamps; a round dot elsewhere, a rotated square there and in the key.
-  expect(await shape('[data-city-ids="rome"] .map-dot')).toMatchObject({ diamond: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
-  expect(await shape('.map-point:not([data-city-ids="rome"], .map-cluster) .map-dot')).toEqual({ radius: '999px', diamond: 'none' })
-  expect(await shape('.map-key .map-dot[data-complete="true"]')).toMatchObject({ diamond: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
+  expect(await shape('[data-city-ids="rome"] .map-dot')).toMatchObject({ turned: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
+  expect(await shape('.map-point:not([data-city-ids="rome"], .map-cluster) .map-dot')).toEqual({ radius: '999px', turned: 'none' })
+  expect(await shape('.map-key .map-dot[data-complete="true"]')).toMatchObject({ turned: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
 })
 
 test('an earned postcard, silver or gold stamp stands out 3:1 from an empty one, on the map dots and in the collection', async ({ page }) => {
   // On the map dots the gold is the bright gold, so it is not taken for the ochre postcard: its gilded edge carries the
-  // 3:1 against an empty dot, its fill sets it apart from the postcard.
+  // 3:1 against an empty dot, its fill sets it apart from the postcard. An empty dot is a ring on the white pill.
   await seedStorage(page, { settings: settingsIn('en'), ...progress })
   await page.goto('/')
   const fills = (selector: string) =>
     page.evaluate((selector) => {
       const colour = (value: string) => (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
       const fill = (node: Element | null) => (node ? colour(getComputedStyle(node).backgroundColor) : null)
+      const faceOf = (node: Element | null) => (node && getComputedStyle(node).backgroundColor !== 'rgba(0, 0, 0, 0)' ? fill(node) : [255, 255, 255])
       return ['postcard', 'silver', 'gold'].map((piece) => ({
         piece,
         earned: fill(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="true"]`)),
         edge: colour(getComputedStyle(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="true"]`) ?? document.body).borderTopColor),
-        // An empty piece shows the face behind it where its own fill is transparent.
-        empty: fill(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="false"]`)),
+        // An empty piece shows the white behind it where its own fill is see-through.
+        empty: faceOf(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="false"]`)),
       }))
     }, selector)
   const ratio = (first: number[], second: number[]) => {
@@ -365,22 +388,25 @@ test('an earned postcard, silver or gold stamp stands out 3:1 from an empty one,
     const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a)
     return (light + 0.05) / (dark + 0.05)
   }
-  const face = [255, 253, 248]
+  const white = [255, 255, 255]
   await page.locator('[data-focus-id="title-map"]').click()
   await expect(page.locator('[data-city-ids="rome"] .map-pip[data-piece="gold"]')).toBeVisible()
   const dots = await fills('.map-pip')
   for (const { piece, earned, edge, empty } of dots) {
     expect(earned, `map ${piece}`).not.toBeNull()
-    expect(empty).toEqual(face)
-    expect(ratio(piece === 'gold' ? edge : (earned as number[]), face), `map ${piece}`).toBeGreaterThanOrEqual(3)
+    expect(empty, `empty ${piece}`).toEqual(white)
+    expect(ratio(piece === 'gold' ? edge : (earned as number[]), white), `map ${piece}`).toBeGreaterThanOrEqual(3)
   }
   const [postcardDot, , goldDot] = dots
   expect(goldDot.earned).toEqual([233, 176, 79])
+  expect(goldDot.edge).toEqual([122, 87, 25])
   expect(ratio(postcardDot.earned as number[], goldDot.earned as number[]), 'map postcard and gold').toBeGreaterThanOrEqual(2.5)
   await page.keyboard.press('Escape')
   await page.locator('[data-focus-id="title-collection"]').click()
-  for (const { piece, earned } of await fills('.postcard-card .stamp')) {
-    expect(ratio(earned as number[], face), `collection ${piece}`).toBeGreaterThanOrEqual(3)
+  for (const { piece, earned, empty } of await fills('.postcard-card .stamp')) {
+    expect(empty, `empty ${piece}`).toEqual([224, 233, 240])
+    expect(ratio(earned as number[], empty as number[]), `collection ${piece} and empty`).toBeGreaterThanOrEqual(3)
+    expect(ratio(earned as number[], white), `collection ${piece}`).toBeGreaterThanOrEqual(3)
   }
 })
 

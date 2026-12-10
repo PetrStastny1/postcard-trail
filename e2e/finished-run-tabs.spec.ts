@@ -194,8 +194,8 @@ test('a daily overview open before another tab fails to save the daily result sh
   await finishInTabA(page, 'daily')
 
   await expect(tabB.locator('.daily-state')).toHaveText('Done for today. A new challenge comes tomorrow.')
-  await expect(tabB.locator('.daily .summary-stats > div')).toHaveText([/^Today’s score2\/5$/, /^Day streak1 day$/])
-  await expect(tabB.locator('.daily').getByRole('button')).toHaveText(['Play · Easy'])
+  await expect(tabB.locator('.daily .daily-facts > div')).toHaveText([/^Today’s score2\/5$/, /^Day streak1 day$/])
+  await expect(tabB.locator('.daily-actions').getByRole('button')).toHaveText(['Play · Easy'])
   expect(await savedSection(tabB, 'active-game')).toBeNull()
   await expectRewardsOf(tabB, 'daily')
   expect(await recordedEvents(tabB)).toEqual([])
