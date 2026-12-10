@@ -65,6 +65,27 @@ for (const device of [
   })
 }
 
+test.describe('on a computer', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+
+  test('each stop names its level and under it its time, in the middle below its circle', async ({ page }) => {
+    await openDailyOn(page, `${today}T08:00:00Z`)
+    const stops = await page.locator('.daily-stop-row').evaluateAll((rows) =>
+      rows.map((row) => {
+        const part = (selector: string) => (row.querySelector(selector) as HTMLElement).getBoundingClientRect()
+        const [circle, level, time] = ['.daily-stop', '.slot-level', '.slot-time'].map(part)
+        const middle = (box: DOMRect) => box.left + box.width / 2
+        return { order: circle.bottom <= level.top && level.bottom <= time.top, off: Math.max(Math.abs(middle(circle) - middle(level)), Math.abs(middle(circle) - middle(time))) }
+      }),
+    )
+    expect(stops).toHaveLength(5)
+    for (const stop of stops) {
+      expect(stop.order).toBe(true)
+      expect(stop.off).toBeLessThanOrEqual(1)
+    }
+  })
+})
+
 test('the day before the catalog is effective no daily challenge is offered', async ({ page }) => {
   await openDailyOn(page, '2026-11-30T23:30:00Z')
   await expect(page.locator('.daily-date')).toHaveText('Today, November 30')

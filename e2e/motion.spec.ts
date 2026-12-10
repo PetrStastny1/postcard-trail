@@ -141,13 +141,27 @@ for (const [mode, setting] of [
     }
 
     test('a city detail, the discard confirmation, a card and the daily summary stand still', async ({ page }) => {
-      await seedGame(page, levelGame('easy'), { settings: settings(setting), 'legacy-postcards': ['paris'], 'unlocked-levels': ['easy', 'hard'] })
+      await seedGame(page, levelGame('easy'), { settings: settings(setting), 'legacy-postcards': ['paris'], 'unlocked-levels': ['easy', 'hard'], 'played-questions': ['PAR02'] })
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
       await page.goto('/')
       await page.locator('[data-focus-id="title-map"]').click()
       await page.locator('[data-focus-id="map-city-paris"]').click()
       await expect(page.getByRole('dialog', { name: 'Paris' })).toBeVisible()
       await expectNoLongMotion(page, 'city detail')
+      await page.keyboard.press('Escape')
+
+      // A played question while its route loads: the skeleton has no shine.
+      await page.route('**/src/content/routes/paris.json*', () => undefined)
+      await page.locator('[data-focus-id="map-city-paris"]').click()
+      const tile = page.locator('[data-focus-id="tile-PAR02"]')
+      await tile.hover()
+      await expect(tile).toHaveCSS('transform', 'none')
+      await expectNoLongMotion(page, 'tile under the mouse')
+      await tile.click()
+      await expect(page.locator('.review-skeleton')).toBeVisible()
+      await expect(page.locator('.review-skeleton')).toHaveCSS('background-image', 'none')
+      await expectNoLongMotion(page, 'question loading')
+      await page.unroute('**/src/content/routes/paris.json*')
       await page.locator('.window-bar, .sheet-head').getByRole('button', { name: 'Home' }).last().click()
       await expect(page.locator('dialog')).toHaveCount(0)
 
@@ -160,6 +174,9 @@ for (const [mode, setting] of [
       await expect(page.locator('dialog')).toHaveCount(0)
 
       await page.locator('[data-focus-id="title-collection"]').click()
+      await page.locator('.postcard-card').first().hover()
+      await expect(page.locator('.postcard-card').first()).toHaveCSS('transform', 'none')
+      await expectNoLongMotion(page, 'collection card under the mouse')
       await page.locator('.postcard-card').first().click()
       await expect(page.locator('dialog[open]')).toHaveCount(1)
       await expectNoLongMotion(page, 'card')

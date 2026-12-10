@@ -249,8 +249,93 @@ for (const device of [
   })
 }
 
-test.describe('a window over a window on a desktop', () => {
+test.describe('the map, the collection and the windows on a computer', () => {
   test.use({ viewport: { width: 1440, height: 900 } })
+
+  test('the map targets are 48 px, never overlap and stay clear of the 56 px "Zoom out"', async ({ page }) => {
+    await seedStorage(page, noNotice)
+    await page.goto('/')
+    await control(page, 'title-map').click()
+    await mapDrawn(page)
+    /** The targets that are too small, overlap or leave the frame, or that lie under the zoom-out button. */
+    const targetProblems = () =>
+      page.locator('.map-frame').evaluate((map) => {
+        const box = (node: Element) => node.getBoundingClientRect()
+        const frame = box(map)
+        const touch = (a: DOMRect, b: DOMRect) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5
+        const points = [...map.querySelectorAll<HTMLElement>('.map-point')]
+        const zoomOut = map.querySelector('.map-zoom-out')
+        return points.flatMap((point, index) => {
+          const name = point.dataset.cityIds
+          const target = box(point)
+          return [
+            ...(target.width < 47.5 || target.height < 47.5 ? [`${name} is ${target.width} × ${target.height}`] : []),
+            ...(target.left < frame.left - 0.5 || target.right > frame.right + 0.5 || target.top < frame.top - 0.5 || target.bottom > frame.bottom + 0.5 ? [`${name} leaves the map`] : []),
+            ...points.slice(index + 1).filter((other) => touch(target, box(other))).map((other) => `${name} overlaps ${other.dataset.cityIds}`),
+            ...(zoomOut && touch(target, box(zoomOut)) ? [`${name} lies under "Zoom out"`] : []),
+          ]
+        })
+      })
+    expect(await targetProblems()).toEqual([])
+    const groups = await page.locator('.map-cluster').count()
+    expect(groups).toBeGreaterThan(0)
+    for (let index = 0; index < groups; index++) {
+      await page.locator('.map-cluster').nth(index).click()
+      const zoomOut = control(page, 'map-zoom-out')
+      await expect(zoomOut).toBeVisible()
+      expect((await zoomOut.boundingBox())?.height).toBe(56)
+      expect(await targetProblems(), `group ${index + 1}`).toEqual([])
+      const labelsUnder = await page.locator('.map-label').evaluateAll((labels) => {
+        const button = document.querySelector('.map-zoom-out')?.getBoundingClientRect()
+        return labels.map((label) => ({ name: label.textContent, box: label.getBoundingClientRect() })).filter(({ box }) => button && box.left < button.right && box.right > button.left && box.top < button.bottom && box.bottom > button.top).map(({ name }) => name)
+      })
+      expect(labelsUnder, `names under "Zoom out" in group ${index + 1}`).toEqual([])
+      await zoomOut.click()
+      await expect(zoomOut).toHaveCount(0)
+    }
+  })
+
+  test('the map stands 40 px from the left and the column from 832 px; no city row shows under its card', async ({ page }) => {
+    await seedStorage(page, noNotice)
+    await page.goto('/')
+    await control(page, 'title-map').click()
+    const left = (selector: string) => page.locator(selector).evaluate((node) => Math.round(node.getBoundingClientRect().left))
+    expect(await left('.map-sheet')).toBe(40)
+    expect(await left('.map-legend')).toBe(832)
+    const [list, rows] = await Promise.all(['.map-list', '.city-list'].map((selector) => page.locator(selector).evaluate((node) => node.getBoundingClientRect().bottom)))
+    expect(rows).toBeLessThanOrEqual(list)
+  })
+
+  test('the collection shows all its cards without scrolling', async ({ page }) => {
+    await seedStorage(page, { ...noNotice, 'legacy-postcards': ['paris'] })
+    await page.goto('/')
+    await control(page, 'title-collection').click()
+    await expect(page.locator('.postcard-card')).toHaveCount(20)
+    const scrolled = await page.locator('.collection-screen').evaluate((screen) => [screen, ...screen.querySelectorAll('*')].filter((node) => /auto|scroll/.test(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight + 1).map((node) => node.className))
+    expect(scrolled).toEqual([])
+    for (const shown of await page.locator('.postcard-card').all()) await expect(shown).toBeInViewport({ ratio: 1 })
+    for (const name of await page.locator('.postcard-card .stamp-row').all()) await expect(name).toBeInViewport({ ratio: 1 })
+    expect(await page.locator('.postcard-card').evaluateAll((cards) => cards.filter((node) => node.scrollHeight > node.clientHeight + 1).length)).toBe(0)
+  })
+
+  test('the postcard of 400 px stands alone on the left, its sentence over the pieces on the right at the middle of its height', async ({ page }) => {
+    await seedStorage(page, { ...noNotice, 'legacy-postcards': ['paris'] })
+    await page.goto('/')
+    await control(page, 'title-collection').click()
+    await card(page, 'paris').click()
+    const boxes = await page.locator('dialog[open]').evaluate((dialog) => {
+      const box = (selector: string) => {
+        const { left, right, top, bottom, width, height } = (dialog.querySelector(selector) as HTMLElement).getBoundingClientRect()
+        return { left, right, top, bottom, width, height }
+      }
+      return { art: box('.postcard-art'), sentence: box('.postcard-sentence'), lines: box('.stamp-lines') }
+    })
+    const { art, sentence, lines } = boxes
+    expect([art.width, art.height].map(Math.round)).toEqual([400, 400])
+    for (const part of [sentence, lines]) expect(Math.round(part.left)).toBe(Math.round(art.right + 32))
+    expect(sentence.bottom).toBeLessThan(lines.top)
+    expect(Math.abs((sentence.top + lines.bottom) / 2 - (art.top + art.bottom) / 2)).toBeLessThanOrEqual(1)
+  })
 
   test('the played question dims the city detail below it like the game dims the screen under a window', async ({ page }) => {
     await seedStorage(page, { ...noNotice, 'correct-questions': ['ROM01'], 'played-questions': ['ROM01'] })

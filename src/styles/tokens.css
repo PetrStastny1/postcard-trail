@@ -996,7 +996,9 @@
   --postcard: #9a5a2c;
   --gold-deep: #b07a1c;
   --sea: #cfe2f0;
-  --stamp-empty: #dce6ee; /* a stamp not collected yet */
+  --map-pip-gold: #e9b04f; /* brighter than the gold stamp, so the dot is not taken for the postcard beside it */
+  --map-pip-gold-edge: #7a5719;
+  --stamp-empty: #e0e9f0; /* a stamp not collected yet */
   --land-edge: rgb(18 50 77 / 28%);
   --focus-room: 16px; /* what a focus ring of a row in a scroller needs around it */
   --map-sheet-pad: 6px;
@@ -1008,6 +1010,7 @@
   --type-map-dot: 16px;
   --map-pip: 7px;
   --map-group-height: 36px;
+  --map-group-pad: 6px; /* narrow, so on a phone the words stay on one line (see drawPoints in map.ts) */
   --type-map-group: 14px;
   --type-map-label: 13px;
   --map-edge: 8px; /* the zoom-out button from the edge of the frame */
@@ -1022,6 +1025,7 @@
   --type-city-count: 15px;
   --stamp-row: 20px;
   --stamp-line: 32px;
+  --stamp-line-column: 48px;
   --stamp-rule: 16px;
   --type-stamp-name: 16px;
   --type-stamp-condition: 14px;
@@ -1035,6 +1039,7 @@
   --city-tile-gap: 10px;
   --city-level-column: 72px;
   --type-city-level: 15px;
+  --type-tile-unplayed: 18px;
   --type-tile-legend: 14px;
   --type-city-hint: 15px;
   --tile-legend-mark: 20px;
@@ -1101,6 +1106,7 @@
     --type-map-dot: 19px;
     --map-pip: 8px;
     --map-group-height: 40px;
+    --map-group-pad: 12px;
     --type-map-group: 16px;
     --zoom-out-height: 56px;
     --type-zoom-out: 18px;
@@ -1114,7 +1120,6 @@
     --stamp-line: 40px;
     --type-stamp-name: 18px;
     --type-stamp-condition: 15px;
-    --type-stamp-state: 17px;
     --city-art: 280px;
     --type-city-score: 64px;
     --city-tile: 64px;
@@ -1141,9 +1146,8 @@
     --postcard-card-radius: 22px;
     --postcard-card-pad: 10px 10px 12px;
     --postcard-card-gap: 10px;
-    --postcard-card-inset: 10px;
+    --postcard-card-inset: 6px;
     --type-postcard-name: 20px;
-    --type-card-tag: 14px;
     --daily-pad: 32px 40px;
     --daily-radius: 32px;
     --daily-gap: 28px;

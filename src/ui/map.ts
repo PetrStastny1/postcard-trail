@@ -70,9 +70,7 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
 
   const land = landPaths.map((path) => `<path class="map-land" d="${path}" />`).join('')
   const outline = element('div', { class: 'map-art', role: 'img', 'aria-label': t('map.label') })
-  // The land's paint, coloured by the stop classes from the tokens (see .map-land in screens.css).
-  const paint = '<defs><linearGradient id="map-land-paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="map-land-top" /><stop offset="1" class="map-land-bottom" /></linearGradient></defs>'
-  outline.innerHTML = `<svg viewBox="${overview.x} ${overview.y} ${overview.width} ${overview.height}" aria-hidden="true">${paint}${land}</svg>`
+  outline.innerHTML = `<svg viewBox="${overview.x} ${overview.y} ${overview.width} ${overview.height}" aria-hidden="true">${land}</svg>`
   const svg = outline.querySelector('svg') as SVGSVGElement
   const points = element('div', { class: 'map-points' })
   const tools = element('div', { class: 'map-tools' })
@@ -113,10 +111,10 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
   function drawPoints(focusCityId?: string): void {
     const width = frame.clientWidth
     if (width === 0) return
-    const target = cssPixels('--hit-target')
+    const target = cssPixels('--map-hit')
     // Wide group targets would chain close groups into one too wide to zoom apart: on a small map the count and its
     // word go on two lines.
-    const compact = groupWidth(false) > width / 3
+    const compact = groupWidth(false) > width / 4
     points.classList.toggle('is-compact', compact)
     const groupTarget = Math.max(groupWidth(compact), target)
     // The zoom-out button is measured in place first, so no target is drawn under it.
@@ -179,7 +177,7 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
 
   function zoomTo(cluster: MapCluster): void {
     const members = placed.filter((city) => cluster.cityIds.includes(city.cityId))
-    view = zoomView(members, view, { width: frame.clientWidth, spacing: cssPixels('--hit-target') + cssPixels('--space-2') })
+    view = zoomView(members, view, { width: frame.clientWidth, spacing: cssPixels('--map-hit') + cssPixels('--space-2') })
     drawPoints(cluster.cityIds[0])
   }
 
@@ -194,7 +192,7 @@ export function mapScreen({ cities, isNewPlayer, locale, onOpenCity, onClose, on
     const zoomOut = tools.firstElementChild
     if (zoomOut) taken.push(relative(zoomOut.getBoundingClientRect()))
     // From the target's edge, so the ring of a focused target never covers the start of a name.
-    const offset = cssPixels('--hit-target') / 2
+    const offset = cssPixels('--map-hit') / 2
     for (const cluster of clusters) {
       if (cluster.cityIds.length > 1) continue
       const label = element('span', { class: 'map-label', 'aria-hidden': 'true' }, (byId.get(cluster.cityIds[0]) as MapCity).city.name[locale])
@@ -295,8 +293,7 @@ function postcardOrBlank(city: CatalogCity, card: CityCard, locale: Locale): HTM
 
 /** "5/10" with the total smaller and softer, so the right answers are the number the eye reads. */
 function cityScore(correct: number, total: number): HTMLElement {
-  const [count, ...rest] = t('result.outOf', { count: correct, total }).split('/')
-  return element('strong', {}, count, ...(rest.length > 0 ? [element('span', { class: 'city-score-total' }, `/${rest.join('/')}`)] : []))
+  return element('strong', {}, String(correct), element('span', { class: 'city-score-total' }, t('city.scoreTotal', { total })))
 }
 
 function tileButton(tile: KnowledgeTile, level: Difficulty, number: number, onOpenQuestion: CityDetailOptions['onOpenQuestion']): HTMLElement {

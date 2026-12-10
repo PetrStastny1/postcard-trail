@@ -12,7 +12,8 @@
   place-items: center;
   width: var(--size);
   height: calc(var(--size) * 1.18);
-  padding: 3px;
+  padding: 0;
+  border: 3px solid var(--face); /* the band the perforation is cut into */
   background: var(--face);
   color: var(--ink-soft);
   -webkit-mask:
@@ -61,7 +62,7 @@
 .collection-rules .stamp {
   --size: var(--stamp-rule);
   display: inline-grid;
-  padding: 1px;
+  border-width: 1px;
   vertical-align: -3px;
 }
 
@@ -147,19 +148,13 @@
   display: none;
 }
 
-.map-land {
+.map-art .map-land {
   fill: var(--sheet);
   fill-rule: evenodd;
   stroke: var(--land-edge);
   stroke-width: 1px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-}
-
-/* The paint stops of the old gradient are not used any more. */
-.map-land-top,
-.map-land-bottom {
-  stop-color: var(--sheet);
 }
 
 .map-zoom-out {
@@ -184,16 +179,6 @@
   transition:
     transform var(--duration-press) var(--ease),
     box-shadow var(--duration-press) var(--ease);
-}
-
-.map-tools[data-corner$='right'] .map-zoom-out {
-  right: var(--map-edge);
-  left: auto;
-}
-
-.map-tools[data-corner^='bottom'] .map-zoom-out {
-  top: auto;
-  bottom: var(--map-edge);
 }
 
 .map-zoom-out svg {
@@ -316,7 +301,8 @@
 }
 
 .map-pip[data-earned='true'][data-piece='gold'] {
-  background: var(--gold-deep);
+  border: var(--hairline) solid var(--map-pip-gold-edge);
+  background: var(--map-pip-gold);
 }
 
 /* A group of close cities, named in words, so a number on the map always means right answers. */
@@ -324,7 +310,7 @@
   display: grid;
   place-items: center;
   min-height: var(--map-group-height);
-  padding: 0 var(--space-3);
+  padding: 0 var(--map-group-pad);
   border: var(--border) solid var(--tile-rim);
   border-radius: var(--radius-full);
   background: var(--tile);
@@ -448,9 +434,10 @@
   min-height: 0;
 }
 
-/* A row that focus scrolls into view stops above the fade at the foot, so its ring is seen whole. */
+/* A row that focus scrolls into view stops below the top edge and above the fade at the foot, so its ring is seen whole. */
 .map-side,
 .city-list {
+  scroll-padding-top: var(--focus-room);
   scroll-padding-bottom: calc(var(--more-fade) + var(--focus-width) * 2);
 }
 
@@ -534,6 +521,11 @@
 
 /* A computer: the column keeps its height and only the rows scroll, under the fade of their card. */
 @media (min-width: 1024px) and (min-height: 700px) {
+  /* The ledge of the cards stays clear of the bottom edge. */
+  .map-screen > .window-body {
+    padding-bottom: calc(var(--bar-bottom) + var(--space-2-5));
+  }
+
   .map-layout {
     justify-content: center;
     gap: var(--space-8);
@@ -556,9 +548,10 @@
     min-height: 0;
   }
 
+  /* The room for the ring ends at the foot of the card, so no row shows under the card. */
   .city-list {
     flex: 1;
-    margin: calc(var(--focus-room) * -1);
+    margin: calc(var(--focus-room) * -1) calc(var(--focus-room) * -1) 0;
     padding: var(--focus-room);
     overflow-y: auto;
     scrollbar-width: thin;
@@ -639,12 +632,12 @@ dialog.window:has(.review, .review-error) {
 
 .stamp-line {
   display: grid;
-  grid-template-columns: calc(var(--stamp-line) + var(--space-1)) minmax(0, 1fr) auto;
+  grid-template-columns: var(--stamp-line-column) minmax(0, 1fr) auto;
   grid-template-areas:
     'stamp name count'
     'stamp condition count';
   align-items: center;
-  gap: var(--space-0-5) var(--space-3);
+  row-gap: var(--space-0-5);
   padding: var(--space-2) 0;
   border-bottom: var(--hairline) solid var(--separator);
 }
@@ -671,6 +664,7 @@ dialog.window:has(.review, .review-error) {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  margin-inline-start: var(--space-3);
   font-size: var(--type-stamp-state);
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-strong);
@@ -737,6 +731,7 @@ dialog.window:has(.review, .review-error) {
 }
 
 .tile svg {
+  display: block;
   width: var(--glyph);
   height: var(--glyph);
   stroke-width: 3;
@@ -770,7 +765,7 @@ button.tile:active {
 .tile[data-tile='unplayed'] {
   border: var(--border) dashed var(--muted-rim);
   color: var(--ink-soft);
-  font-size: var(--type-choice);
+  font-size: var(--type-tile-unplayed);
   font-weight: var(--weight-strong);
 }
 
@@ -802,6 +797,7 @@ button.tile:active {
 }
 
 .tile-legend-mark svg {
+  display: block;
   width: 14px;
   height: 14px;
   stroke-width: 3;
@@ -911,6 +907,7 @@ button.tile:active {
 }
 
 .review-status-mark svg {
+  display: block;
   width: 20px;
   height: 20px;
   stroke-width: 3;
@@ -944,8 +941,9 @@ button.tile:active {
 }
 
 .review-answer-mark svg {
-  width: 60%;
-  height: 60%;
+  display: block;
+  width: calc(var(--review-answer-mark) * 0.6);
+  height: calc(var(--review-answer-mark) * 0.6);
   stroke-width: 3;
 }
 
@@ -1015,13 +1013,12 @@ button.tile:active {
   gap: var(--window-gap);
 }
 
-.card-figure {
+.card-info {
   display: grid;
-  gap: var(--space-3);
-  margin: 0;
 }
 
 .postcard-sentence {
+  margin: 0;
   padding: var(--space-3) var(--space-3-5);
   border-radius: var(--space-4);
   background: var(--mist);
@@ -1046,8 +1043,8 @@ button.tile:active {
     gap: var(--space-4-5);
   }
 
-  .card-detail .card-figure {
-    grid-template-rows: auto;
+  .card-info {
+    gap: var(--window-gap);
   }
 
   .review-loading,
@@ -1196,6 +1193,7 @@ button.tile:active {
 }
 
 .card-tag svg {
+  display: block;
   width: 15px;
   height: 15px;
   stroke-width: 3;
@@ -1217,6 +1215,7 @@ button.tile:active {
 @media (min-width: 1024px) and (min-height: 700px) {
   .collection-screen > .window-body {
     grid-template-rows: auto minmax(0, 1fr);
+    padding-bottom: calc(var(--bar-bottom) + var(--space-2-5));
     overflow: hidden;
   }
 
@@ -1355,6 +1354,7 @@ button.tile:active {
 }
 
 .daily-stop svg {
+  display: block;
   width: var(--daily-stop-glyph);
   height: var(--daily-stop-glyph);
   stroke-width: 3;
@@ -1387,6 +1387,7 @@ button.tile:active {
 }
 
 .slot-time {
+  margin-inline-start: var(--space-1);
   color: var(--ink-soft);
   font-size: var(--type-daily-time);
   font-weight: var(--weight-label);
@@ -1472,6 +1473,14 @@ button.tile:active {
     padding-bottom: var(--screen-gap);
   }
 
+  .daily-head {
+    gap: var(--space-6);
+  }
+
+  .daily-facts > div {
+    padding-inline: var(--space-4-5);
+  }
+
   .daily-route {
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
@@ -1493,6 +1502,15 @@ button.tile:active {
     text-align: center;
   }
 
+  .daily-stop-name {
+    display: grid;
+    justify-items: center;
+  }
+
+  .slot-time {
+    margin-inline-start: 0;
+  }
+
   .daily-bottom {
     grid-template-columns: minmax(0, 1fr) 420px;
     align-items: center;
@@ -1508,4 +1526,42 @@ button.tile:active {
   .daily-actions .primary {
     width: 420px;
   }
+}
+
+/* ---------- Less motion: the final state at once, nothing rises under the mouse ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.map-screen, .collection-screen, .daily-screen, .city-detail, .review, .review-error, .card-detail) * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  :is(.postcard-card, button.tile):hover:not(:active) {
+    transform: none;
+  }
+
+  .postcard-card:hover:not(:active, :focus-visible) {
+    box-shadow: 0 var(--ledge) 0 var(--ledge-card);
+  }
+
+  .review-skeleton {
+    background: var(--skeleton);
+  }
+}
+
+:root[data-reduced-motion='true'] :is(.map-screen, .collection-screen, .daily-screen, .city-detail, .review, .review-error, .card-detail) * {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-reduced-motion='true'] :is(.postcard-card, button.tile):hover:not(:active) {
+  transform: none;
+}
+
+:root[data-reduced-motion='true'] .postcard-card:hover:not(:active, :focus-visible) {
+  box-shadow: 0 var(--ledge) 0 var(--ledge-card);
+}
+
+:root[data-reduced-motion='true'] .review-skeleton {
+  background: var(--skeleton);
 }

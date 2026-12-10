@@ -108,13 +108,13 @@ export function postcardWindow({ city, card, locale, onClose, onHome }: Postcard
   if (earned) {
     sentence = [
       card.sentenceRevealed
-        ? element('figcaption', { class: 'postcard-sentence' }, city.postcard.sentence[locale])
-        : element('figcaption', { class: 'postcard-sentence is-waiting' }, t('collection.waiting')),
+        ? element('p', { class: 'postcard-sentence' }, city.postcard.sentence[locale])
+        : element('p', { class: 'postcard-sentence is-waiting' }, t('collection.waiting')),
     ]
   } else if (card.awaitingPostcard) {
-    sentence = [element('figcaption', { class: 'postcard-sentence is-waiting' }, t('collection.awaitingPostcard'))]
+    sentence = [element('p', { class: 'postcard-sentence is-waiting' }, t('collection.awaitingPostcard'))]
   }
-  const body = element('div', { class: 'window-body' }, element('div', { class: 'card-detail' }, element('figure', { class: 'card-figure' }, art, ...sentence), stampLines(card)))
+  const body = element('div', { class: 'window-body' }, element('div', { class: 'card-detail' }, element('div', { class: 'card-figure' }, art), element('div', { class: 'card-info' }, ...sentence, stampLines(card))))
   markMoreContent(body)
   return [sheetHeader({ titleId: postcardTitleId, title: city.name[locale], onClose, onHome }), body]
 }
