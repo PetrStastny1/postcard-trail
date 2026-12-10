@@ -5,12 +5,12 @@ import { dailyChallenge, startDailyGame, type DailyChallenge, type DailyScore } 
 import { levelTimeLimitMs, startLevelGame, type GameState } from '../game/logic/game.ts'
 import { dealLevelGame, levelRoundProgress, levels } from '../game/logic/levelRounds.ts'
 import { isLevelUnlocked, levelStats, starsFor } from '../game/logic/playerProgress.ts'
-import { helpTitleId, helpWaitWindow } from '../game/render/helpDialogs.ts'
+import { helpTitleId } from '../game/render/helpDialogs.ts'
 import { routeErrorScreen } from '../game/render/playScreen.ts'
 import { setLocale, t } from '../i18n/index.ts'
 import type { GameMode } from '../platform/types.ts'
 import { collectionScreen, postcardTitleId, postcardWindow } from '../ui/collection.ts'
-import { coinCard, doubleUnavailableWindow, type CoinCard } from '../ui/coinCard.ts'
+import { coinCard, doubleUnavailableWindow, doubleWaitWindow, type CoinCard } from '../ui/coinCard.ts'
 import { dailyScreen, type DailyCity, type DailyOverviewState } from '../ui/daily.ts'
 import { openDialog, topDialog, type OpenDialog } from '../ui/dialog.ts'
 import { element } from '../ui/element.ts'
@@ -137,6 +137,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   }
 
   function showScreen(render: () => HTMLElement): void {
+    summaryCard?.stopNumbers()
+    summaryCard = null
     renderScreen = render
     shownScreens++
     // A route still loading for the screen the player has left is no longer awaited.
@@ -620,13 +622,14 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       runUp: entering ? { delayMs: coinRunUpDelayMs(summary.stars) } : null,
       onDouble: () => startDouble(completion),
     })
+    summaryCard?.stopNumbers()
     summaryCard = card
     return gameSummaryScreen({
       summary,
       catalog,
       dailyStreak: dailyStreak(session.storage.loadDailyScores(), utcDateOf(Date.now())),
       locale: session.settings.locale,
-      nextText: level === null ? playText() : t('summary.nextGame'),
+      nextText: level === null ? playText() : t('summary.nextGame', { level: t(`play.difficulty.${level}`) }),
       coinCard: card.element,
       onNext: () =>
         level === null ? playOrContinue() : changeGame('summary-next', level, (discardGameId) => startLevel(level, discardGameId)),
@@ -639,10 +642,14 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   /**
    * "Double" asks for the rewarded video over a blocked summary: input does nothing until the spot has its result, and
    * only a spot that never answers gets the quiet way back (as in the help window). A video that was not played ends in
-   * the window "Video unavailable" and the offer stays.
+   * the window "Video unavailable" and the offer stays. While "Next game" loads its routes there is no doubling, so the
+   * game never starts under the spot.
    */
   function startDouble(completion: GameCompletion): void {
-    if (doubling) return
+    if (doubling || root.hasAttribute('aria-busy')) return
+    const { gameId } = completion.game
+    // Another tab may have doubled the game since the summary was drawn; a video would then add nothing.
+    if (session.storage.loadGameCoins(gameId)?.doubled) return showDoubled(completion, false)
     doubling = true
     const keys = new AbortController()
     let hungTimer: ReturnType<typeof setTimeout> | undefined
@@ -651,13 +658,13 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     let hung = false
 
     const closeWindow = (): void => {
-      clearTimeout(hungTimer)
-      keys.abort()
       const closing = dialog
       dialog = null
       closing?.close()
     }
     const giveUp = (): void => {
+      clearTimeout(hungTimer)
+      keys.abort()
       doubling = false
       attempt?.giveUp()
       closeWindow()
@@ -666,28 +673,23 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       clearTimeout(hungTimer)
       hungTimer = setTimeout(() => {
         hung = true
-        dialog?.replaceContent(helpWaitWindow({ hung: true, onBack: giveUp }))
+        dialog?.replaceContent(doubleWaitWindow({ hung: true, onBack: giveUp }))
         topDialog()?.querySelector<HTMLElement>('[data-focus-id="help-back"]')?.focus()
       }, hungSpotMs)
     }
     const finished = (result: DoubleResult): void => {
       clearTimeout(hungTimer)
+      keys.abort()
       doubling = false
       if (result.status === 'unavailable') {
-        keys.abort()
         dialog?.replaceContent(doubleUnavailableWindow({ onBack: () => dialog?.close() }))
         const sheet = topDialog()
         sheet?.classList.remove('is-waiting')
         sheet?.querySelector<HTMLElement>('[data-focus-id="help-back"]')?.focus()
         return
       }
-      const rewards = session.storage.loadRewards()
-      summaryCard?.showDoubled(
-        { coins: summaryCoins(session.storage, completion.game.gameId, completion.summary.coins), balance: rewards.balance, goal: rewards.goal },
-        result.status === 'doubled' && !reducedMotion(session),
-      )
       closeWindow()
-      screenSlot.querySelector<HTMLElement>('[data-focus-id="summary-next"]')?.focus()
+      showDoubled(completion, result.status === 'doubled')
     }
 
     // Until the spot has a result nothing on the keyboard acts: Escape would close the window and Tab has nowhere to go.
@@ -703,23 +705,38 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     )
     dialog = openDialog({
       labelledBy: helpTitleId,
-      content: helpWaitWindow({ hung: false, onBack: giveUp }),
+      content: doubleWaitWindow({ hung: false, onBack: giveUp }),
       returnFocusId: 'summary-double',
       className: 'help-window game-window is-waiting',
       onClosed: () => {
+        // The browser closed the window itself (the Back gesture of a phone), which gives the attempt up like "Back".
+        if (dialog === null) return
         dialog = null
+        giveUp()
       },
     })
     attempt = requestDouble({
       storage: session.storage,
       adapter: session.adapter,
       feedback: session.feedback,
-      gameId: completion.game.gameId,
+      gameId,
       attemptId: crypto.randomUUID(),
       started: waitForSpot,
       finished,
     })
     if (doubling) waitForSpot()
+  }
+
+  /** The summary after a doubling: the stored coins and balance, and the focus on "Next game". */
+  function showDoubled(completion: GameCompletion, animate: boolean): void {
+    const rewards = session.storage.loadRewards()
+    summaryCard?.showDoubled(
+      { coins: summaryCoins(session.storage, completion.game.gameId, completion.summary.coins), balance: rewards.balance, goal: rewards.goal },
+      animate && !reducedMotion(session),
+    )
+    screenSlot.querySelector<HTMLElement>('[data-focus-id="summary-next"]')?.focus()
+    // A bonus that did not reach the store is kept for this session only.
+    showStorageNoticeOnce()
   }
 
   function continueGame(): void {
@@ -756,6 +773,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
    * loading, the first to load shows its screen and so cancels the other, so only one game begins.
    */
   async function openGame(cityIds: readonly string[], begin: (stops: ReadonlyMap<string, Stop>) => GameStart): Promise<void> {
+    // No game may start under the video that doubles the last one.
+    if (doubling) return
     // The game or the error screen replaces the screen below, so no window may stay open over it.
     closeDialogs()
     const shownBefore = shownScreens

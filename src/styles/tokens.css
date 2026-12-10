@@ -630,7 +630,7 @@
   --summary-double-hit: 44px; /* never under the 44 px of a control */
   --summary-double-type: 15px;
   --summary-reward-hit: 48px;
-  --summary-reward-thumb: 36px;
+  --summary-reward-thumb: 48px;
   --summary-reward-name: 15px;
   --summary-reward-note: 13px;
   --summary-coins-pad: 12px 14px;
@@ -643,7 +643,6 @@
   --summary-gain-stamp: 34px;
   --summary-goal-type: 14px;
   --summary-wall-name: 13px;
-  --summary-ready: #fff3cf; /* the row toward the next reward once the balance covers it */
   --summary-star-jump: 420ms; /* FEEL § Souhrn hry: each star, one after another after the screen came in */
   --summary-star-step: 180ms;
   --summary-label: rgb(18 50 77 / 82%); /* the name under a city of the gallery wall */
@@ -669,7 +668,7 @@
     --summary-balance: 13px;
     --summary-double-type: 14px;
     --summary-reward-hit: 44px;
-    --summary-reward-thumb: 32px;
+    --summary-reward-thumb: 44px;
     --summary-coins-pad: 10px 12px;
     --summary-gain-type: 13px;
     --summary-gain-stamp: 32px;
@@ -692,6 +691,13 @@
   }
 }
 
+@media (min-aspect-ratio: 1/1) and (max-height: 400px) {
+  :root {
+    --summary-city-pic: 25px;
+    --summary-city-row: 25px;
+  }
+}
+
 /* The smallest frames are compact. */
 @media (min-aspect-ratio: 1/1) and (max-height: 359px) {
   :root {
@@ -702,11 +708,10 @@
     --summary-pad: 10px 12px;
     --summary-fact-height: 28px;
     --summary-city-pic: 22px;
-    --summary-city-row: 25px;
     --summary-city-type: 13px;
     --summary-gain-type: 13px;
     --summary-gain-stamp: 26px;
-    --summary-coins-pad: 2px 4px 2px 10px;
+    --summary-coins-pad: 2px 8px 2px 10px;
     --summary-coin: 26px;
   }
 }
@@ -728,8 +733,8 @@
     --summary-balance: 16px;
     --summary-double-hit: 52px;
     --summary-double-type: 17px;
-    --summary-reward-hit: 52px;
-    --summary-reward-thumb: 44px;
+    --summary-reward-hit: 56px;
+    --summary-reward-thumb: 56px;
     --summary-reward-name: 17px;
     --summary-reward-note: 15px;
     --summary-coins-pad: 16px 18px;

@@ -90,6 +90,11 @@ test.describe('the coin card', () => {
     await expect(page.locator('.summary-actions .summary-button')).toHaveCount(2)
   })
 
+  test('a reader hears one coin in the singular', async ({ page }) => {
+    await openSummary(page, { coins: 1, correct: 0 })
+    await expect(card(page).locator('.visually-hidden').first()).toHaveText('+0 coins, You have 1 coin')
+  })
+
   test('without ads the offer is not there and leaves no empty place', async ({ page }) => {
     await openSummary(page, { search: '?ads=none' })
     await expect(doubleButton(page)).toHaveCount(0)
@@ -204,20 +209,127 @@ test.describe('doubling with a rewarded video', () => {
     expect(await events(page, 'rewarded_ad_outcome')).toHaveLength(1)
   })
 
-  test('a game another tab doubled already shows the stored coins and adds nothing', async ({ page }) => {
-    await openSummary(page, { search: '?ad=completed' })
-    // The other tab stored the doubling meanwhile.
-    await page.evaluate((key) => {
+  /** A second tab of the same player stores the doubling. Only the game of the summary: the seeded coins stay. */
+  async function doubleInAnotherTab(page: Page) {
+    const otherTab = await page.context().newPage()
+    await otherTab.goto('/')
+    await otherTab.evaluate((key) => {
       const stored = JSON.parse(localStorage.getItem(key) as string) as { data: { earned: Record<string, { doubled: boolean }> } }
-      for (const coins of Object.values(stored.data.earned)) coins.doubled = true
+      stored.data.earned['last-next-game'].doubled = true
       localStorage.setItem(key, JSON.stringify(stored))
-    }, 'postcard-trail:wallet')
-    const stored = await storedBalance(page)
+    }, storageKey('wallet'))
+    await otherTab.close()
+    await page.bringToFront()
+  }
+
+  test('a game another tab doubled already shows the stored coins without any video', async ({ page }) => {
+    await openSummary(page, { search: '?ad=completed' })
+    await doubleInAnotherTab(page)
     await doubleButton(page).click()
-    await expect(waiting(page)).toHaveCount(0)
     await expect(card(page).locator('.coins-doubled')).toBeVisible()
-    expect(await storedBalance(page)).toBe(stored)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(card(page).locator('.coins-balance')).toHaveText(`you have ${before + earned + bonus}`)
+    await expect(page.locator('[data-focus-id="summary-next"]')).toBeFocused()
+    // Longer than the simulated spot: none was asked for.
+    await page.waitForTimeout(800)
+    expect(await events(page, 'rewarded_ad_outcome')).toEqual([])
+    expect(await storedBalance(page)).toBe(before + earned + bonus)
+  })
+
+  test('a game another tab doubles during the video is doubled once', async ({ page }) => {
+    await openSummary(page, { search: '?ad=completed' })
+    await page.evaluate((key) => {
+      document.querySelector<HTMLElement>('[data-focus-id="summary-double"]')?.click()
+      const stored = JSON.parse(localStorage.getItem(key) as string) as { data: { earned: Record<string, { doubled: boolean }> } }
+      stored.data.earned['last-next-game'].doubled = true
+      localStorage.setItem(key, JSON.stringify(stored))
+    }, storageKey('wallet'))
+    await expect(waiting(page)).toBeVisible()
+    await expect(card(page).locator('.coins-doubled')).toBeVisible()
+    expect(await storedBalance(page)).toBe(before + earned + bonus)
     expect(await events(page, 'coins_earned')).toHaveLength(3)
+  })
+
+  test('when the store refuses the bonus, the player is told that it will not be kept', async ({ page }) => {
+    await openSummary(page, { search: '?ad=completed' })
+    await page.evaluate((key) => {
+      const setItem = Storage.prototype.setItem
+      Storage.prototype.setItem = function (name: string, value: string) {
+        if (name === key) throw new DOMException('The quota has been exceeded.', 'QuotaExceededError')
+        setItem.call(this, name, value)
+      }
+    }, storageKey('wallet'))
+    await expect(page.locator('.storage-notice')).toHaveCount(0)
+    await doubleButton(page).click()
+    await expect(card(page).locator('.coins-doubled')).toBeVisible()
+    await expect(page.locator('.storage-notice')).toBeVisible()
+    await expect(page.locator('[data-focus-id="summary-next"]')).toBeFocused()
+  })
+
+  test('a video that comes before the numbers have run up ends on the doubled ones', async ({ page }) => {
+    await seedStorage(page, { settings: settings(false) })
+    await openSummary(page, { search: '?ad=completed' })
+    // The spot takes 500 ms, the numbers would run from about 1,080 ms on.
+    await doubleButton(page).evaluate((button: HTMLElement) => button.click())
+    await expect(card(page).locator('.coins-doubled')).toBeVisible()
+    await page.waitForTimeout(2_500)
+    await expect(card(page).locator('.coins-earned')).toHaveText(`+${earned + bonus} coins`)
+    await expect(card(page).locator('.coins-balance')).toHaveText(`you have ${before + earned + bonus}`)
+    expect(await card(page).locator('.reward-bar').evaluate((bar) => (bar as HTMLElement).style.getPropertyValue('--fill'))).toBe('100%')
+  })
+
+  test('while the next game loads, no video starts', async ({ page }) => {
+    await openSummary(page, { search: '?ad=completed' })
+    let release = () => undefined as void
+    const held = new Promise<void>((done) => (release = done))
+    await page.route('**/src/content/routes/*.json*', async (route) => {
+      await held
+      await route.continue()
+    })
+    await page.locator('[data-focus-id="summary-next"]').click()
+    await expect(page.locator('#app')).toHaveAttribute('aria-busy', 'true')
+    await doubleButton(page).click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    release()
+    await expect(page.locator('.play')).toBeVisible()
+    await page.waitForTimeout(800)
+    expect(await events(page, 'rewarded_ad_outcome')).toEqual([])
+    expect(await storedBalance(page)).toBe(before + earned)
+  })
+
+  test('during the video "Next game" and × do nothing', async ({ page }) => {
+    await openSummary(page, { search: '?ad=completed' })
+    await doubleButton(page).click()
+    await expect(waiting(page)).toBeVisible()
+    // Past the window that covers them, as a script of the portal or an assistive tool could.
+    await page.locator('[data-focus-id="summary-next"]').evaluate((button: HTMLElement) => button.click())
+    await expect(card(page).locator('.coins-doubled')).toBeVisible()
+    await expect(page.locator('.summary-screen')).toBeVisible()
+    await expect(page.locator('#app')).not.toHaveAttribute('data-route-loading')
+    expect((await recordedEvents(page)).filter((event) => event.name === 'game_started' && !event.resumed)).toEqual([])
+    expect(await storedBalance(page)).toBe(before + earned + bonus)
+  })
+
+  test('a spot that never answers offers the way back to the summary, and a window the browser closes gives up too', async ({ page }) => {
+    await seedStorage(page, { settings: settings(true) })
+    await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
+    await openSummary(page, { search: '?ad=interrupted' })
+    await doubleButton(page).click()
+    await expect(waiting(page)).toBeVisible()
+    await page.clock.runFor(90_500)
+    await waiting(page).getByRole('button', { name: 'Back', exact: true }).click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(doubleButton(page)).toBeFocused()
+
+    // The Back gesture of a phone closes the window without any key.
+    await doubleButton(page).click()
+    await expect(waiting(page)).toBeVisible()
+    await page.locator('dialog[open]').evaluate((dialog: HTMLDialogElement) => dialog.close())
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    // The attempt is over: the keys act again and a new one may start.
+    await doubleButton(page).click()
+    await expect(waiting(page)).toBeVisible()
+    expect(await storedBalance(page)).toBe(before + earned)
   })
 })
 
@@ -234,10 +346,26 @@ test.describe('motion', () => {
 
   test('without it the numbers run up from zero to the final ones, and a reader has the final ones all along', async ({ page }) => {
     await seedStorage(page, { settings: settings(false) })
+    // Every number the card ever shows, and what a reader would get at that moment.
+    await page.addInitScript(() => {
+      const runUp: [string, string][] = []
+      Object.assign(window, { runUp })
+      new MutationObserver(() => {
+        const shown = document.querySelector('.coins-earned')?.textContent
+        const spoken = document.querySelector('.summary-coins .coins-sum .visually-hidden')?.textContent
+        if (shown && spoken && runUp.at(-1)?.[0] !== shown) runUp.push([shown, spoken])
+      }).observe(document, { childList: true, subtree: true, characterData: true })
+    })
     await openSummary(page)
-    await expect(card(page).locator('.visually-hidden').first()).toHaveText(`+${earned} coins, You have ${before + earned} coins`)
-    await expect(card(page).locator('.coins-sum b')).toContainText(`+${earned} coins`, { timeout: 5000 })
+    await expect(card(page).locator('.coins-earned')).toHaveText(`+${earned} coins`)
     await expect(card(page).locator('.coins-balance')).toHaveText(`you have ${before + earned}`)
+    const runUp = await page.evaluate(() => (window as unknown as { runUp: [string, string][] }).runUp)
+    const numbers = runUp.map(([shown]) => parseInt(shown, 10))
+    expect(numbers[0]).toBe(0)
+    expect(numbers.at(-1)).toBe(earned)
+    expect(numbers.length).toBeGreaterThan(4)
+    expect(numbers).toEqual([...numbers].sort((a, b) => a - b))
+    expect(new Set(runUp.map(([, spoken]) => spoken))).toEqual(new Set([`+${earned} coins, You have ${before + earned} coins`]))
   })
 })
 
@@ -248,8 +376,50 @@ test.describe('the layout of each frame', () => {
     { width: 1077, height: 606 },
     { width: 821, height: 462 },
     { width: 844, height: 390 },
+    { width: 640, height: 360 },
     { width: 568, height: 320 },
   ] as const
+  /** Texts the frame shortens with an ellipsis, buttons and pills narrower than their text, and facts past their card. */
+  const cutTexts = (page: Page) =>
+    page.locator('.summary-screen').evaluate((screen) => {
+      const textWidth = (node: Element) => {
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        return range.getBoundingClientRect().width
+      }
+      const shortened = [...screen.querySelectorAll('*')].filter((node) => getComputedStyle(node).textOverflow === 'ellipsis' && node.scrollWidth > node.clientWidth)
+      const tight = [...screen.querySelectorAll('.summary-button')].filter((node) => textWidth(node) > node.clientWidth)
+      const card = screen.querySelector('.summary-result')?.getBoundingClientRect().right ?? 0
+      const outside = [...screen.querySelectorAll('.summary-fact')].filter((node) => node.getBoundingClientRect().right > card - 4)
+      return [...shortened, ...tight, ...outside].map((node) => `${node.className || node.tagName}: ${node.textContent}`)
+    })
+
+  /** Parts of the summary, the ledges of the cards left out, that lie over each other. The stickers are tilted on purpose. */
+  const overlaps = (page: Page) =>
+    page.locator('.summary-body').evaluate((body) => {
+      const parts = [...body.children].filter((part) => part.getBoundingClientRect().height > 0 && !part.matches('.summary-gains, .more-indicator'))
+      return parts.flatMap((first, index) =>
+        parts.slice(index + 1).flatMap((second) => {
+          const [a, b] = [first.getBoundingClientRect(), second.getBoundingClientRect()]
+          const meet = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5
+          return meet ? [`${first.className} × ${second.className}`] : []
+        }),
+      )
+    })
+
+  for (const locale of ['en', 'cs'] as const)
+    for (const ads of ['?ad=completed', '?ads=none'])
+      for (const frame of frames)
+        test(`${frame.width} × ${frame.height} in ${locale} with ${ads}: no text is cut and nothing overlaps or scrolls`, async ({ page }) => {
+          await page.setViewportSize(frame)
+          await seedStorage(page, { settings: { ...settings(true), locale }, 'correct-questions': ['PAR03'], 'played-questions': ['PAR03'] })
+          // The row toward the next reward says "it’s yours, to the shop", its longest line.
+          await openSummary(page, { search: ads, coins: 0 })
+          expect(await cutTexts(page)).toEqual([])
+          expect(await overlaps(page)).toEqual([])
+          expect(await page.locator('.summary-body').evaluate((node) => node.scrollHeight - node.clientHeight)).toBe(0)
+        })
+
   for (const frame of frames) {
     test(`${frame.width} × ${frame.height}: nothing scrolls, Next game is in view, no control is under 44 px`, async ({ page }) => {
       await page.setViewportSize(frame)
@@ -257,7 +427,7 @@ test.describe('the layout of each frame', () => {
       await openSummary(page)
       await expect(page.locator('.summary-gain')).toHaveCount(1)
       const body = page.locator('.summary-body')
-      expect(await body.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(16)
+      expect(await body.evaluate((node) => node.scrollHeight - node.clientHeight)).toBe(0)
       await expect(page.locator('[data-focus-id="summary-next"]')).toBeInViewport({ ratio: 1 })
       await expect(doubleButton(page)).toBeInViewport({ ratio: 1 })
       await expectUsableLayout(page)
@@ -281,6 +451,34 @@ test.describe('the layout of each frame', () => {
     expect(new Set(tops.slice(0, 5)).size).toBe(1)
     expect(tops[5]).toBeGreaterThan(tops[0])
     await expect(page.locator('.coins-why')).toHaveText('Answers and stars 26 · unlock 25')
+  })
+
+  for (const frame of [
+    { width: 1440, height: 900 },
+    { width: 821, height: 462 },
+    { width: 568, height: 320 },
+  ])
+    test(`${frame.width} × ${frame.height}: the title stands in the middle of the screen`, async ({ page }) => {
+      await page.setViewportSize(frame)
+      await openSummary(page)
+      const title = await page.locator('.summary-title').boundingBox()
+      expect(Math.abs((title?.x ?? 0) + (title?.width ?? 0) / 2 - frame.width / 2)).toBeLessThanOrEqual(1)
+    })
+
+  test('the main button names the level of the next game', async ({ page }) => {
+    await openSummary(page)
+    await expect(page.locator('[data-focus-id="summary-next"]')).toHaveText('Next game · Easy')
+  })
+
+  test('on a phone "Collection" of the daily challenge is as wide as the main button', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await seedGame(page, dailyGameBeforeLastNext('2026-12-05', 3))
+    await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
+    await page.goto('/')
+    await continueToSummary(page)
+    const widths = await page.locator('.summary-actions .summary-button').evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().width))
+    expect(widths).toHaveLength(2)
+    expect(widths[1]).toBe(widths[0])
   })
 
   test('the double button is mist and never green, and the "Doubled" tag is', async ({ page }) => {

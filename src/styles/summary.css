@@ -64,6 +64,18 @@
   padding-top: env(safe-area-inset-top);
 }
 
+/* As wide as × on the right too, so the pill stands in the middle of the screen. The narrowest phones have no room. */
+@media (min-width: 390px) {
+  .summary-bar {
+    grid-template-columns: var(--icon-hit) minmax(0, 1fr) var(--icon-hit);
+  }
+
+  .summary-title {
+    justify-self: center;
+    width: 100%;
+  }
+}
+
 .summary-title {
   display: flex;
   align-items: center;
@@ -177,6 +189,7 @@
 }
 
 .summary-star svg {
+  display: block;
   width: var(--summary-star);
   height: var(--summary-star);
   fill: var(--mist);
@@ -329,7 +342,7 @@
 
 .summary-button.coins-double {
   --face: var(--mist);
-  --rim: var(--mist);
+  --rim: var(--sheet-edge);
   --ledge-color: var(--ledge-soft);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -371,13 +384,14 @@
 
 /* The row toward the next reward: a button to the shop when the app gives it a way there, else a line. */
 .reward-row {
+  --thumb: var(--summary-reward-thumb);
   overflow: hidden;
   display: flex;
   align-items: center;
   gap: var(--space-2-5);
   width: 100%;
   min-height: var(--summary-reward-hit);
-  padding: var(--space-1-5) var(--space-2-5) var(--space-1-5) var(--space-1-5);
+  padding: 0 var(--space-2-5) 0 0;
   border: 0;
   border-radius: var(--radius-card);
   background: var(--mist);
@@ -385,13 +399,11 @@
   text-align: left;
 }
 
+/* The edge of a control on a white card (STYLE § Paleta). It is drawn inside the height of the row. */
 button.reward-row {
+  --thumb: calc(var(--summary-reward-thumb) - 2 * var(--border));
+  border: var(--border) solid var(--sheet-edge);
   cursor: pointer;
-}
-
-.reward-row[data-ready] {
-  background: var(--summary-ready);
-  box-shadow: inset 0 0 0 var(--border) var(--accent);
 }
 
 .reward-thumb {
@@ -399,8 +411,13 @@ button.reward-row {
   display: grid;
   flex: none;
   place-items: center;
-  width: var(--summary-reward-thumb);
-  height: var(--summary-reward-thumb);
+  width: var(--thumb);
+  height: var(--thumb);
+}
+
+/* The ring of a frame belongs to the thumbnail, so the picture is smaller by it. */
+.reward-thumb[data-slot='frame'] {
+  padding: var(--scene-ring);
 }
 
 .reward-thumb img {
@@ -425,7 +442,7 @@ button.reward-row {
 .reward-thumb[data-item='airmail']::before {
   content: '';
   position: absolute;
-  inset: calc(var(--scene-ring) * -1);
+  inset: 0;
   z-index: -1;
   border-radius: calc(var(--radius-sm) + var(--scene-ring));
   background: var(--airmail);
@@ -439,12 +456,12 @@ button.reward-row {
   border-radius: var(--radius-full);
   background: var(--accent);
   color: var(--ink);
-  box-shadow: 0 0 0 var(--border) var(--ink);
+  box-shadow: inset 0 0 0 var(--border) var(--ink);
 }
 
 .reward-thumb[data-slot='marker'] svg {
-  width: var(--glyph-small);
-  height: var(--glyph-small);
+  width: calc(var(--thumb) * 0.6);
+  height: calc(var(--thumb) * 0.6);
 }
 
 .reward-thumb[data-slot='cardTheme'] {
@@ -596,9 +613,9 @@ button.reward-row {
   background: var(--wrong);
 }
 
-.summary-city-mark svg {
-  width: 60%;
-  height: 60%;
+.summary-city-mark .play-icon svg {
+  width: calc(var(--summary-mark) * 0.6);
+  height: calc(var(--summary-mark) * 0.6);
   stroke-width: 3;
 }
 
@@ -692,16 +709,20 @@ button.reward-row {
 }
 
 .summary-goal {
+  display: flex;
+  align-items: center;
   justify-self: start;
+  min-height: var(--summary-fact-height);
   max-width: 100%;
   margin: 0;
-  padding: var(--space-2) var(--space-3-5);
+  padding: var(--space-1) var(--space-3-5);
   border-radius: var(--radius-sticker);
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   font-size: var(--summary-goal-type);
   font-weight: var(--weight-label);
+  line-height: 1.2;
 }
 
 /* ---------- Buttons: solid, with a ledge that the press takes away ---------- */
@@ -713,6 +734,11 @@ button.reward-row {
 }
 
 .summary-actions .is-main {
+  grid-column: 1 / -1;
+}
+
+/* The daily challenge has no "Other level": "Collection" takes its place as well. */
+.summary-screen[data-kind='daily'] .summary-button:last-child:not(.is-main) {
   grid-column: 1 / -1;
 }
 
@@ -805,6 +831,10 @@ button.reward-row {
 
   .summary-wall {
     align-self: start;
+  }
+
+  .summary-goal {
+    justify-self: stretch;
   }
 }
 
@@ -919,6 +949,10 @@ button.reward-row {
     grid-column: auto;
   }
 
+  .summary-screen[data-kind='daily'] .summary-button:last-child:not(.is-main) {
+    grid-column: 2 / -1;
+  }
+
   .summary-facts {
     flex-wrap: nowrap;
   }
@@ -978,6 +1012,19 @@ button.reward-row {
   }
 }
 
+/* Under 400 px the ten rows leave no room above the goal and between the names unless they close up. */
+@media (min-aspect-ratio: 1/1) and (max-height: 400px) {
+  .summary-wall {
+    grid-template-columns: auto auto;
+    padding: var(--space-1) var(--space-2);
+    gap: 0 var(--space-2);
+  }
+
+  .summary-city {
+    gap: var(--space-1-5);
+  }
+}
+
 /* The smallest frames: the stickers keep only the city, the goal goes. */
 @media (min-aspect-ratio: 1/1) and (max-height: 359px) {
   .summary-gain-text small {
@@ -993,9 +1040,17 @@ button.reward-row {
     display: none;
   }
 
-  .summary-wall {
-    padding: var(--space-1) var(--space-2);
-    gap: 0 var(--space-2);
+  .summary-city {
+    gap: var(--space-1);
+  }
+
+  .summary-fact {
+    padding: 0 var(--space-2);
+  }
+
+  /* Beside "Double" there is room for the name and the amount only. */
+  .summary-coins:has(.coins-action > *) .reward-bar {
+    display: none;
   }
 
   .summary-actions .summary-button {
@@ -1071,10 +1126,6 @@ button.reward-row {
   .summary-nothing,
   .summary-goal {
     align-self: auto;
-  }
-
-  .summary-goal {
-    justify-self: stretch;
   }
 }
 

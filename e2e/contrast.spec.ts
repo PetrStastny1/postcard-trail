@@ -29,6 +29,7 @@ const edgeSelector = [
   '.setting-choice',
   '.switch-track',
   '.stamp[data-earned="true"]',
+  '.summary-coins button:not(:disabled)',
 ].join(', ')
 
 /** The icons of the game screen's controls and chips, each drawn in its control's text colour. */
@@ -302,7 +303,13 @@ for (const locale of ['en', 'cs'] as const) {
       // must have finished jumping; on a busy machine they may still be moving when the summary shows.
       await page.locator('.summary-screen').evaluate((screen) => Promise.all(screen.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'game summary')
+      // Only the controls on the white coin card need an edge; those over the mosaic are told by their text and icons
+      // on their own surface (STYLE § Paleta).
+      await expect(page.locator('[data-focus-id="summary-double"]')).toBeVisible()
+      const edges = await page.locator('.summary-coins button:not(:disabled)').evaluateAll((buttons) => buttons.map((button) => parseFloat(getComputedStyle(button).borderTopWidth)))
+      for (const edge of edges) expect(edge).toBeGreaterThan(0)
       await measureEdges(page, 'game summary')
+      await expectIconsStandOut(page, 'game summary', '.summary-bar button svg, .coins-double svg, .reward-go svg')
     })
 
     test('the daily challenge in progress, its summary and done', async ({ page }) => {

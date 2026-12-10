@@ -396,7 +396,7 @@ Rozhodnuto podle varianty B a Petrových úprav (LOG 9. 12. 2026). „README“ 
 | 10 | Zvětšení zůstává v pravém dolním rohu scény i po odpovědi (README ho na výšku přesouvalo do výsledkového pásu) | Platí, B výsledek neposouvá, takže roh nikdy nezajede pod lištu. Vždy právě jedno zvětšení. |
 | 11 | Galerijní rám (zlatá linka, paspart) nahrazuje bílý prstenec 3 px a stín | Platí pro herní obrazovku a souhrn. |
 | 12 | Tlačítka jsou plné pilulky místo poloměru 22 px; fokus bílý obrys s prstencem `--ink` místo obrysu `--ink` s pískovým okrajem | Platí. Obrys sleduje zaoblení ve všech podporovaných prohlížečích. |
-| 13 | Rozpoznání ovládání obsahem místo hrany 3:1 proti podkladu (§ Paleta) | Platí pro všechny obrazovky; žádná už nestojí na pevném podkladu. Na bílé kartě mají vedlejší tlačítka plochu `--mist` a hranu `rgba(18,50,77,.3)`. |
+| 13 | Rozpoznání ovládání obsahem místo hrany 3:1 proti podkladu (§ Paleta) | Platí pro všechny obrazovky; žádná už nestojí na pevném podkladu. Na bílé kartě mají vedlejší tlačítka plochu `--mist` a okraj `--sheet-edge` (`rgba(18,50,77,.55)`, 3,4:1); `rgba(18,50,77,.3)` platí pro jejich spodní hranu. |
 | 14 | Nové zvuky „plesk“ a cinknutí hvězd z návrhu variant | Neplatí. Nálepka používá akord `postcard`, hvězdy jsou tiché. Jediný nový zvuk je `coin` pro odměny (§ Odměny). |
 | 15 | Popisek hlavního tlačítka | Beze změny: „Další“. |
 

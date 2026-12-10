@@ -1,7 +1,7 @@
 import { appearanceItem, type RewardGoal } from '../game/logic/appearances.ts'
 import type { CoinBreakdown } from '../game/logic/rewards.ts'
 import { playIcon, playIconButton, type PlayIcon } from '../game/render/playIcons.ts'
-import { helpTitleId } from '../game/render/helpDialogs.ts'
+import { helpTitleId, helpWaitWindow } from '../game/render/helpDialogs.ts'
 import { plural, t, type MessageKey } from '../i18n/index.ts'
 import { element } from './element.ts'
 
@@ -33,6 +33,8 @@ export interface CoinCard {
   element: HTMLElement
   /** The doubling went through: the numbers run up to the new ones, the button turns into "Doubled". */
   showDoubled(state: CoinCardState, animate: boolean): void
+  /** Stops numbers still running, for a card that leaves the screen. */
+  stopNumbers(): void
 }
 
 const markerIcons: Record<string, PlayIcon> = { train: 'train', yacht: 'yacht', 'cable-car': 'cableCar' }
@@ -124,7 +126,18 @@ export function coinCard(options: CoinCardOptions): CoinCard {
     if (onShop) reward.setAttribute('aria-label', t('summary.reward.toShop') + t('summary.reward.label', { item, coins: Math.min(balance, goal.price), price: goal.price }))
   }
 
+  // What the eye sees now, so a doubling that comes while the numbers run goes on from there.
+  let shown = { earned: 0, balance: 0 }
+  let barTimer: ReturnType<typeof setTimeout> | undefined
+  let frame = 0
+
+  function stopNumbers(): void {
+    clearTimeout(barTimer)
+    cancelAnimationFrame(frame)
+  }
+
   function drawNumbers(earned: number, shownBalance: number): void {
+    shown = { earned, balance: shownBalance }
     earnedNumber.textContent = earnedText(earned)
     balanceNumber.textContent = t('summary.balance', { coins: shownBalance })
   }
@@ -132,8 +145,9 @@ export function coinCard(options: CoinCardOptions): CoinCard {
   const setFill = (fraction: number) => bar.style.setProperty('--fill', `${Math.round(fraction * 100)}%`)
 
   function drawFinal(): void {
+    stopNumbers()
     drawNumbers(coins.total, balance)
-    spoken.textContent = `${earnedText(coins.total)}, ${t('summary.balanceSpoken', { coins: balance })}`
+    spoken.textContent = `${earnedText(coins.total)}, ${plural('summary.balanceSpoken', balance)}`
     why.textContent = breakdownText(coins)
     card.dataset.doubled = String(coins.doubled)
     drawGoal()
@@ -147,16 +161,16 @@ export function coinCard(options: CoinCardOptions): CoinCard {
     setFill(from.fraction)
     // The bar moves by a CSS transition, so the old width must be laid out before the new one is set.
     void bar.offsetWidth
-    setTimeout(() => setFill(to.fraction), delayMs)
+    barTimer = setTimeout(() => setFill(to.fraction), delayMs)
     const start = performance.now() + delayMs
     const step = (now: number): void => {
       const progress = Math.min(1, Math.max(0, (now - start) / countMs))
       // An ease-out curve like --ease, written out because a script cannot read a timing function.
       const eased = 1 - (1 - progress) ** 3
       drawNumbers(Math.round(from.earned + (to.earned - from.earned) * eased), Math.round(from.balance + (to.balance - from.balance) * eased))
-      if (progress < 1) requestAnimationFrame(step)
+      if (progress < 1) frame = requestAnimationFrame(step)
     }
-    requestAnimationFrame(step)
+    frame = requestAnimationFrame(step)
   }
 
   drawFinal()
@@ -169,7 +183,7 @@ export function coinCard(options: CoinCardOptions): CoinCard {
   return {
     element: card,
     showDoubled(next, animate) {
-      const previous = { earned: coins.total, balance, fraction: fractionOf() }
+      const previous = { ...shown, fraction: fractionOf() }
       ;({ coins, balance, goal } = next)
       drawFinal()
       drawAction(0)
@@ -177,7 +191,18 @@ export function coinCard(options: CoinCardOptions): CoinCard {
       announcer.textContent = `${t('summary.doubled')}. ${spoken.textContent}`
       if (animate) runNumbers(previous, 0)
     },
+    stopNumbers,
   }
+}
+
+/** The wait for the video. A spot that never answers gets the way back, which here leads to the summary, not to a game. */
+export function doubleWaitWindow({ hung, onBack }: { hung: boolean; onBack(): void }): HTMLElement[] {
+  const content = helpWaitWindow({ hung, onBack })
+  for (const part of content) {
+    const back = part.querySelector<HTMLElement>('[data-focus-id="help-back"]')
+    if (back) back.textContent = t('help.unavailable.back')
+  }
+  return content
 }
 
 /**
