@@ -20,19 +20,10 @@ dialog {
   overscroll-behavior: none;
 }
 
-/*
- * The inline edge of every window: the bar's × and the window content both start on it. In landscape the game's scene
- * and the city summary's postcard take the window height minus the same reserve for the bars around them.
- */
-:root {
-  --window-side: max(var(--space-4), env(safe-area-inset-left), env(safe-area-inset-right));
-  --landscape-reserve: 8.5rem;
-}
-
 body {
   margin: 0;
   background: var(--color-paper);
-  color: var(--color-ink);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--text-control);
   line-height: var(--leading-normal);
@@ -515,12 +506,15 @@ dialog.window:not(.game-window) :focus-visible,
   height: var(--glyph);
 }
 
-.window-bar.window-bar-glass .window-home {
+.window-screen > .window-bar.window-bar-glass .window-home {
   padding-inline: var(--bar-home-pad);
 }
 
 .window-bar .window-title {
   margin: 0;
+}
+
+.window-screen > .window-bar .window-title {
   line-height: 1.1;
 }
 
@@ -538,6 +532,18 @@ dialog.window:not(.game-window) :focus-visible,
   }
 
   .window-screen > .window-bar .window-home {
+    justify-self: end;
+  }
+
+  .zoom-window > .window-bar {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--screen-title-max)) minmax(max-content, 1fr);
+  }
+
+  .zoom-window > .window-bar .icon-button {
+    justify-self: start;
+  }
+
+  .zoom-window > .window-bar .window-home {
     justify-self: end;
   }
 }
@@ -728,12 +734,6 @@ dialog.window:not(.game-window, .zoom-window) {
   font-family: var(--font-text);
 }
 
-@media (min-width: 1024px) and (min-height: 700px) {
-  dialog.window.window-wide {
-    --window-width: var(--window-wide);
-  }
-}
-
 dialog.window:not(.game-window, .zoom-window)[open] {
   animation: window-in var(--duration-window) var(--ease) both;
 }
@@ -741,6 +741,10 @@ dialog.window:not(.game-window, .zoom-window)[open] {
 dialog.window:not(.zoom-window)::backdrop {
   background: var(--scrim);
   animation: scrim-in var(--duration-scrim) var(--ease) both;
+}
+
+dialog.window:not(.game-window, .zoom-window) ~ dialog.window:not(.game-window, .zoom-window)::backdrop {
+  background: var(--scrim-over-window);
 }
 
 dialog.window:not(.game-window, .zoom-window) > .sheet-head {

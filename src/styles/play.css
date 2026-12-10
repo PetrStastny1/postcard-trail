@@ -1774,7 +1774,7 @@
 }
 
 .flight-city {
-  fill: var(--color-on-ink);
+  fill: var(--on-fill);
   stroke: var(--ink);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
@@ -1803,7 +1803,7 @@
 
 /* No outline from the icons' stroke on every svg: drawn over the thin glyph, it hid the question mark. */
 .flight-unknown text {
-  fill: var(--color-on-ink);
+  fill: var(--on-fill);
   stroke: none;
   font-size: calc(var(--type-flight-mark) * var(--unit));
   font-weight: var(--weight-strong);

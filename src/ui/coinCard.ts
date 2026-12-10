@@ -99,7 +99,7 @@ export function coinCard(options: CoinCardOptions): CoinCard {
 
   const card = element(
     'section',
-    { class: 'summary-coins', 'aria-label': t('summary.coinsLabel') },
+    { class: 'summary-coins', 'aria-label': t('summary.coinsCaption') },
     element('div', { class: 'coins-row' }, playIcon('coin', 'coin coins-badge'), element('div', { class: 'coins-sum' }, element('b', {}, earnedNumber), balanceNumber, spoken), action),
     why,
     ...(reward ? [reward] : []),

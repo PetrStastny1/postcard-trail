@@ -544,7 +544,7 @@ button.reward-row {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(5, auto);
   grid-auto-flow: column;
-  gap: var(--space-0-5) var(--space-3-5);
+  gap: var(--space-0-5) var(--summary-wall-gap, var(--space-3-5));
   margin: 0;
   padding: var(--space-2) var(--space-3);
   list-style: none;
@@ -805,6 +805,85 @@ button.reward-row {
   font-weight: var(--weight-strong);
 }
 
+/* ---------- Phones that are not tall: the whole summary fits without scrolling down to 360 × 640 ---------- */
+
+/* Media conditions cannot read custom properties, so the limits are written out as in tokens.css. */
+@media (orientation: portrait) and (max-height: 799px) {
+  .summary-screen {
+    --summary-gap: 8px;
+    --summary-star: 40px;
+    --summary-star-mid: 50px;
+    --summary-star-lift: 6px;
+    --summary-score: 48px;
+    --summary-pad: 10px 14px;
+    --summary-coins-pad: 10px 14px;
+    --summary-city-row: 28px;
+    --summary-city-pic: 26px;
+    --summary-city-type: 14px;
+    --summary-wall-gap: 8px;
+  }
+
+  .summary-facts {
+    flex-wrap: nowrap;
+  }
+
+  .fact-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fact-short {
+    display: inline;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 700px) {
+  .summary-screen {
+    --summary-star: 34px;
+    --summary-star-mid: 42px;
+    --summary-star-lift: 5px;
+    --summary-score: 42px;
+    --summary-score-of: 22px;
+    --summary-pad: 10px 14px;
+    --summary-fact-height: 30px;
+    --summary-coin: 30px;
+    --summary-coins-pad: 6px 12px;
+    --summary-reward-hit: 44px;
+    --summary-reward-thumb: 44px;
+    --summary-city-row: 24px;
+    --summary-city-pic: 22px;
+    --summary-mark: 18px;
+    --summary-gain-stamp: 28px;
+    --summary-gap: 6px;
+  }
+
+  .summary-result,
+  .summary-coins {
+    gap: var(--space-2);
+  }
+
+  .summary-goal {
+    min-height: 28px;
+  }
+}
+
+/* The narrowest phones: one column of cities, so each name is whole; the summary may scroll there. */
+@media (orientation: portrait) and (max-width: 359px) {
+  .summary-wall {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .summary-screen[data-kind='daily'] .summary-wall {
+    grid-template-rows: none;
+  }
+}
+
 /* ---------- Landscape: result and coins left, the journey and the news right ---------- */
 
 @media (min-aspect-ratio: 1/1) {
@@ -1044,8 +1123,13 @@ button.reward-row {
     gap: var(--space-1);
   }
 
+  .summary-facts {
+    gap: var(--space-1);
+  }
+
   .summary-fact {
-    padding: 0 var(--space-2);
+    gap: var(--space-1);
+    padding: 0 var(--space-1-5);
   }
 
   /* Beside "Double" there is room for the name and the amount only. */

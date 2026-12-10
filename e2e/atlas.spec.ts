@@ -337,14 +337,14 @@ test.describe('the map, the collection and the windows on a computer', () => {
     expect(Math.abs((sentence.top + lines.bottom) / 2 - (art.top + art.bottom) / 2)).toBeLessThanOrEqual(1)
   })
 
-  test('the played question dims the city detail below it like the game dims the screen under a window', async ({ page }) => {
+  test('the played question dims the city detail below it less than the city detail dims the screen', async ({ page }) => {
     await seedStorage(page, { ...noNotice, 'correct-questions': ['ROM01'], 'played-questions': ['ROM01'] })
     await page.goto('/')
     await control(page, 'title-map').click()
     await row(page, 'rome').click()
     const detail = page.getByRole('dialog', { name: 'Rome', exact: true })
     await expect(detail).toBeVisible()
-    const scrim = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--color-scrim').trim())
+    const scrim = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--scrim').trim())
     const backdropOf = (dialog: Locator) => dialog.evaluate((node) => getComputedStyle(node, '::backdrop').backgroundColor)
     const expected = await page.evaluate((color) => {
       const probe = document.createElement('span')
@@ -359,7 +359,17 @@ test.describe('the map, the collection and the windows on a computer', () => {
     await control(page, 'tile-ROM01').click()
     const review = page.getByRole('dialog', { name: 'Rome · Easy' })
     await expect(review.locator('.review-question')).toBeVisible()
-    expect(await backdropOf(review)).toBe(expected)
+    // A window over a window dims only what the lower one leaves, the first window keeps the full scrim.
+    const overWindow = await page.evaluate(() => {
+      const probe = document.createElement('span')
+      probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--scrim-over-window').trim()
+      document.body.append(probe)
+      const resolved = getComputedStyle(probe).color
+      probe.remove()
+      return resolved
+    })
+    expect(overWindow).toBe('rgba(18, 50, 77, 0.3)')
+    expect(await backdropOf(review)).toBe(overWindow)
     // Every point of the city detail that the question does not cover lies under the question's backdrop.
     const below = await detail.boundingBox()
     const above = await review.boundingBox()
