@@ -438,6 +438,41 @@ test('the daily reward is claimed from the second day of playing, once a day, in
   assert.equal(tabB.dailyRewardOffer('2026-12-04')?.day, 2)
 })
 
+test('two tabs claiming the same day at once keep one claim, the higher, credited once, and both report it', () => {
+  for (const [methodA, methodB] of [['coins', 'video'], ['video', 'coins']] as const) {
+    const store = memoryStore()
+    new PlayerSave(store, 'tab-a', catalog).startGame(levelGame('easy', 'g1', { startedAtMs: day1 }))
+    const tabB = new PlayerSave(store, 'tab-b', catalog)
+    let claimB: ReturnType<PlayerSave['claimDailyReward']> | null = null
+    let armed = false
+    // Tab A reads the offer from the wallet, then tab B claims before tab A writes its claim.
+    const shared: KeyValueStore = {
+      read: (key) => {
+        const value = store.read(key)
+        if (armed && key === playerSaveKeys.wallet) {
+          armed = false
+          claimB = tabB.claimDailyReward('2026-12-03', methodB)
+        }
+        return value
+      },
+      write: (key, value) => store.write(key, value),
+    }
+    const tabA = new PlayerSave(shared, 'tab-a', catalog)
+    assert.ok(tabA.dailyRewardOffer('2026-12-03'))
+    armed = true
+    const claimA = tabA.claimDailyReward('2026-12-03', methodA)
+
+    const label = `${methodA} in tab A, ${methodB} in tab B`
+    const wallet = stored(store, playerSaveKeys.wallet) as { dailyClaims: Record<string, unknown> }
+    assert.deepEqual(wallet.dailyClaims, { '2026-12-03': { day: 1, coins: 20, video: true } }, label)
+    assert.deepEqual(claimA, { status: 'claimed', coins: 20, balance: 20 }, `${label}: the later tab reports the stored claim`)
+    // The tab that finished first reports the claim stored at that moment; without a lock it cannot know a higher one yet.
+    const firstStored = methodB === 'video' ? 20 : 10
+    assert.deepEqual(claimB, { status: 'claimed', coins: firstStored, balance: firstStored }, label)
+    assert.equal(new PlayerSave(store, 'tab-c', catalog).loadRewards().balance, 20, label)
+  }
+})
+
 test('the video claim pays double instead of the base and a missed day returns to day 1', () => {
   const save = new PlayerSave(memoryStore(), 'tab-a', catalog)
   save.startGame(levelGame('easy', 'g1', { startedAtMs: day1 }))

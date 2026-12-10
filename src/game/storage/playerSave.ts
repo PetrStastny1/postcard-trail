@@ -246,7 +246,9 @@ export class PlayerSave {
     const offer = dailyRewardOffer(wallet, this.#firstPlayed(), todayUtcDate)
     if (offer === null) return { status: 'unavailable' }
     this.#mergeWallet(claimDailyReward(wallet, offer, method))
-    return { status: 'claimed', coins: method === 'video' ? offer.videoCoins : offer.coins, balance: this.#balance(this.#loadWallet()) }
+    // Another tab may have claimed the day meanwhile; the stored claim, the higher one, is what the player gets.
+    const stored = this.#loadWallet()
+    return { status: 'claimed', coins: stored.dailyClaims[todayUtcDate].coins, balance: this.#balance(stored) }
   }
 
   /** Replaces any stored game and counts its start (the last played level); this tab becomes its owner. */
