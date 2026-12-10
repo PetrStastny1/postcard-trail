@@ -157,7 +157,7 @@ Platí pro adaptéry Poki a CrazyGames.
 - **S6.3** Když `rewardedAdsOffered()` je `false`, požadavek skončí `unavailable` bez volání reklamy v SDK a bez `onStart`, asynchronně. Běžící hraní se i tak zastaví podle S5.2.
 - **S6.4** Adaptér předá každý callback, který SDK zavolá, i opakovaně nebo pozdě, vždy s `attemptId` požadavku. Odfiltrování řeší logic.
 - **S6.5** Když přijde nový požadavek, zatímco předchozí na portálu ještě nemá výsledek, nový skončí `unavailable` bez volání SDK.
-- **S6.6** App čte `rewardedAdsOffered()` při každém vykreslení pauzy, ne jen při startu.
+- **S6.6** App čte `rewardedAdsOffered()` při každém vykreslení nabídky videa (okno pomoci, souhrn, denní odměna), ne jen při startu, a znovu po výsledku videa: když portál videa přestal nabízet (`adsDisabled`), tlačítko zmizí a nabídka bez videa zůstane.
 - **S6.7** Všechna místa odměny (`help_fifty`, `help_time`, `skip`, `double`, `daily`) projdou adaptérem stejně: `placement` se jen přenáší, nemění volání SDK ani výsledky. Jedno video je jeden požadavek s jedním `attemptId` (S6.4 až S6.5).
 
 ### P7 Měření na portálech
