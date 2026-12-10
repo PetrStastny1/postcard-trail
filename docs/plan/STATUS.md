@@ -1,6 +1,6 @@
-# Stav: stavba vzhledu B a odměn (větev `release/style-b-rewards`, jen lokálně)
+# Stav: stavba vzhledu B a odměn (větev `release/style-b-rewards`, záloha v `backup/*`)
 
-Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Nic se nepushuje do Petrova schválení snímků a videa buildu.
+Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Do Petrova schválení snímků a videa buildu žádný PR, merge do `main` ani nasazení.
 
 ## Hotovo
 - Fáze Design: B s Petrovými úpravami a odměnami v `docs/design/approved/`, ceny a katalog potvrzené Petrem (LOG 10. 12.).
@@ -8,10 +8,13 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Nic se nepushuje
 - WP-R1 logika a uložení odměn (merge 95496b9): 3 kola kontroly (sonnet reviewer, 2× Codex), převzal opus, všechny majory opravené (880922d), spor o denní odměnu rozhodl arbitr (LOG).
 
 ## Běží
-- WP-V1 herní obrazovka a okno pomoci: sonnet ve `.worktrees/v1` (`wp/v1-play-screen`, E2E_PORT 43431), zadání v `.handoff/TASK.md` worktree.
+- WP-V1 herní obrazovka a okno pomoci (`.worktrees/v1`, `wp/v1-play-screen` 4150571, E2E_PORT 43431): stavba sonnet, opravy nálezů z `.worktrees/v1/.handoff/FINDINGS-1.md` opus hotové a commitnuté. Běh přerušen 10. 12. v 8:05, dva celé běhy e2e po opravách proto neproběhly. Probíhá opakovaná kontrola: check.sh, 2× celá e2e, reviewer (opus) na nálezy z FINDINGS-1.
 
 ## Čeká
-- WP-V1 (po R1), WP-V2, WP-V3, WP-V4a/b, WP-T, kontrola celku, snímky a video pro Petra.
+- Merge WP-V1, pak WP-V2 a WP-V3 (citlivé: reviewer opus + Codex), WP-V4a/b, WP-T, kontrola celku, snímky a video pro Petra. Tam se stavba zastaví.
+
+## Záloha
+- Po každém sloučeném balíčku `git push origin <větev>:refs/heads/backup/<název>` (Petr 10. 12.; nasazení Pages se na `backup/*` nespouští). Bez force. Stav: `backup/style-b-rewards` 35e153a, `backup/wp-v1-play-screen` 4150571. Nic jiného se nepushuje, PR se neotevírá.
 
 ## Otevřené body (minor)
 - WP-C/R2: `?ad.<místo>` je popsané jen ve `docs/specs/platform/spec.md`, ne v API.md; S7.3 ve spec duplikuje API.md.

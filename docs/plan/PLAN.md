@@ -35,7 +35,7 @@ Celá hra má vzhled schválené varianty B (`docs/design/STYLE.md`, `FEEL.md`, 
 
 ## Společný základ
 
-- Integrační větev `release/style-b-rewards` z `design/visual-direction`, jen lokálně. **Nic se nepushuje**, dokud Petr neschválí snímky a video buildu. Teprve pak push, PR do `main` a CI.
+- Integrační větev `release/style-b-rewards` z `design/visual-direction`. Pushuje se jen záloha do `backup/*` (Petr 10. 12.); **žádný PR ani nasazení**, dokud Petr neschválí snímky a video buildu. Teprve pak push, PR do `main` a CI.
 - Kontrakt `src/platform/types.ts` a `docs/plan/API.md` mění jen balíček WP-C, který manažer určil pro změnu kontraktu (AGENTS.md: kontrakt se mění jen na release větvi). Merguje se do `release/style-b-rewards` před WP-R2. Ostatní balíčky kontrakt nemění.
 - Každý balíček V upraví `docs/specs/app` a oddíly BRIEF své obrazovky (V1 §8–§11 hra, V2 §7, §8, §10 souhrn, V3 §7, §8, §10 obchod a denní odměna, V4 §10 ostatní obrazovky).
 - Sdílenou konfiguraci (`package.json`, `vite.config.ts`, `playwright.config.ts`, `tsconfig.json`, `.github/`, `index.html`) nemění žádný balíček. Nové závislosti se nepřidávají.
