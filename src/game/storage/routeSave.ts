@@ -1,7 +1,7 @@
 import type { DailyResults, Progress } from '../logic/migration.ts'
 import { starsFor, type Stars } from '../logic/playerProgress.ts'
 import type { DailyRunInfo, PlayState, PlayStop } from '../logic/run.ts'
-import { isCount, isDailyRunInfo, isNonEmptyString, isPlayState, isRecord, isUtcDate } from './playerSaveSchema.ts'
+import { isCount, isDailyRunInfo, isNonEmptyString, isPlayState, isRecord, isUtcDate, withHelpFields } from './playerSaveSchema.ts'
 
 // The route-era save, which only the migration of `PlayerSave` still reads (it never writes these sections), and the
 // route-era rules the migration applies to a run left finished in it.
@@ -112,8 +112,10 @@ export function parseDailyResults(data: unknown): DailyResults {
 
 /** `null` both for no active run and for a run that does not have the shape of `RouteRun`. */
 export function parseActiveRun(data: unknown): ActiveRun | null {
-  if (!isRecord(data) || !isNonEmptyString(data.ownerTabId) || !isRunState(data.run)) return null
-  return { ownerTabId: data.ownerTabId, run: data.run }
+  if (!isRecord(data) || !isNonEmptyString(data.ownerTabId)) return null
+  // A route-era run has no paid-help fields; the migration only counts it.
+  const run = withHelpFields(data.run)
+  return isRunState(run) ? { ownerTabId: data.ownerTabId, run } : null
 }
 
 /** Checks the shape of `RouteRun` and the consistency between its fields that `reduceRun` keeps. */
