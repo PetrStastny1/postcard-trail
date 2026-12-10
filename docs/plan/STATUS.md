@@ -1,6 +1,6 @@
 # Stav: stavba vzhledu B a odměn (větev `release/style-b-rewards`, záloha v `backup/*`)
 
-Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Do Petrova schválení snímků a videa buildu žádný PR, merge do `main` ani nasazení.
+Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Petr 10. 12. (LOG): po snímcích, když je neschválí do 23:00, a s čistou kontrolou celku a zelenou e2e PR do `main`, zelené CI, merge, Pages. Začíná se až na pokyn ředitele.
 
 ## Hotovo
 - Fáze Design: B s Petrovými úpravami a odměnami v `docs/design/approved/`, ceny a katalog potvrzené Petrem (LOG 10. 12.).
@@ -19,17 +19,23 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Do Petrova schv�
 - WP-V3 obchod a denní odměna (sonnet, opravy opus; reviewer opus 2 kola, Codex, visual-reviewer sonnet; majory opravené): sloučeno. Celá e2e nad balíčkem 879 prošlo, 21 padlo (6 opravených, 15 příprava testů).
 
 ## Běží
-- WP-V3 (`wp/v3-fixes`, `.worktrees/v3r`): opus dodělává přípravu testů K15 a `scenes` (okno denní odměny zachytí klik v testech s vlastním uložením). Samotný balíček je sloučený.
-- Kontrola celku podle `.handoff/TASK.md`: reviewer opus, Codex, QA, designér proti schválenému návrhu.
+- Kontrola celku proběhla (reviewer opus, Codex, QA sonnet, designér opus): QA bez blockeru a majoru, designér 2 blockery a 4 majory (souhrn, přechody, obchod na telefonu), reviewer a Codex 3 majory. Opravují tři vývojáři opus souběžně:
+  - `wp/release-logic` (`.worktrees/ra`, E2E_PORT 43501): okno videa a gesto Zpět, `adsDisabled`, BRIEF §9 a dokumentace.
+  - `wp/release-summary` (`.worktrees/rb`, E2E_PORT 43511): souhrn B1, B2, M1.
+  - `wp/release-motion` (`.worktrees/rc`, E2E_PORT 43521): přechod obrazovek M2, přelet M3, obchod M4, drobnosti.
 
 ## Čeká
-- Opravy po kontrole celku, celá e2e, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
+- Opakovaná kontrola oprav, celá e2e, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
 - Worktree `.worktrees/preview` (port 5180) je náhled pro Petra od ředitele, neměnit.
 
 ## Záloha
 - Po každém sloučeném balíčku `git push origin <větev>:refs/heads/backup/<název>` (Petr 10. 12.; nasazení Pages se na `backup/*` nespouští). Bez force. Stav: `backup/style-b-rewards` 35e153a, `backup/wp-v1-play-screen` 4150571. Nic jiného se nepushuje, PR se neotevírá.
 
 ## Otevřené body (minor)
+- Návrat na build verze 1 uprostřed rozehrané hry může vrátit mince za použitou pomoc.
+- Klávesy P a mezerník neotevírají pauzu (STYLE.md a FEEL.md je uvádějí, hra zná Escape a tlačítko).
+- Po zrušeném videu hlásí okno „Video není dostupné“ stejně jako při výpadku.
+- Poki Inspector před nahráním: čekání na video je modální `<dialog>`, ověřit přehrávač SDK.
 - Systémové gesto Zpět během videa vzdá čekání a pustí „Další hra“, i když spot u portálu ještě běží.
 - WP-V1: na 568 × 320 u 3 otázek EN a 9 CS sahá volba až 26 px pod řádek žolíků (mez arbitra); text těsných dlaždic stojí u levé hrany.
 - AC 12 (Poki přes `measure`): kontrakt WP-C mince a vzhledy do `measure` neposílá (API.md), protože částky neunese.
