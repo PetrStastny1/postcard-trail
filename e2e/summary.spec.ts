@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { appearanceItems } from '../src/game/logic/appearances.ts'
-import { coinBreakdown, type Wallet } from '../src/game/logic/rewards.ts'
-import { recordedEvents, savedSection, seedCoins, seedGame, seedStorage, storageKey } from './game.ts'
+import type { Wallet } from '../src/game/logic/rewards.ts'
+import { recordedEvents, savedSection, seedCoins, seedGame, seedStorage, storedBalance, storageKey } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
@@ -26,14 +26,6 @@ const waiting = (page: Page) => page.getByRole('dialog').filter({ hasText: 'Load
 const unavailable = (page: Page) => page.getByRole('dialog', { name: 'Video unavailable' })
 const events = async (page: Page, name: string) => (await recordedEvents(page)).filter((event) => event.name === name)
 
-/** The balance as the wallet section stores it: what every tab and a reload derive their balance from. */
-async function storedBalance(page: Page): Promise<number> {
-  const wallet = await savedSection<Wallet>(page, 'wallet')
-  const gained = Object.values(wallet.earned).reduce((sum, coins) => sum + coinBreakdown(coins).total, 0)
-  const spent = Object.values(wallet.helpSpent).reduce((sum, coins) => sum + coins, 0)
-  return gained - spent
-}
-
 test.describe('the coin card', () => {
   test('shows the coins of the game, the balance and the offer to double them', async ({ page }) => {
     await openSummary(page)
@@ -52,13 +44,13 @@ test.describe('the coin card', () => {
     expect(await storedBalance(page)).toBe(before + earned)
   })
 
-  test('the row toward the next reward names the cheapest item and says how many coins are missing, and is no button yet', async ({ page }) => {
+  test('the row toward the next reward names the cheapest item and says how many coins are missing, and is a button to the shop', async ({ page }) => {
     await openSummary(page, { coins: 0, correct: 4 })
     // Easy, 4 right: 8 + one star (5) + the unlocked Hard (25) = 38; the train costs 50.
     const row = card(page).locator('.reward-row')
     await expect(row).toContainText('Train')
     await expect(row).toContainText('12 coins to go')
-    expect(await row.evaluate((node) => node.tagName)).toBe('DIV')
+    expect(await row.evaluate((node) => node.tagName)).toBe('BUTTON')
     await expect(row.locator('.reward-bar i')).toHaveCSS('width', /^(?!0px)/)
   })
 

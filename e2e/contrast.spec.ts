@@ -311,6 +311,8 @@ for (const locale of ['en', 'cs'] as const) {
       // Only the controls on the white coin card need an edge; those over the mosaic are told by their text and icons
       // on their own surface (STYLE § Paleta).
       await expect(page.locator('[data-focus-id="summary-double"]')).toBeVisible()
+      // The row toward the next reward leads to the shop, so it is a button whose edge is measured with the others.
+      await expect(page.locator('button.reward-row')).toBeVisible()
       const edges = await page.locator('.summary-coins button:not(:disabled)').evaluateAll((buttons) => buttons.map((button) => parseFloat(getComputedStyle(button).borderTopWidth)))
       for (const edge of edges) expect(edge).toBeGreaterThan(0)
       await measureEdges(page, 'game summary')

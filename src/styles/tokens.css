@@ -987,3 +987,126 @@
     --type-setting-note: 16px;
   }
 }
+
+/*
+ * Shop and daily reward (WP-V3, STYLE § Obchod and § Denní odměna). Phone upright first; the frames below change only
+ * what they list. Media conditions cannot read custom properties, so the frame limits are written out as above.
+ */
+:root {
+  --shop-gap: 10px;
+  --shop-preview-pad: 10px;
+  --shop-scene: 164px;
+  --shop-route-dot: 24px;
+  --shop-card-pad: 12px;
+  --shop-question: 16px;
+  --shop-section-gap: 10px;
+  --shop-heading-gap: 8px;
+  --shop-tile-gap: 8px;
+  --shop-tile-height: 108px;
+  --shop-tile-pad: 6px 2px;
+  --shop-tile-radius: 18px;
+  --shop-thumb: 44px;
+  --shop-name: 13.5px;
+  --shop-status: 14px;
+  --shop-footer-gap: 10px;
+  --shop-footer-name: 20px;
+  --shop-footer-kind: 15px;
+  --shop-action-min: 160px;
+  --shop-title-pad: 14px;
+  --title-shop-coin: 22px;
+  --daily-gap: 10px;
+  --daily-day-height: 78px;
+  --daily-day-radius: 18px;
+  --daily-day-label: 15px;
+  --daily-day-amount: 22px;
+  --daily-coin: 24px;
+  --daily-tick: 26px;
+  --daily-gift: 40px;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --shop-preview-col: clamp(200px, 32vw, 340px);
+    --shop-card-pad: 12px;
+    --shop-question: 17px;
+    --shop-tile-height: 100px;
+    --shop-thumb: 40px;
+    --shop-route-dot: 22px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  :root {
+    --shop-gap: 8px;
+    --shop-preview-pad: 8px;
+    --shop-card-pad: 10px;
+    --shop-question: 15px;
+    --shop-section-gap: 10px;
+    --shop-heading-gap: 6px;
+    --shop-tile-gap: 6px;
+    --shop-tile-height: 84px;
+    --shop-tile-pad: 6px 4px;
+    --shop-tile-radius: 14px;
+    --shop-thumb: 34px;
+    --shop-name: 14px;
+    --shop-status: 14px;
+    --shop-footer-gap: 10px;
+    --shop-footer-name: 17px;
+    --shop-footer-kind: 13px;
+    --shop-route-dot: 18px;
+    --daily-gap: 6px;
+    --daily-day-height: 50px;
+    --daily-day-radius: 14px;
+    --daily-day-label: 12px;
+    --daily-day-amount: 17px;
+    --daily-coin: 17px;
+    --daily-tick: 20px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  :root {
+    --shop-tile-height: 74px;
+    --shop-thumb: 28px;
+    --shop-name: 13px;
+    --shop-status: 13px;
+    --shop-route-dot: 16px;
+    --daily-day-height: 44px;
+    --daily-day-amount: 15px;
+    --daily-day-label: 11px;
+    --daily-coin: 15px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --shop-gap: 16px;
+    --shop-preview-col: 560px;
+    --shop-preview-pad: 16px;
+    --shop-scene: 330px;
+    --shop-route-dot: 32px;
+    --shop-card-pad: 28px;
+    --shop-question: 26px;
+    --shop-section-gap: 16px;
+    --shop-heading-gap: 10px;
+    --shop-tile-gap: 14px;
+    --shop-tile-height: 172px;
+    --shop-tile-pad: 14px 8px;
+    --shop-tile-radius: 22px;
+    --shop-thumb: 68px;
+    --shop-name: 15px;
+    --shop-status: 15px;
+    --shop-footer-gap: 20px;
+    --shop-footer-name: 22px;
+    --shop-footer-kind: 16px;
+    --shop-action-min: 240px;
+    --daily-gap: 12px;
+    --daily-day-height: 96px;
+    --daily-day-radius: 22px;
+    --daily-day-label: 17px;
+    --daily-day-amount: 28px;
+    --daily-coin: 30px;
+    --daily-tick: 32px;
+    --daily-gift: 52px;
+  }
+}

@@ -1,12 +1,10 @@
-import { appearanceItem, type RewardGoal } from '../game/logic/appearances.ts'
+import type { RewardGoal } from '../game/logic/appearances.ts'
 import type { CoinBreakdown } from '../game/logic/rewards.ts'
-import { playIcon, playIconButton, type PlayIcon } from '../game/render/playIcons.ts'
-import { helpTitleId, helpWaitWindow } from '../game/render/helpDialogs.ts'
+import { playIcon } from '../game/render/playIcons.ts'
 import { plural, t, type MessageKey } from '../i18n/index.ts'
+import { appearanceThumb } from './appearanceThumb.ts'
+import { countUp } from './countUp.ts'
 import { element } from './element.ts'
-
-/** The numbers run up over this long (FEEL § Odměny). */
-const countMs = 600
 
 /** What the card shows, and changes when the player doubles the coins. */
 export interface CoinCardState {
@@ -37,8 +35,6 @@ export interface CoinCard {
   stopNumbers(): void
 }
 
-const markerIcons: Record<string, PlayIcon> = { train: 'train', yacht: 'yacht', 'cable-car': 'cableCar' }
-
 const earnedText = (count: number) => plural('summary.earned', count)
 
 /** The coins of the answers and stars, which a video doubles, and the parts it never doubles. */
@@ -53,15 +49,6 @@ function breakdownText(coins: CoinBreakdown): string {
     .filter(([, count]) => count > 0)
     .map(([key, count]) => t(key, { count }))
     .join(' · ')
-}
-
-/** The thumbnail of an appearance: the frame around a scene, the marker of the route or the motif of the card. */
-function rewardThumb(itemId: string, sceneSrc: string): HTMLElement {
-  const { slot } = appearanceItem(itemId)
-  const thumb = element('span', { class: 'reward-thumb', 'data-slot': slot, 'data-item': itemId, 'aria-hidden': 'true' })
-  if (slot === 'frame') thumb.append(element('img', { src: sceneSrc, alt: '' }))
-  else if (slot === 'marker') thumb.append(playIcon(markerIcons[itemId] ?? 'plane'))
-  return thumb
 }
 
 /**
@@ -87,7 +74,7 @@ export function coinCard(options: CoinCardOptions): CoinCard {
       : element(
           onShop ? 'button' : 'div',
           { class: 'reward-row', ...(onShop ? { type: 'button', 'data-focus-id': 'summary-shop' } : {}) },
-          rewardThumb(goal.itemId, sceneSrc),
+          appearanceThumb(goal.itemId, sceneSrc),
           element('span', { class: 'reward-text' }, rewardName, rewardNote),
           bar,
         )
@@ -129,11 +116,11 @@ export function coinCard(options: CoinCardOptions): CoinCard {
   // What the eye sees now, so a doubling that comes while the numbers run goes on from there.
   let shown = { earned: 0, balance: 0 }
   let barTimer: ReturnType<typeof setTimeout> | undefined
-  let frame = 0
+  let stopCount = (): void => undefined
 
   function stopNumbers(): void {
     clearTimeout(barTimer)
-    cancelAnimationFrame(frame)
+    stopCount()
   }
 
   function drawNumbers(earned: number, shownBalance: number): void {
@@ -162,15 +149,7 @@ export function coinCard(options: CoinCardOptions): CoinCard {
     // The bar moves by a CSS transition, so the old width must be laid out before the new one is set.
     void bar.offsetWidth
     barTimer = setTimeout(() => setFill(to.fraction), delayMs)
-    const start = performance.now() + delayMs
-    const step = (now: number): void => {
-      const progress = Math.min(1, Math.max(0, (now - start) / countMs))
-      // An ease-out curve like --ease, written out because a script cannot read a timing function.
-      const eased = 1 - (1 - progress) ** 3
-      drawNumbers(Math.round(from.earned + (to.earned - from.earned) * eased), Math.round(from.balance + (to.balance - from.balance) * eased))
-      if (progress < 1) frame = requestAnimationFrame(step)
-    }
-    frame = requestAnimationFrame(step)
+    stopCount = countUp([from.earned, from.balance], [to.earned, to.balance], { delayMs }, ([earned, shownBalance]) => drawNumbers(earned, shownBalance))
   }
 
   drawFinal()
@@ -193,29 +172,4 @@ export function coinCard(options: CoinCardOptions): CoinCard {
     },
     stopNumbers,
   }
-}
-
-/** The wait for the video. A spot that never answers gets the way back, which here leads to the summary, not to a game. */
-export function doubleWaitWindow({ hung, onBack }: { hung: boolean; onBack(): void }): HTMLElement[] {
-  const content = helpWaitWindow({ hung, onBack })
-  for (const part of content) {
-    const back = part.querySelector<HTMLElement>('[data-focus-id="help-back"]')
-    if (back) back.textContent = t('help.unavailable.back')
-  }
-  return content
-}
-
-/**
- * A video that was cancelled or not available: nothing was added and the offer stays on the summary below. The window
- * is built like the help window's (STYLE § Pomoc v nouzi), with its own text.
- */
-export function doubleUnavailableWindow({ onBack }: { onBack(): void }): HTMLElement[] {
-  const close = playIconButton('close', t('help.unavailable.back'), { class: 'play-icon-button sheet-close', 'data-focus-id': 'window-close' })
-  close.addEventListener('click', onBack)
-  const back = element('button', { class: 'play-button primary', type: 'button', autofocus: true, 'data-focus-id': 'help-back' }, t('help.unavailable.back'))
-  back.addEventListener('click', onBack)
-  return [
-    element('header', { class: 'sheet-head' }, element('h2', { id: helpTitleId, class: 'sheet-title' }, t('help.unavailable.title')), close),
-    element('div', { class: 'sheet-body' }, element('p', { class: 'sheet-text', role: 'status' }, t('summary.unavailable.text')), back),
-  ]
 }

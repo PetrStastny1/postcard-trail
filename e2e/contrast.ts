@@ -192,7 +192,7 @@ export interface ContrastReport {
 /** A window or card that is still fading in is drawn pale, so it is measured once it has settled. */
 function settle(page: Page) {
   return page.evaluate(() => {
-    const animations = [...document.querySelectorAll('dialog[open], .play')].flatMap((node) => node.getAnimations({ subtree: true }))
+    const animations = [...document.querySelectorAll('dialog[open], .play, .screen')].flatMap((node) => node.getAnimations({ subtree: true }))
     return Promise.allSettled(animations.filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished))
   })
 }
