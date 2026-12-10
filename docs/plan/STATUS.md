@@ -11,19 +11,27 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Do Petrova schv�
 
 - WP-V1 opravy (merge 0dbc79e): volby vidět 200/200 i na 1280 × 720 a 1024 × 768, rám scény, časový pruh, ikona značky, známka sázky. Opus, reviewer bez blockeru a majoru, dotčené e2e 322/322.
 
+- WP-V4a společné části, úvod, úrovně, nastavení (sonnet, opravy opus; reviewer sonnet 2 kola bez blockeru a majoru): sloučeno.
+- WP-V2 souhrn se zdvojením (sonnet, opravy opus; reviewer opus 2 kola + 2× Codex, majory opravené): merge 12955ff, lint, typecheck, test, build na release zelené. Celá e2e se pustí po sloučení V4b.
+
+- WP-V4b mapa, sbírka, denní výzva (sonnet, opravy opus; reviewer sonnet 2 kola): sloučeno. Celá e2e na release: 792 prošlo, 4 padly (2× `scenes`, `skip`, `performance`; zastaralá očekávání a klíč i18n, opravuje WP-T).
+
 ## Běží
-- WP-V2 souhrn (`.worktrees/v2`, sonnet): postavený, 1. kolo reviewer opus + Codex našly majory, opravuje opus podle `.handoff/FINDINGS-1.md`.
-- WP-V4a úvod a úrovně (`.worktrees/v4a`, sonnet): postavený, opravuje opus podle `.handoff/FINDINGS-1.md`.
-- WP-V4b mapa, sbírka, denní výzva (`.worktrees/v4b`, sonnet): staví se nad V4a.
+- WP-V3 obchod a denní odměna (`.worktrees/v3`, `wp/v3-shop-daily`, E2E_PORT 43451): staví sonnet, zadání v `.handoff/TASK.md`.
+- WP-T úklid tokenů a drobné opravy (`.worktrees/t`, `wp/t-token-cleanup`, E2E_PORT 43481): sonnet.
 
 ## Čeká
-- WP-V3 po V2 (V2 i V3 citlivé: reviewer opus + Codex), WP-T, kontrola celku, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
+- Po V3 kontrola (citlivý: reviewer opus + Codex), WP-T, kontrola celku, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
 - Worktree `.worktrees/preview` (port 5180) je náhled pro Petra od ředitele, neměnit.
 
 ## Záloha
 - Po každém sloučeném balíčku `git push origin <větev>:refs/heads/backup/<název>` (Petr 10. 12.; nasazení Pages se na `backup/*` nespouští). Bez force. Stav: `backup/style-b-rewards` 35e153a, `backup/wp-v1-play-screen` 4150571. Nic jiného se nepushuje, PR se neotevírá.
 
 ## Otevřené body (minor)
+- Souhrn: na 360 × 740 se posouvá o 21–92 px a „Amsterdam“, „Copenhagen“ mají výpustku; 320 × 568 totéž; 568 × 320 EN po Těžké 10/10 pilulka sahá k okraji karty; test pruhu odměny po rychlém videu nic neověřuje.
+- Systémové gesto Zpět během videa vzdá čekání a pustí „Další hra“, i když spot u portálu ještě běží.
+- Zvětšení scény: „Úvod“ a × mají nově rozměry společné lišty (o pár px jiné než snímek).
+- `docs/specs/app/spec.md` B1 a C1: zbytky starých rozměrů (řádek dlaždic, logo).
 - WP-V1: na 568 × 320 u 3 otázek EN a 9 CS sahá volba až 26 px pod řádek žolíků (mez arbitra); text těsných dlaždic stojí u levé hrany.
 - AC 12 (Poki přes `measure`): kontrakt WP-C mince a vzhledy do `measure` neposílá (API.md), protože částky neunese.
 - WP-C/R2: `?ad.<místo>` je popsané jen ve `docs/specs/platform/spec.md`, ne v API.md; S7.3 ve spec duplikuje API.md.

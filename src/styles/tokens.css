@@ -45,40 +45,22 @@
 
   /* Interface colours. Ratios against --color-paper are in docs/design/README.md. */
   --color-paper: #f7f2e8; /* sandstone in the sun: the ground of every screen */
-  --color-paper-deep: #ece2cf; /* deeper sandstone: tinted notes and empty places */
-  --color-surface: #fffdf8; /* the face of choices, cards and secondary buttons */
   --color-sky: #e4eff6; /* light morning sky: the bars and the sheet heads */
   --color-sea: #1f5f8a; /* sea blue: the lines of controls and the selected state */
-  --color-on-sea: #ffffff;
-  --color-ink: #12324d; /* deep harbour blue: text */
-  --color-ink-soft: #445a6e;
-  --color-on-ink: #ffffff;
   --color-accent: #e9b04f; /* gold from variant B: the one filled action and the current place */
-  --color-on-accent: #12324d;
   --color-gold-line: #b98a3e; /* decorative gold rules and the gallery frame, never the only edge of a control */
-  --color-gold-text: #7a5719; /* gold as text on the light ground */
-  --color-correct: #1d6b45;
-  --color-on-correct: #ffffff;
-  --color-wrong: #a83a32;
-  --color-on-wrong: #ffffff;
   --color-focus: #12324d;
   --color-focus-halo: var(--color-paper);
-  --color-separator: rgb(18 50 77 / 16%);
-  --color-scrim: rgb(18 50 77 / 55%);
 
   /*
    * Collection pieces: an ochre postcard, a cool steel silver stamp and a deep warm gold stamp, each filled at 3:1 or more
    * against the light face, so an earned piece never looks like an empty one, down to the 8 px dots of the map.
    */
   --color-postcard: #9a5a2c;
-  --color-silver: #6b7788;
   --color-gold-deep: #b07a1c;
-  --color-gold: #e9b04f;
 
   /* The gallery frame around every illustration: a gold line, a light mat, a fine inner line. */
   --frame-mat: 6px;
-  --frame-mat-card: 4px; /* the cards of the collection */
-  --frame-mat-thumb: 3px; /* the 60 px thumbnails of the summary */
   --frame-color: #fffaf0;
   --frame-line: 1px solid var(--color-gold-line);
   --frame-inner: inset 0 0 0 3px var(--frame-color), inset 0 0 0 4px color-mix(in srgb, var(--color-gold-line) 55%, transparent);
@@ -92,15 +74,7 @@
   --map-shore: rgb(31 95 138 / 35%);
   --map-coast: var(--color-gold-line);
 
-  /* The title over the illustrations: the panel's ground and the veil that leads into it. */
-  --title-veil: rgb(247 242 232 / 0%);
-  --title-panel: rgb(247 242 232 / 94%);
-  /* How far the plate's veil reaches over the picture before the plate is solid: a phone, a short phone, a low frame. */
-  --title-veil-tall: 4.5rem;
-  --title-veil-short: 3rem;
-  --title-veil-narrow: 2.5rem;
-
-  /* Illustration palette from brief §9, used by the placeholder scenes (tools/content/placeholders.ts) */
+  /* Illustration palette from brief §9, read by tools/content/placeholders.ts for the placeholder scenes */
   --scene-stone: #e4a855;
   --scene-cream: #ffd796;
   --scene-light: #fff0c8;
@@ -118,28 +92,12 @@
   /* Typography: a sturdy serif for the logo, bars and headings, the system sans for everything read and pressed. */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Postcard Serif', Georgia, serif;
-  --text-logo: min(clamp(2.25rem, 1.6rem + 3vw, 3.5rem), 10vw); /* 36–56 px, and never wider than a phone */
-  --text-display: clamp(1.5rem, 1rem + 2.5vw, 2.5rem); /* 24–40 px headings */
-  --text-title: 1.5rem;
-  --text-bar: 1.0625rem; /* 17 px: the bar titles in the serif */
-  --text-question: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); /* 18–24 px */
   --text-control: 1rem; /* choices and controls 16 px */
-  --text-small: 0.875rem;
-  --text-notice: var(--text-small);
-  --text-mark: 0.8125rem; /* the count in a complete card's diamond on the map */
-  --text-score: clamp(3rem, 2rem + 5vmin, 5rem); /* 48–80 px, lower on a short landscape screen */
-  --weight-regular: 400;
-  --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 800;
   --weight-display: 600; /* the serif is served from 600 up only, so its thin strokes hold on a phone */
   --leading-tight: 1.15;
-  --leading-display: 1.3; /* the serif's accented capitals and descenders stay inside its line */
   --leading-normal: 1.4;
-  --tracking-logo: 0.14em;
-  --tracking-caps: 0.08em; /* the serif bar titles in capitals */
-  --tracking-button: 0.05em; /* buttons in capitals */
-  --tracking-chip: 0.08em;
 
   /* Spacing: 4 px grid, 8 px default gap */
   --space-1: 4px;
@@ -150,35 +108,23 @@
   --space-8: 32px;
 
   /* Shapes and sizes */
-  --radius-xs: 3px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-card: 14px;
   /* Buttons: a pill at the 44 px height, a soft rounded bar when taller, so the focus ring keeps close to every side. */
-  --radius-control: 22px;
   --radius-full: 999px;
   --border: 2px;
   --border-control: 1.5px;
   --focus-ring: 3px;
   --hit-target: 44px;
   --primary-height: 56px;
-  --control-height: var(--hit-target); /* buttons, lifelines and switches */
-  --choice-height: var(--hit-target);
   --icon-size: 24px;
-  --choice-key: 26px;
-  --play-max-width: 1360px;
-  --sheet-width: 40rem; /* a window over the screen on a tablet or a computer */
   --narrow-sheet-width: 28rem; /* the pause and the confirmations */
-  --city-card-width: 14rem; /* the card column of the city detail in a sheet */
 
   /* Motion from brief §8 */
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --duration-choice: 120ms;
-  --duration-result: 220ms;
-  --duration-scene: 250ms;
-  --duration-postcard: 550ms;
   /* Variant B: a screen fades in out of the sandstone, the scene after the flight comes out of the light. */
   --duration-screen-in: 480ms;
   --duration-scene-in: 500ms;
@@ -193,29 +139,9 @@
  */
 @media (min-width: 64rem) and (min-height: 45rem) {
   :root {
-    --text-bar: 1.25rem; /* 20 px */
-    --text-question: clamp(1.625rem, 1rem + 1.2vw, 2rem); /* 26–32 px */
     --text-control: 1.1875rem; /* 19 px */
-    --text-small: 1rem; /* 16 px */
     --primary-height: 64px;
-    --control-height: 56px;
-    --choice-height: 64px;
-    --choice-key: 32px;
     --icon-size: 28px;
-    --text-notice: var(--text-control);
-    --sheet-width: 48rem;
-    --city-card-width: 17rem;
-  }
-}
-
-/*
- * Phones up to 400 px: the bar titles in capitals take a smaller size and tighter spacing, so "Daily challenge done" fits
- * one line at 375 px; at 320 px a long title takes its second line.
- */
-@media (max-width: 25rem) {
-  :root {
-    --text-bar: 0.9375rem; /* 15 px */
-    --tracking-caps: 0.04em;
   }
 }
 
@@ -257,6 +183,7 @@
   --muted-rim: #8b9baa;
   --route-line: rgb(18 50 77 / 35%);
   --scrim: rgb(18 50 77 / 55%);
+  --scrim-over-window: rgb(18 50 77 / 30%);
   --separator: rgb(18 50 77 / 12%);
   --skeleton: #dce6ee;
   --ledge-white: rgb(18 50 77 / 45%);
@@ -783,7 +710,6 @@
   --window-margin: 12px;
   --window-narrow: 448px;
   --window-medium: 560px;
-  --window-wide: 960px;
   --window-button: 44px;
   --window-gap: 12px;
   --type-window-text: 16px;
@@ -985,6 +911,188 @@
     --switch-indent: 20px;
     --type-setting: 19px;
     --type-setting-note: 16px;
+  }
+}
+
+/*
+ * Map, city detail, question from the map, collection, postcard and daily challenge (STYLE § Mapa a detail města,
+ * § Sbírka, § Denní výzva). Phone upright first, then landscape, then a computer.
+ */
+:root {
+  --postcard: #9a5a2c;
+  --gold-deep: #b07a1c;
+  --sea: #cfe2f0;
+  --map-pip-gold: #e9b04f; /* brighter than the gold stamp, so the dot is not taken for the postcard beside it */
+  --map-pip-gold-edge: #7a5719;
+  --stamp-empty: #e0e9f0; /* a stamp not collected yet */
+  --land-edge: rgb(18 50 77 / 28%);
+  --focus-room: 16px; /* what a focus ring of a row in a scroller needs around it */
+  --map-sheet-pad: 6px;
+  --map-frame-radius: 18px;
+  --map-ratio: 314 / 316.5;
+  --map-hit: 44px;
+  --map-dot: 30px;
+  --map-dot-complete: 26px;
+  --type-map-dot: 16px;
+  --map-pip: 7px;
+  --map-group-height: 36px;
+  --map-group-pad: 6px; /* narrow, so on a phone the words stay on one line (see drawPoints in map.ts) */
+  --type-map-group: 14px;
+  --type-map-label: 13px;
+  --map-edge: 8px; /* the zoom-out button from the edge of the frame */
+  --zoom-out-height: 44px;
+  --type-zoom-out: 15px;
+  --map-key-mark: 80px;
+  --legend-pad: 12px 16px;
+  --type-legend: 14px;
+  --type-map-empty: 16px;
+  --map-side-width: clamp(300px, 42vw, 568px);
+  --type-city-row: 17px;
+  --type-city-count: 15px;
+  --stamp-row: 20px;
+  --stamp-line: 32px;
+  --stamp-line-column: 48px;
+  --stamp-rule: 16px;
+  --type-stamp-name: 16px;
+  --type-stamp-condition: 14px;
+  --type-stamp-state: 15px;
+  --city-art: 128px;
+  --type-city-score: 48px;
+  --type-city-score-total: 24px;
+  --type-city-word: 16px;
+  --city-tile: 48px;
+  --city-tile-radius: 14px;
+  --city-tile-gap: 10px;
+  --city-level-column: 72px;
+  --type-city-level: 15px;
+  --type-tile-unplayed: 18px;
+  --type-tile-legend: 14px;
+  --type-city-hint: 15px;
+  --tile-legend-mark: 20px;
+  --postcard-radius: 18px;
+  --postcard-shadow: 0 14px 24px -14px rgb(0 0 0 / 55%);
+  --review-radius: 20px;
+  --review-answer-mark: 32px;
+  --type-review-verdict: 18px;
+  --review-verdict-mark: 28px;
+  --type-review-question: 22px;
+  --type-review-label: 13px;
+  --type-review-answer: 17px;
+  --type-review-sentence: 16px;
+  --window-city-width: var(--window-medium);
+  --window-review-width: var(--window-medium);
+  --window-postcard-width: var(--window-medium);
+  --collection-columns: 2;
+  --collection-gap: 12px;
+  --type-collection-count: 22px;
+  --type-collection-rules: 14px;
+  --postcard-card-radius: 20px;
+  --postcard-card-pad: 8px 8px 10px;
+  --postcard-card-gap: 8px;
+  --postcard-card-inset: 8px;
+  --type-postcard-name: 18px;
+  --card-tag-height: 26px;
+  --type-card-tag: 13px;
+  --daily-pad: 16px;
+  --daily-radius: 24px;
+  --daily-gap: 14px;
+  --calendar-width: 72px;
+  --calendar-radius: 14px;
+  --type-calendar-top: 13px;
+  --type-calendar-day: 32px;
+  --type-calendar-month: 13px;
+  --type-daily-heading: 28px;
+  --daily-stop: 44px;
+  --type-daily-stop: 19px;
+  --daily-stop-glyph: 22px;
+  --daily-route-gap: 10px;
+  --type-daily-level: 17px;
+  --type-daily-time: 15px;
+  --type-daily-state: 16px;
+  --type-daily-fact: 15px;
+  --type-daily-value: 17px;
+  --daily-fact-height: 52px;
+  --daily-fact-glyph: 20px;
+  --type-daily-note: 14px;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --collection-columns: 4;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --map-sheet-pad: 8px;
+    --map-frame-radius: 22px;
+    --map-hit: 48px;
+    --map-dot: 36px;
+    --map-dot-complete: 30px;
+    --type-map-dot: 19px;
+    --map-pip: 8px;
+    --map-group-height: 40px;
+    --map-group-pad: 12px;
+    --type-map-group: 16px;
+    --zoom-out-height: 56px;
+    --type-zoom-out: 18px;
+    --legend-pad: 16px 20px;
+    --type-legend: 15px;
+    --type-map-empty: 17px;
+    --map-side-width: 568px;
+    --type-city-row: 19px;
+    --type-city-count: 17px;
+    --stamp-row: 24px;
+    --stamp-line: 40px;
+    --type-stamp-name: 18px;
+    --type-stamp-condition: 15px;
+    --city-art: 280px;
+    --type-city-score: 64px;
+    --city-tile: 64px;
+    --city-tile-radius: 16px;
+    --city-tile-gap: 12px;
+    --city-level-column: 96px;
+    --type-city-level: 18px;
+    --type-tile-legend: 17px;
+    --type-city-hint: 17px;
+    --postcard-shadow: 0 18px 28px -16px rgb(0 0 0 / 55%);
+    --review-answer-mark: 44px;
+    --type-review-verdict: 22px;
+    --type-review-question: 30px;
+    --type-review-label: 15px;
+    --type-review-answer: 22px;
+    --type-review-sentence: 18px;
+    --window-city-width: 1040px;
+    --window-review-width: 960px;
+    --window-postcard-width: 900px;
+    --collection-columns: 7;
+    --collection-gap: 16px;
+    --type-collection-count: 26px;
+    --type-collection-rules: 16px;
+    --postcard-card-radius: 22px;
+    --postcard-card-pad: 10px 10px 12px;
+    --postcard-card-gap: 10px;
+    --postcard-card-inset: 6px;
+    --type-postcard-name: 20px;
+    --daily-pad: 32px 40px;
+    --daily-radius: 32px;
+    --daily-gap: 28px;
+    --calendar-width: 120px;
+    --calendar-radius: 20px;
+    --type-calendar-top: 15px;
+    --type-calendar-day: 56px;
+    --type-calendar-month: 16px;
+    --type-daily-heading: 48px;
+    --daily-stop: 72px;
+    --type-daily-stop: 30px;
+    --daily-stop-glyph: 34px;
+    --type-daily-level: 22px;
+    --type-daily-time: 18px;
+    --type-daily-state: 19px;
+    --type-daily-fact: 17px;
+    --type-daily-value: 20px;
+    --daily-fact-height: 56px;
+    --type-daily-note: 16px;
   }
 }
 

@@ -83,7 +83,7 @@ async function expectCardTagsWhole(page: Page) {
 
 /** Five slots in one row, or three over two on a narrow phone, each with its level and time inside it. */
 async function expectSlotsWhole(page: Page) {
-  const problems = await page.locator('.daily-slots li').evaluateAll((slots) =>
+  const problems = await page.locator('.daily-route li').evaluateAll((slots) =>
     slots.flatMap((slot) => {
       const box = slot.getBoundingClientRect()
       return [...slot.children]
@@ -94,7 +94,7 @@ async function expectSlotsWhole(page: Page) {
         .map((part) => `"${part.textContent}" leaves its slot`)
     }),
   )
-  expect(await page.locator('.daily-slots li').count()).toBe(5)
+  expect(await page.locator('.daily-route li').count()).toBe(5)
   expect(problems).toEqual([])
 }
 
@@ -201,7 +201,7 @@ for (const locale of ['en', 'cs'] as const) {
           await control(page, 'title-daily').click()
           await expect(page.locator('.daily-heading')).toBeVisible()
           // The one filled action is in view without scrolling.
-          if (state !== 'not offered') await expect(page.locator('.daily .primary')).toBeInViewport({ ratio: 1 })
+          if (state !== 'not offered') await expect(page.locator('.daily-screen .primary')).toBeInViewport({ ratio: 1 })
           if (state === 'in progress') await expectSlotsWhole(page)
           await expectUsableLayout(page)
         })

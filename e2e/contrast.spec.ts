@@ -267,7 +267,14 @@ for (const locale of ['en', 'cs'] as const) {
       await page.locator('[data-focus-id="title-map"]').click()
       await expect(page.locator('.map-point').first()).toBeVisible()
       await measure(page, 'map')
+      // Measuring the focus rings scrolled the list to its end; the stamps of the first rows come back into view.
+      await page.locator('.city-list').evaluate((list) => list.scrollTo(0, 0))
       await measureEdges(page, 'map')
+      // A row has no edge of its own: its chevron says it opens. The list clips the rows below, so each one is scrolled into view.
+      for (let row = 1; row <= catalog.cities.length; row++) {
+        await page.locator('.city-list > li').nth(row - 1).evaluate((item) => item.scrollIntoView({ block: 'center' }))
+        await expectIconsStandOut(page, `map, city row ${row}`, `.city-list > li:nth-child(${row}) .city-chevron svg`)
+      }
       await page.locator('.map-cluster').first().click()
       await expect(page.locator('.map-label').first()).toBeVisible()
       await measure(page, 'zoomed map with names')
