@@ -138,8 +138,8 @@ export async function seedStorage(page: Page, sections: Record<string, unknown>)
  * Gives the player this many coins, as one finished game that earned them, before the first load only. The wallet is a
  * version 2 section, which `seedStorage` does not write.
  */
-export async function seedCoins(page: Page, coins: number) {
-  const wallet = { earned: { 'seeded-coins': { answers: coins, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases: {} }
+export async function seedCoins(page: Page, coins: number, purchases: Record<string, number> = {}) {
+  const wallet = { earned: { 'seeded-coins': { answers: coins, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases }
   await page.addInitScript(
     ([flag, key, data]) => {
       if (sessionStorage.getItem(flag)) return

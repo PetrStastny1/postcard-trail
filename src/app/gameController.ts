@@ -185,10 +185,11 @@ export function createGameController({ game: initialGame, storage, adapter, feed
         }
         feedback.restoreAfterAd()
         adapter.track({ name: 'rewarded_ad_outcome', placement, outcome: result.outcome })
-        spot.finished(result.outcome)
         const before = game
+        // The reward is applied before the window closes: closing it resumes the question and gives the attempt up.
         dispatch({ type: 'adResult', result })
         if (result.outcome === 'completed' && game !== before) feedback.play('coin')
+        spot.finished(result.outcome)
       },
     })
     return true
