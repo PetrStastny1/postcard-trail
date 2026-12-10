@@ -9,8 +9,12 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Do Petrova schv�
 
 - WP-V1 herní obrazovka a okno pomoci (`wp/v1-play-screen` d368ab2): 3 kola kontroly, opravy opus, reviewer opus a visual-reviewer bez blockeru a majoru, 2× celá e2e 710/710.
 
+- WP-V1 opravy (merge 0dbc79e): volby vidět 200/200 i na 1280 × 720 a 1024 × 768, rám scény, časový pruh, ikona značky, známka sázky. Opus, reviewer bez blockeru a majoru, dotčené e2e 322/322.
+
 ## Běží
-- WP-V2 souhrn (`.worktrees/v2`), WP-V4a úvod a úrovně (`.worktrees/v4a`), WP-V4b mapa a sbírka (`.worktrees/v4b`), opravy V1 (`.worktrees/v1f`, `wp/v1-fixes`, E2E_PORT 43436). Zadání v `.handoff/TASK.md` každého worktree.
+- WP-V2 souhrn (`.worktrees/v2`, sonnet): postavený, 1. kolo reviewer opus + Codex našly majory, opravuje opus podle `.handoff/FINDINGS-1.md`.
+- WP-V4a úvod a úrovně (`.worktrees/v4a`, sonnet): postavený, opravuje opus podle `.handoff/FINDINGS-1.md`.
+- WP-V4b mapa, sbírka, denní výzva (`.worktrees/v4b`, sonnet): staví se nad V4a.
 
 ## Čeká
 - WP-V3 po V2 (V2 i V3 citlivé: reviewer opus + Codex), WP-T, kontrola celku, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
