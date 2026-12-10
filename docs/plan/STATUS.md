@@ -5,11 +5,10 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Nic se nepushuje
 ## Hotovo
 - Fáze Design: B s Petrovými úpravami a odměnami v `docs/design/approved/`, ceny a katalog potvrzené Petrem (LOG 10. 12.).
 - WP-C kontrakt místa odměny (merge e56c38c), WP-R2 reklama podle místa (merge 1847165), WP-D návrh zbylých obrazovek schválený manažerem (merge a5cd1b2), WP-D2 zvětšení scény, načítání a mapa nového hráče (merge, LOG 10. 12.).
-- WP-R1 logika a uložení odměn: 3 kola kontroly (sonnet reviewer, 2× Codex), převzal opus, všechny majory opravené (880922d), spor o denní odměnu rozhodl arbitr (LOG).
+- WP-R1 logika a uložení odměn (merge 95496b9): 3 kola kontroly (sonnet reviewer, 2× Codex), převzal opus, všechny majory opravené (880922d), spor o denní odměnu rozhodl arbitr (LOG).
 
 ## Běží
-- WP-R1: poslední drobnost podle arbitra (částka denní odměny z uloženého záznamu, test souběhu) ve worktree `.worktrees/r1`, agent acc30905592e233e1. Pak `check.sh`, merge do release a odstranění worktree.
-- Další krok: WP-V1, zadání připravené v `/private/tmp/claude-501/s/249565290790/scratchpad/v1-task.md` (zkopírovat do `.worktrees/v1/.handoff/TASK.md`).
+- WP-V1 herní obrazovka a okno pomoci: sonnet ve `.worktrees/v1` (`wp/v1-play-screen`, E2E_PORT 43431), zadání v `.handoff/TASK.md` worktree.
 
 ## Čeká
 - WP-V1 (po R1), WP-V2, WP-V3, WP-V4a/b, WP-T, kontrola celku, snímky a video pro Petra.
