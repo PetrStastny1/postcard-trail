@@ -81,7 +81,7 @@ export function helpWaitWindow({ hung, onBack }: { hung: boolean; onBack(): void
   back.addEventListener('click', onBack)
   return [
     element('h2', { id: helpTitleId, class: 'visually-hidden' }, t('help.loading')),
-    element('div', { class: 'help-wait' }, element('span', { class: 'help-wait-spinner', 'aria-hidden': 'true' }), status, element('div', { class: 'help-wait-actions' }, ...(hung ? [back] : []))),
+    element('div', { class: 'help-wait' }, element('span', { class: 'help-wait-spinner', 'aria-hidden': 'true' }, playIcon('timer')), status, element('div', { class: 'help-wait-actions' }, ...(hung ? [back] : []))),
   ]
 }
 

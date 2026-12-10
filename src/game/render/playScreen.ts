@@ -130,7 +130,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   let count = element('span', { class: 'play-count' })
   // The trail is one picture for a screen reader; its circles are the same on glass under the bar and inside the pill.
   const trail = element('ol', { class: 'trail', role: 'img' })
-  const title = element('p', { class: 'play-title' }, element('span', { class: 'play-pill' }, city, ' ', count), trail)
+  const title = element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, city, ' ', count), trail)
   // Below the bar, aligned to the right edge of the trail; the pause button takes it as its description.
   const skipHint = element('span', { id: 'pause-hint', class: 'pause-hint', 'aria-hidden': 'true', hidden: true })
   const bar = element('header', { class: 'play-bar' }, leave, title, pause, skipHint)
@@ -594,7 +594,7 @@ export function routeErrorScreen({ onRetry, onHome }: { onRetry(): void; onHome(
     'div',
     { class: 'play route-error-screen', 'data-state': 'error' },
     element('div', { class: 'play-backdrop', 'aria-hidden': 'true' }),
-    element('header', { class: 'play-bar' }, close, element('p', { class: 'play-title' }, element('span', { class: 'play-pill' }, 'Postcard Trail'))),
+    element('header', { class: 'play-bar' }, close, element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, 'Postcard Trail'))),
     element('main', { class: 'route-error', role: 'alert' }, element('p', {}, t('play.routeError')), element('div', { class: 'scene-error-actions' }, retry, home)),
   )
 }

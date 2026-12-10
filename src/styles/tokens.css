@@ -220,11 +220,14 @@
   --tile-rim: rgb(255 255 255 / 90%);
   --accent: #ffc83d;
   --accent-ledge: #b9830c;
+  --accent-deep: #f0a81c;
   --accent-halo: rgb(255 200 61 / 45%);
   --correct: #1d6b45;
   --correct-ledge: #124a2f;
   --wrong: #a83a32;
   --wrong-ledge: #7a2822;
+  --correct-halo: rgb(29 107 69 / 30%);
+  --wrong-halo: rgb(168 58 50 / 30%);
   --silver: #6b7788;
   --flame: #d9480f;
   --muted-rim: #8b9baa;
@@ -263,4 +266,55 @@
   --icon-hit: 48px;
   --tile-row: 60px;
   --ledge: 5px;
+}
+
+/* Landscape frames (every ratio from 1:1): scene on the left sized by the height, panel on the right. */
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --bar-gap: 8px;
+    --bar-height: 60px;
+    --bar-bottom: max(10px, env(safe-area-inset-bottom));
+    --route-dot: 18px;
+    --route-dot-now: 24px;
+    --icon-hit: 44px;
+    --col-gap: 16px;
+    --panel-min: 260px;
+    --panel-max: 720px;
+    --tile-row: clamp(44px, 14dvh, 64px);
+  }
+}
+
+/* A medium landscape frame (tablet, CrazyGames 1077 x 606) has room for one column of tiles. */
+@media (min-aspect-ratio: 1/1) and (min-height: 560px) {
+  :root {
+    --tile-row: clamp(52px, 10.5dvh, 72px);
+  }
+}
+
+/* The smallest landscape frames are compact. */
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  :root {
+    --bar-height: 52px;
+    --bar-bottom: max(8px, env(safe-area-inset-bottom));
+    --col-gap: 12px;
+    --panel-min: 316px;
+    --tile-row: 48px;
+  }
+}
+
+/* A computer: big scene by the height, a panel with normal-size tiles in one column. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --bar-side: 32px;
+    --bar-gap: 16px;
+    --bar-height: 84px;
+    --bar-bottom: 24px;
+    --route-dot: 28px;
+    --route-dot-now: 36px;
+    --icon-hit: 56px;
+    --col-gap: 32px;
+    --panel-min: 480px;
+    --panel-max: 736px;
+    --tile-row: clamp(72px, calc((100dvh - 476px) / 4), 120px);
+  }
 }
