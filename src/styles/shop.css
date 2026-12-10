@@ -59,7 +59,8 @@
 .shop-stage {
   display: grid;
   grid-template-columns: var(--shop-scene) minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
+  /* The two rows share the height left over beside the scene, so the route and the card stand in its middle. */
+  grid-template-rows: auto auto;
   gap: var(--shop-gap) var(--shop-preview-pad);
   align-items: start;
 }
@@ -86,6 +87,11 @@
   container-type: size;
 }
 
+/* The scene's long shadow would fall out of the preview onto the catalog. */
+.shop-scene .scene-frame {
+  --shadow-scene: 0 0 transparent;
+}
+
 .shop-scene .scene-art {
   animation: none;
   object-fit: cover;
@@ -93,6 +99,7 @@
 
 .shop-route {
   grid-area: 1 / 2;
+  align-self: end;
   display: flex;
   align-items: center;
   min-height: var(--route-dot-now);
@@ -166,6 +173,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.shop-tiles > li {
+  display: grid;
 }
 
 .shop-tile {
@@ -377,6 +388,7 @@
 
   .shop-route {
     grid-area: auto;
+    align-self: stretch;
     padding-inline: var(--space-1);
   }
 
@@ -423,6 +435,10 @@ dialog.window.daily-reward-window {
   dialog.window.daily-reward-window {
     width: 35rem;
   }
+}
+
+.daily-reward-window .sheet-title {
+  font-size: var(--type-daily-reward-title);
 }
 
 .daily-streak {
@@ -475,6 +491,7 @@ dialog.window.daily-reward-window {
 }
 
 .daily-day-body small {
+  color: var(--ink-soft);
   font-size: var(--daily-day-label);
   font-weight: var(--weight-strong);
 }

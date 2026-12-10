@@ -34,7 +34,7 @@ export function pauseWindow({ position, onContinue, onSettings, onHome, onSkip }
   home.addEventListener('click', onHome)
   const actions = [element('p', { class: 'sheet-sub' }, position), resume]
   if (onSkip) {
-    const skip = element('button', { class: 'play-button pause-skip', type: 'button', 'data-focus-id': 'pause-skip' }, t('pause.skip'), playIcon('arrowRight'))
+    const skip = element('button', { class: 'play-button pause-skip', type: 'button', 'data-focus-id': 'pause-skip' }, t('pause.skip'), playIcon('chevronRight'))
     skip.addEventListener('click', onSkip)
     actions.push(skip)
   }

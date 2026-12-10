@@ -177,9 +177,7 @@ test('every surface is light: the ground, the bars, the plate of the title, the 
   await correctChoice(page, seededStops[0]).click()
   await page.locator('.next').click()
   await expect(page.locator('.flight')).toBeVisible()
-  const sea = await page.locator('.flight').evaluate((flight) => getComputedStyle(flight).backgroundImage)
-  expect(sea).toContain('radial-gradient(')
-  expect(sea).toContain('rgb(194, 219, 236)')
+  expect(await page.locator('.flight').evaluate((flight) => getComputedStyle(flight).backgroundColor)).toBe('rgb(207, 226, 240)')
 })
 
 test('every illustration hangs in its frame: game, result, enlarged scene, city detail and question from the map in a white ring, the collection card without one', async ({ page }) => {
@@ -486,7 +484,7 @@ for (const size of layoutSizes) {
   })
 }
 
-test('a new screen fades in out of the sandstone, without moving anything under it', async ({ page }) => {
+test('a new screen dissolves in with no flash of a ground colour, without moving anything under it', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.title-play')).toBeVisible()
   // The first screen after loading does not fade.
@@ -496,7 +494,7 @@ test('a new screen fades in out of the sandstone, without moving anything under 
   await expect(screen).toHaveClass(/is-entering/)
   const fade = await screen.evaluate((node) => {
     const layer = getComputedStyle(node, '::after')
-    return { name: layer.animationName, duration: layer.animationDuration, events: layer.pointerEvents }
+    return { name: layer.animationName, duration: layer.animationDuration, events: layer.pointerEvents, ground: layer.backgroundColor }
   })
-  expect(fade).toEqual({ name: 'screen-in', duration: '0.48s', events: 'none' })
+  expect(fade).toEqual({ name: 'screen-in', duration: '0.48s', events: 'none', ground: 'rgba(0, 0, 0, 0)' })
 })

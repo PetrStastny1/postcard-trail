@@ -446,11 +446,11 @@ test('the daily challenge offers the skip from its third question, where it work
 
 const hint = (page: Page) => page.locator('.pause-hint')
 
-/** The controls, choices, time, pill and trail the hint by the pause button lies over. */
+/** The controls, choices, time, pill, trail, difficulty and question the hint by the pause button lies over. */
 const coveredByHint = (page: Page) =>
   hint(page).evaluate((label) => {
     const box = label.getBoundingClientRect()
-    return [...document.querySelectorAll('button, .choice, .timer, .play-pill, .scene-frame')]
+    return [...document.querySelectorAll('button, .choice, .timer, .play-pill, .trail, .difficulty, .question, .scene-frame')]
       .filter((control) => {
         const other = control.getBoundingClientRect()
         return Math.min(box.right, other.right) - Math.max(box.left, other.left) > 0 && Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 0
@@ -496,13 +496,17 @@ test.describe('the hint by the pause button', () => {
   })
 
   for (const locale of ['en', 'cs'] as const) {
-    for (const size of layoutSizes.slice(0, 2)) {
+    for (const size of layoutSizes) {
       test(`covers nothing at ${size.width} × ${size.height} in ${locale}`, async ({ page }) => {
         await page.setViewportSize(size)
         await continueRun(page, runAt(parisRun(), 3), { locale })
         await pauseWindow(page, locale).getByRole('button', { name: texts[locale].continue }).click()
         await expect(hint(page)).toBeVisible()
         expect(await coveredByHint(page)).toEqual([])
+        // The card cuts off what stands out of it.
+        const [card, label] = [(await page.locator('.card').boundingBox())!, (await hint(page).boundingBox())!]
+        expect(label.y).toBeGreaterThanOrEqual(card.y)
+        expect(label.x + label.width).toBeLessThanOrEqual(card.x + card.width)
       })
     }
   }
