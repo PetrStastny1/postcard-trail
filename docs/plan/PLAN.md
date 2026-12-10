@@ -57,11 +57,11 @@ Celá hra má vzhled schválené varianty B (`docs/design/STYLE.md`, `FEEL.md`, 
 | WP-V4b | Mapa, detail města, sbírka a denní výzva podle WP-D. | `src/ui/map.ts`, `europeMap.ts`, `collection.ts`, `daily.ts`, `src/styles`, `src/i18n`, dotčené e2e | WP-D, V1 | sonnet |
 | Celek | Kontrola celku podle `orchestrate` §6: reviewer (opus) nad `design/visual-direction...release/style-b-rewards`, QA toků, kontrola buildu designérem proti `approved/`, Codex. Pak snímky buildu a video jednoho kola pro Petra | – | vše | – |
 
-**Vlny a souběh** (nejvýš 2 agenti najednou celkem, designér se počítá):
+**Vlny a souběh** (Petr 10. 12.: bez limitu počtu agentů; souběžně vše, co nesahá na stejné soubory a nezávisí na sobě):
 1. WP-R1 a WP-C souběžně, po sloučení WP-C pak WP-R2 (vedle doběhu WP-R1). Logika a uložení jsou nezávislé na platformě.
 2. WP-V1 a WP-D souběžně (kód herní obrazovky proti návrhu v `docs/design/`).
-3. WP-V2, pak WP-V3. Postupně, protože oba sahají na navigaci ze souhrnu.
-4. WP-V4a a WP-V4b souběžně (jiné soubory obrazovek; konflikty v `i18n` a `tokens.css` řeší manažer při merge). Po sloučení obou odstraní nepoužité tokeny Denního přístavu malý balíček WP-T (sonnet).
+3. Po sloučení WP-V1 souběžně WP-V2, WP-V4a a WP-V4b (jiné soubory obrazovek; konflikty v `i18n` a `tokens.css` řeší manažer při merge).
+4. WP-V3 po WP-V2 (oba sahají na navigaci ze souhrnu). Po sloučení V4a, V4b a V3 odstraní nepoužité tokeny Denního přístavu malý balíček WP-T (sonnet).
 5. Kontrola celku, opravy ve `wp/release-*`, snímky a video, předání řediteli.
 
 Pořadí drží Petrovo pořadí a na žádnou obrazovku se nesahá dvakrát: herní obrazovka jen ve V1, souhrn jen ve V2 a úvod jen ve V4a (V3 na úvod přidá jen vstup do obchodu podle návrhu WP-D).

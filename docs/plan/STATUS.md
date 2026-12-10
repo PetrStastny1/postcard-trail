@@ -7,16 +7,21 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Do Petrova schv�
 - WP-C kontrakt místa odměny (merge e56c38c), WP-R2 reklama podle místa (merge 1847165), WP-D návrh zbylých obrazovek schválený manažerem (merge a5cd1b2), WP-D2 zvětšení scény, načítání a mapa nového hráče (merge, LOG 10. 12.).
 - WP-R1 logika a uložení odměn (merge 95496b9): 3 kola kontroly (sonnet reviewer, 2× Codex), převzal opus, všechny majory opravené (880922d), spor o denní odměnu rozhodl arbitr (LOG).
 
+- WP-V1 herní obrazovka a okno pomoci (`wp/v1-play-screen` d368ab2): 3 kola kontroly, opravy opus, reviewer opus a visual-reviewer bez blockeru a majoru, 2× celá e2e 710/710.
+
 ## Běží
-- WP-V1 herní obrazovka a okno pomoci (`.worktrees/v1`, `wp/v1-play-screen` 4150571, E2E_PORT 43431): stavba sonnet, opravy nálezů z `.worktrees/v1/.handoff/FINDINGS-1.md` opus hotové a commitnuté. Běh přerušen 10. 12. v 8:05, dva celé běhy e2e po opravách proto neproběhly. Probíhá opakovaná kontrola: check.sh, 2× celá e2e, reviewer (opus) na nálezy z FINDINGS-1.
+- WP-V2 souhrn (`.worktrees/v2`), WP-V4a úvod a úrovně (`.worktrees/v4a`), WP-V4b mapa a sbírka (`.worktrees/v4b`), opravy V1 (`.worktrees/v1f`, `wp/v1-fixes`, E2E_PORT 43436). Zadání v `.handoff/TASK.md` každého worktree.
 
 ## Čeká
-- Merge WP-V1, pak WP-V2 a WP-V3 (citlivé: reviewer opus + Codex), WP-V4a/b, WP-T, kontrola celku, snímky a video pro Petra. Tam se stavba zastaví.
+- WP-V3 po V2 (V2 i V3 citlivé: reviewer opus + Codex), WP-T, kontrola celku, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
+- Worktree `.worktrees/preview` (port 5180) je náhled pro Petra od ředitele, neměnit.
 
 ## Záloha
 - Po každém sloučeném balíčku `git push origin <větev>:refs/heads/backup/<název>` (Petr 10. 12.; nasazení Pages se na `backup/*` nespouští). Bez force. Stav: `backup/style-b-rewards` 35e153a, `backup/wp-v1-play-screen` 4150571. Nic jiného se nepushuje, PR se neotevírá.
 
 ## Otevřené body (minor)
+- WP-V1: na 568 × 320 u 3 otázek EN a 9 CS sahá volba až 26 px pod řádek žolíků (mez arbitra); text těsných dlaždic stojí u levé hrany.
+- AC 12 (Poki přes `measure`): kontrakt WP-C mince a vzhledy do `measure` neposílá (API.md), protože částky neunese.
 - WP-C/R2: `?ad.<místo>` je popsané jen ve `docs/specs/platform/spec.md`, ne v API.md; S7.3 ve spec duplikuje API.md.
 - WP-R1: dvě karty platící pomoc ze stejného zůstatku ho mohou přečerpat (zůstatek se ukáže 0); +10 s z verze 1 nejde poznat, když čas klesl pod limit (U15).
 
