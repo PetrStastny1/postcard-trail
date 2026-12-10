@@ -26,6 +26,7 @@ Kontrast podle WCAG 2.x. „Sklo“ je počítané nad nejtmavším místem rozo
 | Token | Hodnota | Role | Kontrast |
 |---|---|---|---|
 | `--ink` | `#12324D` | text, ikony, prstenec aktuální zastávky, obrys fokusu | na bílé 13,2:1, na skle 9,2–11,8:1 |
+| `--ink-deep` | `#05111C` | vnější prstenec fokusu, aby měl 3:1 na skle, kartách i na každé scéně | na bílé 19,0:1 |
 | `--ink-soft` | `#445A6E` | tlumený text, volby po odpovědi, použitý žolík | na skle 5,0:1, na `--mist` 6,5:1 |
 | `--sheet` | `#FFFFFF` | karta otázky a výsledku, karta souhrnu, okna | `--ink` 13,2:1 |
 | `--glass` | `rgba(255,255,255,.8)` + `blur(16px) saturate(1.4)` | lišta, pás trasy, čipy na scéně, čas, vedlejší tlačítka | viz `--ink` a `--ink-soft` |
@@ -66,10 +67,10 @@ Pravidla:
 
 | Role | Telefon na výšku | Na šířku (nízký a střední rám) | Počítač (≥ 1024 × 700) | Řádkování |
 |---|---|---|---|---|
-| Otázka | 22 px / 800 | `clamp(17px, 4.8dvh, 22px)` / 800 | 34 px / 800 | 1,22 |
+| Otázka | 22 px / 800 | `clamp(18px, 4.8dvh, 22px)` / 800 | 34 px / 800 | 1,22 |
 | Volba | 17 px / 750 | 16 px / 750 (do výšky 359 px řádkování 1,15) | 24 px / 750 | 1,2 |
 | Verdikt | 22 px / 850 | 20 px | 28 px | 1,2 |
-| Věta po odpovědi | 16 px / 400 | 15 px | 19 px | 1,4 |
+| Věta po odpovědi | 16 px / 400 | 16 px | 19 px | 1,4 |
 | Město v liště | 17 px / 800 | 16 px | 20 px | 1,1 |
 | „Otázka 10 z 10“, popisky čipů | 14 px / 700 | 13–14 px | 16–17 px | 1,2 |
 | Štítek úrovně | 13 px / 800, verzálky | 13 px | 15 px | 1,2 |
@@ -79,7 +80,7 @@ Pravidla:
 | Mince v souhrnu „+71 mincí“ | 20 px / 850, tabulkové číslice | 18 px | 24 px | 1,15 |
 | Cena v obchodě a na žolíku | 13–14 px / 800–850 | 13 px | 15 px | 1 |
 
-Nejmenší písmo je 13 px na všech velikostech včetně 568 × 320 při `devicePixelRatio` 1. Volba se láme nejvýš na dva řádky a nikdy uvnitř slova. Když se popisek nevejde ani na dva řádky, mřížka přejde do jednoho sloupce (`is-stacked`) a panel se smí posouvat.
+Nejmenší písmo je 13 px na všech velikostech včetně 568 × 320 při `devicePixelRatio` 1. Volba se láme nejvýš na tři řádky a nikdy uvnitř slova; písmo volby ani věty neklesne pod 16 px (krátký telefon do výšky 640 px má větu 14 px). Jak se dlaždice na telefonu a nízkém rámu přizpůsobí dlouhým názvům, je v § Mezery; jeden sloupec (`is-stacked`) je až poslední možnost pro slovo, které se jinak nevejde, a panel se pak smí posouvat.
 
 ## Mezery, rozměry, zaoblení
 
@@ -93,8 +94,15 @@ Nejmenší písmo je 13 px na všech velikostech včetně 568 × 320 při `devic
   - počítač: jeden sloupec, `clamp(72px, (100dvh − 476px) / 4, 120px)` (na 1440 × 900 106 px). Dlaždice dál nerostou, zbytek výšky panelu bere karta otázky (na 1440 × 900 200 px).
 - **Spodní hrana (ledge)** tlačítek 5 px. Při najetí myší se tlačítko zvedne o 2 px (hrana 7 px), při stisku klesne o 5 px.
 - **Zaoblení**: tlačítka a čipy jsou plné pilulky; dlaždice 20 px (na šířku 16 px, počítač 22 px); karta otázky 24 px (počítač 28 px); scéna 24 px (na šířku 20 px); karta souhrnu a okna 28 px; nálepka 18 px.
-- **Scéna**: čtverec, velikost závisí jen na viewportu, nikdy na stavu.
-  - telefon na výšku: `min(100%, 100dvh − 500px)`, na 390 × 844 344 px (aspoň 304 px),
+- **Přizpůsobení otázce** (telefon na výšku a nízký rám do výšky 479 px, rozhodnutí arbitra 10. 12. 2026): při příchodu otázky se jednou pro všechny čtyři dlaždice zvolí první krok, při kterém je bez posunu vidět celá otázka, čtyři volby i nejhorší výsledek. Během otázky se nemění, přepočítá se jen při změně velikosti okna.
+  1. podoba podle tabulek výše,
+  2. kompaktní dlaždice: 16 px, kroužek 22 px (nízký rám do 380 px 20 px), řádek od 48 px (na šířku 44 px), mezery 8 px (nízký rám do 380 px 6 px a tam i menší odsazení karty a „Další“ 44 px),
+  3. dlaždice bez čísla v kruhu (klávesy zůstávají), nakonec s textem blízko kraje a prostrkáním −0,02 em (úzký telefon −0,03 em, mezi sloupci 6 px a „Další“ 52 px). Po odpovědi nese ✓ nebo ✗ v rohu (kroužek 20 px),
+  4. menší scéna, jen o kolik je potřeba,
+  5. jeden sloupec.
+  Na nízkém rámu do 380 px smí dlaždice výsledku přijít o číslo, i když ho v otázce má. Na malé scéně, kde by čip sázky zajel pod zvětšení, se čip zkrátí: krátký text, bez známky, nebo jen známka.
+- **Scéna**: čtverec, velikost závisí na viewportu a na telefonu a nízkém rámu na otázce (krok 4), nikdy na stavu: před odpovědí a po ní je stejná, bez animace velikosti. Nejmenší scéna kroku 4: na výšku `max(200px, 100dvh − 580px)` (390 × 844 264 px, 360 × 740 200 px), na šířku do výšky 380 px `50dvh` (568 × 320 160 px), do 479 px 320 px. Scéna, která je menší už sama, se nezmenšuje.
+  - telefon na výšku: `min(100%, 100dvh − 500px)`, na 390 × 844 344 px,
   - na šířku: výška okna bez lišty a okrajů, ale tak, aby panelu zbylo aspoň 260 px (do výšky 359 px 316 px, na počítači 480 px). Panel je nejvýš 720 px (počítač 736 px) a celý blok stojí na středu,
   - vychází: 568 × 320 208 px, 844 × 390 312 px, 821 × 462 384 px, 1077 × 606 528 px, 1024 × 768 448 px, 1440 × 900 776 px, 1920 × 1080 956 px.
 

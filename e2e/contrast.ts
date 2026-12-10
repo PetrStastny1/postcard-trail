@@ -189,11 +189,20 @@ export interface ContrastReport {
   lowestRing: number
 }
 
+/** A window or card that is still fading in is drawn pale, so it is measured once it has settled. */
+function settle(page: Page) {
+  return page.evaluate(() => {
+    const animations = [...document.querySelectorAll('dialog[open], .play')].flatMap((node) => node.getAnimations({ subtree: true }))
+    return Promise.allSettled(animations.filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished))
+  })
+}
+
 /**
  * Every visible text of the top layer reaches 4.5:1 against the pixels behind it (large text 3:1), and every focus ring
  * changes the pixels it is drawn on by at least 3:1 on every side, so it stands out from the surface next to it.
  */
 export async function expectReadableScreen(page: Page, where: string, { rings = true } = {}): Promise<ContrastReport> {
+  await settle(page)
   const { samples, inactive } = await visibleTexts(page)
   const background = await shot(page, true)
   const problems: string[] = []
@@ -256,6 +265,7 @@ export async function expectReadableScreen(page: Page, where: string, { rings = 
  * ground just outside it, read from the screen at the middle of each side. Returns the lowest ratio.
  */
 export async function expectEdgesStandOut(page: Page, where: string, selector: string): Promise<number> {
+  await settle(page)
   const edges = await page.evaluate((selector) => {
     const parse = (value: string) => (value.match(/[\d.]+/g) ?? []).map(Number)
     const layer: ParentNode = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document
@@ -265,12 +275,15 @@ export async function expectEdgesStandOut(page: Page, where: string, selector: s
         const style = getComputedStyle(node)
         const box = node.getBoundingClientRect()
         const outside = 3
+        // A button's ledge (a solid shadow straight down) belongs to the button, so its ground starts under the ledge.
+        const ledge = Number(style.boxShadow.match(/\) 0px ([\d.]+)px 0px 0px/)?.[1] ?? 0)
         return {
           name: `${node.tagName.toLowerCase()}.${node.className} "${(node.getAttribute('aria-label') ?? node.textContent ?? '').trim().slice(0, 30)}"`,
-          edge: parse(style.borderTopColor).slice(0, 3),
+          // The edge is drawn over the control's own background, and what is see-through shows the ground.
+          layers: [parse(style.backgroundColor), parse(style.borderTopColor)],
           points: [
             [box.left + box.width / 2, box.top - outside],
-            [box.left + box.width / 2, box.bottom + outside],
+            [box.left + box.width / 2, box.bottom + ledge + outside],
             [box.left - outside, box.top + box.height / 2],
             [box.right + outside, box.top + box.height / 2],
           ].filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight) as [number, number][],
@@ -285,11 +298,56 @@ export async function expectEdgesStandOut(page: Page, where: string, selector: s
   const problems: string[] = []
   for (const edge of edges) {
     for (const ground of grounds.slice(read, read + edge.points.length)) {
-      const ratio = contrast(edge.edge, ground)
+      const drawn = edge.layers.reduce<number[]>((under, [red, green, blue, alpha = 1]) => [red, green, blue].map((value, channel) => value * alpha + under[channel] * (1 - alpha)), ground)
+      const ratio = contrast(drawn, ground)
       lowest = Math.min(lowest, ratio)
       if (ratio < 3) problems.push(`edge of ${edge.name} ${ratio.toFixed(2)}:1 < 3:1`)
     }
     read += edge.points.length
+  }
+  expect(problems, where).toEqual([])
+  return lowest
+}
+
+/**
+ * Every visible icon matched by `selector` (an `svg` drawn in its `currentColor`) reaches 3:1 against its own surface:
+ * the pixels under the icon's box with the icons hidden, so a glass chip is read as drawn over the picture behind it.
+ * Returns the lowest ratio.
+ */
+export async function expectIconsStandOut(page: Page, where: string, selector: string): Promise<number> {
+  const icons = await page.evaluate((selector) => {
+    const parse = (value: string) => (value.match(/[\d.]+/g) ?? []).map(Number)
+    return [...document.querySelectorAll<SVGElement>(selector)]
+      .filter((icon) => icon.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && icon.getBoundingClientRect().width > 1)
+      .map((icon) => {
+        const box = icon.getBoundingClientRect()
+        const host = icon.closest('button, p, div, li') as HTMLElement
+        return {
+          name: `${host.className} "${(host.getAttribute('aria-label') ?? host.textContent ?? '').trim().slice(0, 30)}"`,
+          color: parse(getComputedStyle(icon).color).slice(0, 3),
+          points: [
+            [0.15, 0.15],
+            [0.85, 0.15],
+            [0.5, 0.5],
+            [0.15, 0.85],
+            [0.85, 0.85],
+          ].map(([fx, fy]) => [box.left + box.width * fx, box.top + box.height * fy] as [number, number]),
+        }
+      })
+  }, selector)
+  expect(icons.length, `${where}: icons found`).toBeGreaterThan(0)
+  const hidden = await page.addStyleTag({ content: `${selector} { visibility: hidden !important }` })
+  const surface = await shot(page, false)
+  await hidden.evaluate((node) => (node as Element).remove())
+  const grounds = await readPixels(page, surface, icons.flatMap((icon) => icon.points))
+  let read = 0
+  let lowest = Infinity
+  const problems: string[] = []
+  for (const icon of icons) {
+    const ratio = Math.min(...grounds.slice(read, read + icon.points.length).map((ground) => contrast(icon.color, ground)))
+    read += icon.points.length
+    lowest = Math.min(lowest, ratio)
+    if (ratio < 3) problems.push(`icon of ${icon.name} ${ratio.toFixed(2)}:1 < 3:1`)
   }
   expect(problems, where).toEqual([])
   return lowest

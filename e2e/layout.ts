@@ -27,6 +27,10 @@ export interface LayoutOptions {
  * controls count, because the screen and the windows behind it are inert.
  */
 export async function expectUsableLayout(page: Page, { controls = controlSelector }: LayoutOptions = {}) {
+  // A window that is still opening is scaled and would measure smaller than it ends up.
+  await page.evaluate(() =>
+    Promise.allSettled(document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished)),
+  )
   // The signal follows resize observers, so it is polled before anything below scrolls.
   await expect
     .poll(() =>

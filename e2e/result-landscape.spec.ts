@@ -8,7 +8,7 @@ import { catalog, readRoute, storageKey } from './game.ts'
 /**
  * K15: right after an answer, with no input from the player, the whole sentence of the result lies inside the visible
  * area and nothing covers it (the pinned row, its shadow or the bar on top); the verdict, Next, the chosen and the
- * correct choice are in view as well. Every question in both languages on the three landscape phones, after a right
+ * correct choice are in view as well. Every question in both languages on the five low landscape frames, after a right
  * answer, a wrong one, a timeout and a wrong one after 50:50, without sampling.
  *
  * The clock is paused, so animation frames never run and clicks skip the stability wait (`force`); each control is
@@ -19,6 +19,8 @@ import { catalog, readRoute, storageKey } from './game.ts'
 const sizes = [
   { width: 568, height: 320 },
   { width: 640, height: 360 },
+  { width: 800, height: 450 },
+  { width: 821, height: 462 },
   { width: 844, height: 390 },
 ] as const
 /** Landscape frames taller than 30rem, which keep all four choices in the result. */
@@ -70,7 +72,7 @@ function resultProblems(page: Page) {
     const bar = document.querySelector('.play-bar')?.getBoundingClientRect()
     const top = bar ? bar.bottom : 0
     // Pinned rows with the shadow above them; the shadow reaches 12 px up.
-    const shadows = [...document.querySelectorAll('.has-more')].filter((node) => getComputedStyle(node).boxShadow !== 'none')
+    const shadows = [...document.querySelectorAll('.has-more > .action-row')].filter((node) => getComputedStyle(node).boxShadow !== 'none')
     const scrollers = (node: Element) => {
       const list: Element[] = []
       for (let parent = node.parentElement; parent; parent = parent.parentElement) {

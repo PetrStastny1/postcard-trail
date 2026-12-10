@@ -39,7 +39,7 @@ function playedGame(game: GameState, outcome: 'correct' | 'wrong', { untilLastRe
 
 const elsewhere = (page: Page) => page.getByRole('dialog', { name: 'Game paused' })
 /** The primary Home under the sentence; the window bar has its own Home too. */
-const elsewhereHome = (page: Page) => elsewhere(page).locator('.window-body').getByRole('button', { name: 'Home' })
+const elsewhereHome = (page: Page) => elsewhere(page).locator('.sheet-body').getByRole('button', { name: 'Home' })
 
 async function expectStoppedForOtherTab(page: Page) {
   await expect(elsewhere(page)).toBeVisible()
@@ -112,7 +112,7 @@ test('a saved daily game keeps the place hidden and completes after the fifth Ne
     const stop = stopById(question.stopId)
     await expectState(page, 'question')
     await expect(page.locator('.trail li')).toHaveCount(5)
-    if (!question.hidesCityBeforeAnswer) await expect(page.locator('.play-title')).toHaveText(`${cityName(question.cityId)} · ${index + 1}/5`)
+    if (!question.hidesCityBeforeAnswer) await expect(page.locator('.play-pill')).toHaveText(`${cityName(question.cityId)} Question ${index + 1} of 5`)
     const text = await textOutsideChoices(page)
     for (const place of [stop.place.en, stop.place.cs]) expect(text).not.toContain(place.toLowerCase())
     await correctChoice(page, stop).click()
@@ -227,7 +227,7 @@ test('a reload in the middle of a game continues at the same question', async ({
   await page.reload()
   await expect(page.locator('.title-play')).toHaveText('Continue · Easy 4/10')
   await continueGame(page)
-  await expect(page.locator('.play-title')).toHaveText('Berlin · 4/10')
+  await expect(page.locator('.play-pill')).toHaveText('Berlin Question 4 of 10')
   await expect(page.locator('.streak')).toHaveText('Streak 3')
 })
 
@@ -264,7 +264,7 @@ for (const stopId of ['PAR02', 'P01']) {
       expect(placement).toEqual({ inside: true, overlap: false })
     }
     await expectState(page, 'question')
-    await expect(page.locator('.play-title')).toHaveText(`${flagIndex + 1}/10`)
+    await expect(page.locator('.play-pill')).toHaveText(`Question ${flagIndex + 1} of 10`)
     await expect(page.locator('.stake')).toHaveText(/^At stake: (Postcard|Silver stamp|Gold stamp)$/)
     const before = await textOutsideChoices(page)
     for (const name of names) expect(before).not.toContain(name)
@@ -273,7 +273,7 @@ for (const stopId of ['PAR02', 'P01']) {
     for (const name of names) expect(paused).not.toContain(name)
     await page.getByRole('dialog', { name: 'Paused' }).getByRole('button', { name: 'Continue' }).click()
     await correctChoice(page, stopById(stopId)).click()
-    await expect(page.locator('.play-title')).toHaveText(`${cityName(city)} · ${flagIndex + 1}/10`)
+    await expect(page.locator('.play-pill')).toHaveText(`${cityName(city)} Question ${flagIndex + 1} of 10`)
   })
 }
 
@@ -360,7 +360,7 @@ test('a failed placeholders.json is a load failure, and Try again starts the gam
   await page.getByRole('button', { name: 'Try again' }).click()
   await page.getByRole('dialog', { name: 'Paused' }).getByRole('button', { name: 'Continue' }).click()
   await expectState(page, 'question')
-  await expect(page.locator('.play-title')).toHaveText('Paris · 1/10')
+  await expect(page.locator('.play-pill')).toHaveText('Paris Question 1 of 10')
   await expect(page.locator('.scene-caption')).toHaveText(seededStops[0].sceneAlt.en)
 })
 
@@ -376,7 +376,7 @@ test('routes that fail to load offer Try again and Home, and the retry starts th
   await page.getByRole('button', { name: 'Try again' }).click()
   await expectState(page, 'question')
   // The deal is random, and a flag question names no city before its result.
-  await expect(page.locator('.play-title')).toHaveText(/1\/10$/)
+  await expect(page.locator('.play-pill')).toHaveText(/Question 1 of 10$/)
 })
 
 for (const size of [

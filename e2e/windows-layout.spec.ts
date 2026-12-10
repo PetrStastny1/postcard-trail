@@ -101,7 +101,7 @@ for (const locale of ['en', 'cs'] as const) {
         await page.locator('[data-focus-id="title-daily"]').click()
         await page.locator('[data-focus-id="daily-start"]').click()
         await expectState(page, 'question')
-        await expect(page.locator('.play-title')).toHaveText(/1\/5$/)
+        await expect(page.locator('.play-pill')).toHaveText(/(Question|Otázka) 1 (of|z) 5$/)
         expect((await inspectPlayLayout(page)).problems, 'question').toEqual([])
         await answer(page, 'correct', locale)
         expect((await inspectPlayLayout(page)).problems, 'result').toEqual([])

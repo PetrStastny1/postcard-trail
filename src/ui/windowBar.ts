@@ -7,15 +7,17 @@ export interface WindowBarOptions {
   title: string
   onClose(): void
   onHome(): void
+  /** The bar of a window over the game: glass buttons and a glass pill for the name (STYLE § Rozvržení, zoom). */
+  glass?: boolean
 }
 
 /** The top bar every window except the title screen has: × on the left, the name, Home on the right. */
-export function windowBar({ titleId, title, onClose, onHome }: WindowBarOptions): HTMLElement {
+export function windowBar({ titleId, title, onClose, onHome, glass = false }: WindowBarOptions): HTMLElement {
   const close = iconButton('close', t('window.close'), { 'data-focus-id': 'window-close' })
   close.addEventListener('click', onClose)
   const home = element('button', { class: 'window-home', type: 'button', 'data-focus-id': 'window-home' }, t('window.home'))
   home.addEventListener('click', onHome)
-  return element('header', { class: 'window-bar' }, close, element('h2', { id: titleId, class: 'window-title' }, title), home)
+  return element('header', { class: glass ? 'window-bar window-bar-glass' : 'window-bar' }, close, element('h2', { id: titleId, class: 'window-title' }, title), home)
 }
 
 export interface WindowScreenOptions extends WindowBarOptions {

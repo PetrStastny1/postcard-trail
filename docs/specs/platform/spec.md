@@ -193,6 +193,7 @@ Stejná tabulka je v [`docs/plan/API.md`](../../plan/API.md) (platform → app).
 | `correct` | dva vzestupné tóny po sobě |
 | `wrong` | jeden měkký nízký tón |
 | `postcard` | krátký akord: tři tóny současně, do 600 ms |
+| `coin` | mince: dva krátké vysoké tóny po sobě, dohromady do 150 ms |
 
 Zvolené hodnoty (pojmenované konstanty v `src/game/feedback/index.ts`). Každý tón jde přes vlastní obálku: od 0 náběh 4 ms na vrchol a lineární doběh na 0 v okamžiku zastavení oscilátoru. Obálky vedou do hlavní hlasitosti.
 
@@ -202,6 +203,7 @@ Zvolené hodnoty (pojmenované konstanty v `src/game/feedback/index.ts`). Každ�
 | `correct` | sinus 523,25 Hz (C5) 90 ms, hned po něm sinus 783,99 Hz (G5) 140 ms, vrchol 0,3 |
 | `wrong` | trojúhelník 196 Hz (G3), 220 ms, vrchol 0,3 |
 | `postcard` | sinus 523,25, 659,25 a 783,99 Hz (C dur) současně, 500 ms, vrchol 0,18 na hlas |
+| `coin` | trojúhelník 1318,51 Hz (E6) 50 ms, hned po něm trojúhelník 1760 Hz (A6) 90 ms, vrchol 0,2 |
 
 Tóny se plánují do kontextu ve stavu `running`, nebo když `unlock()` požádal o obnovu v tomtéž synchronním běhu kódu (příznak se maže v microtasku, tedy po návratu z aktuálního listeneru nebo při prvním `await`). Nový i obnovovaný kontext přejde do `running` až asynchronně, takže `play` ve stejném handleru jako `unlock()` (např. první volba po obnovené otázce) zazní hned po rozběhnutí. V pozdější úloze kontext, který neběží (`suspended`, `interrupted`, `closed`, i po odmítnutém nebo nedokončeném `resume()`), oscilátor nedostane, aby podněty z doby pozastavení nezazněly po obnovení najednou. Vibrace se tím nemění. Když se `resume()` nedaří (například během hovoru na iOS), může po pozdějším obnovení zaznít nejvýš jeden podnět za každý takový pokus o odemčení. Toto riziko je přijaté.
 
@@ -211,7 +213,7 @@ Tóny se plánují do kontextu ve stavu `running`, nebo když `unlock()` požád
 
 ### P9 Vibrace
 
-- **S9.1** `correct` vibruje 25 ms a `postcard` 35 ms přes `navigator.vibrate`, jen když je vibrace zapnutá a API existuje. `choice` a `wrong` nevibrují.
+- **S9.1** `correct` vibruje 25 ms, `postcard` 35 ms a `coin` 15 ms přes `navigator.vibrate`, jen když je vibrace zapnutá a API existuje. `choice` a `wrong` nevibrují.
 - **S9.2** Vibrace nezávisí na zvuku ani na `unlock()`. Během `muteForAd()` se nevibruje.
 - **S9.3** Bez `navigator.vibrate` nebo při vypnutém nastavení se nic neděje a nic nehází.
 

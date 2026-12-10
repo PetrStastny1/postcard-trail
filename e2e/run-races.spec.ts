@@ -230,11 +230,11 @@ test('a pause opened while the third scene loads offers the skip once the scene 
   await page.keyboard.press('Escape')
   const pause = page.getByRole('dialog', { name: 'Paused' })
   await expect(pause).toBeVisible()
-  await expect(pause.getByRole('button', { name: 'Skip with a video' })).toHaveCount(0)
+  await expect(pause.getByRole('button', { name: 'Skip the question' })).toHaveCount(0)
   await pause.getByRole('button', { name: 'Continue' }).focus()
 
   await thirdScene.release()
-  await expect(pause.getByRole('button', { name: 'Skip with a video' })).toBeVisible()
+  await expect(pause.getByRole('button', { name: 'Skip the question' })).toBeVisible()
   await expect(pause.getByRole('button', { name: 'Continue' })).toBeFocused()
 })
 

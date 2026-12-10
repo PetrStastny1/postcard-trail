@@ -1,979 +1,461 @@
-/* Game screen derived from docs/design/prototype/question.css. Values come only from tokens.css. */
+/*
+ * Game screen and the windows over it, variant B "Window onto the city" (docs/design/STYLE.md, FEEL.md). Colours, type,
+ * spacing, radii and sizes come only from tokens.css, which sets them for each frame; the prototype
+ * docs/design/variants/b/index.html is the look, never the code. Media conditions cannot read custom properties, so the
+ * frame limits are written out; the few one-off geometric values left (the stamp's perforation, the confetti, the 3D
+ * turn of the card) say why where they stand.
+ */
+
+/* ---------- Materials ---------- */
+
+.play .glass,
+.play-pill,
+.play-title,
+.trail,
+.streak,
+.stake,
+.timer,
+.tally,
+.play-icon-button.glass,
+.pause-hint {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Where the browser cannot blur behind the glass, it is almost opaque instead (STYLE § Materiály). */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .play,
+  .game-window {
+    --glass: var(--glass-solid);
+  }
+}
+
+/* ---------- Frame ---------- */
+
+/*
+ * Full-height frame inside the screen slot. The scene's size depends on the viewport and, on a small frame, on the
+ * question (questionFit.ts); never on the state.
+ */
+.play {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+  background: var(--backdrop-fallback);
+  color: var(--ink);
+  font-family: var(--font-text);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The copy of the screen that questionFit.ts measures on; it is never painted. */
+.play.is-measured {
+  position: fixed;
+  inset: 0 auto auto 0;
+  visibility: hidden;
+}
+
+.play.is-measured * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* The city itself is the backdrop: the scene, blurred and washed, behind everything. */
+.play-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.play-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop-veil);
+}
+
+/* Larger than the frame, so the blur has no soft edge inside it. */
+.play-backdrop-art {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: var(--backdrop-blur);
+  animation: backdrop-in var(--duration-scene-in) var(--ease-out) both;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
 
 .play button:disabled {
   cursor: default;
 }
 
-/* Drawn inside the button, so no part of it falls past the bar's gold rule or is cut off. */
-.play-bar button:focus-visible {
-  outline-offset: calc(var(--focus-ring) * -1);
-  box-shadow: none;
+.play :focus-visible,
+.game-window :focus-visible {
+  outline: var(--focus-width) solid var(--focus-line);
+  outline-offset: var(--focus-gap);
+  box-shadow: var(--focus-halo-b);
 }
 
-/* Full-height frame inside the screen slot. The scene size depends only on the viewport, never on the state. */
-.play {
-  --side: max(var(--space-4), env(safe-area-inset-left), env(safe-area-inset-right));
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 100%;
+/* ---------- Buttons: solid, with a ledge that the press takes away ---------- */
+
+.play .play-button,
+.game-window .play-button {
+  --face: var(--sheet);
+  --rim: var(--sheet);
+  --ledge-color: var(--ledge-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--icon-hit);
+  padding: 0 var(--space-4-5);
+  border: var(--border) solid var(--rim);
+  border-radius: var(--radius-full);
+  background: var(--face);
+  color: var(--ink);
+  box-shadow: 0 var(--ledge) 0 var(--ledge-color);
+  font-size: var(--type-control);
+  font-weight: var(--weight-control);
+  line-height: var(--leading-tight);
+  transition:
+    transform var(--duration-press) var(--ease),
+    box-shadow var(--duration-press) var(--ease);
 }
+
+@media (hover: hover) {
+  .play .play-button:not(:disabled):hover,
+  .game-window .play-button:not(:disabled):hover {
+    transform: translateY(calc(var(--lift) * -1));
+    box-shadow: 0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-color);
+  }
+}
+
+/*
+ * A raised button keeps its hit area down to where it stood, so a pointer resting on its lower edge does not drop it
+ * and lift it again in a loop.
+ */
+:is(.play .play-button, .game-window .play-button, .play-icon-button:not(.zoom-button), .window-bar-glass :is(.icon-button, .window-home)) {
+  position: relative;
+}
+
+@media (hover: hover) {
+  :is(.play .play-button, .game-window .play-button, .play-icon-button, .window-bar-glass :is(.icon-button, .window-home)):not(:disabled):hover::after {
+    content: '';
+    position: absolute;
+    /* The inset counts from inside the border, so the border is added to reach the button's outer edge. */
+    inset: calc(var(--border) * -1) calc(var(--border) * -1) calc((var(--lift) + var(--border)) * -1);
+  }
+}
+
+.play .play-button:not(:disabled):active,
+.game-window .play-button:not(:disabled):active {
+  transform: translateY(var(--ledge));
+  box-shadow: 0 0 0 var(--ledge-color);
+}
+
+.play .play-button:focus-visible,
+.game-window .play-button:focus-visible {
+  box-shadow:
+    0 var(--ledge) 0 var(--ledge-color),
+    var(--focus-halo-b);
+}
+
+.play .play-button.primary,
+.game-window .play-button.primary {
+  --face: var(--accent);
+  --rim: var(--accent-ledge);
+  --ledge-color: var(--accent-ledge);
+  min-height: var(--primary-hit);
+  font-size: var(--type-primary);
+  font-weight: var(--weight-strong);
+}
+
+.play-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.play-icon svg {
+  width: var(--glyph);
+  height: var(--glyph);
+}
+
+/* The coin is a game object, not an interface icon: its colours come from the palette. */
+.coin .coin-face {
+  fill: var(--accent);
+  stroke: var(--accent-ledge);
+  stroke-width: 1.5;
+}
+
+.coin .coin-ring {
+  fill: none;
+  stroke: var(--accent-ledge);
+  stroke-width: 1.5;
+}
+
+.coin .coin-bar {
+  stroke: var(--accent-ledge);
+  stroke-width: 1.75;
+}
+
+.play-icon-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--icon-hit);
+  min-width: var(--icon-hit);
+  height: var(--icon-hit);
+  min-height: var(--icon-hit);
+  padding: 0;
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  color: var(--ink);
+  box-shadow: 0 var(--ledge) 0 var(--ledge-white);
+  transition:
+    transform var(--duration-press) var(--ease),
+    box-shadow var(--duration-press) var(--ease);
+}
+
+@media (hover: hover) {
+  .play-icon-button:hover {
+    transform: translateY(calc(var(--lift) * -1));
+    box-shadow: 0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-white);
+  }
+}
+
+.play-icon-button:active {
+  transform: translateY(var(--ledge));
+  box-shadow: 0 0 0 var(--ledge-white);
+}
+
+.play-icon-button:focus-visible {
+  box-shadow:
+    0 var(--ledge) 0 var(--ledge-white),
+    var(--focus-halo-b);
+}
+
+.play-icon-button svg {
+  width: var(--glyph);
+  height: var(--glyph);
+}
+
+/* ---------- Bar: close, the city and the count in a glass pill, pause; the trail under it on a phone ---------- */
 
 .play-bar {
+  position: relative;
   display: grid;
-  grid-template-columns: var(--hit-target) 1fr var(--hit-target);
+  grid-template-columns: var(--icon-hit) minmax(0, 1fr) var(--icon-hit);
+  grid-template-rows: var(--bar-height) var(--trail-height);
   align-items: center;
-  padding: env(safe-area-inset-top) max(var(--space-2), env(safe-area-inset-right))
-    0 max(var(--space-2), env(safe-area-inset-left));
-  border-bottom: var(--frame-line);
-  background: var(--color-sky);
-  color: var(--color-ink);
+  column-gap: var(--bar-gap);
+  row-gap: var(--bar-gap);
+  padding: env(safe-area-inset-top) max(var(--bar-side), env(safe-area-inset-right)) var(--bar-gap) max(var(--bar-side), env(safe-area-inset-left));
 }
 
-/* The city and the question number in spaced serif capitals, as every bar title. */
+.play-bar > [data-focus-id='play-leave'] {
+  grid-area: 1 / 1;
+}
+
+.play-bar > .pause-button {
+  grid-area: 1 / 3;
+}
+
 .play-title {
+  display: contents;
   margin: 0;
+}
+
+.play-pill {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  height: var(--pill-height);
+  padding: 0 var(--space-4-5);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+}
+
+.play-city {
   overflow: hidden;
-  text-align: center;
+  font-size: var(--type-city);
+  font-weight: var(--weight-strong);
+  line-height: 1.1;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: var(--font-display);
-  font-size: var(--text-bar);
-  font-weight: var(--weight-display);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  font-variant-numeric: lining-nums;
 }
 
-.zoom-button {
-  display: inline-grid;
-  place-items: center;
-  width: var(--hit-target);
-  height: var(--hit-target);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: transparent;
+.play-count {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: var(--type-count);
+  font-weight: var(--weight-label);
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.zoom-button svg {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-/* Portrait: one scrolling column with the action row pinned to the bottom edge. */
-.play-main {
-  --portrait-reserve: 23rem;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  width: 100%;
-  max-width: var(--play-max-width);
-  min-height: 0;
-  margin: 0 auto;
-  padding: var(--space-2) var(--side) 0;
-  overflow-y: auto;
-  /* Scrolling a choice or focus into view keeps it clear of the pinned action row. */
-  scroll-padding-bottom: 6.5rem;
-}
-
-/* Route line with ten stops (three in the daily challenge) and a marker on the current one. */
-.trail-row {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--space-2);
-}
-
+/* Route of the game: ten stops on a dashed travel line, the results as ticks and crosses. */
 .trail {
+  grid-area: 2 / 1 / 3 / 4;
   position: relative;
   display: flex;
-  flex: 1;
   align-items: center;
   justify-content: space-between;
-  min-width: 0;
-  margin: 0 var(--space-1) 0 0;
-  padding: 0;
+  height: var(--trail-height);
+  margin: 0;
+  padding: 0 var(--space-2-5);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
   list-style: none;
 }
 
+/* The line runs between the centres of the first and the last stop. */
 .trail::before {
   content: '';
   position: absolute;
-  inset: 50% 0 auto;
-  height: var(--border-control);
-  background: var(--color-sea);
-  transform: translateY(-50%);
-}
-
-.trail li {
-  position: relative;
-  width: 10px;
-  height: 10px;
-  border: var(--border-control) solid var(--color-sea);
-  border-radius: var(--radius-full);
-  background: var(--color-paper);
-}
-
-.trail .done {
-  background: var(--color-sea);
-}
-
-.trail .current {
-  width: 18px;
-  height: 18px;
-  border: var(--border) solid var(--color-gold-text);
-  background: var(--color-accent);
-}
-
-/* Labels in small spaced capitals: the level in gold on the sandstone, the streak in sea blue. */
-.difficulty,
-.streak {
-  margin: 0;
-  padding: 0 var(--space-2);
-  border: var(--border-control) solid var(--color-gold-text);
-  border-radius: var(--radius-full);
-  color: var(--color-gold-text);
-  font-size: var(--text-small);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-chip);
-  line-height: 1.5;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.streak {
-  border-color: var(--color-sea);
-  background: var(--color-sea);
-  color: var(--color-on-sea);
-}
-
-.scene {
-  display: flex;
-  flex: none;
-  justify-content: center;
-}
-
-.scene-box {
-  position: relative;
-  width: min(100%, max(11rem, 100dvh - var(--portrait-reserve)));
-}
-
-.scene-frame {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
-}
-
-/* A final scene has no description band below it to round its lower corners. */
-.scene-frame:only-child {
-  border-radius: var(--radius-md);
-}
-
-/*
- * The gallery frame of every illustration (the game, the result, the zoom, the question detail, the collection and the
- * summary): a gold line, a light mat with a fine inner gold line, and a soft shadow on the wall.
- */
-.scene-frame,
-.zoom-art,
-.postcard-art {
-  padding: var(--frame-mat);
-  border: var(--frame-line);
-  background: var(--frame-color);
-  box-shadow: var(--frame-inner), var(--frame-shadow);
-}
-
-.scene-art {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  animation: scene-in var(--duration-scene-in) var(--ease-out);
-}
-
-/* §8: the next scene comes out of the morning light, as the camera settles on it after the flight. */
-@keyframes scene-in {
-  from {
-    opacity: 0.2;
-    filter: brightness(1.6) saturate(0.6);
-    transform: scale(1.04);
-  }
-}
-
-.scene-caption {
-  display: flex;
-  align-items: center;
-  min-height: 2.5rem;
-  margin: 0;
-  padding: var(--space-1) var(--space-3);
-  border: var(--frame-line);
-  border-top: 0;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  background: var(--color-paper-deep);
-  color: var(--color-ink);
-  font-size: var(--text-small);
-  line-height: var(--leading-tight);
-}
-
-/* Over the picture a light ring around the sea-blue edge parts the button from any scene, dark or light. */
-.zoom-button {
-  position: absolute;
-  right: calc(var(--frame-mat) + var(--space-2));
-  bottom: calc(var(--frame-mat) + var(--space-2));
-  border: var(--border-control) solid var(--color-sea);
-  background: var(--color-surface);
-  box-shadow: 0 0 0 var(--space-1) var(--color-surface);
-  color: var(--color-ink);
-}
-
-/*
- * Over the picture the ring is drawn inside the button, over its sea-blue edge and the outer part of its light face, so
- * wherever the ring is looked at across it changes light to dark, whatever the scene behind, and the light face still
- * frames the icon. The white halo outside parts the button from a dark picture.
- */
-.scene-frame .zoom-button:focus-visible {
-  outline-width: calc(var(--focus-ring) * 2);
-  outline-offset: calc(var(--focus-ring) * -2);
-  box-shadow: 0 0 0 var(--focus-ring) var(--color-focus-halo);
-}
-
-.scene-loading,
-.scene-error {
-  position: absolute;
-  inset: 0;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  background: var(--color-paper-deep);
-  text-align: center;
-  font-weight: var(--weight-semibold);
-}
-
-.scene-loading-bar {
-  width: 40%;
-  height: 6px;
-  border-radius: var(--radius-full);
-  background: linear-gradient(90deg, var(--color-sea) 0 35%, var(--color-separator) 35%);
-}
-
-.scene-error p {
-  margin: 0;
-}
-
-.scene-error-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-}
-
-/* Panel: question, choices and the action row form one group. */
-.panel {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.question {
-  margin: 0;
-  font-size: var(--text-question);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-}
-
-/* Focused by the screen for keyboard and screen reader users; it is not a control, so it gets no focus ring. */
-.question:focus {
-  outline: none;
-}
-
-.choices {
-  display: grid;
-  flex: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin: 0;
-  padding: var(--space-2) 0 0;
-  list-style: none;
-}
-
-/* Set by the screen when a choice name does not fit two columns. Names never break inside a word. */
-.choices.is-stacked {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.choice {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-2);
-  width: 100%;
-  height: 100%;
-  min-height: var(--choice-height);
-  padding: var(--space-1) var(--space-2);
-  border: var(--border-control) solid var(--color-sea);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  text-align: left;
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-tight);
-  transition: background-color var(--duration-choice) var(--ease-out);
-}
-
-.choice-label {
-  min-width: 0;
-  overflow-wrap: normal;
-  hyphens: manual;
-}
-
-.choice:hover:not(:disabled) {
-  background: var(--color-sky);
-}
-
-/* The shortcut as a serif numeral in a gold ring, as in variant B. */
-.choice-key {
-  display: inline-grid;
-  place-items: center;
-  width: var(--choice-key);
-  height: var(--choice-key);
-  border: var(--frame-line);
-  border-radius: var(--radius-full);
-  color: var(--color-gold-text);
-  font-family: var(--font-display);
-  font-size: calc(var(--choice-key) * 0.62);
-  font-weight: var(--weight-semibold);
-  line-height: 1;
-}
-
-/*
- * The result symbol takes the place of the key circle, whose shortcut is off after the answer. It never covers the
- * name and needs no width of its own, so the names keep the lines they had in the question.
- */
-.choice-mark:empty {
-  display: none;
-}
-
-.choice-mark {
-  position: absolute;
   top: 50%;
-  inset-inline-start: var(--space-2);
-  transform: translateY(-50%);
+  right: calc(var(--space-2-5) + var(--route-dot) / 2);
+  left: calc(var(--space-2-5) + var(--route-dot) / 2);
+  border-top: var(--border) dashed var(--route-line);
+}
+
+.trail-stop {
+  position: relative;
   display: grid;
+  flex: none;
   place-items: center;
-  width: var(--choice-key);
-  height: var(--choice-key);
-  border: var(--border) solid currentColor;
-  border-radius: var(--radius-full);
-  background: var(--color-on-ink);
+  width: var(--route-dot);
+  height: var(--route-dot);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--on-fill);
+  box-shadow: 0 0 0 var(--route-ring) var(--sheet);
 }
 
-.choice-mark svg {
-  width: 14px;
-  height: 14px;
-  stroke-width: 3.5;
-}
-
-.choice.is-correct {
-  border-color: var(--color-correct);
-  background: var(--color-correct);
-  color: var(--color-on-correct);
-}
-
-.choice.is-correct .choice-mark {
-  color: var(--color-correct);
-}
-
-.choice.is-wrong {
-  border-color: var(--color-wrong);
-  background: var(--color-wrong);
-  color: var(--color-on-wrong);
-}
-
-.choice.is-wrong .choice-mark {
-  color: var(--color-wrong);
-}
-
-.choice.is-correct .choice-key,
-.choice.is-wrong .choice-key {
-  border-color: currentColor;
-  color: inherit;
-}
-
-/* Inactive choices: after the answer and while the scene loads. Contrast stays AA. */
-[data-state='result'] .choice:not(.is-correct, .is-wrong),
-[data-state='loading'] .choice {
-  border-color: var(--color-ink-soft);
-  background: var(--color-paper);
-  color: var(--color-ink-soft);
-}
-
-[data-state='result'] .choice:not(.is-correct, .is-wrong) .choice-key,
-[data-state='loading'] .choice-key {
-  border-color: var(--color-ink-soft);
-  color: var(--color-ink-soft);
-}
-
-/* 50:50 keeps the slot so the grid and the remaining shortcuts do not move. */
-.choice.is-removed {
-  border-style: dashed;
-  border-color: var(--color-ink-soft);
-  background: transparent;
-}
-
-.choice.is-removed > * {
-  visibility: hidden;
-}
-
-.action-row {
-  position: sticky;
-  bottom: 0;
-  display: flex;
-  flex: none;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-height: var(--hit-target);
-  margin: 0 calc(var(--side) * -1);
-  padding: var(--space-2) var(--side) max(var(--space-3), env(safe-area-inset-bottom));
-  border-top: var(--frame-line);
-  background: var(--color-paper);
-}
-
-/* Set by the screen while content continues below the pinned row. */
-.action-row.has-more {
-  box-shadow: 0 -12px 12px -10px color-mix(in srgb, var(--color-ink) 45%, transparent);
-}
-
-.timer {
-  display: flex;
-  flex: 1 1 7rem;
-  align-items: center;
-  gap: var(--space-2);
-  font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums;
-}
-
-.timer-icon {
-  display: flex;
-  flex: none;
-}
-
-.timer svg {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-.timer-track {
-  flex: 1;
-  height: 8px;
-  overflow: hidden;
-  border: 1px solid var(--color-sea);
-  border-radius: var(--radius-full);
-  background: var(--color-sky);
-}
-
-.timer-fill {
-  display: block;
-  width: 72%;
-  height: 100%;
-  background: var(--color-sea);
-}
-
-.lifelines {
-  position: relative;
-  display: flex;
-  gap: var(--space-2);
-}
-
-/*
- * Brief §6: a one-time label next to 50:50 on the second stop. It floats over the time bar inside the action row, so it
- * covers no choice and nothing moves when it goes; the screen sets --hint-room so the seconds stay in view.
- */
-.lifeline-hint {
-  position: absolute;
-  top: 50%;
-  right: calc(100% + var(--space-1));
-  width: max-content;
-  max-width: var(--hint-room, 12rem);
-  /* "Removes" needs the whole room on a 320 px screen, so the side padding stays at --space-1. */
-  padding: var(--space-1);
-  border-radius: var(--radius-sm);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-  /* One line takes its own width, so centring only shows where the room is narrow and the label wraps. */
-  text-align: center;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.lifeline-hint[hidden] {
-  display: none;
-}
-
-.lifeline {
-  min-width: var(--hit-target);
-  min-height: var(--control-height);
-  padding: 0 var(--space-3);
-  border: var(--border-control) solid var(--color-sea);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  font-weight: var(--weight-bold);
-}
-
-.lifeline:disabled {
-  border-color: var(--color-ink-soft);
-  background: transparent;
-  color: var(--color-ink-soft);
-}
-
-.lifeline.is-used {
-  border-style: dashed;
-  text-decoration: line-through;
-}
-
-.result {
-  display: none;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 var(--space-3);
-  width: 100%;
-}
-
-/*
- * Positioned, so the verdict lies above the sentence: where the system font is taller than the sentence's line height
- * (DejaVu Sans on Linux), the box of its first line reaches up into the verdict's.
- */
-.result-verdict {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  margin: 0;
-  font-weight: var(--weight-bold);
-}
-
-.result-icon svg {
-  display: block;
-  width: var(--icon-size);
-  height: var(--icon-size);
+.trail-stop svg {
+  width: 58%;
+  height: 58%;
   stroke-width: 3;
 }
 
-[data-verdict='correct'] .result-verdict {
-  color: var(--color-correct);
+.trail-stop.is-correct {
+  background: var(--correct);
 }
 
-[data-verdict='wrong'] .result-verdict {
-  color: var(--color-wrong);
+.trail-stop.is-wrong,
+.trail-stop.is-timeout {
+  background: var(--wrong);
 }
 
-.result-sentence {
-  grid-column: 1;
-  margin: 0;
-  font-size: var(--text-control);
-  line-height: var(--leading-tight);
+/* A skipped question leaves an empty circle with a dashed edge: it neither right nor wrong. */
+.trail-stop.is-skipped {
+  border: var(--border) dashed var(--ink-soft);
+  background: var(--sheet);
 }
 
-/* Shown only in the portrait result, where it takes the place of the scene corner's zoom. */
-.result-zoom {
-  display: none;
-  position: static;
+/* Stops ahead are 60 % of a played one (STYLE § Trasa). */
+.trail-stop.ahead {
+  width: calc(var(--route-dot) * 0.6);
+  height: calc(var(--route-dot) * 0.6);
+  box-shadow: inset 0 0 0 var(--route-ring) var(--route-line);
 }
 
-.next {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+.trail-stop.current {
+  width: var(--route-dot-now);
+  height: var(--route-dot-now);
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 var(--route-ring) var(--ink),
+    0 0 0 var(--route-halo) var(--accent-halo);
 }
 
-/*
- * Portrait result: the screen scrolls to the end of the result, which a long question, stacked choices or a long
- * sentence can push the scene's corner under the bar for. The zoom moves into the band, in the row of the verdict above
- * Next, so the sentence keeps its width and the band grows by the button's height at most.
- */
-@media (orientation: portrait) {
-  [data-state='result'] .scene-frame .zoom-button {
-    display: none;
-  }
-
-  .result-zoom {
-    display: inline-grid;
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .next {
-    grid-row: 2;
-  }
+.trail-stop.current svg {
+  stroke-width: 2.25;
 }
 
-.play .primary,
-.play .secondary {
-  min-width: 6rem;
+.trail-stop.current.is-correct,
+.trail-stop.current.is-wrong,
+.trail-stop.current.is-timeout {
+  color: var(--on-fill);
+  animation: pop var(--duration-pop) var(--spring);
 }
 
-/* States */
-[data-state='loading'] .scene-loading,
-[data-state='error'] .scene-error {
-  display: flex;
+.trail-stop.current.is-correct {
+  background: var(--correct);
+  box-shadow:
+    0 0 0 var(--route-ring) var(--sheet),
+    0 0 0 var(--route-halo) var(--correct-halo);
 }
 
-[data-state='loading'] .timer-fill {
-  width: 100%;
+.trail-stop.current.is-wrong,
+.trail-stop.current.is-timeout {
+  background: var(--wrong);
+  box-shadow:
+    0 0 0 var(--route-ring) var(--sheet),
+    0 0 0 var(--route-halo) var(--wrong-halo);
 }
 
-[data-state='loading'] .zoom-button,
-[data-state='error'] .zoom-button,
-[data-state='error'] .pause-button,
-[data-state='error'] .difficulty,
-[data-state='error'] .streak,
-[data-state='error'] .panel {
-  visibility: hidden;
+.trail-stop.current.is-skipped {
+  box-shadow:
+    0 0 0 var(--route-ring) var(--sheet),
+    0 0 0 var(--route-halo) var(--route-line);
 }
 
-[data-state='error'] .scene-caption {
-  display: none;
-}
-
-[data-state='error'] .scene-frame {
-  border-radius: var(--radius-md);
-}
-
-[data-streak='hidden'] .streak,
-[data-state='result'] .timer,
-[data-state='result'] .lifelines,
-[data-untimed='true'] .timer,
-[data-untimed='true'] [data-lifeline='time'] {
-  display: none;
-}
-
-[data-untimed='true'] .action-row {
-  justify-content: flex-end;
-}
-
-[data-state='result'] .result {
-  display: grid;
-}
-
-/* Landscape: scene on the left sized by the height, the panel on the right scrolls when text is long. */
-@media (orientation: landscape) {
-  .play-main {
-    display: grid;
-    grid-template-areas: 'trail trail' 'scene panel';
-    grid-template-columns: minmax(0, min(50%, 100dvh - var(--landscape-reserve))) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: var(--space-2) var(--space-4);
-    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
-    overflow: hidden;
-  }
-
-  .trail-row {
-    grid-area: trail;
-  }
-
-  .scene {
-    grid-area: scene;
-    align-items: flex-start;
-  }
-
-  .scene-box {
-    width: min(100%, 100dvh - var(--landscape-reserve));
-  }
-
-  /*
-   * The scene column does not scroll, so the caption keeps the two lines the reserve above counts with. The whole
-   * description is in the image's alt text and under the enlarged scene.
-   */
-  .scene-box .scene-caption {
-    height: calc(var(--text-small) * var(--leading-tight) * 2 + var(--space-1) * 2);
-  }
-
-  .scene-box .scene-caption-text {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  /*
-   * A scroller clips what lies outside it, so the panel reaches past its column by the width of the focus ring and its
-   * halo; the choices, lifelines and Next at its edges keep their whole ring.
-   */
-  .panel {
-    grid-area: panel;
-    justify-content: safe center;
-    min-height: 0;
-    max-height: 100%;
-    margin-inline: calc(var(--focus-ring) * -2);
-    padding-inline: calc(var(--focus-ring) * 2);
-    overflow-y: auto;
-    scroll-padding-bottom: 6.5rem;
-  }
-
-  /*
-   * Covers the part of a question line the scrolled panel cuts at its top edge (`--cut-line`, set by the screen), so no
-   * line shows sliced in half above the result. Painted over the text rather than masking the panel, so the verdict and
-   * the sentence never sit under a mask (K15). It takes no room: the negative margin returns its height and the gap.
-   */
-  .panel::before {
-    content: '';
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    flex: none;
-    height: var(--cut-line, 0px);
-    margin-bottom: calc(var(--cut-line, 0px) * -1 - var(--space-2));
-    background: var(--color-paper);
-    pointer-events: none;
-  }
-
-  .action-row {
-    margin: 0;
-    padding: var(--space-2) 0 0;
-    border-top: 0;
-  }
-
-  /*
-   * The narrow panel leaves the 50:50 hint little room beside the seconds; slimmer lifelines keep it to two lines in a
-   * wider system font (DejaVu Sans on Linux), so it stays inside the action row.
-   */
-  .lifeline {
-    padding-inline: var(--space-2);
-  }
-
-  /* The narrow panel gives the sentence its full width, so a long one stays clear of the choices above it. */
-  .result {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-1) var(--space-3);
-  }
-
-  .result-sentence {
-    grid-column: 1 / -1;
-  }
-
-  .next {
-    grid-row: 1;
-  }
-
-  /*
-   * The panel's gap already separates the result from the choices. The result scrolls with them instead of staying
-   * pinned, so a long sentence under tall choices never covers one; the screen scrolls the panel to the result.
-   */
-  [data-state='result'] .action-row {
-    position: static;
-    padding-top: 0;
+@keyframes pop {
+  50% {
+    transform: scale(1.05);
   }
 }
 
-/*
- * K15: a short landscape screen cannot hold four tall choices and a long sentence at once. The result keeps the
- * chosen and the correct choice and lets the others go, so both, the verdict, the whole sentence and Next stay in view
- * right after the answer; the panel scrolls the question away instead. Taller screens show all four.
- */
-@media (orientation: landscape) and (max-height: 30rem) {
-  [data-state='result'] .choices > li:not(:has(.is-correct, .is-wrong)) {
-    display: none;
-  }
-
-  /* After the time ran out only the correct choice is left; it takes the row, so a short name is not broken in half of it. */
-  [data-state='result'] .choices:not(:has(.is-wrong)) > li:has(.is-correct) {
-    grid-column: 1 / -1;
-    justify-self: start;
-    min-width: calc((100% - var(--space-2)) / 2);
-  }
-}
-
-/* Narrow phones: tighter insets keep two columns for longer names. */
-@media (max-width: 359px) {
-  .play {
-    --side: max(var(--space-3), env(safe-area-inset-left), env(safe-area-inset-right));
-  }
-
-  .choice {
-    gap: 6px;
-    padding-inline: 6px;
-  }
-
-  .choice-mark {
-    inset-inline-start: 6px;
-  }
-
-  /*
-   * The 50:50 hint gets the room beside the seconds for its longest word ("Removes", "Odebere") in a wider system font
-   * (DejaVu Sans on Linux) too.
-   */
-  .lifeline {
-    padding-inline: var(--space-1);
-  }
-}
-
-/* Brief §6: the third stop shows the marker moving one step along the route. */
+/* Brief §6: the third question shows how the marker moves along the route; the screen measures the step. */
 .trail[data-advance] .current {
-  animation: trail-advance calc(var(--duration-scene) * 4) var(--ease-out) 2;
+  animation: trail-advance var(--duration-trail-step) var(--ease);
 }
 
 @keyframes trail-advance {
-  0% {
-    transform: translateX(-200%);
+  from {
+    transform: translateX(calc(var(--trail-step, 0px) * -1));
   }
-
-  60% {
-    transform: translateX(0) scale(1.4);
-  }
-}
-
-/* The page's own scrollers signal more content with the shadow above the action row, not with a fade. */
-.play-main.has-more,
-.panel.has-more,
-.action-row.has-more {
-  mask-image: none;
-}
-
-/* Route that could not load: only the bar, the sentence, "Try again" and Home. */
-.route-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--side);
-  text-align: center;
-  font-weight: var(--weight-semibold);
-}
-
-.route-error p {
-  margin: 0;
-}
-
-/* Pause and "continues in another tab" windows. */
-.pause-position {
-  margin: 0;
-  font-size: var(--text-control);
-  font-weight: var(--weight-semibold);
-}
-
-.pause-actions {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-6) var(--window-side);
-}
-
-/* Continue is the one filled action, as tall as every other; the sheet stays as narrow as the confirmation's. */
-.pause-actions .primary {
-  min-height: var(--primary-height);
-}
-
-@media (min-width: 48rem) and (min-height: 28rem) {
-  dialog.window.pause-window {
-    max-width: var(--narrow-sheet-width);
-  }
-}
-
-.elsewhere-body {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-6) var(--window-side);
-}
-
-.elsewhere-text {
-  margin: 0;
-  font-weight: var(--weight-semibold);
-}
-
-/* The enlarged scene fills the whole viewport, also where other windows float as sheets. */
-dialog.window.zoom-window,
-dialog.window.zoom-window[open] {
-  max-width: none;
-  height: 100dvh;
-  max-height: 100dvh;
-  margin: 0;
-  border-radius: 0;
-  background: var(--color-paper);
-}
-
-.zoom-scene {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  margin: 0;
-  padding: var(--space-2) var(--window-side) max(var(--space-2), env(safe-area-inset-bottom));
-}
-
-.zoom-art {
-  display: block;
-  min-height: 0;
-  max-width: 100%;
-  max-height: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  border-radius: var(--radius-md);
-}
-
-.zoom-scene .scene-caption {
-  border-top: var(--frame-line);
-  border-radius: var(--radius-md);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .choice {
-    transition: none;
-  }
-
-  .scene-art,
-  .trail[data-advance] .current {
-    animation: none;
-  }
-}
-
-:root[data-reduced-motion='true'] .choice {
-  transition: none;
-}
-
-:root[data-reduced-motion='true'] .scene-art,
-:root[data-reduced-motion='true'] .skip-wait .scene-loading-bar::before,
-:root[data-reduced-motion='true'] .trail[data-advance] .current {
-  animation: none;
 }
 
 /*
- * Brief §6: a one-time label that the skip for a video is in the pause. It hangs below the bar over the trail row,
- * aligned to the trail row's right edge, so it covers no choice and no control and stays in the content column on a
- * wide screen; it lets clicks through. It looks like the 50:50 hint, navy on the cream of the screen.
+ * Brief §6: a one-time label that skipping is in the pause. It hangs below the bar over the right end of the trail, so it
+ * covers no choice and no control; it lets clicks through.
  */
-.play-bar {
-  position: relative;
-}
-
 .pause-hint {
-  --hint-right: calc((100% - min(100%, var(--play-max-width))) / 2 + var(--side));
   position: absolute;
   z-index: 1;
-  /* Level with the trail row. */
-  top: calc(100% + var(--space-2));
-  right: var(--hint-right);
+  /* On a phone it lies level with the trail, which it covers for a moment. */
+  top: calc(100% - var(--bar-gap) - var(--trail-height));
+  right: var(--bar-side);
+  display: flex;
+  align-items: center;
   width: max-content;
-  max-width: calc(100% - 2 * var(--hint-right));
-  /* As tall as the bordered difficulty and streak pills it lies over, so they do not peek out below. */
-  padding: calc(var(--space-1) + var(--border)) calc(var(--space-2) + var(--border));
-  border-radius: var(--radius-sm);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+  max-width: calc(100% - 2 * var(--bar-side));
+  height: var(--trail-height);
+  padding: 0 var(--space-3-5);
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--on-fill);
+  font-size: var(--type-count);
+  font-weight: var(--weight-label);
+  line-height: 1.2;
   text-align: center;
   pointer-events: none;
 }
@@ -982,191 +464,1218 @@ dialog.window.zoom-window[open] {
   display: none;
 }
 
-/*
- * A computer: the scene grows with the window height as far as the panel's minimum width allows. The route line stays
- * under the bar, level with the pause hint, and the scene with the panel centres in the height below it, so a large
- * monitor keeps no empty band under them; the panel centres on the scene rather than on the whole column.
- * `contain: size` keeps the panel out of the row height, so the row is as tall as the scene and a long result scrolls
- * inside the panel as before. The sizes live on `.play`, so the pause hint in the bar lines up with the block.
- */
-@media (orientation: landscape) and (min-width: 64rem) and (min-height: 45rem) {
-  .play {
-    --panel-min: 30rem;
-    --panel-max: 46rem;
-    /* Clear of the window edges as on the approved 1440 × 900 screen; a 1024 px window keeps its room for the scene. */
-    --block-side: clamp(var(--side), (100vw - 64rem) / 8, var(--space-8));
-    --scene-side: min(100dvh - var(--landscape-reserve) - var(--space-6), 100vw - 2 * var(--block-side) - var(--space-6) - var(--panel-min));
-    --panel-width: clamp(var(--panel-min), 100vw - 2 * var(--block-side) - var(--space-6) - var(--scene-side), var(--panel-max));
-    --block-width: calc(var(--scene-side) + var(--space-6) + var(--panel-width));
-  }
-
-  .play-main {
-    grid-template-areas: 'trail trail' '. .' 'scene panel' '. .';
-    grid-template-columns: var(--scene-side) var(--panel-width);
-    /* Where the panel's width, not the height, limits the scene, the scene keeps close under the route line. */
-    grid-template-rows: auto minmax(0, var(--space-8)) auto minmax(0, 1fr);
-    justify-content: center;
-    gap: 0 var(--space-6);
-    max-width: none;
-  }
-
-  .trail-row {
-    margin-bottom: var(--space-2);
-  }
-
-  .scene-box {
-    width: 100%;
-  }
-
-  .panel {
-    contain: size;
-  }
-
+@media (min-aspect-ratio: 1/1) {
   .pause-hint {
-    --hint-right: calc((100% - var(--block-width)) / 2);
+    top: calc(100% - var(--bar-gap) + var(--space-1));
+    height: auto;
+    padding: var(--space-1-5) var(--space-3);
   }
 }
 
-/* Skip for a video: the confirmation, the blocked wait and the outcome take the place of the pause. */
-.skip-body {
+/* ---------- Stage: card, scene, choices and the action row ---------- */
+
+.play-main {
   display: grid;
-  gap: var(--space-4);
-  padding: var(--space-6) var(--window-side);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(var(--scene-min), 1fr) auto auto;
+  grid-template-areas: 'card' 'scene' 'choices' 'bar';
+  gap: var(--bar-gap);
+  min-height: 0;
+  padding: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none;
 }
 
-.skip-text {
+/* The stage scrolls only where a small frame leaves no other way; the signal is a soft shade over the pinned row, not a fade. */
+.play-main.has-more {
+  mask-image: none;
+  /* A choice that Tab scrolls into view stops above the pinned row, with room for its ledge and focus ring. */
+  scroll-padding-bottom: calc(var(--primary-hit) + var(--bar-bottom) + var(--ledge) + var(--focus-width) + var(--focus-gap));
+}
+
+.play-main.has-more > .action-row {
+  box-shadow: var(--shade-more);
+}
+
+/* ---------- Question card, which turns into the result ---------- */
+
+.card {
+  grid-area: card;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--card-min);
+  padding: var(--card-pad);
+  border-radius: var(--radius-sheet);
+  background-color: var(--sheet);
+  box-shadow: 0 var(--ledge-sheet) 0 var(--ledge-card);
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1-5);
+  font-size: var(--type-level);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-level);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.difficulty {
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-label);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.lifeline-hint {
+  margin-left: auto;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: var(--weight-label);
+}
+
+.lifeline-hint[hidden] {
+  display: none;
+}
+
+/* Focused by the screen for keyboard and screen reader users; it is not a control, so it gets no focus ring. */
+.question {
   margin: 0;
-  font-weight: var(--weight-semibold);
+  font-size: var(--type-question);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-question);
+  line-height: var(--leading-question);
 }
 
-.skip-wait-text:focus {
+.question:focus {
   outline: none;
 }
 
-/* Brief §10: both buttons have the same size and colour, side by side where they fit, else "Back to the answer" on top. */
-.skip-body {
-  container-type: inline-size;
+/* The time as a fuse along the lower edge of the card. */
+.fuse {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--fuse);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+  background: var(--mist);
 }
 
-.skip-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+.timer-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  transition: width var(--duration-tick) linear;
 }
 
-/* Two 12rem buttons and the gap. */
-@container (width < 25.25rem) {
-  .skip-actions {
-    grid-template-columns: minmax(0, 1fr);
-  }
+[data-low='true'] .timer-fill {
+  background: var(--wrong);
+  transition:
+    width var(--duration-tick) linear,
+    background-color var(--duration-scrim) var(--ease);
+}
+
+[data-state='loading'] .timer-fill {
+  width: 100%;
+  transition: none;
 }
 
 /*
- * The blocked wait looks like the scene loading state: the bar above the centred line, in the middle of a full-screen
- * window too.
+ * After the answer the question stays for a screen reader, above the result. It keeps its width and wrapping: Chrome broke
+ * the lines of a later question by the widths of a text squeezed to a pixel.
  */
-.skip-wait {
-  min-height: 100%;
-  align-content: center;
-  justify-items: center;
-  text-align: center;
-}
-
-.skip-wait .scene-loading-bar {
+[data-state='result'] .card-ask {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
   overflow: hidden;
-  background: var(--color-separator);
+  clip-path: inset(50%);
 }
 
-.skip-wait .scene-loading-bar::before {
-  content: '';
+.result {
+  display: none;
+  --verdict: var(--correct);
+}
+
+[data-state='result'] .result {
   display: block;
-  width: 35%;
+  animation: flip var(--duration-flip) var(--ease) both;
+}
+
+/* The card turns over towards the player (STYLE § Pohyb); the perspective only shapes that turn. */
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-70deg);
+  }
+}
+
+[data-verdict='wrong'] .result {
+  --verdict: var(--wrong);
+}
+
+[data-verdict='timeout'] .result,
+[data-verdict='skipped'] .result {
+  --verdict: var(--ink-soft);
+}
+
+.result-verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  color: var(--verdict);
+  font-size: var(--type-verdict);
+  font-weight: var(--weight-heavy);
+  line-height: 1.2;
+}
+
+[data-verdict='timeout'] .result-verdict,
+[data-verdict='skipped'] .result-verdict {
+  color: var(--ink);
+}
+
+.result-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--result-icon);
+  height: var(--result-icon);
+  border-radius: 50%;
+  background: var(--verdict);
+  color: var(--on-fill);
+}
+
+.result-icon svg {
+  width: var(--glyph-small);
+  height: var(--glyph-small);
+  stroke-width: 3;
+}
+
+.result-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  color: var(--ink);
+  font-size: var(--type-note);
+  font-weight: var(--weight-strong);
+}
+
+.result-streak svg {
+  width: var(--glyph-chip);
+  height: var(--glyph-chip);
+  color: var(--flame);
+}
+
+.result-sentence {
+  margin: 0;
+  font-size: var(--type-sentence);
+  line-height: var(--leading-sentence);
+}
+
+/* Card motifs of the shop: they change neither the size nor the contrast of the text (STYLE § Odměny). */
+[data-card='ticket'] .card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--space-1-5);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--airmail);
+}
+
+[data-card='meridians'] .card {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%2312324D' stroke-opacity='.1' stroke-width='1'%3E%3Cpath d='M100 0C60 30 60 70 100 100M100 0C140 30 140 70 100 100M100 0C25 30 25 70 100 100M100 0C175 30 175 70 100 100M0 28Q100 18 200 28M0 50H200M0 72Q100 82 200 72'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+
+/* ---------- Scene with its chips ---------- */
+
+/* The scene takes the height the other parts leave and is square as far as it fits; a description under it takes its share. */
+.scene {
+  grid-area: scene;
+  justify-self: center;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  container-type: size;
+  /* The confetti round the sticker of a new piece is paint only; it must not make the stage scroll. */
+  contain: layout;
+}
+
+.scene-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-frame {
+  position: relative;
+  isolation: isolate;
+  flex: 0 1 min(100cqw, 100cqh);
+  width: auto;
+  min-height: var(--scene-min);
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: var(--radius-scene);
+  box-shadow:
+    0 0 0 var(--scene-rim) var(--tile-rim),
+    var(--shadow-scene);
+}
+
+.scene-art {
+  display: block;
+  width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: var(--color-ink);
+  object-fit: contain;
+  /* §8: the next scene comes out of the morning light, as the camera settles on it after the flight. */
+  animation: scene-in var(--duration-scene-in) var(--ease-out);
 }
 
-/* The bar moves only where the system does not ask for less motion; the Reduce motion setting stops it above. */
-@media (prefers-reduced-motion: no-preference) {
-  .skip-wait .scene-loading-bar::before {
-    animation: skip-wait-bar 1400ms var(--ease-in-out) infinite alternate;
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
   }
 }
 
-@keyframes skip-wait-bar {
+/* The gallery frame of the illustrations outside the game (question detail, collection, summary), which still wear it. */
+.postcard-art {
+  padding: var(--frame-mat);
+  border: var(--frame-line);
+  background: var(--frame-color);
+  box-shadow: var(--frame-inner), var(--frame-shadow);
+}
+
+[data-frame='brass-rail'] .scene-frame {
+  box-shadow:
+    0 0 0 var(--border) var(--on-fill),
+    0 0 0 calc(var(--scene-ring) - var(--hairline)) var(--brass),
+    0 0 0 var(--scene-ring) var(--brass-deep),
+    var(--shadow-scene);
+}
+
+[data-frame='airmail'] .scene-frame {
+  box-shadow:
+    0 0 0 var(--border) var(--on-fill),
+    var(--shadow-scene);
+}
+
+[data-frame='airmail'] .scene-frame::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--scene-ring) * -1);
+  z-index: -1;
+  border-radius: calc(var(--radius-scene) + var(--scene-ring));
+  background: var(--airmail);
+}
+
+/* A scene that is not final yet shows its description under the picture. */
+.scene-caption {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  font-size: var(--type-caption);
+  line-height: 1.3;
+}
+
+.streak,
+.stake {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: var(--chip-height);
+  margin: 0;
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+}
+
+.streak {
+  top: var(--chip-inset);
+  right: var(--chip-inset);
+  gap: var(--space-1-5);
+  padding: 0 var(--space-3-5) 0 var(--space-2-5);
+  font-size: var(--type-streak);
+  font-weight: var(--weight-heavy);
+}
+
+.streak svg {
+  width: var(--glyph-chip);
+  height: var(--glyph-chip);
+  color: var(--flame);
+}
+
+.streak[hidden] {
+  display: none;
+}
+
+.stake {
+  bottom: var(--chip-inset);
+  left: var(--chip-inset);
+  gap: var(--space-2);
+  padding: 0 var(--space-3-5) 0 var(--space-1-5);
+  font-size: var(--type-chip);
+  font-weight: var(--weight-label);
+}
+
+.stake-text span:last-child {
+  font-weight: var(--weight-heavy);
+}
+
+/* On a small scene the chip stays clear of the zoom button: the text alone, or the stamp alone for a long one. */
+.play .stake[data-form='text'] {
+  padding: 0 var(--space-2-5);
+}
+
+.play .stake[data-form='text'] .stamp {
+  display: none;
+}
+
+.play .stake[data-form='icon'] {
+  gap: 0;
+  padding: 0 var(--space-1-5);
+}
+
+.play .stake[data-form='icon'] .stamp {
+  display: grid;
+}
+
+[data-state='result'] .stake {
+  display: none;
+}
+
+/*
+ * The perforated edge of a stamp is a mask, the colour tells the kind of piece; the icon names it. The holes are the
+ * 6 px step of STYLE § Materiály; a mask reads only the alpha of its colours.
+ */
+.stamp {
+  --size: var(--stamp);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: calc(var(--size) * 1.18);
+  padding: 3px;
+  background: var(--silver);
+  color: var(--on-fill);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
+}
+
+.stamp[data-piece='postcard'] {
+  background: var(--color-postcard);
+}
+
+.stamp[data-piece='gold'] {
+  background: var(--color-gold-deep);
+}
+
+.stamp svg {
+  width: 60%;
+  height: 60%;
+}
+
+.zoom-button {
+  position: absolute;
+  right: var(--chip-inset);
+  bottom: var(--chip-inset);
+}
+
+/* The new piece is slapped onto the scene, in the place of the stake chip, clear of the zoom button. */
+.sticker {
+  position: absolute;
+  bottom: calc(var(--chip-inset) + var(--space-0-5));
+  left: calc(var(--chip-inset) + var(--space-0-5));
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  max-width: calc(100% - 2 * var(--chip-inset) - var(--icon-hit) - var(--space-3));
+  margin: 0;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border-radius: var(--radius-sticker);
+  background: var(--sheet);
+  box-shadow:
+    0 0 0 var(--scene-rim) var(--accent),
+    var(--shadow-sticker);
+  font-size: var(--type-sticker);
+  font-weight: var(--weight-heavy);
+  line-height: 1.2;
+  transform: rotate(-4deg);
+  animation: slap var(--duration-sticker) var(--spring) var(--duration-sticker-delay) both;
+}
+
+.sticker[hidden] {
+  display: none;
+}
+
+.sticker small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--type-sticker-note);
+  font-weight: var(--weight-label);
+}
+
+.sticker .stamp {
+  --size: var(--stamp-sticker);
+}
+
+/* Confetti behind the sticker: two offset grids of dots that fade out towards the edge (STYLE § Materiály). */
+.sticker::before {
+  content: '';
+  position: absolute;
+  inset: -26px;
+  z-index: -1;
+  background:
+    radial-gradient(circle, var(--accent) 3px, transparent 4px) 0 0 / 22px 22px,
+    radial-gradient(circle, var(--sheet) 2.5px, transparent 3.5px) 11px 11px / 22px 22px;
+  -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
+  mask: radial-gradient(closest-side, #000 40%, transparent);
+}
+
+@keyframes slap {
+  from {
+    opacity: 0;
+    transform: rotate(-20deg) scale(1.6);
+  }
+}
+
+/* Scene states: loading skeleton and load error. */
+.scene-loading,
+.scene-error {
+  position: absolute;
+  inset: 0;
+  display: none;
+  border-radius: inherit;
+}
+
+.scene-loading {
+  background: linear-gradient(100deg, var(--skeleton) 30%, var(--mist) 50%, var(--skeleton) 70%) 0 0 / 300% 100%;
+  animation: shimmer var(--duration-shimmer) linear infinite;
+}
+
+@keyframes shimmer {
   to {
-    transform: translateX(186%);
+    background-position: -150% 0;
   }
 }
 
-/* The sentence above the only button of a cancelled or unavailable spot is centred like the button. */
-.skip-outcome {
+.scene-error {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--sheet);
   text-align: center;
 }
 
-/*
- * A window with only "Back to the answer" centres it at the width it has in the confirmation. The row for the later
- * button of a hung spot is held from the start.
- */
-.skip-single-action {
-  justify-content: center;
-  grid-template-columns: calc((100% - var(--space-3)) / 2);
+.scene-error p {
+  max-width: 26ch;
+  margin: 0;
+  font-size: var(--type-control);
+  font-weight: var(--weight-label);
+  line-height: 1.35;
 }
 
-@container (width < 25.25rem) {
-  .skip-single-action {
-    grid-template-columns: minmax(0, 1fr);
+.scene-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2-5);
+}
+
+[data-state='loading'] .scene-loading {
+  display: block;
+}
+
+[data-state='error'] .scene-error {
+  display: flex;
+}
+
+[data-state='loading'] .scene-art,
+[data-state='error'] .scene-art,
+[data-state='loading'] :is(.streak, .stake, .zoom-button, .sticker),
+[data-state='error'] :is(.streak, .stake, .zoom-button, .sticker),
+[data-state='error'] :is(.card, .choices, .action-row, .pause-button) {
+  visibility: hidden;
+}
+
+[data-state='error'] .scene-caption {
+  display: none;
+}
+
+/* ---------- Choices: tiles with a number, a ledge and a press ---------- */
+
+/* A tile is at least a row high and grows with its name, so no line is ever cut. */
+.choices {
+  grid-area: choices;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--tile-row), auto);
+  gap: var(--bar-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The last resort for a name with a word too long for two columns: the stage scrolls if the tiles then do not fit. */
+.choices.is-stacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.choices li {
+  display: grid;
+  min-width: 0;
+}
+
+.play .play-button.choice {
+  --face: var(--tile);
+  --rim: var(--tile-rim);
+  --ledge-color: var(--tile-ledge);
+  justify-content: flex-start;
+  gap: var(--key-gap);
+  height: 100%;
+  padding: var(--tile-padding);
+  border-radius: var(--radius-tile);
+  color: var(--on-fill);
+  font-size: var(--type-choice);
+  line-height: var(--leading-choice);
+  text-align: left;
+}
+
+.choice-key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--key);
+  height: var(--key);
+  border-radius: 50%;
+  background: var(--on-fill);
+  color: var(--tile);
+  font-family: var(--font-display);
+  font-size: var(--type-key);
+  font-weight: 700;
+}
+
+.choice-label {
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.choice-mark {
+  display: none;
+  margin-left: auto;
+}
+
+.choice-mark svg {
+  display: block;
+  width: var(--glyph);
+  height: var(--glyph);
+  stroke-width: 3;
+}
+
+/*
+ * A small frame fits its tiles to the question (STYLE § Mezery, questionFit.ts): compact ones first, then without the
+ * number, then with the name close to the edge. After the answer a tile without its number carries the mark on its corner, where it moves no text.
+ */
+.play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
+  --type-choice: var(--compact-type-choice);
+  --leading-choice: var(--compact-leading-choice);
+  --tile-row: var(--compact-tile-row);
+  --tile-padding: var(--compact-tile-padding);
+  --key: var(--compact-key);
+  --type-key: var(--compact-type-key);
+  --key-gap: var(--compact-key-gap);
+}
+
+.play[data-tiles='bare'],
+.play[data-bare-result][data-state='result'] {
+  --tile-padding: var(--bare-tile-padding);
+}
+
+.play[data-tiles='tight'] {
+  --tile-padding: var(--tight-tile-padding);
+}
+
+.play[data-tiles='tight'] .choice-label {
+  letter-spacing: var(--tight-tracking);
+}
+
+.play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) .choices {
+  gap: var(--compact-gap);
+}
+
+.play:is([data-tiles='bare'], [data-tiles='tight'], [data-bare-result][data-state='result']) .choice-key {
+  display: none;
+}
+
+.play[data-state='result']:is([data-tiles='bare'], [data-tiles='tight'], [data-bare-result]) .play-button.choice:is(.is-correct, .is-wrong) .choice-mark {
+  position: absolute;
+  top: calc(var(--corner-mark) / -2);
+  right: calc(var(--corner-mark) / -2);
+  display: block;
+  width: var(--corner-mark);
+  height: var(--corner-mark);
+  margin: 0;
+  padding: var(--space-0-5);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--correct);
+}
+
+.play[data-state='result']:is([data-tiles='bare'], [data-tiles='tight'], [data-bare-result]) .play-button.choice.is-wrong .choice-mark {
+  color: var(--wrong);
+}
+
+.play[data-state='result']:is([data-tiles='bare'], [data-tiles='tight'], [data-bare-result]) .choice-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * A phone held upright: the scene's size comes from the viewport (STYLE § Mezery: 100dvh − 500px, on 390 × 844 344 px;
+ * on the short phone 100dvh − 424px), less what a long question needs, down to the floor; the tiles take the rest. It
+ * never moves between the question and the answer. A placeholder's description comes on top of that room.
+ */
+@media (max-aspect-ratio: 1/1) {
+  .play-main {
+    --scene-room: min(calc(100vw - 2 * var(--bar-side)), calc(100dvh - var(--scene-phone-room)));
+    grid-template-rows:
+      minmax(min-content, max-content)
+      calc(max(var(--scene-min), min(var(--scene-room), var(--scene-floor)), var(--scene-room) - var(--scene-cut, 0px)) + var(--caption-room, 0px))
+      auto
+      minmax(min-content, max-content);
+  }
+
+  /* The card holds the room of both its sides, so turning it to the result moves nothing. */
+  .card {
+    min-height: max(var(--card-min), var(--card-room, 0px));
   }
 }
 
-.skip-wait-actions {
-  justify-self: stretch;
-  min-height: var(--control-height);
+/* The short phone: a slim card. */
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+  .card-meta {
+    margin-bottom: var(--space-1);
+  }
+
+  .play-pill {
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+  }
+
+  .scene-caption {
+    margin-top: var(--space-1);
+    padding: var(--space-0-5) var(--space-2);
+    line-height: 1.2;
+  }
+
+  .stake {
+    gap: 0;
+    padding: 0 var(--space-2-5);
+  }
+
+  .stake .stamp {
+    display: none;
+  }
+
+  /* K15 on the short phone as well: after the answer only the correct tile and the one chosen show, and the others leave
+     their place empty, so the scene keeps the size it had in the question. */
+  .play[data-state='result'] .choices li:not(:has(.is-correct, .is-wrong)) {
+    visibility: hidden;
+  }
 }
 
-.skip-play,
-.pause-skip {
+/* On a narrow phone and in a low landscape frame a paid help stacks its name over its price, so two helps and the time share the width. */
+@media (max-aspect-ratio: 1/1) and (max-width: 24.3125rem), (min-aspect-ratio: 1/1) and (max-height: 380px) {
+  .play .play-button.lifeline.is-paid {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* On a narrow phone a question with long names also takes from the gaps and the row of the helps. */
+@media (max-aspect-ratio: 1/1) and (max-width: 24.3125rem) {
+  .play[data-tiles='tight'] {
+    --primary-hit: var(--tight-primary-hit);
+    --radius-tile: var(--tight-radius);
+  }
+
+  .play[data-tiles='tight'] .play-main {
+    row-gap: var(--compact-gap);
+  }
+
+  .play[data-tiles='tight'] .choices {
+    gap: var(--tight-gap);
+  }
+}
+
+/* Locked while the scene loads and after the answer: pale tiles, text still AA. */
+.play[data-state='loading'] .play-button.choice,
+.play[data-state='error'] .play-button.choice,
+.play[data-state='result'] .play-button.choice {
+  --face: var(--loading-choice);
+  --rim: transparent;
+  --ledge-color: var(--ledge-soft);
+  color: var(--ink-soft);
+}
+
+.play[data-state='result'] .play-button.choice {
+  --face: var(--after-choice);
+  --ledge-color: var(--ledge-card);
+}
+
+.play[data-state='loading'] .choice-key,
+.play[data-state='error'] .choice-key,
+.play[data-state='result'] .choice-key {
+  background: var(--mist);
+  color: var(--ink-soft);
+}
+
+.play[data-state='result'] .play-button.choice.is-correct {
+  --face: var(--correct);
+  --rim: var(--tile-rim);
+  --ledge-color: var(--correct-ledge);
+  color: var(--on-fill);
+  animation: pop var(--duration-pop) var(--spring);
+}
+
+.play[data-state='result'] .play-button.choice.is-wrong {
+  --face: var(--wrong);
+  --rim: var(--tile-rim);
+  --ledge-color: var(--wrong-ledge);
+  color: var(--on-fill);
+}
+
+.play[data-state='result'] .is-correct .choice-key {
+  background: var(--on-fill);
+  color: var(--correct);
+}
+
+.play[data-state='result'] .is-wrong .choice-key {
+  background: var(--on-fill);
+  color: var(--wrong);
+}
+
+/* Beside the key and the name, two columns have no room for the mark; the key and the colour carry the verdict there. */
+.play[data-state='result'] .choices.is-stacked :is(.is-correct, .is-wrong) .choice-mark {
+  display: block;
+}
+
+/* 50:50 leaves the removed positions as dashed empty slots; the grid never reflows. */
+.play .play-button.choice.is-removed {
+  --face: transparent;
+  --rim: transparent;
+  --ledge-color: transparent;
+  color: transparent;
+  outline: var(--border) dashed var(--removed-edge);
+  outline-offset: calc(var(--border) * -1);
+  transition: opacity var(--duration-scrim) var(--ease);
+}
+
+.choice.is-removed > * {
+  visibility: hidden;
+}
+
+/* ---------- Action row: helps and time, or the tally and Next after the answer ---------- */
+
+/* Pinned to the bottom of the stage: where a small frame makes the stage scroll, the helps, the time and Next stay in view. */
+.action-row {
+  grid-area: bar;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--primary-hit);
+}
+
+.lifelines {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.play .play-button.lifeline {
+  min-width: var(--lifeline-min);
+  padding: 0 var(--lifeline-pad);
+}
+
+.play .play-button.lifeline.is-paid {
+  gap: var(--space-1-5);
+}
+
+.lifeline-name {
+  white-space: nowrap;
+}
+
+.lifeline-price {
+  display: none;
+  align-items: center;
+  gap: var(--space-0-5);
+  height: var(--price-height);
+  padding: 0 var(--space-1-5) 0 var(--space-0-5);
+  border-radius: var(--radius-full);
+  background: var(--mist);
+  font-size: var(--type-price);
+  font-weight: var(--weight-heavy);
+  line-height: 1;
+}
+
+.lifeline-price svg {
+  width: var(--glyph-price);
+  height: var(--glyph-price);
+}
+
+.lifeline.is-paid .lifeline-price {
   display: inline-flex;
+}
+
+/* A help used on this question: glass, dashed edge, struck through, no ledge. */
+.play .play-button.lifeline.is-used {
+  --face: var(--glass);
+  --rim: var(--ink-soft);
+  --ledge-color: transparent;
+  border-style: dashed;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.play[data-state='loading'] .play-button.lifeline,
+.play[data-state='error'] .play-button.lifeline {
+  --face: var(--loading-choice);
+  --rim: transparent;
+  --ledge-color: var(--ledge-soft);
+  color: var(--ink-soft);
+}
+
+.timer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: var(--icon-hit);
+  margin-left: auto;
+  padding: 0 var(--lifeline-pad);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  font-size: var(--type-time);
+  font-weight: var(--weight-heavy);
+  white-space: nowrap;
+}
+
+.timer-icon svg {
+  width: var(--glyph-time);
+  height: var(--glyph-time);
+}
+
+[data-low='true'] .timer {
+  border-color: var(--wrong);
+  background: var(--wrong);
+  color: var(--on-fill);
+  transition: background-color var(--duration-scrim) var(--ease);
+}
+
+.tally {
+  display: none;
   align-items: center;
   justify-content: center;
+  flex: 1;
   gap: var(--space-2);
-}
-
-.skip-play-icon svg {
-  display: block;
-  width: var(--space-6);
-  height: var(--space-6);
-}
-
-.skip-wait-bar {
-  grid-template-columns: minmax(0, 1fr);
-  min-height: var(--control-height);
-}
-
-/* What the answer is worth for the collection, never with the city's name. */
-.stake {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: var(--space-2);
+  height: var(--icon-hit);
   margin: 0;
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  font-size: var(--type-tally);
+  font-weight: var(--weight-heavy);
 }
 
-.stake[data-done='true'] {
-  color: var(--color-ink-soft);
+.tally svg {
+  color: var(--correct);
+  stroke-width: 3;
 }
 
-[data-state='result'] .stake[data-done='true'] {
-  color: var(--color-ink);
+.play .play-button.next {
+  display: none;
+  flex: 1;
+}
+
+.play .play-button.next svg {
+  width: var(--glyph);
+  height: var(--glyph);
+}
+
+[data-state='result'] .play-button.next {
+  display: inline-flex;
+}
+
+[data-state='result'] :is(.lifelines, .timer) {
+  display: none;
+}
+
+[data-untimed='true'] .timer,
+[data-untimed='true'] [data-lifeline='time'] {
+  display: none;
+}
+
+/* ---------- Route that could not load ---------- */
+
+.route-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--bar-side);
+  text-align: center;
+}
+
+.route-error p {
+  max-width: 26ch;
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sheet);
+  background: var(--sheet);
+  box-shadow: 0 var(--ledge-sheet) 0 var(--ledge-card);
+  font-size: var(--type-control);
+  font-weight: var(--weight-label);
+}
+
+/* ---------- Landscape: scene on the left sized by the height, the panel on the right ---------- */
+
+@media (min-aspect-ratio: 1/1) {
+  .play-bar {
+    grid-template-rows: var(--bar-height);
+  }
+
+  /* The pill holds the city, the trail and "Question n of 10", in this order (approved/game.*.1440x900). */
+  .play-title {
+    grid-area: 1 / 2;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3-5);
+    width: 100%;
+    max-width: var(--title-max);
+    height: var(--pill-height);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    border: var(--hairline) solid var(--glass-rim);
+    border-radius: var(--radius-full);
+    background: var(--glass);
+  }
+
+  .play-pill {
+    display: contents;
+  }
+
+  .play-count {
+    order: 1;
+    margin-left: 0;
+  }
+
+  .trail {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .trail::before {
+    right: calc(var(--route-dot) / 2);
+    left: calc(var(--route-dot) / 2);
+  }
+
+  .play-main {
+    --scene-room: min(
+      calc(100dvh - env(safe-area-inset-top) - var(--bar-height) - var(--bar-gap) - var(--bar-bottom)),
+      calc(100vw - 2 * var(--bar-side) - var(--col-gap) - var(--panel-min))
+    );
+    --scene: max(min(var(--scene-room), var(--scene-floor)), var(--scene-room) - var(--scene-cut, 0px));
+    grid-template-columns: var(--scene) minmax(var(--panel-min), var(--panel-max));
+    /*
+     * The card's row takes what the tiles and the helps leave, but never less than its text; then the stage scrolls.
+     */
+    grid-template-rows: minmax(min-content, 1fr) auto var(--primary-hit);
+    grid-template-areas: 'scene card' 'scene choices' 'scene bar';
+    justify-content: center;
+    column-gap: var(--col-gap);
+  }
+
+  .scene {
+    align-self: start;
+    width: var(--scene);
+    height: var(--scene);
+  }
+
+  .choices {
+    gap: var(--space-2);
+  }
+
+  .action-row {
+    gap: var(--space-2);
+  }
+}
+
+/* On the smallest low frames a long question also takes from the card's padding, the gaps and the row of the helps. */
+@media (min-aspect-ratio: 1/1) and (max-height: 380px) {
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
+    --primary-hit: var(--compact-primary-hit);
+    --card-pad: var(--compact-card-pad);
+    --leading-question: var(--compact-leading-question);
+  }
+
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) .play-main {
+    row-gap: var(--compact-gap);
+  }
+}
+
+/* A medium landscape frame (tablet, CrazyGames 1077 x 606) has room for one column of tiles, like the computer. */
+@media (min-aspect-ratio: 1/1) and (min-height: 560px) {
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
+    display: block;
+  }
+}
+
+/* The smallest landscape frames: the stake chip is shortened by the screen. */
+@media (min-aspect-ratio: 1/1) and (max-height: 380px) {
+  .card-meta {
+    margin-bottom: var(--space-0-5);
+  }
 }
 
 /*
- * The flight between two questions: 400 ms over the schematic Europe, in the place of the game under the bar. The map
- * fits the area in both directions; --unit (set by the screen) is one screen pixel in the map's units.
+ * Low landscape frame (height under 30rem), K15: after the answer only the chosen and the correct choice stay, side by
+ * side (a right or timed-out answer keeps the correct one alone), and the card, the choices and Next stand together
+ * beside the scene.
  */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  .play[data-state='result'] .choices li:not(:has(.is-correct, .is-wrong)) {
+    display: none;
+  }
+
+  .play[data-state='result'] .choices {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  /* A name with a word too long for half the panel puts the two tiles one over the other. */
+  .play[data-state='result'] .choices.is-stacked {
+    grid-auto-flow: row;
+  }
+
+  /*
+   * Chrome lets an auto row under a scene spanning all rows shrink below the result's text; min-content holds it. The
+   * empty rows only centre the panel, so the gaps stand between the card, the choices and Next alone.
+   */
+  .play[data-state='result'] .play-main {
+    grid-template-rows: minmax(0, 1fr) min-content auto auto minmax(0, 1fr);
+    grid-template-areas: 'scene .' 'scene card' 'scene choices' 'scene bar' 'scene .';
+    row-gap: 0;
+  }
+
+  .play[data-state='result'] :is(.card, .choices) {
+    margin-bottom: var(--bar-gap);
+  }
+}
+
+/* ---------- A computer: a big scene by the height, tiles of a normal size in one column ---------- */
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .play-title {
+    gap: var(--space-5);
+    padding: 0 var(--space-6);
+  }
+
+  /*
+   * The tiles keep their size (STYLE § Mezery) until the card's text needs more room than the 200 px it has on
+   * 1440 × 900: then they give it height, down to their least row.
+   */
+  .play {
+    --tile-row: clamp(
+      var(--tile-row-min),
+      min(
+        calc((100dvh - var(--tile-room)) / 4),
+        calc((100dvh - var(--bar-height) - var(--bar-gap) - var(--bar-bottom) - 2 * var(--space-5) - var(--primary-hit) - 3 * var(--space-4) - var(--card-room, 0px)) / 4)
+      ),
+      var(--tile-row-max)
+    );
+  }
+
+  .play-main {
+    row-gap: var(--space-5);
+  }
+
+  .card-meta {
+    margin-bottom: var(--space-2-5);
+  }
+
+  .result-verdict {
+    margin-bottom: var(--space-2);
+  }
+
+  .result-streak {
+    margin-left: var(--space-4);
+  }
+
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: var(--tile-row);
+    gap: var(--space-4);
+  }
+
+  .play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
+    display: block;
+  }
+
+  .action-row {
+    gap: var(--space-3);
+  }
+
+  [data-state='result'] .tally {
+    display: flex;
+  }
+
+  .sticker {
+    padding: var(--space-3) var(--space-5-5) var(--space-3) var(--space-3);
+  }
+}
+
+/* ---------- The flight between two questions: 400 ms over the schematic Europe ---------- */
+
 .flight {
   position: relative;
   grid-area: 2 / 1;
@@ -1185,8 +1694,8 @@ dialog.window.zoom-window[open] {
   position: absolute;
   top: var(--space-4);
   left: var(--space-4);
-  width: calc(100% - var(--space-8));
-  height: calc(100% - var(--space-8));
+  width: calc(100% - 2 * var(--space-4));
+  height: calc(100% - 2 * var(--space-4));
   overflow: visible;
 }
 
@@ -1203,23 +1712,24 @@ dialog.window.zoom-window[open] {
 
 .flight-city {
   fill: var(--color-on-ink);
-  stroke: var(--color-ink);
+  stroke: var(--ink);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
 
+/* --unit is one screen pixel in the map's units, so names keep their screen size. */
 .flight-name {
-  fill: var(--color-ink);
-  stroke: var(--color-surface);
-  stroke-width: calc(4px * var(--unit));
+  fill: var(--ink);
+  stroke: var(--sheet);
+  stroke-width: calc(var(--space-1) * var(--unit));
   paint-order: stroke;
-  font-size: calc(var(--text-small) * var(--unit));
-  font-weight: var(--weight-bold);
+  font-size: calc(var(--type-flight-name) * var(--unit));
+  font-weight: var(--weight-strong);
 }
 
 .flight-dot {
-  fill: var(--color-accent);
-  stroke: var(--color-gold-text);
+  fill: var(--accent);
+  stroke: var(--accent-ledge);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
@@ -1232,6 +1742,436 @@ dialog.window.zoom-window[open] {
 .flight-unknown text {
   fill: var(--color-on-ink);
   stroke: none;
-  font-size: calc(var(--text-title) * var(--unit));
-  font-weight: var(--weight-bold);
+  font-size: calc(var(--type-flight-mark) * var(--unit));
+  font-weight: var(--weight-strong);
+}
+
+/* ---------- Windows over the game: pause, help, "continues in another tab" ---------- */
+
+dialog.window.game-window {
+  width: min(calc(100% - 2 * var(--space-4)), var(--narrow-sheet-width));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - var(--space-4));
+  margin: auto;
+  padding: var(--space-5);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-window);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow:
+    0 var(--ledge-sheet) 0 var(--ledge-card),
+    var(--shadow-window);
+  font-family: var(--font-text);
+}
+
+dialog.window.game-window[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: window-in var(--duration-window) var(--ease) both;
+}
+
+dialog.window.game-window::backdrop {
+  background: var(--scrim);
+  animation: scrim-in var(--duration-scrim) var(--ease) both;
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sheet-title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-sheet-title);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sheet-text {
+  margin: 0;
+  font-size: var(--type-control);
+  line-height: 1.4;
+}
+
+.sheet-sub {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--type-count);
+  font-weight: var(--weight-label);
+}
+
+.sheet-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2-5);
+}
+
+.game-window .play-button:not(.primary),
+.game-window .sheet-close {
+  --face: var(--mist);
+  --rim: var(--sheet-edge);
+  --ledge-color: var(--ledge-soft);
+}
+
+.game-window .sheet-close {
+  border-color: var(--sheet-edge);
+  background: var(--mist);
+  box-shadow: 0 var(--ledge) 0 var(--ledge-soft);
+}
+
+.game-window .sheet-close:focus-visible {
+  box-shadow:
+    0 var(--ledge) 0 var(--ledge-soft),
+    var(--focus-halo-b);
+}
+
+.wallet {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: var(--wallet-height);
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--mist);
+  font-size: var(--type-wallet);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-heavy);
+  white-space: nowrap;
+}
+
+.wallet .coin {
+  width: var(--coin-wallet);
+  height: var(--coin-wallet);
+}
+
+.pay .coin {
+  width: var(--glyph);
+  height: var(--glyph);
+}
+
+.game-window .play-button.pay:disabled {
+  --face: var(--mist);
+  --rim: var(--ink-soft);
+  --ledge-color: transparent;
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.pay-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.game-window .play-button svg {
+  width: var(--glyph-chip);
+  height: var(--glyph-chip);
+}
+
+/* The waiting window is only a glass chip over the dimmed game. */
+dialog.window.game-window.is-waiting {
+  width: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.help-wait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.help-wait-text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  margin: 0;
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3-5);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-size: var(--type-control);
+  font-weight: var(--weight-control);
+}
+
+.help-wait-text:focus {
+  outline: none;
+}
+
+.help-wait-actions {
+  min-height: var(--icon-hit);
+}
+
+.help-wait-spinner {
+  display: inline-grid;
+  place-items: center;
+  width: var(--glyph);
+  height: var(--glyph);
+}
+
+.help-wait-spinner svg {
+  display: none;
+}
+
+.help-wait-spinner::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: var(--spinner);
+  height: var(--spinner);
+  border: var(--spinner-stroke) solid var(--separator);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin var(--duration-tick) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Zoom: the scene over the whole viewport, no chips ---------- */
+
+dialog.window.zoom-window,
+dialog.window.zoom-window[open] {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
+  border-radius: 0;
+  background: var(--scrim);
+  -webkit-backdrop-filter: var(--zoom-blur);
+  backdrop-filter: var(--zoom-blur);
+  gap: var(--bar-gap);
+  animation: zoom-in var(--duration-window) var(--ease) both;
+}
+
+dialog.window.zoom-window::backdrop {
+  background: transparent;
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.window-bar-glass {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  grid-template-columns: var(--icon-hit) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--bar-gap);
+  min-height: var(--bar-height);
+  padding: env(safe-area-inset-top) 0 0;
+  border: 0;
+  background: none;
+}
+
+.window-bar-glass .icon-button,
+.window-bar-glass .window-home,
+.window-bar-glass .window-title {
+  border: var(--hairline) solid var(--glass-rim);
+  background: var(--glass);
+  color: var(--ink);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.window-bar-glass .icon-button,
+.window-bar-glass .window-home {
+  height: var(--icon-hit);
+  box-shadow: 0 var(--ledge) 0 var(--ledge-white);
+  transition:
+    transform var(--duration-press) var(--ease),
+    box-shadow var(--duration-press) var(--ease);
+}
+
+@media (hover: hover) {
+  .window-bar-glass .icon-button:hover,
+  .window-bar-glass .window-home:hover {
+    transform: translateY(calc(var(--lift) * -1));
+    box-shadow: 0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-white);
+  }
+}
+
+.window-bar-glass .icon-button:active,
+.window-bar-glass .window-home:active {
+  transform: translateY(var(--ledge));
+  box-shadow: 0 0 0 var(--ledge-white);
+}
+
+.window-bar-glass .window-home {
+  padding: 0 var(--space-4);
+  font-size: var(--type-control);
+  font-weight: var(--weight-control);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.window-bar-glass .window-title {
+  display: flex;
+  align-items: center;
+  height: var(--icon-hit);
+  padding: 0 var(--space-4-5);
+  border-radius: var(--radius-full);
+  font-family: var(--font-text);
+  font-size: var(--type-city);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+.window-bar-glass :focus-visible,
+.window-bar.window-bar-glass button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-line);
+  outline-offset: var(--focus-gap);
+  box-shadow: var(--focus-halo-b);
+}
+
+.zoom-scene {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  margin: 0;
+  container-type: size;
+}
+
+.zoom-art {
+  display: block;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  border-radius: var(--radius-scene);
+  box-shadow:
+    0 0 0 var(--scene-rim) var(--tile-rim),
+    var(--shadow-scene);
+  object-fit: contain;
+}
+
+.zoom-scene .scene-caption {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Low landscape frames: the windows are compact ---------- */
+
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  dialog.window.game-window {
+    padding: var(--space-3-5);
+  }
+
+  dialog.window.game-window[open],
+  .sheet-body {
+    gap: var(--space-2);
+  }
+
+  .game-window .play-button,
+  .game-window .play-button.primary {
+    min-height: var(--icon-hit);
+    font-size: var(--type-control);
+  }
+}
+
+/* ---------- A computer: roomier windows ---------- */
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  dialog.window.game-window {
+    padding: var(--space-7);
+  }
+
+  dialog.window.game-window[open],
+  .sheet-body {
+    gap: var(--space-4);
+  }
+
+  .wallet {
+    padding: 0 var(--space-3-5) 0 var(--space-2-5);
+  }
+}
+
+/* ---------- Less motion: nothing moves, every state is final at once (STYLE § Pohyb) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .play *,
+  .play *::before,
+  .play *::after,
+  .game-window,
+  .game-window *,
+  .game-window *::before,
+  .game-window *::after,
+  .game-window::backdrop,
+  .zoom-window,
+  .zoom-window::backdrop,
+  .window-bar-glass,
+  .window-bar-glass * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .help-wait-spinner::before {
+    display: none;
+  }
+
+  .help-wait-spinner svg {
+    display: block;
+  }
+}
+
+:root[data-reduced-motion='true'] .play *,
+:root[data-reduced-motion='true'] .play *::before,
+:root[data-reduced-motion='true'] .play *::after,
+:root[data-reduced-motion='true'] .game-window,
+:root[data-reduced-motion='true'] .game-window *,
+:root[data-reduced-motion='true'] .game-window *::before,
+:root[data-reduced-motion='true'] .game-window *::after,
+:root[data-reduced-motion='true'] .game-window::backdrop,
+:root[data-reduced-motion='true'] .zoom-window,
+:root[data-reduced-motion='true'] .zoom-window::backdrop,
+:root[data-reduced-motion='true'] .window-bar-glass,
+:root[data-reduced-motion='true'] .window-bar-glass * {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-reduced-motion='true'] .help-wait-spinner::before {
+  display: none;
+}
+
+:root[data-reduced-motion='true'] .help-wait-spinner svg {
+  display: block;
 }
