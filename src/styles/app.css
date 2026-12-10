@@ -120,15 +120,16 @@ svg {
 }
 
 /*
- * Variant B: a new screen fades in out of the sandstone. A layer of the ground colour over it fades away; nothing under
- * it moves or changes size, and it lets every click through.
+ * Variant B: a new screen dissolves in. A layer over it blurs the new screen itself and fades away, so the change has no
+ * colour of its own to flash; nothing under it moves or changes size, and it lets every click through.
  */
 .screen.is-entering::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: var(--color-paper);
+  -webkit-backdrop-filter: var(--screen-blur);
+  backdrop-filter: var(--screen-blur);
   opacity: 0;
   pointer-events: none;
   animation: screen-in var(--duration-screen-in) var(--ease-in-out);

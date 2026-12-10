@@ -125,8 +125,9 @@
   /* Motion from brief §8 */
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  /* Variant B: a screen fades in out of the sandstone, the scene after the flight comes out of the light. */
+  /* Variant B: a screen dissolves in out of its own blur, the scene after the flight comes out of the light. */
   --duration-screen-in: 480ms;
+  --screen-blur: blur(24px);
   --duration-scene-in: 500ms;
   /* The title: each illustration holds for one shot under a slow camera, cross-fading into the next. */
   --duration-title-shot: 6000ms;
@@ -212,6 +213,7 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-press: 90ms;
+  --duration-answer: 220ms;
   --duration-pop: 260ms;
   --duration-flip: 380ms;
   --duration-sticker: 480ms;
@@ -247,7 +249,9 @@
   --type-tally: 19px;
   --type-sheet-title: 26px;
   --type-wallet: 16px;
-  --type-flight-name: 14px;
+  --type-flight-name: 13px;
+  --type-pause-hint: 13px;
+  --pause-hint-room: 80px; /* the difficulty beside it */
   --type-flight-mark: 24px;
   --weight-label: 700;
   --weight-control: 750;
@@ -923,6 +927,7 @@
   --postcard: #9a5a2c;
   --gold-deep: #b07a1c;
   --sea: #cfe2f0;
+  --flight-coast: rgb(18 50 77 / 28%);
   --map-pip-gold: #e9b04f; /* brighter than the gold stamp, so the dot is not taken for the postcard beside it */
   --map-pip-gold-edge: #7a5719;
   --stamp-empty: #e0e9f0; /* a stamp not collected yet */
@@ -1104,7 +1109,7 @@
 :root {
   --shop-gap: 10px;
   --shop-preview-pad: 10px;
-  --shop-scene: 164px;
+  --shop-scene: 156px;
   --shop-route-dot: 24px;
   --shop-card-pad: 12px;
   --shop-catalog-pad: 12px;
@@ -1136,6 +1141,7 @@
   --daily-coin: 24px;
   --daily-tick: 26px;
   --daily-gift: 40px;
+  --type-daily-reward-title: 22px;
 }
 
 @media (min-aspect-ratio: 1/1) {
@@ -1146,11 +1152,15 @@
     --shop-tile-height: 100px;
     --shop-thumb: 40px;
     --shop-route-dot: 22px;
+    --type-daily-reward-title: var(--type-sheet-title);
   }
 }
 
 @media (min-aspect-ratio: 1/1) and (max-height: 479px) {
   :root {
+    --type-pause-hint: 11.5px; /* one line beside the difficulty: the low card has no room for two */
+    --pause-hint-room: 58px;
+    --pause-hint-right: -8px;
     --shop-gap: 8px;
     --shop-preview-pad: 8px;
     --shop-card-pad: 10px;

@@ -16,6 +16,7 @@ export const playIcons = {
   timer: svg('<line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" />'),
   award: svg('<circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />'),
   arrowRight: svg('<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />'),
+  chevronRight: svg('<path d="m9 18 6-6-6-6" />'),
   retry: svg('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />'),
   clapperboard: svg('<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" /><path d="m6.2 5.3 3.1 3.9" /><path d="m12.4 3.4 3.1 4" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />'),
   coin: svg('<circle class="coin-face" cx="12" cy="12" r="10.25" /><circle class="coin-ring" cx="12" cy="12" r="6.5" /><path class="coin-bar" d="M12 8.75v6.5" />', 'coin'),

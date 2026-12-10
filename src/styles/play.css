@@ -16,8 +16,7 @@
 .stake,
 .timer,
 .tally,
-.play-icon-button.glass,
-.pause-hint {
+.play-icon-button.glass {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
@@ -440,41 +439,33 @@
 }
 
 /*
- * Brief §6: a one-time label that skipping is in the pause. It hangs below the bar over the right end of the trail, so it
- * covers no choice and no control; it lets clicks through.
+ * Brief §6: a one-time label that skipping is in the pause. It lies level with the difficulty at the right end of the
+ * card, so it covers neither the trail nor a control; it lets clicks through.
  */
 .pause-hint {
   position: absolute;
-  z-index: 1;
-  /* On a phone it lies level with the trail, which it covers for a moment. */
-  top: calc(100% - var(--bar-gap) - var(--trail-height));
-  right: var(--bar-side);
-  display: flex;
-  align-items: center;
+  right: var(--pause-hint-right, 0px);
+  /* A second line grows up, away from the question. */
+  bottom: 0;
   width: max-content;
-  max-width: calc(100% - 2 * var(--bar-side));
-  height: var(--trail-height);
-  padding: 0 var(--space-3-5);
-  border-radius: var(--radius-md);
-  background: var(--ink);
-  color: var(--on-fill);
-  font-size: var(--type-count);
+  max-width: calc(100% - var(--pause-hint-room));
+  padding: var(--space-0-5) var(--space-2);
+  border: var(--hairline) solid var(--sheet-edge);
+  border-radius: var(--radius-full);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: var(--type-pause-hint);
   font-weight: var(--weight-label);
+  letter-spacing: 0;
   line-height: 1.2;
   text-align: center;
+  text-transform: none;
+  text-wrap: balance;
   pointer-events: none;
 }
 
 .pause-hint[hidden] {
   display: none;
-}
-
-@media (min-aspect-ratio: 1/1) {
-  .pause-hint {
-    top: calc(100% - var(--bar-gap) + var(--space-1));
-    height: auto;
-    padding: var(--space-1-5) var(--space-3);
-  }
 }
 
 /* ---------- Stage: card, scene, choices and the action row ---------- */
@@ -521,6 +512,7 @@
 }
 
 .card-meta {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -737,6 +729,7 @@
   aspect-ratio: 1;
   margin: 0;
   border-radius: var(--radius-scene);
+  background: var(--sheet);
   box-shadow:
     0 0 0 var(--scene-rim) var(--tile-rim),
     var(--shadow-scene);
@@ -755,6 +748,7 @@
 @keyframes scene-in {
   from {
     opacity: 0;
+    filter: brightness(1.5);
     transform: scale(1.04);
   }
 }
@@ -1273,6 +1267,17 @@
 .play[data-state='result'] .play-button.choice {
   --face: var(--after-choice);
   --ledge-color: var(--ledge-card);
+  transition:
+    transform var(--duration-press) var(--ease),
+    box-shadow var(--duration-press) var(--ease),
+    background-color var(--duration-answer) var(--ease),
+    color var(--duration-answer) var(--ease);
+}
+
+.play[data-state='result'] .choice-key {
+  transition:
+    background-color var(--duration-answer) var(--ease),
+    color var(--duration-answer) var(--ease);
 }
 
 .play[data-state='loading'] .choice-key,
@@ -1744,15 +1749,23 @@
   grid-area: 2 / 1;
   z-index: 1;
   min-height: 0;
+  margin: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
   overflow: hidden;
-  background: radial-gradient(120% 90% at 20% 10%, var(--map-sea-light), var(--map-sea) 70%);
+  border-radius: var(--radius-scene);
+  background: var(--sea);
+  box-shadow: 0 0 0 var(--scene-rim) var(--sheet);
+}
+
+/* The question waits out of sight, so its ledges do not look out around the card of the flight. */
+.play-main[inert] {
+  opacity: 0;
 }
 
 .play-main {
   grid-area: 2 / 1;
 }
 
-.flight svg {
+.flight > svg {
   --unit: 1;
   position: absolute;
   top: var(--space-4);
@@ -1763,7 +1776,11 @@
 }
 
 .flight .map-land {
-  fill: url('#flight-land-paint');
+  fill: var(--sheet);
+  fill-rule: evenodd;
+  stroke: var(--flight-coast);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
 }
 
 .flight-line {
@@ -1780,28 +1797,38 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* --unit is one screen pixel in the map's units, so names keep their screen size. */
-.flight-name {
-  fill: var(--ink);
-  stroke: var(--sheet);
-  stroke-width: calc(var(--space-1) * var(--unit));
-  paint-order: stroke;
-  font-size: calc(var(--type-flight-name) * var(--unit));
-  font-weight: var(--weight-strong);
+/* The names and the marker are drawn in screen pixels; the screen scales them to the map's units. */
+.flight-name rect {
+  fill: var(--sheet);
+  stroke: var(--flight-coast);
+  stroke-width: 1;
 }
 
-.flight-dot {
+.flight-name text {
+  fill: var(--ink);
+  stroke: none;
+  font-size: var(--type-flight-name);
+  font-weight: var(--weight-control);
+}
+
+.flight-dot circle {
   fill: var(--accent);
-  stroke: var(--accent-ledge);
+  stroke: var(--ink);
   stroke-width: 2;
-  vector-effect: non-scaling-stroke;
+}
+
+.flight-marker {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.25;
 }
 
 .flight-unknown circle {
   fill: var(--color-sea);
 }
 
-/* No outline from the icons' stroke on every svg: drawn over the thin glyph, it hid the question mark. */
+/* --unit is one screen pixel in the map's units, so the mark keeps its screen size.
+   No outline from the icons' stroke on every svg: drawn over the thin glyph, it hid the question mark. */
 .flight-unknown text {
   fill: var(--on-fill);
   stroke: none;

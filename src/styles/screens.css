@@ -1,5 +1,5 @@
 /*
- * Levels, the change of game and the flight over Europe. The map, city detail, collection and daily challenge are in
+ * Levels and the change of game. The map, city detail, collection and daily challenge are in
  * atlas.css, the summary in summary.css.
  * Values come only from tokens.css.
  */
@@ -266,21 +266,4 @@
   .levels-intro {
     text-align: center;
   }
-}
-
-/* The schematic Europe of the flight between two questions; the map itself is in atlas.css. */
-.flight .map-land {
-  fill-rule: evenodd;
-  stroke: var(--map-coast);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 var(--space-1) var(--map-shore)) drop-shadow(0 0 var(--space-3) var(--map-shore));
-}
-
-.flight .map-land-top {
-  stop-color: var(--map-land-top);
-}
-
-.flight .map-land-bottom {
-  stop-color: var(--map-land-bottom);
 }
