@@ -1,6 +1,7 @@
 import { devices, expect, test, type Locator, type Page } from '@playwright/test'
 import type { Stop } from '../src/content/types.ts'
 import { answer, currentQuestion, titleBeforeResult, expectState, inspectPlayLayout, installClock, pauseClock, savedGame, savedSection } from './game.ts'
+import { summaryClose } from './screens.ts'
 
 // K12: the first Easy game through the real UI, from an empty storage to Hard unlocked, on a desktop and on phones.
 
@@ -175,15 +176,15 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   // Correct at questions 1, 3, 5, 7, 9 and 10: 6/10 is 1 ★ and unlocks Hard.
   await expect(page.getByRole('heading', { name: 'Game complete' })).toBeVisible()
   await expect(page.locator('.summary-score-value')).toHaveText('6/10')
-  await expect(page.locator('.summary-score .visually-hidden')).toHaveText('1 of 3 stars')
-  await expect(page.locator('.summary-stats > div').first()).toHaveText(/^LevelEasy$/)
-  await expect(page.locator('.result-city')).toHaveCount(10)
-  await expect(page.locator('.result-city[data-correct="true"]')).toHaveCount(6)
-  await expect(page.locator('.summary-unlocked')).toHaveText('Unlocked: Hard (20 s per question)')
+  await expect(page.locator('.summary-stars .visually-hidden')).toHaveText('1 of 3 stars')
+  await expect(page.locator('.summary-level')).toHaveText('Easy')
+  await expect(page.locator('.summary-city')).toHaveCount(10)
+  await expect(page.locator('.summary-city[data-correct="true"]')).toHaveCount(6)
+  await expect(page.locator('.summary-unlocked .fact-long')).toHaveText('Unlocked: Hard · 20 s')
   await expect(page.getByRole('button', { name: 'Next game' })).toBeInViewport()
   expect(await savedSection(page, 'active-game')).toBeNull()
 
-  await press(page.locator('.window-screen [data-focus-id="window-home"]'))
+  await press(summaryClose(page))
   await expect(page.locator('.title-progress li').nth(2)).toHaveText('11 star in total')
   await press(page.getByRole('button', { name: 'Levels' }))
   const level = (name: string) => page.locator('.level-card').filter({ has: page.getByRole('heading', { name }) })

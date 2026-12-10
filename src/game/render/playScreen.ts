@@ -220,16 +220,20 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   const lowFrameQuery = matchMedia(lowFrame)
   /**
    * The low frame shows the stake short, and a scene too small for its chip beside the zoom button the first shorter form
-   * that fits: the short text, without the stamp, or the stamp alone. A screen reader always gets the whole line.
+   * that fits: without "At stake:", the short text, without the stamp, or the stamp alone. A collected piece is no longer
+   * at stake, so its line stands alone. A screen reader always gets the whole line.
    */
   function drawStake(view: PlayView): void {
     const full = stakeText(view.stake)
-    for (const form of lowFrameQuery.matches ? (['short', 'text', 'icon'] as const) : (['full', 'short', 'text', 'icon'] as const)) {
+    const collected = view.stake.earnedNow || view.stake.progress?.earned
+    for (const form of lowFrameQuery.matches ? (['short', 'text', 'icon'] as const) : (['full', 'name', 'short', 'text', 'icon'] as const)) {
       stake.dataset.form = form
       const short = shortStakeText(view.stake, full)
       const hiddenLabel = element('span', { class: 'visually-hidden' }, t('stake.label'))
-      if (form === 'icon') stakeLine.replaceChildren(hiddenLabel, element('span', { class: 'visually-hidden' }, full))
-      else if (form === 'full' || short === full) stakeLine.replaceChildren(hiddenLabel, element('span', {}, full))
+      if (form === 'full' && collected) continue
+      if (form === 'full') stakeLine.replaceChildren(element('span', {}, t('stake.label')), element('span', {}, full))
+      else if (form === 'icon') stakeLine.replaceChildren(hiddenLabel, element('span', { class: 'visually-hidden' }, full))
+      else if (form === 'name' || short === full) stakeLine.replaceChildren(hiddenLabel, element('span', {}, full))
       else stakeLine.replaceChildren(element('span', { 'aria-hidden': 'true' }, short), element('span', { class: 'visually-hidden' }, t('stake.label') + full))
       if (stake.getBoundingClientRect().right < zoom.getBoundingClientRect().left) return
     }

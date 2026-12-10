@@ -70,6 +70,26 @@ test.describe('levels', () => {
     })
   }
 
+  for (const { state, seed, yellow } of [
+    { state: 'no saved game', seed: null, yellow: ['level-hard'] },
+    { state: 'a saved level game', seed: () => levelGame('easy'), yellow: ['level-easy'] },
+    { state: 'a saved daily challenge', seed: () => dailyGame('2026-12-05'), yellow: [] },
+  ])
+    test(`the yellow action of the levels with ${state}: ${yellow.join() || 'none'}`, async ({ page }) => {
+      await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
+      const unlocked = { 'unlocked-levels': ['easy', 'hard'] }
+      if (seed) await seedGame(page, seed(), unlocked)
+      else await seedStorage(page, unlocked)
+      await page.goto('/')
+      await page.locator('[data-focus-id="title-levels"]').click()
+      await expect(page.locator('.level-play')).toHaveCount(2)
+      const actions = await page.locator('.level-play').evaluateAll((buttons) =>
+        buttons.map((button) => ({ id: button.getAttribute('data-focus-id'), color: getComputedStyle(button).backgroundColor })),
+      )
+      const [accent, mist] = ['rgb(255, 200, 61)', 'rgb(238, 244, 249)']
+      expect(actions).toEqual(['level-easy', 'level-hard'].map((id) => ({ id, color: yellow.includes(id) ? accent : mist })))
+    })
+
   test('Discard and start removes only the saved game, counts its answers, reports it abandoned and starts the chosen level', async ({ page }) => {
     await seedGame(page, levelGameBeforeLastNext(3), { 'unlocked-levels': ['easy', 'hard'] })
     await page.goto('/')
@@ -89,25 +109,22 @@ test.describe('levels', () => {
 })
 
 test.describe('game summary', () => {
-  test('a first Easy game with 4 right: Game complete, 4/10 with 1 ★, the cities in two columns, Hard unlocked, the goals, then Next game', async ({ page }) => {
+  test('a first Easy game with 4 right: Game complete, 4/10 with 1 ★, ten cities, Hard unlocked, the goals, then Next game', async ({ page }) => {
     await seedGame(page, levelGameBeforeLastNext(4))
     await page.goto('/')
     await continueToSummary(page)
     await expect(page.getByRole('heading', { name: 'Game complete' })).toBeVisible()
+    await expect(page.locator('.summary-level')).toHaveText('Easy')
     await expect(page.locator('.summary-score-value')).toHaveText('4/10')
-    await expect(page.locator('.summary-score .visually-hidden')).toHaveText('1 of 3 stars')
-    await expect(page.locator('.summary-stats > div')).toHaveText(['LevelEasy', 'Best answer streak4'])
-    const cities = page.locator('.result-city')
+    await expect(page.locator('.summary-stars .visually-hidden')).toHaveText('1 of 3 stars')
+    await expect(page.locator('.summary-facts .fact-long')).toHaveText(['Best streak 4', 'Unlocked: Hard · 20 s'])
+    const cities = page.locator('.summary-city')
     await expect(cities).toHaveCount(10)
     await expect(cities.first()).toHaveText('Paris, correct')
     await expect(cities.nth(4)).toHaveText('Madrid, not correct')
-    const [first, second, third] = await cities.evaluateAll((items) => items.slice(0, 3).map((item) => item.getBoundingClientRect().toJSON() as DOMRect))
-    expect(Math.abs(first.top - second.top)).toBeLessThan(1)
-    expect(third.top).toBeGreaterThan(first.top)
-    await expect(page.locator('.summary-unlocked')).toHaveText('Unlocked: Hard (20 s per question)')
     await expect(page.locator('.summary-nothing')).toHaveText('Nothing new for your collection this time.')
-    await expect(page.locator('.goal-list li')).toHaveText(['Paris · postcard 1/2', 'London · postcard 1/2', 'Rome · postcard 1/2'])
-    await expect(page.locator('.summary .primary')).toHaveCount(1)
+    await expect(page.locator('.summary-goal')).toHaveText('Nearest: Paris, London, and Rome · postcard 1/2')
+    await expect(page.locator('.summary-button.is-main')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Next game' })).toBeFocused()
     await expect(page.getByRole('button', { name: 'Next game' })).toBeInViewport()
 
@@ -117,14 +134,14 @@ test.describe('game summary', () => {
     expect(await recordedEvents(page)).toContainEqual({ name: 'level_unlocked', level: 'hard' })
   })
 
-  test('a new postcard shows as a thumbnail; Other level and Collection lead on', async ({ page }) => {
+  test('a new postcard shows as a sticker with its city; Other level and Collection lead on', async ({ page }) => {
     await seedGame(page, levelGameBeforeLastNext(1), { 'correct-questions': ['PAR03'], 'played-questions': ['PAR03'] })
     await page.goto('/')
     await continueToSummary(page)
-    const item = page.locator('.new-item')
+    const item = page.locator('.summary-gain')
     await expect(item).toHaveCount(1)
-    await expect(item.locator('.postcard-art')).toHaveAttribute('src', `/${catalog.cities[0].postcard.sceneAsset}`)
-    await expect(item).toHaveText('ParispostcardNew postcard')
+    await expect(item.locator('.summary-stamp img')).toHaveAttribute('src', `/${catalog.cities[0].postcard.sceneAsset}`)
+    await expect(item).toHaveText('Parispostcard')
     await expect(page.locator('.summary-unlocked')).toHaveCount(0)
     await page.getByRole('button', { name: 'Other level' }).click()
     await expect(page.getByRole('heading', { name: 'Levels' })).toBeVisible()
@@ -140,10 +157,11 @@ test.describe('game summary', () => {
     await continueToSummary(page)
     await expect(page.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
     await expect(page.locator('.summary-score-value')).toHaveText('3/5')
-    await expect(page.locator('.summary-score .star-rating')).toHaveCount(0)
-    await expect(page.locator('.summary-stats > div').first()).toHaveText('Day streak2 days')
-    await expect(page.locator('.result-city')).toHaveCount(5)
+    await expect(page.locator('.summary-stars')).toHaveCount(0)
+    await expect(page.locator('.summary-facts .fact-long')).toHaveText(['Day streak 2'])
+    await expect(page.locator('.summary-city')).toHaveCount(5)
     await expect(page.locator('.summary-note')).toHaveText('The daily challenge adds no stars. Correct answers count toward your collection.')
+    await expect(page.locator('.summary-actions .summary-button')).toHaveText(['Play · Easy', 'Collection'])
     await page.getByRole('button', { name: 'Play · Easy' }).click()
     await expectState(page, 'question')
   })

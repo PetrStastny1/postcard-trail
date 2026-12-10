@@ -182,7 +182,7 @@ for (const [mode, setting] of [
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
       await page.goto('/')
       await continueToSummary(page)
-      await expect(page.locator('.new-item')).toBeVisible()
+      await expect(page.locator('.summary-gain')).toBeVisible()
       await expectNoLongMotion(page, 'new postcard')
       await page.keyboard.press('Escape')
       for (const [tile, ready] of [

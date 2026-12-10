@@ -150,7 +150,7 @@ async function focusRings(page: Page): Promise<RingSample[]> {
 }
 
 /** Reads pixels of a screenshot in the page, where a canvas can decode it. */
-function readPixels(page: Page, image: string, points: [number, number][]): Promise<[number, number, number][]> {
+export function readPixels(page: Page, image: string, points: [number, number][]): Promise<[number, number, number][]> {
   return page.evaluate(
     async ({ image, points }) => {
       const bitmap = await createImageBitmap(await (await fetch(image)).blob())

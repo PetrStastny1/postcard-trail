@@ -37,11 +37,11 @@ test('smoke: a whole Easy game to its summary, the map with a city detail and th
   }
   expect(new Set(playedCityIds).size).toBe(10)
 
-  await expect(page.locator('.summary')).toBeVisible()
-  await expect(page.locator('.window-bar')).toContainText('Game complete')
+  await expect(page.locator('.summary-screen')).toBeVisible()
+  await expect(page.locator('.summary-bar')).toContainText('Game complete')
   await expect(page.locator('.summary-score-value')).toHaveText('8/10')
-  await expect(page.locator('.result-city')).toHaveCount(10)
-  await expect(page.locator('.summary-unlocked')).toHaveText('Unlocked: Hard (20 s per question)')
+  await expect(page.locator('.summary-city')).toHaveCount(10)
+  await expect(page.locator('.summary-unlocked .fact-long')).toHaveText('Unlocked: Hard · 20 s')
   await expect(control(page, 'summary-next')).toBeVisible()
   expect(await savedSection(page, 'active-game')).toBeNull()
 

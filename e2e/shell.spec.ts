@@ -647,6 +647,32 @@ test.describe('the has-more signal on the title panel with the storage notice', 
     for (const state of await wholeInView(page, '.title-progress')) expect(state).toBe('whole')
   })
 
+  test('at 568 × 320 Tab brings every button of the panel above the fade', async ({ page }) => {
+    await page.setViewportSize({ width: 568, height: 320 })
+    await openTitle(page)
+    const panel = page.locator('.title-panel')
+    await expect(panel).toHaveClass(/has-more/)
+    const buttons = panel.locator('button')
+    await buttons.first().focus()
+    const count = await buttons.count()
+    for (let index = 0; index < count; index += 1) {
+      if (index > 0) await page.keyboard.press('Tab')
+      await expect(buttons.nth(index)).toBeFocused()
+      // How far the button reaches into the faded strip; at the end of the scroll there is none.
+      await expect
+        .poll(
+          () =>
+            panel.evaluate((node) => {
+              const fade = node.classList.contains('has-more') ? parseFloat(getComputedStyle(node).getPropertyValue('--more-fade')) : 0
+              const button = document.activeElement as HTMLElement
+              return button.getBoundingClientRect().bottom - (node.getBoundingClientRect().bottom - fade)
+            }),
+          { message: `button ${index + 1}` },
+        )
+        .toBeLessThanOrEqual(0)
+    }
+  })
+
   test('overflow made only of the panel padding does not fade the edge', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await openTitle(page)

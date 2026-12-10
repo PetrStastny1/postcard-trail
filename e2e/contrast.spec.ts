@@ -26,9 +26,12 @@ const edgeSelector = [
   '.zoom-button',
   '.city-row',
   '.tile:not([data-tile="unplayed"])',
-  '.setting-choice',
+  '.setting-choices',
   '.switch-track',
   '.stamp[data-earned="true"]',
+  'dialog:not(.game-window) > .sheet-head button',
+  '.storage-notice .icon-button',
+  '.summary-coins button:not(:disabled)',
 ].join(', ')
 
 /** The icons of the game screen's controls and chips, each drawn in its control's text colour. */
@@ -126,11 +129,12 @@ for (const locale of ['en', 'cs'] as const) {
       await page.goto('/?ad=cancelled')
       await pauseClock(page)
       await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
-      // The title and the settings stand over pictures, so their controls are told by their content, not by an edge
-      // against the picture (STYLE § Paleta, decision 13): `measure` reads text and icons against their own surface.
+      // The title stands over pictures, so its controls are told by their content, not by an edge against the picture
+      // (STYLE § Paleta, decision 13): `measure` reads their text. The settings are a white card, so there the edges count.
       await measureTitleOverEachShot(page, 'title')
       await page.locator('[data-focus-id="title-settings"]').click()
       await measure(page, 'settings')
+      await measureEdges(page, 'settings')
     })
 
     // The short landscape title puts the logo on its own plate over the picture, so it is measured there as well.
@@ -251,9 +255,11 @@ for (const locale of ['en', 'cs'] as const) {
       await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-levels"]').click()
       await measure(page, 'levels')
+      await measureEdges(page, 'levels')
       await page.locator('[data-focus-id="level-hard"]').click()
       await expect(page.locator('dialog[open]')).toHaveCount(1)
       await measure(page, 'discard confirmation')
+      await measureEdges(page, 'discard confirmation')
     })
 
     test('map, its names, the city detail and played questions', async ({ page }) => {
@@ -297,12 +303,18 @@ for (const locale of ['en', 'cs'] as const) {
     test('the game summary', async ({ page }) => {
       await openTitleWithProgress(page)
       await continueToSummary(page)
-      await expect(page.locator('.new-item').first()).toBeVisible()
-      // The texts are located on the page but read from a screenshot that jumps animations to their end, so the new
-      // pieces must have finished sliding in; on a busy machine they may still be moving when the summary shows.
-      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
+      await expect(page.locator('.summary-gain').first()).toBeVisible()
+      // The texts are located on the page but read from a screenshot that jumps animations to their end, so the stars
+      // must have finished jumping; on a busy machine they may still be moving when the summary shows.
+      await page.locator('.summary-screen').evaluate((screen) => Promise.all(screen.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'game summary')
+      // Only the controls on the white coin card need an edge; those over the mosaic are told by their text and icons
+      // on their own surface (STYLE § Paleta).
+      await expect(page.locator('[data-focus-id="summary-double"]')).toBeVisible()
+      const edges = await page.locator('.summary-coins button:not(:disabled)').evaluateAll((buttons) => buttons.map((button) => parseFloat(getComputedStyle(button).borderTopWidth)))
+      for (const edge of edges) expect(edge).toBeGreaterThan(0)
       await measureEdges(page, 'game summary')
+      await expectIconsStandOut(page, 'game summary', '.summary-bar button svg, .coins-double svg, .reward-go svg')
     })
 
     test('the daily challenge in progress, its summary and done', async ({ page }) => {
@@ -317,8 +329,7 @@ for (const locale of ['en', 'cs'] as const) {
       await page.keyboard.press('Escape')
       await continueToSummary(page)
       await expect(page.locator('.summary-note')).toBeVisible()
-      // As in the game summary: the new pieces fade in over 550 ms, and while they do, their texts are drawn translucent.
-      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
+      await page.locator('.summary-screen').evaluate((screen) => Promise.all(screen.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'daily summary')
       await page.keyboard.press('Escape')
       await page.locator('[data-focus-id="title-daily"]').click()

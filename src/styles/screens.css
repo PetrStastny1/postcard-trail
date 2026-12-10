@@ -1,5 +1,6 @@
 /*
- * Route change and summaries. The map, city detail, collection and daily challenge are in atlas.css.
+ * Levels, the change of game and the flight over Europe. The map, city detail, collection and daily challenge are in
+ * atlas.css, the summary in summary.css.
  * Values come only from tokens.css.
  */
 
@@ -10,15 +11,6 @@
 
 .window-actions .primary {
   min-height: var(--primary-height);
-}
-
-/* Section headings in the serif. */
-.section-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-title);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-display);
 }
 
 .postcard-art {
@@ -33,7 +25,7 @@
 /* "New game" (STYLE § Úrovně): the question, a sentence, the kept game in yellow and the discard under it in mist. */
 .game-change {
   display: grid;
-  gap: var(--window-gap);
+  gap: var(--window-part-gap);
 }
 
 .game-change-title {
@@ -50,272 +42,26 @@
 }
 
 .game-change .window-actions {
-  gap: var(--window-gap);
-}
-
-/* Game summary: the score as the headline, the cities, the news and the goals; the next game stays pinned in view. */
-.summary {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--window-side) 0;
-}
-
-.summary-result {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.summary-score {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
   gap: var(--space-3);
-  margin: 0;
 }
 
-.summary-score-value {
-  font-family: var(--font-display);
-  font-size: var(--text-score);
-  font-weight: var(--weight-semibold);
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.summary-stats {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0;
-}
-
-.summary-stats div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-block: var(--space-1);
-  border-bottom: 1px solid var(--color-separator);
-}
-
-.summary-stats dt {
-  font-weight: var(--weight-semibold);
-}
-
-.summary-stats dd {
-  margin: 0;
-  font-weight: var(--weight-bold);
-  font-variant-numeric: tabular-nums;
-}
-
-/* The unlock is news, not one more row of the table: it gets the deeper paper under it. */
-.summary-unlocked {
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-paper-deep);
-  font-weight: var(--weight-bold);
-}
-
-/* The icon runs in the first part of the text, so a broken line keeps the two together and both parts centred. */
-.summary-unlocked-text {
-  display: block;
-  text-align: center;
-}
-
-.summary-unlocked-text > span {
-  white-space: nowrap;
-}
-
-.summary-unlocked-icon {
-  margin-right: var(--space-2);
-  color: var(--color-correct);
-  vertical-align: middle;
-}
-
-.summary-unlocked-icon svg {
-  width: 20px;
-  height: 20px;
-  stroke-width: 3;
-}
-
-.summary-note,
-.summary-nothing {
-  margin: 0;
-  color: var(--color-ink-soft);
-  font-size: var(--text-small);
-}
-
-.summary-note {
-  text-align: center;
-}
-
-/* Two columns at every size: ten cities, or the five of a daily challenge, never leave one alone in a row. */
-.result-cities {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-1) var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.result-city {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-  font-weight: var(--weight-semibold);
-}
-
-.result-city-icon {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: var(--space-6);
-  height: var(--space-6);
-  border-radius: var(--radius-full);
-  color: var(--color-on-correct);
-  background: var(--color-correct);
-}
-
-.result-city-icon svg {
-  width: var(--space-4);
-  height: var(--space-4);
-  stroke-width: 3;
-}
-
-.result-city[data-correct='false'] .result-city-icon {
-  background: var(--color-wrong);
-  color: var(--color-on-wrong);
-}
-
-/* A daily city whose answer today is not known from the save: an empty ring, no verdict. */
-.result-city[data-correct='unknown'] .result-city-icon {
-  border: var(--border) dashed var(--color-ink-soft);
-  background: transparent;
-}
-
-.summary-news,
-.summary-goals {
-  display: grid;
-  gap: var(--space-2);
-}
-
-/* New pieces: a row of 60 px thumbnails, the city in control type under each, so the score stays the headline. */
-.new-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
-  gap: var(--space-3) var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.new-item {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: var(--space-1);
-  text-align: center;
-  animation: postcard-in var(--duration-postcard) var(--ease-out) both;
-}
-
-.new-item .postcard-art,
-.new-item .stamp {
-  width: 60px;
-  height: 60px;
-}
-
-.new-item .postcard-art {
-  --frame-mat: var(--frame-mat-thumb);
-  border-radius: var(--radius-sm);
-}
-
-.new-item .stamp svg {
-  width: var(--space-6);
-  height: var(--space-6);
-}
-
-.new-item-city {
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-}
-
-.new-item-kind {
-  color: var(--color-ink-soft);
-  font-size: var(--text-small);
-  line-height: var(--leading-tight);
-}
-
-/* Brief §8: a new piece slides in over 550 ms. */
-@keyframes postcard-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-8));
-  }
-}
-
-/* One goal per line, so the list reads as a list at every width. */
-.goal-list {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-weight: var(--weight-semibold);
-}
-
-/* The one filled action stays pinned to the bottom edge, so "Next game" is in view without scrolling at every size. */
-.window-actions.is-pinned {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-inline: calc(var(--window-side) * -1);
-  padding: var(--space-2) var(--window-side) max(var(--space-3), env(safe-area-inset-bottom));
-  border-top: var(--frame-line);
-  background: var(--color-paper);
-}
-
-.window-actions.is-pinned > * {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-/*
- * A scroller that holds the pinned row does not fade its edge, as the fade would dim the row; the row instead casts the
- * shadow of the game's action row while content continues under it.
- */
-.window-body.has-more:has(.is-pinned) {
-  mask-image: none;
-}
-
-.window-body.has-more .window-actions.is-pinned {
-  box-shadow: 0 -12px 12px -10px color-mix(in srgb, var(--color-ink) 45%, transparent);
-}
-
-.window-actions.is-pinned > .primary {
-  flex-basis: 100%;
-}
-
-@media (min-width: 30rem) {
-  .window-actions.is-pinned > .primary {
-    flex: 1.4 1 0;
-  }
+.game-change .window-actions .primary {
+  min-height: var(--primary-hit);
 }
 
 /* Levels: a card each, with its picture, facts and one action, or its unlock condition behind a dashed edge. */
 .levels-intro {
   margin: 0;
+  padding: var(--levels-intro-pad);
+  border-radius: var(--levels-intro-radius);
   font-size: var(--type-levels-intro);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .level-list {
   display: grid;
-  gap: var(--screen-gap);
+  gap: var(--level-list-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -325,8 +71,10 @@
 .level-card {
   display: grid;
   grid-template-columns: var(--level-art) minmax(0, 1fr);
-  gap: var(--space-3);
+  gap: var(--level-gap);
   align-items: center;
+  padding: var(--level-pad);
+  border-radius: var(--level-radius);
 }
 
 .level-card[data-locked='true'] {
@@ -381,6 +129,7 @@
   width: var(--level-lock-ring);
   height: var(--level-lock-ring);
   margin: auto;
+  border: var(--hairline) solid var(--glass-rim);
   border-radius: var(--radius-full);
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -388,8 +137,9 @@
 }
 
 .level-lock svg {
-  width: var(--glyph);
-  height: var(--glyph);
+  display: block;
+  width: var(--level-lock-glyph);
+  height: var(--level-lock-glyph);
 }
 
 .level-main {
@@ -403,7 +153,7 @@
   font-family: var(--font-display);
   font-size: var(--type-level-name);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .level-facts {
@@ -421,6 +171,7 @@
   align-items: center;
   gap: 0 var(--space-2);
   font-size: var(--type-level-best);
+  line-height: 1.3;
   font-weight: var(--weight-strong);
 }
 
@@ -439,7 +190,7 @@
   gap: var(--space-2);
   min-height: var(--window-button);
   margin: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-0-5) var(--level-condition-pad);
   border: 2px dashed var(--muted-rim);
   border-radius: var(--level-art-radius);
   font-size: var(--type-level-condition);
@@ -459,13 +210,17 @@
 }
 
 .star-mark {
-  display: inline-block;
-  vertical-align: middle;
+  position: relative; /* holds the hidden ★ of a screen reader */
+  flex: none;
+}
+
+.star-mark-icon {
+  display: grid;
 }
 
 .star-mark svg {
   fill: var(--ink);
-  stroke: var(--ink);
+  stroke: none;
 }
 
 /* Landscape and a computer: three tall cards in equal rows; the picture takes the height that is left. */
@@ -473,25 +228,20 @@
   .levels-screen > .window-body {
     grid-template-rows: auto minmax(0, 1fr);
     padding-inline: max(var(--bar-side), calc((100% - var(--levels-max)) / 2));
-  }
-
-  .levels-intro {
-    padding-block: var(--space-2-5);
-    text-align: center;
+    /* The ledge of the cards stays clear of the bottom edge. */
+    padding-bottom: calc(var(--bar-bottom) + var(--space-2-5));
   }
 
   .level-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: minmax(var(--level-art-min), 1fr) auto auto;
-    column-gap: var(--screen-gap);
-    row-gap: 0;
+    grid-template-rows: minmax(min-content, 1fr) auto auto;
+    gap: 0 var(--screen-gap);
   }
 
   .level-card {
     grid-row: span 3;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
-    row-gap: var(--space-2);
     align-items: stretch;
   }
 
@@ -512,12 +262,25 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .new-item {
-    animation: none;
+@media (min-width: 1024px) and (min-height: 700px) {
+  .levels-intro {
+    text-align: center;
   }
 }
 
-:root[data-reduced-motion='true'] .new-item {
-  animation: none;
+/* The schematic Europe of the flight between two questions; the map itself is in atlas.css. */
+.flight .map-land {
+  fill-rule: evenodd;
+  stroke: var(--map-coast);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 var(--space-1) var(--map-shore)) drop-shadow(0 0 var(--space-3) var(--map-shore));
+}
+
+.flight .map-land-top {
+  stop-color: var(--map-land-top);
+}
+
+.flight .map-land-bottom {
+  stop-color: var(--map-land-bottom);
 }

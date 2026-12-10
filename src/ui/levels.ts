@@ -31,12 +31,10 @@ export interface LevelsOptions {
 
 export const levelsTitleId = 'levels-title'
 
-/** The ★ of a condition is an icon for the eye; the character stays in the text for a screen reader. */
-function withStarIcon(text: string): (Node | string)[] {
-  const parts = text.split('★')
-  return parts.flatMap((part, index) =>
-    index === parts.length - 1 ? [part] : [part, element('span', { class: 'star-mark' }, element('span', { class: 'visually-hidden' }, '★'), icon('star', { 'aria-hidden': 'true' }))],
-  )
+/** The ★ that ends a condition is an icon for the eye; the character stays in the text for a screen reader. */
+function conditionWithStar(text: string): HTMLElement[] {
+  const star = element('span', { class: 'star-mark' }, element('span', { class: 'visually-hidden' }, '★'), icon('star', { class: 'star-mark-icon', 'aria-hidden': 'true' }))
+  return [element('span', {}, text.replace('★', '')), star]
 }
 
 /** Every level with its time, round and its progress, the best game and the number of games, or its unlock condition. */
@@ -56,7 +54,7 @@ export function levelsScreen({ levels, hasActiveGame, onPlay, onContinue, onClos
         { class: 'screen-card level-card', 'data-locked': 'true' },
         art,
         element('div', { class: 'level-main' }, element('h3', { class: 'level-name' }, name), element('p', { class: 'level-facts' }, facts)),
-        element('p', { class: 'level-condition' }, icon('lock', { class: 'level-condition-lock' }), element('span', {}, ...withStarIcon(t(`levels.locked.${card.level === 'expert' ? 'expert' : 'hard'}`)))),
+        element('p', { class: 'level-condition' }, icon('lock', { class: 'level-condition-lock' }), ...conditionWithStar(t(`levels.locked.${card.level === 'expert' ? 'expert' : 'hard'}`))),
       )
     }
     const best =
