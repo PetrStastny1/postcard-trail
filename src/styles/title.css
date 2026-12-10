@@ -130,7 +130,8 @@
 
 .title-menu {
   display: grid;
-  grid-template-columns: repeat(var(--title-menu-columns), minmax(0, 1fr));
+  /* Two columns while a tile is wide enough for its longest word (7.5em grows with the text size), else one. */
+  grid-template-columns: repeat(auto-fill, minmax(max(7.5em, calc(50% - var(--space-1-5))), 1fr));
   gap: var(--space-2-5);
 }
 
@@ -146,7 +147,8 @@
 
 .title-progress {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Two pairs per row while a pair fits its column (7.5em grows with the text), else one under another. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.5em, calc(50% - var(--space-2)))), 1fr));
   gap: var(--space-1) var(--space-4);
   margin: 0;
   padding: 0 var(--space-2);
@@ -205,6 +207,7 @@
 
   .title-panel .logo {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.35em;
     margin-inline-start: 0;
@@ -219,9 +222,26 @@
   }
 }
 
+/* A low frame trades air for height, so the panel shows whole (640 × 360 and 844 × 390 hold everything). */
+@media (min-aspect-ratio: 1/1) and (max-height: 399px) {
+  .title-panel {
+    --title-pad: 10px 16px;
+    --title-gap: 6px;
+  }
+
+  .title-menu,
+  .title-progress {
+    gap: var(--space-1) var(--space-1-5);
+  }
+}
+
 @media (min-aspect-ratio: 1/1) and (max-height: 359px) {
   .title-route {
     display: none;
+  }
+
+  .title-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .title-menu .secondary {

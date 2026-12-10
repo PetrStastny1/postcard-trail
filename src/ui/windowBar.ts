@@ -23,11 +23,13 @@ export function windowBar({ titleId, title, onClose, onHome }: WindowBarOptions)
 export interface SheetHeaderOptions extends Omit<WindowBarOptions, 'glass'> {
   /** A window that has Home in its body (pause, "Game paused") leaves it out of the head. */
   withHome?: boolean
+  /** × takes the focus when the window opens, as the first control did before Home moved ahead of it. A window whose body has its own `autofocus` sets this to false. */
+  focusClose?: boolean
 }
 
 /** The head of a window over a screen: the name in the serif, then Home and × in mist buttons. */
-export function sheetHeader({ titleId, title, onClose, onHome, withHome = true }: SheetHeaderOptions): HTMLElement {
-  const close = iconButton('close', t('window.close'), { 'data-focus-id': 'window-close' })
+export function sheetHeader({ titleId, title, onClose, onHome, withHome = true, focusClose = true }: SheetHeaderOptions): HTMLElement {
+  const close = iconButton('close', t('window.close'), { 'data-focus-id': 'window-close', autofocus: focusClose })
   close.addEventListener('click', onClose)
   const home = element('button', { class: 'window-home', type: 'button', 'data-focus-id': 'window-home' }, t('window.home'))
   home.addEventListener('click', onHome)

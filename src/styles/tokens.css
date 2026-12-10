@@ -667,7 +667,6 @@
   --title-panel-width: 100%;
   --title-pad: 20px 16px 16px;
   --title-gap: 12px;
-  --title-menu-columns: 2;
   --type-logo: 40px;
   --route-width: 132px;
   --route-plane: 18px;
@@ -697,7 +696,6 @@
     --title-panel-width: 460px;
     --title-pad: 8px 12px;
     --title-gap: 8px;
-    --title-menu-columns: 3;
   }
 }
 

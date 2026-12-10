@@ -26,7 +26,7 @@ export function gameChangeWindow({ savedMode, savedQuestion, savedTotal, newMode
   const discard = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'change-discard' }, t(`change.start.${newMode}`))
   discard.addEventListener('click', onDiscard)
   return [
-    sheetHeader({ titleId: 'game-change-bar', title: t('change.bar'), onClose: onKeep, onHome }),
+    sheetHeader({ titleId: 'game-change-bar', title: t('change.bar'), onClose: onKeep, onHome, focusClose: false }),
     element(
       'div',
       { class: 'window-body' },
