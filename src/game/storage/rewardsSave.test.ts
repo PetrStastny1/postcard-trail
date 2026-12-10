@@ -199,6 +199,63 @@ test('a completion interrupted after any write never shows the game counted with
   }
 })
 
+test('coins that cannot be written hold the game\'s progress back, so no tab sees it counted without them', () => {
+  const store = memoryStore()
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  const start = levelGame('easy', 'g1', { startedAtMs: day1 })
+  save.startGame(start)
+  const game = finished(start, 7)
+  const write = store.write
+  store.write = (key, value) => {
+    if (key === playerSaveKeys.wallet) throw new Error('quota exceeded')
+    write(key, value)
+  }
+  save.saveGameCheckpoint(game)
+  assert.equal(save.completeGame(game).status, 'completed')
+  assert.equal(save.loadRewards().balance, 49, 'the session sees its coins')
+  assert.deepEqual(save.loadProgress().games, { g1: { level: 'easy', correct: 7 } })
+
+  const counted = () => [stored(store, playerSaveKeys.games), stored(store, playerSaveKeys.unlockedLevels), stored(store, playerSaveKeys.wallet)]
+  assert.deepEqual(counted(), [undefined, undefined, undefined], 'the store shows neither the coins nor the record and the unlock')
+  // A second tab opening the save completes the stored summary, and cannot write the coins either.
+  new PlayerSave(store, 'tab-b', catalog)
+  assert.deepEqual(counted(), [undefined, undefined, undefined])
+  assert.equal((stored(store, playerSaveKeys.activeGame) as { game: GameState }).game.phase, 'summary')
+
+  store.write = write
+  const reloaded = new PlayerSave(store, 'tab-c', catalog)
+  assert.equal(reloaded.loadRewards().balance, 49)
+  assert.deepEqual(reloaded.loadProgress().games, { g1: { level: 'easy', correct: 7 } })
+  assert.equal(reloaded.loadActiveGame(), null)
+})
+
+test('a tab that takes the game over while another completes it keeps it: the completing tab gets notOwner and nothing doubles', () => {
+  const store = memoryStore()
+  const tabA = new PlayerSave(store, 'tab-a', catalog)
+  const tabB = new PlayerSave(store, 'tab-b', catalog)
+  const start = levelGame('easy', 'g1', { startedAtMs: day1 })
+  tabA.startGame(start)
+  const game = finished(start, 7)
+  const write = store.write
+  let takenOver: GameState | null = null
+  store.write = (key, value) => {
+    write(key, value)
+    // Tab B resumes the finished game right after tab A credited its coins.
+    if (key === playerSaveKeys.wallet && takenOver === null) takenOver = tabB.resumeGame()
+  }
+  assert.deepEqual(tabA.completeGame(game), { status: 'notOwner' })
+  store.write = write
+  assert.ok(takenOver)
+  assert.equal(tabB.isActiveGameOwner(), true)
+  assert.equal(tabB.loadActiveGame()?.gameId, 'g1')
+
+  const completion = tabB.completeGame(takenOver)
+  assert.equal(completion.status, 'completed')
+  assert.equal(tabB.loadRewards().balance, 49)
+  assert.equal(tabB.loadActiveGame(), null)
+  assert.deepEqual(tabB.loadProgress().games, { g1: { level: 'easy', correct: 7 } })
+})
+
 test('doubling doubles only the answers and stars, once, and a reload does not offer it again', () => {
   const store = memoryStore()
   const save = new PlayerSave(store, 'tab-a', catalog)
@@ -520,6 +577,37 @@ test('a stored start time beyond the range of a date is skipped by the migration
   assert.equal(stored(store, playerSaveKeys.firstPlayed), '2026-12-03')
 })
 
+test('a game of version 2 played on by version 1 loads again with its help fields matching the question', () => {
+  const store = memoryStore()
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  const asked = play(levelGame('easy', 'g1', { startedAtMs: day1 }), { type: 'sceneReady', round: 1 }, { type: 'pause', round: 1, elapsedMs: 0 })
+  save.startGame(asked)
+  const stop = currentStop(asked)
+  const storedByVersion1 = (game: Record<string, unknown>) => {
+    const record = JSON.parse(store.values.get('active-game') ?? '') as { version: number; data: { game: Record<string, unknown> } }
+    const value = section(1, { ...record.data, game: { ...record.data.game, ...game } })
+    const decoded = decodeVersion1Section(value)
+    assert.ok(decoded.status === 'usable' && version1.parseActiveGame(decoded.data), 'version 1 accepts what it wrote')
+    return new PlayerSave(memoryStore({ ...Object.fromEntries(store.values), 'active-game': value }), 'tab-b', catalog).resumeGame()
+  }
+
+  // Version 1 hides two wrong choices and adds +10 s, but leaves `questionHelp` as version 2 stored it.
+  const helped = storedByVersion1({
+    hiddenChoiceIds: stop.choiceIds.filter((choiceId) => choiceId !== stop.correctChoiceId).slice(1),
+    remainingMs: stop.timeLimitMs + 10_000,
+    usedLifelines: ['fiftyFifty', 'extraTime'],
+  })
+  assert.ok(helped)
+  assert.deepEqual(helped.questionHelp, ['fiftyFifty', 'extraTime'])
+  assert.deepEqual(helpOffer(helped, 'fiftyFifty', 100), { status: 'unavailable' })
+
+  // Version 1 keeps a help video pending after a reload and asks for a skip video next to it.
+  const pending = storedByVersion1({ helpAttempt: { attemptId: 'video-1', help: 'fiftyFifty' }, skipAttemptId: 'skip-1', usedLifelines: ['fiftyFifty'] })
+  assert.ok(pending)
+  assert.equal(pending.helpAttempt, null)
+  assert.equal(pending.skipAttemptId, null)
+})
+
 test('only the reward sections are written as version 2, and a version 1 build reads the rest after playing on version 2', () => {
   const store = savedByVersion1('playedAndPlaying')
   const versions = () => Object.fromEntries([...store.values].map(([key, value]) => [key, (JSON.parse(value) as { version: number }).version]))
@@ -573,5 +661,4 @@ test('a stored game with an inconsistent help state is no game', () => {
   assert.equal(broken({ questionHelp: ['extraTime'] }), null, 'a help the game never used')
   assert.equal(broken({ helpAttempt: { attemptId: '', help: 'fiftyFifty' } }), null)
   assert.equal(broken({ helpAttempt: { attemptId: 'a', help: 'skipVideo' } }), null)
-  assert.equal(broken({ skipAttemptId: 'a', helpAttempt: { attemptId: 'b', help: 'fiftyFifty' }, usedLifelines: [] }), null)
 })

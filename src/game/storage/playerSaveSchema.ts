@@ -218,20 +218,23 @@ export function parseActiveGame(data: unknown): ActiveGame | null {
 }
 
 /**
- * A game saved by version 1, or a route-era run, has no help fields. It gets none spent and as used on the question the
- * 50:50 its hidden choices show and the +10 s its time above the question's limit shows. A +10 s whose time already ran
- * below the limit leaves no trace, so it counts as not used on that question.
+ * A game saved by version 1, or a route-era run, has no help fields, and a version 1 build that played on a game of
+ * version 2 carried them along without keeping them up to date. The game gets none spent if it has none, and as used on
+ * the question also the 50:50 its hidden choices show and the +10 s its time above the question's limit shows (a +10 s
+ * whose time already ran below the limit leaves no trace, so it counts as not used there). A help video that version 1
+ * left pending next to its own skip attempt is dropped, as any pending attempt is when a game is resumed.
  */
 export function withHelpFields(game: unknown): unknown {
   if (!isRecord(game) || !isRunShape(game)) return game
-  const questionHelp: QuestionHelp[] = []
-  if (game.hiddenChoiceIds.length > 0) questionHelp.push('fiftyFifty')
-  if (game.remainingMs > game.stops[game.stopIndex].timeLimitMs) questionHelp.push('extraTime')
+  const shown: QuestionHelp[] = []
+  if (game.hiddenChoiceIds.length > 0) shown.push('fiftyFifty')
+  if (game.remainingMs > game.stops[game.stopIndex].timeLimitMs) shown.push('extraTime')
+  const { questionHelp, helpAttempt } = game
   return {
     ...game,
-    questionHelp: game.questionHelp ?? questionHelp,
+    questionHelp: questionHelp === undefined ? shown : Array.isArray(questionHelp) ? [...new Set([...questionHelp, ...shown])] : questionHelp,
     coinsSpent: game.coinsSpent ?? 0,
-    helpAttempt: game.helpAttempt ?? null,
+    helpAttempt: game.skipAttemptId === null ? (helpAttempt ?? null) : null,
   }
 }
 

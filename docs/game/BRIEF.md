@@ -342,11 +342,11 @@ Výpočet nejhoršího případu počítá s jedním přijetím každé hudební
 | Vzhledy (`appearance`) | použitý vzhled ve třech slotech; nevlastněný nebo neznámý se nahradí výchozím | poslední zápis platí |
 | První den hraní (`first-played`) | datum UTC prvního dne hraní | dřívější |
 
-Platba mincemi za pomoc je součástí rozehrané hry (`coinsSpent`, pomoc použitá na otázce, čekající video), takže se zapíše s ní jedním zápisem. Do oddílu mincí se přesune, až hra skončí (dokončení, zahození, nahrazení novou hrou); dokud tam zapsaná není, hra zůstane v úložišti, takže selhání zápisu platbu nevrátí. Koupě vzhledu a vyzvednutí denní odměny čtou čerstvý uložený stav těsně před zápisem, proto je druhá karta nezopakuje.
+Platba mincemi za pomoc je součástí rozehrané hry (`coinsSpent`, pomoc použitá na otázce, čekající video), takže se zapíše s ní jedním zápisem. Do oddílu mincí se přesune, až hra skončí (dokončení, zahození, nahrazení novou hrou); dokud tam zapsaná není, hra zůstane v úložišti, takže selhání zápisu platbu nevrátí. Když se mince za dohranou hru nepodaří zapsat, nezapíšou se ani její hvězdy a odemčení; hra zůstane uložená a dokončí se po obnovení. Koupě vzhledu a vyzvednutí denní odměny čtou čerstvý uložený stav těsně před zápisem, proto je druhá karta nezopakuje.
 
 **Migrace z verze oddílů 1.** Oddíly verze 1 se čtou beze změny a verzí 1 zůstanou. Hráč nic neztratí: začíná s 0 mincemi, výchozími vzhledy a prázdnou řadou denní odměny. Rozehraná hra z verze 1 se načte bez placených pomocí (nic zaplaceno; 50:50 se skrytými volbami a +10 s s časem nad limitem otázky platí za použité na otázce). První den hraní se hráči z verze 1 určí z nejstaršího data, které uložení ukazuje (výsledek denní výzvy, start poslední hry i rozehrané hry); čas mimo rozsah data se přeskočí. Denní odměnu tak dostane nejdřív v další den. Oddíl vyšší verze než 2 se nepoužije ani nepřepíše (§3).
 
-**Návrat na starší build.** Build verze 1 čte všechny oddíly, které zná, včetně rozehrané hry z verze 2, takže hráč po návratu neztratí postup, nastavení ani rozehranou hru. Oddíly odměn verze 1 nezná a nechá je beze změny; po dalším přechodu na verzi 2 platí dál.
+**Návrat na starší build.** Build verze 1 čte všechny oddíly, které zná, včetně rozehrané hry z verze 2, takže hráč po návratu neztratí postup, nastavení ani rozehranou hru. Pomoc, kterou hráč mezitím použil ve verzi 1, verze 2 při načtení dopočítá z otázky (skryté volby, čas nad limitem), takže hru neodmítne. Oddíly odměn verze 1 nezná a nechá je beze změny; po dalším přechodu na verzi 2 platí dál.
 
 ## 15. Akceptační kritéria
 

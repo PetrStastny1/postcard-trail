@@ -134,7 +134,7 @@ export class PlayerSave {
     this.#migrateRouteSave()
     this.#recordFirstPlayedOfExistingSave()
     const stored = this.#activeGame()
-    if (stored?.game.phase === 'summary') this.#complete(stored.game)
+    if (stored?.game.phase === 'summary') this.#complete(stored.game, stored.ownerTabId)
   }
 
   loadSettings(fallbackLocale?: Locale): Settings {
@@ -286,7 +286,7 @@ export class PlayerSave {
     this.#record(game)
     this.#settleHelpSpending(game)
     if (!this.#owns(game.gameId)) return 'notOwner'
-    this.#removeActiveGame(game.gameId)
+    this.#removeActiveGame(game.gameId, this.#tabId)
     return 'written'
   }
 
@@ -298,7 +298,7 @@ export class PlayerSave {
     if (game.phase !== 'summary') throw new Error('Only a finished game can be completed.')
     if (!this.#owns(game.gameId)) return { status: 'notOwner' }
     if (this.#activeGame()?.game.phase !== 'summary') this.#writeActiveGame(game)
-    return this.#complete(game)
+    return this.#complete(game, this.#tabId)
   }
 
   /** `true` exactly once per session after the store failed or a newer section was found. */
@@ -317,14 +317,18 @@ export class PlayerSave {
     this.#record(game)
   }
 
-  #complete(game: GameState): GameCompletion {
+  /**
+   * `ownerTabId` is the owner the game had when its completion started; when another tab took the same game over
+   * meanwhile, that tab completes it, so it stays stored and the result is `notOwner` (its counted results stay counted).
+   */
+  #complete(game: GameState, ownerTabId: string): GameCompletion {
     const coins = this.#creditGame(game)
     const progress = this.#record(game)
     const summary = summarizeGame(progress, game, this.#catalog)
     // Rewards that failed to reach the store leave the stored game in place, so a reload completes it again; the
     // session no longer sees it. A newer rewards section never takes this build's rewards, so there it is removed.
     if (rewardKeys.some((key) => this.#sections.failed(key))) this.#sections.detach(playerSaveKeys.activeGame)
-    this.#removeActiveGame(game.gameId)
+    if (!this.#removeActiveGame(game.gameId, ownerTabId)) return { status: 'notOwner' }
     return { status: 'completed', progress, summary: { ...summary, coins } }
   }
 
@@ -342,6 +346,9 @@ export class PlayerSave {
       earned: stored === undefined ? { [game.gameId]: earned } : {},
       helpSpent: game.coinsSpent > 0 ? { [game.gameId]: game.coinsSpent } : {},
     })
+    // Coins that did not reach the store hold the game's progress back with them, so no tab sees the game counted
+    // without its coins; the stored summary lets a reload complete it.
+    if (this.#sections.failed(playerSaveKeys.wallet)) for (const key of rewardKeys) this.#sections.detach(key)
     return coinBreakdown(earned)
   }
 
@@ -462,9 +469,15 @@ export class PlayerSave {
     this.#sections.write(playerSaveKeys.activeGame, { ownerTabId: this.#tabId, game } satisfies ActiveGame)
   }
 
-  /** A game another tab started meanwhile stays. */
-  #removeActiveGame(gameId: string): void {
-    if (this.#activeGame()?.game.gameId === gameId) this.#sections.write(playerSaveKeys.activeGame, null)
+  /**
+   * A game another tab started meanwhile stays. `false` when another tab took this game over, which then stays too.
+   */
+  #removeActiveGame(gameId: string, ownerTabId: string): boolean {
+    const stored = this.#activeGame()
+    if (stored?.game.gameId !== gameId) return true
+    if (stored.ownerTabId !== ownerTabId) return false
+    this.#sections.write(playerSaveKeys.activeGame, null)
+    return true
   }
 
   #owns(gameId: string): boolean {

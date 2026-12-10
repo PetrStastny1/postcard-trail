@@ -92,9 +92,14 @@ export class SectionStore {
     return this.#memoryOnlyKeys.get(key) === 'failed'
   }
 
-  /** From now on the section is read and written only in this session's memory, as after a failed store call. */
+  /**
+   * From now on the section is read and written only in this session's memory, as after a failed store call. It is read
+   * first, so the session keeps what the store holds.
+   */
   detach(key: string): void {
-    this.#keepInMemory(key, 'failed')
+    if (this.#memoryOnlyKeys.has(key)) return
+    this.read(key)
+    if (!this.#memoryOnlyKeys.has(key)) this.#keepInMemory(key, 'failed')
   }
 
   /** `true` exactly once per session after the store failed or a newer section was found. */
