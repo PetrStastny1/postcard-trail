@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { appearanceItems } from '../src/game/logic/appearances.ts'
+import type { Difficulty } from '../src/content/types.ts'
 import { coinBreakdown, type Wallet } from '../src/game/logic/rewards.ts'
 import { recordedEvents, savedSection, seedCoins, seedGame, seedStorage, storageKey } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
@@ -12,9 +13,9 @@ const bonus = 26
 const before = 23
 const settings = (reducedMotion: boolean) => ({ locale: 'en', soundEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion, untimed: false, shownHintIds: [] })
 
-async function openSummary(page: Page, { search = '', coins = before, correct = 8 } = {}) {
+async function openSummary(page: Page, { search = '', coins = before, correct = 8, level = 'easy' as Difficulty } = {}) {
   await seedCoins(page, coins)
-  await seedGame(page, levelGameBeforeLastNext(correct))
+  await seedGame(page, levelGameBeforeLastNext(correct, 'last-next-game', level))
   await page.goto(`/${search}`)
   await continueToSummary(page)
   await expect(page.locator('.summary-coins')).toBeVisible()
@@ -372,6 +373,8 @@ test.describe('motion', () => {
 test.describe('the layout of each frame', () => {
   const frames = [
     { width: 390, height: 844 },
+    { width: 360, height: 740 },
+    { width: 360, height: 640 },
     { width: 1440, height: 900 },
     { width: 1077, height: 606 },
     { width: 821, height: 462 },
@@ -419,6 +422,21 @@ test.describe('the layout of each frame', () => {
           expect(await overlaps(page)).toEqual([])
           expect(await page.locator('.summary-body').evaluate((node) => node.scrollHeight - node.clientHeight)).toBe(0)
         })
+
+  test('568 × 320 in English after Hard 10/10: the facts keep clear of the edge of the card', async ({ page }) => {
+    await page.setViewportSize({ width: 568, height: 320 })
+    await seedStorage(page, { settings: settings(true), 'correct-questions': ['PAR03'], 'played-questions': ['PAR03'] })
+    await openSummary(page, { level: 'hard', correct: 10 })
+    expect(await cutTexts(page)).toEqual([])
+  })
+
+  for (const locale of ['en', 'cs'] as const)
+    test(`320 × 568 in ${locale}: the screen may scroll, the names of the cities are whole`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 568 })
+      await seedStorage(page, { settings: { ...settings(true), locale } })
+      await openSummary(page)
+      expect(await cutTexts(page)).toEqual([])
+    })
 
   for (const frame of frames) {
     test(`${frame.width} × ${frame.height}: nothing scrolls, Next game is in view, no control is under 44 px`, async ({ page }) => {
