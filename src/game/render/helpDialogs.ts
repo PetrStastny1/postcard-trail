@@ -76,12 +76,17 @@ export function helpOfferWindow({ help, balance, price, onVideo, onPay, onClose 
  * its row is kept empty until then, so the chip does not jump when it appears.
  */
 export function helpWaitWindow({ hung, onBack }: { hung: boolean; onBack(): void }): HTMLElement[] {
-  const status = element('p', { class: 'help-wait-text', role: 'status', tabindex: '-1', 'data-focus-id': 'help-wait' }, t('help.loading'))
+  const status = element(
+    'p',
+    { class: 'help-wait-text', role: 'status', tabindex: '-1', 'data-focus-id': 'help-wait' },
+    element('span', { class: 'help-wait-spinner', 'aria-hidden': 'true' }, playIcon('timer')),
+    t('help.loading'),
+  )
   const back = element('button', { class: 'play-button', type: 'button', 'data-focus-id': 'help-back' }, t('help.back'))
   back.addEventListener('click', onBack)
   return [
     element('h2', { id: helpTitleId, class: 'visually-hidden' }, t('help.loading')),
-    element('div', { class: 'help-wait' }, element('span', { class: 'help-wait-spinner', 'aria-hidden': 'true' }, playIcon('timer')), status, element('div', { class: 'help-wait-actions' }, ...(hung ? [back] : []))),
+    element('div', { class: 'help-wait' }, status, element('div', { class: 'help-wait-actions' }, ...(hung ? [back] : []))),
   ]
 }
 

@@ -39,7 +39,7 @@ export function pauseWindow({ position, onContinue, onSettings, onHome, onSkip }
     actions.push(skip)
   }
   actions.push(element('div', { class: 'sheet-pair' }, settings, home))
-  return [sheetHeader(pauseTitleId, t('pause.title'), onContinue, t('pause.continue')), element('div', { class: 'sheet-body' }, ...actions)]
+  return [sheetHeader(pauseTitleId, t('pause.title'), onContinue, t('window.close')), element('div', { class: 'sheet-body' }, ...actions)]
 }
 
 /** The scene over the whole available area; × and Escape return to the same question, Home saves and leaves. */
@@ -62,7 +62,7 @@ export function elsewhereWindow({ onHome }: { onHome(): void }): HTMLElement[] {
   const home = element('button', { class: 'play-button primary', type: 'button', autofocus: true, 'data-focus-id': 'elsewhere-home' }, t('window.home'))
   home.addEventListener('click', onHome)
   return [
-    sheetHeader(elsewhereTitleId, t('elsewhere.title'), onHome, t('window.home')),
+    sheetHeader(elsewhereTitleId, t('elsewhere.title'), onHome, t('window.close')),
     element('div', { class: 'sheet-body' }, element('p', { class: 'sheet-text' }, t('elsewhere.text')), home),
   ]
 }

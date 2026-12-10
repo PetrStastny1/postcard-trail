@@ -408,11 +408,15 @@
 .pause-hint {
   position: absolute;
   z-index: 1;
-  top: calc(100% - var(--bar-gap) + 4px);
+  /* On a phone it lies level with the trail, which it covers for a moment. */
+  top: calc(100% - var(--bar-gap) - 40px);
   right: var(--bar-side);
+  display: flex;
+  align-items: center;
   width: max-content;
   max-width: calc(100% - 2 * var(--bar-side));
-  padding: 6px 12px;
+  height: 40px;
+  padding: 0 14px;
   border-radius: 12px;
   background: var(--ink);
   color: #fff;
@@ -425,6 +429,14 @@
 
 .pause-hint[hidden] {
   display: none;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .pause-hint {
+    top: calc(100% - var(--bar-gap) + 4px);
+    height: auto;
+    padding: 6px 12px;
+  }
 }
 
 /* ---------- Stage: card, scene, choices and the action row ---------- */
@@ -1049,7 +1061,8 @@
   color: var(--wrong);
 }
 
-.play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
+/* Beside the key and the name, two columns have no room for the mark; the key and the colour carry the verdict there. */
+.play[data-state='result'] .choices.is-stacked :is(.is-correct, .is-wrong) .choice-mark {
   display: block;
 }
 
@@ -1176,7 +1189,7 @@
   stroke-width: 3;
 }
 
-.next {
+.play .play-button.next {
   display: none;
   flex: 1;
 }
@@ -1186,7 +1199,7 @@
   height: 24px;
 }
 
-[data-state='result'] .next {
+[data-state='result'] .play-button.next {
   display: inline-flex;
 }
 
@@ -1388,6 +1401,10 @@
   .choices {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
+    display: block;
+  }
 }
 
 /* The smallest landscape frames: tighter tiles and the stake chip shortened by the screen. */
@@ -1519,6 +1536,10 @@
   .choices {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+
+  .play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
+    display: block;
   }
 
   .play .play-button.choice {
@@ -1864,19 +1885,14 @@ dialog.window.game-window.is-waiting {
 }
 
 .help-wait-spinner {
-  order: 1;
   display: inline-grid;
+  place-items: center;
   width: 24px;
   height: 24px;
-  place-items: center;
 }
 
 .help-wait-spinner svg {
   display: none;
-}
-
-.help-wait {
-  position: relative;
 }
 
 .help-wait-spinner::before {
@@ -1894,11 +1910,6 @@ dialog.window.game-window.is-waiting {
   to {
     transform: rotate(360deg);
   }
-}
-
-/* The spinner sits in the chip, before its text. */
-.help-wait {
-  isolation: isolate;
 }
 
 /* ---------- Zoom: the scene over the whole viewport, no chips ---------- */
