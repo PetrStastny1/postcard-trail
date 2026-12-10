@@ -371,6 +371,13 @@ dialog.window:not(.game-window) :focus-visible,
   padding-inline: var(--bar-side);
 }
 
+.window-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+}
+
 .window-bar .window-title {
   margin: 0;
   line-height: 1.1;
