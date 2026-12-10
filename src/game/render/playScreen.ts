@@ -109,7 +109,7 @@ type PlayState = 'loading' | 'error' | 'question' | 'result'
 const markerIcons: Record<string, PlayIcon> = { plane: 'plane', train: 'train', yacht: 'yacht', 'cable-car': 'cableCar' }
 
 /** Below this height a landscape frame has no room for the long stake text. */
-const lowFrame = '(orientation: landscape) and (max-height: 380px), (orientation: portrait) and (max-height: 640px)'
+const lowFrame = '(orientation: landscape) and (max-height: 380px)'
 
 const lastSeconds = 5000
 
@@ -311,6 +311,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
         const current = index === run.stopIndex
         const glyph: PlayIcon | null = outcome === 'correct' ? 'check' : outcome === 'wrong' || outcome === 'timeout' ? 'close' : outcome === 'skipped' ? null : current ? marker : null
         const circle = element('li', { class: ['trail-stop', current ? 'current' : outcome === undefined ? 'ahead' : '', outcome ? `is-${outcome}` : ''].filter(Boolean).join(' ') })
+        if (current) circle.setAttribute('aria-current', 'step')
         if (glyph) circle.append(playIcon(glyph))
         return circle
       }),

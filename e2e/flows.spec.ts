@@ -67,7 +67,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
 
   // 1: correct.
   await expectState(page, 'question')
-  await expect(page.locator('.play-title')).toHaveText(await title())
+  await expect(page.locator('.play-pill')).toHaveText(await title())
   await expect(page.locator('.difficulty')).toHaveText('Easy')
   const flagFirst = (await currentQuestion(page)).question.hidesCityBeforeAnswer
   await expect(page.locator('.stake')).toHaveText(flagFirst ? 'At stake: Postcard' : 'At stake: Postcard 0/2')
@@ -108,7 +108,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   if (turn) {
     await expectPlayLayout(page, 'portrait question')
     await page.setViewportSize({ width: turn.height, height: turn.width })
-    await expect(page.locator('.play-main')).toHaveCSS('display', 'grid')
+    await expect(page.locator('.play-main')).toHaveCSS('grid-template-columns', /^[\d.]+px [\d.]+px$/)
     await playLaidOut(page)
     await expectState(page, 'question')
     await expect(timer(page)).toHaveText('22 s')
@@ -118,7 +118,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
     await page.clock.runFor(1_000)
     await expect(timer(page)).toHaveText('21 s')
     await page.setViewportSize(turn)
-    await expect(page.locator('.play-main')).not.toHaveCSS('display', 'grid')
+    await expect(page.locator('.play-main')).toHaveCSS('grid-template-columns', /^[\d.]+px$/)
     await playLaidOut(page)
     await expectState(page, 'question')
     await expect(timer(page)).toHaveText('21 s')
@@ -128,7 +128,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   const remaining5 = (await savedGame(page)).remainingMs
   await reloadAndContinue(page, press)
   await expectState(page, 'question')
-  await expect(page.locator('.play-title')).toHaveText(titleBeforeResult(question5, 5, 10))
+  await expect(page.locator('.play-pill')).toHaveText(titleBeforeResult(question5, 5, 10))
   await expect(page.locator('.question')).toHaveText(stop5.question.en)
   expect(await choiceLabels(page)).toEqual(order)
   expect((await savedGame(page)).remainingMs).toBe(remaining5)
@@ -140,7 +140,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   await expect(pause(page, 'Pauza')).toBeVisible()
   await expect(page.locator('.question')).toHaveText(stop5.question.cs)
   expect(await choiceLabels(page)).toEqual(labelsIn(stop5, order, 'en', 'cs'))
-  await expect(page.locator('.play-title')).toHaveText(titleBeforeResult(question5, 5, 10, 'cs'))
+  await expect(page.locator('.play-pill')).toHaveText(titleBeforeResult(question5, 5, 10, 'cs'))
   await expect(page.locator('.difficulty')).toHaveText('Lehká')
   await press(pause(page, 'Pauza').getByRole('button', { name: 'Nastavení' }))
   await press(page.getByRole('dialog', { name: 'Nastavení' }).getByRole('button', { name: 'English' }))

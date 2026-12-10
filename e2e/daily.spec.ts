@@ -105,7 +105,7 @@ test('the daily challenge plays the five questions of the day in 25, 25, 20, 20 
   for (const [index, question] of game.stops.entries()) {
     const stop = stopById(question.stopId)
     await expectState(page, 'question')
-    if (!question.hidesCityBeforeAnswer) await expect(page.locator('.play-title')).toHaveText(`${cityName(question.cityId)} · ${index + 1}/5`)
+    if (!question.hidesCityBeforeAnswer) await expect(page.locator('.play-pill')).toHaveText(`${cityName(question.cityId)} Question ${index + 1} of 5`)
     await expect(page.locator('.question')).toHaveText(stop.question.en)
     await expect(page.locator('.timer-value')).toHaveText(`${question.timeLimitMs / 1000} s`)
     const text = await textOutsideChoices(page)
@@ -178,7 +178,7 @@ test('a daily game left on the game screen shows as in progress and Continue res
   await expect(page.getByRole('button', { name: 'Continue 1/5' })).toBeFocused()
   await page.getByRole('button', { name: 'Continue 1/5' }).click()
   await expect(page.getByRole('dialog', { name: 'Paused' })).toBeVisible()
-  await expect(page.locator('.play-title')).toHaveText(/1\/5$/)
+  await expect(page.locator('.play-pill')).toHaveText(/Question 1 of 5$/)
 })
 
 test('Start with a level game in progress asks first, and Discard and start begins the daily game', async ({ page }) => {

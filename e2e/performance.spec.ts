@@ -238,7 +238,7 @@ test('the daily challenge loads the routes of its five cities at Start and prelo
   const game = await storedGame(page)
   for (const [index, question] of game.stops.entries()) {
     await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
-    await expect(page.locator('.play-title')).toHaveText(new RegExp(`${index + 1}/5$`))
+    await expect(page.locator('.play-pill')).toHaveText(new RegExp(`Question ${index + 1} of 5$`))
     // The fifth question has no next one in the challenge, so nothing more is fetched.
     const expected = game.stops.slice(0, Math.min(index + 2, 5)).map((each) => each.stopId).sort()
     await expect.poll(() => sceneRequests(paths), `scenes during question ${index + 1}`).toEqual(expected)

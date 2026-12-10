@@ -193,12 +193,12 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await control(page, 'play-next').focus()
     await page.keyboard.press('Enter')
     await expectState(page, 'question')
-    await expect(page.locator('.play-title')).toHaveText('London · 2/10')
+    await expect(page.locator('.play-pill')).toHaveText('London Question 2 of 10')
     await expect(page.locator('.question')).toBeFocused()
     await correctChoice(page, paris.stops[1]).focus()
     await page.keyboard.press('Enter')
     await page.keyboard.press('Enter')
-    await expect(page.locator('.play-title')).toHaveText('Rome · 3/10')
+    await expect(page.locator('.play-pill')).toHaveText('Rome Question 3 of 10')
     // A pause opened while the scene still loads gains the skip once the scene shows, so wait for the question.
     await expectState(page, 'question')
 
@@ -342,7 +342,7 @@ test.describe('keys 1–4', () => {
     const marked = await page.locator('.choice.is-correct, .choice.is-wrong').count()
     for (const key of ['1', '2', '3', '4']) await page.keyboard.press(key)
     await expect(page.locator('.choice.is-correct, .choice.is-wrong')).toHaveCount(marked)
-    await expect(page.locator('.play-title')).toHaveText('Paris · 1/10')
+    await expect(page.locator('.play-pill')).toHaveText('Paris Question 1 of 10')
   })
 
   test('a key presses the choice in its shown position', async ({ page }) => {

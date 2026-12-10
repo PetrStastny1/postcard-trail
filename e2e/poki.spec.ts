@@ -142,7 +142,7 @@ for (const size of frames) {
       await page.keyboard.press(String(order.indexOf(correct) + 1))
       await expect(frame.locator('.result-word')).toHaveText('Correct!')
       await page.keyboard.press('Space')
-      await expect(frame.locator('.play-title')).toHaveText(/2\/10$/)
+      await expect(frame.locator('.play-pill')).toHaveText(/Question 2 of 10$/)
       await page.keyboard.press('Escape')
       await expect(frame.getByRole('dialog', { name: 'Paused' })).toBeVisible()
       await page.keyboard.press('Escape')

@@ -1179,6 +1179,26 @@
   }
 }
 
+/* On a narrow phone and in a low landscape frame a paid help stacks its name over its price, so two helps and the time share the width. */
+@media (max-aspect-ratio: 1/1) and (max-width: 23.75rem), (min-aspect-ratio: 1/1) and (max-height: 380px) {
+  .play .play-button.lifeline.is-paid {
+    flex-direction: column;
+    gap: 0;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .lifeline-price {
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .lifeline-price svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 /* Locked while the scene loads and after the answer: pale tiles, text still AA. */
 .play[data-state='loading'] .play-button.choice,
 .play[data-state='error'] .play-button.choice,
@@ -1263,6 +1283,10 @@
 
 .play .play-button.lifeline {
   min-width: 84px;
+}
+
+.lifeline-name {
+  white-space: nowrap;
 }
 
 .lifeline-price {

@@ -76,9 +76,10 @@ export async function currentQuestion(page: Page): Promise<{ question: GameQuest
   return { question, stop: stopById(question.stopId), game }
 }
 
-/** The bar title of a question before its result: a flag question names no city (K9). */
+/** The text of the bar's pill for a question before its result: a flag question names no city (K9). */
 export function titleBeforeResult(question: GameQuestion, number: number, total: number, locale: Locale = 'en'): string {
-  return question.hidesCityBeforeAnswer ? `${number}/${total}` : `${cityName(question.cityId, locale)} · ${number}/${total}`
+  const count = locale === 'cs' ? `Otázka ${number} z ${total}` : `Question ${number} of ${total}`
+  return question.hidesCityBeforeAnswer ? count : `${cityName(question.cityId, locale)} ${count}`
 }
 
 /** Answers the question on screen right or wrong by clicking (or tapping) the choice found by its label. */
