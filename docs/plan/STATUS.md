@@ -16,12 +16,14 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Do Petrova schv�
 
 - WP-V4b mapa, sbírka, denní výzva (sonnet, opravy opus; reviewer sonnet 2 kola): sloučeno. Celá e2e na release: 792 prošlo, 4 padly (2× `scenes`, `skip`, `performance`; zastaralá očekávání a klíč i18n, opravuje WP-T).
 - WP-T opravy po první vlně a úklid tokenů (sonnet, oprava blockeru opus; reviewer sonnet): sloučeno, kontroly zelené, dotčené e2e prošly.
+- WP-V3 obchod a denní odměna (sonnet, opravy opus; reviewer opus 2 kola, Codex, visual-reviewer sonnet; majory opravené): sloučeno. Celá e2e nad balíčkem 879 prošlo, 21 padlo (6 opravených, 15 příprava testů).
 
 ## Běží
-- WP-V3 obchod a denní odměna (`.worktrees/v3`, `wp/v3-shop-daily`, E2E_PORT 43451): sonnet dolaďuje vzhled (první commit f742146), zadání v `.handoff/TASK.md`; zároveň běží reviewer opus a Codex.
+- WP-V3 (`wp/v3-fixes`, `.worktrees/v3r`): opus dodělává přípravu testů K15 a `scenes` (okno denní odměny zachytí klik v testech s vlastním uložením). Samotný balíček je sloučený.
+- Kontrola celku podle `.handoff/TASK.md`: reviewer opus, Codex, QA, designér proti schválenému návrhu.
 
 ## Čeká
-- Po V3 vizuální kontrola, sloučení, celá e2e (naposledy 792/4 před WP-T), kontrola celku, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
+- Opravy po kontrole celku, celá e2e, snímky a video pro Petra. Tam se stavba zastaví. Limit 2 agentů Petr zrušil (LOG 10. 12.).
 - Worktree `.worktrees/preview` (port 5180) je náhled pro Petra od ředitele, neměnit.
 
 ## Záloha
