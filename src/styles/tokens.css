@@ -634,7 +634,6 @@
   --type-window-text: 16px;
   --type-window-question: 22px;
   --mist-radius: 18px; /* a group of rows inside a card */
-  --scrim-over-window: rgb(18 50 77 / 30%); /* a window over a window dims only what the lower one leaves */
 }
 
 @media (min-aspect-ratio: 1/1) {
