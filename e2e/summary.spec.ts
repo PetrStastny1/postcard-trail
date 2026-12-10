@@ -169,7 +169,7 @@ test.describe('doubling with a rewarded video', () => {
 
   test('a double click asks for one video only', async ({ page }) => {
     await openSummary(page, { search: '?ad=completed' })
-    await doubleButton(page).evaluate((button) => {
+    await doubleButton(page).evaluate((button: HTMLElement) => {
       button.click()
       button.click()
     })
