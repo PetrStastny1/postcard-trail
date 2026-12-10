@@ -384,14 +384,14 @@
 
 /* The row toward the next reward: a button to the shop when the app gives it a way there, else a line. */
 .reward-row {
-  --thumb: var(--summary-reward-thumb);
+  --thumb: 36px;
   overflow: hidden;
   display: flex;
   align-items: center;
   gap: var(--space-2-5);
   width: 100%;
   min-height: var(--summary-reward-hit);
-  padding: 0 var(--space-2-5) 0 0;
+  padding: 0 var(--space-2-5) 0 var(--space-1-5);
   border: 0;
   border-radius: var(--radius-card);
   background: var(--mist);
@@ -401,7 +401,6 @@
 
 /* The edge of a control on a white card (STYLE § Paleta). It is drawn inside the height of the row. */
 button.reward-row {
-  --thumb: calc(var(--summary-reward-thumb) - 2 * var(--border));
   border: var(--border) solid var(--sheet-edge);
   cursor: pointer;
 }
@@ -694,6 +693,43 @@ button.reward-row {
   font-weight: var(--weight-label);
 }
 
+/* From three pieces on: small stickers with the city only (a reader still gets the piece), and no nearest goal. */
+.summary-gains:has(> :nth-child(3)) {
+  gap: var(--space-2);
+}
+
+.summary-gains:has(> :nth-child(3)) .summary-gain {
+  --summary-gain-stamp: 28px;
+  gap: var(--space-1-5);
+  height: 44px;
+  padding: 0 var(--space-2) 0 var(--space-1-5);
+  font-size: 15px;
+}
+
+.summary-gains:has(> :nth-child(3)) .summary-gain-text b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-gains:has(> :nth-child(3)) .summary-gain-text small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.summary-gains:has(> :nth-child(3)) ~ .summary-goal {
+  display: none;
+}
+
+/* "+N" stands for the third piece and on, only in the lowest frames. */
+.summary-gain-more {
+  display: none;
+}
+
 /* Nothing new: a glass line in the height of the stickers. */
 .summary-nothing {
   display: flex;
@@ -806,24 +842,9 @@ button.reward-row {
   font-weight: var(--weight-strong);
 }
 
-/* ---------- Phones that are not tall: the whole summary fits without scrolling down to 360 × 640 ---------- */
+/* ---------- Frames with no room for the long facts: one line of short ones ---------- */
 
-/* Media conditions cannot read custom properties, so the limits are written out as in tokens.css. */
-@media (orientation: portrait) and (max-height: 799px) {
-  .summary-screen {
-    --summary-gap: 8px;
-    --summary-star: 40px;
-    --summary-star-mid: 50px;
-    --summary-star-lift: 6px;
-    --summary-score: 48px;
-    --summary-pad: 10px 14px;
-    --summary-coins-pad: 10px 14px;
-    --summary-city-row: 28px;
-    --summary-city-pic: 26px;
-    --summary-city-type: 14px;
-    --summary-wall-gap: 8px;
-  }
-
+@media (orientation: portrait) and (max-height: 799px), (min-aspect-ratio: 1/1) and (max-height: 479px), (min-width: 1024px) and (min-height: 700px) and (max-height: 879px) {
   .summary-facts {
     flex-wrap: nowrap;
   }
@@ -842,6 +863,29 @@ button.reward-row {
   }
 }
 
+/* ---------- Phones that are not tall: the whole summary fits without scrolling down to 360 × 640 ---------- */
+
+/* Media conditions cannot read custom properties, so the limits are written out as in tokens.css. */
+@media (orientation: portrait) and (max-height: 799px) {
+  .summary-screen {
+    --summary-gap: 8px;
+    --summary-star: 40px;
+    --summary-star-mid: 50px;
+    --summary-star-lift: 6px;
+    --summary-score: 48px;
+    --summary-pad: 10px 14px;
+    --summary-coins-pad: 10px 14px;
+    --summary-city-row: 28px;
+    --summary-city-pic: 26px;
+    --summary-city-type: 14px;
+    --summary-wall-gap: 8px;
+  }
+
+  .summary-gains:has(> :nth-child(3)) {
+    row-gap: var(--space-1-5);
+  }
+}
+
 @media (orientation: portrait) and (max-height: 700px) {
   .summary-screen {
     --summary-star: 34px;
@@ -854,7 +898,6 @@ button.reward-row {
     --summary-coin: 30px;
     --summary-coins-pad: 6px 12px;
     --summary-reward-hit: 44px;
-    --summary-reward-thumb: 44px;
     --summary-city-row: 24px;
     --summary-city-pic: 22px;
     --summary-mark: 18px;
@@ -869,6 +912,22 @@ button.reward-row {
 
   .summary-goal {
     min-height: 28px;
+  }
+}
+
+/* Three digits of coins and "Double" share one line on a 360 px phone. */
+@media (orientation: portrait) and (max-width: 389px) {
+  .summary-screen {
+    --summary-coin: 30px;
+    --summary-earned: 18px;
+  }
+
+  .coins-row {
+    gap: var(--space-1-5);
+  }
+
+  .summary-button.coins-double {
+    padding: 0 var(--space-2-5);
   }
 }
 
@@ -890,7 +949,7 @@ button.reward-row {
 @media (min-aspect-ratio: 1/1) {
   .summary-body {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(min-content, 1fr) auto auto;
     grid-template-areas:
       'result wall'
       'coins gains'
@@ -971,7 +1030,7 @@ button.reward-row {
 /* A low frame: result and pieces beside the journey, coins and actions as strips across the whole width. */
 @media (min-aspect-ratio: 1/1) and (max-height: 479px) {
   .summary-body {
-    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-rows: auto minmax(min-content, 1fr) auto auto auto;
     grid-template-areas:
       'result wall'
       'gains wall'
@@ -1033,23 +1092,6 @@ button.reward-row {
     grid-column: 2 / -1;
   }
 
-  .summary-facts {
-    flex-wrap: nowrap;
-  }
-
-  .fact-long {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .fact-short {
-    display: inline;
-  }
-
   /* The daily note is for a reader here: the frame has no room for a paragraph under the score. */
   .summary-note {
     position: absolute;
@@ -1092,6 +1134,57 @@ button.reward-row {
   }
 }
 
+/* A low frame has room for three lines of small stickers, and under 400 px for one. */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  .summary-gains:has(> :nth-child(3)) .summary-gain {
+    height: 40px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 400px) {
+  .summary-gain {
+    padding-block: var(--space-1);
+  }
+
+  .summary-nothing {
+    min-height: 44px;
+  }
+
+  /* One line: two stickers, and a chip that counts the rest; a reader still gets them all. */
+  .summary-gains:has(> :nth-child(3)) {
+    display: flex;
+    gap: var(--space-1-5);
+  }
+
+  .summary-gains:has(> :nth-child(3)) .summary-gain {
+    --summary-gain-stamp: 22px;
+    gap: var(--space-1);
+    height: 36px;
+    padding: 0 var(--space-1-5) 0 var(--space-1);
+    font-size: 13px;
+  }
+
+  .summary-gain:nth-child(n + 3) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .summary-gain-more {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--sheet);
+    font-size: 15px;
+    font-weight: var(--weight-heavy);
+  }
+}
+
 /* Under 400 px the ten rows leave no room above the goal and between the names unless they close up. */
 @media (min-aspect-ratio: 1/1) and (max-height: 400px) {
   .summary-wall {
@@ -1107,6 +1200,27 @@ button.reward-row {
 
 /* The smallest frames: the stickers keep only the city, the goal goes. */
 @media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  .summary-screen {
+    --summary-pad: 8px 12px;
+    --summary-gain-stamp: 22px;
+  }
+
+  .summary-gain {
+    height: 36px;
+    padding-block: 0;
+  }
+
+  .summary-nothing {
+    min-height: 36px;
+    line-height: 1.2;
+  }
+
+  .reward-row {
+    --thumb: 30px;
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
+  }
+
   .summary-gain-text small {
     position: absolute;
     width: 1px;
@@ -1157,7 +1271,7 @@ button.reward-row {
 @media (min-width: 1024px) and (min-height: 700px) {
   .summary-body {
     grid-template-columns: minmax(0, 1fr) 460px;
-    grid-template-rows: minmax(0, 1fr) auto auto auto auto;
+    grid-template-rows: minmax(min-content, 1fr) auto auto auto auto;
     grid-template-areas:
       'wall result'
       'wall coins'
@@ -1211,6 +1325,40 @@ button.reward-row {
   .summary-nothing,
   .summary-goal {
     align-self: auto;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (min-width: 1024px) {
+  .summary-gains:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A lower computer screen (1280 × 720, 1366 × 768): smaller stars and score, and each card in fewer lines. */
+@media (min-width: 1024px) and (min-height: 700px) and (max-height: 879px) {
+  .summary-screen {
+    --summary-gap: 10px;
+    --summary-star: 52px;
+    --summary-star-mid: 66px;
+    --summary-star-lift: 10px;
+    --summary-score: 72px;
+    --summary-score-of: 32px;
+    --summary-pad: 16px;
+    --summary-coins-pad: 16px;
+    --summary-gain-stamp: 44px;
+  }
+
+  .coins-why {
+    display: none;
+  }
+
+  .summary-goal {
+    display: block;
+    overflow: hidden;
+    padding-block: 0;
+    line-height: var(--summary-fact-height);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

@@ -161,6 +161,7 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
               element('span', { class: 'summary-gain-text' }, element('b', {}, cityName(cityId)), element('small', {}, t(`piece.${piece}`).toLocaleLowerCase(locale))),
             ),
           ),
+          ...(summary.newPieces.length > 2 ? [element('li', { class: 'summary-gain-more', 'aria-hidden': 'true' }, `+${summary.newPieces.length - 2}`)] : []),
         )
   const goal = summary.goals.length === 0 ? [] : [element('p', { class: 'summary-goal' }, goalLine(summary.goals, cityName, locale))]
 
