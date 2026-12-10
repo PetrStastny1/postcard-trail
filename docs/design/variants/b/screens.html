@@ -193,8 +193,12 @@ svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-widt
 .map-layout { display: flex; flex-direction: column; gap: var(--gap); }
 .map-sheet { padding: 6px; flex: none; }
 .map-frame { position: relative; width: 100%; aspect-ratio: 314 / 316.5; border-radius: 18px; overflow: hidden; background: var(--sea); }
-.map-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-frame .land { fill: #FFFFFF; stroke: rgba(18,50,77,.28); stroke-width: .6; stroke-linejoin: round; }
+.map-frame #map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-frame .land { fill: #FFFFFF; stroke: rgba(18,50,77,.28); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.pt-label { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); padding: 1px 8px; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(18,50,77,.35); font-size: 13px; font-weight: 750; white-space: nowrap; }
+.zoom-out { position: absolute; left: 8px; top: 8px; z-index: 1; min-height: 44px; padding: 0 14px 0 10px; font-size: 15px; }
+.zoom-out svg.i { width: 20px; height: 20px; }
+.legend .map-empty { font-size: 16px; font-weight: 700; line-height: 1.35; padding-bottom: 2px; }
 .pts { position: absolute; inset: 0; }
 .pt { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; padding: 0; }
 .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 2px var(--ink), 0 4px 8px -2px rgba(0,0,0,.35); font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1; }
@@ -391,6 +395,8 @@ svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-widt
 
 /* ---------- Computer ---------- */
 @media (min-width: 1024px) and (min-height: 700px) {
+  .zoom-out { min-height: 56px; padding: 0 18px 0 14px; font-size: 18px; border-radius: 28px; }
+  .legend .map-empty { font-size: 17px; }
   :root { --side: 32px; --gap: 16px; --hud: 84px; --bottom: 24px; }
   .btn { min-height: 56px; font-size: 19px; }
   .btn.primary { min-height: 64px; font-size: 22px; }
@@ -632,9 +638,10 @@ svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-widt
   <div class="scroll-wrap">
     <div class="scroll">
       <div class="map-layout">
-        <div class="map-sheet sheet"><div class="map-frame" id="map-frame" role="img" aria-label="Mapa Evropy"><svg id="map-svg" aria-hidden="true"></svg><div class="pts" id="map-pts"></div></div></div>
+        <div class="map-sheet sheet"><div class="map-frame" id="map-frame"><div role="img" aria-label="Mapa Evropy"><svg id="map-svg" aria-hidden="true"></svg></div><div class="pts" id="map-pts"></div><button class="btn glass zoom-out" id="map-zoom-out" hidden><svg class="i"><use href="#zoom-out"/></svg>Oddálit</button></div></div>
         <div class="map-side">
           <ul class="legend sheet" aria-label="Legenda mapy">
+            <li class="map-empty" id="map-empty" hidden style="display:block">Zahraj první hru a města se začnou plnit.</li>
             <li><span class="mark"><span class="dot">3</span></span><span>Otázky města, které jsi zodpověděl správně, z 10</span></li>
             <li><span class="mark"><span class="dot done"><span>8</span></span></span><span>Hotová karta: pohlednice i obě razítka</span></li>
             <li><span class="mark"><span class="pips"><i class="pip on postcard"></i><i class="pip"></i><i class="pip"></i></span></span><span>Pohlednice, stříbrné a zlaté razítko. Plná tečka je získaná.</span></li>
@@ -804,12 +811,28 @@ document.querySelectorAll('.city-row').forEach((row, index) => { if (index === 1
 // The map: land, and the cities grouped when closer than one target.
 document.getElementById('map-svg').setAttribute('viewBox', `${map.view.x} ${map.view.y} ${map.view.width} ${map.view.height}`)
 document.getElementById('map-svg').innerHTML = map.land.map((d) => `<path class="land" d="${d}"/>`).join('')
+// The view of the map: the whole cut, or a group zoomed in (?screen=map-new shows the west group zoomed).
+let view = map.view
+let newPlayer = false
+function zoomTo(indices) {
+  const xs = indices.map((i) => map.pts[i].x), ys = indices.map((i) => map.pts[i].y)
+  const size = Math.max(110, Math.max(...xs) - Math.min(...xs) + 60, Math.max(...ys) - Math.min(...ys) + 60)
+  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2
+  view = { x: cx - size / 2, y: cy - size / 2, width: size, height: size * map.view.height / map.view.width }
+  drawMap()
+}
+document.getElementById('map-zoom-out').addEventListener('click', () => { view = map.view; drawMap() })
+document.getElementById('map-pts').addEventListener('click', (event) => { const g = event.target.closest('.grp'); if (g) zoomTo(g.dataset.members.split(',').map(Number)) })
 function drawMap() {
   const frame = document.getElementById('map-frame')
   const width = frame.clientWidth
   if (!width) return
-  const k = width / map.view.width
-  const placed = map.pts.map((p, i) => ({ i, x: (p.x - map.view.x) * k, y: (p.y - map.view.y) * k }))
+  const zoomed = view !== map.view
+  document.getElementById('map-svg').setAttribute('viewBox', `${view.x} ${view.y} ${view.width} ${view.height}`)
+  document.getElementById('map-zoom-out').hidden = !zoomed
+  document.getElementById('map-empty').hidden = !newPlayer
+  const k = width / view.width
+  const placed = map.pts.map((p, i) => ({ i, x: (p.x - view.x) * k, y: (p.y - view.y) * k })).filter((p) => p.x > 16 && p.y > 16 && p.x < width - 16 && p.y < frame.clientHeight - 16)
   // Groups merge while their targets would touch: a city needs 46 px, a group label about 96 × 40 px.
   let groups = placed.map((p) => [p])
   const centre = (g) => ({ x: g.reduce((s, p) => s + p.x, 0) / g.length, y: g.reduce((s, p) => s + p.y, 0) / g.length })
@@ -823,10 +846,11 @@ function drawMap() {
   }
   document.getElementById('map-pts').innerHTML = groups.map((g) => {
     const x = g.reduce((s, p) => s + p.x, 0) / g.length, y = g.reduce((s, p) => s + p.y, 0) / g.length
-    if (g.length > 1) return `<button class="grp" style="left:${x}px;top:${y}px">${g.length} ${g.length < 5 ? 'města' : 'měst'}</button>`
-    const [name, , correct, pieces] = cities[g[0].i]
+    if (g.length > 1) return `<button class="grp" data-members="${g.map((p) => p.i)}" style="left:${x}px;top:${y}px">${g.length} ${g.length < 5 ? 'města' : 'měst'}</button>`
+    const [name, , known, owned] = cities[g[0].i]
+    const correct = newPlayer ? 0 : known, pieces = newPlayer ? '' : owned
     const done = pieces === 'psg'
-    return `<button class="pt" style="left:${x}px;top:${y}px" aria-label="${name}: ${correct} z 10 správně"><span class="dot${done ? ' done' : ''}"><span>${correct}</span></span><span class="pips"><i class="pip postcard${has(pieces, 'p') ? ' on' : ''}"></i><i class="pip silver${has(pieces, 's') ? ' on' : ''}"></i><i class="pip gold${has(pieces, 'g') ? ' on' : ''}"></i></span></button>`
+    return `<button class="pt" style="left:${x}px;top:${y}px" aria-label="${name}: ${correct} z 10 správně"><span class="dot${done ? ' done' : ''}"><span>${correct}</span></span><span class="pips"><i class="pip postcard${has(pieces, 'p') ? ' on' : ''}"></i><i class="pip silver${has(pieces, 's') ? ' on' : ''}"></i><i class="pip gold${has(pieces, 'g') ? ' on' : ''}"></i></span>${zoomed ? `<span class="pt-label" aria-hidden="true">${name}</span>` : ''}</button>`
   }).join('')
 }
 
@@ -859,6 +883,12 @@ function challenge(isDone) {
 // Navigation between the screens of this prototype.
 const dialogs = { settings: 'title', change: 'levels', city: 'map', review: 'map', postcard: 'collection' }
 function show(screen) {
+  if (screen === 'map-new') {
+    newPlayer = true
+    document.getElementById('city-list').querySelectorAll('.city-row').forEach((row) => { row.querySelector('.sc').textContent = '0/10'; row.querySelectorAll('.stamp').forEach((st) => st.classList.remove('on')) })
+    screen = 'map'
+    requestAnimationFrame(() => zoomTo([0, 1, 5, 14]))
+  }
   document.querySelectorAll('.dialog').forEach((d) => d.classList.remove('is-open'))
   let base = screen
   if (screen in dialogs) {

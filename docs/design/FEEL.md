@@ -46,7 +46,7 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | „Další“ (tap nebo Enter) | stisk tlačítka, pak přelet a příchod další otázky; po 10. otázce přechod na souhrn | žádný | žádná | 90 ms + přelet 400 ms; přechod obrazovky 480 ms ease-in-out |
 | Žolík 50:50 | dvě volby se změní na prázdná čárkovaná místa, mřížka se nepřeskládá, jejich čísla nereagují; žolík je použitý | žádný | žádná | průhlednost 200 ms `--ease` |
 | Žolík +10 s | doutnák se doplní o 10 s, číslo v čipu přeskočí na nový čas a čip jednou poskočí; žolík je použitý | žádný | žádná | doutnák 300 ms `--ease`, čip 260 ms `--spring` |
-| Zvětšení scény | okno se scénou přes celou dostupnou plochu bez čipů, čas stojí, volby jsou zakryté; × a Escape vrací | žádný | žádná | 280 ms `--ease` (průhlednost a měřítko z 0,96), zavření 200 ms |
+| Zvětšení scény | ztmavení s rozostřením, scéna jako velký čtverec bez čipů (STYLE § Okna nad hrou), čas stojí, volby jsou zakryté; fokus na ×; × a Escape vrací do hry, „Úvod“ jako dnes | žádný | žádná | 280 ms `--ease` (průhlednost a měřítko z 0,96), zavření 200 ms |
 | Pauza (tlačítko, Escape, P, mezerník, skrytí karty) | ztmavení `--scrim`, uprostřed okno „Pauza“ (448 px): pozice „Těžká hra · otázka 10 z 10“, „Pokračovat“, „Přeskočit otázku“ (od 3. otázky, dokud ve hře nebyla přeskočená; otevře okno pomoci), „Nastavení“, „Úvod“; čas stojí, fokus na „Pokračovat“ | žádný, hudba hraje dál (při skrytí karty mlčí) | žádná | ztmavení 200 ms, okno 280 ms `--ease` (posun 16 px a průhlednost) |
 | Zavření okna (Pokračovat, ×, Escape) | okno zmizí, ztmavení odejde, fokus se vrátí na otevírací prvek, čas pokračuje | žádný | žádná | 200 ms `--ease` |
 
@@ -118,7 +118,10 @@ Vzhled v [STYLE.md](STYLE.md) § Obrazovky mimo hru, předloha [variants/b/scree
 | Úrovně: „Hrát“ bez rozehrané hry | stisk, přechod rovnou do hry (přelet první otázky) | žádný | žádná | 90 ms + 480 ms |
 | Úrovně: „Hrát“ s rozehranou hrou | stisk, okno „Nová hra“ s fokusem na „Ponechat rozehranou hru“ | žádný | žádná | 90 ms + 280 ms |
 | Mapa: tap na skupinu | výřez se změní, body se prolnou na nové pozice, objeví se jména a „Oddálit“ | žádný | žádná | body 200 ms `--ease`; výřez okamžitě |
-| Mapa: „Oddálit“ | celý výřez, body se prolnou, fokus na bod města, které bylo vidět | žádný | žádná | 200 ms |
+| Mapa: „Oddálit“ | stisk skla (jako ×), celý výřez, jména a „Oddálit“ zmizí, body se prolnou, fokus na skupinu, ze které hráč přišel | žádný | žádná | 90 ms + body 200 ms |
+| Načítací obrazovka (`#boot`) | ilustrace a panel jsou vidět hned (bez prolnutí); letadlo jede po čárkované lince zleva doprava a znovu, dokud aplikace nenaběhne; pak se celá obrazovka prolne do úvodu. Bez animací: letadlo stojí uprostřed linky. | žádný | žádná | letadlo 1 400 ms lineárně ve smyčce; prolnutí 480 ms ease-in-out |
+| Načítací obrazovka: chyba | linka a „Loading…“ zmizí, věta a „Try again“ se ukážou na stejném místě, fokus na „Try again“ | žádný | žádná | okamžitě |
+| Načítací obrazovka: „Try again“ | stisk jako žluté tlačítko, stránka se načte znovu | žádný | žádná | 90 ms |
 | Mapa: tap na město nebo řádek seznamu | stisk (řádek `--mist`), okno detailu města | žádný | žádná | 90 ms + 280 ms |
 | Detail města: tap na odehranou dlaždici | stisk o hranu, okno otázky nad detailem se stavem načítání | žádný | žádná | 90 ms + 280 ms |
 | Sbírka: tap na kartu | stisk o hranu, okno pohlednice | žádný | žádná | 90 ms + 280 ms |
@@ -132,7 +135,7 @@ Vzhled v [STYLE.md](STYLE.md) § Obrazovky mimo hru, předloha [variants/b/scree
 |---|---|
 | Úrovně: zamčená úroveň | karta `--mist`, šedý obrázek se zámkem, čárkovaný rámeček s podmínkou místo tlačítka |
 | Úrovně: úroveň nehraná | „zatím nehráno“ v `--ink-soft` místo nejlepší hry a hvězd |
-| Mapa: nový hráč | věta `map.empty` nad legendou, všechna města „0“ s prázdnými tečkami |
+| Mapa: nový hráč | výřez přiblížený na skupinu západ se jmény a „Oddálit“, věta `map.empty` jako první řádek legendy, všechna města „0“ s prázdnými tečkami, seznam „0/10“ |
 | Detail města: bez pohlednice | čárkované místo s `mail` a „Pohlednice zatím chybí“ |
 | Otázka z mapy: načítání | skeleton scény (lesk 1 400 ms, jako ve hře) a „Načítám otázku…“ |
 | Otázka z mapy: chyba nebo offline | věta „Otázku se nepodařilo načíst.“ a `--mist` „Zkusit znovu“ (`rotate-ccw`); po tapu znovu načítání |
