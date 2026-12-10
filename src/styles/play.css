@@ -730,6 +730,14 @@
   }
 }
 
+/* The gallery frame of the illustrations outside the game (question detail, collection, summary), which still wear it. */
+.postcard-art {
+  padding: var(--frame-mat);
+  border: var(--frame-line);
+  background: var(--frame-color);
+  box-shadow: var(--frame-inner), var(--frame-shadow);
+}
+
 [data-frame='brass-rail'] .scene-frame {
   box-shadow:
     0 0 0 2px #fff,

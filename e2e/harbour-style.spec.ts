@@ -27,6 +27,16 @@ async function luminanceOf(page: Page, selector: string, property: 'backgroundCo
   }, property)
 }
 
+/** The game's scene frame (variant B): rounded corners and a white ring of 3 px, over a shadow that lifts it off the backdrop. */
+async function expectSceneRing(page: Page, selector: string) {
+  const look = await page.locator(selector).first().evaluate((node) => {
+    const style = getComputedStyle(node)
+    return { radius: parseFloat(style.borderTopLeftRadius), shadow: style.boxShadow }
+  })
+  expect(look.radius, selector).toBeGreaterThanOrEqual(20)
+  expect(look.shadow, selector).toContain('rgba(255, 255, 255, 0.9) 0px 0px 0px 3px')
+}
+
 /** The gallery frame: a gold line, a light mat of at least 3 px and the fine inner line drawn by an inset shadow. */
 async function expectGalleryFrame(page: Page, selector: string) {
   const frames = page.locator(selector)
@@ -119,7 +129,7 @@ test('every text in the serif, on every screen that has one, is SemiBold or heav
   await open('title-daily')
   await page.keyboard.press('Escape')
   await page.locator('.title-play').click()
-  await page.getByRole('dialog').locator('.window-body .primary').click()
+  await page.getByRole('dialog').locator('.sheet-body .primary').click()
   await expectState(page, 'result')
   await collect()
   await page.locator('.next').click()
@@ -137,7 +147,6 @@ test('every text in the serif, on every screen that has one, is SemiBold or heav
       'city-score strong',
       'postcard-name',
       'daily-heading',
-      'play-title',
       'choice-key',
       'summary-score-value',
     ]),
@@ -153,10 +162,10 @@ test('every surface is light: the ground, the bars, the plate of the title, the 
   expect(await luminanceOf(page, 'body')).toBeGreaterThan(0.8)
   await continueGame(page)
   await expectState(page, 'question')
-  expect(await luminanceOf(page, '.play-bar')).toBeGreaterThan(0.8)
+  expect(await luminanceOf(page, '.play-title')).toBeGreaterThan(0.8)
   await page.locator('.scene-frame .zoom-button').click()
-  expect(await luminanceOf(page, 'dialog[open].zoom-window')).toBeGreaterThan(0.8)
-  expect(await luminanceOf(page, 'dialog[open] .window-bar')).toBeGreaterThan(0.8)
+  // The enlarged scene sits on a dark scrim over the blurred game; its bar is made of light glass chips.
+  expect(await luminanceOf(page, 'dialog[open] .window-bar-glass .window-title')).toBeGreaterThan(0.8)
   await page.keyboard.press('Escape')
   await correctChoice(page, seededStops[0]).click()
   await page.locator('.next').click()
@@ -166,18 +175,18 @@ test('every surface is light: the ground, the bars, the plate of the title, the 
   expect(sea).toContain('rgb(194, 219, 236)')
 })
 
-test('every illustration hangs in a gallery frame: game, result, enlarged scene, question detail, collection and summary', async ({ page }) => {
+test('every illustration hangs in its frame: game, result and enlarged scene in a white ring, question detail, collection and summary in a gallery frame', async ({ page }) => {
   await seedStorage(page, { settings: settingsIn('en'), ...progress })
   await seedGame(page, levelGame())
   await page.goto('/?ad=cancelled')
   await continueGame(page)
   await expectState(page, 'question')
-  await expectGalleryFrame(page, '.scene-frame')
+  await expectSceneRing(page, '.scene-frame')
   await correctChoice(page, seededStops[0]).click()
   await expectState(page, 'result')
-  await expectGalleryFrame(page, '.scene-frame')
-  await page.locator('.result-zoom, .scene-frame .zoom-button').filter({ visible: true }).click()
-  await expectGalleryFrame(page, 'dialog[open] .zoom-art')
+  await expectSceneRing(page, '.scene-frame')
+  await page.locator('.scene-frame .zoom-button').click()
+  await expectSceneRing(page, 'dialog[open] .zoom-art')
   await page.keyboard.press('Escape')
   await page.locator('[data-focus-id="play-leave"]').click()
 
@@ -224,7 +233,7 @@ for (const size of [
         choiceHeight: Math.min(...[...document.querySelectorAll('.choice')].map((choice) => choice.getBoundingClientRect().height)),
         lifeline: box('.lifeline').height,
         stake: font('.stake'),
-        bar: font('.play-title'),
+        bar: font('.play-city'),
       }
     })
     expect(sizes.question).toBeGreaterThanOrEqual(26)
@@ -234,7 +243,7 @@ for (const size of [
     expect(sizes.stake).toBeGreaterThanOrEqual(16)
     expect(sizes.bar).toBeGreaterThanOrEqual(20)
     await correctChoice(page, seededStops[0], 'cs').click()
-    await expect(page.locator('.next')).toHaveCSS('min-height', '56px')
+    await expect(page.locator('.next')).toHaveCSS('min-height', '64px')
   })
 }
 
@@ -245,7 +254,7 @@ test('a phone keeps the compact sizes', async ({ page }) => {
   await continueGame(page)
   await expectState(page, 'question')
   await expect(page.locator('.choice').first()).toHaveCSS('font-size', '16px')
-  await expect(page.locator('.choice').first()).toHaveCSS('min-height', '44px')
+  await expect(page.locator('.choice').first()).toHaveCSS('min-height', '48px')
 })
 
 for (const locale of ['en', 'cs'] as const) {
@@ -433,8 +442,8 @@ for (const size of layoutSizes) {
       )
     })
     expect(covered).toEqual([])
-    // The panel has not scrolled, so no line of the question is cut and none is painted over.
-    expect(await page.locator('.panel').evaluate((panel) => getComputedStyle(panel).getPropertyValue('--cut-line').trim() || '0px')).toBe('0px')
+    // The stage has not scrolled, so no line of the question is cut and none is painted over.
+    expect(await page.locator('.play-main').evaluate((main) => main.scrollTop)).toBe(0)
   })
 }
 

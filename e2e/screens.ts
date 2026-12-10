@@ -29,7 +29,7 @@ export async function continueToSummary(page: Page) {
   await page.locator('.title-play').click()
   const pause = page.getByRole('dialog')
   await expect(pause).toBeVisible()
-  await pause.locator('.window-body .primary').click()
+  await pause.locator('.sheet-body .primary').click()
   await page.locator('.next').click()
 }
 

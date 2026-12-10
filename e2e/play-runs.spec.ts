@@ -39,7 +39,7 @@ function playedGame(game: GameState, outcome: 'correct' | 'wrong', { untilLastRe
 
 const elsewhere = (page: Page) => page.getByRole('dialog', { name: 'Game paused' })
 /** The primary Home under the sentence; the window bar has its own Home too. */
-const elsewhereHome = (page: Page) => elsewhere(page).locator('.window-body').getByRole('button', { name: 'Home' })
+const elsewhereHome = (page: Page) => elsewhere(page).locator('.sheet-body').getByRole('button', { name: 'Home' })
 
 async function expectStoppedForOtherTab(page: Page) {
   await expect(elsewhere(page)).toBeVisible()

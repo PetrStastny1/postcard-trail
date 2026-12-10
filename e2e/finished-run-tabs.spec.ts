@@ -23,7 +23,7 @@ async function openTabA(page: Page, kind: Kind) {
 /** Continue from the title up to the last result, which takes the game over in this tab. */
 async function continueToLastResult(page: Page) {
   await page.locator('.title-play').click()
-  await page.getByRole('dialog', { name: 'Paused' }).locator('.window-body .primary').click()
+  await page.getByRole('dialog', { name: 'Paused' }).locator('.sheet-body .primary').click()
   await expectState(page, 'result')
 }
 
@@ -157,7 +157,7 @@ test('a tab showing Game paused completes the game another tab failed to save, a
 
   await finishInTabA(page, 'level')
 
-  await paused.locator('.window-body').getByRole('button', { name: 'Home' }).click()
+  await paused.locator('.sheet-body').getByRole('button', { name: 'Home' }).click()
   await expect(tabB.locator('.title-play')).toHaveText('Play · Easy')
   expect(await savedSection(tabB, 'active-game')).toBeNull()
   await expectRewardsOf(tabB, 'level')
