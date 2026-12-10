@@ -1,7 +1,7 @@
 import type { GameMode } from '../platform/types.ts'
 import { t } from '../i18n/index.ts'
 import { element } from './element.ts'
-import { windowBar } from './windowBar.ts'
+import { sheetHeader } from './windowBar.ts'
 
 /** The question in the body names the dialog; the bar keeps a short name that fits a narrow phone. */
 export const gameChangeTitleId = 'game-change-title'
@@ -26,7 +26,7 @@ export function gameChangeWindow({ savedMode, savedQuestion, savedTotal, newMode
   const discard = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'change-discard' }, t(`change.start.${newMode}`))
   discard.addEventListener('click', onDiscard)
   return [
-    windowBar({ titleId: 'game-change-bar', title: t('change.bar'), onClose: onKeep, onHome }),
+    sheetHeader({ titleId: 'game-change-bar', title: t('change.bar'), onClose: onKeep, onHome }),
     element(
       'div',
       { class: 'window-body' },

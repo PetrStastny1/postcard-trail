@@ -591,3 +591,56 @@
     --radius-scene: 24px;
   }
 }
+
+/*
+ * Screens outside the game, shared (STYLE § Obrazovky mimo hru, Společné části). The bar, the tiles and the type come
+ * from the game tokens above; these are the sizes only the cards, rows and windows of the other screens use.
+ */
+:root {
+  --screen-gap: 12px; /* between the cards of a screen */
+  --screen-title-max: 100%; /* the pill of the bar: it fills the room between the buttons on a phone */
+  --row-height: 52px;
+  --row-switch-height: 56px;
+  --row-indent: 16px; /* the separator starts this far from the left */
+  --type-section: 13px;
+  --tracking-section: 0.08em;
+  --star-size: 20px;
+  --more-fade: 56px;
+  --more-ring: 36px;
+  --more-glyph: 20px;
+  --more-inset: 4px;
+  --window-pad: 20px;
+  --window-margin: 12px;
+  --window-narrow: 448px;
+  --window-medium: 560px;
+  --window-wide: 960px;
+  --window-button: 44px;
+  --window-gap: 12px;
+  --type-window-text: 16px;
+  --type-window-question: 22px;
+  --mist-radius: 18px; /* a group of rows inside a card */
+  --scrim-over-window: rgb(18 50 77 / 30%); /* a window over a window dims only what the lower one leaves */
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --screen-gap: 10px;
+    --screen-title-max: 560px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --screen-gap: 16px;
+    --screen-title-max: 760px;
+    --row-height: 56px;
+    --row-switch-height: 64px;
+    --type-section: 15px;
+    --star-size: 26px;
+    --window-pad: 32px;
+    --window-button: 56px;
+    --window-gap: 16px;
+    --type-window-text: 18px;
+    --type-window-question: 22px;
+  }
+}

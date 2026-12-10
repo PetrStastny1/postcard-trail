@@ -4,19 +4,6 @@
  * Values come only from tokens.css.
  */
 
-/* A window that fills the screen slot: the bar on top, the body scrolls under it. */
-.window-screen {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.window-screen > .window-body > * {
-  width: 100%;
-  max-width: 40rem;
-  margin-inline: auto;
-}
-
 .window-actions {
   display: grid;
   gap: var(--space-2);
@@ -33,21 +20,6 @@
   font-size: var(--text-title);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-display);
-}
-
-.star-rating {
-  color: var(--color-gold-text);
-  font-size: var(--text-question);
-  letter-spacing: var(--space-1);
-  line-height: var(--leading-tight);
-}
-
-.star-count {
-  margin-inline-start: var(--space-2);
-  font-size: var(--text-control);
-  font-weight: var(--weight-bold);
-  letter-spacing: normal;
-  font-variant-numeric: tabular-nums;
 }
 
 .postcard-art {
