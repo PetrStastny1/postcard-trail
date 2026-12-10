@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { answer, catalog, cityName, correctChoice, dailyGame, dailyQuestionResults, expectState, levelGame, playQuestions, recordedEvents, savedGame, savedSection, seedGame, seedStorage, stopById, storageKey, textOutsideChoices, wrongChoice } from './game.ts'
-import { windowHome } from './screens.ts'
+import { summaryClose } from './screens.ts'
 
 const today = '2026-12-05'
 const untimedSettings = { locale: 'en', soundEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion: false, untimed: true, shownHintIds: [] }
@@ -53,7 +53,7 @@ for (const device of [
       }
       await expect(page.getByRole('heading', { name: 'Denní výzva hotová' })).toBeVisible()
       await expect(page.locator('.summary-score-value')).toHaveText('4/5')
-      await windowHome(page).click()
+      await summaryClose(page).click()
       await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
       await expect(page.locator('.daily-state')).toHaveText('Dnešní výzva je hotová. Nová bude zítra.')
       await expect(page.locator('.daily .result-city[data-correct="true"]')).toHaveCount(4)
@@ -126,13 +126,15 @@ test('the daily challenge plays the five questions of the day in 25, 25, 20, 20 
   await expect(page.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
   await expect(page.locator('.summary-score-value')).toHaveText('4/5')
   const events = await recordedEvents(page)
-  expect(events.slice(-2)).toEqual([
+  expect(events.slice(-4)).toEqual([
     { name: 'game_completed', mode: 'daily', correct: 4, stars: 0 },
     { name: 'daily_completed', utcDate: today, correct: 4 },
+    { name: 'coins_earned', amount: 8, reason: 'answer' },
+    { name: 'rewarded_ad_offered', placement: 'double' },
   ])
   expect(await savedSection(page, 'games')).toBeUndefined()
 
-  await windowHome(page).click()
+  await summaryClose(page).click()
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
   await expect(page.locator('.daily-state')).toHaveText('Done for today. A new challenge comes tomorrow.')
   await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s score4\/5$/, /^Day streak1 day$/])
@@ -260,7 +262,7 @@ test('a day played shows exactly the cities right and wrong today, also where a 
     questions: dailyQuestionResults(dailyGame(today), [...outcomes]),
   })
 
-  await windowHome(page).click()
+  await summaryClose(page).click()
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
   await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${outcomes[index] === 'correct' ? ', correct' : ', not correct'}`))
   await expect(daily(page).locator('.result-city[data-correct="unknown"]')).toHaveCount(0)

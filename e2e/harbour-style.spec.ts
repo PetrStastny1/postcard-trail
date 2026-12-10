@@ -208,13 +208,22 @@ test('every illustration hangs in its frame: game, result and enlarged scene in 
   await expectGalleryFrame(page, '.postcard-card .postcard-art')
 })
 
-test('the summary shows its new pieces in gallery frames', async ({ page }) => {
+test('the summary shows its new pieces as stickers with a perforated stamp (STYLE § Materiály)', async ({ page }) => {
   await seedStorage(page, { settings: settingsIn('en') })
   // Paris's second right Easy answer comes in this game, so its postcard is new in the summary.
   await seedGame(page, levelGameBeforeLastNext(6), { 'correct-questions': ['PAR03'] })
   await page.goto('/')
   await continueToSummary(page)
-  await expectGalleryFrame(page, '.new-item .postcard-art')
+  const sticker = page.locator('.summary-gain').first()
+  await expect(sticker).toBeVisible()
+  const look = await sticker.evaluate((node) => {
+    const style = getComputedStyle(node)
+    const stamp = getComputedStyle(node.querySelector('.summary-stamp') as Element)
+    return { face: style.backgroundColor, ring: style.boxShadow, mask: stamp.maskImage || stamp.webkitMaskImage }
+  })
+  expect(look.face).toBe('rgb(255, 255, 255)')
+  expect(look.ring).toContain('rgb(255, 200, 61)')
+  expect(look.mask).toContain('radial-gradient')
 })
 
 for (const size of [
@@ -300,8 +309,7 @@ test('at 375 px the summary keeps the side margin of every window', async ({ pag
   await seedGame(page, levelGameBeforeLastNext(6), { 'correct-questions': ['PAR03'] })
   await page.goto('/')
   await continueToSummary(page)
-  // The pinned row itself spans the width as a band; its buttons keep the margin.
-  const edges = await page.locator('.summary > :not(.is-pinned, .visually-hidden), .window-actions.is-pinned > *').evaluateAll((parts) =>
+  const edges = await page.locator('.summary-bar > *, .summary-body > :not(.visually-hidden)').evaluateAll((parts) =>
     parts.map((part) => {
       const box = part.getBoundingClientRect()
       return { left: box.left, right: innerWidth - box.right }

@@ -4,7 +4,7 @@ import { earnedPieces, type EarnedPiece, type GameSummary } from '../game/logic/
 import type { GameState } from '../game/logic/game.ts'
 import { reduceRun, visibleChoiceIds, type QuestionHelp, type RunAction } from '../game/logic/run.ts'
 import type { PlayerSave } from '../game/storage/playerSave.ts'
-import type { CoinSpendReason, GameMode, LifelineKind, PlatformAdapter, RewardedAdOutcome, RewardPlacement } from '../platform/types.ts'
+import type { CoinEarnReason, CoinSpendReason, GameMode, LifelineKind, PlatformAdapter, RewardedAdOutcome, RewardPlacement } from '../platform/types.ts'
 
 /** A finished game with the summary its completion saved. */
 export interface GameCompletion {
@@ -139,6 +139,9 @@ export function createGameController({ game: initialGame, storage, adapter, feed
     if (summary.newlyUnlockedLevel === 'hard' || summary.newlyUnlockedLevel === 'expert') {
       adapter.track({ name: 'level_unlocked', level: summary.newlyUnlockedLevel })
     }
+    const { answers, stars, pieces, unlock } = summary.coins
+    const earned: [CoinEarnReason, number][] = [['answer', answers], ['star', stars], ['collection', pieces], ['level_unlock', unlock]]
+    for (const [reason, amount] of earned) if (amount > 0) adapter.track({ name: 'coins_earned', amount, reason })
     listener.finished({ game: game, summary })
   }
 

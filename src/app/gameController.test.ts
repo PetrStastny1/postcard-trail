@@ -226,14 +226,18 @@ test('a whole Easy game tracks each question once, the pieces when earned, compl
     events.filter((event) => event.name === 'question_resolved'),
     game.stops.map((question, index) => ({ name: 'question_resolved', cityId: question.cityId, index: index + 1, mode: 'easy', outcome: 'correct' })),
   )
-  assert.deepEqual(events.slice(-2), [
+  // 20 for the right answers, 15 for the stars and 25 for the unlock; no piece, so no `collection` event.
+  assert.deepEqual(events.slice(-5), [
     { name: 'game_completed', mode: 'easy', correct: 10, stars: 3 },
     { name: 'level_unlocked', level: 'hard' },
+    { name: 'coins_earned', amount: 20, reason: 'answer' },
+    { name: 'coins_earned', amount: 15, reason: 'star' },
+    { name: 'coins_earned', amount: 25, reason: 'level_unlock' },
   ])
   // One right answer per city earns no postcard yet: a postcard needs two Easy questions of the city.
   assert.equal(events.some((event) => event.name === 'postcard_unlocked'), false)
   const calls = takeCalls()
-  assert.deepEqual(calls.slice(-3), ['gameplayStop', 'track game_completed', 'track level_unlocked'])
+  assert.deepEqual(calls.slice(-6), ['gameplayStop', 'track game_completed', 'track level_unlocked', 'track coins_earned', 'track coins_earned', 'track coins_earned'])
   assert.deepEqual(listened.at(-1), 'finished')
   assert.equal(completions.length, 1)
   assert.equal(completions[0].game, game)
@@ -241,7 +245,7 @@ test('a whole Easy game tracks each question once, the pieces when earned, compl
   assert.equal(storage.loadActiveGame(), null)
   assert.deepEqual(storage.loadProgress().unlockedLevels, ['easy', 'hard'])
   controller.next()
-  assert.equal(events.length, 12, 'nothing after the finish')
+  assert.equal(events.length, 15, 'nothing after the finish')
 })
 
 test('the second right answer of a city tracks its postcard once and plays the postcard cue', () => {
@@ -275,9 +279,11 @@ test('a daily game completes with the daily events', () => {
     events.filter((event) => event.name === 'question_resolved').map((event) => event.name === 'question_resolved' && [event.index, event.mode]),
     [1, 2, 3, 4, 5].map((index) => [index, 'daily']),
   )
-  assert.deepEqual(events.slice(-2), [
+  // The daily challenge adds no stars, so only the right answers earn coins.
+  assert.deepEqual(events.slice(-3), [
     { name: 'game_completed', mode: 'daily', correct: 5, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 5 },
+    { name: 'coins_earned', amount: 10, reason: 'answer' },
   ])
   const questions = challenge.slots.map((slot) => ({ cityId: slot.cityId, questionId: slot.questionId, outcome: 'correct' }))
   assert.deepEqual(storage.loadDailyScores(), { '2026-12-05': { correct: 5, questionCount: 5, questions } })

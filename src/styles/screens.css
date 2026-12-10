@@ -707,34 +707,6 @@
   min-height: var(--primary-hit);
 }
 
-/* Game summary: the score as the headline, the cities, the news and the goals; the next game stays pinned in view. */
-.summary {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--window-side) 0;
-}
-
-.summary-result {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.summary-score {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: var(--space-3);
-  margin: 0;
-}
-
-.summary-score-value {
-  font-family: var(--font-display);
-  font-size: var(--text-score);
-  font-weight: var(--weight-semibold);
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
 .summary-stats {
   display: grid;
   gap: var(--space-1);
@@ -758,48 +730,6 @@
   margin: 0;
   font-weight: var(--weight-bold);
   font-variant-numeric: tabular-nums;
-}
-
-/* The unlock is news, not one more row of the table: it gets the deeper paper under it. */
-.summary-unlocked {
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-paper-deep);
-  font-weight: var(--weight-bold);
-}
-
-/* The icon runs in the first part of the text, so a broken line keeps the two together and both parts centred. */
-.summary-unlocked-text {
-  display: block;
-  text-align: center;
-}
-
-.summary-unlocked-text > span {
-  white-space: nowrap;
-}
-
-.summary-unlocked-icon {
-  margin-right: var(--space-2);
-  color: var(--color-correct);
-  vertical-align: middle;
-}
-
-.summary-unlocked-icon svg {
-  width: 20px;
-  height: 20px;
-  stroke-width: 3;
-}
-
-.summary-note,
-.summary-nothing {
-  margin: 0;
-  color: var(--color-ink-soft);
-  font-size: var(--text-small);
-}
-
-.summary-note {
-  text-align: center;
 }
 
 /* Two columns at every size: ten cities, or the five of a daily challenge, never leave one alone in a row. */
@@ -846,76 +776,6 @@
 .result-city[data-correct='unknown'] .result-city-icon {
   border: var(--border) dashed var(--color-ink-soft);
   background: transparent;
-}
-
-.summary-news,
-.summary-goals {
-  display: grid;
-  gap: var(--space-2);
-}
-
-/* New pieces: a row of 60 px thumbnails, the city in control type under each, so the score stays the headline. */
-.new-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
-  gap: var(--space-3) var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.new-item {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: var(--space-1);
-  text-align: center;
-  animation: postcard-in var(--duration-postcard) var(--ease-out) both;
-}
-
-.new-item .postcard-art,
-.new-item .stamp {
-  width: 60px;
-  height: 60px;
-}
-
-.new-item .postcard-art {
-  --frame-mat: var(--frame-mat-thumb);
-  border-radius: var(--radius-sm);
-}
-
-.new-item .stamp svg {
-  width: var(--space-6);
-  height: var(--space-6);
-}
-
-.new-item-city {
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-}
-
-.new-item-kind {
-  color: var(--color-ink-soft);
-  font-size: var(--text-small);
-  line-height: var(--leading-tight);
-}
-
-/* Brief §8: a new piece slides in over 550 ms. */
-@keyframes postcard-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-8));
-  }
-}
-
-/* One goal per line, so the list reads as a list at every width. */
-.goal-list {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-weight: var(--weight-semibold);
 }
 
 /* The one filled action stays pinned to the bottom edge, so "Next game" is in view without scrolling at every size. */
@@ -1557,14 +1417,4 @@
   .slot-number {
     grid-row: span 2;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .new-item {
-    animation: none;
-  }
-}
-
-:root[data-reduced-motion='true'] .new-item {
-  animation: none;
 }

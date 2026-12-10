@@ -624,6 +624,145 @@
 }
 
 /*
+ * Game summary (WP-V2, STYLE § Rozvržení "Souhrn"). Phone upright first; the frames below change only what they list.
+ * Media conditions cannot read custom properties, so the frame limits are written out as in the blocks above.
+ */
+:root {
+  --summary-gap: 10px;
+  --summary-star: 46px;
+  --summary-star-mid: 58px;
+  --summary-star-lift: 8px;
+  --summary-star-stroke: 1.5;
+  --summary-score: 56px;
+  --summary-score-of: 26px;
+  --summary-pad: 14px 16px;
+  --summary-fact-height: 34px;
+  --summary-fact-type: 14px;
+  --summary-fact-icon: 18px;
+  --summary-coin: 36px;
+  --summary-earned: 20px;
+  --summary-balance: 14px;
+  --summary-double-hit: 44px; /* never under the 44 px of a control */
+  --summary-double-type: 15px;
+  --summary-reward-hit: 48px;
+  --summary-reward-thumb: 48px;
+  --summary-reward-name: 15px;
+  --summary-reward-note: 13px;
+  --summary-coins-pad: 12px 14px;
+  --summary-city-pic: 28px;
+  --summary-city-row: 32px;
+  --summary-city-type: 15px;
+  --summary-mark: 20px;
+  --summary-gain-type: 14px;
+  --summary-gain-note: 13px;
+  --summary-gain-stamp: 34px;
+  --summary-goal-type: 14px;
+  --summary-wall-name: 13px;
+  --summary-star-jump: 420ms; /* FEEL § Souhrn hry: each star, one after another after the screen came in */
+  --summary-star-step: 180ms;
+  --summary-label: rgb(18 50 77 / 82%); /* the name under a city of the gallery wall */
+  --summary-pic-shadow: 0 8px 14px -6px rgb(0 0 0 / 50%);
+  --summary-text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+  --summary-tilt: -2deg;
+  --summary-tilt-other: 1.5deg;
+}
+
+/* A landscape frame: result and coins on the left, the journey and the news on the right. */
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --summary-gap: 8px;
+    --summary-star: 48px;
+    --summary-star-mid: 60px;
+    --summary-score: 64px;
+    --summary-pad: 14px 16px;
+    --summary-fact-height: 30px;
+    --summary-fact-type: 13px;
+    --summary-fact-icon: 16px;
+    --summary-coin: 30px;
+    --summary-earned: 18px;
+    --summary-balance: 13px;
+    --summary-double-type: 14px;
+    --summary-reward-hit: 44px;
+    --summary-reward-thumb: 44px;
+    --summary-coins-pad: 10px 12px;
+    --summary-gain-type: 13px;
+    --summary-gain-stamp: 32px;
+    --summary-goal-type: 13px;
+    --summary-wall-name: 13px;
+  }
+}
+
+/* A low frame (height under 30rem, K15): the summary column holds result, coins and actions in 384 px. */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  :root {
+    --summary-star: 40px;
+    --summary-star-mid: 50px;
+    --summary-star-lift: 6px;
+    --summary-score: 52px;
+    --summary-score-of: 22px;
+    --summary-pad: 10px 14px;
+    --summary-city-row: 26px;
+    --summary-coins-pad: 6px 8px 6px 12px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 400px) {
+  :root {
+    --summary-city-pic: 25px;
+    --summary-city-row: 25px;
+  }
+}
+
+/* The smallest frames are compact. */
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  :root {
+    --summary-star: 32px;
+    --summary-star-mid: 40px;
+    --summary-score: 44px;
+    --summary-score-of: 20px;
+    --summary-pad: 10px 12px;
+    --summary-fact-height: 28px;
+    --summary-city-pic: 22px;
+    --summary-city-type: 13px;
+    --summary-gain-type: 13px;
+    --summary-gain-stamp: 26px;
+    --summary-coins-pad: 2px 8px 2px 10px;
+    --summary-coin: 26px;
+  }
+}
+
+/* A computer: the gallery wall on the left, the result column on the right. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --summary-gap: 16px;
+    --summary-star: 68px;
+    --summary-star-mid: 86px;
+    --summary-star-lift: 14px;
+    --summary-score: 96px;
+    --summary-score-of: 40px;
+    --summary-pad: 22px 26px;
+    --summary-fact-height: 40px;
+    --summary-fact-type: 16px;
+    --summary-fact-icon: 18px;
+    --summary-earned: 24px;
+    --summary-balance: 16px;
+    --summary-double-hit: 52px;
+    --summary-double-type: 17px;
+    --summary-reward-hit: 56px;
+    --summary-reward-thumb: 56px;
+    --summary-reward-name: 17px;
+    --summary-reward-note: 15px;
+    --summary-coins-pad: 16px 18px;
+    --summary-mark: 36px;
+    --summary-gain-type: 17px;
+    --summary-gain-note: 15px;
+    --summary-gain-stamp: 54px;
+    --summary-goal-type: 17px;
+    --summary-wall-name: 18px;
+  }
+}
+
+/*
  * Screens outside the game, shared (STYLE § Obrazovky mimo hru, Společné části). The bar, the tiles and the type come
  * from the game tokens above; these are the sizes only the cards, rows and windows of the other screens use.
  */
