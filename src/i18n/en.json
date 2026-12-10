@@ -261,7 +261,7 @@
   "summary.doubled": "Doubled",
   "summary.breakdown.answers": "Answers and stars {count}",
   "summary.breakdown.pieces": "new pieces {count}",
-  "summary.breakdown.unlock": "unlocked level {count}",
+  "summary.breakdown.unlock": "unlock {count}",
   "summary.reward.remaining.one": "{count} coin to go",
   "summary.reward.remaining.few": "{count} coins to go",
   "summary.reward.remaining.other": "{count} coins to go",

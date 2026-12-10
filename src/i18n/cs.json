@@ -261,7 +261,7 @@
   "summary.doubled": "Zdvojeno",
   "summary.breakdown.answers": "Odpovědi a hvězdy {count}",
   "summary.breakdown.pieces": "nové kusy {count}",
-  "summary.breakdown.unlock": "odemčená úroveň {count}",
+  "summary.breakdown.unlock": "odemčení {count}",
   "summary.reward.remaining.one": "zbývá {count} mince",
   "summary.reward.remaining.few": "zbývají {count} mince",
   "summary.reward.remaining.other": "zbývá {count} mincí",

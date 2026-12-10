@@ -1,0 +1,1081 @@
+/*
+ * Game summary in variant B (docs/design/STYLE.md § Rozvržení "Souhrn" and § Odměny, FEEL.md § Souhrn hry; snímky
+ * approved/result* and result-rewards*). The scenes of the game are the backdrop, the cards are white, the buttons
+ * have a ledge. Sizes come from the --summary-* tokens, which set them for each frame; the grid areas below are the
+ * layouts of the frames. Media conditions cannot read custom properties, so the frame limits are written out.
+ */
+
+.summary-screen {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--summary-gap);
+  height: 100%;
+  padding: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
+  overflow: clip;
+  background: var(--backdrop-fallback);
+  color: var(--ink);
+  font-family: var(--font-text);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The mosaic of the game's scenes, larger than the frame so the blur has no soft edge inside it, under a veil. */
+.summary-backdrop {
+  position: absolute;
+  inset: -6%;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  filter: var(--backdrop-blur);
+}
+
+.summary-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.summary-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--backdrop-veil);
+  pointer-events: none;
+}
+
+.summary-screen :focus-visible {
+  outline: var(--focus-width) solid var(--focus-line);
+  outline-offset: var(--focus-gap);
+  box-shadow: var(--focus-halo-b);
+}
+
+/* ---------- Bar: × and the name of the screen with the level ---------- */
+
+.summary-bar {
+  display: grid;
+  flex: none;
+  grid-template-columns: var(--icon-hit) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bar-gap);
+  min-height: var(--bar-height);
+  padding-top: env(safe-area-inset-top);
+}
+
+.summary-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: var(--title-max);
+  height: var(--pill-height);
+  margin: 0;
+  padding: 0 var(--space-4-5);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-size: var(--type-city);
+  font-weight: var(--weight-strong);
+  line-height: 1.1;
+}
+
+.summary-title span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-level {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: var(--type-count);
+  font-weight: var(--weight-label);
+}
+
+/* ---------- Layout: one grid, the areas change with the frame ---------- */
+
+.summary-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'result' 'coins' 'wall' 'gains' 'goal' 'actions';
+  gap: var(--summary-gap);
+  align-content: space-between;
+  min-height: 0;
+  /* A frame too low for everything scrolls the column rather than cutting off "Next game". The padding, taken back by
+     the margin, keeps the marks on the corners of the pictures and the ledges of the buttons from being cut off. */
+  padding: var(--space-2);
+  margin: calc(var(--space-2) * -1);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.summary-result {
+  grid-area: result;
+}
+
+.summary-coins {
+  grid-area: coins;
+}
+
+.summary-wall {
+  grid-area: wall;
+}
+
+.summary-gains,
+.summary-nothing {
+  grid-area: gains;
+}
+
+.summary-goal {
+  grid-area: goal;
+}
+
+.summary-actions {
+  grid-area: actions;
+}
+
+/* ---------- Cards ---------- */
+
+.summary-result,
+.summary-coins {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  border-radius: var(--radius-sheet);
+  background: var(--sheet);
+  box-shadow: 0 var(--ledge-sheet) 0 var(--ledge-card);
+}
+
+.summary-result {
+  padding: var(--summary-pad);
+}
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3-5);
+}
+
+.summary-stars > span {
+  display: flex;
+  align-items: flex-end;
+}
+
+.summary-star svg {
+  width: var(--summary-star);
+  height: var(--summary-star);
+  fill: var(--mist);
+  stroke: var(--muted-rim);
+  stroke-width: var(--summary-star-stroke);
+  stroke-linejoin: round;
+}
+
+.summary-star:nth-child(2) svg {
+  width: var(--summary-star-mid);
+  height: var(--summary-star-mid);
+  margin-bottom: var(--summary-star-lift);
+}
+
+.summary-star[data-earned='true'] svg {
+  fill: var(--accent);
+  stroke: var(--accent-ledge);
+  animation: summary-star var(--summary-star-jump) var(--spring) calc(var(--duration-screen-in) + var(--summary-star-order, 0) * var(--summary-star-step)) both;
+}
+
+.summary-star[data-order='1'] {
+  --summary-star-order: 1;
+}
+
+.summary-star[data-order='2'] {
+  --summary-star-order: 2;
+}
+
+@keyframes summary-star {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+}
+
+.summary-score {
+  margin: 0 0 0 auto;
+  font-family: var(--font-display);
+  font-size: var(--summary-score);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.summary-score-value {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.summary-score-value small {
+  color: var(--ink-soft);
+  font-size: var(--summary-score-of);
+}
+
+.summary-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: var(--summary-fact-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--mist);
+  font-size: var(--summary-fact-type);
+  font-weight: var(--weight-control);
+  white-space: nowrap;
+}
+
+.summary-fact .play-icon {
+  color: var(--flame);
+}
+
+.summary-fact .play-icon svg {
+  width: var(--summary-fact-icon);
+  height: var(--summary-fact-icon);
+}
+
+.summary-unlocked {
+  background: var(--accent);
+}
+
+.summary-unlocked .play-icon {
+  color: var(--ink);
+}
+
+.fact-short {
+  display: none;
+}
+
+.summary-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--type-count);
+  font-weight: var(--weight-label);
+}
+
+/* ---------- Coin card ---------- */
+
+.summary-coins {
+  padding: var(--summary-coins-pad);
+}
+
+.coins-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-height: var(--summary-double-hit);
+}
+
+.coins-badge svg {
+  width: var(--summary-coin);
+  height: var(--summary-coin);
+}
+
+.coins-sum {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.coins-sum b {
+  font-size: var(--summary-earned);
+  font-weight: var(--weight-heavy);
+}
+
+.coins-balance {
+  color: var(--ink-soft);
+  font-size: var(--summary-balance);
+  font-weight: var(--weight-label);
+}
+
+.coins-action {
+  margin-left: auto;
+}
+
+.coins-why {
+  display: none;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--summary-balance);
+  font-weight: 600;
+}
+
+.coins-double {
+  --face: var(--mist);
+  --rim: var(--mist);
+  --ledge-color: var(--ledge-soft);
+  min-height: var(--summary-double-hit);
+  padding: 0 var(--space-3-5);
+  font-size: var(--summary-double-type);
+}
+
+.coins-double .play-icon svg {
+  width: var(--glyph-small);
+  height: var(--glyph-small);
+}
+
+.coins-doubled {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--correct);
+  font-size: var(--summary-double-type);
+  font-weight: var(--weight-heavy);
+}
+
+.coins-doubled .play-icon svg {
+  width: var(--glyph-small);
+  height: var(--glyph-small);
+  stroke-width: 3;
+}
+
+.summary-coins.is-doubling .coins-doubled {
+  animation: summary-pop var(--duration-pop) var(--spring) both;
+}
+
+@keyframes summary-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* The row toward the next reward: a button to the shop when the app gives it a way there, else a line. */
+.reward-row {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  width: 100%;
+  min-height: var(--summary-reward-hit);
+  padding: var(--space-1-5) var(--space-2-5) var(--space-1-5) var(--space-1-5);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--mist);
+  color: inherit;
+  text-align: left;
+}
+
+button.reward-row {
+  cursor: pointer;
+}
+
+.reward-row[data-ready] {
+  background: var(--summary-ready);
+  box-shadow: inset 0 0 0 var(--border) var(--accent);
+}
+
+.reward-thumb {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--summary-reward-thumb);
+  height: var(--summary-reward-thumb);
+}
+
+.reward-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.reward-thumb[data-item='brass-rail'] img {
+  box-shadow:
+    0 0 0 var(--border) var(--on-fill),
+    0 0 0 calc(var(--scene-ring) - var(--hairline)) var(--brass),
+    0 0 0 var(--scene-ring) var(--brass-deep);
+}
+
+.reward-thumb[data-item='airmail'] {
+  isolation: isolate;
+}
+
+.reward-thumb[data-item='airmail']::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--scene-ring) * -1);
+  z-index: -1;
+  border-radius: calc(var(--radius-sm) + var(--scene-ring));
+  background: var(--airmail);
+}
+
+.reward-thumb[data-item='airmail'] img {
+  box-shadow: 0 0 0 var(--border) var(--on-fill);
+}
+
+.reward-thumb[data-slot='marker'] {
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--border) var(--ink);
+}
+
+.reward-thumb[data-slot='marker'] svg {
+  width: var(--glyph-small);
+  height: var(--glyph-small);
+}
+
+.reward-thumb[data-slot='cardTheme'] {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--sheet);
+  box-shadow:
+    0 0 0 var(--hairline) var(--separator),
+    0 var(--space-0-5) 0 var(--ledge-soft);
+}
+
+.reward-thumb[data-item='ticket']::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--space-1-5);
+  background: var(--airmail);
+}
+
+.reward-thumb[data-item='meridians'] {
+  background-image: repeating-linear-gradient(90deg, transparent 0 var(--space-2), var(--separator) var(--space-2) calc(var(--space-2) + var(--hairline)));
+}
+
+.reward-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.reward-text b,
+.reward-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reward-text b {
+  font-size: var(--summary-reward-name);
+  font-weight: var(--weight-strong);
+}
+
+.reward-text small {
+  color: var(--ink-soft);
+  font-size: var(--summary-reward-note);
+  font-weight: var(--weight-label);
+}
+
+.reward-bar {
+  flex: 1;
+  min-width: var(--space-6);
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-label);
+  background: var(--ledge-soft);
+}
+
+.reward-bar i {
+  display: block;
+  width: var(--fill, 0%);
+  height: 100%;
+  border-radius: var(--radius-label);
+  background: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent-ledge);
+  transition: width 600ms var(--ease);
+}
+
+.reward-go svg {
+  width: var(--glyph-small);
+  height: var(--glyph-small);
+  color: var(--ink-soft);
+}
+
+/* ---------- The journey: ten cities ---------- */
+
+/* A phone and a low frame: a list on glass, so long names never touch. */
+.summary-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  gap: var(--space-0-5) var(--space-3-5);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  border-radius: var(--radius-tile);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.summary-screen[data-kind='daily'] .summary-wall {
+  grid-template-rows: repeat(3, auto);
+}
+
+.summary-city {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--summary-city-row);
+  font-size: var(--summary-city-type);
+  font-weight: var(--weight-control);
+}
+
+.summary-city-pic {
+  position: relative;
+  flex: none;
+  width: var(--summary-city-pic);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 var(--border) var(--on-fill);
+}
+
+.summary-city-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.summary-city[data-correct='false'] img {
+  filter: grayscale(0.7);
+}
+
+.summary-city-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* On the list the mark closes the row; on the wall it sits on the corner of the picture. */
+.summary-city-mark {
+  display: grid;
+  margin-left: auto;
+  place-items: center;
+  width: var(--summary-mark);
+  height: var(--summary-mark);
+  border-radius: 50%;
+  background: var(--correct);
+  color: var(--on-fill);
+}
+
+.summary-city[data-correct='false'] .summary-city-mark {
+  background: var(--wrong);
+}
+
+.summary-city-mark svg {
+  width: 60%;
+  height: 60%;
+  stroke-width: 3;
+}
+
+/* ---------- New pieces, the nearest goal ---------- */
+
+.summary-gains {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-gain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border-radius: var(--radius-sticker);
+  background: var(--sheet);
+  box-shadow: 0 0 0 var(--scene-rim) var(--accent);
+  font-size: var(--summary-gain-type);
+  font-weight: var(--weight-heavy);
+  line-height: 1.2;
+  transform: rotate(var(--summary-tilt));
+}
+
+.summary-gain:nth-child(even) {
+  transform: rotate(var(--summary-tilt-other));
+}
+
+/* The perforated edge is a mask of the 6 px step of STYLE § Materiály; a mask reads only the alpha of its colours. */
+.summary-stamp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--summary-gain-stamp);
+  height: calc(var(--summary-gain-stamp) * 1.18);
+  padding: 3px;
+  background: var(--silver);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
+}
+
+.summary-gain[data-piece='postcard'] .summary-stamp {
+  background: var(--color-postcard);
+}
+
+.summary-gain[data-piece='gold'] .summary-stamp {
+  background: var(--color-gold-deep);
+}
+
+.summary-stamp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.summary-gain-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.summary-gain-text small {
+  color: var(--ink-soft);
+  font-size: var(--summary-gain-note);
+  font-weight: var(--weight-label);
+}
+
+/* Nothing new: a glass line in the height of the stickers. */
+.summary-nothing {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--summary-gain-stamp) * 1.18 + var(--space-4));
+  margin: 0;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sticker);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-size: var(--summary-gain-type);
+  font-weight: var(--weight-label);
+}
+
+.summary-goal {
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-2) var(--space-3-5);
+  border-radius: var(--radius-sticker);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-size: var(--summary-goal-type);
+  font-weight: var(--weight-label);
+}
+
+/* ---------- Buttons: solid, with a ledge that the press takes away ---------- */
+
+.summary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2-5);
+}
+
+.summary-actions .is-main {
+  grid-column: 1 / -1;
+}
+
+.summary-button {
+  --face: var(--glass);
+  --rim: var(--glass-rim);
+  --ledge-color: var(--ledge-white);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--icon-hit);
+  padding: 0 var(--space-4-5);
+  border: var(--border) solid var(--rim);
+  border-radius: var(--radius-full);
+  background: var(--face);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  box-shadow: 0 var(--ledge) 0 var(--ledge-color);
+  font-size: var(--type-control);
+  font-weight: var(--weight-control);
+  line-height: var(--leading-tight);
+  transition:
+    transform var(--duration-press) var(--ease),
+    box-shadow var(--duration-press) var(--ease);
+}
+
+@media (hover: hover) {
+  .summary-button:hover {
+    transform: translateY(calc(var(--lift) * -1));
+    box-shadow: 0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-color);
+  }
+
+  /* A raised button keeps its hit area down to where it stood, so a pointer on its lower edge does not loop. */
+  .summary-button:hover::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--border) * -1) calc(var(--border) * -1) calc((var(--lift) + var(--border)) * -1);
+  }
+}
+
+.summary-button:active {
+  transform: translateY(var(--ledge));
+  box-shadow: 0 0 0 var(--ledge-color);
+}
+
+.summary-button:focus-visible {
+  box-shadow:
+    0 var(--ledge) 0 var(--ledge-color),
+    var(--focus-halo-b);
+}
+
+.summary-button.is-main {
+  --face: var(--accent);
+  --rim: var(--accent-ledge);
+  --ledge-color: var(--accent-ledge);
+  min-height: var(--primary-hit);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-size: var(--type-primary);
+  font-weight: var(--weight-strong);
+}
+
+.coins-double {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Landscape: result and coins left, the journey and the news right ---------- */
+
+@media (min-aspect-ratio: 1/1) {
+  .summary-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'result wall'
+      'coins gains'
+      'actions goal';
+    column-gap: var(--col-gap);
+  }
+
+  .summary-result {
+    justify-content: center;
+  }
+
+  .summary-wall,
+  .summary-gains,
+  .summary-nothing,
+  .summary-goal {
+    align-self: end;
+  }
+
+  .summary-wall {
+    align-self: start;
+  }
+}
+
+/* A frame tall enough (a tablet, 1077 × 606): the wall is a gallery of round pictures with their names. */
+@media (min-aspect-ratio: 1/1) and (min-height: 480px) {
+  .summary-wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: var(--space-2-5) var(--space-2);
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .summary-screen[data-kind='daily'] .summary-wall {
+    grid-template-rows: none;
+  }
+
+  .summary-city {
+    flex-direction: column;
+    gap: var(--space-1);
+    min-height: 0;
+    color: var(--on-fill);
+    font-size: var(--summary-wall-name);
+    text-shadow: var(--summary-text-shadow);
+  }
+
+  .summary-city-pic {
+    width: 100%;
+    box-shadow:
+      0 0 0 var(--scene-rim) var(--on-fill),
+      var(--summary-pic-shadow);
+  }
+
+  .summary-city-mark {
+    position: absolute;
+    top: calc(var(--space-1) * -1);
+    right: calc(var(--space-1) * -1);
+    margin-left: 0;
+    border: var(--border) solid var(--on-fill);
+    text-shadow: none;
+  }
+
+  .summary-city-name {
+    padding: var(--space-0-5) var(--space-2);
+    border-radius: var(--radius-md);
+    background: var(--summary-label);
+    text-shadow: none;
+  }
+}
+
+/* A low frame: result and pieces beside the journey, coins and actions as strips across the whole width. */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  .summary-body {
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas:
+      'result wall'
+      'gains wall'
+      'gains goal'
+      'coins coins'
+      'actions actions';
+    row-gap: var(--summary-gap);
+  }
+
+  .summary-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    gap: var(--space-0-5) var(--space-3-5);
+    padding: var(--space-2) var(--space-3);
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .summary-screen[data-kind='daily'] .summary-wall {
+    grid-template-rows: repeat(3, auto);
+  }
+
+  .summary-city {
+    flex-direction: row;
+    gap: var(--space-2);
+    min-height: var(--summary-city-row);
+    color: var(--ink);
+    font-size: var(--summary-city-type);
+    text-shadow: none;
+  }
+
+  .summary-city-pic {
+    width: var(--summary-city-pic);
+    box-shadow: 0 0 0 var(--border) var(--on-fill);
+  }
+
+  .summary-city-mark {
+    position: static;
+    margin-left: auto;
+    border: 0;
+  }
+
+  .summary-city-name {
+    padding: 0;
+    background: none;
+  }
+
+  .summary-actions {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .summary-actions .is-main {
+    grid-column: auto;
+  }
+
+  .summary-facts {
+    flex-wrap: nowrap;
+  }
+
+  .fact-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fact-short {
+    display: inline;
+  }
+
+  .summary-coins {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2-5);
+    border-radius: var(--radius-tile);
+  }
+
+  .coins-row {
+    display: contents;
+  }
+
+  .coins-badge {
+    order: 1;
+  }
+
+  .coins-sum {
+    order: 2;
+  }
+
+  .reward-row {
+    order: 3;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .coins-action {
+    order: 4;
+    margin-left: 0;
+  }
+}
+
+/* The smallest frames: the stickers keep only the city, the goal goes. */
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  .summary-gain-text small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .summary-goal {
+    display: none;
+  }
+
+  .summary-wall {
+    padding: var(--space-1) var(--space-2);
+    gap: 0 var(--space-2);
+  }
+
+  .summary-actions .summary-button {
+    padding: 0 var(--space-2);
+    white-space: nowrap;
+  }
+
+  .summary-button.is-main {
+    min-height: var(--compact-primary-hit);
+  }
+
+  .summary-body {
+    row-gap: var(--space-1-5);
+  }
+}
+
+/* ---------- A computer: the gallery wall on the left, the result column on the right ---------- */
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .summary-body {
+    grid-template-columns: minmax(0, 1fr) 460px;
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto;
+    grid-template-areas:
+      'wall result'
+      'wall coins'
+      'wall gains'
+      'wall goal'
+      'wall actions';
+    column-gap: var(--col-gap);
+  }
+
+  .summary-wall {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    align-self: stretch;
+  }
+
+  .summary-screen[data-kind='daily'] .summary-wall {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .summary-city {
+    min-height: 0;
+    gap: var(--space-2-5);
+  }
+
+  .summary-city-pic {
+    flex: 1;
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 0;
+    border-radius: var(--radius-scene);
+  }
+
+  .summary-city-pic img {
+    border-radius: var(--radius-scene);
+  }
+
+  .summary-city-mark {
+    top: calc(var(--space-2) * -1);
+    right: calc(var(--space-2) * -1);
+  }
+
+  .summary-city-name {
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .coins-why {
+    display: block;
+  }
+
+  .summary-gains,
+  .summary-nothing,
+  .summary-goal {
+    align-self: auto;
+  }
+
+  .summary-goal {
+    justify-self: stretch;
+  }
+}
+
+/* ---------- Less motion: the final state at once ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .summary-screen *,
+  .summary-screen *::before,
+  .summary-screen *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:root[data-reduced-motion='true'] .summary-screen *,
+:root[data-reduced-motion='true'] .summary-screen *::before,
+:root[data-reduced-motion='true'] .summary-screen *::after {
+  animation: none !important;
+  transition: none !important;
+}

@@ -2,9 +2,9 @@ import type { Catalog, CatalogCity, Locale } from '../content/types.ts'
 import type { CollectionGoal, GameSummary } from '../game/logic/collection.ts'
 import { levelTimeLimitMs } from '../game/logic/game.ts'
 import type { Stars } from '../game/logic/playerProgress.ts'
-import { playIcon } from '../game/render/playIcons.ts'
+import { playIcon, playIconButton } from '../game/render/playIcons.ts'
 import { t } from '../i18n/index.ts'
-import { element, iconButton } from './element.ts'
+import { element } from './element.ts'
 
 export interface GameSummaryOptions {
   summary: GameSummary
@@ -91,7 +91,7 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
   const cityName = (cityId: string) => city(cityId).name[locale]
   const daily = summary.kind === 'daily'
 
-  const close = iconButton('close', t('window.close'), { 'data-focus-id': 'window-close' })
+  const close = playIconButton('close', t('window.close'), { 'data-focus-id': 'window-close' })
   close.addEventListener('click', options.onClose)
   const bar = element(
     'header',
@@ -124,7 +124,7 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
       'div',
       { class: 'summary-top' },
       ...(summary.stars === null ? [] : [starRow(summary.stars)]),
-      element('p', { class: 'summary-score' }, element('span', { class: 'summary-score-value' }, t('result.outOf', { count: summary.correct, total: summary.questionCount }))),
+      element('p', { class: 'summary-score' }, element('span', { class: 'summary-score-value' }, String(summary.correct), element('small', {}, `/${summary.questionCount}`))),
     ),
     element('ul', { class: 'summary-facts' }, streak, ...unlocked),
     ...(daily ? [element('p', { class: 'summary-note' }, t('summary.dailyNote'))] : []),
@@ -138,8 +138,9 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
       return element(
         'li',
         { class: 'summary-city', 'data-correct': String(right) },
-        element('span', { class: 'summary-city-pic' }, element('img', { src: sceneSrc(questionId), alt: '' }), element('span', { class: 'summary-city-mark', 'aria-hidden': 'true' }, playIcon(right ? 'check' : 'close'))),
+        element('span', { class: 'summary-city-pic' }, element('img', { src: sceneSrc(questionId), alt: '' })),
         element('span', { class: 'summary-city-name' }, cityName(cityId)),
+        element('span', { class: 'summary-city-mark', 'aria-hidden': 'true' }, playIcon(right ? 'check' : 'close')),
         element('span', { class: 'visually-hidden' }, t(right ? 'summary.correct' : 'summary.wrong')),
       )
     }),
@@ -162,7 +163,7 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
         )
   const goal = summary.goals.length === 0 ? [] : [element('p', { class: 'summary-goal' }, goalLine(summary.goals, cityName, locale))]
 
-  const next = element('button', { class: 'summary-button primary', type: 'button', 'data-focus-id': 'summary-next' }, options.nextText)
+  const next = element('button', { class: 'summary-button is-main', type: 'button', 'data-focus-id': 'summary-next' }, options.nextText)
   next.addEventListener('click', options.onNext)
   const levels = element('button', { class: 'summary-button', type: 'button', 'data-focus-id': 'summary-levels' }, t('summary.otherLevel'))
   levels.addEventListener('click', options.onLevels)
@@ -180,7 +181,8 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
       result,
       options.coinCard,
       wall,
-      element('div', { class: 'summary-news' }, news, ...goal),
+      news,
+      ...goal,
       element('div', { class: 'summary-actions' }, next, ...(daily ? [] : [levels]), collection),
     ),
   )

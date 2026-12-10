@@ -173,6 +173,7 @@ export function coinCard(options: CoinCardOptions): CoinCard {
       ;({ coins, balance, goal } = next)
       drawFinal()
       drawAction(0)
+      card.classList.toggle('is-doubling', animate)
       announcer.textContent = `${t('summary.doubled')}. ${spoken.textContent}`
       if (animate) runNumbers(previous, 0)
     },
