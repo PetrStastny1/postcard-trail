@@ -170,7 +170,7 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await expect(control(page, 'title-daily')).toBeFocused()
   })
 
-  test('game question, result, pause, settings over the pause, zoom, skip windows and the other tab', async ({ page }) => {
+  test('game question, result, pause, settings over the pause, zoom, the skip offer and the other tab', async ({ page }) => {
     await seedGame(page, levelGame())
     await installClock(page)
     await page.goto('/?ad=cancelled')
@@ -220,13 +220,13 @@ test.describe('Tab and Shift+Tab on every screen', () => {
 
     await control(page, 'pause-skip').focus()
     await page.keyboard.press('Enter')
-    const skip = page.getByRole('dialog', { name: 'Skip with a video' })
-    await expect(control(page, 'skip-back')).toBeFocused()
-    await expectTabCycle(page, 'skip confirmation')
-    await control(page, 'skip-play').focus()
+    // Without coins the main button is disabled, so × is the first control the focus can take.
+    await expect(control(page, 'window-close')).toBeFocused()
+    await expectTabCycle(page, 'skip offer')
+    await control(page, 'help-video').focus()
     await page.keyboard.press('Space')
     await page.clock.runFor(600)
-    await expect(skip).toContainText('The video didn’t finish')
+    await expect(page.getByRole('dialog', { name: 'Video unavailable' })).toContainText('The video couldn’t be played right now')
     await expectTabCycle(page, 'skip outcome')
     await page.keyboard.press('Escape')
     await expect(pause).toBeVisible()
