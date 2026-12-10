@@ -1,0 +1,448 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import type { Difficulty } from '../../content/types.ts'
+import type { KeyValueStore } from '../../platform/types.ts'
+import { defaultAppearance } from '../logic/appearances.ts'
+import { dailyChallenge, startDailyGame } from '../logic/dailyChallenge.ts'
+import { startLevelGame, type DailyGameState, type GameState, type LevelGameState } from '../logic/game.ts'
+import { cityId, mixedCatalog, mixedStops, nextStart, playOutcomes } from '../logic/mixedCatalog.test.ts'
+import { firstPlayerProgress, type PlayerProgress } from '../logic/playerProgress.ts'
+import { currentStop, helpOffer, reduceRun, type PlayState, type RunAction, type StopOutcome } from '../logic/run.ts'
+import { PlayerSave } from './playerSave.ts'
+import { playerSaveKeys } from './playerSaveSchema.ts'
+
+const catalog = mixedCatalog(20)
+const stops = mixedStops(catalog)
+const levelCode: Record<Difficulty, string> = { easy: 'E', hard: 'H', expert: 'X' }
+
+const day1 = Date.UTC(2026, 11, 2, 12)
+const day2 = Date.UTC(2026, 11, 3, 8)
+
+interface TestStore extends KeyValueStore {
+  values: Map<string, string>
+}
+
+function memoryStore(initial: Record<string, unknown> = {}): TestStore {
+  const values = new Map(Object.entries(initial).map(([key, value]) => [key, typeof value === 'string' ? value : JSON.stringify(value)]))
+  return { values, read: (key) => values.get(key) ?? null, write: (key, value) => void values.set(key, value) }
+}
+
+function section(version: number, data: unknown): string {
+  return JSON.stringify({ version, data })
+}
+
+function stored(store: TestStore, key: string): unknown {
+  const value = store.values.get(key)
+  return value === undefined ? undefined : (JSON.parse(value) as { data: unknown }).data
+}
+
+function levelGame(level: Difficulty, gameId: string, options: { startedAtMs?: number; progress?: PlayerProgress } = {}): LevelGameState {
+  const questions = Array.from({ length: 10 }, (_, index) => {
+    const city = cityId(index)
+    return { questionId: `${city}${levelCode[level]}1`, cityId: city, levelRoundNumber: 1 }
+  })
+  return startLevelGame({
+    deal: { level, questions },
+    stops,
+    gameId,
+    startedAtMs: options.startedAtMs ?? nextStart(),
+    progress: options.progress ?? firstPlayerProgress(catalog),
+    catalog,
+    untimed: false,
+    random: () => 0.5,
+  })
+}
+
+function dailyGame(utcDate: string, gameId: string): DailyGameState {
+  const challenge = dailyChallenge(catalog, utcDate)
+  assert.ok(challenge)
+  return startDailyGame({ challenge, stops, gameId, startedAtMs: nextStart(), progress: firstPlayerProgress(catalog), catalog, untimed: false })
+}
+
+function finished<State extends GameState>(game: State, correctCount: number): State {
+  return playOutcomes(game, game.stops.map((_, index) => (index < correctCount ? 'correct' : 'wrong')))
+}
+
+function play(game: GameState, ...actions: RunAction[]): GameState {
+  return actions.reduce(reduceRun, game)
+}
+
+function completed(save: PlayerSave, game: GameState) {
+  save.startGame(game)
+  const completion = save.completeGame(game)
+  assert.equal(completion.status, 'completed')
+  if (completion.status !== 'completed') throw new Error('not completed')
+  return completion
+}
+
+test('a new player has no coins, the default appearances and no daily reward', () => {
+  const save = new PlayerSave(memoryStore(), 'tab-a', catalog)
+  const rewards = save.loadRewards()
+  assert.equal(rewards.balance, 0)
+  assert.deepEqual(rewards.appearance, defaultAppearance)
+  assert.deepEqual(rewards.ownedItemIds, ['plane', 'white-border', 'plain-card'])
+  assert.deepEqual(rewards.goal, { itemId: 'train', price: 50, remainingCoins: 50 })
+  assert.equal(save.dailyRewardOffer('2026-12-02'), null)
+})
+
+test('a level game credits answers, stars, new pieces and the unlock in the write that counts the game', () => {
+  const store = memoryStore()
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  // Easy 10/10: 3 stars, 10 postcards, Hard unlocked: 20 + 15 + 100 + 25.
+  const game = finished(levelGame('easy', 'g1'), 10)
+  const { summary } = completed(save, game)
+  assert.deepEqual(summary.coins, { answers: 20, stars: 15, pieces: 0, unlock: 25, doubled: false, total: 60 })
+  assert.equal(save.loadRewards().balance, 60)
+  assert.equal(save.loadGameCoins('g1')?.total, 60)
+  assert.equal(stored(store, playerSaveKeys.activeGame), null)
+})
+
+test('new pieces earn 10 coins each: a second right answer in a city makes its postcard', () => {
+  const save = new PlayerSave(memoryStore(), 'tab-a', catalog)
+  completed(save, finished(levelGame('easy', 'g1'), 10))
+  const second = levelGame('easy', 'g2', { progress: save.loadProgress() })
+  const secondGame = { ...second, stops: second.stops.map((question, index) => ({ ...question, stopId: `${cityId(index)}E2` })) }
+  const { summary } = completed(save, finished(secondGame, 10))
+  assert.equal(summary.newPieces.length, 10)
+  assert.equal(summary.coins.pieces, 100)
+  assert.equal(summary.coins.unlock, 0)
+  assert.equal(summary.coins.total, 20 + 15 + 100)
+})
+
+test('a skipped, wrong or timed out question earns nothing, and a daily game earns only its right answers and pieces', () => {
+  const save = new PlayerSave(memoryStore(), 'tab-a', catalog)
+  const outcomes: StopOutcome[] = ['wrong', 'timeout', 'skipped', 'correct', 'correct']
+  const { summary } = completed(save, playOutcomes(dailyGame('2026-12-02', 'd1'), outcomes))
+  assert.deepEqual(summary.coins, { answers: 4, stars: 0, pieces: 0, unlock: 0, doubled: false, total: 4 })
+  assert.equal(save.loadRewards().balance, 4)
+})
+
+test('a game reaching the summary and completed after a reload, in a second tab or twice credits its coins once', () => {
+  const store = memoryStore()
+  const first = new PlayerSave(store, 'tab-a', catalog)
+  const game = finished(levelGame('easy', 'g1'), 7)
+  first.startGame(game)
+  first.saveGameCheckpoint(game)
+  assert.equal(first.loadRewards().balance, 0, 'nothing is credited before the game is completed')
+
+  // The reload and the second tab open the save with the finished game stored: both complete it by opening.
+  const reloaded = new PlayerSave(store, 'tab-a', catalog)
+  const secondTab = new PlayerSave(store, 'tab-b', catalog)
+  // 7 right: 14 for answers, 2 stars 10, Hard unlocked 25.
+  assert.equal(reloaded.loadRewards().balance, 49)
+  assert.equal(secondTab.loadRewards().balance, 49)
+  assert.deepEqual(first.completeGame(game), { status: 'notOwner' })
+  assert.equal(new PlayerSave(store, 'tab-c', catalog).loadRewards().balance, 49)
+})
+
+test('a completion the store failed to finish credits the coins once when it is completed again', () => {
+  const store = memoryStore()
+  const first = new PlayerSave(store, 'tab-a', catalog)
+  const game = finished(levelGame('easy', 'g1'), 4)
+  first.startGame(game)
+  const writes = store.write
+  let removals = 0
+  store.write = (key, value) => {
+    // The removal of the active game is lost once, as by a crash between the credit and the removal.
+    if (key === 'active-game' && value.includes('"data":null') && removals++ === 0) return
+    writes(key, value)
+  }
+  first.completeGame(game)
+  // 4 right: 8 for answers, 1 star 5, Hard unlocked 25.
+  assert.equal(first.loadRewards().balance, 38)
+  const reloaded = new PlayerSave(store, 'tab-a', catalog)
+  assert.equal(reloaded.loadRewards().balance, 38)
+})
+
+test('doubling doubles only the answers and stars, once, and a reload does not offer it again', () => {
+  const store = memoryStore()
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  const { summary } = completed(save, finished(levelGame('easy', 'g1'), 8))
+  // 8 right: 16 for answers, 2 stars 10, Hard unlocked 25.
+  assert.equal(summary.coins.total, 51)
+  const doubled = save.doubleResult('g1')
+  assert.equal(doubled.status, 'doubled')
+  if (doubled.status === 'doubled') {
+    assert.equal(doubled.bonus, 26)
+    assert.equal(doubled.balance, 77)
+    assert.equal(doubled.coins.total, 77)
+  }
+  assert.deepEqual(save.doubleResult('g1'), { status: 'unavailable' })
+  const secondTab = new PlayerSave(store, 'tab-b', catalog)
+  assert.deepEqual(secondTab.doubleResult('g1'), { status: 'unavailable' })
+  assert.equal(secondTab.loadGameCoins('g1')?.doubled, true)
+  assert.equal(secondTab.loadRewards().balance, 77)
+})
+
+test('there is nothing to double without right answers or stars, and an unknown game cannot be doubled', () => {
+  const save = new PlayerSave(memoryStore(), 'tab-a', catalog)
+  completed(save, finished(levelGame('easy', 'g1'), 0))
+  assert.deepEqual(save.doubleResult('g1'), { status: 'unavailable' })
+  assert.deepEqual(save.doubleResult('missing'), { status: 'unavailable' })
+  assert.equal(save.loadRewards().balance, 0)
+})
+
+/** A game at its second question, whose free 50:50 is used, ready to pay for the next. */
+function gameWithPaidHelp(save: PlayerSave): GameState {
+  let game: GameState = levelGame('easy', 'g1', { startedAtMs: day1 })
+  save.startGame(game)
+  game = play(game, { type: 'sceneReady', round: 1 }, { type: 'useFiftyFifty', round: 1, elapsedMs: 0 })
+  game = play(game, { type: 'choose', round: 1, choiceId: currentStop(game).correctChoiceId, elapsedMs: 0 }, { type: 'next', round: 1 }, { type: 'sceneReady', round: 2 })
+  return game
+}
+
+test('a payment with coins is saved with the help in one write, and a reload neither refunds nor charges it again', () => {
+  const store = memoryStore({ wallet: section(2, { earned: { old: { answers: 100, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases: {} }) })
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  assert.equal(save.loadRewards().balance, 100)
+  let game = gameWithPaidHelp(save)
+  game = reduceRun(game, { type: 'useFiftyFifty', round: 2, elapsedMs: 0, payment: { method: 'coins', balance: save.loadRewards().balance } })
+  assert.equal(game.coinsSpent, 30)
+
+  const walletBefore = store.values.get('wallet')
+  const writes: string[] = []
+  const write = store.write
+  store.write = (key, value) => {
+    writes.push(key)
+    write(key, value)
+  }
+  assert.equal(save.saveGameCheckpoint(game), 'written')
+  assert.ok(!writes.includes('wallet'), 'the checkpoint carries the payment, the wallet is not written')
+  assert.equal(store.values.get('wallet'), walletBefore)
+  assert.equal(save.loadRewards().balance, 70)
+
+  const reloaded = new PlayerSave(store, 'tab-a', catalog)
+  assert.equal(reloaded.loadRewards().balance, 70)
+  const resumed = reloaded.resumeGame()
+  assert.ok(resumed)
+  assert.equal(resumed.coinsSpent, 30)
+  assert.deepEqual(helpOffer(resumed, 'fiftyFifty', 70), { status: 'unavailable' })
+  assert.equal(reduceRun(resumed, { type: 'useFiftyFifty', round: 2, elapsedMs: 0, payment: { method: 'coins', balance: 70 } }).coinsSpent, 30)
+  assert.equal(new PlayerSave(store, 'tab-b', catalog).loadRewards().balance, 70)
+})
+
+test('paid helps stay paid when the game is discarded or replaced by a new game', () => {
+  for (const ending of ['discard', 'replace'] as const) {
+    const store = memoryStore({ wallet: section(2, { earned: { old: { answers: 100, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases: {} }) })
+    const save = new PlayerSave(store, 'tab-a', catalog)
+    let game = gameWithPaidHelp(save)
+    game = reduceRun(game, { type: 'useFiftyFifty', round: 2, elapsedMs: 0, payment: { method: 'coins', balance: 100 } })
+    save.saveGameCheckpoint(game)
+    if (ending === 'discard') assert.equal(save.discardGame(game), 'written')
+    else save.startGame(levelGame('hard', 'g2'))
+    assert.equal(stored(store, playerSaveKeys.wallet) !== undefined, true)
+    assert.equal(new PlayerSave(store, 'tab-b', catalog).loadRewards().balance, 70, ending)
+  }
+})
+
+test('a game that spent coins settles its payments with its earnings in the write that completes it', () => {
+  const store = memoryStore({ wallet: section(2, { earned: { old: { answers: 100, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases: {} }) })
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  let game = gameWithPaidHelp(save)
+  game = reduceRun(game, { type: 'useFiftyFifty', round: 2, elapsedMs: 0, payment: { method: 'coins', balance: 100 } })
+  save.saveGameCheckpoint(game)
+  const rest = playOutcomes(game, Array.from({ length: 9 }, (): StopOutcome => 'correct'))
+  assert.equal(rest.phase, 'summary')
+  const completion = save.completeGame(rest)
+  assert.equal(completion.status, 'completed')
+  if (completion.status !== 'completed') return
+  assert.equal(completion.summary.coins.answers, 20)
+  assert.equal(save.loadRewards().balance, 100 - 30 + completion.summary.coins.total)
+  const wallet = stored(store, playerSaveKeys.wallet) as { helpSpent: Record<string, number> }
+  assert.deepEqual(wallet.helpSpent, { g1: 30 })
+  assert.equal(new PlayerSave(store, 'tab-b', catalog).loadRewards().balance, 100 - 30 + completion.summary.coins.total)
+})
+
+test('buying charges the price once, uses the item at once, and a second tab that still shows it for sale charges nothing', () => {
+  const store = memoryStore({ wallet: section(2, { earned: { old: { answers: 120, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases: {} }) })
+  const tabA = new PlayerSave(store, 'tab-a', catalog)
+  const tabB = new PlayerSave(store, 'tab-b', catalog)
+  const bought = tabA.buyAppearance('brass-rail')
+  assert.deepEqual(bought, { status: 'bought', balance: 20, appearance: { ...defaultAppearance, frame: 'brass-rail' } })
+  assert.deepEqual(tabB.buyAppearance('brass-rail'), { status: 'owned' })
+  assert.equal(tabB.loadRewards().balance, 20)
+  assert.deepEqual(tabB.loadRewards().appearance, { ...defaultAppearance, frame: 'brass-rail' })
+  assert.deepEqual(tabB.buyAppearance('train'), { status: 'insufficient', missingCoins: 30 })
+  assert.equal(tabB.loadRewards().balance, 20)
+})
+
+test('using an owned appearance changes its slot, an item that is not owned is refused, and a default is always usable', () => {
+  const store = memoryStore({ wallet: section(2, { earned: {}, helpSpent: {}, dailyClaims: {}, purchases: { train: 50, yacht: 200 } }) })
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  assert.equal(save.selectAppearance('yacht'), true)
+  assert.equal(save.loadRewards().appearance.marker, 'yacht')
+  assert.equal(save.selectAppearance('cable-car'), false)
+  assert.equal(save.selectAppearance('plane'), true)
+  assert.equal(save.loadRewards().appearance.marker, 'plane')
+  assert.equal(save.loadRewards().balance, 0, 'using costs nothing')
+})
+
+test('an appearance that is not owned, unknown or of another slot falls back to the default of its slot', () => {
+  const store = memoryStore({
+    wallet: section(2, { earned: {}, helpSpent: {}, dailyClaims: {}, purchases: { train: 50, ghost: 5, plane: 10 } }),
+    appearance: section(2, { marker: 'train', frame: 'train', cardTheme: 'meridians' }),
+  })
+  const rewards = new PlayerSave(store, 'tab-a', catalog).loadRewards()
+  assert.deepEqual(rewards.appearance, { marker: 'train', frame: 'white-border', cardTheme: 'plain-card' })
+  assert.deepEqual(rewards.ownedItemIds, ['plane', 'train', 'white-border', 'plain-card'])
+})
+
+test('the purchase and the goal count a bought item: the goal is the cheapest item not bought', () => {
+  const store = memoryStore({ wallet: section(2, { earned: { old: { answers: 70, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases: {} }) })
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  assert.deepEqual(save.loadRewards().goal, { itemId: 'train', price: 50, remainingCoins: 0 })
+  save.buyAppearance('train')
+  assert.deepEqual(save.loadRewards().goal, { itemId: 'brass-rail', price: 100, remainingCoins: 80 })
+})
+
+test('the daily reward is claimed from the second day of playing, once a day, in any tab and after a reload', () => {
+  const store = memoryStore()
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  save.startGame(levelGame('easy', 'g1', { startedAtMs: day1 }))
+  assert.equal(save.dailyRewardOffer('2026-12-02'), null, 'the first day of playing')
+  assert.equal(save.claimDailyReward('2026-12-02', 'coins').status, 'unavailable')
+
+  const tabB = new PlayerSave(store, 'tab-b', catalog)
+  assert.deepEqual(save.dailyRewardOffer('2026-12-03'), { utcDate: '2026-12-03', day: 1, coins: 10, videoCoins: 20, nextDayCoins: 15 })
+  assert.deepEqual(save.claimDailyReward('2026-12-03', 'coins'), { status: 'claimed', coins: 10, balance: 10 })
+  assert.deepEqual(tabB.claimDailyReward('2026-12-03', 'video'), { status: 'unavailable' })
+  assert.equal(new PlayerSave(store, 'tab-a', catalog).dailyRewardOffer('2026-12-03'), null)
+  assert.equal(tabB.loadRewards().balance, 10)
+  assert.equal(tabB.dailyRewardOffer('2026-12-04')?.day, 2)
+})
+
+test('the video claim pays double instead of the base and a missed day returns to day 1', () => {
+  const save = new PlayerSave(memoryStore(), 'tab-a', catalog)
+  save.startGame(levelGame('easy', 'g1', { startedAtMs: day1 }))
+  assert.deepEqual(save.claimDailyReward('2026-12-03', 'video'), { status: 'claimed', coins: 20, balance: 20 })
+  assert.equal(save.dailyRewardOffer('2026-12-04')?.day, 2)
+  assert.equal(save.dailyRewardOffer('2026-12-05')?.day, 1)
+})
+
+test('the day of the daily reward changes at midnight UTC', () => {
+  const save = new PlayerSave(memoryStore(), 'tab-a', catalog)
+  save.startGame(levelGame('easy', 'g1', { startedAtMs: Date.UTC(2026, 11, 2, 23, 59, 59, 999) }))
+  assert.equal(save.dailyRewardOffer('2026-12-02'), null)
+  assert.ok(save.dailyRewardOffer('2026-12-03'))
+})
+
+test('the first day of playing is kept when the player plays later', () => {
+  const store = memoryStore()
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  save.startGame(levelGame('easy', 'g1', { startedAtMs: day1 }))
+  save.startGame(levelGame('easy', 'g2', { startedAtMs: day2 }))
+  assert.equal(save.dailyRewardOffer('2026-12-03')?.day, 1, 'the second day has its reward even after playing on it')
+  assert.equal(stored(store, playerSaveKeys.firstPlayed), '2026-12-02')
+})
+
+test('damaged wallet entries are dropped one by one and the valid ones stay', () => {
+  const store = memoryStore({
+    wallet: section(2, {
+      earned: {
+        ok: { answers: 4, stars: 0, pieces: 0, unlock: 0, doubled: false },
+        bad: { answers: -1, stars: 0, pieces: 0, unlock: 0, doubled: false },
+        worse: 'x',
+        '': { answers: 1, stars: 0, pieces: 0, unlock: 0, doubled: false },
+      },
+      helpSpent: { ok: 2, bad: 1.5 },
+      dailyClaims: { '2026-12-03': { day: 2, coins: 15, video: false }, '2026-02-30': { day: 1, coins: 10, video: false }, '2026-12-04': { day: 8, coins: 10, video: false } },
+      purchases: { train: 5, plane: 9, unknown: 3, yacht: -1 },
+    }),
+  })
+  const rewards = new PlayerSave(store, 'tab-a', catalog).loadRewards()
+  // 4 earned and 15 claimed, 5 for the train and 2 for helps.
+  assert.equal(rewards.balance, 12)
+  assert.deepEqual(rewards.ownedItemIds, ['plane', 'train', 'white-border', 'plain-card'])
+  const damaged = new PlayerSave(memoryStore({ wallet: '{"version":2,"data":{' }), 'tab-a', catalog)
+  assert.equal(damaged.loadRewards().balance, 0)
+  assert.equal(damaged.takeUnavailableNotice(), false)
+})
+
+/** The shape the previous build stored: every section version 1, the active game without the paid-help fields. */
+function savedByPreviousVersion(): { store: TestStore; progressBefore: ReturnType<PlayerSave['loadProgress']> } {
+  const writer = memoryStore()
+  const first = new PlayerSave(writer, 'tab-a', catalog)
+  completed(first, finished(levelGame('easy', 'g1', { startedAtMs: day1 }), 7))
+  const open = levelGame('hard', 'g2', { startedAtMs: day2 })
+  const playing = play(open, { type: 'sceneReady', round: 1 }, { type: 'useFiftyFifty', round: 1, elapsedMs: 0 })
+  first.startGame(playing)
+  first.saveGameCheckpoint(playing)
+  const progressBefore = first.loadProgress()
+
+  const old: Record<string, string> = {}
+  for (const [key, value] of writer.values) {
+    const parsed = JSON.parse(value) as { version: number; data: unknown }
+    if (['wallet', 'appearance', 'first-played'].includes(key)) continue
+    if (key === 'active-game') {
+      const { questionHelp, coinsSpent, helpAttempt, ...game } = (parsed.data as { game: Record<string, unknown> }).game
+      assert.deepEqual([questionHelp, coinsSpent, helpAttempt], [['fiftyFifty'], 0, null])
+      old[key] = section(1, { ...(parsed.data as object), game })
+    } else {
+      old[key] = section(1, parsed.data)
+    }
+  }
+  return { store: memoryStore(old), progressBefore }
+}
+
+test('a save of the previous version keeps all progress, starts with 0 coins and default looks, and plays on with the stored game', () => {
+  const { store, progressBefore } = savedByPreviousVersion()
+  const save = new PlayerSave(store, 'tab-b', catalog)
+  assert.deepEqual(save.loadProgress(), progressBefore)
+  const rewards = save.loadRewards()
+  assert.equal(rewards.balance, 0)
+  assert.deepEqual(rewards.appearance, defaultAppearance)
+
+  const resumed = save.resumeGame()
+  assert.ok(resumed)
+  assert.equal(resumed.coinsSpent, 0)
+  assert.deepEqual(resumed.questionHelp, ['fiftyFifty'], 'the 50:50 of the stored question counts as used on it')
+  assert.equal(resumed.helpAttempt, null)
+  assert.equal(resumed.usedLifelines.includes('fiftyFifty'), true)
+  assert.equal(helpOffer(resumed, 'extraTime', 0).status, 'free')
+})
+
+test('a player of the previous version is offered the daily reward from the day after the first day the save shows', () => {
+  const { store } = savedByPreviousVersion()
+  const save = new PlayerSave(store, 'tab-b', catalog)
+  // The save shows games on 2 and 3 December, so the first day known is the 2nd.
+  assert.equal(save.dailyRewardOffer('2026-12-02'), null)
+  assert.equal(save.dailyRewardOffer('2026-12-03')?.day, 1)
+  assert.equal(stored(store, playerSaveKeys.firstPlayed), '2026-12-02')
+})
+
+test('sections of the previous version stay as they are until they are written, then they are written as version 2', () => {
+  const { store } = savedByPreviousVersion()
+  const versions = () => Object.fromEntries([...store.values].map(([key, value]) => [key, (JSON.parse(value) as { version: number }).version]))
+  const before = versions()
+  const save = new PlayerSave(store, 'tab-b', catalog)
+  save.loadProgress()
+  save.loadRewards()
+  assert.equal(versions().games, before.games, 'reading changes no version')
+  assert.equal(versions()['active-game'], 1)
+  const game = save.resumeGame()
+  assert.ok(game)
+  assert.equal(versions()['active-game'], 2)
+  save.claimDailyReward('2026-12-04', 'coins')
+  assert.equal(versions().wallet, 2)
+  assert.equal(versions().games, 1)
+})
+
+test('a stored game with an inconsistent help state is no game', () => {
+  const writer = memoryStore()
+  const save = new PlayerSave(writer, 'tab-a', catalog)
+  const game = play(levelGame('easy', 'g1'), { type: 'sceneReady', round: 1 }) as PlayState & GameState
+  save.startGame(game)
+  const record = JSON.parse(writer.values.get('active-game') ?? '') as { data: { game: Record<string, unknown> } }
+  const broken = (change: Record<string, unknown>) => {
+    const store = memoryStore({ 'active-game': section(2, { ...record.data, game: { ...record.data.game, ...change } }), 'route-migration': section(1, { formatNoticePending: false }) })
+    return new PlayerSave(store, 'tab-a', catalog).loadActiveGame()
+  }
+  assert.ok(broken({}))
+  assert.equal(broken({ coinsSpent: -5 }), null)
+  assert.equal(broken({ coinsSpent: 'x' }), null)
+  assert.equal(broken({ questionHelp: ['skipVideo'] }), null)
+  assert.equal(broken({ questionHelp: ['extraTime'] }), null, 'a help the game never used')
+  assert.equal(broken({ helpAttempt: { attemptId: '', help: 'fiftyFifty' } }), null)
+  assert.equal(broken({ helpAttempt: { attemptId: 'a', help: 'skipVideo' } }), null)
+  assert.equal(broken({ skipAttemptId: 'a', helpAttempt: { attemptId: 'b', help: 'fiftyFifty' }, usedLifelines: [] }), null)
+})

@@ -1,5 +1,6 @@
 import type { Catalog, Difficulty, Locale } from '../../content/types.ts'
 import type { LifelineKind } from '../../platform/types.ts'
+import { appearanceItems, appearanceSlots, defaultAppearance, ownedAppearanceIds, type Appearance } from '../logic/appearances.ts'
 import { collectionPieces, type CollectionPiece, type EarnedPiece } from '../logic/collection.ts'
 import { utcDateOf } from '../logic/daily.ts'
 import { dailySlotLevels, mergeDailyScores, type DailyQuestionResult, type DailyScore, type DailyScores } from '../logic/dailyChallenge.ts'
@@ -13,7 +14,8 @@ import {
   type LastPlayedCity,
   type LastPlayedLevel,
 } from '../logic/playerProgress.ts'
-import type { DailyRunInfo, PlayState, PlayStop, RunPhase, StopOutcome, StopResult } from '../logic/run.ts'
+import { dailyRewardSeries, mergeWallet, type DailyClaim, type GameCoins, type Wallet } from '../logic/rewards.ts'
+import type { DailyRunInfo, HelpAttempt, LegacyPlayState, PlayState, PlayStop, QuestionHelp, RunPhase, StopOutcome, StopResult } from '../logic/run.ts'
 import { decodeSection } from './sectionStore.ts'
 
 const dailyQuestionCount = dailySlotLevels.length
@@ -35,6 +37,9 @@ export const playerSaveKeys = {
   lastPlayedCity: 'last-played-city',
   lastPlayedLevel: 'last-played-level',
   dailyScores: 'daily-scores',
+  wallet: 'wallet',
+  appearance: 'appearance',
+  firstPlayed: 'first-played',
   activeGame: 'active-game',
   routeMigration: 'route-migration',
 } as const
@@ -157,10 +162,64 @@ export function parseDailyScores(data: unknown): DailyScores {
   return mergeDailyScores(scores, {})
 }
 
+/** Coins earned and spent: every entry that is valid is kept, keys sorted. */
+export function parseWallet(data: unknown): Wallet {
+  const fields = isRecord(data) ? data : {}
+  return mergeWallet(
+    {
+      earned: validEntries(fields.earned, isNonEmptyString, parseGameCoins),
+      helpSpent: validEntries(fields.helpSpent, isNonEmptyString, (value) => (isCount(value) ? value : null)),
+      dailyClaims: validEntries(fields.dailyClaims, isUtcDate, parseDailyClaim),
+      purchases: validEntries(
+        fields.purchases,
+        (itemId) => appearanceItems.some((item) => item.id === itemId && item.price > 0),
+        (value) => (isCount(value) ? value : null),
+      ),
+    },
+    { earned: {}, helpSpent: {}, dailyClaims: {}, purchases: {} },
+  )
+}
+
+/** A slot whose item is unknown, of another slot or not owned uses the default of the slot. */
+export function parseAppearance(data: unknown, purchases: Readonly<Record<string, number>>): Appearance {
+  const fields = isRecord(data) ? data : {}
+  const owned = ownedAppearanceIds(purchases)
+  const appearance = { ...defaultAppearance }
+  for (const slot of appearanceSlots) {
+    const itemId = fields[slot]
+    if (typeof itemId === 'string' && owned.includes(itemId) && appearanceItems.some((item) => item.id === itemId && item.slot === slot)) {
+      appearance[slot] = itemId
+    }
+  }
+  return appearance
+}
+
+/** The first UTC date the player played, `null` before the first game. */
+export function parseFirstPlayed(data: unknown): string | null {
+  return isUtcDate(data) ? data : null
+}
+
 /** `null` both for no active game and for a game that does not have the shape of `GameState`. */
 export function parseActiveGame(data: unknown): ActiveGame | null {
-  if (!isRecord(data) || !isNonEmptyString(data.ownerTabId) || !isGameState(data.game)) return null
-  return { ownerTabId: data.ownerTabId, game: data.game }
+  if (!isRecord(data) || !isNonEmptyString(data.ownerTabId)) return null
+  const game = withHelpFields(data.game)
+  return isGameState(game) ? { ownerTabId: data.ownerTabId, game } : null
+}
+
+/**
+ * A game saved by version 1 has no help fields. It gets none spent and no help used on the question, except the 50:50
+ * its hidden choices show.
+ */
+function withHelpFields(game: unknown): unknown {
+  if (!isRecord(game)) return game
+  const { hiddenChoiceIds } = game
+  const hasHidden = Array.isArray(hiddenChoiceIds) && hiddenChoiceIds.length > 0
+  return {
+    ...game,
+    questionHelp: game.questionHelp ?? (hasHidden ? ['fiftyFifty'] : []),
+    coinsSpent: game.coinsSpent ?? 0,
+    helpAttempt: game.helpAttempt ?? null,
+  }
 }
 
 /** `null` when the route-era save has not been migrated yet, or the marker is damaged. */
@@ -180,6 +239,11 @@ export function ownsActiveGame(storedActiveGame: string | null, tabId: string): 
  * number of stops and its own stop fields.
  */
 export function isPlayState(value: Record<string, unknown>): value is Record<string, unknown> & PlayState {
+  return isLegacyPlayState(value) && hasConsistentHelp(value)
+}
+
+/** The state of the route era, which had no paid helps; its saved runs are only counted by the migration. */
+export function isLegacyPlayState(value: Record<string, unknown>): value is Record<string, unknown> & LegacyPlayState {
   const { stops, stopIndex, phase, results, hiddenChoiceIds } = value
   if (!Array.isArray(stops) || !stops.every(isPlayStop) || !isCount(stopIndex) || stopIndex >= stops.length) return false
   if (!isRunPhase(phase) || !Array.isArray(results) || !results.every(isStopResult)) return false
@@ -204,6 +268,20 @@ export function isPlayState(value: Record<string, unknown>): value is Record<str
     value.correct === results.filter((result) => result.outcome === 'correct').length &&
     isCount(value.streak) &&
     isCount(value.bestStreak)
+  )
+}
+
+/** `questionHelp` only holds helps the game used, 50:50 shows hidden choices, and at most one video is pending. */
+function hasConsistentHelp(value: Record<string, unknown> & LegacyPlayState): boolean {
+  const { questionHelp, coinsSpent, helpAttempt } = value
+  return (
+    Array.isArray(questionHelp) &&
+    questionHelp.every((help) => isQuestionHelp(help) && value.usedLifelines.includes(help)) &&
+    new Set(questionHelp).size === questionHelp.length &&
+    (value.hiddenChoiceIds.length === 0 || questionHelp.includes('fiftyFifty')) &&
+    isCount(coinsSpent) &&
+    isHelpAttempt(helpAttempt) &&
+    (helpAttempt === null || value.skipAttemptId === null)
   )
 }
 
@@ -251,6 +329,43 @@ function isProgressAtStart(value: unknown): value is ProgressAtStart {
     Array.isArray(value.unlockedLevels) &&
     value.unlockedLevels.every(isLevel)
   )
+}
+
+function parseGameCoins(value: unknown): GameCoins | null {
+  if (!isRecord(value)) return null
+  const { answers, stars, pieces, unlock, doubled } = value
+  if (!isCount(answers) || !isCount(stars) || !isCount(pieces) || !isCount(unlock) || typeof doubled !== 'boolean') return null
+  return { answers, stars, pieces, unlock, doubled }
+}
+
+function parseDailyClaim(value: unknown): DailyClaim | null {
+  if (!isRecord(value)) return null
+  const { day, coins, video } = value
+  if (!isCount(day) || day < 1 || day > dailyRewardSeries.length || !isCount(coins) || typeof video !== 'boolean') return null
+  return { day, coins, video }
+}
+
+/** The entries whose key and value are valid; the rest of the section stays. */
+function validEntries<Entry>(
+  data: unknown,
+  isKey: (key: string) => boolean,
+  parseEntry: (value: unknown) => Entry | null,
+): Record<string, Entry> {
+  const entries: Record<string, Entry> = {}
+  if (!isRecord(data)) return entries
+  for (const [key, value] of Object.entries(data)) {
+    const entry = isKey(key) ? parseEntry(value) : null
+    if (entry !== null) entries[key] = entry
+  }
+  return entries
+}
+
+function isQuestionHelp(value: unknown): value is QuestionHelp {
+  return value === 'fiftyFifty' || value === 'extraTime'
+}
+
+function isHelpAttempt(value: unknown): value is HelpAttempt | null {
+  return value === null || (isRecord(value) && isNonEmptyString(value.attemptId) && isQuestionHelp(value.help))
 }
 
 function isEarnedPiece(value: unknown): value is EarnedPiece {

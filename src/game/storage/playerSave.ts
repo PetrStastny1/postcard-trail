@@ -1,6 +1,8 @@
 import type { Catalog, Locale } from '../../content/types.ts'
 import type { KeyValueStore } from '../../platform/types.ts'
+import { buyAppearance, ownedAppearanceIds, rewardGoal, selectAppearance, type Appearance, type RewardGoal } from '../logic/appearances.ts'
 import { summarizeGame, type GameSummary } from '../logic/collection.ts'
+import { utcDateOf } from '../logic/daily.ts'
 import { mergeDailyScores, recordDailyGame, type DailyScores } from '../logic/dailyChallenge.ts'
 import type { GameState } from '../logic/game.ts'
 import { mergeLevelRounds } from '../logic/levelRounds.ts'
@@ -15,9 +17,27 @@ import {
   mergeUnlockedLevels,
   type PlayerProgress,
 } from '../logic/playerProgress.ts'
+import {
+  claimDailyReward,
+  coinBreakdown,
+  dailyRewardOffer,
+  doublingBonus,
+  earliestPlayedUtcDate,
+  emptyWallet,
+  mergeFirstPlayed,
+  mergeWallet,
+  walletBalance,
+  type CoinBreakdown,
+  type DailyRewardOffer,
+  type RewardMethod,
+  type Wallet,
+} from '../logic/rewards.ts'
 import { restoreRun } from '../logic/run.ts'
 import {
   parseActiveGame,
+  parseAppearance,
+  parseFirstPlayed,
+  parseWallet,
   parseDailyScores,
   parseGames,
   parseIdSet,
@@ -46,7 +66,29 @@ export type GameWriteResult = 'written' | 'notOwner'
 /** `progress` is the merged stored progress after the game, `summary` what this game added to it. */
 export type GameCompletion = { status: 'completed'; progress: PlayerProgress; summary: GameSummary } | { status: 'notOwner' }
 
+/** What the player can do with the coins and the shop; the balance is derived from the wallet and the active game. */
+export interface RewardsState {
+  balance: number
+  /** Defaults and bought items, in catalog order. */
+  ownedItemIds: string[]
+  appearance: Appearance
+  /** `null` when everything is bought. */
+  goal: RewardGoal | null
+}
+
+export type PurchaseOutcome =
+  | { status: 'bought'; balance: number; appearance: Appearance }
+  | { status: 'owned' }
+  | { status: 'insufficient'; missingCoins: number }
+
+/** `bonus` is the coins the doubling added; `unavailable` covers an unknown game, nothing to double and a repeat. */
+export type DoubleOutcome = { status: 'doubled'; bonus: number; coins: CoinBreakdown; balance: number } | { status: 'unavailable' }
+
+export type ClaimOutcome = { status: 'claimed'; coins: number; balance: number } | { status: 'unavailable' }
+
 const rewardKeys: readonly PlayerSaveKey[] = [
+  playerSaveKeys.wallet,
+  playerSaveKeys.firstPlayed,
   playerSaveKeys.correctQuestions,
   playerSaveKeys.playedQuestions,
   playerSaveKeys.levelRounds,
@@ -88,6 +130,7 @@ export class PlayerSave {
     this.#tabId = tabId
     this.#catalog = catalog
     this.#migrateRouteSave()
+    this.#recordFirstPlayedOfExistingSave()
     const stored = this.#activeGame()
     if (stored?.game.phase === 'summary') this.#complete(stored.game)
   }
@@ -139,8 +182,75 @@ export class PlayerSave {
     return this.#activeGame()?.ownerTabId === this.#tabId
   }
 
+  /** The balance, the owned and used appearances and the next goal. */
+  loadRewards(): RewardsState {
+    const wallet = this.#loadWallet()
+    const balance = this.#balance(wallet)
+    return {
+      balance,
+      ownedItemIds: ownedAppearanceIds(wallet.purchases),
+      appearance: parseAppearance(this.#sections.read(playerSaveKeys.appearance), wallet.purchases),
+      goal: rewardGoal(wallet.purchases, balance),
+    }
+  }
+
+  /** The coins a completed game earned, `null` for a game that is not completed. */
+  loadGameCoins(gameId: string): CoinBreakdown | null {
+    const earned = this.#loadWallet().earned[gameId]
+    return earned === undefined ? null : coinBreakdown(earned)
+  }
+
+  /**
+   * Buys the item and uses it at once, from the stored balance, so a second tab that shows the item for sale charges
+   * nothing: it finds the item owned. An unaffordable item is refused with the coins that are missing.
+   */
+  buyAppearance(itemId: string): PurchaseOutcome {
+    const wallet = this.#loadWallet()
+    const result = buyAppearance(wallet, this.loadRewards().appearance, itemId, this.#balance(wallet))
+    if (result.status !== 'bought') return result
+    this.#mergeWallet(result.wallet)
+    this.#sections.write(playerSaveKeys.appearance, result.appearance)
+    return { status: 'bought', balance: this.#balance(this.#loadWallet()), appearance: result.appearance }
+  }
+
+  /** Uses an owned appearance in its slot; `false` when the item is not owned. */
+  selectAppearance(itemId: string): boolean {
+    const appearance = selectAppearance(this.loadRewards().appearance, this.#loadWallet().purchases, itemId)
+    if (appearance === null) return false
+    this.#sections.write(playerSaveKeys.appearance, appearance)
+    return true
+  }
+
+  /**
+   * Doubles the answers and stars part of a completed game's coins, once. The flag is saved with the game's coins, so a
+   * reload or another tab finds it done. The caller has the rewarded video completed first.
+   */
+  doubleResult(gameId: string): DoubleOutcome {
+    const earned = this.#loadWallet().earned[gameId]
+    if (earned === undefined || doublingBonus(earned) === 0) return { status: 'unavailable' }
+    const bonus = doublingBonus(earned)
+    this.#mergeWallet({ ...emptyWallet, earned: { [gameId]: { ...earned, doubled: true } } })
+    return { status: 'doubled', bonus, coins: coinBreakdown({ ...earned, doubled: true }), balance: this.#balance(this.#loadWallet()) }
+  }
+
+  /** The reward of `todayUtcDate`, `null` on the first day of playing and once it is claimed. */
+  dailyRewardOffer(todayUtcDate: string): DailyRewardOffer | null {
+    return dailyRewardOffer(this.#loadWallet(), this.#firstPlayed(), todayUtcDate)
+  }
+
+  /** Claims today's reward from the stored wallet, so a second tab or a reload cannot claim it again. */
+  claimDailyReward(todayUtcDate: string, method: RewardMethod): ClaimOutcome {
+    const wallet = this.#loadWallet()
+    const offer = dailyRewardOffer(wallet, this.#firstPlayed(), todayUtcDate)
+    if (offer === null) return { status: 'unavailable' }
+    this.#mergeWallet(claimDailyReward(wallet, offer, method))
+    return { status: 'claimed', coins: method === 'video' ? offer.videoCoins : offer.coins, balance: this.#balance(this.#loadWallet()) }
+  }
+
   /** Replaces any stored game and counts its start (the last played level); this tab becomes its owner. */
   startGame(game: GameState): void {
+    const replaced = this.#activeGame()
+    if (replaced !== null) this.#settleHelpSpending(replaced.game)
     this.#record(game)
     this.#writeActiveGame(game)
   }
@@ -164,18 +274,19 @@ export class PlayerSave {
     return 'written'
   }
 
-  /** Counts the results the player saw (the rest stays in its round) and removes the game; nothing else changes. */
+  /** Counts the results the player saw (the rest stays in its round) and removes the game; paid helps stay paid. */
   discardGame(game: GameState): GameWriteResult {
     if (!this.#owns(game.gameId)) return 'notOwner'
     this.#record(game)
+    this.#settleHelpSpending(game)
     if (!this.#owns(game.gameId)) return 'notOwner'
     this.#removeActiveGame(game.gameId)
     return 'written'
   }
 
   /**
-   * Counts the finished game (a level game's record and unlocking, a daily game's score) and only then removes it,
-   * so a reload in between cannot lose or double anything.
+   * Counts the finished game (a level game's record and unlocking, a daily game's score) and its coins, and only then
+   * removes it, so a reload in between cannot lose or double anything.
    */
   completeGame(game: GameState): GameCompletion {
     if (game.phase !== 'summary') throw new Error('Only a finished game can be completed.')
@@ -190,11 +301,64 @@ export class PlayerSave {
 
   #complete(game: GameState): GameCompletion {
     const progress = this.#record(game)
+    const summary = summarizeGame(progress, game, this.#catalog)
+    const coins = this.#creditGame(game, summary.coins)
     // Rewards that failed to reach the store leave the stored game in place, so a reload completes it again; the
     // session no longer sees it. A newer rewards section never takes this build's rewards, so there it is removed.
     if (rewardKeys.some((key) => this.#sections.failed(key))) this.#sections.detach(playerSaveKeys.activeGame)
     this.#removeActiveGame(game.gameId)
-    return { status: 'completed', progress, summary: summarizeGame(progress, game, this.#catalog) }
+    return { status: 'completed', progress, summary: { ...summary, coins } }
+  }
+
+  /**
+   * Credits the coins of the finished game under its ID, together with what its helps cost, in one write. A game that
+   * is credited already (a completion the store failed to finish) keeps its first amounts and its doubling.
+   */
+  #creditGame(game: GameState, computed: CoinBreakdown): CoinBreakdown {
+    const stored = this.#loadWallet().earned[game.gameId]
+    const { answers, stars, pieces, unlock } = computed
+    const earned = stored ?? { answers, stars, pieces, unlock, doubled: false }
+    this.#mergeWallet({
+      ...emptyWallet,
+      earned: stored === undefined ? { [game.gameId]: earned } : {},
+      helpSpent: game.coinsSpent > 0 ? { [game.gameId]: game.coinsSpent } : {},
+    })
+    return coinBreakdown(earned)
+  }
+
+  /** A game that ends without completion (discarded, replaced) keeps its payments: they move to the wallet. */
+  #settleHelpSpending(game: GameState): void {
+    if (game.coinsSpent > 0) this.#mergeWallet({ ...emptyWallet, helpSpent: { [game.gameId]: game.coinsSpent } })
+  }
+
+  #loadWallet(): Wallet {
+    return parseWallet(this.#sections.read(playerSaveKeys.wallet))
+  }
+
+  #mergeWallet(incoming: Wallet): void {
+    this.#merge(playerSaveKeys.wallet, parseWallet, mergeWallet, incoming)
+  }
+
+  #balance(wallet: Wallet): number {
+    const active = this.#activeGame()?.game
+    return walletBalance(wallet, active === undefined ? null : { gameId: active.gameId, coinsSpent: active.coinsSpent })
+  }
+
+  #firstPlayed(): string | null {
+    return parseFirstPlayed(this.#sections.read(playerSaveKeys.firstPlayed))
+  }
+
+  #mergeFirstPlayed(utcDate: string | null): void {
+    this.#merge(playerSaveKeys.firstPlayed, parseFirstPlayed, mergeFirstPlayed, utcDate)
+  }
+
+  /**
+   * A player from before the rewards has no first-play date; the earliest date the save still shows stands for it, so
+   * the daily reward is offered from the next day on. Without any date the first game started sets it (`#record`).
+   */
+  #recordFirstPlayedOfExistingSave(): void {
+    if (this.#firstPlayed() !== null) return
+    this.#mergeFirstPlayed(earliestPlayedUtcDate(this.loadProgress(), this.loadDailyScores()))
   }
 
   /** `applyGame` over the stored progress, merged into each stored section; a finished daily game adds its score. */
@@ -207,6 +371,7 @@ export class PlayerSave {
     this.#merge(playerSaveKeys.unlockedLevels, parseUnlockedLevels, mergeUnlockedLevels, progress.unlockedLevels)
     this.#merge(playerSaveKeys.lastPlayedCity, parseLastPlayedCity, mergeLastPlayedCity, progress.lastPlayedCity)
     this.#merge(playerSaveKeys.lastPlayedLevel, parseLastPlayedLevel, mergeLastPlayedLevel, progress.lastPlayedLevel)
+    this.#mergeFirstPlayed(utcDateOf(game.startedAtMs))
     if (game.kind === 'daily' && game.phase === 'summary') {
       this.#merge(playerSaveKeys.dailyScores, parseDailyScores, mergeDailyScores, recordDailyGame({}, game))
     }

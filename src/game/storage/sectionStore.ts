@@ -1,7 +1,11 @@
 import type { KeyValueStore } from '../../platform/types.ts'
 
-/** The version of every section this build writes; each section key carries its own `{ version, data }`. */
-export const schemaVersion = 1
+/**
+ * The version of every section this build writes; each section key carries its own `{ version, data }`. Version 2 adds
+ * the reward sections (`wallet`, `appearance`, `first-played`) and the paid-help fields of the active game; sections of
+ * version 1 are read as they are and become version 2 when they are next written.
+ */
+export const schemaVersion = 2
 
 /**
  * `usable` is a section of the current version, `newer` one written by a newer build that must stay untouched,
