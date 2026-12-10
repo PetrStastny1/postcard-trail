@@ -164,6 +164,11 @@ export function createGameController({ game: initialGame, storage, adapter, feed
     dispatch({ type: 'resume', round: game.round })
   }
 
+  /** The portal may take signals again after a spot: it hears of a question that runs by now. */
+  function signalGameplay(): void {
+    if (!stopped && running()) adapter.gameplayStart()
+  }
+
   function requestVideo(help: LifelineKind, action: RunAction, attemptId: string, spot: VideoSpotListener): boolean {
     if (stopped) return false
     dispatch(action)
@@ -186,7 +191,7 @@ export function createGameController({ game: initialGame, storage, adapter, feed
         if (!current()) {
           // The adapter drops gameplayStart until the portal has the result, so a question resumed from a hung spot
           // starts gameplay again once it arrives.
-          if (first && !stopped && running()) adapter.gameplayStart()
+          if (first) signalGameplay()
           return
         }
         feedback.restoreAfterAd()
@@ -234,6 +239,7 @@ export function createGameController({ game: initialGame, storage, adapter, feed
 
     pause,
     resume,
+    signalGameplay,
 
     next(): void {
       dispatch({ type: 'next', round: game.round })

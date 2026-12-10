@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { Wallet } from '../src/game/logic/rewards.ts'
-import { recordedEvents, savedSection, seedRewards, seedStorage, storageKey, storedBalance, type RewardsSeed } from './game.ts'
+import { recordedEvents, savedSection, seedRewards, seedStorage, stoppableAds, storageKey, storedBalance, type RewardsSeed } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
 
 const today = '2026-12-10'
@@ -321,6 +321,19 @@ test.describe('the video', () => {
     })
   }
 
+  test('a video that ends the offer of the portal takes its button along, and the base has the focus', async ({ page }) => {
+    const stopAds = await stoppableAds(page)
+    await openTitle(page, { firstPlayed: '2026-12-09' }, { search: '?ad=cancelled' })
+    await video(page).click()
+    await stopAds()
+    await unavailable(page).locator('[data-focus-id="help-back"]').click()
+    await expect(video(page)).toHaveCount(0)
+    await expect(claim(page)).toBeFocused()
+    await claim(page).click()
+    await expect(reward(page)).toHaveCount(0)
+    expect(await storedBalance(page)).toBe(10)
+  })
+
   test('?ad=duplicate: a repeated result claims once', async ({ page }) => {
     await openTitle(page, { firstPlayed: '2026-12-09' }, { search: '?ad=duplicate' })
     await video(page).click()
@@ -393,6 +406,8 @@ test.describe('the video', () => {
     // The Back gesture of a phone closes the waiting window without any key.
     await video(page).click()
     await expect(waiting(page)).toBeVisible()
+    // The browser is asked not to, and may do it anyway.
+    expect(await waiting(page).evaluate((dialog) => dialog.dispatchEvent(new Event('cancel', { cancelable: true })))).toBe(false)
     await page.locator('dialog[open]').last().evaluate((dialog: HTMLDialogElement) => dialog.close())
     await expect(waiting(page)).toHaveCount(0)
     await expect(reward(page)).toBeVisible()

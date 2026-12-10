@@ -12,6 +12,8 @@ export interface RewardedVideoRequest<Result extends { status: string }> {
   started(): void
   /** The first result of the attempt: `unavailable` for a video that was not played, else what `reward` returned. */
   finished(result: Result | { status: 'unavailable' }): void
+  /** The first result came only after the attempt was given up: the portal takes gameplay signals again. */
+  late(): void
 }
 
 /**
@@ -19,19 +21,21 @@ export interface RewardedVideoRequest<Result extends { status: string }> {
  * nothing, so the reward is credited once (and stored once by the save). The sound is muted from the start of the spot
  * to its result. Returns what gives the attempt up, for a spot that never answers.
  */
-export function requestRewardedVideo<Result extends { status: string }>({ adapter, feedback, placement, attemptId, reward, started, finished }: RewardedVideoRequest<Result>): { giveUp(): void } {
+export function requestRewardedVideo<Result extends { status: string }>({ adapter, feedback, placement, attemptId, reward, started, finished, late }: RewardedVideoRequest<Result>): { giveUp(): void } {
   let answered = false
+  let givenUp = false
   adapter.requestRewardedAd({
     attemptId,
     placement,
     onStart() {
-      if (answered) return
+      if (answered || givenUp) return
       feedback.muteForAd()
       started()
     },
     onResult(result) {
       if (result.attemptId !== attemptId || answered) return
       answered = true
+      if (givenUp) return late()
       feedback.restoreAfterAd()
       adapter.track({ name: 'rewarded_ad_outcome', placement, outcome: result.outcome })
       finished(result.outcome === 'completed' ? reward() : { status: 'unavailable' })
@@ -39,8 +43,8 @@ export function requestRewardedVideo<Result extends { status: string }>({ adapte
   })
   return {
     giveUp() {
-      if (answered) return
-      answered = true
+      if (answered || givenUp) return
+      givenUp = true
       feedback.restoreAfterAd()
     },
   }

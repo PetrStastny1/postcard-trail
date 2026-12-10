@@ -92,7 +92,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   // The summary on screen: its coin card, which a doubling updates in place, and whether its numbers still have to run up.
   let summaryCard: CoinCard | null = null
   let summaryEntering = false
-  const videoWait = createVideoWait(root)
+  const videoWait = createVideoWait(root, () => activePlay?.portalFreed())
   // The shop on screen and the item in its preview.
   let shop: Shop | null = null
   let shopSelected = ''
@@ -689,6 +689,11 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
         unavailableText: 'dailyReward.unavailable.text',
         request: (handlers) => requestDailyVideo({ ...rewardServices, today, attemptId: crypto.randomUUID(), ...handlers }),
         done: (result) => finish(result, asked.videoCoins),
+        notPlayed: () => {
+          if (session.adapter.rewardedAdsOffered()) return
+          view?.withdrawVideo()
+          topDialog()?.querySelector<HTMLElement>('[data-focus-id="daily-claim"]')?.focus()
+        },
       })
     }
 
@@ -861,6 +866,11 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       unavailableText: 'summary.unavailable.text',
       request: (handlers) => requestDouble({ storage: session.storage, adapter: session.adapter, feedback: session.feedback, gameId, attemptId: crypto.randomUUID(), ...handlers }),
       done: (result) => showDoubled(completion, result.status === 'doubled'),
+      notPlayed: () => {
+        if (session.adapter.rewardedAdsOffered()) return
+        summaryCard?.withdrawDouble()
+        screenSlot.querySelector<HTMLElement>('[data-focus-id="summary-next"]')?.focus()
+      },
     })
   }
 

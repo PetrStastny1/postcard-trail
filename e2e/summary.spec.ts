@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { appearanceItems } from '../src/game/logic/appearances.ts'
 import type { Difficulty } from '../src/content/types.ts'
 import type { Wallet } from '../src/game/logic/rewards.ts'
-import { recordedEvents, savedSection, seedCoins, seedGame, seedStorage, storedBalance, storageKey } from './game.ts'
+import { recordedEvents, savedSection, seedCoins, seedGame, seedStorage, stoppableAds, storedBalance, storageKey } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
@@ -192,6 +192,18 @@ test.describe('doubling with a rewarded video', () => {
     })
   }
 
+  test('a video that ends the offer of the portal takes its button along, and Next game has the focus', async ({ page }) => {
+    const stopAds = await stoppableAds(page)
+    await openSummary(page, { search: '?ad=cancelled' })
+    await doubleButton(page).click()
+    await stopAds()
+    await unavailable(page).locator('[data-focus-id="help-back"]').click()
+    await expect(doubleButton(page)).toHaveCount(0)
+    await expect(page.locator('[data-focus-id="summary-next"]')).toBeFocused()
+    await expect(card(page).locator('.coins-sum')).toContainText(`+${earned} coins`)
+    expect(await storedBalance(page)).toBe(before + earned)
+  })
+
   test('?ad=late: a completed result that comes after the cancelled one changes nothing', async ({ page }) => {
     await openSummary(page, { search: '?ad=late' })
     await doubleButton(page).click()
@@ -345,6 +357,8 @@ test.describe('doubling with a rewarded video', () => {
     // The Back gesture of a phone closes the window without any key.
     await doubleButton(page).click()
     await expect(waiting(page)).toBeVisible()
+    // The browser is asked not to, and may do it anyway.
+    expect(await waiting(page).evaluate((dialog) => dialog.dispatchEvent(new Event('cancel', { cancelable: true })))).toBe(false)
     await page.locator('dialog[open]').evaluate((dialog: HTMLDialogElement) => dialog.close())
     await expect(page.getByRole('dialog')).toHaveCount(0)
     // The attempt is over: the keys act again and a new one may start.

@@ -47,6 +47,8 @@ export interface PlaySession {
   redraw(): void
   /** × and Home: saves the game paused and reports `game_left`; nothing happens after a finish or a takeover. */
   leave(): void
+  /** A spot given up before this game has its result, so the portal takes signals again and hears of a running question. */
+  portalFreed(): void
   dispose(): void
 }
 
@@ -369,8 +371,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     helpWindow = openHelp({
       controller,
       help,
-      // The portal may stop offering spots during the session, so the offer is read each time the window opens.
-      videoOffered: session.adapter.rewardedAdsOffered(),
+      videoOffered: () => session.adapter.rewardedAdsOffered(),
       reducedMotion: reducedMotion(session),
       createAttemptId: () => crypto.randomUUID(),
       returnFocusId,
@@ -381,6 +382,10 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
         if (help !== 'skipVideo') return controller.resume()
         openPause()
         topDialog()?.querySelector<HTMLElement>('[data-focus-id="pause-skip"]')?.focus()
+      },
+      closedUnderSpot: () => {
+        controller.abandonVideo()
+        openPause()
       },
       helped: () => {
         if (help !== 'skipVideo') controller.resume()
@@ -501,6 +506,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       closeWindowsQuietly()
       controller.leave()
     },
+    portalFreed: () => controller.signalGameplay(),
     dispose() {
       disposed = true
       clearTimeout(tickTimer)

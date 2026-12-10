@@ -57,10 +57,12 @@ export interface DailyVideoRequest extends RewardServices {
   attemptId: string
   started(): void
   finished(result: DailyResult): void
+  /** The result of an attempt that was given up. */
+  late(): void
 }
 
 /** Asks for the video that pays the reward of the day double. Nothing is claimed for a video that was not played. */
-export function requestDailyVideo({ today, attemptId, started, finished, ...services }: DailyVideoRequest): { giveUp(): void } {
+export function requestDailyVideo({ today, attemptId, started, finished, late, ...services }: DailyVideoRequest): { giveUp(): void } {
   return requestRewardedVideo<DailyResult>({
     adapter: services.adapter,
     feedback: services.feedback,
@@ -68,6 +70,7 @@ export function requestDailyVideo({ today, attemptId, started, finished, ...serv
     attemptId,
     started,
     finished,
+    late,
     reward() {
       const claimed = claimDaily(services, today(), 'video')
       return claimed.status === 'claimed' ? claimed : { status: 'settled' }

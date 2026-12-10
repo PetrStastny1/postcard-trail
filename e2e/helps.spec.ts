@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import type { Locale } from '../src/content/types.ts'
 import type { GameState } from '../src/game/logic/game.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
-import { expectState, installClock, levelGame, pauseClock, recordedEvents, savedSection, seedCoins, seedGame, seedStorage, startParis } from './game.ts'
+import { expectState, installClock, levelGame, pauseClock, recordedEvents, savedGame, savedSection, seedCoins, seedGame, seedStorage, startParis, stoppableAds } from './game.ts'
 
 // The helps (brief §10): the first 50:50 and +10 s of a game are free, the later ones cost coins or a video and ask in the help window.
 
@@ -171,6 +171,58 @@ for (const outcome of ['cancelled', 'unavailable'] as const) {
     expect(await eventsNamed(page, 'coins_spent')).toEqual([])
     expect(await eventsNamed(page, 'lifeline_used')).toEqual([])
     expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', placement: 'help_fifty', outcome }])
+  })
+}
+
+test('a video that ends the offer of the portal leaves only the coins in the help window', async ({ page }) => {
+  const stopAds = await stoppableAds(page)
+  await startPaid(page, { search: '?ad=unavailable' })
+  await fifty(page).click()
+  await videoButton(page).click()
+  await stopAds()
+  await page.clock.runFor(600)
+  await helpWindow(page).locator('[data-focus-id="help-back"]').click()
+  await expect(payButton(page)).toBeFocused()
+  await expect(videoButton(page)).toHaveCount(0)
+  await payAndSettle(page)
+  await expect(page.locator('.choice.is-removed')).toHaveCount(2)
+})
+
+test('the Back gesture does not close the wait for the video, and the help closes as usual after it', async ({ page }) => {
+  await startPaid(page, { search: '?ad=cancelled' })
+  await fifty(page).click()
+  await videoButton(page).click()
+  const closeRequest = () => helpWindow(page).evaluate((dialog) => dialog.dispatchEvent(new Event('cancel', { cancelable: true })))
+  expect(await closeRequest(), 'the browser may not close the window').toBe(false)
+  await page.clock.runFor(600)
+  await expect(helpWindow(page)).toContainText('Video unavailable')
+  expect(await closeRequest()).toBe(true)
+})
+
+for (const help of ['fifty', 'time'] as const) {
+  test(`a wait for the ${help} video that the browser closes anyway gives the attempt up and waits in the pause`, async ({ page }) => {
+    await startPaid(page, { search: '?ad=completed' })
+    await page.locator(`[data-lifeline="${help}"]`).click()
+    await videoButton(page).click()
+    await page.clock.runFor(100)
+    await helpWindow(page).evaluate((dialog: HTMLDialogElement) => dialog.close())
+    const pause = page.getByRole('dialog', { name: 'Paused' })
+    await expect(pause).toBeVisible()
+    await expect(helpWindow(page)).toHaveCount(0)
+    expect((await savedGame(page)).helpAttempt).toBeNull()
+    // The spot ends now: its reward belongs to nobody, and the time has not moved.
+    await page.clock.runFor(3_000)
+    await pause.getByRole('button', { name: 'Continue' }).click()
+    await expectState(page, 'question')
+    await expect(timer(page)).toHaveText('25 s')
+    await expect(page.locator('.choice.is-removed')).toHaveCount(0)
+    expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([])
+    // The attempt is over, so a new one plays to its end.
+    await page.locator(`[data-lifeline="${help}"]`).click()
+    await videoButton(page).click()
+    await page.clock.runFor(600)
+    await expect(helpWindow(page)).toHaveCount(0)
+    expect(await eventsNamed(page, 'rewarded_ad_outcome')).toHaveLength(1)
   })
 }
 

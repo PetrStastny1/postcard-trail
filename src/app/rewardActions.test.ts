@@ -138,7 +138,7 @@ function dailyVideo(today = '1970-01-02', store: KeyValueStore = memoryStore()) 
   const results: DailyResult[] = []
   const clock = { today }
   const request = (attemptId = 'attempt-1') =>
-    requestDailyVideo({ ...setup.services, today: () => clock.today, attemptId, started: () => setup.cues.push('started'), finished: (result) => results.push(result) })
+    requestDailyVideo({ ...setup.services, today: () => clock.today, attemptId, started: () => setup.cues.push('started'), finished: (result) => results.push(result), late: () => setup.cues.push('late') })
   const answer = (outcome: RewardedAdOutcome, attemptId = 'attempt-1') => setup.requests.at(-1)?.onResult({ attemptId, outcome })
   return { ...setup, results, clock, request, answer }
 }

@@ -31,6 +31,8 @@ export interface DailyRewardWindow {
   showOffer(offer: DailyRewardOffer, balance: number): void
   /** The day is claimed: its cell gets the tick, the line says what was paid, the balance runs up and its two buttons stop. */
   showClaimed(claim: DailyClaimShown, animate: boolean): void
+  /** The portal stopped offering videos: the button goes and the base stays. */
+  withdrawVideo(): void
   stopNumbers(): void
 }
 
@@ -133,6 +135,7 @@ export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onClo
       showBalance(balance, animate)
       line.textContent = message
     },
+    withdrawVideo: () => video?.remove(),
     stopNumbers: () => stopCount(),
   }
 }
