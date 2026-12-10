@@ -34,7 +34,10 @@ const helpSpendReasons: Record<LifelineKind, CoinSpendReason> = { fiftyFifty: 'h
 export interface VideoSpotListener {
   /** The spot started playing. */
   started(): void
-  /** The first result of the running attempt, told before the game changes, so the window is gone when a result takes focus. */
+  /**
+   * The first result of the running attempt, told once the game has applied it (a completed spot's help or skip) and
+   * before anything else happens, so the window shows the outcome and closes before the resumed question takes focus.
+   */
   finished(outcome: RewardedAdOutcome): void
 }
 
@@ -185,10 +188,9 @@ export function createGameController({ game: initialGame, storage, adapter, feed
         }
         feedback.restoreAfterAd()
         adapter.track({ name: 'rewarded_ad_outcome', placement, outcome: result.outcome })
-        const before = game
-        // The reward is applied before the window closes: closing it resumes the question and gives the attempt up.
+        // The reward is applied before the window closes: closing it resumes the question and gives the attempt up. A
+        // video moves no coins, so it plays no coin cue (FEEL.md, BRIEF §11).
         dispatch({ type: 'adResult', result })
-        if (result.outcome === 'completed' && game !== before) feedback.play('coin')
         spot.finished(result.outcome)
       },
     })

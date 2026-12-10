@@ -413,7 +413,7 @@ test('a completed spot skips the question with the streak kept, once, and sends 
   request.onStart()
   answer(request, 'completed')
   answer(request, 'completed')
-  assert.deepEqual(takeCalls(), ['muteForAd', 'restoreAfterAd', 'track rewarded_ad_outcome', 'track question_resolved', 'track lifeline_used', 'play coin'])
+  assert.deepEqual(takeCalls(), ['muteForAd', 'restoreAfterAd', 'track rewarded_ad_outcome', 'track question_resolved', 'track lifeline_used'], 'a video moves no coins, so no coin cue')
   assert.deepEqual(spot, ['started', 'finished completed'])
   assert.deepEqual(events, [
     { name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'completed' },
@@ -615,7 +615,7 @@ test('the skip for coins resolves the question as skipped, keeps the streak and 
 })
 
 for (const help of ['fiftyFifty', 'extraTime'] as const) {
-  test(`${help} for a video is asked for its own spot, applied on completion without coins, and plays the coin cue`, () => {
+  test(`${help} for a video is asked for its own spot, applied on completion without coins or the coin cue`, () => {
     const { controller, adRequests, events, takeCalls, storage, spot, listener, advance } = pausedAtThirdStop()
     // The first use of each help is free, so a video is asked only for the paid second use.
     controller.resume()
@@ -643,7 +643,7 @@ for (const help of ['fiftyFifty', 'extraTime'] as const) {
     assert.equal(storage.loadRewards().balance, balanceBefore, 'a video costs no coins')
     assert.equal(controller.game.paused, true, 'the window resumes the question')
     assert.equal(controller.game.questionHelp.includes(help), true)
-    assert.equal(takeCalls().filter((call) => call === 'play coin').length, 1)
+    assert.equal(takeCalls().filter((call) => call === 'play coin').length, 0, 'the coin cue is for coins only')
   })
 
   test(`a cancelled or unavailable ${help} video applies nothing and costs nothing`, () => {
