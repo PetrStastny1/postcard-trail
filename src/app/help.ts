@@ -29,12 +29,7 @@ export interface HelpOptions {
   returnFocusId: string
   /** × and Escape: this window is already closed. 50:50 and +10 s resume the question, the skip opens the pause again. */
   backToGame(): void
-  /**
-   * The browser closed the window while a video was awaited (a repeated Back gesture of a phone): the spot may still
-   * play, so the attempt is given up and the question waits in the pause instead of running under it.
-   */
-  closedUnderSpot(): void
-  /** The window closed for any reason, before `backToGame`, `closedUnderSpot` or `helped`. */
+  /** The window closed for any reason, before `backToGame` or `helped`. */
   closed(): void
   /** The help was used (paid or by video) or the question skipped: this window is already closed. */
   helped(): void
@@ -53,7 +48,7 @@ export interface HelpWindow {
  * cancelled or unavailable video costs nothing and ends in a window that leads back to the offer. The question stays
  * paused throughout; only leaving the window or a used help resumes it.
  */
-export function openHelp({ controller, help, videoOffered, reducedMotion, createAttemptId, returnFocusId, backToGame, closedUnderSpot, closed, helped }: HelpOptions): HelpWindow {
+export function openHelp({ controller, help, videoOffered, reducedMotion, createAttemptId, returnFocusId, backToGame, closed, helped }: HelpOptions): HelpWindow {
   const listeners = new AbortController()
   let step: HelpStep = { name: 'offer' }
   let hungTimer: ReturnType<typeof setTimeout> | undefined
@@ -192,11 +187,8 @@ export function openHelp({ controller, help, videoOffered, reducedMotion, create
       // to where the pinned row would stand in the flow.
       if (finished && help === 'skipVideo') document.querySelector<HTMLElement>('[data-focus-id="play-next"]')?.focus({ preventScroll: true })
       else if (finished) document.querySelector<HTMLElement>('#question')?.focus()
-      if (dialog !== opened) return
       // Escape: the window closed itself, which acts like ×.
-      if (step.name !== 'wait') return leave()
-      close()
-      closedUnderSpot()
+      if (dialog === opened) leave()
     },
   })
   dialog = opened

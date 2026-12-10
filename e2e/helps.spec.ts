@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import type { Locale } from '../src/content/types.ts'
 import type { GameState } from '../src/game/logic/game.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
-import { expectState, installClock, levelGame, pauseClock, recordedEvents, savedGame, savedSection, seedCoins, seedGame, seedStorage, startParis, stoppableAds } from './game.ts'
+import { closeWaitTwice, expectState, installClock, levelGame, pauseClock, recordedEvents, recordSoundOutputs, savedGame, savedSection, seedCoins, seedGame, seedStorage, startParis, stoppableAds } from './game.ts'
 
 // The helps (brief §10): the first 50:50 and +10 s of a game are free, the later ones cost coins or a video and ask in the help window.
 
@@ -200,31 +200,41 @@ test('the Back gesture does not close the wait for the video, and the help close
 })
 
 for (const help of ['fifty', 'time'] as const) {
-  test(`a wait for the ${help} video that the browser closes anyway gives the attempt up and waits in the pause`, async ({ page }) => {
+  test(`a wait for the ${help} video that the browser closes opens again, and the watched video is rewarded`, async ({ page }) => {
+    await recordSoundOutputs(page)
     await startPaid(page, { search: '?ad=completed' })
     await page.locator(`[data-lifeline="${help}"]`).click()
     await videoButton(page).click()
     await page.clock.runFor(100)
-    await helpWindow(page).evaluate((dialog: HTMLDialogElement) => dialog.close())
-    const pause = page.getByRole('dialog', { name: 'Paused' })
-    await expect(pause).toBeVisible()
-    await expect(helpWindow(page)).toHaveCount(0)
-    expect((await savedGame(page)).helpAttempt).toBeNull()
-    // The spot ends now: its reward belongs to nobody, and the time has not moved.
-    await page.clock.runFor(3_000)
-    await pause.getByRole('button', { name: 'Continue' }).click()
+    await closeWaitTwice(page, helpWindow(page))
+    // The question waits under the spot: no key answers it and no time passes.
+    await page.keyboard.press('1')
+    await page.clock.runFor(300)
     await expectState(page, 'question')
     await expect(timer(page)).toHaveText('25 s')
-    await expect(page.locator('.choice.is-removed')).toHaveCount(0)
-    expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([])
-    // The attempt is over, so a new one plays to its end.
-    await page.locator(`[data-lifeline="${help}"]`).click()
-    await videoButton(page).click()
-    await page.clock.runFor(600)
+    await expect(page.getByRole('dialog')).toHaveCount(1)
+    expect((await savedGame(page)).helpAttempt).not.toBeNull()
+    await page.clock.runFor(200)
     await expect(helpWindow(page)).toHaveCount(0)
-    expect(await eventsNamed(page, 'rewarded_ad_outcome')).toHaveLength(1)
+    if (help === 'fifty') await expect(page.locator('.choice.is-removed')).toHaveCount(2)
+    else await expect(timer(page)).toHaveText('35 s')
+    expect(await eventsNamed(page, 'rewarded_ad_outcome')).toEqual([{ name: 'rewarded_ad_outcome', placement: `help_${help}`, outcome: 'completed' }])
   })
 }
+
+test('a hung wait that the browser closes keeps its way back to the question', async ({ page }) => {
+  await recordSoundOutputs(page)
+  await startPaid(page, { search: '?ad=interrupted' })
+  await fifty(page).click()
+  await videoButton(page).click()
+  await page.clock.runFor(90_500)
+  await closeWaitTwice(page, helpWindow(page))
+  await helpWindow(page).getByRole('button', { name: 'Back to the game' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  expect((await savedGame(page)).helpAttempt).toBeNull()
+  await page.clock.runFor(2_000)
+  await expect(timer(page)).toHaveText('23 s')
+})
 
 test('keys 1 to 4 answer, and Escape closes the help window back to the question', async ({ page }) => {
   await startPaid(page)
