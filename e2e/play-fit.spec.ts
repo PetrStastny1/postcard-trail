@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { Locale } from '../src/content/types.ts'
+import { readPixels } from './contrast.ts'
 import { allStops, continueGame, expectState, gameStartingWith, inspectPlayLayout, installClock, levelGame, pauseClock, seedCoins, seedGame, seedStorage } from './game.ts'
 
 // Brief §9: the names of the choices and the helps' prices fit whole in their tiles and chips, in type of 16 px and more
@@ -159,10 +160,103 @@ for (const locale of locales) {
       const answered = await geometry()
       expect(answered.scene, `${stopId} scene`).toEqual(asked.scene)
       expect(answered.choices, `${stopId} choices`).toEqual(asked.choices)
+      // The target rule of STYLE § Mezery: 8 px of air between the ledge of the last tiles and Next.
+      const air = await page.evaluate(() => {
+        const last = [...document.querySelectorAll('.choice')].at(-1) as HTMLElement
+        const ledge = Number(getComputedStyle(last).boxShadow.match(/\) 0px ([\d.]+)px 0px 0px/)?.[1] ?? 0)
+        return (document.querySelector('.next') as HTMLElement).getBoundingClientRect().top - last.getBoundingClientRect().bottom - ledge
+      })
+      expect(air, `${stopId} air over Next`).toBeGreaterThanOrEqual(8)
       await context.close()
     }
   })
 }
+
+// STYLE § Odměny: the ring of every frame look shows whole round the scene, on all sides and corners; the bar never cuts
+// its upper edge off. `out` is how far from the scene the outermost colour of the ring is read.
+const rings = [
+  { frame: 'white-border', out: 1.5, drawn: ([r, g, b]: number[]) => Math.min(r, g, b) > 200 },
+  // Brass with a dark outer line of 1 px: anything between the two.
+  { frame: 'brass-rail', out: 5, drawn: ([r, g, b]: number[]) => r > 112 && r < 211 && g > 77 && g < 161 && b > 15 && b < 73 },
+  // Red, white and blue stripes at one spot or the next: any of the three colours.
+  { frame: 'airmail', out: 4.5, drawn: ([r, g, b]: number[]) => [[200, 66, 58], [255, 255, 255], [31, 63, 115]].some(([x, y, z]) => Math.abs(r - x) + Math.abs(g - y) + Math.abs(b - z) < 60) },
+]
+for (const size of [
+  { width: 390, height: 844 },
+  { width: 568, height: 320 },
+  { width: 821, height: 462 },
+  { width: 1031, height: 580 },
+  { width: 1280, height: 720 },
+  { width: 1440, height: 900 },
+]) {
+  test(`every frame of the scene shows whole and the fuse stays in its card at ${size.width} × ${size.height}`, async ({ browser, baseURL }) => {
+    for (const { frame, out, drawn } of rings) {
+      const context = await browser.newContext({ baseURL, viewport: size, reducedMotion: 'reduce' })
+      const page = await context.newPage()
+      await seedStorage(page, { appearance: { marker: 'plane', frame, cardTheme: 'plain-card' } })
+      await seedCoins(page, 0, frame === 'white-border' ? {} : { [frame]: 1 })
+      await seedGame(page, levelGame())
+      await installClock(page)
+      await page.goto('/')
+      await pauseClock(page)
+      await continueGame(page)
+      await expectState(page, 'question')
+      await expect(page.locator('.play')).toHaveAttribute('data-frame', frame)
+      const image = `data:image/png;base64,${(await page.screenshot({ animations: 'disabled' })).toString('base64')}`
+      const points = await page.locator('.scene-frame').evaluate((node, distance) => {
+        const { left, top, right, bottom } = node.getBoundingClientRect()
+        const radius = parseFloat(getComputedStyle(node).borderTopLeftRadius)
+        const corner = radius - (radius + distance) * Math.SQRT1_2
+        const [x, y] = [(left + right) / 2, (top + bottom) / 2]
+        return [
+          [x, top - distance],
+          [x, bottom + distance],
+          [left - distance, y],
+          [right + distance, y],
+          [left + corner, top + corner],
+          [right - corner, top + corner],
+          [left + corner, bottom - corner],
+          [right - corner, bottom - corner],
+        ] as [number, number][]
+      }, out)
+      const colours = await readPixels(page, image, points)
+      expect(colours.filter((colour) => !drawn(colour)), `${frame}: ring colours that are not the ring's`).toEqual([])
+      // The round corners of the card cut the yellow fuse.
+      const corners = await page.locator('.card').evaluate((node) => {
+        const { left, right, bottom } = node.getBoundingClientRect()
+        return [[left + 1.5, bottom - 1.5], [right - 1.5, bottom - 1.5]] as [number, number][]
+      })
+      for (const [r, g, b] of await readPixels(page, image, corners)) expect(r > 200 && g > 140 && b < 120, 'the fuse in the corner').toBe(false)
+      await context.close()
+    }
+  })
+}
+
+// approved/game.*: the marker fills its circle and the chip of the stake carries a stamp, taller than wide and square.
+test('the marker and the stamp of the stake have the size and the shape of the approved screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await seedStorage(page, { settings: { locale: 'cs' } })
+  await seedGame(page, levelGame())
+  await page.goto('/')
+  await continueGame(page)
+  await expectState(page, 'question')
+  const drawn = await page.evaluate(() => {
+    const box = (selector: string) => (document.querySelector(selector) as Element).getBoundingClientRect()
+    const stamp = document.querySelector('.stake .stamp') as HTMLElement
+    return {
+      marker: box('.trail-stop.current svg').width / box('.trail-stop.current').width,
+      stamp: [box('.stake .stamp').width, Math.round(box('.stake .stamp').height)],
+      icon: box('.stake .stamp svg').width / (box('.stake .stamp').width - 6),
+      radius: getComputedStyle(stamp).borderRadius,
+    }
+  })
+  expect(drawn.marker).toBeCloseTo(0.58, 1)
+  expect(drawn.stamp).toEqual([34, 40])
+  expect(drawn.icon).toBeCloseTo(0.6, 1)
+  expect(drawn.radius).toBe('0px')
+  await expect(page.locator('.stake')).toHaveText(/^V sázce: /)
+  await expect(page.locator('.stake .stake-text > :first-child')).toHaveCSS('position', 'static')
+})
 
 // approved/game.cs.1440x900.png and the landscape screens: the bar reads city, trail, then "Question n of 10".
 for (const size of [

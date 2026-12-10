@@ -5,7 +5,7 @@ import { allStops, clockStart, expectState, gameStartingWith, levelGame, seedSto
 
 /**
  * STYLE § Mezery: every question shows whole with its four choices, and its wrong answer with the correct and the chosen
- * choice, with no scrolling, on the phones and the low frames. All 200 questions in both languages, without sampling.
+ * choice, with no scrolling, on the phones and in the landscape frames. All 200 questions in both languages, without sampling.
  * One page plays them all, ten to a game; answers are wrong, so there is never a streak and each question is drawn as
  * the first one of a game. FIT_OUT=<file> writes what was measured.
  */
@@ -17,7 +17,19 @@ interface Frame {
   sceneFloor: number
   /** The questions whose choices reach under the helps; at least half of each choice still shows. */
   cut?: Record<Locale, string[]>
+  /** Every question keeps the approved form: full tiles and the whole scene. */
+  approved?: boolean
 }
+
+const betweenFrames: Frame[] = [
+  { width: 1031, height: 580, sceneFloor: 320 },
+  { width: 1077, height: 606, sceneFloor: 320 },
+  { width: 1280, height: 800, sceneFloor: 320 },
+  { width: 1920, height: 1080, sceneFloor: 956, approved: true },
+  { width: 800, height: 600, sceneFloor: 320 },
+  { width: 900, height: 500, sceneFloor: 320 },
+  { width: 1024, height: 700, sceneFloor: 320 },
+]
 
 const frames: Frame[] = [
   { width: 390, height: 844, sceneFloor: 264 },
@@ -33,7 +45,12 @@ const frames: Frame[] = [
   },
   { width: 800, height: 450, sceneFloor: 320 },
   { width: 821, height: 462, sceneFloor: 320 },
-  { width: 1440, height: 900, sceneFloor: 776 },
+  { width: 1024, height: 768, sceneFloor: 320 },
+  { width: 1280, height: 720, sceneFloor: 320 },
+  { width: 1366, height: 768, sceneFloor: 320 },
+  { width: 1440, height: 900, sceneFloor: 776, approved: true },
+  // Measured on request, FIT_ALL=1: frames between the ones above.
+  ...(process.env.FIT_ALL ? betweenFrames : []),
 ]
 const locales: Locale[] = ['en', 'cs']
 const levels: Difficulty[] = ['easy', 'hard', 'expert']
@@ -88,6 +105,7 @@ function measure(page: Page) {
       stacked: document.querySelector('.choices.is-stacked') !== null,
       bareResult: play.hasAttribute('data-bare-result'),
       scene: [frame.left, frame.top, frame.width, frame.height].map(Math.round),
+      boxes: [...document.querySelectorAll('.card, .choice')].map((node) => node.getBoundingClientRect()).map(({ top, height }) => [top, height].map(Math.round)),
       hidden: Math.round(hidden * 10) / 10,
       shownShare,
       problems,
@@ -136,6 +154,7 @@ for (const frame of frames) {
               if (asked.shownShare < 0.5) failures.push(`${id}: less than half of a choice shows`)
             }
             if (answered.hidden > 1) failures.push(`${id}: an answered choice reaches ${answered.hidden} px out of view`)
+            if (frame.approved && asked.fit !== 'full') failures.push(`${id}: ${asked.fit} tiles`)
             if (asked.stacked) failures.push(`${id}: one column`)
             if (asked.scene[2] < frame.sceneFloor - 1) failures.push(`${id}: the scene has ${asked.scene[2]} px`)
             if (String(asked.scene) !== String(answered.scene)) failures.push(`${id}: the scene moved from ${asked.scene} to ${answered.scene}`)
@@ -195,6 +214,26 @@ test('a short question after a long one gets the same card as on its own', async
   await page.locator('.next').click()
   await expectState(page, 'question')
   await expect.poll(() => boxes(page)).toEqual(alone)
+})
+
+// The least scene and tiles of a low frame do not follow the window to a larger one, whose question fits as it is.
+test('a question fitted to a low frame takes the form of a larger window when the window grows', async ({ page }) => {
+  const form = async () => ({ tiles: await page.locator('.play').getAttribute('data-tiles'), boxes: await boxes(page), choices: await page.locator('.choice').evaluateAll((all) => all.map((choice) => Math.round(choice.getBoundingClientRect().bottom))) })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await seedStorage(page, {
+    settings: { locale: 'cs', reducedMotion: true, shownHintIds: ['fifty-fifty', 'skip-video'] },
+    'active-game': { ownerTabId: 'fit', game: gameStartingWith('ATH08') },
+  })
+  await page.goto('/')
+  await page.locator('.title-play').click()
+  await page.locator('[data-focus-id="pause-continue"]').click()
+  await expectState(page, 'question')
+  const wide = await form()
+  expect(wide.tiles).toBe('full')
+  await page.setViewportSize({ width: 568, height: 320 })
+  await expect(page.locator('.play')).toHaveAttribute('data-tiles', 'tight')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect.poll(form).toEqual(wide)
 })
 
 test('the form of a question holds through 50:50, more time and a pause', async ({ page }) => {
