@@ -19,6 +19,8 @@ export interface GameListener {
   finished(completion: GameCompletion): void
   /** Another tab took the game over; this tab writes nothing more. */
   ownerLost(): void
+  /** The result of a video given up earlier arrived, perhaps after this game ended: the portal takes gameplay signals again. */
+  portalFreed(): void
 }
 
 /** The measurement mode of a game: its level, or `daily`. */
@@ -189,9 +191,9 @@ export function createGameController({ game: initialGame, storage, adapter, feed
         const first = !answered
         answered = true
         if (!current()) {
-          // The adapter drops gameplayStart until the portal has the result, so a question resumed from a hung spot
-          // starts gameplay again once it arrives.
-          if (first) signalGameplay()
+          // The adapter drops gameplayStart until the portal has the result, so a question that runs by then, of this
+          // game or of a later one, starts gameplay again.
+          if (first) listener.portalFreed()
           return
         }
         feedback.restoreAfterAd()

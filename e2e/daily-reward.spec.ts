@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import type { Wallet } from '../src/game/logic/rewards.ts'
-import { recordedEvents, savedSection, seedRewards, seedStorage, stoppableAds, storageKey, storedBalance, type RewardsSeed } from './game.ts'
+import { closeWaitTwice, recordedEvents, recordSoundOutputs, savedSection, seedRewards, seedStorage, stoppableAds, storageKey, storedBalance, type RewardsSeed } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
 
 const today = '2026-12-10'
@@ -50,6 +50,18 @@ test.describe('when the window opens', () => {
     await expect(reward(page).locator('.daily-day')).toHaveCount(7)
     await expect(reward(page).locator('.daily-day[data-state="today"]')).toHaveAttribute('data-day', '1')
     expect(await events(page, 'rewarded_ad_offered')).toEqual([{ name: 'rewarded_ad_offered', placement: 'daily' }])
+  })
+
+  test('the window that opens by itself shows no focus ring until a key moves the focus', async ({ page }) => {
+    await openTitle(page, { firstPlayed: '2026-12-09' })
+    await expect(claim(page)).toBeFocused()
+    const ringed = reward(page).locator(':focus-visible')
+    await expect(ringed).toHaveCount(0)
+    await page.keyboard.press('Tab')
+    await expect(ringed).toHaveCount(1)
+    await page.keyboard.press('Shift+Tab')
+    await expect(claim(page)).toBeFocused()
+    await expect(ringed).toHaveCount(1)
   })
 
   test('the series continues from yesterday and goes 10, 15, 20, 25, 30, 40, 100', async ({ page }) => {
@@ -393,7 +405,7 @@ test.describe('the video', () => {
     expect([60, 70]).toContain(await storedBalance(page))
   })
 
-  test('a spot that never answers offers the way back, and a window the browser closes gives up too', async ({ page }) => {
+  test('a spot that never answers offers the way back', async ({ page }) => {
     await seedStorage(page, { settings: settings(true) })
     await openTitle(page, { firstPlayed: '2026-12-09' }, { search: '?ad=interrupted' })
     await video(page).click()
@@ -403,21 +415,25 @@ test.describe('the video', () => {
     await expect(waiting(page)).toHaveCount(0)
     await expect(reward(page)).toBeVisible()
     await expect(video(page)).toBeFocused()
-    // The Back gesture of a phone closes the waiting window without any key.
-    await video(page).click()
-    await expect(waiting(page)).toBeVisible()
-    // The browser is asked not to, and may do it anyway.
-    expect(await waiting(page).evaluate((dialog) => dialog.dispatchEvent(new Event('cancel', { cancelable: true })))).toBe(false)
-    await page.locator('dialog[open]').last().evaluate((dialog: HTMLDialogElement) => dialog.close())
-    await expect(waiting(page)).toHaveCount(0)
+  })
+
+  test('a wait that the browser closes, with the reward under it or alone, opens again and the video is rewarded', async ({ page }) => {
+    await recordSoundOutputs(page)
+    await seedStorage(page, { settings: settings(true) })
+    await openTitle(page, { firstPlayed: '2026-12-09' }, { search: '?ad=completed' })
     await expect(reward(page)).toBeVisible()
-    // The window leaves the page once the app has handled its closing.
-    await expect(page.locator('dialog')).toHaveCount(1)
-    // The attempt is over: the keys act again and the base is still there to claim.
-    await page.keyboard.press('Escape')
-    await expect.poll(() => storedBalance(page)).toBe(10)
+    await page.clock.pauseAt(new Date('2026-12-10T08:10:00Z'))
+    await video(page).click()
+    await page.clock.runFor(100)
+    await closeWaitTwice(page, waiting(page))
+    await closeWaitTwice(page, waiting(page), page.locator('dialog.daily-reward-window'))
+    expect(await storedBalance(page)).toBe(0)
+    await page.clock.runFor(600)
+    await expect(waiting(page)).toHaveCount(0)
+    await expect.poll(() => storedBalance(page)).toBe(20)
     await page.clock.runFor(1_000)
-    await expect(reward(page)).toHaveCount(0)
+    await expect(page.locator('dialog')).toHaveCount(0)
+    expect(await events(page, 'coins_earned')).toEqual([{ name: 'coins_earned', amount: 20, reason: 'daily' }])
   })
 })
 

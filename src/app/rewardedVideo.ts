@@ -97,11 +97,9 @@ export function createVideoWait(root: HTMLElement, late: () => void): VideoWait 
         className: 'help-window game-window is-waiting',
         holdsOpen: () => active,
         onClosed: () => {
-          // Left after a video that was not played, or closed by the browser itself (a repeated Back gesture of a phone
-          // may close even a held window), which gives the attempt up like "Back".
+          // Left after a video that was not played; a window the app closed has been let go of already.
           if (dialog === null) return
           dialog = null
-          giveUp()
           notPlayed()
         },
       })

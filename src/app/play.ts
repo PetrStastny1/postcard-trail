@@ -40,6 +40,8 @@ export interface PlayOptions {
   goHome(): void
   /** The game is completed: the app disposes the game screen and shows the summary. */
   finished(completion: GameCompletion): void
+  /** The result of a video given up in a help window arrived; the game on screen by now may be another one. */
+  portalFreed(): void
 }
 
 export interface PlaySession {
@@ -91,7 +93,7 @@ export function reducedMotion(session: GameSession): boolean {
  * The game screen of one game: loads the scenes, turns input, time, page visibility and `storage` events into
  * controller calls, flies between the cities and opens the pause, zoom and "continues in another tab" windows.
  */
-export function startPlay({ session, catalog, stops, placeholderSceneIds, game, mount, openSettings, goHome, finished }: PlayOptions): PlaySession {
+export function startPlay({ session, catalog, stops, placeholderSceneIds, game, mount, openSettings, goHome, finished, portalFreed }: PlayOptions): PlaySession {
   const listeners = new AbortController()
   let disposed = false
   let scene: PlayScene = { status: 'loading', image: null, placeholder: false }
@@ -140,6 +142,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       },
       finished,
       ownerLost: showElsewhere,
+      portalFreed,
     },
   })
 
@@ -383,10 +386,6 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
         openPause()
         topDialog()?.querySelector<HTMLElement>('[data-focus-id="pause-skip"]')?.focus()
       },
-      closedUnderSpot: () => {
-        controller.abandonVideo()
-        openPause()
-      },
       helped: () => {
         if (help !== 'skipVideo') controller.resume()
       },
@@ -506,7 +505,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       closeWindowsQuietly()
       controller.leave()
     },
-    portalFreed: () => controller.signalGameplay(),
+    portalFreed: controller.signalGameplay,
     dispose() {
       disposed = true
       clearTimeout(tickTimer)

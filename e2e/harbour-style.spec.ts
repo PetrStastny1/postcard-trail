@@ -455,7 +455,8 @@ test('on a computer the pause is a narrow sheet with Continue as tall as every f
   const pause = page.locator('dialog[open]')
   await expect(pause).toBeVisible()
   expect((await pause.boundingBox())!.width).toBeLessThanOrEqual(448)
-  expect((await page.locator('[data-focus-id="pause-continue"]').boundingBox())!.height).toBe(64)
+  // The pause the game was continued from may still be in the page, closed, for a moment.
+  expect((await pause.locator('[data-focus-id="pause-continue"]').boundingBox())!.height).toBe(64)
 })
 
 for (const size of layoutSizes) {

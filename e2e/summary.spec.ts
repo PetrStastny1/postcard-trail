@@ -3,7 +3,7 @@ import catalog from '../src/content/catalog.json' with { type: 'json' }
 import { appearanceItems } from '../src/game/logic/appearances.ts'
 import type { Difficulty } from '../src/content/types.ts'
 import type { Wallet } from '../src/game/logic/rewards.ts'
-import { recordedEvents, savedSection, seedCoins, seedGame, seedStorage, stoppableAds, storedBalance, storageKey } from './game.ts'
+import { closeWaitTwice, recordedEvents, recordSoundOutputs, savedSection, seedCoins, seedGame, seedStorage, stoppableAds, storedBalance, storageKey } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
@@ -344,7 +344,7 @@ test.describe('doubling with a rewarded video', () => {
     expect(await storedBalance(page)).toBe(before + earned + bonus)
   })
 
-  test('a spot that never answers offers the way back to the summary, and a window the browser closes gives up too', async ({ page }) => {
+  test('a spot that never answers offers the way back to the summary', async ({ page }) => {
     await seedStorage(page, { settings: settings(true) })
     await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
     await openSummary(page, { search: '?ad=interrupted' })
@@ -354,18 +354,22 @@ test.describe('doubling with a rewarded video', () => {
     await waiting(page).getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(doubleButton(page)).toBeFocused()
+  })
 
-    // The Back gesture of a phone closes the window without any key.
+  test('a wait that the browser closes opens again and the watched video doubles the coins', async ({ page }) => {
+    await recordSoundOutputs(page)
+    await seedStorage(page, { settings: settings(true) })
+    await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
+    await openSummary(page, { search: '?ad=completed' })
+    await page.clock.pauseAt(new Date('2026-12-05T09:00:00Z'))
     await doubleButton(page).click()
-    await expect(waiting(page)).toBeVisible()
-    // The browser is asked not to, and may do it anyway.
-    expect(await waiting(page).evaluate((dialog) => dialog.dispatchEvent(new Event('cancel', { cancelable: true })))).toBe(false)
-    await page.locator('dialog[open]').evaluate((dialog: HTMLDialogElement) => dialog.close())
-    await expect(page.getByRole('dialog')).toHaveCount(0)
-    // The attempt is over: the keys act again and a new one may start.
-    await doubleButton(page).click()
-    await expect(waiting(page)).toBeVisible()
+    await page.clock.runFor(100)
+    await closeWaitTwice(page, waiting(page))
     expect(await storedBalance(page)).toBe(before + earned)
+    await page.clock.runFor(600)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(card(page).locator('.coins-doubled')).toBeVisible()
+    expect(await storedBalance(page)).toBe(before + earned + bonus)
   })
 })
 

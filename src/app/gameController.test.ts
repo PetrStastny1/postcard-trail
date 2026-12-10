@@ -69,6 +69,7 @@ function harness(run: GameState, options: { store?: KeyValueStore; tabId?: strin
     setPortalMuted: () => undefined,
   }
   const listened: string[] = []
+  let freed = 0
   const completions: GameCompletion[] = []
   const listener: GameListener = {
     changed: () => listened.push('changed'),
@@ -77,6 +78,11 @@ function harness(run: GameState, options: { store?: KeyValueStore; tabId?: strin
       completions.push(completion)
     },
     ownerLost: () => listened.push('ownerLost'),
+    // As the app does, which tells the game on screen.
+    portalFreed: () => {
+      freed += 1
+      controller.signalGameplay()
+    },
   }
   const controller = createGameController({ game: run, storage, adapter, feedback, catalog, now: () => clock, listener })
   return {
@@ -90,6 +96,7 @@ function harness(run: GameState, options: { store?: KeyValueStore; tabId?: strin
     completions,
     advance: (ms: number) => (clock += ms),
     takeCalls: () => calls.splice(0),
+    freed: () => freed,
   }
 }
 
@@ -491,6 +498,19 @@ test('a hung spot given up restores the sound, runs the question from its time a
   assert.deepEqual(takeCalls(), ['gameplayStart'], 'the adapter dropped the first start while the portal had no result')
   answer(adRequests[0], 'completed')
   assert.deepEqual(takeCalls(), [], 'a repeated late result sends nothing')
+})
+
+test('the late result of a given up spot is told once, also after the player left the game', () => {
+  const { controller, adRequests, takeCalls, freed, listener } = pausedAtThirdStop()
+  controller.requestSkip('attempt-1', listener)
+  adRequests[0].onStart()
+  controller.abandonVideo()
+  controller.leave()
+  takeCalls()
+  answer(adRequests[0], 'completed')
+  answer(adRequests[0], 'completed')
+  assert.equal(freed(), 1)
+  assert.deepEqual(takeCalls(), [], 'the game that was left sends no signal itself')
 })
 
 test('a late result of a hung spot sends no gameplay signal when the question is not running', () => {

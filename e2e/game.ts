@@ -224,6 +224,48 @@ export async function pauseClock(page: Page) {
   await page.clock.pauseAt(clockStart + 60_000)
 }
 
+/** Keeps the gains the page plays through, so a test can tell whether it is silent. Call before the first navigation. */
+export async function recordSoundOutputs(page: Page) {
+  await page.addInitScript(() => {
+    const outputs: GainNode[] = []
+    Object.assign(window, { soundOutputs: outputs })
+    const connect = AudioNode.prototype.connect as (this: AudioNode, ...args: unknown[]) => AudioNode
+    AudioNode.prototype.connect = function (this: AudioNode, ...args: unknown[]) {
+      if (this instanceof GainNode && args[0] instanceof AudioDestinationNode) outputs.push(this)
+      return connect.apply(this, args)
+    } as typeof AudioNode.prototype.connect
+  })
+}
+
+/** The levels of the cues and of the music. */
+const soundLevels = (page: Page) => page.evaluate(() => (window as unknown as { soundOutputs: GainNode[] }).soundOutputs.map((output) => output.gain.value))
+
+/** The browser closes the window of the wait for a video (and the ones of `under`) twice; it opens again and the sound stays muted. */
+export async function closeWaitTwice(page: Page, wait: Locator, under?: Locator) {
+  await expect.poll(() => soundLevels(page), 'the sound is muted for the spot').toEqual([0, 0])
+  for (let close = 0; close < 2; close++) {
+    await expect(wait).toBeVisible()
+    const windows = await Promise.all([wait, ...(under ? [under] : [])].map((window) => window.elementHandle()))
+    // Resolves once the app has handled the `close` event of every window.
+    await page.evaluate(
+      (dialogs) =>
+        Promise.all(
+          dialogs.map((dialog) => {
+            const handled = new Promise((resolve) => dialog?.addEventListener('close', resolve, { once: true }))
+            ;(dialog as HTMLDialogElement).close()
+            return handled
+          }),
+        ),
+      windows,
+    )
+  }
+  const { x, y, width, height } = (await wait.boundingBox())!
+  expect(await wait.evaluate((dialog, point) => dialog.contains(document.elementFromPoint(point.x, point.y)), { x: x + width / 2, y: y + height / 2 }), 'the wait is on top').toBe(true)
+  // Sound given back would be heard by now: the cues return at once, the music fades in.
+  await new Promise((resolve) => setTimeout(resolve, 200))
+  expect(await soundLevels(page), 'the sound stays muted').toEqual([0, 0])
+}
+
 /** The stops of the default seeded Easy game in play order: PAR01, LON01, ROM01 and on. */
 export const seededStops: Stop[] = levelGame().stops.map((question) => stopById(question.stopId))
 

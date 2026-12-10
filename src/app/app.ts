@@ -92,7 +92,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
   // The summary on screen: its coin card, which a doubling updates in place, and whether its numbers still have to run up.
   let summaryCard: CoinCard | null = null
   let summaryEntering = false
-  const videoWait = createVideoWait(root, () => activePlay?.portalFreed())
+  const portalFreed = (): void => activePlay?.portalFreed()
+  const videoWait = createVideoWait(root, portalFreed)
   // The shop on screen and the item in its preview.
   let shop: Shop | null = null
   let shopSelected = ''
@@ -717,6 +718,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       content: view.content,
       returnFocusId: 'title-play',
       className: 'help-window game-window daily-reward-window',
+      // A Back gesture during a video may close this window together with the one of the wait.
+      holdsOpen: () => videoWait.active,
       onClosed: () => {
         keys.abort()
         clearTimeout(midnight)
@@ -731,6 +734,10 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
         showTitleCoins()
       },
     })
+    // The window opens by itself, so the main button has the focus without a ring until a key moves it.
+    const main = topDialog()?.querySelector<HTMLElement>('[data-focus-id="daily-claim"]')
+    main?.blur()
+    main?.focus({ focusVisible: false })
     if (videoOffered) session.adapter.track({ name: 'rewarded_ad_offered', placement: 'daily' })
   }
 
@@ -971,6 +978,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
         openSettings,
         goHome,
         finished: finishGame,
+        portalFreed,
       })
       // Every screen of the game (question, result, scene loading and error, pause, zoom, skip) plays the game track.
       session.feedback.setMusicTrack('game')
