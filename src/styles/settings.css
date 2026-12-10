@@ -51,6 +51,11 @@ dialog.window:has(> .window-body > .settings) {
 }
 
 
+.setting-choice:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
 .setting-check svg {
   display: block;
   width: var(--glyph-small);

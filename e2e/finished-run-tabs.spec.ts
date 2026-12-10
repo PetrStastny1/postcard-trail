@@ -86,7 +86,7 @@ test('a tab open on the title before another tab fails to save the rewards compl
   await finishInTabA(page, 'level')
 
   await expect(tabB.locator('.title-play')).toHaveText('Play · Easy')
-  await expect(tabB.locator('.title-progress li').nth(2)).toHaveText('★ 11 star in total')
+  await expect(tabB.locator('.title-progress li').nth(2)).toHaveText('11 star in total')
   expect(await savedSection(tabB, 'active-game')).toBeNull()
   await expectRewardsOf(tabB, 'level')
   expect(await recordedEvents(tabB)).toEqual([])

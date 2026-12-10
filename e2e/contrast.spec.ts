@@ -126,11 +126,11 @@ for (const locale of ['en', 'cs'] as const) {
       await page.goto('/?ad=cancelled')
       await pauseClock(page)
       await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+      // The title and the settings stand over pictures, so their controls are told by their content, not by an edge
+      // against the picture (STYLE § Paleta, decision 13): `measure` reads text and icons against their own surface.
       await measureTitleOverEachShot(page, 'title')
-      await measureEdges(page, 'title')
       await page.locator('[data-focus-id="title-settings"]').click()
       await measure(page, 'settings')
-      await measureEdges(page, 'settings')
     })
 
     // The short landscape title puts the logo on its own plate over the picture, so it is measured there as well.

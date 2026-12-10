@@ -329,7 +329,7 @@ svg {
   z-index: 3;
   flex: none;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .notice-slot:not(:empty)::before {
@@ -465,7 +465,8 @@ dialog.window:not(.game-window) :focus-visible,
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
+  /* clip, not hidden: the blurred picture is larger than the screen, and a focus must not scroll the screen to it. */
+  overflow: clip;
   background: var(--backdrop-fallback);
   color: var(--ink);
   font-family: var(--font-text);
@@ -509,7 +510,7 @@ dialog.window:not(.game-window) :focus-visible,
 
 @media (min-aspect-ratio: 1/1) {
   .window-screen > .window-bar {
-    grid-template-columns: minmax(0, 1fr) minmax(0, var(--screen-title-max)) minmax(0, 1fr);
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--screen-title-max)) minmax(max-content, 1fr);
   }
 
   .window-screen > .window-bar .icon-button {
@@ -677,6 +678,16 @@ button.row:active {
  * A window: a white sheet over the dimmed screen. The head stands, the body scrolls under it. A window over a window
  * dims only lightly, so the one below stays in view.
  */
+dialog.window {
+  border: 0;
+  color: var(--ink);
+}
+
+dialog.window[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 dialog.window:not(.game-window, .zoom-window) {
   --window-width: var(--window-narrow);
   width: min(calc(100% - 2 * var(--window-margin)), var(--window-width));
@@ -707,8 +718,6 @@ dialog.window.window-medium {
 }
 
 dialog.window:not(.game-window, .zoom-window)[open] {
-  display: flex;
-  flex-direction: column;
   animation: window-in var(--duration-window) var(--ease) both;
 }
 

@@ -54,7 +54,7 @@ async function reloadAndContinue(page: Page, press: Press) {
 async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOptions) {
   await installClock(page)
   await page.goto('/')
-  await expect(page.locator('.title-progress li')).toHaveText(['postcards 0/20Postcards 0 of 20', 'collection 0/60Collection 0 of 60', '★ 00 stars in total', 'streak 0 days'])
+  await expect(page.locator('.title-progress li')).toHaveText(['postcards 0/20Postcards 0 of 20', 'collection 0/60Collection 0 of 60', '00 stars in total', 'streak 0 days'])
   await expect(page.locator('.storage-notice')).toHaveCount(0)
   await pauseClock(page)
   await press(page.getByRole('button', { name: 'Play · Easy' }))
@@ -184,7 +184,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   expect(await savedSection(page, 'active-game')).toBeNull()
 
   await press(page.locator('.window-screen [data-focus-id="window-home"]'))
-  await expect(page.locator('.title-progress li').nth(2)).toHaveText('★ 11 star in total')
+  await expect(page.locator('.title-progress li').nth(2)).toHaveText('11 star in total')
   await press(page.getByRole('button', { name: 'Levels' }))
   const level = (name: string) => page.locator('.level-card').filter({ has: page.getByRole('heading', { name }) })
   await expect(level('Easy')).toContainText('best 6/10')

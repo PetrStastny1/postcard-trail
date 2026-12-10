@@ -696,7 +696,7 @@ test('a game in progress is played through to the end with every event once', as
     { name: 'level_unlocked', level: 'hard' },
   ])
   await page.getByRole('button', { name: 'Home' }).click()
-  await expect(page.locator('.title-progress li').nth(2)).toHaveText('★ 11 star in total')
+  await expect(page.locator('.title-progress li').nth(2)).toHaveText('11 star in total')
 })
 
 test('an Easy game with three right answers adds a star but unlocks nothing, and Play starts the next Easy game', async ({ page }) => {

@@ -33,7 +33,7 @@ export async function continueToSummary(page: Page) {
   await page.locator('.next').click()
 }
 
-export const windowHome = (page: Page) => page.locator('.window-bar').getByRole('button', { name: /^(Home|Úvod)$/ })
+export const windowHome = (page: Page) => page.locator('.window-bar, .sheet-head').getByRole('button', { name: /^(Home|Úvod)$/ })
 
 /**
  * The map draws its groups for its measured size from a resize observer on its frame. Observers are notified in the
