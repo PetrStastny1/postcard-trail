@@ -78,8 +78,9 @@ for (const { cityId, postcardStopId } of [
       await page.locator('.next').click()
     }
     await expect(page.getByRole('heading', { name: 'Game complete' })).toBeVisible()
-    const newPostcard = page.locator('.new-item').filter({ hasText: city.name.en })
-    expect(await decodedImage(newPostcard.locator('.postcard-art'))).toEqual(finalPostcard)
+    const newPostcard = page.locator('.summary-gain[data-piece="postcard"]').filter({ hasText: city.name.en })
+    await expect(newPostcard).toHaveCount(1)
+    expect(await decodedImage(newPostcard.locator('.summary-stamp img'))).toEqual(finalPostcard)
 
     await page.goto('/')
     await page.getByRole('button', { name: 'Collection' }).click()

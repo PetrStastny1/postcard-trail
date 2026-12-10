@@ -232,7 +232,7 @@ test('a choice locks the question and the result shows the verdict, the sentence
   await expect(verdict(page).locator('svg')).toBeVisible()
   const status = page.getByRole('status').filter({ hasText: 'Not quite' })
   await expect(status).toContainText(stop.feedback.en)
-  await expect(page.locator('.result-place')).toHaveCount(0)
+  expect((await status.innerText()).replace(/\s+/g, ' ').trim()).toBe(`Not quite ${stop.feedback.en}`)
   await expect(page.locator('.lifelines')).toBeHidden()
   await expect(page.locator('.timer')).toBeHidden()
   await expect(page.locator('.timer')).not.toHaveAttribute('aria-live')
