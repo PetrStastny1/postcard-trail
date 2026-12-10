@@ -144,6 +144,10 @@
   flex-direction: column;
   gap: var(--shop-section-gap);
   min-height: 0;
+  /* The room for the focus ring of the outer tiles and the jump of a bought one; the margin takes it back. */
+  margin: calc(var(--shop-ring-room) * -1);
+  padding: var(--shop-ring-room);
+  scroll-padding-top: var(--shop-ring-room);
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -204,6 +208,11 @@
   background: var(--sheet);
   border-color: var(--accent);
   box-shadow: 0 0 0 var(--hairline) var(--accent-ledge);
+}
+
+/* The chosen tile keeps the halo of the focus, without which the white ring is lost on the white card. */
+.shop-tile[aria-pressed='true']:focus-visible {
+  box-shadow: var(--focus-halo-b);
 }
 
 .shop-tile.is-bought {
@@ -517,7 +526,7 @@ dialog.window.daily-reward-window {
 }
 
 .daily-body :is(.daily-claim, .daily-video)[data-disabled] {
-  opacity: 0.6;
+  opacity: 0.75;
   pointer-events: none;
 }
 

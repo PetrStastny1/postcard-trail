@@ -1116,6 +1116,7 @@
   --shop-tile-radius: 18px;
   --shop-thumb: 44px;
   --shop-lock: 16px;
+  --shop-ring-room: 10px; /* the focus ring with its halo (9px); at most --shop-catalog-pad and --shop-footer-gap */
   --shop-name: 13.5px;
   --shop-status: 14px;
   --shop-footer-gap: 10px;
