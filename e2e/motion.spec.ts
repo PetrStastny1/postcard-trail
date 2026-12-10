@@ -148,7 +148,7 @@ for (const [mode, setting] of [
       await page.locator('[data-focus-id="map-city-paris"]').click()
       await expect(page.getByRole('dialog', { name: 'Paris' })).toBeVisible()
       await expectNoLongMotion(page, 'city detail')
-      await page.locator('.window-bar').getByRole('button', { name: 'Home' }).last().click()
+      await page.locator('.window-bar, .sheet-head').getByRole('button', { name: 'Home' }).last().click()
       await expect(page.locator('dialog')).toHaveCount(0)
 
       await page.locator('[data-focus-id="title-levels"]').click()

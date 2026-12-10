@@ -52,6 +52,21 @@ async function expectGalleryFrame(page: Page, selector: string) {
   }
 }
 
+/** A postcard or scene in a window (STYLE § Mapa a detail města): a white ring of 3 px, a hairline and a soft shadow, no gold line or mat. */
+async function expectWhiteRing(page: Page, selector: string) {
+  const frames = page.locator(selector)
+  await expect(frames.first()).toBeVisible()
+  for (const frame of await frames.all()) {
+    const look = await frame.evaluate((node) => {
+      const style = getComputedStyle(node)
+      return { line: parseFloat(style.borderTopWidth), mat: parseFloat(style.paddingTop), radius: parseFloat(style.borderTopLeftRadius), shadow: style.boxShadow }
+    })
+    expect(look, selector).toMatchObject({ line: 0, mat: 0 })
+    expect(look.radius, selector).toBeGreaterThanOrEqual(18)
+    expect(look.shadow, selector).toContain('rgb(255, 255, 255) 0px 0px 0px 3px')
+  }
+}
+
 test('the headings font, Source Serif 4, is served with the game in SemiBold to Bold, carries Czech letters and nothing is fetched from a font service', async ({ page }) => {
   const outside: string[] = []
   page.on('request', (request) => {
@@ -180,7 +195,7 @@ test('every surface is light: the ground, the bars, the plate of the title, the 
   expect(sea).toContain('rgb(194, 219, 236)')
 })
 
-test('every illustration hangs in its frame: game, result and enlarged scene in a white ring, question detail, collection and summary in a gallery frame', async ({ page }) => {
+test('every illustration hangs in its frame: game, result, enlarged scene, city detail and question from the map in a white ring, the collection card without one', async ({ page }) => {
   await seedStorage(page, { settings: settingsIn('en'), ...progress })
   await seedGame(page, levelGame())
   await page.goto('/?ad=cancelled')
@@ -197,15 +212,15 @@ test('every illustration hangs in its frame: game, result and enlarged scene in 
 
   await page.locator('[data-focus-id="title-map"]').click()
   await page.locator('.city-row').first().click()
-  await expectGalleryFrame(page, 'dialog[open] .city-detail-card .postcard-art')
+  await expectWhiteRing(page, 'dialog[open] .city-detail-art .postcard-art')
   await page.locator('[data-focus-id="tile-PAR03"]').click()
-  await expectGalleryFrame(page, 'dialog[open] .review-scene .postcard-art')
+  await expectWhiteRing(page, 'dialog[open] .review-scene .postcard-art')
   await page.keyboard.press('Escape')
   await page.keyboard.press('Escape')
   await page.keyboard.press('Escape')
 
   await page.locator('[data-focus-id="title-collection"]').click()
-  await expectGalleryFrame(page, '.postcard-card .postcard-art')
+  await expect(page.locator('.postcard-card .postcard-art').first()).toHaveCSS('border-top-width', '0px')
 })
 
 test('the summary shows its new pieces in gallery frames', async ({ page }) => {
@@ -319,24 +334,21 @@ test('silver and gold stamps look different, and the map tells a complete card b
   await page.locator('[data-focus-id="title-collection"]').click()
   const silver = page.locator('.stamp[data-piece="silver"][data-earned="true"]').first()
   const gold = page.locator('.stamp[data-piece="gold"][data-earned="true"]').first()
-  const look = (stamp: typeof silver) => stamp.evaluate((node) => ({ fill: getComputedStyle(node).backgroundColor, edge: getComputedStyle(node).borderTopColor }))
-  const [silverLook, goldLook] = [await look(silver), await look(gold)]
-  expect(silverLook).toEqual({ fill: 'rgb(107, 119, 136)', edge: 'rgb(18, 50, 77)' })
-  expect(goldLook).toEqual({ fill: 'rgb(176, 122, 28)', edge: 'rgb(122, 87, 25)' })
+  const fill = (stamp: typeof silver) => stamp.evaluate((node) => getComputedStyle(node).backgroundColor)
+  expect(await fill(silver)).toBe('rgb(107, 119, 136)')
+  expect(await fill(gold)).toBe('rgb(176, 122, 28)')
   await page.keyboard.press('Escape')
 
   await page.locator('[data-focus-id="title-map"]').click()
-  const shape = (selector: string) =>
-    page.locator(selector).first().evaluate((node) => ({ radius: getComputedStyle(node).borderTopLeftRadius, diamond: getComputedStyle(node, '::before').transform }))
+  const shape = (selector: string) => page.locator(selector).first().evaluate((node) => ({ radius: getComputedStyle(node).borderTopLeftRadius, turned: getComputedStyle(node).transform }))
   // Rome has the postcard and both stamps; a round dot elsewhere, a rotated square there and in the key.
-  expect(await shape('[data-city-ids="rome"] .map-dot')).toMatchObject({ diamond: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
-  expect(await shape('.map-point:not([data-city-ids="rome"], .map-cluster) .map-dot')).toEqual({ radius: '999px', diamond: 'none' })
-  expect(await shape('.map-key .map-dot[data-complete="true"]')).toMatchObject({ diamond: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
+  expect(await shape('[data-city-ids="rome"] .map-dot')).toMatchObject({ turned: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
+  expect(await shape('.map-point:not([data-city-ids="rome"], .map-cluster) .map-dot')).toEqual({ radius: '999px', turned: 'none' })
+  expect(await shape('.map-key .map-dot[data-complete="true"]')).toMatchObject({ turned: 'matrix(0.707107, 0.707107, -0.707107, 0.707107, 0, 0)' })
 })
 
 test('an earned postcard, silver or gold stamp stands out 3:1 from an empty one, on the map dots and in the collection', async ({ page }) => {
-  // On the map dots the gold is the bright gold, so it is not taken for the ochre postcard: its gilded edge carries the
-  // 3:1 against an empty dot, its fill sets it apart from the postcard.
+  // STYLE § Paleta: the earned dot carries its piece colour, the empty one is a ring on the white pill behind the dots.
   await seedStorage(page, { settings: settingsIn('en'), ...progress })
   await page.goto('/')
   const fills = (selector: string) =>
@@ -346,8 +358,7 @@ test('an earned postcard, silver or gold stamp stands out 3:1 from an empty one,
       return ['postcard', 'silver', 'gold'].map((piece) => ({
         piece,
         earned: fill(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="true"]`)),
-        edge: colour(getComputedStyle(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="true"]`) ?? document.body).borderTopColor),
-        // An empty piece shows the face behind it where its own fill is transparent.
+        // An empty piece shows the white behind it where its own fill is see-through.
         empty: fill(document.querySelector(`${selector}[data-piece="${piece}"][data-earned="false"]`)),
       }))
     }, selector)
@@ -357,22 +368,18 @@ test('an earned postcard, silver or gold stamp stands out 3:1 from an empty one,
     const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a)
     return (light + 0.05) / (dark + 0.05)
   }
-  const face = [255, 253, 248]
+  const white = [255, 255, 255]
   await page.locator('[data-focus-id="title-map"]').click()
   await expect(page.locator('[data-city-ids="rome"] .map-pip[data-piece="gold"]')).toBeVisible()
-  const dots = await fills('.map-pip')
-  for (const { piece, earned, edge, empty } of dots) {
+  for (const { piece, earned, empty } of await fills('.map-pip')) {
     expect(earned, `map ${piece}`).not.toBeNull()
-    expect(empty).toEqual(face)
-    expect(ratio(piece === 'gold' ? edge : (earned as number[]), face), `map ${piece}`).toBeGreaterThanOrEqual(3)
+    expect(empty, `empty ${piece}`).toEqual([0, 0, 0])
+    expect(ratio(earned as number[], white), `map ${piece}`).toBeGreaterThanOrEqual(3)
   }
-  const [postcardDot, , goldDot] = dots
-  expect(goldDot.earned).toEqual([233, 176, 79])
-  expect(ratio(postcardDot.earned as number[], goldDot.earned as number[]), 'map postcard and gold').toBeGreaterThanOrEqual(2.5)
   await page.keyboard.press('Escape')
   await page.locator('[data-focus-id="title-collection"]').click()
   for (const { piece, earned } of await fills('.postcard-card .stamp')) {
-    expect(ratio(earned as number[], face), `collection ${piece}`).toBeGreaterThanOrEqual(3)
+    expect(ratio(earned as number[], white), `collection ${piece}`).toBeGreaterThanOrEqual(3)
   }
 })
 

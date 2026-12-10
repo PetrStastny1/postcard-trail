@@ -209,6 +209,7 @@
   "collection.state.complete": "hotová",
   "collection.awaitingPostcard": "Razítko je otištěné. Karta čeká na pohlednici za 2 lehké otázky.",
   "daily.today": "Dnes, {date}",
+  "daily.todayLabel": "Dnes",
   "daily.slots": "Pořadí otázek",
   "daily.unknown": ", výsledek neznámý",
   "daily.unknownNote": "Bez značky: hra si ukládá jen dnešní skóre, ne které odpovědi byly správně.",

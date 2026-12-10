@@ -13,12 +13,14 @@ async function openDailyOn(page: Page, isoTime: string) {
 }
 
 const daily = (page: Page) => page.locator('.daily')
+/** The one action sits under the card, outside the scrolling body. */
+const dailyAction = (page: Page) => page.locator('.daily-actions')
 
 test('the daily challenge is open from the start, with no lock, and shows today, the five slots and their times', async ({ page }) => {
   await openDailyOn(page, `${today}T08:00:00Z`)
   await expect(page.locator('.daily-date')).toHaveText('Today, December 5')
   await expect(page.locator('.daily-heading')).toHaveText('5 questions · 5 cities')
-  await expect(page.locator('.daily-slots li')).toHaveText(['1Easy25 s', '2Easy25 s', '3Hard20 s', '4Hard20 s', '5Expert18 s'])
+  await expect(page.locator('.daily-route li')).toHaveText(['1Easy 25 s', '2Easy 25 s', '3Hard 20 s', '4Hard 20 s', '5Expert 18 s'])
   await expect(page.getByRole('button', { name: 'Start' })).toBeFocused()
 })
 
@@ -36,7 +38,7 @@ for (const device of [
       await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
       await expect(page.locator('.daily-date')).toHaveText('Dnes, 5. prosince')
       await expect(page.locator('.daily-heading')).toHaveText('5 otázek · 5 měst')
-      await expect(page.locator('.daily-slots li')).toHaveText(['1Lehká25 s', '2Lehká25 s', '3Těžká20 s', '4Těžká20 s', '5Expert18 s'])
+      await expect(page.locator('.daily-route li')).toHaveText(['1Lehká 25 s', '2Lehká 25 s', '3Těžká 20 s', '4Těžká 20 s', '5Expert 18 s'])
       await page.getByRole('button', { name: 'Start' }).click()
       for (let index = 0; index < 2; index++) {
         await answer(page, 'correct', 'cs')
@@ -44,7 +46,7 @@ for (const device of [
       }
       await page.locator('.play-bar').getByRole('button', { name: 'Uložit a přejít na úvod' }).click()
       await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
-      await expect(page.locator('.daily-slots li')).toHaveCount(5)
+      await expect(page.locator('.daily-route li')).toHaveCount(5)
       await page.getByRole('button', { name: 'Pokračovat 3/5' }).click()
       await page.getByRole('dialog', { name: 'Pauza' }).getByRole('button', { name: 'Pokračovat' }).click()
       for (let index = 2; index < 5; index++) {
@@ -56,9 +58,9 @@ for (const device of [
       await windowHome(page).click()
       await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
       await expect(page.locator('.daily-state')).toHaveText('Dnešní výzva je hotová. Nová bude zítra.')
-      await expect(page.locator('.daily .result-city[data-correct="true"]')).toHaveCount(4)
-      await expect(page.locator('.daily .result-city[data-correct="false"]')).toHaveCount(1)
-      await expect(daily(page).getByRole('button')).toHaveText(['Hrát · Lehká'])
+      await expect(page.locator('.daily .daily-stop-row[data-correct="true"]')).toHaveCount(4)
+      await expect(page.locator('.daily .daily-stop-row[data-correct="false"]')).toHaveCount(1)
+      await expect(dailyAction(page).getByRole('button')).toHaveText(['Hrát · Lehká'])
     })
   })
 }
@@ -68,7 +70,7 @@ test('the day before the catalog is effective no daily challenge is offered', as
   await expect(page.locator('.daily-date')).toHaveText('Today, November 30')
   await expect(page.locator('.daily-heading')).toHaveText('Not offered yet')
   await expect(page.locator('.daily-state')).toHaveText('The first daily challenge is on December 1, 2026.')
-  await expect(daily(page).getByRole('button')).toHaveCount(0)
+  await expect(dailyAction(page).getByRole('button')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Close' })).toBeFocused()
   await page.getByRole('button', { name: 'Close' }).click()
   await expect(page.getByRole('button', { name: 'Daily challenge', exact: true })).toBeFocused()
@@ -91,7 +93,7 @@ test('the daily challenge plays the five questions of the day in 25, 25, 20, 20 
   await openDailyOn(page, `${today}T08:00:00Z`)
   await expect(page.locator('.daily-date')).toHaveText('Today, December 5')
   await expect(page.locator('.daily-state')).toHaveText('Everyone gets the same questions today.')
-  await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s scorenot played yet$/, /^Day streak0 days$/])
+  await expect(daily(page).locator('.daily-facts > div')).toHaveText([/^Today’s scorenot played yet$/, /^Day streak0 days$/])
   await page.getByRole('button', { name: 'Start' }).click()
 
   await expectState(page, 'question')
@@ -135,12 +137,12 @@ test('the daily challenge plays the five questions of the day in 25, 25, 20, 20 
   await windowHome(page).click()
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
   await expect(page.locator('.daily-state')).toHaveText('Done for today. A new challenge comes tomorrow.')
-  await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s score4\/5$/, /^Day streak1 day$/])
+  await expect(daily(page).locator('.daily-facts > div')).toHaveText([/^Today’s score4\/5$/, /^Day streak1 day$/])
   // Done today: the five cities right and wrong instead of the slots, and the next game as the one filled action.
-  await expect(daily(page).locator('.daily-slots')).toHaveCount(0)
-  await expect(daily(page).locator('.result-city')).toHaveText(game.stops.map((question, index) => `${cityName(question.cityId)}${index === 4 ? ', not correct' : ', correct'}`))
-  await expect(daily(page).getByRole('button')).toHaveText(['Play · Easy'])
-  await expect(daily(page).locator('.primary')).toHaveCount(1)
+  await expect(daily(page).locator('.daily-route .slot-level')).toHaveCount(0)
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(game.stops.map((question, index) => `${cityName(question.cityId)}${index === 4 ? ', not correct' : ', correct'}`))
+  await expect(dailyAction(page).getByRole('button')).toHaveText(['Play · Easy'])
+  await expect(dailyAction(page).locator('.primary')).toHaveCount(1)
   await page.getByRole('button', { name: 'Play · Easy' }).click()
   await expectState(page, 'question')
   await expect(page.locator('.trail li')).toHaveCount(10)
@@ -163,7 +165,7 @@ test('the day streak counts consecutive days with a result up to yesterday, old 
   }
   await seedStorage(page, { 'daily-scores': scores })
   await openDailyOn(page, `${today}T08:00:00Z`)
-  await expect(daily(page).locator('.summary-stats > div')).toHaveText([/^Today’s scorenot played yet$/, /^Day streak3 days$/])
+  await expect(daily(page).locator('.daily-facts > div')).toHaveText([/^Today’s scorenot played yet$/, /^Day streak3 days$/])
 })
 
 test('a daily game left on the game screen shows as in progress and Continue resumes it', async ({ page }) => {
@@ -174,7 +176,7 @@ test('a daily game left on the game screen shows as in progress and Continue res
   await expect(page.locator('.title-play')).toHaveText('Continue · Daily challenge 1/5')
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
   await expect(page.locator('.daily-state')).toHaveText('Your daily challenge is in progress.')
-  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s scorein progress$/)
+  await expect(daily(page).locator('.daily-facts > div').first()).toHaveText(/^Today’s scorein progress$/)
   await expect(page.getByRole('button', { name: 'Continue 1/5' })).toBeFocused()
   await page.getByRole('button', { name: 'Continue 1/5' }).click()
   await expect(page.getByRole('dialog', { name: 'Paused' })).toBeVisible()
@@ -204,19 +206,19 @@ test('a day done shows its cities right and wrong from the questions ever answer
   const ids = slots.map((question) => question.stopId)
   await seedStorage(page, { 'daily-scores': { [today]: { correct: 2, questionCount: 5 } }, 'correct-questions': ids.slice(0, 2), 'played-questions': ids })
   await openDailyOn(page, `${today}T08:00:00Z`)
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 2 ? ', correct' : ', not correct'}`))
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 2 ? ', correct' : ', not correct'}`))
   await expect(daily(page).locator('.daily-unknown-note')).toHaveCount(0)
 
   // Three ever right but two today: one of those three was wrong today, so none of them has a verdict; the two never
   // answered right were wrong.
   await rewriteAndOpenDaily(page, { 'correct-questions': ids.slice(0, 3) })
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 3 ? ', result not known' : ', not correct'}`))
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 3 ? ', result not known' : ', not correct'}`))
   await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Without a mark: the game keeps only today’s score, not which answers were right.')
-  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
+  await expect(daily(page).locator('.daily-facts > div').first()).toHaveText(/^Today’s score2\/5$/)
 
   // Today's questions missing from the played ones (a schedule changed since, or a damaged section): no verdict at all.
   await rewriteAndOpenDaily(page, { 'correct-questions': ids.slice(0, 2), 'played-questions': ids.slice(0, 4) })
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
 })
 
 /** Writes saved sections into the open page, reloads it and opens the daily overview again. */
@@ -237,9 +239,9 @@ test('a day done whose right answers are missing from the progress shows no city
   await page.clock.install({ time: new Date(`${today}T08:00:00Z`) })
   await page.goto('/')
   await page.getByRole('button', { name: 'Denní výzva', exact: true }).click()
-  await expect(daily(page).locator('.result-city')).toHaveCount(5)
-  await expect(daily(page).locator('.result-city[data-correct="false"]')).toHaveCount(0)
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId, 'cs')}, výsledek neznámý`))
+  await expect(daily(page).locator('.daily-stop-row')).toHaveCount(5)
+  await expect(daily(page).locator('.daily-stop-row[data-correct="false"]')).toHaveCount(0)
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question) => `${cityName(question.cityId, 'cs')}, výsledek neznámý`))
   await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Bez značky: hra si ukládá jen dnešní skóre, ne které odpovědi byly správně.')
 })
 
@@ -262,14 +264,14 @@ test('a day played shows exactly the cities right and wrong today, also where a 
 
   await windowHome(page).click()
   await page.getByRole('button', { name: 'Daily challenge', exact: true }).click()
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${outcomes[index] === 'correct' ? ', correct' : ', not correct'}`))
-  await expect(daily(page).locator('.result-city[data-correct="unknown"]')).toHaveCount(0)
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${outcomes[index] === 'correct' ? ', correct' : ', not correct'}`))
+  await expect(daily(page).locator('.daily-stop-row[data-correct="unknown"]')).toHaveCount(0)
   await expect(daily(page).locator('.daily-unknown-note')).toHaveCount(0)
-  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
+  await expect(daily(page).locator('.daily-facts > div').first()).toHaveText(/^Today’s score2\/5$/)
 
   // The verdicts stay after a reload, whatever the progress says.
   await rewriteAndOpenDaily(page, { 'correct-questions': [] })
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${outcomes[index] === 'correct' ? ', correct' : ', not correct'}`))
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${outcomes[index] === 'correct' ? ', correct' : ', not correct'}`))
 })
 
 test('a day done saved without its question results, or with results that contradict the score, shows no verdict where the progress cannot tell', async ({ page }) => {
@@ -283,16 +285,16 @@ test('a day done saved without its question results, or with results that contra
     'played-questions': ids,
   })
   await openDailyOn(page, `${today}T08:00:00Z`)
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
   await expect(daily(page).locator('.daily-unknown-note')).toHaveText('Without a mark: the game keeps only today’s score, not which answers were right.')
 
   // Three right in the results but a score of two: the results are not used.
   await rewriteAndOpenDaily(page, { 'daily-scores': { [today]: { correct: 2, questionCount: 5, questions: results } } })
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
-  await expect(daily(page).locator('.summary-stats > div').first()).toHaveText(/^Today’s score2\/5$/)
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question) => `${cityName(question.cityId)}, result not known`))
+  await expect(daily(page).locator('.daily-facts > div').first()).toHaveText(/^Today’s score2\/5$/)
 
   // The same results with a matching score are shown.
   await rewriteAndOpenDaily(page, { 'daily-scores': { [today]: { correct: 3, questionCount: 5, questions: results } } })
-  await expect(daily(page).locator('.result-city')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 3 ? ', correct' : ', not correct'}`))
+  await expect(daily(page).locator('.daily-stop-row')).toHaveText(slots.map((question, index) => `${cityName(question.cityId)}${index < 3 ? ', correct' : ', not correct'}`))
   await expect(daily(page).locator('.daily-unknown-note')).toHaveCount(0)
 })

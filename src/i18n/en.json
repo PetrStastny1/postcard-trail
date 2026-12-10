@@ -209,6 +209,7 @@
   "collection.state.complete": "complete",
   "collection.awaitingPostcard": "The stamp is in. The card is waiting for its postcard: 2 Easy questions right.",
   "daily.today": "Today, {date}",
+  "daily.todayLabel": "Today",
   "daily.slots": "Order of the questions",
   "daily.unknown": ", result not known",
   "daily.unknownNote": "Without a mark: the game keeps only today’s score, not which answers were right.",

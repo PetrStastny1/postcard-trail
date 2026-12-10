@@ -141,5 +141,5 @@ test('the 44 px check measures the map targets, city rows, cards and window butt
   expect(await page.locator(`.postcard-card:is(${controlSelector})`).count()).toBe(catalog.cities.length)
   await page.locator('.postcard-card').first().click()
   await expectCheckedControls(page, 'postcard')
-  expect(await page.locator(`dialog[open] .window-bar :is(${controlSelector})`).count()).toBe(2)
+  expect(await page.locator(`dialog[open] .sheet-head :is(${controlSelector})`).count()).toBe(2)
 })

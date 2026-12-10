@@ -774,3 +774,181 @@
     --type-setting-note: 16px;
   }
 }
+
+/*
+ * Map, city detail, question from the map, collection, postcard and daily challenge (STYLE § Mapa a detail města,
+ * § Sbírka, § Denní výzva). Phone upright first, then landscape, then a computer.
+ */
+:root {
+  --postcard: #9a5a2c;
+  --gold-deep: #b07a1c;
+  --sea: #cfe2f0;
+  --stamp-empty: #dce6ee; /* a stamp not collected yet */
+  --land-edge: rgb(18 50 77 / 28%);
+  --focus-room: 16px; /* what a focus ring of a row in a scroller needs around it */
+  --map-sheet-pad: 6px;
+  --map-frame-radius: 18px;
+  --map-ratio: 314 / 316.5;
+  --map-hit: 44px;
+  --map-dot: 30px;
+  --map-dot-complete: 26px;
+  --type-map-dot: 16px;
+  --map-pip: 7px;
+  --map-group-height: 36px;
+  --type-map-group: 14px;
+  --type-map-label: 13px;
+  --map-edge: 8px; /* the zoom-out button from the edge of the frame */
+  --zoom-out-height: 44px;
+  --type-zoom-out: 15px;
+  --map-key-mark: 80px;
+  --legend-pad: 12px 16px;
+  --type-legend: 14px;
+  --type-map-empty: 16px;
+  --map-side-width: clamp(300px, 42vw, 568px);
+  --type-city-row: 17px;
+  --type-city-count: 15px;
+  --stamp-row: 20px;
+  --stamp-line: 32px;
+  --stamp-rule: 16px;
+  --type-stamp-name: 16px;
+  --type-stamp-condition: 14px;
+  --type-stamp-state: 15px;
+  --city-art: 128px;
+  --type-city-score: 48px;
+  --type-city-score-total: 24px;
+  --type-city-word: 16px;
+  --city-tile: 48px;
+  --city-tile-radius: 14px;
+  --city-tile-gap: 10px;
+  --city-level-column: 72px;
+  --type-city-level: 15px;
+  --type-tile-legend: 14px;
+  --type-city-hint: 15px;
+  --tile-legend-mark: 20px;
+  --postcard-radius: 18px;
+  --postcard-shadow: 0 14px 24px -14px rgb(0 0 0 / 55%);
+  --review-radius: 20px;
+  --review-answer-mark: 32px;
+  --type-review-verdict: 18px;
+  --review-verdict-mark: 28px;
+  --type-review-question: 22px;
+  --type-review-label: 13px;
+  --type-review-answer: 17px;
+  --type-review-sentence: 16px;
+  --window-city-width: var(--window-medium);
+  --window-review-width: var(--window-medium);
+  --window-postcard-width: var(--window-medium);
+  --collection-columns: 2;
+  --collection-gap: 12px;
+  --type-collection-count: 22px;
+  --type-collection-rules: 14px;
+  --postcard-card-radius: 20px;
+  --postcard-card-pad: 8px 8px 10px;
+  --postcard-card-gap: 8px;
+  --postcard-card-inset: 8px;
+  --type-postcard-name: 18px;
+  --card-tag-height: 26px;
+  --type-card-tag: 13px;
+  --daily-pad: 16px;
+  --daily-radius: 24px;
+  --daily-gap: 14px;
+  --calendar-width: 72px;
+  --calendar-radius: 14px;
+  --type-calendar-top: 13px;
+  --type-calendar-day: 32px;
+  --type-calendar-month: 13px;
+  --type-daily-heading: 28px;
+  --daily-stop: 44px;
+  --type-daily-stop: 19px;
+  --daily-stop-glyph: 22px;
+  --daily-route-gap: 10px;
+  --type-daily-level: 17px;
+  --type-daily-time: 15px;
+  --type-daily-state: 16px;
+  --type-daily-fact: 15px;
+  --type-daily-value: 17px;
+  --daily-fact-height: 52px;
+  --daily-fact-glyph: 20px;
+  --type-daily-note: 14px;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --collection-columns: 4;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --map-sheet-pad: 8px;
+    --map-frame-radius: 22px;
+    --map-hit: 48px;
+    --map-dot: 36px;
+    --map-dot-complete: 30px;
+    --type-map-dot: 19px;
+    --map-pip: 8px;
+    --map-group-height: 40px;
+    --type-map-group: 16px;
+    --zoom-out-height: 56px;
+    --type-zoom-out: 18px;
+    --legend-pad: 16px 20px;
+    --type-legend: 15px;
+    --type-map-empty: 17px;
+    --map-side-width: 568px;
+    --type-city-row: 19px;
+    --type-city-count: 17px;
+    --stamp-row: 24px;
+    --stamp-line: 40px;
+    --type-stamp-name: 18px;
+    --type-stamp-condition: 15px;
+    --type-stamp-state: 17px;
+    --city-art: 280px;
+    --type-city-score: 64px;
+    --city-tile: 64px;
+    --city-tile-radius: 16px;
+    --city-tile-gap: 12px;
+    --city-level-column: 96px;
+    --type-city-level: 18px;
+    --type-tile-legend: 17px;
+    --type-city-hint: 17px;
+    --postcard-shadow: 0 18px 28px -16px rgb(0 0 0 / 55%);
+    --review-answer-mark: 44px;
+    --type-review-verdict: 22px;
+    --type-review-question: 30px;
+    --type-review-label: 15px;
+    --type-review-answer: 22px;
+    --type-review-sentence: 18px;
+    --window-city-width: 1040px;
+    --window-review-width: 960px;
+    --window-postcard-width: 900px;
+    --collection-columns: 7;
+    --collection-gap: 16px;
+    --type-collection-count: 26px;
+    --type-collection-rules: 16px;
+    --postcard-card-radius: 22px;
+    --postcard-card-pad: 10px 10px 12px;
+    --postcard-card-gap: 10px;
+    --postcard-card-inset: 10px;
+    --type-postcard-name: 20px;
+    --type-card-tag: 14px;
+    --daily-pad: 32px 40px;
+    --daily-radius: 32px;
+    --daily-gap: 28px;
+    --calendar-width: 120px;
+    --calendar-radius: 20px;
+    --type-calendar-top: 15px;
+    --type-calendar-day: 56px;
+    --type-calendar-month: 16px;
+    --type-daily-heading: 48px;
+    --daily-stop: 72px;
+    --type-daily-stop: 30px;
+    --daily-stop-glyph: 34px;
+    --type-daily-level: 22px;
+    --type-daily-time: 18px;
+    --type-daily-state: 19px;
+    --type-daily-fact: 17px;
+    --type-daily-value: 20px;
+    --daily-fact-height: 56px;
+    --type-daily-note: 16px;
+  }
+}
