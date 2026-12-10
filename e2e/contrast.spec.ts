@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
-import { contrast, expectEdgesStandOut, expectReadableScreen, type ContrastReport } from './contrast.ts'
-import { clockStart, continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
+import { contrast, expectEdgesStandOut, expectIconsStandOut, expectReadableScreen, type ContrastReport } from './contrast.ts'
+import { catalog, clockStart, continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedCoins, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
+import { levels } from '../src/game/logic/levelRounds.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
 const paris = { stops: seededStops }
@@ -18,6 +19,7 @@ async function measure(page: Page, where: string, options?: { rings?: boolean })
 /** Enabled controls and earned collection pieces: their edges on the light ground (WCAG 1.4.11). */
 const edgeSelector = [
   '.primary:not(:disabled)',
+  '.game-window .play-button:not(:disabled)',
   '.secondary:not(:disabled)',
   '.lifeline:not(:disabled)',
   '.choice:not(:disabled, .is-removed)',
@@ -28,6 +30,9 @@ const edgeSelector = [
   '.switch-track',
   '.stamp[data-earned="true"]',
 ].join(', ')
+
+/** The icons of the game screen's controls and chips, each drawn in its control's text colour. */
+const gameIcons = ['.play-bar .play-icon-button svg', '.zoom-button svg', '.timer-icon svg', '.trail-stop svg'].join(', ')
 
 async function measureEdges(page: Page, where: string) {
   const lowest = await expectEdgesStandOut(page, where, edgeSelector)
@@ -146,17 +151,38 @@ for (const locale of ['en', 'cs'] as const) {
       })
     }
 
-    test('the edges of choices, lifelines, the zoom and the stake in the game, and the enlarged scene', async ({ page }) => {
+    // The scene is a different picture behind every question, so the game's controls are not told apart by an edge
+    // against it (STYLE § Paleta, decision 13): their text and icons are measured on their own surface over every scene
+    // in 'the game's controls over every scene' below. Here: the filled tiles wear their light rim, and the enlarged scene.
+    test('the filled tiles wear their rim, the icons stand out on their surface, and the enlarged scene', async ({ page }) => {
       await seedStorage(page, { settings })
       await seedGame(page, levelGame())
       await page.goto('/?ad=cancelled')
       await continueGame(page)
       await expectState(page, 'question')
       await page.locator('.scene-art').evaluate((image) => (image as HTMLImageElement).decode())
-      await measureEdges(page, 'question')
+      const rims = await page.locator('.choice').evaluateAll((tiles) => tiles.map((tile) => `${getComputedStyle(tile).borderTopWidth} ${getComputedStyle(tile).borderTopColor}`))
+      expect(rims).toEqual(Array(4).fill('2px rgba(255, 255, 255, 0.9)'))
+      await expectIconsStandOut(page, 'question', gameIcons)
       await page.locator('.scene-frame .zoom-button').click()
       await expect(page.locator('dialog[open] .zoom-art')).toBeVisible()
       await measure(page, 'enlarged scene')
+    })
+
+    test('the secondary buttons of the windows over the game show their edge on the white sheet', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, { ...levelGame(), usedLifelines: ['fiftyFifty', 'extraTime'] })
+      await seedCoins(page, 100)
+      await page.goto('/?ad=cancelled')
+      await continueGame(page)
+      await expectState(page, 'question')
+      await page.keyboard.press('Escape')
+      await expect(page.locator('dialog[open] [data-focus-id="pause-continue"]')).toBeVisible()
+      await measureEdges(page, 'pause')
+      await page.locator('dialog[open] [data-focus-id="pause-continue"]').click()
+      await page.locator('[data-lifeline="fifty"]').click()
+      await expect(page.locator('dialog[open].help-window')).toBeVisible()
+      await measureEdges(page, 'help window')
     })
 
     test('the game with every result and 50:50', async ({ page }) => {
@@ -311,3 +337,48 @@ for (const locale of ['en', 'cs'] as const) {
     })
   })
 }
+
+/*
+ * STYLE § Paleta: on the game screen every control is told by its content, over whatever scene lies behind it: text 4.5:1
+ * (large 3:1) and icons 3:1 against their own surface, as drawn over the blurred backdrop and the scene. Every question
+ * of every level, so every scene of the set is behind the bar, the chips and the tiles once, on a phone and on a
+ * landscape screen, with the paid helps' prices showing.
+ */
+for (const size of [
+  { width: 390, height: 844 },
+  { width: 1280, height: 720 },
+])
+  for (const level of levels)
+    test(`the game's controls over every ${level} scene at ${size.width} × ${size.height}`, async ({ page }) => {
+      test.setTimeout(10 * 60_000)
+      await page.setViewportSize(size)
+      await page.clock.install({ time: clockStart })
+      await seedStorage(page, {
+        settings: { locale: 'en', soundEnabled: false, musicEnabled: false, volume: 0.6, vibrationEnabled: false, reducedMotion: true, untimed: false, shownHintIds: ['fifty-fifty', 'skip-video'] },
+      })
+      await seedCoins(page, 100)
+      await page.goto('/')
+      await expect(page.locator('.title-play')).toBeVisible()
+      await page.clock.pauseAt(clockStart + 60_000)
+      const questionIds = catalog.cities.flatMap((city) => city.questionIds[level])
+      const problems: string[] = []
+      for (let start = 0; start < questionIds.length; start += 10) {
+        const game = { ...levelGame(level, { questionIds: questionIds.slice(start, start + 10), gameId: `contrast-${start}` }), usedLifelines: ['fiftyFifty', 'extraTime'] }
+        await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify({ version: 1, data })), [storageKey('active-game'), { ownerTabId: 'contrast', game }] as const)
+        await page.locator('.title-play').click()
+        await page.locator('[data-focus-id="pause-continue"]').click()
+        for (const [index, stop] of game.stops.entries()) {
+          if (index > 0) await page.locator('.next').click()
+          await expectState(page, 'question')
+          const where = `${stop.stopId} at ${size.width} × ${size.height}`
+          // Collected rather than thrown, so one run lists every scene that fails.
+          await expectReadableScreen(page, where, { rings: false }).catch((error: Error) => problems.push(error.message.split('\n').slice(0, 12).join(' ')))
+          await expectIconsStandOut(page, where, gameIcons).catch((error: Error) => problems.push(error.message.split('\n').slice(0, 12).join(' ')))
+          await page.keyboard.press('1')
+          await expectState(page, 'result')
+        }
+        await page.locator('[data-focus-id="play-leave"]').click()
+        await expect(page.locator('.title-play')).toBeVisible()
+      }
+      expect(problems).toEqual([])
+    })

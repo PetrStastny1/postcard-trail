@@ -135,13 +135,16 @@ for (const { lang, size, scene, states } of runs) {
       if (scene === 'placeholder' && state !== 'error') expect(corners.caption, `${state} the description is a rounded band of its own`).not.toContain('0px')
       const layout = await inspectPlayLayout(page)
       expect(layout.problems, `${state} ${lang} ${size.width}x${size.height} ${scene}`).toEqual([])
-      if (state !== 'error') sceneSizes.add(layout.scene)
-      // The description under a placeholder takes its share of the height from the scene.
+      // The error hides the description, and the skip shows stop 3 with a description of its own; every other state
+      // shows the first stop with the same description, so the frame keeps one size there too.
+      if (state !== 'error' && (scene === 'final' || state !== 'result-skipped')) sceneSizes.add(layout.scene)
+      // A phone keeps 100dvh − 500px for the scene (STYLE § Mezery), at least 304 px at this size; a placeholder's
+      // description gets its room on top of the frame. The older floor of 260 px for a placeholder stays as the bound
+      // that a description may never push the frame under.
       if (size.width >= 375 && size.height >= 812) expect(layout.scene).toBeGreaterThanOrEqual(scene === 'final' ? 304 : 260)
       await page.context().close()
     }
-    // The description under a placeholder takes a share of the height that changes with its text, so only final scenes keep one size.
-    if (scene === 'final') expect([...sceneSizes], 'the scene keeps its size in every state').toHaveLength(1)
+    expect([...sceneSizes], 'the scene keeps its size in every state').toHaveLength(1)
   })
 }
 

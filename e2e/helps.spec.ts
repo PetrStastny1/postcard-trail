@@ -102,6 +102,12 @@ test('the payment survives a reload: the coins are gone once and the 50:50 stays
   await page.getByRole('dialog').getByRole('button', { name: 'Continue' }).click()
   await expectState(page, 'question')
   await expect(page.locator('.choice.is-removed')).toHaveCount(2)
+  // Neither offered again for free nor paid again: the used 50:50 is disabled and opens no help window.
+  await expect(fifty(page)).toBeDisabled()
+  await expect(fifty(page)).toHaveClass(/is-used/)
+  await fifty(page).click({ force: true })
+  await expect(helpWindow(page)).toHaveCount(0)
+  expect(await eventsNamed(page, 'coins_spent')).toEqual([])
   await time(page).click()
   await expect(helpWindow(page).locator('.wallet')).toHaveText('70')
 })

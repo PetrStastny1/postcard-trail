@@ -132,6 +132,11 @@ test('every text in the serif, on every screen that has one, is SemiBold or heav
   await page.getByRole('dialog').locator('.sheet-body .primary').click()
   await expectState(page, 'result')
   await collect()
+  // The city in the bar left the serif for the system font (STYLE § Typografie), but keeps the heavy weight that held
+  // its strokes in the serif.
+  const city = await page.locator('.play-city').evaluate((node) => ({ family: getComputedStyle(node).fontFamily, weight: Number(getComputedStyle(node).fontWeight) }))
+  expect(city.weight, 'play-city').toBeGreaterThanOrEqual(600)
+  expect(city.family).not.toContain('Postcard Serif')
   await page.locator('.next').click()
   await expect(page.locator('.summary-score-value')).toBeVisible()
   await collect()
