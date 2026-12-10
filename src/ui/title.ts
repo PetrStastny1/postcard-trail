@@ -1,4 +1,5 @@
 import type { TitleTotals } from '../game/logic/collection.ts'
+import { playIcon } from '../game/render/playIcons.ts'
 import { plural, t } from '../i18n/index.ts'
 import { element, icon } from './element.ts'
 import { markMoreContent } from './moreContent.ts'
@@ -14,6 +15,9 @@ export interface TitleOptions {
   onOpenMap(): void
   onOpenCollection(): void
   onOpenSettings(): void
+  /** The balance on the Shop button. */
+  coins: number
+  onOpenShop(): void
   /** Less motion asked for: the title shows one still illustration. */
   still: boolean
 }
@@ -21,11 +25,21 @@ export interface TitleOptions {
 // Same markup as the static logo in index.html, so the loading screen and the title show the same logo; keep them in sync.
 const logoMarkup = `<span class="logo-line">Postcard</span> <span class="logo-line">Trail</span>`
 
+/** The Shop button says the balance: "Shop · (coin) 120", and a screen reader hears it as a sentence. */
+export function drawShopButton(button: HTMLElement, coins: number): void {
+  button.setAttribute('aria-label', t('title.shopSpoken', { balance: plural('summary.balanceSpoken', coins) }))
+  button.replaceChildren(
+    t('title.shop'),
+    element('span', { class: 'title-shop-dot', 'aria-hidden': 'true' }, ' · '),
+    element('span', { class: 'title-shop-balance', 'aria-hidden': 'true' }, playIcon('coin'), String(coins)),
+  )
+}
+
 /**
  * The title screen: the illustrations across the whole screen, and on a glass panel the logo, the one filled Play or
- * Continue, the ways to the other screens and the progress. The grid has room for a sixth button, Shop, in the last place.
+ * Continue, the ways to the other screens and the progress. Shop is the sixth button and carries the balance.
  */
-export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings, still }: TitleOptions): HTMLElement {
+export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings, coins, onOpenShop, still }: TitleOptions): HTMLElement {
   const logo = element('h1', { class: 'logo' })
   logo.innerHTML = logoMarkup
 
@@ -44,6 +58,11 @@ export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDail
     tile.addEventListener('click', open)
     return tile
   })
+
+  const shop = element('button', { class: 'secondary title-shop', type: 'button', 'data-focus-id': 'title-shop' })
+  drawShopButton(shop, coins)
+  shop.addEventListener('click', onOpenShop)
+  tiles.push(shop)
 
   const fact = (shown: string | (Node | string)[], spoken: string) =>
     element('li', {}, element('span', { class: 'title-fact', 'aria-hidden': 'true' }, ...(typeof shown === 'string' ? [shown] : shown)), element('span', { class: 'visually-hidden' }, spoken))

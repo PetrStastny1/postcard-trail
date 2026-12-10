@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { contrast, expectEdgesStandOut, expectIconsStandOut, expectReadableScreen, type ContrastReport } from './contrast.ts'
-import { catalog, clockStart, continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedCoins, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
+import { catalog, clockStart, continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedCoins, seedGame, seedRewards, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
 import { levels } from '../src/game/logic/levelRounds.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
@@ -318,6 +318,8 @@ for (const locale of ['en', 'cs'] as const) {
       // Only the controls on the white coin card need an edge; those over the mosaic are told by their text and icons
       // on their own surface (STYLE § Paleta).
       await expect(page.locator('[data-focus-id="summary-double"]')).toBeVisible()
+      // The row toward the next reward leads to the shop, so it is a button whose edge is measured with the others.
+      await expect(page.locator('button.reward-row')).toBeVisible()
       const edges = await page.locator('.summary-coins button:not(:disabled)').evaluateAll((buttons) => buttons.map((button) => parseFloat(getComputedStyle(button).borderTopWidth)))
       for (const edge of edges) expect(edge).toBeGreaterThan(0)
       await measureEdges(page, 'game summary')
@@ -342,6 +344,58 @@ for (const locale of ['en', 'cs'] as const) {
       await page.locator('[data-focus-id="title-daily"]').click()
       await measure(page, 'daily done')
     })
+
+    for (const size of [
+      { width: 390, height: 844 },
+      { width: 1440, height: 900 },
+      // The catalog scrolls here, so the ring must also stand clear of its fade.
+      { width: 844, height: 390 },
+    ]) {
+      const frame = `${size.width} × ${size.height}`
+
+      test(`the shop at ${frame}`, async ({ page }) => {
+        await page.setViewportSize(size)
+        await seedStorage(page, { settings })
+        await seedRewards(page, { coins: 300, purchases: { train: 50, 'brass-rail': 100 }, appearance: { marker: 'train', frame: 'white-border', cardTheme: 'plain-card' } })
+        await page.goto('/')
+        await page.locator('[data-focus-id="title-shop"]').click()
+        // 150 coins: each state of a tile is on screen, and each is chosen once for its button in the footer.
+        for (const [state, itemId] of [
+          ['using', 'train'],
+          ['owned', 'brass-rail'],
+          ['affordable', 'ticket'],
+          ['locked', 'airmail'],
+        ]) {
+          const tile = page.locator(`.shop-tile[data-item="${itemId}"]`)
+          await expect(tile).toHaveAttribute('data-state', state)
+          await tile.click()
+          const where = `shop ${frame}, ${state} chosen`
+          await measure(page, where)
+          await measureEdges(page, where)
+        }
+        // Where the catalog scrolls, its fade stands over the icons of the last row in view.
+        if (size.height > 400) await expectIconsStandOut(page, `shop ${frame}`, '.shop-tile[data-state="using"] .shop-status svg, .shop-tile[data-state="locked"] .shop-status svg, .shop-tile .reward-thumb[data-slot="marker"] svg, .shop-bar button svg, .shop-trail svg')
+      })
+
+      test(`the daily reward at ${frame}`, async ({ page }) => {
+        await page.setViewportSize(size)
+        await seedStorage(page, { settings })
+        await seedRewards(page, { coins: 120, firstPlayed: '2026-12-01', dailyClaims: { '2026-12-03': { day: 1, coins: 10, video: false }, '2026-12-04': { day: 2, coins: 15, video: false } } })
+        await installClock(page)
+        await page.goto('/')
+        await pauseClock(page)
+        await expect(page.locator('.daily-reward-window')).toBeVisible()
+        await measure(page, `daily reward ${frame}`)
+        // The edges of the two buttons and × against the white sheet.
+        await measureEdges(page, `daily reward ${frame}`)
+        await expectEdgesStandOut(page, `daily reward ${frame}, ×`, '.sheet-close')
+        await expectIconsStandOut(page, `daily reward ${frame}`, '.daily-tick svg, .daily-gift svg, .daily-video svg, .daily-reward-window .sheet-close svg')
+        // The paused clock keeps the claimed day on screen.
+        await page.locator('[data-focus-id="daily-claim"]').click()
+        await expect(page.locator('.daily-day[data-state="claimed"]')).toHaveCount(3)
+        await measure(page, `daily reward ${frame}, claimed`, { rings: false })
+      })
+    }
 
     test('the daily overview before the first catalog and the format notice on the title', async ({ page }) => {
       await seedStorage(page, { settings, 'route-migration': { formatNoticePending: true } })

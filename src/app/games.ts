@@ -5,6 +5,7 @@ import type { PlayerProgress } from '../game/logic/playerProgress.ts'
 import { doublingBonus, type CoinBreakdown } from '../game/logic/rewards.ts'
 import type { PlayerSave } from '../game/storage/playerSave.ts'
 import type { PlatformAdapter } from '../platform/types.ts'
+import { requestRewardedVideo } from './rewardedAd.ts'
 
 /**
  * A game saved in its summary phase is already finished; its completion was cut off before the rewards were stored,
@@ -71,38 +72,23 @@ export interface DoubleRequest {
 }
 
 /**
- * Asks for the video that doubles the coins of the finished game. Only the first result of the attempt counts: a late,
- * repeated or foreign one changes nothing, and the doubling itself is stored once per game (`doubleResult`), so a
- * reload or a second tab cannot add it again. Returns what gives the attempt up, for a spot that never answers.
+ * Asks for the video that doubles the coins of the finished game. The doubling itself is stored once per game
+ * (`doubleResult`), so a reload or a second tab cannot add it again.
  */
 export function requestDouble({ storage, adapter, feedback, gameId, attemptId, started, finished }: DoubleRequest): { giveUp(): void } {
-  let answered = false
-  adapter.requestRewardedAd({
-    attemptId,
+  return requestRewardedVideo<DoubleResult>({
+    adapter,
+    feedback,
     placement: 'double',
-    onStart() {
-      if (answered) return
-      feedback.muteForAd()
-      started()
-    },
-    onResult(result) {
-      if (result.attemptId !== attemptId || answered) return
-      answered = true
-      feedback.restoreAfterAd()
-      adapter.track({ name: 'rewarded_ad_outcome', placement: 'double', outcome: result.outcome })
-      if (result.outcome !== 'completed') return finished({ status: 'unavailable' })
+    attemptId,
+    started,
+    finished,
+    reward() {
       const doubled = storage.doubleResult(gameId)
-      if (doubled.status !== 'doubled') return finished({ status: 'settled' })
+      if (doubled.status !== 'doubled') return { status: 'settled' }
       adapter.track({ name: 'coins_earned', amount: doubled.bonus, reason: 'double' })
       feedback.play('coin')
-      finished({ status: 'doubled', bonus: doubled.bonus, coins: doubled.coins })
+      return { status: 'doubled', bonus: doubled.bonus, coins: doubled.coins }
     },
   })
-  return {
-    giveUp() {
-      if (answered) return
-      answered = true
-      feedback.restoreAfterAd()
-    },
-  }
 }

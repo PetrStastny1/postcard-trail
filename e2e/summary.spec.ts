@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { appearanceItems } from '../src/game/logic/appearances.ts'
 import type { Difficulty } from '../src/content/types.ts'
-import { coinBreakdown, type Wallet } from '../src/game/logic/rewards.ts'
-import { recordedEvents, savedSection, seedCoins, seedGame, seedStorage, storageKey } from './game.ts'
+import type { Wallet } from '../src/game/logic/rewards.ts'
+import { recordedEvents, savedSection, seedCoins, seedGame, seedStorage, storedBalance, storageKey } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
@@ -27,14 +27,6 @@ const waiting = (page: Page) => page.getByRole('dialog').filter({ hasText: 'Load
 const unavailable = (page: Page) => page.getByRole('dialog', { name: 'Video unavailable' })
 const events = async (page: Page, name: string) => (await recordedEvents(page)).filter((event) => event.name === name)
 
-/** The balance as the wallet section stores it: what every tab and a reload derive their balance from. */
-async function storedBalance(page: Page): Promise<number> {
-  const wallet = await savedSection<Wallet>(page, 'wallet')
-  const gained = Object.values(wallet.earned).reduce((sum, coins) => sum + coinBreakdown(coins).total, 0)
-  const spent = Object.values(wallet.helpSpent).reduce((sum, coins) => sum + coins, 0)
-  return gained - spent
-}
-
 test.describe('the coin card', () => {
   test('shows the coins of the game, the balance and the offer to double them', async ({ page }) => {
     await openSummary(page)
@@ -53,13 +45,13 @@ test.describe('the coin card', () => {
     expect(await storedBalance(page)).toBe(before + earned)
   })
 
-  test('the row toward the next reward names the cheapest item and says how many coins are missing, and is no button yet', async ({ page }) => {
+  test('the row toward the next reward names the cheapest item and says how many coins are missing, and is a button to the shop', async ({ page }) => {
     await openSummary(page, { coins: 0, correct: 4 })
     // Easy, 4 right: 8 + one star (5) + the unlocked Hard (25) = 38; the train costs 50.
     const row = card(page).locator('.reward-row')
     await expect(row).toContainText('Train')
     await expect(row).toContainText('12 coins to go')
-    expect(await row.evaluate((node) => node.tagName)).toBe('DIV')
+    expect(await row.evaluate((node) => node.tagName)).toBe('BUTTON')
     await expect(row.locator('.reward-bar i')).toHaveCSS('width', /^(?!0px)/)
   })
 
@@ -236,6 +228,30 @@ test.describe('doubling with a rewarded video', () => {
     expect(await events(page, 'rewarded_ad_outcome')).toEqual([])
     expect(await storedBalance(page)).toBe(before + earned + bonus)
   })
+
+  for (const bought of ['the goal', 'everything'] as const)
+    test(`after another tab bought ${bought}, the doubling redraws the whole row toward the next reward`, async ({ page }) => {
+      await openSummary(page, { search: '?ad=completed', coins: 2000 })
+      const row = card(page).locator('.reward-row')
+      await expect(row).toContainText('Train')
+      const purchases = Object.fromEntries(appearanceItems.filter((item) => (bought === 'the goal' ? item.id === 'train' : item.price > 0)).map((item) => [item.id, item.price]))
+      await page.evaluate(
+        ([key, purchases]) => {
+          const stored = JSON.parse(localStorage.getItem(key) as string) as { data: { purchases: Record<string, number> } }
+          stored.data.purchases = purchases
+          localStorage.setItem(key, JSON.stringify(stored))
+        },
+        [storageKey('wallet'), purchases] as const,
+      )
+      await doubleButton(page).click()
+      await expect(card(page).locator('.coins-doubled')).toBeVisible()
+      if (bought === 'everything') return expect(row).toHaveCount(0)
+      await expect(row).toContainText('Brass rail')
+      await expect(row.locator('.reward-thumb')).toHaveCount(1)
+      await expect(row.locator('.reward-thumb')).toHaveAttribute('data-item', 'brass-rail')
+      await row.click()
+      await expect(page.locator('.shop-tile[data-item="brass-rail"]')).toHaveAttribute('aria-pressed', 'true')
+    })
 
   test('a game another tab doubles during the video is doubled once', async ({ page }) => {
     await openSummary(page, { search: '?ad=completed' })

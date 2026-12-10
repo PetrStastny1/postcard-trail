@@ -4,6 +4,7 @@ import type { Catalog, Difficulty, Locale, Route, Stop } from '../src/content/ty
 import { dailyChallenge, startDailyGame, type DailyQuestionResult } from '../src/game/logic/dailyChallenge.ts'
 import { startLevelGame, type GameQuestion, type GameState } from '../src/game/logic/game.ts'
 import { firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
+import { coinBreakdown, type Wallet } from '../src/game/logic/rewards.ts'
 import type { StopOutcome } from '../src/game/logic/run.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
 
@@ -122,32 +123,87 @@ export async function continueGame(page: Page) {
 
 let seedings = 0
 
+/** UTC days the tests install their clocks at, besides the real one. */
+const seededClockDays = ['2026-11-30', '2026-12-05', '2026-12-10']
+
 /** Writes saved sections before the first load only, so a reload keeps what the game saved since. Calls add up. */
 export async function seedStorage(page: Page, sections: Record<string, unknown>) {
   await page.addInitScript(
-    ([flag, entries]) => {
+    ([flag, entries, firstPlayedKey, walletKey, clockDays]) => {
       if (sessionStorage.getItem(flag)) return
       sessionStorage.setItem(flag, '1')
       for (const [key, data] of entries) localStorage.setItem(key, JSON.stringify({ version: 1, data }))
+      // The seeded player starts playing today, so the screens these tests open are not covered by the daily reward,
+      // which comes from the 2nd day (the tests of the reward itself seed their own first day).
+      const today = new Date().toISOString().slice(0, 10)
+      if (localStorage.getItem(firstPlayedKey) === null) localStorage.setItem(firstPlayedKey, JSON.stringify({ version: 2, data: today }))
+      // The saved games these tests start began at 1 ms, which would make the first day of playing 1970 and so offer
+      // the reward on the title they come back to. A claim of 0 coins marks today, and the days the tests set their
+      // clocks to, as claimed without paying anything.
+      if (localStorage.getItem(walletKey) === null) {
+        const dailyClaims = Object.fromEntries([today, ...clockDays].map((day) => [day, { day: 1, coins: 0, video: false }]))
+        localStorage.setItem(walletKey, JSON.stringify({ version: 2, data: { earned: {}, helpSpent: {}, dailyClaims, purchases: {} } }))
+      }
     },
-    [`seeded-${++seedings}`, Object.entries(sections).map(([section, data]) => [storageKey(section), data] as const)] as const,
+    [
+      `seeded-${++seedings}`,
+      Object.entries(sections).map(([section, data]) => [storageKey(section), data] as const),
+      storageKey('first-played'),
+      storageKey('wallet'),
+      seededClockDays,
+    ] as const,
   )
 }
 
+export interface RewardsSeed {
+  coins?: number
+  purchases?: Record<string, number>
+  /** UTC dates of the daily rewards already claimed, with the day of the series each paid. */
+  dailyClaims?: Record<string, { day: number; coins: number; video: boolean }>
+  /** The first UTC date of playing; the daily reward is offered from the day after. */
+  firstPlayed?: string
+  appearance?: { marker: string; frame: string; cardTheme: string }
+}
+
 /**
- * Gives the player this many coins, as one finished game that earned them, before the first load only. The wallet is a
- * version 2 section, which `seedStorage` does not write.
+ * Seeds the reward sections, which are version 2 and so not written by `seedStorage`, before the first load only: the
+ * coins as one finished game that earned them, what was bought and used, the daily rewards claimed and the first day of
+ * playing. Calls add up.
  */
-export async function seedCoins(page: Page, coins: number, purchases: Record<string, number> = {}) {
-  const wallet = { earned: { 'seeded-coins': { answers: coins, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases }
+export async function seedRewards(page: Page, { coins = 0, purchases = {}, dailyClaims = {}, firstPlayed, appearance }: RewardsSeed) {
+  const wallet = { earned: coins > 0 ? { 'seeded-coins': { answers: coins, stars: 0, pieces: 0, unlock: 0, doubled: false } } : {}, helpSpent: {}, dailyClaims, purchases }
+  const sections: [string, unknown][] = [[storageKey('wallet'), wallet]]
+  if (firstPlayed) sections.push([storageKey('first-played'), firstPlayed])
+  if (appearance) sections.push([storageKey('appearance'), appearance])
   await page.addInitScript(
-    ([flag, key, data]) => {
+    ([flag, entries, walletKey, clockDays, offered]) => {
       if (sessionStorage.getItem(flag)) return
       sessionStorage.setItem(flag, '1')
-      localStorage.setItem(key, JSON.stringify({ version: 2, data }))
+      for (const [key, data] of entries) {
+        // A test that does not name the first day of playing is not about the daily reward: see `seedStorage`.
+        if (key === walletKey && !offered) {
+          const today = new Date().toISOString().slice(0, 10)
+          const quiet = Object.fromEntries([today, ...clockDays].map((day) => [day, { day: 1, coins: 0, video: false }]))
+          localStorage.setItem(key, JSON.stringify({ version: 2, data: { ...(data as object), dailyClaims: { ...quiet, ...(data as { dailyClaims: object }).dailyClaims } } }))
+        } else localStorage.setItem(key, JSON.stringify({ version: 2, data }))
+      }
     },
-    [`seeded-${++seedings}`, storageKey('wallet'), wallet] as const,
+    [`seeded-${++seedings}`, sections, storageKey('wallet'), seededClockDays, firstPlayed !== undefined] as const,
   )
+}
+
+/** Gives the player this many coins, as one finished game that earned them, before the first load only. */
+export async function seedCoins(page: Page, coins: number, purchases: Record<string, number> = {}) {
+  await seedRewards(page, { coins, purchases })
+}
+
+/** The balance as the wallet section stores it: what every tab and a reload derive their balance from. */
+export async function storedBalance(page: Page): Promise<number> {
+  const wallet = await savedSection<Wallet>(page, 'wallet')
+  const gained = Object.values(wallet.earned).reduce((sum, coins) => sum + coinBreakdown(coins).total, 0)
+  const claimed = Object.values(wallet.dailyClaims).reduce((sum, claim) => sum + claim.coins, 0)
+  const spent = Object.values(wallet.helpSpent).reduce((sum, coins) => sum + coins, 0) + Object.values(wallet.purchases).reduce((sum, price) => sum + price, 0)
+  return gained + claimed - spent
 }
 
 export const playState = (page: Page) => page.locator('.play')

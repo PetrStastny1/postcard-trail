@@ -53,7 +53,7 @@ test.describe('title screen', () => {
     expect((await play.boundingBox())?.height).toBe(64)
     const menu = page.locator('.title-menu button')
     await expect(play).toHaveText('Play · Easy')
-    await expect(menu).toHaveText(['Levels', 'Daily challenge', 'Map', 'Collection', 'Settings'])
+    await expect(menu).toHaveText(['Levels', 'Daily challenge', 'Map', 'Collection', 'Settings', 'Shop · 0'])
     const playBox = await play.boundingBox()
     const menuBox = await page.locator('.title-menu').boundingBox()
     expect(menuBox!.y).toBeGreaterThan(playBox!.y)
@@ -351,7 +351,7 @@ test.describe('settings', () => {
 
     await dialog.getByRole('button', { name: 'Zavřít' }).click()
     await expect(page.getByRole('button', { name: 'Nastavení' })).toBeFocused()
-    await expect(page.locator('.title-menu button')).toHaveText(['Úrovně', 'Denní výzva', 'Mapa', 'Sbírka', 'Nastavení'])
+    await expect(page.locator('.title-menu button')).toHaveText(['Úrovně', 'Denní výzva', 'Mapa', 'Sbírka', 'Nastavení', 'Obchod · 0'])
     await expect(page.locator('.title-play')).toBeVisible()
     await expect(page.locator('.title-progress li')).toHaveText(['pohlednice 0/20Pohlednice 0 z 20', 'sbírka 0/60Sbírka 0 z 60', '00 hvězd celkem', 'série 0 dní'])
 

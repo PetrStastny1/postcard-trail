@@ -1,0 +1,597 @@
+/*
+ * The shop and the window of the daily reward (STYLE § Obchod, § Denní odměna). Sizes come from the --shop-* and
+ * --daily-* tokens, which set them for each frame. The preview wears the looks through the classes and attributes of
+ * the game screen (`.scene-frame`, `.trail-stop`, `.card`, `data-frame`, `data-card`); this file only lays them out.
+ */
+
+/* ---------- The Shop button on the title ---------- */
+
+.title-shop {
+  gap: var(--space-1-5);
+}
+
+.title-shop-balance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.title-shop .coin {
+  width: var(--title-shop-coin);
+  height: var(--title-shop-coin);
+}
+
+/* ---------- The screen ---------- */
+
+.shop-screen > .shop-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--shop-gap);
+  overflow: hidden;
+}
+
+.shop-bar .window-title {
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.shop-balance {
+  --wallet-height: calc(var(--icon-hit) - var(--space-3));
+  background: var(--mist);
+}
+
+/* ---------- The preview ---------- */
+
+.shop-preview {
+  --route-dot: var(--shop-route-dot);
+  --route-dot-now: calc(var(--shop-route-dot) * 1.35);
+  min-width: 0;
+  padding: var(--shop-preview-pad);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-sheet);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.shop-stage {
+  display: grid;
+  grid-template-columns: var(--shop-scene) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--shop-gap) var(--shop-preview-pad);
+  align-items: start;
+}
+
+.shop-stage.is-changing .shop-scene,
+.shop-stage.is-changing .shop-route,
+.shop-stage.is-changing .shop-card {
+  animation: shop-preview-in 200ms var(--ease) both;
+}
+
+@keyframes shop-preview-in {
+  from {
+    opacity: 0.4;
+  }
+}
+
+.shop-scene {
+  display: flex;
+  grid-row: 1 / 3;
+  align-items: center;
+  justify-content: center;
+  width: var(--shop-scene);
+  height: var(--shop-scene);
+  container-type: size;
+}
+
+.shop-scene .scene-art {
+  animation: none;
+  object-fit: cover;
+}
+
+.shop-route {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  min-height: var(--route-dot-now);
+}
+
+.shop-trail {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.shop-trail::before {
+  right: calc(var(--route-dot-now) / 2);
+  left: calc(var(--route-dot) / 2);
+}
+
+.shop-card {
+  grid-area: 2 / 2;
+  min-height: 0;
+  padding: var(--shop-card-pad);
+}
+
+.shop-card .card-meta {
+  margin-bottom: var(--space-1);
+}
+
+.shop-card .question {
+  font-size: var(--shop-question);
+}
+
+/* ---------- The catalog ---------- */
+
+.shop-catalog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--shop-footer-gap);
+  min-height: 0;
+  padding: var(--shop-catalog-pad);
+}
+
+.shop-sections {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--shop-section-gap);
+  min-height: 0;
+  /* The room for the focus ring of the outer tiles and the jump of a bought one; the margin takes it back. */
+  margin: calc(var(--shop-ring-room) * -1);
+  padding: var(--shop-ring-room);
+  scroll-padding-top: var(--shop-ring-room);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.shop-section {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--shop-heading-gap);
+}
+
+.shop-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--shop-tile-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shop-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: var(--shop-tile-height);
+  padding: var(--shop-tile-pad);
+  border: var(--border) solid transparent;
+  border-radius: var(--shop-tile-radius);
+  background: var(--mist);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform var(--duration-press) var(--ease),
+    box-shadow var(--duration-press) var(--ease);
+}
+
+@media (hover: hover) {
+  .shop-tile:hover {
+    transform: translateY(calc(var(--space-0-5) * -1));
+  }
+}
+
+.shop-tile:active {
+  transform: scale(0.97);
+}
+
+.shop-tile[data-state='using'] {
+  background: var(--sheet);
+  border-color: var(--mist);
+}
+
+.shop-tile[aria-pressed='true'] {
+  background: var(--sheet);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 var(--hairline) var(--accent-ledge);
+}
+
+/* The chosen tile keeps the halo of the focus, without which the white ring is lost on the white card. */
+.shop-tile[aria-pressed='true']:focus-visible {
+  box-shadow: var(--focus-halo-b);
+}
+
+.shop-tile.is-bought {
+  animation: shop-bought var(--duration-pop) var(--spring);
+}
+
+@keyframes shop-bought {
+  40% {
+    transform: translateY(calc(var(--space-1-5) * -1)) scale(1.06);
+  }
+}
+
+.shop-tile .reward-thumb {
+  --thumb: var(--shop-thumb);
+}
+
+.shop-tile .reward-thumb[data-slot='cardTheme'] {
+  width: calc(var(--thumb) * 1.1);
+  height: calc(var(--thumb) * 0.78);
+}
+
+.shop-tile .reward-thumb[data-slot='cardTheme']::after {
+  content: '';
+  position: absolute;
+  inset: auto 25% 26% 16%;
+  height: var(--space-1);
+  border-radius: var(--radius-label);
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+.shop-tile .reward-thumb[data-item='white-border'] img {
+  box-shadow: 0 0 0 var(--scene-rim) var(--tile-rim);
+}
+
+.shop-name {
+  font-size: var(--shop-name);
+  font-weight: var(--weight-heavy);
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.shop-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--space-4);
+  font-size: var(--shop-status);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-strong);
+  line-height: 1;
+}
+
+.shop-status svg {
+  width: var(--shop-lock);
+  height: var(--shop-lock);
+}
+
+.shop-status .coin {
+  width: var(--glyph-chip);
+  height: var(--glyph-chip);
+}
+
+.shop-tile[data-state='using'] .shop-status {
+  gap: var(--space-0-5);
+  color: var(--correct);
+  font-size: var(--shop-using);
+}
+
+.shop-tile[data-state='using'] .shop-status svg {
+  width: var(--shop-check);
+  height: var(--shop-check);
+}
+
+.shop-tile[data-state='locked'] .shop-status {
+  color: var(--ink-soft);
+}
+
+/* ---------- The footer: the chosen item and its one main button ---------- */
+
+.shop-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shop-footer-gap);
+}
+
+.shop-selected {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.shop-selected b {
+  font-size: var(--shop-footer-name);
+  font-weight: var(--weight-heavy);
+}
+
+.shop-selected small {
+  color: var(--ink-soft);
+  font-size: var(--shop-footer-kind);
+  font-weight: var(--weight-label);
+}
+
+.shop-action {
+  flex: 0 0 auto;
+  min-width: var(--shop-action-min);
+  max-width: 64%;
+  white-space: nowrap;
+}
+
+.shop-action .coin {
+  width: var(--glyph);
+  height: var(--glyph);
+}
+
+.shop-footer > .shop-action {
+  padding-inline: var(--space-4);
+}
+
+.shop-action[data-disabled] {
+  --face: var(--mist);
+  --rim: var(--ink-soft);
+  --ledge-color: transparent;
+  border-style: dashed;
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+/* ---------- Landscape: the preview on the left, the catalog on the right ---------- */
+
+@media (min-aspect-ratio: 1/1) {
+  .shop-screen > .shop-body {
+    grid-template-columns: var(--shop-preview-col) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .shop-preview {
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .shop-stage {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-items: stretch;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .shop-scene {
+    grid-row: auto;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: var(--shop-preview-pad);
+  }
+
+  .shop-route {
+    grid-area: auto;
+    padding-inline: var(--space-1);
+  }
+
+  .shop-card {
+    grid-area: auto;
+  }
+
+  .shop-screen > .window-bar {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--screen-title-max)) minmax(max-content, 1fr);
+  }
+}
+
+/* The footer of a landscape frame keeps the button at the right. */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  .shop-tile {
+    gap: var(--space-0-5);
+  }
+
+  .shop-sections.has-more {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+  }
+}
+
+/* ---------- A computer ---------- */
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .shop-scene {
+    padding: 0;
+  }
+
+  .shop-sections {
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------- The window of the daily reward ---------- */
+
+dialog.window.daily-reward-window {
+  width: min(calc(100% - 2 * var(--space-4)), var(--narrow-sheet-width));
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  dialog.window.daily-reward-window {
+    width: 35rem;
+  }
+}
+
+.daily-streak {
+  font-size: var(--type-control);
+}
+
+.daily-days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--daily-reward-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daily-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--daily-day-height);
+  padding: var(--space-1-5);
+  border: var(--border) solid transparent;
+  border-radius: var(--daily-day-radius);
+  background: var(--mist);
+  text-align: center;
+}
+
+.daily-day[data-day='7'] {
+  grid-column: span 2;
+}
+
+.daily-day[data-state='claimed'] {
+  background: var(--sheet);
+  border-color: var(--mist);
+}
+
+.daily-day[data-state='today'] {
+  background: var(--sheet);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 var(--hairline) var(--accent-ledge);
+}
+
+.daily-day-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0-5);
+}
+
+.daily-day-body small {
+  font-size: var(--daily-day-label);
+  font-weight: var(--weight-strong);
+}
+
+.daily-day-body b {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--daily-day-amount);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-heavy);
+}
+
+.daily-day-body .coin {
+  width: var(--daily-coin);
+  height: var(--daily-coin);
+}
+
+.daily-gift svg {
+  width: var(--daily-gift);
+  height: var(--daily-gift);
+}
+
+.daily-tick {
+  position: absolute;
+  top: calc(var(--daily-tick) / -3);
+  right: calc(var(--daily-tick) / -3);
+  display: grid;
+  place-items: center;
+  width: var(--daily-tick);
+  height: var(--daily-tick);
+  border-radius: 50%;
+  background: var(--correct);
+  color: var(--on-fill);
+}
+
+.daily-tick svg {
+  width: 62%;
+  height: 62%;
+  stroke-width: 3;
+}
+
+.daily-day.is-claiming .daily-tick {
+  animation: shop-bought var(--duration-pop) var(--spring);
+}
+
+.daily-reward-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.daily-claim .coin {
+  width: var(--glyph);
+  height: var(--glyph);
+}
+
+.daily-body :is(.daily-claim, .daily-video)[data-disabled] {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* A low frame: the week in one row and the two buttons side by side, the main one first. */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  dialog.window.daily-reward-window {
+    width: min(calc(100% - 2 * var(--space-4)), 34rem);
+  }
+
+  .daily-days {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .daily-day[data-day='7'] {
+    grid-column: auto;
+  }
+
+  .daily-gift {
+    display: none;
+  }
+
+  .daily-day {
+    padding: var(--space-0-5);
+  }
+
+  .daily-day-body b .coin {
+    display: none;
+  }
+
+  .daily-reward-actions {
+    flex-direction: row;
+  }
+
+  .daily-reward-actions > * {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* ---------- Less motion: the states are final at once (STYLE § Pohyb) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-screen *,
+  .daily-reward-window * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:root[data-reduced-motion='true'] .shop-screen *,
+:root[data-reduced-motion='true'] .daily-reward-window * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* The row that leads to the shop has the arrow beside its text, so a long note wraps instead of being cut. */
+button.reward-row .reward-text small {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
