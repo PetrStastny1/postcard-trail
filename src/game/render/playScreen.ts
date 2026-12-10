@@ -6,7 +6,7 @@ import { markMoreContent } from '../../ui/moreContent.ts'
 import type { Appearance } from '../logic/appearances.ts'
 import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
-import { currentStop, type HelpOffer, type QuestionHelp } from '../logic/run.ts'
+import { currentStop, type HelpOffer, type QuestionHelp, type StopOutcome } from '../logic/run.ts'
 import { playIcon, playIconButton, playIcons, type PlayIcon } from './playIcons.ts'
 
 export type SceneStatus = 'loading' | 'ready' | 'error'
@@ -113,6 +113,24 @@ const lowFrame = '(orientation: landscape) and (max-height: 380px)'
 
 const lastSeconds = 5000
 
+const verdicts = {
+  correct: { icon: 'check', key: 'play.verdict.correct' },
+  wrong: { icon: 'close', key: 'play.verdict.wrong' },
+  timeout: { icon: 'timer', key: 'play.verdict.timeout' },
+  skipped: { icon: 'clapperboard', key: 'play.verdict.skipped' },
+} as const satisfies Record<StopOutcome, { icon: PlayIcon; key: MessageKey }>
+
+/** The verdict with the streak it keeps, and the sentence about the place. */
+function resultLines(outcome: StopOutcome, streak: number, sentence: string): HTMLElement[] {
+  const { icon, key } = verdicts[outcome]
+  const streakNote =
+    (outcome === 'correct' || outcome === 'skipped') && streak >= 2 ? [element('span', { class: 'result-streak' }, playIcon('flame'), `${t('play.streak')} ${streak}`)] : []
+  return [
+    element('p', { class: 'result-verdict' }, playIcon(icon, 'result-icon'), element('span', { class: 'result-word' }, t(key)), ...streakNote),
+    element('p', { class: 'result-sentence' }, sentence),
+  ]
+}
+
 /**
  * The question and result screen (docs/design/STYLE.md, variant B): the blurred scene is the backdrop, the bar and the
  * route sit on glass, the question is a card that turns into the result, and the choices are tiles under the scene.
@@ -198,28 +216,16 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   let backdropSource = ''
   let lastView: PlayView | undefined
 
-  /** A card that is too small for its question or result (a long text on a low frame) sets its text smaller. */
-  function fitCard(): void {
-    card.classList.remove('is-tight')
-    const style = getComputedStyle(card)
-    const shown = result.hasChildNodes() ? result : ask
-    const needed = shown.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
-    card.classList.toggle('is-tight', needed > card.clientHeight + 1)
-  }
-
-  /** A choice name never breaks inside a word: one that does not fit two columns is set smaller, in two steps, and then the grid stacks. */
+  /**
+   * A choice name never breaks inside a word and the type never gets smaller: a tile grows with a name of more lines, and
+   * a name with a word too long for two columns stacks the grid into one column.
+   */
   function fitChoices(): void {
-    const overflowing = () =>
-      [...choices.querySelectorAll<HTMLElement>('.choice-label')].some((label) => getComputedStyle(label).visibility !== 'hidden' && label.scrollWidth > label.clientWidth + 1)
-    choices.classList.remove('is-small', 'is-tiny', 'is-stacked')
-    for (const size of ['is-small', 'is-tiny']) {
-      if (!overflowing()) return
-      choices.classList.remove('is-small')
-      choices.classList.add(size)
-    }
-    if (!overflowing()) return
-    choices.classList.remove('is-tiny')
-    choices.classList.add('is-stacked')
+    choices.classList.remove('is-stacked')
+    const tooWide = [...choices.querySelectorAll<HTMLElement>('.choice-label')].some(
+      (label) => getComputedStyle(label).visibility !== 'hidden' && label.scrollWidth > label.clientWidth + 1,
+    )
+    choices.classList.toggle('is-stacked', tooWide)
   }
 
   const lowFrameQuery = matchMedia(lowFrame)
@@ -234,8 +240,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   }
 
   new ResizeObserver(() => {
-    fitCard()
     fitChoices()
+    if (lastView && root.dataset.state !== 'result') measureAnswerRoom(lastView)
     if (lastView) drawStake(lastView)
   }).observe(root)
   markMoreContent(main)
@@ -327,23 +333,22 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
   function showResult(view: PlayView): void {
     const { game: run, stop, locale } = view
-    const stopResult = run.results[run.stopIndex]
-    const verdict = {
-      correct: { icon: 'check', key: 'play.verdict.correct' },
-      wrong: { icon: 'close', key: 'play.verdict.wrong' },
-      timeout: { icon: 'timer', key: 'play.verdict.timeout' },
-      skipped: { icon: 'clapperboard', key: 'play.verdict.skipped' },
-    } as const satisfies Record<typeof stopResult.outcome, { icon: PlayIcon; key: MessageKey }>
-    const { icon: verdictIcon, key: verdictKey } = verdict[stopResult.outcome]
-    root.dataset.verdict = stopResult.outcome
-    const streakNote =
-      (stopResult.outcome === 'correct' || stopResult.outcome === 'skipped') && run.streak >= 2
-        ? [element('span', { class: 'result-streak' }, playIcon('flame'), `${t('play.streak')} ${run.streak}`)]
-        : []
-    result.replaceChildren(
-      element('p', { class: 'result-verdict' }, playIcon(verdictIcon, 'result-icon'), element('span', { class: 'result-word' }, t(verdictKey)), ...streakNote),
-      element('p', { class: 'result-sentence' }, stop.feedback[locale]),
-    )
+    const { outcome } = run.results[run.stopIndex]
+    root.dataset.verdict = outcome
+    result.replaceChildren(...resultLines(outcome, run.streak, stop.feedback[locale]))
+  }
+
+  /**
+   * The height the result will take in the card, measured before the answer with the longest verdict and a streak, and
+   * kept by the question card on a phone so the scene does not move when the card turns. The probe is gone before the
+   * frame is painted, so the sentence is never on screen before the answer.
+   */
+  function measureAnswerRoom(view: PlayView): void {
+    const probeResult = element('div', { class: 'result', style: 'display: block' }, ...resultLines('timeout', view.game.streak + 1, view.stop.feedback[view.locale]))
+    const probe = element('section', { class: 'card', 'aria-hidden': 'true', style: `position: absolute; visibility: hidden; width: ${card.offsetWidth}px` }, probeResult)
+    main.append(probe)
+    card.style.setProperty('--answer-room', `${probe.getBoundingClientRect().height}px`)
+    probe.remove()
   }
 
   /** The new piece is slapped onto the scene as a sticker, in the place of the stake chip. */
@@ -435,6 +440,9 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const state: PlayState =
       sceneState.status !== 'ready' ? sceneState.status : run.phase === 'feedback' ? 'result' : run.phase === 'question' ? 'question' : 'loading'
     const enteringResult = state === 'result' && (root.dataset.state !== 'result' || rebuilt)
+    // The result card keeps at least the question card's height, so on a phone the scene stays where it was.
+    if (enteringResult) card.style.setProperty('--asked-height', `${card.getBoundingClientRect().height}px`)
+    else if (state !== 'result') card.style.removeProperty('--asked-height')
     root.dataset.state = state
     root.dataset.untimed = String(run.untimed)
     root.dataset.frame = view.appearance.frame
@@ -482,8 +490,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     if (state !== 'result') result.replaceChildren()
     if (enteringResult) showResult(view)
     // Before the scroll: measuring unstacks the choices for a moment, and the shorter content would clamp it.
-    fitCard()
     fitChoices()
+    if (state !== 'result') measureAnswerRoom(view)
     if (enteringResult) {
       main.scrollTo(0, main.scrollHeight)
       next.focus({ preventScroll: true })

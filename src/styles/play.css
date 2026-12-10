@@ -1,15 +1,12 @@
 /*
- * Game screen and the windows over it, variant B "Window onto the city" (docs/design/STYLE.md, FEEL.md). Values come only
- * from tokens.css; the prototype docs/design/variants/b/index.html is the look, never the code.
+ * Game screen and the windows over it, variant B "Window onto the city" (docs/design/STYLE.md, FEEL.md). Colours, type,
+ * spacing, radii and sizes come only from tokens.css, which sets them for each frame; the prototype
+ * docs/design/variants/b/index.html is the look, never the code. Media conditions cannot read custom properties, so the
+ * frame limits are written out; the few one-off geometric values left (the stamp's perforation, the confetti, the 3D
+ * turn of the card) say why where they stand.
  */
 
 /* ---------- Materials ---------- */
-
-.play,
-.game-window {
-  --glass-blur: blur(16px) saturate(1.4);
-  --focus-shadow: 0 0 0 9px var(--ink-deep);
-}
 
 .play .glass,
 .play-pill,
@@ -27,8 +24,9 @@
 
 /* Where the browser cannot blur behind the glass, it is almost opaque instead (STYLE § Materiály). */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .play {
-    --glass: rgb(255 255 255 / 92%);
+  .play,
+  .game-window {
+    --glass: var(--glass-solid);
   }
 }
 
@@ -61,16 +59,17 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(18 50 77 / 18%), rgb(18 50 77 / 50%));
+  background: var(--backdrop-veil);
 }
 
+/* Larger than the frame, so the blur has no soft edge inside it. */
 .play-backdrop-art {
   position: absolute;
   inset: -10%;
   width: 120%;
   height: 120%;
   object-fit: cover;
-  filter: blur(34px) saturate(1.35);
+  filter: var(--backdrop-blur);
   animation: backdrop-in var(--duration-scene-in) var(--ease-out) both;
 }
 
@@ -86,9 +85,9 @@
 
 .play :focus-visible,
 .game-window :focus-visible {
-  outline: 4px solid #fff;
-  outline-offset: 2px;
-  box-shadow: var(--focus-shadow);
+  outline: var(--focus-width) solid var(--focus-line);
+  outline-offset: var(--focus-gap);
+  box-shadow: var(--focus-halo-b);
 }
 
 /* ---------- Buttons: solid, with a ledge that the press takes away ---------- */
@@ -101,18 +100,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
   min-height: var(--icon-hit);
-  padding: 0 18px;
-  border: 2px solid var(--rim);
+  padding: 0 var(--space-4-5);
+  border: var(--border) solid var(--rim);
   border-radius: var(--radius-full);
   background: var(--face);
   color: var(--ink);
   box-shadow: 0 var(--ledge) 0 var(--ledge-color);
-  font-size: 16px;
-  font-weight: 750;
-  line-height: 1.15;
+  font-size: var(--type-control);
+  font-weight: var(--weight-control);
+  line-height: var(--leading-tight);
   transition:
     transform var(--duration-press) var(--ease),
     box-shadow var(--duration-press) var(--ease);
@@ -121,8 +120,8 @@
 @media (hover: hover) {
   .play .play-button:not(:disabled):hover,
   .game-window .play-button:not(:disabled):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 0 var(--ledge-color);
+    transform: translateY(calc(var(--lift) * -1));
+    box-shadow: 0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-color);
   }
 }
 
@@ -136,7 +135,7 @@
 .game-window .play-button:focus-visible {
   box-shadow:
     0 var(--ledge) 0 var(--ledge-color),
-    var(--focus-shadow);
+    var(--focus-halo-b);
 }
 
 .play .play-button.primary,
@@ -144,9 +143,9 @@
   --face: var(--accent);
   --rim: var(--accent-ledge);
   --ledge-color: var(--accent-ledge);
-  min-height: 58px;
-  font-size: 19px;
-  font-weight: 800;
+  min-height: var(--primary-hit);
+  font-size: var(--type-primary);
+  font-weight: var(--weight-strong);
 }
 
 .play-icon {
@@ -156,8 +155,8 @@
 }
 
 .play-icon svg {
-  width: 24px;
-  height: 24px;
+  width: var(--glyph);
+  height: var(--glyph);
 }
 
 /* The coin is a game object, not an interface icon: its colours come from the palette. */
@@ -187,7 +186,7 @@
   height: var(--icon-hit);
   min-height: var(--icon-hit);
   padding: 0;
-  border: 1px solid var(--glass-rim);
+  border: var(--hairline) solid var(--glass-rim);
   border-radius: var(--radius-full);
   background: var(--glass);
   color: var(--ink);
@@ -199,8 +198,8 @@
 
 @media (hover: hover) {
   .play-icon-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 0 var(--ledge-white);
+    transform: translateY(calc(var(--lift) * -1));
+    box-shadow: 0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-white);
   }
 }
 
@@ -212,12 +211,12 @@
 .play-icon-button:focus-visible {
   box-shadow:
     0 var(--ledge) 0 var(--ledge-white),
-    var(--focus-shadow);
+    var(--focus-halo-b);
 }
 
 .play-icon-button svg {
-  width: 24px;
-  height: 24px;
+  width: var(--glyph);
+  height: var(--glyph);
 }
 
 /* ---------- Bar: close, the city and the count in a glass pill, pause; the trail under it on a phone ---------- */
@@ -226,7 +225,7 @@
   position: relative;
   display: grid;
   grid-template-columns: var(--icon-hit) minmax(0, 1fr) var(--icon-hit);
-  grid-template-rows: var(--bar-height) 40px;
+  grid-template-rows: var(--bar-height) var(--trail-height);
   align-items: center;
   column-gap: var(--bar-gap);
   row-gap: var(--bar-gap);
@@ -250,19 +249,19 @@
   grid-area: 1 / 2;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
-  height: 48px;
-  padding: 0 18px;
-  border: 1px solid var(--glass-rim);
-  border-radius: 24px;
+  height: var(--pill-height);
+  padding: 0 var(--space-4-5);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
   background: var(--glass);
 }
 
 .play-city {
   overflow: hidden;
-  font-size: 17px;
-  font-weight: 800;
+  font-size: var(--type-city);
+  font-weight: var(--weight-strong);
   line-height: 1.1;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -271,8 +270,8 @@
 .play-count {
   margin-left: auto;
   color: var(--ink-soft);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--type-count);
+  font-weight: var(--weight-label);
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -284,22 +283,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 40px;
+  height: var(--trail-height);
   margin: 0;
-  padding: 0 10px;
-  border: 1px solid var(--glass-rim);
-  border-radius: 20px;
+  padding: 0 var(--space-2-5);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
   background: var(--glass);
   list-style: none;
 }
 
+/* The line runs between the centres of the first and the last stop. */
 .trail::before {
   content: '';
   position: absolute;
   top: 50%;
-  right: 22px;
-  left: 22px;
-  border-top: 2px dashed var(--route-line);
+  right: calc(var(--space-2-5) + var(--route-dot) / 2);
+  left: calc(var(--space-2-5) + var(--route-dot) / 2);
+  border-top: var(--border) dashed var(--route-line);
 }
 
 .trail-stop {
@@ -311,8 +311,8 @@
   height: var(--route-dot);
   border-radius: 50%;
   background: var(--sheet);
-  color: #fff;
-  box-shadow: 0 0 0 2px var(--sheet);
+  color: var(--on-fill);
+  box-shadow: 0 0 0 var(--route-ring) var(--sheet);
 }
 
 .trail-stop svg {
@@ -332,14 +332,15 @@
 
 /* A skipped question leaves an empty circle with a dashed edge: it neither right nor wrong. */
 .trail-stop.is-skipped {
-  border: 2px dashed var(--ink-soft);
+  border: var(--border) dashed var(--ink-soft);
   background: var(--sheet);
 }
 
+/* Stops ahead are 60 % of a played one (STYLE § Trasa). */
 .trail-stop.ahead {
   width: calc(var(--route-dot) * 0.6);
   height: calc(var(--route-dot) * 0.6);
-  box-shadow: inset 0 0 0 2px var(--route-line);
+  box-shadow: inset 0 0 0 var(--route-ring) var(--route-line);
 }
 
 .trail-stop.current {
@@ -348,8 +349,8 @@
   background: var(--accent);
   color: var(--ink);
   box-shadow:
-    0 0 0 2px var(--ink),
-    0 0 0 5px var(--accent-halo);
+    0 0 0 var(--route-ring) var(--ink),
+    0 0 0 var(--route-halo) var(--accent-halo);
 }
 
 .trail-stop.current svg {
@@ -359,29 +360,29 @@
 .trail-stop.current.is-correct,
 .trail-stop.current.is-wrong,
 .trail-stop.current.is-timeout {
-  color: #fff;
-  animation: pop 260ms var(--spring);
+  color: var(--on-fill);
+  animation: pop var(--duration-pop) var(--spring);
 }
 
 .trail-stop.current.is-correct {
   background: var(--correct);
   box-shadow:
-    0 0 0 2px var(--sheet),
-    0 0 0 5px var(--correct-halo);
+    0 0 0 var(--route-ring) var(--sheet),
+    0 0 0 var(--route-halo) var(--correct-halo);
 }
 
 .trail-stop.current.is-wrong,
 .trail-stop.current.is-timeout {
   background: var(--wrong);
   box-shadow:
-    0 0 0 2px var(--sheet),
-    0 0 0 5px var(--wrong-halo);
+    0 0 0 var(--route-ring) var(--sheet),
+    0 0 0 var(--route-halo) var(--wrong-halo);
 }
 
 .trail-stop.current.is-skipped {
   box-shadow:
-    0 0 0 2px var(--sheet),
-    0 0 0 5px var(--route-line);
+    0 0 0 var(--route-ring) var(--sheet),
+    0 0 0 var(--route-halo) var(--route-line);
 }
 
 @keyframes pop {
@@ -390,14 +391,14 @@
   }
 }
 
-/* Brief §6: the third question shows how the marker moves along the route. */
+/* Brief §6: the third question shows how the marker moves along the route; the screen measures the step. */
 .trail[data-advance] .current {
-  animation: trail-advance 600ms var(--ease);
+  animation: trail-advance var(--duration-trail-step) var(--ease);
 }
 
 @keyframes trail-advance {
   from {
-    transform: translateX(calc(var(--trail-step, 40px) * -1));
+    transform: translateX(calc(var(--trail-step, 0px) * -1));
   }
 }
 
@@ -409,19 +410,19 @@
   position: absolute;
   z-index: 1;
   /* On a phone it lies level with the trail, which it covers for a moment. */
-  top: calc(100% - var(--bar-gap) - 40px);
+  top: calc(100% - var(--bar-gap) - var(--trail-height));
   right: var(--bar-side);
   display: flex;
   align-items: center;
   width: max-content;
   max-width: calc(100% - 2 * var(--bar-side));
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 12px;
+  height: var(--trail-height);
+  padding: 0 var(--space-3-5);
+  border-radius: var(--radius-md);
   background: var(--ink);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
+  color: var(--on-fill);
+  font-size: var(--type-count);
+  font-weight: var(--weight-label);
   line-height: 1.2;
   text-align: center;
   pointer-events: none;
@@ -433,9 +434,9 @@
 
 @media (min-aspect-ratio: 1/1) {
   .pause-hint {
-    top: calc(100% - var(--bar-gap) + 4px);
+    top: calc(100% - var(--bar-gap) + var(--space-1));
     height: auto;
-    padding: 6px 12px;
+    padding: var(--space-1-5) var(--space-3);
   }
 }
 
@@ -444,7 +445,7 @@
 .play-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto minmax(var(--scene-min), 1fr) auto auto;
   grid-template-areas: 'card' 'scene' 'choices' 'bar';
   gap: var(--bar-gap);
   min-height: 0;
@@ -457,7 +458,7 @@
 /* The stage scrolls only where a small frame leaves no other way; the signal is a soft shade, not a fade. */
 .play-main.has-more {
   mask-image: none;
-  box-shadow: inset 0 -14px 14px -14px rgb(0 0 0 / 45%);
+  box-shadow: var(--shade-more);
 }
 
 /* ---------- Question card, which turns into the result ---------- */
@@ -468,30 +469,28 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 136px;
-  padding: 16px 18px 20px;
-  border-radius: 24px;
+  min-height: var(--card-min);
+  padding: var(--card-pad);
+  border-radius: var(--radius-sheet);
   background-color: var(--sheet);
-  box-shadow: 0 6px 0 var(--ledge-card);
-  /* Clipped, not hidden: a card that is not a scroller never shrinks below its content. */
-  overflow: clip;
+  box-shadow: 0 var(--ledge-sheet) 0 var(--ledge-card);
 }
 
 .card-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1-5);
+  font-size: var(--type-level);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-level);
   line-height: 1.2;
   text-transform: uppercase;
 }
 
 .difficulty {
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: var(--space-0-5) var(--space-2);
+  border-radius: var(--radius-label);
   background: var(--accent);
   color: var(--ink);
 }
@@ -501,7 +500,7 @@
   color: var(--ink-soft);
   letter-spacing: 0;
   text-transform: none;
-  font-weight: 700;
+  font-weight: var(--weight-label);
 }
 
 .lifeline-hint[hidden] {
@@ -511,10 +510,10 @@
 /* Focused by the screen for keyboard and screen reader users; it is not a control, so it gets no focus ring. */
 .question {
   margin: 0;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.22;
+  font-size: var(--type-question);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-question);
+  line-height: var(--leading-question);
 }
 
 .question:focus {
@@ -527,22 +526,24 @@
   right: 0;
   bottom: 0;
   left: 0;
-  height: 8px;
+  height: var(--fuse);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
   background: var(--mist);
 }
 
 .timer-fill {
   display: block;
   height: 100%;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
   background: linear-gradient(90deg, var(--accent-deep), var(--accent));
-  transition: width 1000ms linear;
+  transition: width var(--duration-tick) linear;
 }
 
 [data-low='true'] .timer-fill {
   background: var(--wrong);
   transition:
-    width 1000ms linear,
+    width var(--duration-tick) linear,
     background-color var(--duration-scrim) var(--ease);
 }
 
@@ -571,6 +572,7 @@
   animation: flip var(--duration-flip) var(--ease) both;
 }
 
+/* The card turns over towards the player (STYLE § Pohyb); the perspective only shapes that turn. */
 @keyframes flip {
   from {
     opacity: 0;
@@ -590,11 +592,11 @@
 .result-verdict {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 4px;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
   color: var(--verdict);
-  font-size: 22px;
-  font-weight: 850;
+  font-size: var(--type-verdict);
+  font-weight: var(--weight-heavy);
   line-height: 1.2;
 }
 
@@ -607,39 +609,39 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: var(--result-icon);
+  height: var(--result-icon);
   border-radius: 50%;
   background: var(--verdict);
-  color: #fff;
+  color: var(--on-fill);
 }
 
 .result-icon svg {
-  width: 20px;
-  height: 20px;
+  width: var(--glyph-small);
+  height: var(--glyph-small);
   stroke-width: 3;
 }
 
 .result-streak {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   margin-left: auto;
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 800;
+  font-size: var(--type-note);
+  font-weight: var(--weight-strong);
 }
 
 .result-streak svg {
-  width: 22px;
-  height: 22px;
+  width: var(--glyph-chip);
+  height: var(--glyph-chip);
   color: var(--flame);
 }
 
 .result-sentence {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: var(--type-sentence);
+  line-height: var(--leading-sentence);
 }
 
 /* Card motifs of the shop: they change neither the size nor the contrast of the text (STYLE § Odměny). */
@@ -649,7 +651,8 @@
   top: 0;
   right: 0;
   left: 0;
-  height: 7px;
+  height: var(--space-1-5);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--airmail);
 }
 
@@ -660,29 +663,38 @@
 
 /* ---------- Scene with its chips ---------- */
 
+/* The scene takes the height the other parts leave and is square as far as it fits; a description under it takes its share. */
 .scene {
   grid-area: scene;
   justify-self: center;
   width: 100%;
+  min-height: 0;
   margin: 0;
+  container-type: size;
 }
 
 .scene-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 100%;
+  height: 100%;
 }
 
 .scene-frame {
-  --ring: 6px;
-  --frame-radius: 24px;
   position: relative;
   isolation: isolate;
-  width: 100%;
+  flex: 0 1 min(100cqw, 100cqh);
+  width: auto;
+  min-height: var(--scene-min);
+  max-width: 100%;
   aspect-ratio: 1;
   margin: 0;
-  border-radius: var(--frame-radius);
+  border-radius: var(--radius-scene);
   box-shadow:
-    0 0 0 3px var(--tile-rim),
-    0 24px 40px -16px rgb(0 0 0 / 55%);
+    0 0 0 var(--scene-rim) var(--tile-rim),
+    var(--shadow-scene);
 }
 
 .scene-art {
@@ -702,34 +714,6 @@
   }
 }
 
-/* The scene takes the height the other parts leave and is square as far as it fits; a description under it takes its share. */
-.scene {
-  container-type: size;
-  min-height: 0;
-}
-
-.scene-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-}
-
-.scene-frame {
-  flex: 0 1 min(100cqw, 100cqh);
-  width: auto;
-  min-height: 96px;
-  max-width: 100%;
-}
-
-/* A phone: the scene row is what the card, tiles and helps leave. */
-@media (max-aspect-ratio: 1/1) {
-  .play-main {
-    grid-template-rows: auto minmax(96px, 1fr) auto auto;
-  }
-}
-
 /* The gallery frame of the illustrations outside the game (question detail, collection, summary), which still wear it. */
 .postcard-art {
   padding: var(--frame-mat);
@@ -740,34 +724,34 @@
 
 [data-frame='brass-rail'] .scene-frame {
   box-shadow:
-    0 0 0 2px #fff,
-    0 0 0 5px var(--brass),
-    0 0 0 6px var(--brass-deep),
-    0 24px 40px -16px rgb(0 0 0 / 55%);
+    0 0 0 var(--border) var(--on-fill),
+    0 0 0 calc(var(--scene-ring) - var(--hairline)) var(--brass),
+    0 0 0 var(--scene-ring) var(--brass-deep),
+    var(--shadow-scene);
 }
 
 [data-frame='airmail'] .scene-frame {
   box-shadow:
-    0 0 0 2px #fff,
-    0 24px 40px -16px rgb(0 0 0 / 55%);
+    0 0 0 var(--border) var(--on-fill),
+    var(--shadow-scene);
 }
 
 [data-frame='airmail'] .scene-frame::before {
   content: '';
   position: absolute;
-  inset: calc(var(--ring) * -1);
+  inset: calc(var(--scene-ring) * -1);
   z-index: -1;
-  border-radius: calc(var(--frame-radius) + var(--ring));
+  border-radius: calc(var(--radius-scene) + var(--scene-ring));
   background: var(--airmail);
 }
 
 /* A scene that is not final yet shows its description under the picture. */
 .scene-caption {
-  margin: 8px 0 0;
-  padding: 6px 12px;
-  border-radius: 12px;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--radius-md);
   background: var(--glass);
-  font-size: 14px;
+  font-size: var(--type-caption);
   line-height: 1.3;
 }
 
@@ -776,25 +760,25 @@
   position: absolute;
   display: flex;
   align-items: center;
+  height: var(--chip-height);
   margin: 0;
-  border: 1px solid var(--glass-rim);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
   background: var(--glass);
 }
 
 .streak {
-  top: 10px;
-  right: 10px;
-  gap: 6px;
-  height: 40px;
-  padding: 0 14px 0 10px;
-  border-radius: 20px;
-  font-size: 17px;
-  font-weight: 850;
+  top: var(--chip-inset);
+  right: var(--chip-inset);
+  gap: var(--space-1-5);
+  padding: 0 var(--space-3-5) 0 var(--space-2-5);
+  font-size: var(--type-streak);
+  font-weight: var(--weight-heavy);
 }
 
 .streak svg {
-  width: 22px;
-  height: 22px;
+  width: var(--glyph-chip);
+  height: var(--glyph-chip);
   color: var(--flame);
 }
 
@@ -803,27 +787,28 @@
 }
 
 .stake {
-  bottom: 10px;
-  left: 10px;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px 0 6px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 700;
+  bottom: var(--chip-inset);
+  left: var(--chip-inset);
+  gap: var(--space-2);
+  padding: 0 var(--space-3-5) 0 var(--space-1-5);
+  font-size: var(--type-chip);
+  font-weight: var(--weight-label);
 }
 
 .stake-text span:last-child {
-  font-weight: 850;
+  font-weight: var(--weight-heavy);
 }
 
 [data-state='result'] .stake {
   display: none;
 }
 
-/* The perforated edge of a stamp is a mask, the colour tells the kind of piece; the icon names it. */
+/*
+ * The perforated edge of a stamp is a mask, the colour tells the kind of piece; the icon names it. The holes are the
+ * 6 px step of STYLE § Materiály; a mask reads only the alpha of its colours.
+ */
 .stamp {
-  --size: 28px;
+  --size: var(--stamp);
   display: grid;
   flex: none;
   place-items: center;
@@ -831,7 +816,7 @@
   height: calc(var(--size) * 1.18);
   padding: 3px;
   background: var(--silver);
-  color: #fff;
+  color: var(--on-fill);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
@@ -855,31 +840,31 @@
 
 .zoom-button {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: var(--chip-inset);
+  bottom: var(--chip-inset);
 }
 
-/* The new piece is slapped onto the scene, in the place of the stake chip. */
+/* The new piece is slapped onto the scene, in the place of the stake chip, clear of the zoom button. */
 .sticker {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
+  bottom: calc(var(--chip-inset) + var(--space-0-5));
+  left: calc(var(--chip-inset) + var(--space-0-5));
   display: flex;
   align-items: center;
-  gap: 10px;
-  max-width: calc(100% - 84px);
+  gap: var(--space-2-5);
+  max-width: calc(100% - 2 * var(--chip-inset) - var(--icon-hit) - var(--space-3));
   margin: 0;
-  padding: 8px 16px 8px 8px;
-  border-radius: 18px;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border-radius: var(--radius-sticker);
   background: var(--sheet);
   box-shadow:
-    0 0 0 3px var(--accent),
-    0 10px 20px -6px rgb(0 0 0 / 45%);
-  font-size: 15px;
-  font-weight: 850;
+    0 0 0 var(--scene-rim) var(--accent),
+    var(--shadow-sticker);
+  font-size: var(--type-sticker);
+  font-weight: var(--weight-heavy);
   line-height: 1.2;
   transform: rotate(-4deg);
-  animation: slap var(--duration-sticker) var(--spring) 160ms both;
+  animation: slap var(--duration-sticker) var(--spring) var(--duration-sticker-delay) both;
 }
 
 .sticker[hidden] {
@@ -889,14 +874,15 @@
 .sticker small {
   display: block;
   color: var(--ink-soft);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--type-sticker-note);
+  font-weight: var(--weight-label);
 }
 
 .sticker .stamp {
-  --size: 38px;
+  --size: var(--stamp-sticker);
 }
 
+/* Confetti behind the sticker: two offset grids of dots that fade out towards the edge (STYLE § Materiály). */
 .sticker::before {
   content: '';
   position: absolute;
@@ -904,7 +890,7 @@
   z-index: -1;
   background:
     radial-gradient(circle, var(--accent) 3px, transparent 4px) 0 0 / 22px 22px,
-    radial-gradient(circle, #fff 2.5px, transparent 3.5px) 11px 11px / 22px 22px;
+    radial-gradient(circle, var(--sheet) 2.5px, transparent 3.5px) 11px 11px / 22px 22px;
   -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
   mask: radial-gradient(closest-side, #000 40%, transparent);
 }
@@ -927,7 +913,7 @@
 
 .scene-loading {
   background: linear-gradient(100deg, var(--skeleton) 30%, var(--mist) 50%, var(--skeleton) 70%) 0 0 / 300% 100%;
-  animation: shimmer 1400ms linear infinite;
+  animation: shimmer var(--duration-shimmer) linear infinite;
 }
 
 @keyframes shimmer {
@@ -940,8 +926,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 24px;
+  gap: var(--space-3);
+  padding: var(--space-6);
   background: var(--sheet);
   text-align: center;
 }
@@ -949,8 +935,8 @@
 .scene-error p {
   max-width: 26ch;
   margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--type-control);
+  font-weight: var(--weight-label);
   line-height: 1.35;
 }
 
@@ -958,7 +944,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-2-5);
 }
 
 [data-state='loading'] .scene-loading {
@@ -983,18 +969,19 @@
 
 /* ---------- Choices: tiles with a number, a ledge and a press ---------- */
 
+/* A tile is at least a row high and grows with its name, so no line is ever cut. */
 .choices {
   grid-area: choices;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(var(--tile-row), 1fr);
+  grid-auto-rows: minmax(var(--tile-row), auto);
   gap: var(--bar-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* A name that does not fit two columns takes the whole width; the stage scrolls if the tiles then do not fit. */
+/* A name with a word too long for two columns takes the whole width; the stage scrolls if the tiles then do not fit. */
 .choices.is-stacked {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -1009,12 +996,14 @@
   --rim: var(--tile-rim);
   --ledge-color: var(--tile-ledge);
   justify-content: flex-start;
+  gap: var(--key-gap);
   height: 100%;
-  padding: 8px 12px 8px 8px;
-  border-radius: 20px;
-  color: #fff;
-  font-size: 17px;
-  line-height: 1.2;
+  min-height: 0;
+  padding: var(--tile-padding);
+  border-radius: var(--radius-tile);
+  color: var(--on-fill);
+  font-size: var(--type-choice);
+  line-height: var(--leading-choice);
   text-align: left;
 }
 
@@ -1022,13 +1011,13 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--key);
+  height: var(--key);
   border-radius: 50%;
-  background: #fff;
+  background: var(--on-fill);
   color: var(--tile);
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: var(--type-key);
   font-weight: 700;
 }
 
@@ -1045,135 +1034,63 @@
 
 .choice-mark svg {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: var(--glyph);
+  height: var(--glyph);
   stroke-width: 3;
 }
 
-/* Two columns of a narrow phone: a smaller key and name keep "Alexandre III" on two lines, so the tiles stay one row high. */
-@media (max-aspect-ratio: 1/1) and (max-width: 23.75rem) {
-  .play .play-button.choice {
-    gap: 6px;
-    padding-right: 8px;
-    font-size: 16px;
+/*
+ * A phone held upright: the scene's size comes from the viewport (STYLE § Mezery: 100dvh − 500px, on 390 × 844 344 px),
+ * so it keeps its place between the question and the answer; the tiles, the only stretched row, take the rest. Only
+ * names or texts too long for that room take height from the scene.
+ */
+@media (max-aspect-ratio: 1/1) and (min-height: 641px) {
+  .play-main {
+    grid-template-rows:
+      minmax(min-content, max-content)
+      minmax(var(--scene-min), min(calc(100vw - 2 * var(--bar-side)), calc(100dvh - var(--scene-phone-room))))
+      auto
+      minmax(min-content, max-content);
   }
 
-  .choice-key {
-    width: 28px;
-    height: 28px;
-    font-size: 15px;
+  /* The card holds the room of both its sides, so turning it to the result moves nothing. */
+  .card {
+    min-height: max(var(--card-min), var(--answer-room, 0px));
+  }
+
+  .play[data-state='result'] .card {
+    min-height: max(var(--card-min), var(--answer-room, 0px), var(--asked-height, 0px));
   }
 }
 
-/* The short phone: a slim pill, trail and card, and a scene that takes what is left. */
+/* The short phone: a slim card and a scene that takes what is left. */
 @media (max-aspect-ratio: 1/1) and (max-height: 640px) {
-  .play-pill {
-    height: 44px;
-  }
-
-  .trail {
-    height: 32px;
-  }
-
-  .card {
-    height: 126px;
-    min-height: 0;
-    padding: 10px 14px 14px;
-  }
-
   .card-meta {
-    margin-bottom: 4px;
-  }
-
-  .question {
-    font-size: 18px;
+    margin-bottom: var(--space-1);
   }
 
   .play-pill {
-    gap: 8px;
-    padding: 0 12px;
-  }
-
-  .play-count {
-    font-size: 12px;
-  }
-
-  .result-verdict {
-    font-size: 19px;
-  }
-
-  .result-sentence {
-    font-size: 14px;
-    line-height: 1.3;
-  }
-
-  .scene-frame {
-    min-height: 64px;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
   }
 
   .scene-caption {
-    margin-top: 4px;
-    padding: 3px 8px;
-    font-size: 11px;
+    margin-top: var(--space-1);
+    padding: var(--space-0-5) var(--space-2);
     line-height: 1.2;
   }
 
   .stake {
     gap: 0;
-    padding: 0 10px;
+    padding: 0 var(--space-2-5);
   }
 
   .stake .stamp {
     display: none;
   }
 
-  .choices {
-    grid-auto-rows: var(--tile-row);
-  }
-
-  .play .play-button.choice {
-    gap: 4px;
-    min-height: 0;
-    padding: 3px 4px;
-    font-size: 14px;
-    line-height: 1.1;
-  }
-
-  .choice-key {
-    width: 24px;
-    height: 24px;
-    font-size: 13px;
-  }
-}
-
-/* A name too long for two columns at the usual size is tried smaller before the grid stacks. */
-.play .choices.is-small .play-button.choice {
-  gap: 4px;
-  font-size: 12px;
-}
-
-.play .choices.is-small .choice-key {
-  width: 20px;
-  height: 20px;
-  font-size: 11px;
-}
-
-.play .choices.is-tiny .play-button.choice {
-  gap: 3px;
-  padding-right: 2px;
-  padding-left: 2px;
-  font-size: 11px;
-}
-
-.play .choices.is-tiny .choice-key {
-  width: 18px;
-  height: 18px;
-  font-size: 10px;
-}
-
-/* K15 on the short phone as well: after the answer only the correct tile and the one chosen show, and the others leave their
-   place empty, so the scene keeps the size it had in the question. */
-@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+  /* K15 on the short phone as well: after the answer only the correct tile and the one chosen show, and the others leave
+     their place empty, so the scene keeps the size it had in the question. */
   .play[data-state='result'] .choices li:not(:has(.is-correct, .is-wrong)) {
     visibility: hidden;
   }
@@ -1184,18 +1101,6 @@
   .play .play-button.lifeline.is-paid {
     flex-direction: column;
     gap: 0;
-    padding-right: 10px;
-    padding-left: 10px;
-  }
-
-  .lifeline-price {
-    height: 20px;
-    font-size: 12px;
-  }
-
-  .lifeline-price svg {
-    width: 14px;
-    height: 14px;
   }
 }
 
@@ -1225,24 +1130,24 @@
   --face: var(--correct);
   --rim: var(--tile-rim);
   --ledge-color: var(--correct-ledge);
-  color: #fff;
-  animation: pop 260ms var(--spring);
+  color: var(--on-fill);
+  animation: pop var(--duration-pop) var(--spring);
 }
 
 .play[data-state='result'] .play-button.choice.is-wrong {
   --face: var(--wrong);
   --rim: var(--tile-rim);
   --ledge-color: var(--wrong-ledge);
-  color: #fff;
+  color: var(--on-fill);
 }
 
 .play[data-state='result'] .is-correct .choice-key {
-  background: #fff;
+  background: var(--on-fill);
   color: var(--correct);
 }
 
 .play[data-state='result'] .is-wrong .choice-key {
-  background: #fff;
+  background: var(--on-fill);
   color: var(--wrong);
 }
 
@@ -1257,8 +1162,8 @@
   --rim: transparent;
   --ledge-color: transparent;
   color: transparent;
-  outline: 2px dashed rgb(255 255 255 / 75%);
-  outline-offset: -2px;
+  outline: var(--border) dashed var(--removed-edge);
+  outline-offset: calc(var(--border) * -1);
   transition: opacity var(--duration-scrim) var(--ease);
 }
 
@@ -1272,17 +1177,22 @@
   grid-area: bar;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 58px;
+  gap: var(--space-2);
+  min-height: var(--primary-hit);
 }
 
 .lifelines {
   display: flex;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .play .play-button.lifeline {
-  min-width: 84px;
+  min-width: var(--lifeline-min);
+  padding: 0 var(--lifeline-pad);
+}
+
+.play .play-button.lifeline.is-paid {
+  gap: var(--space-1-5);
 }
 
 .lifeline-name {
@@ -1292,18 +1202,19 @@
 .lifeline-price {
   display: none;
   align-items: center;
-  gap: 3px;
-  height: 24px;
-  padding: 0 7px 0 4px;
-  border-radius: 12px;
+  gap: var(--space-0-5);
+  height: var(--price-height);
+  padding: 0 var(--space-1-5) 0 var(--space-0-5);
+  border-radius: var(--radius-full);
   background: var(--mist);
-  font-size: 14px;
-  font-weight: 850;
+  font-size: var(--type-price);
+  font-weight: var(--weight-heavy);
+  line-height: 1;
 }
 
 .lifeline-price svg {
-  width: 18px;
-  height: 18px;
+  width: var(--glyph-price);
+  height: var(--glyph-price);
 }
 
 .lifeline.is-paid .lifeline-price {
@@ -1330,28 +1241,29 @@
 
 .timer {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1-5);
   height: var(--icon-hit);
   margin-left: auto;
-  padding: 0 16px;
-  border: 1px solid var(--glass-rim);
-  border-radius: 24px;
+  padding: 0 var(--lifeline-pad);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
   background: var(--glass);
-  font-size: 18px;
-  font-weight: 850;
+  font-size: var(--type-time);
+  font-weight: var(--weight-heavy);
   white-space: nowrap;
 }
 
 .timer-icon svg {
-  width: 24px;
-  height: 24px;
+  width: var(--glyph-time);
+  height: var(--glyph-time);
 }
 
 [data-low='true'] .timer {
   border-color: var(--wrong);
   background: var(--wrong);
-  color: #fff;
+  color: var(--on-fill);
   transition: background-color var(--duration-scrim) var(--ease);
 }
 
@@ -1360,14 +1272,14 @@
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: 8px;
-  height: 56px;
+  gap: var(--space-2);
+  height: var(--icon-hit);
   margin: 0;
-  border: 1px solid var(--glass-rim);
-  border-radius: 28px;
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
   background: var(--glass);
-  font-size: 19px;
-  font-weight: 850;
+  font-size: var(--type-tally);
+  font-weight: var(--weight-heavy);
 }
 
 .tally svg {
@@ -1381,8 +1293,8 @@
 }
 
 .play .play-button.next svg {
-  width: 24px;
-  height: 24px;
+  width: var(--glyph);
+  height: var(--glyph);
 }
 
 [data-state='result'] .play-button.next {
@@ -1398,31 +1310,6 @@
   display: none;
 }
 
-/* A card that is too small for its text: a smaller type, so a long question or result stays whole. */
-.card.is-tight {
-  padding-top: 6px;
-  padding-bottom: 10px;
-}
-
-.card.is-tight .card-meta {
-  margin-bottom: 0;
-}
-
-.card.is-tight .question {
-  font-size: 14px;
-  line-height: 1.12;
-}
-
-.card.is-tight .result-verdict {
-  margin-bottom: 2px;
-  font-size: 17px;
-}
-
-.card.is-tight .result-sentence {
-  font-size: 13px;
-  line-height: 1.25;
-}
-
 /* ---------- Route that could not load ---------- */
 
 .route-error {
@@ -1430,20 +1317,20 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 16px var(--bar-side);
+  gap: var(--space-3);
+  padding: var(--space-4) var(--bar-side);
   text-align: center;
 }
 
 .route-error p {
   max-width: 26ch;
   margin: 0;
-  padding: 16px 20px;
-  border-radius: 24px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sheet);
   background: var(--sheet);
-  box-shadow: 0 6px 0 var(--ledge-card);
-  font-size: 16px;
-  font-weight: 700;
+  box-shadow: 0 var(--ledge-sheet) 0 var(--ledge-card);
+  font-size: var(--type-control);
+  font-weight: var(--weight-label);
 }
 
 /* ---------- Landscape: scene on the left sized by the height, the panel on the right ---------- */
@@ -1453,29 +1340,29 @@
     grid-template-rows: var(--bar-height);
   }
 
+  /* The pill holds the city, the trail and "Question n of 10", in this order (approved/game.*.1440x900). */
   .play-title {
     grid-area: 1 / 2;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: var(--space-3-5);
     width: 100%;
-    max-width: 560px;
-    height: 44px;
+    max-width: var(--title-max);
+    height: var(--pill-height);
     margin: 0 auto;
-    padding: 0 16px;
-    border: 1px solid var(--glass-rim);
-    border-radius: 22px;
+    padding: 0 var(--space-4);
+    border: var(--hairline) solid var(--glass-rim);
+    border-radius: var(--radius-full);
     background: var(--glass);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
   }
 
   .play-pill {
     display: contents;
   }
 
-  .play-city {
-    font-size: 16px;
+  .play-count {
+    order: 1;
+    margin-left: 0;
   }
 
   .trail {
@@ -1500,110 +1387,27 @@
       calc(100vw - 2 * var(--bar-side) - var(--col-gap) - var(--panel-min))
     );
     grid-template-columns: var(--scene) minmax(var(--panel-min), var(--panel-max));
-    grid-template-rows: minmax(0, 1fr) auto auto;
+    /*
+     * The card's row takes what the tiles and the helps leave, but never less than its text; then the stage scrolls.
+     */
+    grid-template-rows: minmax(min-content, 1fr) auto var(--primary-hit);
     grid-template-areas: 'scene card' 'scene choices' 'scene bar';
     justify-content: center;
     column-gap: var(--col-gap);
   }
 
-  .card {
-    min-height: 0;
-    padding: 12px 16px 16px;
-  }
-
-  .question {
-    font-size: clamp(17px, 4.8dvh, 22px);
-  }
-
-  .result-sentence {
-    font-size: 15px;
-    line-height: 1.38;
-  }
-
-  .result-verdict {
-    font-size: 20px;
-  }
-
   .scene {
-    align-self: stretch;
+    align-self: start;
     width: var(--scene);
-  }
-
-  .scene-frame {
-    --frame-radius: 20px;
+    height: var(--scene);
   }
 
   .choices {
-    grid-auto-rows: var(--tile-row);
-    gap: 8px;
-  }
-
-  .play .play-button.choice {
-    gap: 6px;
-    padding: 6px 10px 6px 6px;
-    border-radius: 16px;
-    font-size: 16px;
-  }
-
-  .choice-key {
-    width: 28px;
-    height: 28px;
-    font-size: 15px;
+    gap: var(--space-2);
   }
 
   .action-row {
-    min-height: 48px;
-    gap: 8px;
-  }
-
-  .play .play-button.lifeline {
-    min-width: 72px;
-    padding: 0 12px;
-  }
-
-  .timer {
-    padding: 0 12px;
-    font-size: 16px;
-  }
-
-  .timer-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .play .play-button.next {
-    min-height: 48px;
-    font-size: 17px;
-  }
-
-  .streak {
-    top: 8px;
-    right: 8px;
-    height: 36px;
-    padding: 0 12px 0 8px;
-    font-size: 15px;
-  }
-
-  .stake {
-    bottom: 8px;
-    left: 8px;
-    height: 36px;
-    font-size: 13px;
-  }
-
-  .zoom-button {
-    right: 8px;
-    bottom: 8px;
-  }
-
-  .sticker {
-    bottom: 10px;
-    left: 10px;
-    font-size: 14px;
-  }
-
-  .sticker .stamp {
-    --size: 32px;
+    gap: var(--space-2);
   }
 }
 
@@ -1618,23 +1422,10 @@
   }
 }
 
-/* The smallest landscape frames: tighter tiles and the stake chip shortened by the screen. */
+/* The smallest landscape frames: the stake chip is shortened by the screen. */
 @media (min-aspect-ratio: 1/1) and (max-height: 380px) {
-  .play .play-button.choice {
-    gap: 6px;
-    padding: 3px 6px;
-    font-size: 15px;
-    line-height: 1.15;
-  }
-
-  .choice-key {
-    width: 24px;
-    height: 24px;
-    font-size: 14px;
-  }
-
   .card-meta {
-    margin-bottom: 2px;
+    margin-bottom: var(--space-0-5);
   }
 }
 
@@ -1663,187 +1454,53 @@
 /* ---------- A computer: a big scene by the height, tiles of a normal size in one column ---------- */
 
 @media (min-width: 1024px) and (min-height: 700px) {
-  .play .play-button,
-  .game-window .play-button {
-    min-height: 56px;
-    font-size: 19px;
-  }
-
-  .play .play-button.primary,
-  .game-window .play-button.primary {
-    min-height: 64px;
-    font-size: 22px;
-  }
-
-  .play-bar {
-    column-gap: 16px;
-  }
-
   .play-title {
-    max-width: 760px;
-    height: 56px;
-    padding: 0 24px;
-    gap: 20px;
-    border-radius: 28px;
+    gap: var(--space-5);
+    padding: 0 var(--space-6);
   }
 
-  .play-city {
-    font-size: 20px;
-  }
-
-  .play-count {
-    font-size: 16px;
-  }
-
+  /* The four tiles' row may give up height to the card's text, down to their least row (see .choices below). */
   .play-main {
-    row-gap: 20px;
-  }
-
-  .card {
-    padding: 20px 28px 24px;
-    border-radius: 28px;
+    grid-template-rows:
+      auto
+      minmax(calc(4 * var(--tile-row-min) + 3 * var(--space-4)), calc(4 * var(--tile-row) + 3 * var(--space-4)))
+      var(--primary-hit);
+    row-gap: var(--space-5);
   }
 
   .card-meta {
-    margin-bottom: 10px;
-    font-size: 15px;
-  }
-
-  .question {
-    font-size: 34px;
-    line-height: 1.2;
+    margin-bottom: var(--space-2-5);
   }
 
   .result-verdict {
-    margin-bottom: 8px;
-    font-size: 28px;
-  }
-
-  .result-icon {
-    width: 34px;
-    height: 34px;
+    margin-bottom: var(--space-2);
   }
 
   .result-streak {
-    margin-left: 16px;
-    font-size: 18px;
+    margin-left: var(--space-4);
   }
 
-  .result-sentence {
-    font-size: 19px;
-    line-height: 1.4;
-  }
-
-  .fuse {
-    height: 10px;
-  }
-
-  .scene-frame {
-    --frame-radius: 24px;
-  }
-
-  .scene-error p {
-    font-size: 19px;
-  }
-
+  /* The tiles keep their size up to the card's need: a long question takes height from them, down to their least row. */
   .choices {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    grid-auto-rows: minmax(var(--tile-row-min), var(--tile-row));
+    gap: var(--space-4);
   }
 
   .play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
     display: block;
   }
 
-  .play .play-button.choice {
-    gap: 16px;
-    padding: 10px 24px 10px 14px;
-    border-radius: 22px;
-    font-size: 24px;
-  }
-
-  .choice-key {
-    width: 44px;
-    height: 44px;
-    font-size: 22px;
-  }
-
   .action-row {
-    min-height: 64px;
-    gap: 12px;
-  }
-
-  .play .play-button.lifeline {
-    min-width: 120px;
-    padding: 0 22px;
-  }
-
-  .timer {
-    padding: 0 22px;
-    font-size: 22px;
-  }
-
-  .timer-icon svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .play .play-button.next {
-    min-height: 64px;
-    font-size: 22px;
+    gap: var(--space-3);
   }
 
   [data-state='result'] .tally {
     display: flex;
   }
 
-  .streak {
-    top: 14px;
-    right: 14px;
-    height: 48px;
-    padding: 0 14px 0 10px;
-    font-size: 20px;
-  }
-
-  .stake {
-    bottom: 14px;
-    left: 14px;
-    height: 48px;
-    font-size: 17px;
-  }
-
-  .stake .stamp {
-    --size: 34px;
-  }
-
-  .zoom-button {
-    right: 14px;
-    bottom: 14px;
-  }
-
   .sticker {
-    bottom: 18px;
-    left: 18px;
-    padding: 12px 22px 12px 12px;
-    font-size: 19px;
-  }
-
-  .sticker small {
-    font-size: 15px;
-  }
-
-  .sticker .stamp {
-    --size: 52px;
-  }
-
-  .lifeline-price {
-    height: 28px;
-    font-size: 17px;
-  }
-
-  .lifeline-price svg {
-    width: 20px;
-    height: 20px;
+    padding: var(--space-3) var(--space-5-5) var(--space-3) var(--space-3);
   }
 }
 
@@ -1865,10 +1522,10 @@
 .flight svg {
   --unit: 1;
   position: absolute;
-  top: 16px;
-  left: 16px;
-  width: calc(100% - 32px);
-  height: calc(100% - 32px);
+  top: var(--space-4);
+  left: var(--space-4);
+  width: calc(100% - 2 * var(--space-4));
+  height: calc(100% - 2 * var(--space-4));
   overflow: visible;
 }
 
@@ -1890,13 +1547,14 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* --unit is one screen pixel in the map's units, so names keep their screen size. */
 .flight-name {
   fill: var(--ink);
   stroke: var(--sheet);
-  stroke-width: calc(4px * var(--unit));
+  stroke-width: calc(var(--space-1) * var(--unit));
   paint-order: stroke;
-  font-size: calc(14px * var(--unit));
-  font-weight: 800;
+  font-size: calc(var(--type-flight-name) * var(--unit));
+  font-weight: var(--weight-strong);
 }
 
 .flight-dot {
@@ -1914,34 +1572,34 @@
 .flight-unknown text {
   fill: var(--color-on-ink);
   stroke: none;
-  font-size: calc(24px * var(--unit));
-  font-weight: 800;
+  font-size: calc(var(--type-flight-mark) * var(--unit));
+  font-weight: var(--weight-strong);
 }
 
 /* ---------- Windows over the game: pause, help, "continues in another tab" ---------- */
 
 dialog.window.game-window {
-  width: min(calc(100% - 32px), 448px);
+  width: min(calc(100% - 2 * var(--space-4)), var(--narrow-sheet-width));
   max-width: none;
   height: fit-content;
-  max-height: calc(100dvh - 16px);
+  max-height: calc(100dvh - var(--space-4));
   margin: auto;
-  padding: 20px;
+  padding: var(--space-5);
   overflow-y: auto;
   border: 0;
-  border-radius: 28px;
+  border-radius: var(--radius-window);
   background: var(--sheet);
   color: var(--ink);
   box-shadow:
-    0 6px 0 var(--ledge-card),
-    0 24px 48px -16px rgb(0 0 0 / 50%);
+    0 var(--ledge-sheet) 0 var(--ledge-card),
+    var(--shadow-window);
   font-family: var(--font-text);
 }
 
 dialog.window.game-window[open] {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
   animation: window-in var(--duration-window) var(--ease) both;
 }
 
@@ -1953,7 +1611,7 @@ dialog.window.game-window::backdrop {
 @keyframes window-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(var(--space-4));
   }
 }
 
@@ -1966,14 +1624,14 @@ dialog.window.game-window::backdrop {
 .sheet-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .sheet-title {
   flex: 1;
   margin: 0;
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: var(--type-sheet-title);
   font-weight: 700;
   line-height: 1.1;
 }
@@ -1981,26 +1639,26 @@ dialog.window.game-window::backdrop {
 .sheet-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .sheet-text {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--type-control);
   line-height: 1.4;
 }
 
 .sheet-sub {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--type-count);
+  font-weight: var(--weight-label);
 }
 
 .sheet-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-2-5);
 }
 
 .game-window .play-button:not(.primary),
@@ -2019,32 +1677,32 @@ dialog.window.game-window::backdrop {
 .game-window .sheet-close:focus-visible {
   box-shadow:
     0 var(--ledge) 0 var(--ledge-soft),
-    var(--focus-shadow);
+    var(--focus-halo-b);
 }
 
 .wallet {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px 0 8px;
-  border-radius: 18px;
+  gap: var(--space-1-5);
+  height: var(--wallet-height);
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border-radius: var(--radius-full);
   background: var(--mist);
-  font-size: 16px;
+  font-size: var(--type-wallet);
   font-variant-numeric: tabular-nums;
-  font-weight: 850;
+  font-weight: var(--weight-heavy);
   white-space: nowrap;
 }
 
 .wallet .coin {
-  width: 22px;
-  height: 22px;
+  width: var(--coin-wallet);
+  height: var(--coin-wallet);
 }
 
 .pay .coin {
-  width: 24px;
-  height: 24px;
+  width: var(--glyph);
+  height: var(--glyph);
 }
 
 .game-window .play-button.pay:disabled {
@@ -2060,8 +1718,8 @@ dialog.window.game-window::backdrop {
 }
 
 .game-window .play-button svg {
-  width: 22px;
-  height: 22px;
+  width: var(--glyph-chip);
+  height: var(--glyph-chip);
 }
 
 /* The waiting window is only a glass chip over the dimmed game. */
@@ -2077,22 +1735,22 @@ dialog.window.game-window.is-waiting {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .help-wait-text {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2-5);
   margin: 0;
-  padding: 12px 20px 12px 14px;
-  border: 1px solid var(--glass-rim);
-  border-radius: 28px;
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3-5);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  font-size: 16px;
-  font-weight: 750;
+  font-size: var(--type-control);
+  font-weight: var(--weight-control);
 }
 
 .help-wait-text:focus {
@@ -2106,8 +1764,8 @@ dialog.window.game-window.is-waiting {
 .help-wait-spinner {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: var(--glyph);
+  height: var(--glyph);
 }
 
 .help-wait-spinner svg {
@@ -2117,12 +1775,12 @@ dialog.window.game-window.is-waiting {
 .help-wait-spinner::before {
   content: '';
   grid-area: 1 / 1;
-  width: 22px;
-  height: 22px;
-  border: 3px solid var(--separator);
+  width: var(--spinner);
+  height: var(--spinner);
+  border: var(--spinner-stroke) solid var(--separator);
   border-top-color: var(--ink);
   border-radius: 50%;
-  animation: spin 1000ms linear infinite;
+  animation: spin var(--duration-tick) linear infinite;
 }
 
 @keyframes spin {
@@ -2143,8 +1801,8 @@ dialog.window.zoom-window[open] {
   padding: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
   border-radius: 0;
   background: var(--scrim);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: var(--zoom-blur);
+  backdrop-filter: var(--zoom-blur);
   gap: var(--bar-gap);
   animation: zoom-in var(--duration-window) var(--ease) both;
 }
@@ -2177,7 +1835,7 @@ dialog.window.zoom-window::backdrop {
 .window-bar-glass .icon-button,
 .window-bar-glass .window-home,
 .window-bar-glass .window-title {
-  border: 1px solid var(--glass-rim);
+  border: var(--hairline) solid var(--glass-rim);
   background: var(--glass);
   color: var(--ink);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -2196,8 +1854,8 @@ dialog.window.zoom-window::backdrop {
 @media (hover: hover) {
   .window-bar-glass .icon-button:hover,
   .window-bar-glass .window-home:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 7px 0 var(--ledge-white);
+    transform: translateY(calc(var(--lift) * -1));
+    box-shadow: 0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-white);
   }
 }
 
@@ -2208,9 +1866,9 @@ dialog.window.zoom-window::backdrop {
 }
 
 .window-bar-glass .window-home {
-  padding: 0 16px;
-  font-size: 16px;
-  font-weight: 750;
+  padding: 0 var(--space-4);
+  font-size: var(--type-control);
+  font-weight: var(--weight-control);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -2219,11 +1877,11 @@ dialog.window.zoom-window::backdrop {
   display: flex;
   align-items: center;
   height: var(--icon-hit);
-  padding: 0 18px;
+  padding: 0 var(--space-4-5);
   border-radius: var(--radius-full);
   font-family: var(--font-text);
-  font-size: 17px;
-  font-weight: 800;
+  font-size: var(--type-city);
+  font-weight: var(--weight-strong);
   letter-spacing: 0;
   text-align: left;
   text-transform: none;
@@ -2231,9 +1889,9 @@ dialog.window.zoom-window::backdrop {
 
 .window-bar-glass :focus-visible,
 .window-bar.window-bar-glass button:focus-visible {
-  outline: 4px solid #fff;
-  outline-offset: 2px;
-  box-shadow: var(--focus-shadow);
+  outline: var(--focus-width) solid var(--focus-line);
+  outline-offset: var(--focus-gap);
+  box-shadow: var(--focus-halo-b);
 }
 
 .zoom-scene {
@@ -2249,33 +1907,33 @@ dialog.window.zoom-window::backdrop {
   display: block;
   width: min(100cqw, 100cqh);
   aspect-ratio: 1;
-  border-radius: 24px;
+  border-radius: var(--radius-scene);
   box-shadow:
-    0 0 0 3px var(--tile-rim),
-    0 24px 40px -16px rgb(0 0 0 / 55%);
+    0 0 0 var(--scene-rim) var(--tile-rim),
+    var(--shadow-scene);
   object-fit: contain;
 }
 
 .zoom-scene .scene-caption {
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 
 /* ---------- Low landscape frames: the windows are compact ---------- */
 
 @media (min-aspect-ratio: 1/1) and (max-height: 479px) {
   dialog.window.game-window {
-    padding: 14px;
+    padding: var(--space-3-5);
   }
 
   dialog.window.game-window[open],
   .sheet-body {
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .game-window .play-button,
   .game-window .play-button.primary {
     min-height: var(--icon-hit);
-    font-size: 16px;
+    font-size: var(--type-control);
   }
 }
 
@@ -2283,36 +1941,16 @@ dialog.window.zoom-window::backdrop {
 
 @media (min-width: 1024px) and (min-height: 700px) {
   dialog.window.game-window {
-    padding: 28px;
+    padding: var(--space-7);
   }
 
   dialog.window.game-window[open],
   .sheet-body {
-    gap: 16px;
-  }
-
-  .sheet-title {
-    font-size: 32px;
-  }
-
-  .sheet-text {
-    font-size: 19px;
-  }
-
-  .sheet-sub {
-    font-size: 16px;
+    gap: var(--space-4);
   }
 
   .wallet {
-    height: 40px;
-    padding: 0 14px 0 10px;
-    border-radius: 20px;
-    font-size: 18px;
-  }
-
-  .wallet .coin {
-    width: 26px;
-    height: 26px;
+    padding: 0 var(--space-3-5) 0 var(--space-2-5);
   }
 }
 
