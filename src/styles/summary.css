@@ -936,6 +936,16 @@ button.reward-row {
     display: inline;
   }
 
+  /* The daily note is for a reader here: the frame has no room for a paragraph under the score. */
+  .summary-note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .summary-coins {
     flex-direction: row;
     align-items: center;

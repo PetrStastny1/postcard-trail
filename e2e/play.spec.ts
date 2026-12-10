@@ -699,6 +699,7 @@ test('a game in progress is played through to the end with every event once', as
     { name: 'coins_earned', amount: 10, reason: 'answer' },
     { name: 'coins_earned', amount: 5, reason: 'star' },
     { name: 'coins_earned', amount: 25, reason: 'level_unlock' },
+    { name: 'rewarded_ad_offered', placement: 'double' },
   ])
   await summaryClose(page).click()
   await expect(page.locator('.title-progress li').nth(2)).toHaveText('★ 11 star in total')

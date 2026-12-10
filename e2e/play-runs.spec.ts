@@ -128,10 +128,11 @@ test('a saved daily game keeps the place hidden and completes after the fifth Ne
   expect(events.filter((event) => event.name === 'question_resolved').map((event) => event.name === 'question_resolved' && [event.index, event.mode])).toEqual(
     [1, 2, 3, 4, 5].map((index) => [index, 'daily']),
   )
-  expect(events.slice(-3)).toEqual([
+  expect(events.slice(-4)).toEqual([
     { name: 'game_completed', mode: 'daily', correct: 5, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 5 },
     { name: 'coins_earned', amount: 10, reason: 'answer' },
+    { name: 'rewarded_ad_offered', placement: 'double' },
   ])
   expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 5, questionCount: 5, questions: dailyQuestionResults(game, ['correct', 'correct', 'correct', 'correct', 'correct']) } })
   await summaryClose(page).click()

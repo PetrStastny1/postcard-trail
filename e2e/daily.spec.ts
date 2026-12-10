@@ -126,10 +126,11 @@ test('the daily challenge plays the five questions of the day in 25, 25, 20, 20 
   await expect(page.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
   await expect(page.locator('.summary-score-value')).toHaveText('4/5')
   const events = await recordedEvents(page)
-  expect(events.slice(-3)).toEqual([
+  expect(events.slice(-4)).toEqual([
     { name: 'game_completed', mode: 'daily', correct: 4, stars: 0 },
     { name: 'daily_completed', utcDate: today, correct: 4 },
     { name: 'coins_earned', amount: 8, reason: 'answer' },
+    { name: 'rewarded_ad_offered', placement: 'double' },
   ])
   expect(await savedSection(page, 'games')).toBeUndefined()
 
