@@ -65,9 +65,6 @@ export interface PlayState {
   bestStreak: number
 }
 
-/** The route-era state: the same, without the fields of paid helps. Only the migration still reads it. */
-export type LegacyPlayState = Omit<PlayState, 'questionHelp' | 'coinsSpent' | 'helpAttempt'>
-
 export type RunAction =
   | { type: 'sceneReady'; round: number }
   | { type: 'tick'; round: number; elapsedMs: number }

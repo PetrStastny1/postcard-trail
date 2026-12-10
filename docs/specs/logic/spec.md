@@ -241,7 +241,6 @@ export interface HelpAttempt { attemptId: string; help: QuestionHelp }
 export interface CoinPayment { method: 'coins'; balance: number } // zůstatek dodá volající
 export type HelpOffer = { status: 'unavailable' } | { status: 'free' } | { status: 'paid'; price: number; missingCoins: number }
 export function helpOffer(run: PlayState, help: LifelineKind, balance: number): HelpOffer // R19; 'skipVideo' je vždy placené
-export type LegacyPlayState = Omit<PlayState, 'questionHelp' | 'coinsSpent' | 'helpAttempt'> // jen uložené trasy z migrace
 ```
 
 ### `src/game/logic/daily.ts`

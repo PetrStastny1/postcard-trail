@@ -15,7 +15,7 @@ import {
   type LastPlayedLevel,
 } from '../logic/playerProgress.ts'
 import { dailyRewardSeries, mergeWallet, type DailyClaim, type GameCoins, type Wallet } from '../logic/rewards.ts'
-import type { DailyRunInfo, HelpAttempt, LegacyPlayState, PlayState, PlayStop, QuestionHelp, RunPhase, StopOutcome, StopResult } from '../logic/run.ts'
+import type { DailyRunInfo, HelpAttempt, PlayState, PlayStop, QuestionHelp, RunPhase, StopOutcome, StopResult } from '../logic/run.ts'
 import { decodeSection } from './sectionStore.ts'
 
 const dailyQuestionCount = dailySlotLevels.length
@@ -207,10 +207,10 @@ export function parseActiveGame(data: unknown): ActiveGame | null {
 }
 
 /**
- * A game saved by version 1 has no help fields. It gets none spent and no help used on the question, except the 50:50
- * its hidden choices show.
+ * A game saved by version 1, or a route-era run, has no help fields. It gets none spent and no help used on the
+ * question, except the 50:50 its hidden choices show.
  */
-function withHelpFields(game: unknown): unknown {
+export function withHelpFields(game: unknown): unknown {
   if (!isRecord(game)) return game
   const { hiddenChoiceIds } = game
   const hasHidden = Array.isArray(hiddenChoiceIds) && hiddenChoiceIds.length > 0
@@ -239,11 +239,13 @@ export function ownsActiveGame(storedActiveGame: string | null, tabId: string): 
  * number of stops and its own stop fields.
  */
 export function isPlayState(value: Record<string, unknown>): value is Record<string, unknown> & PlayState {
-  return isLegacyPlayState(value) && hasConsistentHelp(value)
+  return isRunShape(value) && hasConsistentHelp(value)
 }
 
-/** The state of the route era, which had no paid helps; its saved runs are only counted by the migration. */
-export function isLegacyPlayState(value: Record<string, unknown>): value is Record<string, unknown> & LegacyPlayState {
+/** The fields of `PlayState` from before paid helps. */
+type RunShape = Omit<PlayState, 'questionHelp' | 'coinsSpent' | 'helpAttempt'>
+
+function isRunShape(value: Record<string, unknown>): value is Record<string, unknown> & RunShape {
   const { stops, stopIndex, phase, results, hiddenChoiceIds } = value
   if (!Array.isArray(stops) || !stops.every(isPlayStop) || !isCount(stopIndex) || stopIndex >= stops.length) return false
   if (!isRunPhase(phase) || !Array.isArray(results) || !results.every(isStopResult)) return false
@@ -272,7 +274,7 @@ export function isLegacyPlayState(value: Record<string, unknown>): value is Reco
 }
 
 /** `questionHelp` only holds helps the game used, 50:50 shows hidden choices, and at most one video is pending. */
-function hasConsistentHelp(value: Record<string, unknown> & LegacyPlayState): boolean {
+function hasConsistentHelp(value: Record<string, unknown> & RunShape): boolean {
   const { questionHelp, coinsSpent, helpAttempt } = value
   return (
     Array.isArray(questionHelp) &&

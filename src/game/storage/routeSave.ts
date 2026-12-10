@@ -1,7 +1,7 @@
 import type { DailyResults, Progress } from '../logic/migration.ts'
 import { starsFor, type Stars } from '../logic/playerProgress.ts'
-import type { DailyRunInfo, LegacyPlayState, PlayStop } from '../logic/run.ts'
-import { isCount, isDailyRunInfo, isNonEmptyString, isLegacyPlayState, isRecord, isUtcDate } from './playerSaveSchema.ts'
+import type { DailyRunInfo, PlayState, PlayStop } from '../logic/run.ts'
+import { isCount, isDailyRunInfo, isNonEmptyString, isPlayState, isRecord, isUtcDate, withHelpFields } from './playerSaveSchema.ts'
 
 // The route-era save, which only the migration of `PlayerSave` still reads (it never writes these sections), and the
 // route-era rules the migration applies to a run left finished in it.
@@ -23,7 +23,7 @@ export interface RouteRunStop extends PlayStop {
 }
 
 /** A route-era run of one city (ten stops) or its daily challenge (three stops). */
-export interface RouteRun extends LegacyPlayState {
+export interface RouteRun extends PlayState {
   runId: string
   mode: 'city' | 'daily'
   cityId: string
@@ -112,13 +112,15 @@ export function parseDailyResults(data: unknown): DailyResults {
 
 /** `null` both for no active run and for a run that does not have the shape of `RouteRun`. */
 export function parseActiveRun(data: unknown): ActiveRun | null {
-  if (!isRecord(data) || !isNonEmptyString(data.ownerTabId) || !isRunState(data.run)) return null
-  return { ownerTabId: data.ownerTabId, run: data.run }
+  if (!isRecord(data) || !isNonEmptyString(data.ownerTabId)) return null
+  // A route-era run has no paid-help fields; the migration only counts it.
+  const run = withHelpFields(data.run)
+  return isRunState(run) ? { ownerTabId: data.ownerTabId, run } : null
 }
 
 /** Checks the shape of `RouteRun` and the consistency between its fields that `reduceRun` keeps. */
 function isRunState(value: unknown): value is RouteRun {
-  if (!isRecord(value) || !isLegacyPlayState(value) || !value.stops.every(isRunStop)) return false
+  if (!isRecord(value) || !isPlayState(value) || !value.stops.every(isRunStop)) return false
   const { stops } = value
   return (
     isNonEmptyString(value.runId) &&
@@ -129,7 +131,7 @@ function isRunState(value: unknown): value is RouteRun {
   )
 }
 
-/** The route-specific field; `isLegacyPlayState` has checked the rest. */
+/** The route-specific field; `isPlayState` has checked the rest. */
 function isRunStop(value: unknown): value is RouteRunStop {
   return isRecord(value) && isCount(value.routeStopNumber) && value.routeStopNumber >= 1 && value.routeStopNumber <= 10
 }

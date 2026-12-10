@@ -97,7 +97,7 @@ export function parseWallet(data: unknown): Wallet // U12
 export function parseAppearance(data: unknown, purchases: Readonly<Record<string, number>>): Appearance
 export function parseFirstPlayed(data: unknown): string | null
 export function parseRouteMigration(data: unknown): RouteMigration | null
-// isPlayState (včetně polí pomoci), isLegacyPlayState (trasy z migrace), isDailyRunInfo, isUtcDate, isCount, isNonEmptyString, isRecord: validace sdílená s routeSave.ts
+// isPlayState (včetně polí pomoci), withHelpFields (doplní pole pomoci hře verze 1 a starému průchodu), isDailyRunInfo, isUtcDate, isCount, isNonEmptyString, isRecord: validace sdílená s routeSave.ts
 
 // playerSave.ts
 export type GameWriteResult = 'written' | 'notOwner'
