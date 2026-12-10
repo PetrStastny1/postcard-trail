@@ -45,7 +45,7 @@ export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDail
     return tile
   })
 
-  const fact = (shown: string | Node[], spoken: string) =>
+  const fact = (shown: string | (Node | string)[], spoken: string) =>
     element('li', {}, element('span', { class: 'title-fact', 'aria-hidden': 'true' }, ...(typeof shown === 'string' ? [shown] : shown)), element('span', { class: 'visually-hidden' }, spoken))
   const progress = element(
     'ul',
