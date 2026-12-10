@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { Difficulty } from '../src/content/types.ts'
 import { levels } from '../src/game/logic/levelRounds.ts'
-import { allStops, catalog, continueGame, correctChoice, expectState, levelGame, readRoute, seedGame, storageKey } from './game.ts'
+import { allStops, catalog, continueGame, correctChoice, expectState, levelGame, readRoute, seedGame, seedStorage, storageKey } from './game.ts'
 
 // Brief §9: every stop of all 20 cities shows its final scene, decoded at full size and without the description a
 // placeholder carries; Vienna and Warsaw were the last to get theirs on 2 December 2026. The description under a
@@ -29,6 +29,8 @@ test('all 20 cities are final and no scene is listed as a placeholder', () => {
 
 test('every question shows its 1024 px scene without a description under it', async ({ page }) => {
   test.setTimeout(5 * 60_000)
+  // Without it the window of the daily reward covers the title after the first game, which began at 1 ms, in 1970.
+  await seedStorage(page, {})
   await page.goto('/')
   let gameNumber = 0
   for (const level of levels) {

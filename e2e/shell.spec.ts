@@ -607,7 +607,9 @@ test.describe('short landscape screens show the whole title, and settings scroll
           }
           await expect(page.getByText(locale === 'en' ? 'This browser is not saving the game.' : 'Prohlížeč hru neukládá.')).toBeVisible()
           // The notice takes a part of a low frame, so the panel scrolls on its own (STYLE § Úvod): it says so with the
-          // has-more signal, and every part is whole once it is scrolled to.
+          // has-more signal, and every part is whole once it is scrolled to. Closing the settings gave the focus back to
+          // their button, which scrolls the panel to its end; the signal is asked for at the start, where content is cut.
+          await page.locator('.title-panel').evaluate((panel) => panel.scrollTo(0, 0))
           await expect(page.locator('.title-panel')).toHaveClass(/has-more/)
           await expectUsableLayout(page)
           await expectEachWholeWhenScrolledTo(page, titleParts)
