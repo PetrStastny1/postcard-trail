@@ -13,8 +13,8 @@ const bonus = 26
 const before = 23
 const settings = (reducedMotion: boolean) => ({ locale: 'en', soundEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion, untimed: false, shownHintIds: [] })
 
-async function openSummary(page: Page, { search = '', coins = before, correct = 8, level = 'easy' as Difficulty } = {}) {
-  await seedCoins(page, coins)
+async function openSummary(page: Page, { search = '', coins = before, correct = 8, level = 'easy' as Difficulty, purchases = {} as Record<string, number> } = {}) {
+  await seedCoins(page, coins, purchases)
   await seedGame(page, levelGameBeforeLastNext(correct, 'last-next-game', level))
   await page.goto(`/${search}`)
   await continueToSummary(page)
@@ -269,13 +269,17 @@ test.describe('doubling with a rewarded video', () => {
 
   test('a video that comes before the numbers have run up ends on the doubled ones', async ({ page }) => {
     await seedStorage(page, { settings: settings(false) })
-    await openSummary(page, { search: '?ad=completed' })
+    // Train, brass rail and ticket are owned, so the Yacht (200) is next: the 191 coins of the game do not reach it, the doubled 217 do.
+    await openSummary(page, { search: '?ad=completed', coins: 440, purchases: { train: 50, 'brass-rail': 100, ticket: 150 } })
+    await expect(card(page).locator('.reward-row')).toContainText('Yacht')
+    await expect(card(page).locator('.reward-row')).not.toHaveAttribute('data-ready', '')
     // The spot takes 500 ms, the numbers would run from about 1,080 ms on.
     await doubleButton(page).evaluate((button: HTMLElement) => button.click())
     await expect(card(page).locator('.coins-doubled')).toBeVisible()
     await page.waitForTimeout(2_500)
     await expect(card(page).locator('.coins-earned')).toHaveText(`+${earned + bonus} coins`)
-    await expect(card(page).locator('.coins-balance')).toHaveText(`you have ${before + earned + bonus}`)
+    await expect(card(page).locator('.coins-balance')).toHaveText(`you have ${440 - 300 + earned + bonus}`)
+    await expect(card(page).locator('.reward-row')).toHaveAttribute('data-ready', '')
     expect(await card(page).locator('.reward-bar').evaluate((bar) => (bar as HTMLElement).style.getPropertyValue('--fill'))).toBe('100%')
   })
 
