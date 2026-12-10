@@ -1,3 +1,5 @@
+import { playIcons } from './playIcons.ts'
+
 /** How the frame of one question is drawn, so that all of it shows at once; chosen when the question comes. */
 interface QuestionFit {
   /** `compact`: 16 px, a smaller number and padding; `bare`: no number either; `tight`: the name close to the edge. */
@@ -7,6 +9,8 @@ interface QuestionFit {
   stacked: boolean
   /** On the smallest low frame the two tiles of the result lose their number. */
   bareResult: boolean
+  /** The height of the taller side of the card, in px. */
+  cardRoom: number
 }
 
 export interface QuestionParts {
@@ -23,15 +27,16 @@ export interface QuestionParts {
   actionRow: HTMLElement
 }
 
-/** A phone held upright and a low landscape frame choose the tiles and the scene by the question (STYLE § Mezery). */
-const fittedFrame = '(max-aspect-ratio: 1/1), (max-height: 479px)'
 const smallestLowFrame = '(min-aspect-ratio: 1/1) and (max-height: 380px)'
 const mostLines = 3
+
+const fullFit: QuestionFit = { tiles: 'full', sceneCut: 0, stacked: false, bareResult: false, cardRoom: 0 }
 
 function applyFit(root: HTMLElement, choices: HTMLElement, fit: QuestionFit): void {
   root.dataset.tiles = fit.tiles
   root.toggleAttribute('data-bare-result', fit.bareResult)
   root.style.setProperty('--scene-cut', `${fit.sceneCut}px`)
+  root.style.setProperty('--card-room', `${fit.cardRoom}px`)
   choices.classList.toggle('is-stacked', fit.stacked)
 }
 
@@ -50,7 +55,13 @@ function measuringCopy({ root, bar, main, card, scene, sceneBox, frame, caption,
   copied.root.style.width = `${root.offsetWidth}px`
   copied.root.style.height = `${root.offsetHeight}px`
   const buttons = [...copied.choices.querySelectorAll<HTMLElement>('.choice')]
-  for (const button of buttons) button.classList.remove('is-correct', 'is-wrong')
+  for (const button of buttons) {
+    button.classList.remove('is-correct', 'is-wrong')
+    const mark = button.querySelector('.choice-mark')
+    if (mark) mark.innerHTML = playIcons.check
+  }
+  // The form of the question before, or of another size of the window, would be measured with it.
+  applyFit(copied.root, copied.choices, fullFit)
   return { ...copied, caption: copiedCaption, buttons }
 }
 
@@ -72,19 +83,22 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
     else delete probe.root.dataset.verdict
   }
 
-  // The card holds the taller of its two sides: a phone keeps it through the turn, so the scene does not move, and a
-  // computer gives it to the card before the tiles. A placeholder's description comes on top of the scene's room.
-  probe.root.style.setProperty('--card-room', '0px')
-  probe.card.style.alignSelf = 'start'
-  const sides = (['question', 'result'] as const).map((state) => {
-    showState(state)
-    return height(probe.card)
-  })
-  probe.card.style.alignSelf = ''
+  // A placeholder's description comes on top of the scene's room.
   const captionRoom = probe.caption ? height(probe.caption) + parseFloat(getComputedStyle(probe.caption).marginTop) : 0
-  for (const root of [probe.root, parts.root]) {
-    root.style.setProperty('--card-room', `${Math.max(...sides)}px`)
-    root.style.setProperty('--caption-room', `${captionRoom}px`)
+  for (const root of [probe.root, parts.root]) root.style.setProperty('--caption-room', `${captionRoom}px`)
+
+  /**
+   * The card holds the taller of its two sides: a phone keeps it through the turn, so the scene does not move, and a
+   * computer gives it to the card before the tiles.
+   */
+  const measureCard = () => {
+    probe.card.style.alignSelf = 'start'
+    const sides = (['question', 'result'] as const).map((state) => {
+      showState(state)
+      return height(probe.card)
+    })
+    probe.card.style.alignSelf = ''
+    return Math.max(...sides)
   }
 
   const labels = [...probe.choices.querySelectorAll<HTMLElement>('.choice-label')]
@@ -102,7 +116,9 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   const smallest = matchMedia(smallestLowFrame).matches
   /** The fit with its result settled, and whether all of it shows. */
   const tryFit = (tiles: QuestionFit['tiles'], sceneCut: number, stacked = false) => {
-    const fit: QuestionFit = { tiles, sceneCut, stacked, bareResult: false }
+    const fit: QuestionFit = { ...fullFit, tiles, sceneCut, stacked }
+    applyFit(probe.root, probe.choices, fit)
+    fit.cardRoom = measureCard()
     applyFit(probe.root, probe.choices, fit)
     showState('question')
     const words = wordsFit()
@@ -120,7 +136,7 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   }
   /** How much of the scene the frame lets go. */
   const largestCut = () => {
-    applyFit(probe.root, probe.choices, { tiles: 'tight', sceneCut: 0, stacked: false, bareResult: false })
+    applyFit(probe.root, probe.choices, { ...fullFit, tiles: 'tight' })
     const whole = probe.frame.offsetWidth
     probe.root.style.setProperty('--scene-cut', `${whole}px`)
     return whole - probe.frame.offsetWidth
@@ -143,10 +159,6 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   }
 
   const choose = (): QuestionFit => {
-    if (!matchMedia(fittedFrame).matches) {
-      const full = tryFit('full', 0)
-      return { ...full.fit, stacked: !full.words }
-    }
     for (const tiles of ['full', 'compact', 'bare', 'tight'] as const) {
       const tried = tryFit(tiles, 0)
       if (tried.shows) return tried.fit

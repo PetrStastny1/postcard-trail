@@ -33,7 +33,7 @@
 /* ---------- Frame ---------- */
 
 /*
- * Full-height frame inside the screen slot. The scene's size depends on the viewport and, on a small frame, on the
+ * Full-height frame inside the screen slot. The scene's size depends on the viewport and, where a long one needs it, on the
  * question (questionFit.ts); never on the state.
  */
 .play {
@@ -347,9 +347,14 @@
   box-shadow: 0 0 0 var(--route-ring) var(--sheet);
 }
 
-.trail-stop svg {
+.trail-stop .play-icon {
   width: 58%;
   height: 58%;
+}
+
+.trail-stop svg {
+  width: 100%;
+  height: 100%;
   stroke-width: 3;
 }
 
@@ -511,6 +516,8 @@
   border-radius: var(--radius-sheet);
   background-color: var(--sheet);
   box-shadow: 0 var(--ledge-sheet) 0 var(--ledge-card);
+  /* Its round corners cut the fuse and the ticket's stripe; unlike hidden, clip keeps the height of its text. */
+  overflow: clip;
 }
 
 .card-meta {
@@ -564,8 +571,6 @@
   bottom: 0;
   left: 0;
   height: var(--fuse);
-  overflow: hidden;
-  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
   background: var(--mist);
 }
 
@@ -691,7 +696,6 @@
   right: 0;
   left: 0;
   height: var(--space-1-5);
-  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--airmail);
 }
 
@@ -806,6 +810,7 @@
   border: var(--hairline) solid var(--glass-rim);
   border-radius: var(--radius-full);
   background: var(--glass);
+  white-space: nowrap;
 }
 
 .streak {
@@ -840,6 +845,15 @@
   font-weight: var(--weight-heavy);
 }
 
+/* After "At stake:" the name of the piece goes on in the sentence. */
+.stake[data-form='full'] .stake-text span:last-child {
+  display: inline-block;
+}
+
+.stake[data-form='full'] .stake-text span:last-child::first-letter {
+  text-transform: lowercase;
+}
+
 /* On a small scene the chip stays clear of the zoom button: the text alone, or the stamp alone for a long one. */
 .play .stake[data-form='text'] {
   padding: 0 var(--space-2-5);
@@ -866,7 +880,7 @@
  * The perforated edge of a stamp is a mask, the colour tells the kind of piece; the icon names it. The holes are the
  * 6 px step of STYLE § Materiály; a mask reads only the alpha of its colours.
  */
-.stamp {
+.play .stamp {
   --size: var(--stamp);
   display: grid;
   flex: none;
@@ -874,6 +888,8 @@
   width: var(--size);
   height: calc(var(--size) * 1.18);
   padding: 3px;
+  border: 0;
+  border-radius: 0;
   background: var(--silver);
   color: var(--on-fill);
   -webkit-mask:
@@ -884,17 +900,22 @@
     radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
 }
 
-.stamp[data-piece='postcard'] {
+.play .stamp[data-piece='postcard'] {
   background: var(--color-postcard);
 }
 
-.stamp[data-piece='gold'] {
+.play .stamp[data-piece='gold'] {
   background: var(--color-gold-deep);
 }
 
-.stamp svg {
+.play .stamp .play-icon {
   width: 60%;
   height: 60%;
+}
+
+.play .stamp svg {
+  width: 100%;
+  height: 100%;
 }
 
 .zoom-button {
@@ -937,7 +958,7 @@
   font-weight: var(--weight-label);
 }
 
-.sticker .stamp {
+.play .sticker .stamp {
   --size: var(--stamp-sticker);
 }
 
@@ -1098,7 +1119,7 @@
 }
 
 /*
- * A small frame fits its tiles to the question (STYLE § Mezery, questionFit.ts): compact ones first, then without the
+ * The screen fits its tiles to the question (STYLE § Mezery, questionFit.ts): compact ones first, then without the
  * number, then with the name close to the edge. After the answer a tile without its number carries the mark on its corner, where it moves no text.
  */
 .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
@@ -1173,6 +1194,12 @@
   /* The card holds the room of both its sides, so turning it to the result moves nothing. */
   .card {
     min-height: max(var(--card-min), var(--card-room, 0px));
+  }
+
+  /* Lower than its row, so it keeps 8 px from the ledge of the tiles; the row itself keeps its height through the answer. */
+  .play .play-button.next {
+    align-self: end;
+    min-height: calc(var(--primary-hit) - var(--space-1));
   }
 }
 
@@ -1528,6 +1555,9 @@
     grid-template-areas: 'scene card' 'scene choices' 'scene bar';
     justify-content: center;
     column-gap: var(--col-gap);
+    /* The stage cuts what leaves it, so it reaches under the bar by the room of the ring round the scene. */
+    margin-top: calc(var(--bar-gap) * -1);
+    padding-top: var(--bar-gap);
   }
 
   .scene {
@@ -1555,6 +1585,14 @@
 
   .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) .play-main {
     row-gap: var(--compact-gap);
+  }
+}
+
+/* On the higher landscape frames a long question also takes from the card. */
+@media (min-aspect-ratio: 1/1) and (min-height: 480px) {
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
+    --card-pad: var(--compact-card-pad);
+    --leading-question: var(--compact-leading-question);
   }
 }
 
@@ -1625,18 +1663,31 @@
    * 1440 × 900: then they give it height, down to their least row.
    */
   .play {
+    --stage-gap: var(--space-5);
+    --tile-gap: var(--space-4);
+  }
+
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
+    --tile-row-min: var(--compact-tile-row);
+    --stage-gap: var(--space-3);
+    --tile-gap: var(--space-2-5);
+    --type-question: var(--compact-type-question);
+  }
+
+  .play,
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
     --tile-row: clamp(
       var(--tile-row-min),
       min(
         calc((100dvh - var(--tile-room)) / 4),
-        calc((100dvh - var(--bar-height) - var(--bar-gap) - var(--bar-bottom) - 2 * var(--space-5) - var(--primary-hit) - 3 * var(--space-4) - var(--card-room, 0px)) / 4)
+        calc((100dvh - var(--bar-height) - var(--bar-gap) - var(--bar-bottom) - 2 * var(--stage-gap) - var(--primary-hit) - 3 * var(--tile-gap) - var(--card-room, 0px)) / 4)
       ),
       var(--tile-row-max)
     );
   }
 
   .play-main {
-    row-gap: var(--space-5);
+    row-gap: var(--stage-gap);
   }
 
   .card-meta {
@@ -1653,8 +1704,11 @@
 
   .choices {
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: var(--tile-row);
-    gap: var(--space-4);
+  }
+
+  .play .choices,
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) .choices {
+    gap: var(--tile-gap);
   }
 
   .play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
