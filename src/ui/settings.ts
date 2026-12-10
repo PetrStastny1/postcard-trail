@@ -4,7 +4,7 @@ import type { Settings } from '../game/storage/playerSaveSchema.ts'
 import { t, type MessageKey } from '../i18n/index.ts'
 import { element } from './element.ts'
 import { markMoreContent } from './moreContent.ts'
-import { windowBar } from './windowBar.ts'
+import { sheetHeader } from './windowBar.ts'
 
 export interface SettingsOptions {
   settings: Settings
@@ -63,5 +63,5 @@ export function settingsWindow({ settings, onChange, onClose, onHome }: Settings
 
   const body = element('div', { class: 'window-body' }, element('div', { class: 'settings' }, language, element('ul', { class: 'setting-list' }, ...switchRows)))
   markMoreContent(body)
-  return [windowBar({ titleId: settingsTitleId, title: t('settings.title'), onClose, onHome }), body]
+  return [sheetHeader({ titleId: settingsTitleId, title: t('settings.title'), onClose, onHome }), body]
 }
