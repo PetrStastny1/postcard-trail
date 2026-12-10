@@ -38,7 +38,7 @@ export interface ShopUpdate {
 
 export interface Shop {
   element: HTMLElement
-  /** Draws the state in place, so the focus and the scroll stay where they are. */
+  /** Draws the state in place, so the focus and the scroll stay where they are. A state already shown changes nothing. */
   update(state: ShopState, change: ShopUpdate): void
   /** The item in the preview. */
   select(itemId: string): void
@@ -71,6 +71,8 @@ export function shopScreen(options: ShopOptions): Shop {
   let selectedId = options.selectedId
   let stopCount = (): void => undefined
   let previewKey = ''
+  const keyOf = (state: ShopState) => JSON.stringify([state.balance, state.ownedIds, state.used])
+  let drawnState = keyOf(options)
 
   const balanceAmount = element('span', { class: 'wallet-amount', 'aria-hidden': 'true' })
   const wallet = element('span', { class: 'wallet shop-balance', role: 'img' }, playIcon('coin'), balanceAmount)
@@ -220,6 +222,10 @@ export function shopScreen(options: ShopOptions): Shop {
   return {
     element: root,
     update(state, { announce, boughtId, animate }) {
+      if (announce) announcer.textContent = announce
+      // Another tab saves its game every second: drawing the same state again would lose a click and stop the balance.
+      if (keyOf(state) === drawnState) return
+      drawnState = keyOf(state)
       ;({ ownedIds, used } = state)
       setBalance(state.balance, animate)
       drawAll()
@@ -230,7 +236,6 @@ export function shopScreen(options: ShopOptions): Shop {
         void tile?.offsetWidth
         if (animate) tile?.classList.add('is-bought')
       }
-      if (announce) announcer.textContent = announce
     },
     select,
     stopNumbers: () => stopCount(),

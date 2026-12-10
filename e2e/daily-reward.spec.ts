@@ -158,7 +158,7 @@ test.describe('claiming', () => {
     await claim(other).click()
     await expect(reward(other)).toHaveCount(0)
     await claim(page).click()
-    await expect(reward(page).locator('[role="status"]')).toHaveText('You have 60 coins')
+    await expect(reward(page).locator('[role="status"]')).toHaveText('Claimed already in another tab. You have 60 coins')
     await expect(reward(page)).toHaveCount(0)
     expect(await storedBalance(page)).toBe(60)
     expect(await events(page, 'coins_earned')).toEqual([])
@@ -179,6 +179,76 @@ test.describe('claiming', () => {
     await expect(page.locator('.storage-notice')).toBeVisible()
     await expect(reward(page)).toHaveCount(0)
     await expect(page.locator('.title-shop')).toContainText('60')
+  })
+})
+
+test.describe('a day that turns under the open window', () => {
+  // The 7th day (100, or 200 for the video) ends and the missed 10th of December returns the series to the 1st (10 or 20).
+  const seventh = { dailyClaims: { '2026-12-09': claimOf(6, 40) } }
+  const line = (page: Page) => reward(page).locator('.daily-streak')
+  async function expectFirstDayOffered(page: Page) {
+    await expect(claim(page)).toHaveAccessibleName('Claim 10 coins')
+    await expect(video(page)).toHaveText('20 coins for the video')
+    await expect(line(page)).toHaveText('Day 1 in a row · tomorrow 15 coins')
+    await expect(reward(page).locator('.daily-day[data-state="today"]')).toHaveAttribute('data-day', '1')
+  }
+
+  test('the window draws the new offer by itself at midnight', async ({ page }) => {
+    await openTitle(page, seventh, { isoTime: '2026-12-10T23:59:50Z' })
+    await expect(claim(page)).toHaveAccessibleName('Claim 100 coins')
+    await page.clock.fastForward(15_000)
+    await expectFirstDayOffered(page)
+    await expect(claim(page)).toBeFocused()
+  })
+
+  test('a video asked for the old offer does not start: the window shows the new one, which the next tap plays', async ({ page }) => {
+    await openTitle(page, seventh, { search: '?ad=completed' })
+    await expect(video(page)).toHaveText('200 coins for the video')
+    // The time alone, as on a device that slept through midnight: the timer of the window has not fired.
+    await page.clock.setSystemTime(new Date('2026-12-11T00:00:05Z'))
+    await video(page).click()
+    await expectFirstDayOffered(page)
+    await expect(waiting(page)).toHaveCount(0)
+    await page.waitForTimeout(800)
+    expect(await events(page, 'rewarded_ad_outcome')).toEqual([])
+    expect(await storedBalance(page)).toBe(40)
+    await video(page).click()
+    await expect(reward(page)).toHaveCount(0)
+    expect(await storedBalance(page)).toBe(60)
+  })
+
+  test('the base claimed for the old offer says what was really paid, long enough to read, and a reader hears it after the window too', async ({ page }) => {
+    await seedStorage(page, { settings: settings(true) })
+    await openTitle(page, seventh)
+    await expect(claim(page)).toHaveAccessibleName('Claim 100 coins')
+    await page.clock.setSystemTime(new Date('2026-12-11T00:00:05Z'))
+    await claim(page).click()
+    await expect(line(page)).toHaveText('Claimed 10 coins. You have 50 coins')
+    await expect(line(page)).toBeInViewport()
+    await page.waitForTimeout(1_500)
+    await expect(line(page)).toBeInViewport()
+    await expect(reward(page)).toHaveCount(0)
+    expect(await storedBalance(page)).toBe(50)
+    await expect(page.getByRole('status').filter({ hasText: 'Claimed 10 coins. You have 50 coins' })).toHaveCount(1)
+    await page.locator('[data-focus-id="title-levels"]').click()
+    await expect(page.getByRole('status').filter({ hasText: 'Claimed' })).toHaveCount(0)
+  })
+
+  test('a video that midnight passes pays the new day, and the window says so', async ({ page }) => {
+    await openTitle(page, seventh, { search: '?ad=completed', isoTime: '2026-12-10T23:59:00Z' })
+    await expect(reward(page)).toBeVisible()
+    await page.clock.pauseAt(new Date('2026-12-10T23:59:59.800Z'))
+    await video(page).click()
+    await expect(waiting(page)).toBeVisible()
+    await page.clock.runFor(600)
+    await expect(waiting(page)).toHaveCount(0)
+    await expect(line(page)).toHaveText('Claimed 20 coins. You have 60 coins')
+    await expect(reward(page).locator('.daily-day[data-state="claimed"]')).toHaveCount(1)
+    await page.clock.runFor(1_500)
+    await expect(line(page)).toBeInViewport()
+    await page.clock.runFor(2_000)
+    await expect(reward(page)).toHaveCount(0)
+    expect(await storedBalance(page)).toBe(60)
   })
 })
 
@@ -258,7 +328,7 @@ test.describe('the video', () => {
     await claim(other).click()
     await expect(reward(other)).toHaveCount(0)
     await video(page).click()
-    await expect(reward(page).locator('[role="status"]')).toHaveText('You have 60 coins')
+    await expect(reward(page).locator('[role="status"]')).toHaveText('Claimed already in another tab. You have 60 coins')
     await expect(reward(page)).toHaveCount(0)
     expect(await events(page, 'rewarded_ad_outcome')).toEqual([])
     expect(await storedBalance(page)).toBe(60)

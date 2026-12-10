@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { appearanceItems } from '../src/game/logic/appearances.ts'
-import { recordedEvents, savedSection, seedGame, seedRewards, seedStorage, startParis, storedBalance, type RewardsSeed } from './game.ts'
+import { recordedEvents, savedSection, seedGame, seedRewards, seedStorage, startParis, storageKey, storedBalance, type RewardsSeed } from './game.ts'
 import { expectUsableLayout } from './layout.ts'
 import { continueToSummary, levelGameBeforeLastNext } from './screens.ts'
 
@@ -244,6 +244,32 @@ test.describe('buying and using', () => {
     expect(await storedBalance(page)).toBe(70)
   })
 
+  test('another tab that only saves its game leaves the tiles alone, and one that earns coins changes the balance on the title too', async ({ page }) => {
+    await openShop(page)
+    /** Another tab writes the wallet with `coins` more; with 0 it writes what is there already. */
+    const writeFromAnotherTab = (coins: number) =>
+      page.evaluate(
+        ([key, coins]) => {
+          const stored = JSON.parse(localStorage.getItem(key) as string) as { data: { earned: Record<string, { answers: number }> } }
+          stored.data.earned['seeded-coins'].answers += coins
+          localStorage.setItem(key, JSON.stringify(stored))
+          window.dispatchEvent(new StorageEvent('storage', { key }))
+        },
+        [storageKey('wallet'), coins] as const,
+      )
+    const status = await tile(page, 'train').locator('.shop-status').elementHandle()
+    await writeFromAnotherTab(0)
+    expect(await status?.evaluate((node) => node.isConnected)).toBe(true)
+    await writeFromAnotherTab(10)
+    await expect(balance(page)).toHaveAccessibleName('You have 130 coins')
+    await page.keyboard.press('Escape')
+    const button = page.locator('[data-focus-id="title-shop"]')
+    await expect(button).toHaveText('Shop · 130')
+    await writeFromAnotherTab(10)
+    await expect(button).toHaveText('Shop · 140')
+    await expect(button).toHaveAccessibleName('Shop. You have 140 coins')
+  })
+
   test('when the store refuses the write, the purchase holds for the session and the player is told', async ({ page }) => {
     await openShop(page)
     await page.evaluate(() => {
@@ -295,13 +321,13 @@ test.describe('motion, sound and languages', () => {
     await expect(page.getByRole('heading', { name: 'Obchod' })).toBeVisible()
     await expect(page.locator('.shop-section .section-heading')).toHaveText(['Značka na trase', 'Rám scény', 'Motiv karty otázky'])
     await tile(page, 'brass-rail').click()
-    await expect(action(page)).toHaveAccessibleName('Koupit Mosazná lišta za 100 mincí')
+    await expect(action(page)).toHaveAccessibleName('Koupit: Mosazná lišta, 100 mincí')
     await expect(tile(page, 'plane')).toHaveAccessibleName('Letadlo, značka na trase, používáš')
     await tile(page, 'airmail').click()
     await expect(action(page)).toHaveText('Chybí 380 mincí')
     await tile(page, 'brass-rail').click()
     await action(page).click()
-    await expect(page.locator('.shop-screen [role="status"]')).toHaveText('Mosazná lišta koupeno a používáš. Máš 20 mincí')
+    await expect(page.locator('.shop-screen [role="status"]')).toHaveText('Koupeno a nasazeno: Mosazná lišta. Máš 20 mincí')
   })
 })
 

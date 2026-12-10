@@ -1,6 +1,6 @@
 import { dailyRewardSeries, type DailyRewardOffer } from '../game/logic/rewards.ts'
 import { playIcon, playIconButton } from '../game/render/playIcons.ts'
-import { plural, t } from '../i18n/index.ts'
+import { t } from '../i18n/index.ts'
 import { countUp } from './countUp.ts'
 import { element } from './element.ts'
 
@@ -16,16 +16,18 @@ export interface DailyRewardOptions {
   onVideo(): void
 }
 
-/** What a claim paid (0 when another tab claimed the day first) and what the save now holds. */
+/** What the claim of the day paid, in words, and the balance the save now holds. */
 export interface DailyClaimShown {
   day: number
-  coins: number
   balance: number
+  message: string
 }
 
 export interface DailyRewardWindow {
   content: HTMLElement[]
-  /** The day is claimed: its cell gets the tick, the balance runs up and the buttons stop. */
+  /** The day turned under the open window: the offer of the new one takes the place of the old. */
+  showOffer(offer: DailyRewardOffer, balance: number): void
+  /** The day is claimed: its cell gets the tick, the line says what was paid, the balance runs up and the buttons stop. */
   showClaimed(claim: DailyClaimShown, animate: boolean): void
   stopNumbers(): void
 }
@@ -57,9 +59,8 @@ export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onVid
     const day = Number(cell.dataset.day)
     const coins = dailyRewardSeries[day - 1]
     cell.dataset.state = state
-    cell.setAttribute('role', 'img')
-    cell.setAttribute('aria-label', t(state === 'claimed' ? 'dailyReward.dayClaimed' : state === 'today' ? 'dailyReward.dayToday' : 'dailyReward.dayFuture', { day, coins }))
     cell.replaceChildren(
+      element('span', { class: 'visually-hidden' }, t(state === 'claimed' ? 'dailyReward.dayClaimed' : state === 'today' ? 'dailyReward.dayToday' : 'dailyReward.dayFuture', { day, coins })),
       ...(state === 'claimed' ? [element('span', { class: 'daily-tick', 'aria-hidden': 'true' }, playIcon('check'))] : []),
       ...(day === dailyRewardSeries.length ? [giftIcon()] : []),
       element(
@@ -70,33 +71,53 @@ export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onVid
       ),
     )
   }
-  days.forEach((cell, index) => dayContent(cell, index + 1 < offer.day ? 'claimed' : index + 1 === offer.day ? 'today' : 'future'))
 
-  const claim = element('button', { class: 'play-button primary pay daily-claim', type: 'button', autofocus: true, 'data-focus-id': 'daily-claim' }, t('dailyReward.claim'), playIcon('coin'), element('span', { class: 'pay-price' }, String(offer.coins)))
-  claim.setAttribute('aria-label', t('dailyReward.claimAria', { coins: offer.coins }))
+  const claimPrice = element('span', { class: 'pay-price' })
+  const claim = element('button', { class: 'play-button primary pay daily-claim', type: 'button', autofocus: true, 'data-focus-id': 'daily-claim' }, t('dailyReward.claim'), playIcon('coin'), claimPrice)
   claim.addEventListener('click', onClaim)
+  const videoText = element('span')
   const video = videoOffered
-    ? element('button', { class: 'play-button video daily-video', type: 'button', 'data-focus-id': 'daily-video' }, playIcon('clapperboard'), t('dailyReward.video', { coins: offer.videoCoins }))
+    ? element('button', { class: 'play-button video daily-video', type: 'button', 'data-focus-id': 'daily-video' }, playIcon('clapperboard'), videoText)
     : null
   video?.addEventListener('click', onVideo)
-  const announcer = element('p', { class: 'visually-hidden', role: 'status' })
+  // The line above the week: the series, then what the claim paid. A reader hears it change.
+  const line = element('p', { class: 'sheet-sub daily-streak', role: 'status' })
+
+  function showBalance(next: number, animate: boolean): void {
+    const previous = Number(balanceAmount.textContent)
+    wallet.setAttribute('aria-label', t('help.balance', { coins: next }))
+    stopCount()
+    if (animate && previous !== next) stopCount = countUp([previous], [next], {}, ([shown]) => (balanceAmount.textContent = String(shown)))
+    else balanceAmount.textContent = String(next)
+  }
+
+  function drawOffer({ day, coins, videoCoins, nextDayCoins }: DailyRewardOffer): void {
+    days.forEach((cell, index) => dayContent(cell, index + 1 < day ? 'claimed' : index + 1 === day ? 'today' : 'future'))
+    line.textContent = t('dailyReward.streak', { day, coins: nextDayCoins })
+    claimPrice.textContent = String(coins)
+    claim.setAttribute('aria-label', t('dailyReward.claimAria', { coins }))
+    videoText.textContent = t('dailyReward.video', { coins: videoCoins })
+  }
+  drawOffer(offer)
 
   const content = [
     element('header', { class: 'sheet-head' }, element('h2', { id: dailyRewardTitleId, class: 'sheet-title' }, t('dailyReward.title')), wallet, close),
     element(
       'div',
       { class: 'sheet-body daily-body' },
-      element('p', { class: 'sheet-sub daily-streak' }, t('dailyReward.streak', { day: offer.day, coins: offer.nextDayCoins })),
+      line,
       element('ol', { class: 'daily-days' }, ...days),
       element('div', { class: 'daily-actions' }, claim, ...(video ? [video] : [])),
-      announcer,
     ),
   ]
 
   return {
     content,
-    showClaimed({ day, coins, balance: next }, animate) {
-      const previous = Number(balanceAmount.textContent)
+    showOffer(next, balance) {
+      drawOffer(next)
+      showBalance(balance, false)
+    },
+    showClaimed({ day, balance, message }, animate) {
       for (const cell of days) {
         const cellDay = Number(cell.dataset.day)
         if (cellDay <= day) dayContent(cell, 'claimed')
@@ -107,12 +128,8 @@ export function dailyRewardWindow({ offer, balance, videoOffered, onClaim, onVid
         button?.setAttribute('aria-disabled', 'true')
         button?.setAttribute('data-disabled', '')
       }
-      wallet.setAttribute('aria-label', t('help.balance', { coins: next }))
-      stopCount()
-      if (animate && previous !== next) stopCount = countUp([previous], [next], {}, ([shown]) => (balanceAmount.textContent = String(shown)))
-      else balanceAmount.textContent = String(next)
-      // A day another tab claimed first adds nothing here; only the real balance is told.
-      announcer.textContent = [coins > 0 ? t('dailyReward.claimed', { coins }) : '', plural('summary.balanceSpoken', next)].filter(Boolean).join(' ')
+      showBalance(balance, animate)
+      line.textContent = message
     },
     stopNumbers: () => stopCount(),
   }

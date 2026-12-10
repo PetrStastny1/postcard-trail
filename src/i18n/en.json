@@ -310,5 +310,6 @@
   "dailyReward.claimAria": "Claim {coins} coins",
   "dailyReward.video": "{coins} coins for the video",
   "dailyReward.claimed": "Claimed {coins} coins.",
+  "dailyReward.claimedElsewhere": "Claimed already in another tab.",
   "dailyReward.unavailable.text": "The video couldn’t be played right now. You can still claim the coins."
 }

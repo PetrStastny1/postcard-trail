@@ -290,11 +290,11 @@
   "shop.spoken.price": "{price} mincí",
   "shop.spoken.locked": "{price} mincí, málo mincí",
   "shop.buyFor": "Koupit za",
-  "shop.buyAria": "Koupit {item} za {price} mincí",
+  "shop.buyAria": "Koupit: {item}, {price} mincí",
   "shop.use": "Použít",
   "shop.using": "Používáš",
-  "shop.bought": "{item} koupeno a používáš.",
-  "shop.nowUsing": "Používáš {item}.",
+  "shop.bought": "Koupeno a nasazeno: {item}.",
+  "shop.nowUsing": "Nasazeno: {item}.",
   "shop.refreshed": "Mince nebo vzhledy se změnily v jiné kartě. Obchod ukazuje, jak to teď je.",
   "appearance.plane": "Letadlo",
   "appearance.white-border": "Bílý okraj",
@@ -310,5 +310,6 @@
   "dailyReward.claimAria": "Vyzvednout {coins} mincí",
   "dailyReward.video": "{coins} mincí za video",
   "dailyReward.claimed": "Vyzvednuto {coins} mincí.",
+  "dailyReward.claimedElsewhere": "Vyzvednuto už v jiné kartě.",
   "dailyReward.unavailable.text": "Video se teď nepodařilo pustit. Mince si můžeš pořád vyzvednout."
 }
