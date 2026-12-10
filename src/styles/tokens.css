@@ -718,3 +718,41 @@
     --notice-max: 760px;
   }
 }
+
+/* Levels (STYLE § Úrovně): a phone has the picture beside the text, landscape and a computer three tall cards. */
+:root {
+  --level-art: 88px;
+  --level-art-radius: 16px;
+  --type-level-name: 26px;
+  --type-level-facts: 14px;
+  --type-level-best: 15px;
+  --type-level-condition: 15px;
+  --level-lock-ring: 40px;
+  --level-art-min: 64px;
+  --levels-max: 1200px;
+  --ledge-locked: rgb(18 50 77 / 20%);
+  --type-levels-intro: 15px;
+  --art-desaturate: 0.85;
+  --art-locked-opacity: 0.75;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --type-level-name: 22px;
+    --type-level-facts: 13px;
+    --type-level-best: 14px;
+    --type-level-condition: 13px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --type-level-name: 36px;
+    --type-level-facts: 16px;
+    --type-level-best: 18px;
+    --type-level-condition: 17px;
+    --level-lock-ring: 64px;
+    --level-art-min: 160px;
+    --type-levels-intro: 17px;
+  }
+}

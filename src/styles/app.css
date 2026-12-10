@@ -531,6 +531,7 @@ dialog.window:not(.game-window) :focus-visible,
 
 .window-screen > .window-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--screen-gap);
   padding: var(--screen-gap) var(--bar-side) var(--bar-bottom);
@@ -544,7 +545,7 @@ dialog.window:not(.game-window) :focus-visible,
 }
 
 /* A card carries all the text of a screen. Cards stand side by side or one under another, never inside one. */
-.card {
+.screen-card {
   min-width: 0;
   padding: var(--space-4);
   border-radius: var(--radius-sheet);
@@ -554,7 +555,7 @@ dialog.window:not(.game-window) :focus-visible,
 }
 
 /* A group of rows inside a card: mist, no shadow. */
-.card-group {
+.screen-group {
   border-radius: var(--mist-radius);
   background: var(--mist);
 }

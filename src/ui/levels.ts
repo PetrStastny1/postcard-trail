@@ -31,8 +31,17 @@ export interface LevelsOptions {
 
 export const levelsTitleId = 'levels-title'
 
+/** The ★ of a condition is an icon for the eye; the character stays in the text for a screen reader. */
+function withStarIcon(text: string): (Node | string)[] {
+  const parts = text.split('★')
+  return parts.flatMap((part, index) =>
+    index === parts.length - 1 ? [part] : [part, element('span', { class: 'star-mark' }, element('span', { class: 'visually-hidden' }, '★'), icon('star', { 'aria-hidden': 'true' }))],
+  )
+}
+
 /** Every level with its time, round and its progress, the best game and the number of games, or its unlock condition. */
 export function levelsScreen({ levels, hasActiveGame, onPlay, onContinue, onClose, onHome }: LevelsOptions): HTMLElement {
+  const highestUnlocked = levels.findLast((card) => card.unlocked)?.level
   const cards = levels.map((card) => {
     const name = t(`play.difficulty.${card.level}`)
     const focusId = `level-${card.level}`
@@ -40,13 +49,14 @@ export function levelsScreen({ levels, hasActiveGame, onPlay, onContinue, onClos
       t('levels.facts', { seconds: card.timeLimitSeconds, round: card.round.number, played: card.round.played, total: card.round.total }),
       ...(card.stats.games > 0 ? [plural('levels.games', card.stats.games)] : []),
     ].join(' · ')
+    const art = element('span', { class: 'level-art', 'data-level': card.level, 'aria-hidden': 'true' }, element('span', { class: 'level-picture' }), ...(card.unlocked ? [] : [icon('lock', { class: 'level-lock' })]))
     if (!card.unlocked) {
       return element(
         'li',
-        { class: 'level-card', 'data-locked': 'true' },
-        element('div', { class: 'level-head' }, element('h3', { class: 'level-name' }, icon('lock', { class: 'level-lock' }), name)),
-        element('p', { class: 'level-facts' }, facts),
-        element('p', { class: 'level-condition' }, t(`levels.locked.${card.level === 'expert' ? 'expert' : 'hard'}`)),
+        { class: 'screen-card level-card', 'data-locked': 'true' },
+        art,
+        element('div', { class: 'level-main' }, element('h3', { class: 'level-name' }, name), element('p', { class: 'level-facts' }, facts)),
+        element('p', { class: 'level-condition' }, icon('lock', { class: 'level-condition-lock' }), element('span', {}, ...withStarIcon(t(`levels.locked.${card.level === 'expert' ? 'expert' : 'hard'}`)))),
       )
     }
     const best =
@@ -55,17 +65,15 @@ export function levelsScreen({ levels, hasActiveGame, onPlay, onContinue, onClos
         : element('span', { class: 'level-best' }, element('span', {}, t('levels.best', { correct: card.stats.bestCorrect })), starRating(card.bestStars))
     const continuing = card.continueQuestion !== null
     const label = card.continueQuestion !== null ? t('levels.continue', { question: card.continueQuestion, total: gameQuestionCount }) : t('levels.play')
-    const action = element(
-      'button',
-      { class: `${continuing || !hasActiveGame ? 'primary' : 'secondary'} level-play`, type: 'button', 'data-focus-id': focusId },
-      label,
-    )
+    // One yellow action on the screen: Continue of the saved game, else Play of the highest open level when nothing is saved.
+    const yellow = continuing || (!hasActiveGame && card.level === highestUnlocked)
+    const action = element('button', { class: `${yellow ? 'primary' : 'secondary'} level-play`, type: 'button', 'data-focus-id': focusId }, label)
     action.addEventListener('click', () => (continuing ? onContinue() : onPlay(card.level, focusId)))
     return element(
       'li',
-      { class: 'level-card', 'data-locked': 'false' },
-      element('div', { class: 'level-head' }, element('h3', { class: 'level-name' }, name), best),
-      element('p', { class: 'level-facts' }, facts),
+      { class: 'screen-card level-card', 'data-locked': 'false' },
+      art,
+      element('div', { class: 'level-main' }, element('h3', { class: 'level-name' }, name), element('p', { class: 'level-facts' }, facts), best),
       action,
     )
   })
@@ -75,6 +83,6 @@ export function levelsScreen({ levels, hasActiveGame, onPlay, onContinue, onClos
     title: t('levels.title'),
     onClose,
     onHome,
-    content: [element('div', { class: 'levels' }, element('p', { class: 'levels-intro' }, t('levels.intro')), element('ol', { class: 'level-list' }, ...cards))],
+    content: [element('p', { class: 'screen-card levels-intro' }, t('levels.intro')), element('ol', { class: 'level-list' }, ...cards)],
   })
 }
