@@ -219,7 +219,7 @@ body[data-screen="answer"] .bar .next { display: inline-flex; }
 
 /* ---------- Dialog over the game (pause, video not available) ---------- */
 .dialog { position: fixed; inset: 0; display: none; place-items: center; padding: 16px; background: var(--scrim); }
-body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-error { display: grid; }
+body[data-state="pause"] .dialog.pause, body[data-state="ad-error"] .dialog.ad-error, body[data-state="elsewhere"] .dialog.elsewhere { display: grid; }
 .sheet { width: min(100%, 448px); border-radius: 28px; background: var(--sheet); padding: 20px; box-shadow: 0 6px 0 rgba(18,50,77,.35), 0 24px 48px -16px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 12px; animation: rise 280ms var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .sheet header { display: flex; align-items: center; gap: 12px; }
@@ -371,7 +371,7 @@ body[data-screen="shop"] .backdrop .alt, body[data-screen="daily"] .backdrop .al
 .shop-foot .primary:disabled { --face: var(--mist); --rim: var(--ink-soft); --ledge: transparent; color: var(--ink-soft); border-style: dashed; cursor: default; }
 
 /* Daily reward over the title. */
-.daily { align-items: center; justify-content: center; padding: 16px; background: linear-gradient(var(--scrim), var(--scrim)), url("../../approved/title.cs.375x812.jpg") center / cover; }
+.daily { align-items: center; justify-content: center; padding: 16px; background: linear-gradient(var(--scrim), var(--scrim)), url("../../approved/title.cs.390x844.png") center / cover; }
 .days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 84px; border-radius: 16px; background: var(--mist); font-size: 13px; font-weight: 800; color: var(--ink-soft); }
 .day b { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; font-weight: 850; color: var(--ink); }
@@ -630,7 +630,7 @@ body[data-ads="0"] .daily .video { display: none; }
   .wallet { height: 40px; font-size: 18px; padding: 0 14px 0 10px; border-radius: 20px; }
   .wallet .coin { width: 26px; height: 26px; }
   .daily-sheet { width: 560px; }
-  .daily { background: linear-gradient(var(--scrim), var(--scrim)), url("../../approved/title.cs.1440x900.jpg") center / cover; }
+  .daily { background: linear-gradient(var(--scrim), var(--scrim)), url("../../approved/title.cs.1440x900.png") center / cover; }
   .day { min-height: 108px; font-size: 15px; }
   .day b { font-size: 22px; }
   .day b .coin { width: 24px; height: 24px; }
@@ -754,6 +754,13 @@ body[data-ads="0"] .daily .video { display: none; }
     <p>Odebere dvě špatné volby. Čas stojí, dokud se nerozhodneš.</p>
     <button class="btn primary pay"><span class="when-rich">Použít za</span><span class="when-rich amount"><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>30</span><span class="when-poor">Chybí 12 mincí</span></button>
     <button class="btn video"><svg class="i"><use href="#clapperboard"/></svg>50:50 za video</button>
+  </section>
+</div>
+<div class="dialog elsewhere" role="dialog" aria-modal="true" aria-labelledby="elsewhere-title">
+  <section class="sheet">
+    <header><h2 id="elsewhere-title">Hra pozastavena</h2><button class="btn icon-btn" aria-label="Úvod"><svg class="i"><use href="#x"/></svg></button></header>
+    <p>Hra pokračuje v jiné kartě.</p>
+    <button class="btn primary">Úvod</button>
   </section>
 </div>
 <div class="dialog ad-error" role="dialog" aria-modal="true" aria-labelledby="ad-title">

@@ -1,4 +1,4 @@
-# Pocit ze hry: herní obrazovka, výsledek, souhrn a odměny
+# Pocit ze hry: herní obrazovka, výsledek, souhrn, odměny a obrazovky mimo hru
 
 Specifikace odezvy pro schválenou variantu B. Hodnoty a tokeny jsou v [STYLE.md](STYLE.md) (§ Pohyb, § Zvuk), vzhled stavů v prototypu [variants/b/index.html](variants/b/index.html) (`?state=…`) a ve snímcích [approved/](approved/). Zvuky jsou ty, které hra už má (`src/game/feedback/index.ts`): `choice`, `correct`, `wrong`, `postcard`. Jediný nový zvuk je `coin` pro připsané a utracené mince (§ Odměny).
 
@@ -18,6 +18,14 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | Dlaždice obchodu | `--mist`, okraj 2 px průhledný | zvedne se o 2 px | zmenší se na 0,97, 90 ms | jako dlaždice | nevyskytuje se; i nedostupná se dá vybrat k náhledu |
 | Skleněné ikonové tlačítko (×, pauza, zvětšení) | sklo, ikona `--ink` | jako dlaždice | jako dlaždice | jako dlaždice | nevyskytuje se |
 | Tlačítko v okně (Nastavení, Úvod, Přeskočit za video) | `--mist`, hrana `rgba(18,50,77,.3)` | jako dlaždice | jako dlaždice | jako dlaždice | „Přeskočit za video“ se při nedostupném žolíku nezobrazí, nezešediví |
+| Tlačítko na skle (úvod: Úrovně, Mapa…, Obchod; lišta: ×, „Úvod“) | bílá (na panelu úvodu) nebo sklo (lišta), hrana `rgba(18,50,77,.45)` | jako dlaždice | jako dlaždice | jako dlaždice | nevyskytuje se |
+| Vedlejší tlačítko na kartě („Hrát“ u úrovně, „Zahodit a začít…“, „Úvod“ a × v hlavičce okna) | `--mist`, hrana `rgba(18,50,77,.3)` | jako dlaždice | jako dlaždice | jako dlaždice | nevyskytuje se |
+| Řádek seznamu (město, přepínač) | bez plochy | podbarvení `--mist`, 90 ms | podbarvení `--mist` | obrys fokusu uvnitř řádku (odstup −3 px) | nevyskytuje se |
+| Karta města ve sbírce | bílá, hrana 5 px | zvedne se o 2 px | klesne o hranu | jako dlaždice | nevyskytuje se |
+| Dlaždice otázky v detailu města | `--correct` / `--wrong`, hrana 4 px | zvedne se o 2 px | klesne o hranu | jako dlaždice | nehraná: čárkovaná, bez odezvy, nedostává fokus |
+| Město a skupina na mapě | kroužek nebo pilulka `--tile` | skupina se zvedne o 2 px, kroužek bez změny | skupina klesne o hranu, kroužek se zmenší na 0,94 | obrys fokusu kolem cíle 44 px | – |
+| Přepínač | dráha podle stavu | nic navíc | jezdec přeskočí | obrys kolem celého řádku | nevyskytuje se |
+| Segment jazyka | nevybraný bez plochy | `--ink` text | vybere se | jako dlaždice | nevyskytuje se |
 | Místo po 50:50 | čárkovaný bílý obrys 2 px, bez plochy a textu | nic | nic | nedostává fokus | – |
 
 ## Herní obrazovka a výsledek
@@ -95,6 +103,44 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | „Vyzvednout 20“ (nebo ×, Escape) | dnešní den dostane ✓ (poskočí), zůstatek naběhne 120 → 140, okno se po 600 ms samo zavře na úvod; tlačítko „Obchod“ na úvodu ukáže nový zůstatek | `coin` | 15 ms | ✓ 260 ms `--spring`, čísla 600 ms, zavření 200 ms |
 | „40 mincí za video“ | načítání videa; po dokončení jako „Vyzvednout“, jen +40; po přerušení návrat do okna se stejnou nabídkou | ztlumení, pak `coin` | 15 ms | jako výše |
 | `prefers-reduced-motion` a „Bez animací“ | čísla mincí a pruh jsou rovnou v konečném stavu, okna bez posunu | beze změny | beze změny | do 100 ms |
+
+## Obrazovky mimo hru
+
+Vzhled v [STYLE.md](STYLE.md) § Obrazovky mimo hru, předloha [variants/b/screens.html](variants/b/screens.html). Obrazovky mimo hru jsou tiché (jen hudba `menu`, beze změny); zvuk `coin` zní jen v obchodě a denní odměně, `choice` jen v obchodě.
+
+| Spouštěč | Vizuální odezva | Zvuk | Vibrace | Délka a křivka |
+|---|---|---|---|---|
+| Úvod: příchod | ilustrace beze změny (prolínání a pomalá kamera, `--duration-title-shot`, `--duration-title-fade`), panel se prolne; fokus jako dnes | hudba `menu` | žádná | 480 ms ease-in-out |
+| Přechod mezi obrazovkami (úvod ↔ úrovně, mapa, sbírka, denní výzva) | prolnutí; lišta, pozadí ani karty se nehýbou a nemění velikost; fokus na místo z `showWindow` (např. „Hrát“ Lehké, ×) | žádný | žádná | 480 ms ease-in-out |
+| Otevření okna (nastavení, potvrzení, detail města, pohlednice, otázka, Hra pozastavena) | ztmavení, list vyjede o 16 px a prolne se; fokus na první prvek podle dnešního kódu | žádný | žádná | ztmavení 200 ms, list 280 ms `--ease` |
+| Druhé okno nad oknem (otázka z detailu města) | slabší ztmavení `rgba(18,50,77,.3)` nad spodním oknem, horní okno jako výše | žádný | žádná | jako výše |
+| Zavření okna (×, Escape, akce) | list a ztmavení zmizí, fokus se vrátí na otevírací prvek | žádný | žádná | 200 ms `--ease` |
+| Úrovně: „Hrát“ bez rozehrané hry | stisk, přechod rovnou do hry (přelet první otázky) | žádný | žádná | 90 ms + 480 ms |
+| Úrovně: „Hrát“ s rozehranou hrou | stisk, okno „Nová hra“ s fokusem na „Ponechat rozehranou hru“ | žádný | žádná | 90 ms + 280 ms |
+| Mapa: tap na skupinu | výřez se změní, body se prolnou na nové pozice, objeví se jména a „Oddálit“ | žádný | žádná | body 200 ms `--ease`; výřez okamžitě |
+| Mapa: „Oddálit“ | celý výřez, body se prolnou, fokus na bod města, které bylo vidět | žádný | žádná | 200 ms |
+| Mapa: tap na město nebo řádek seznamu | stisk (řádek `--mist`), okno detailu města | žádný | žádná | 90 ms + 280 ms |
+| Detail města: tap na odehranou dlaždici | stisk o hranu, okno otázky nad detailem se stavem načítání | žádný | žádná | 90 ms + 280 ms |
+| Sbírka: tap na kartu | stisk o hranu, okno pohlednice | žádný | žádná | 90 ms + 280 ms |
+| Denní výzva: „Start“ / „Pokračovat“ | stisk, přechod do hry | žádný | žádná | 90 ms + 480 ms |
+| Nastavení: přepínač | jezdec přeskočí, dráha změní výplň; změna platí hned (zvuk ztichne, „Bez animací“ hned vypne pohyb) | žádný | při zapnutí vibrací jedna 15 ms | 160 ms `--ease` |
+| Nastavení: jazyk | vybraný segment zbělá a dostane ✓, celé okno se přepíše do jazyka, fokus zůstane na segmentu | žádný | žádná | 120 ms `--ease` |
+| Posun těla s dalším obsahem | maska dole a kroužek `chevron-down` jsou vidět, dokud obsah pokračuje; na konci zmizí | žádný | žádná | kroužek 150 ms průhlednost |
+| Oznámení o úložišti: × | karta zmizí, obsah pod ní vyjede nahoru (posun rozvržení jako dnes), fokus na první prvek obrazovky | žádný | žádná | okamžitě |
+
+| Stav | Co hráč vidí |
+|---|---|
+| Úrovně: zamčená úroveň | karta `--mist`, šedý obrázek se zámkem, čárkovaný rámeček s podmínkou místo tlačítka |
+| Úrovně: úroveň nehraná | „zatím nehráno“ v `--ink-soft` místo nejlepší hry a hvězd |
+| Mapa: nový hráč | věta `map.empty` nad legendou, všechna města „0“ s prázdnými tečkami |
+| Detail města: bez pohlednice | čárkované místo s `mail` a „Pohlednice zatím chybí“ |
+| Otázka z mapy: načítání | skeleton scény (lesk 1 400 ms, jako ve hře) a „Načítám otázku…“ |
+| Otázka z mapy: chyba nebo offline | věta „Otázku se nepodařilo načíst.“ a `--mist` „Zkusit znovu“ (`rotate-ccw`); po tapu znovu načítání |
+| Sbírka: karta bez pohlednice | čárkované místo s `mail`, nezískané známky `#DCE6EE` |
+| Sbírka: razítko bez pohlednice | štítek „čeká na pohlednici“, v okně věta `collection.awaitingPostcard` v `--ink-soft` |
+| Denní výzva: dostupná / rozehraná / hotová / nenabízí se | zastávky s pořadím, úrovní a časem / totéž, „rozehráno“ a „Pokračovat 3/5“ / zastávky ✓ ✗ s městy, skóre a další hra / jen lístek, nadpis a věta |
+| Denní výzva: výsledek bez měst (starý formát) | jen věta, fakta a akce; trasa se nezobrazí |
+| `prefers-reduced-motion` a „Bez animací“ | úvod ukáže jednu ilustraci bez kamery; přechody, okna a přepínače jsou rovnou v konečném stavu do 100 ms |
 
 ## Zvuky
 
