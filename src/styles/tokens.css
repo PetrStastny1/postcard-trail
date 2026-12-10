@@ -75,6 +75,21 @@
   --map-shore: rgb(31 95 138 / 35%);
   --map-coast: var(--color-gold-line);
 
+  /* Illustration palette from brief §9, read by tools/content/placeholders.ts for the placeholder scenes */
+  --scene-stone: #e4a855;
+  --scene-cream: #ffd796;
+  --scene-light: #fff0c8;
+  --scene-navy: #202740;
+  --scene-violet: #514568;
+  --scene-ochre: #91562f;
+  --scene-water: #426fad;
+  --scene-reflection: #e7a36c;
+  --scene-dusk: #d184a8;
+  --scene-leaf: #6d773f;
+  --scene-underground-yellow: #f3ad18;
+  --scene-underground-green: #3e5b46;
+  --scene-underground-ivory: #f0dec0;
+
   /* Typography: a sturdy serif for the logo, bars and headings, the system sans for everything read and pressed. */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Postcard Serif', Georgia, serif;
