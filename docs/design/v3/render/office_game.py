@@ -32,4 +32,4 @@ else:
     tagz=slab('lvl',56,828,206,868,8,.3,.36,burg,.03); rim(60,832,202,864,6,.36,.012,copper)
     for k in range(4): choice(24,1038+k*92,756,1126+k*92,k)
     perfo(28,1416,236,1504,.04,.09,ins=0); perfo(256,1416,464,1504,.04,.09,ins=0); halfdial(634,1560,1.2,.9)
-    Z=LEDGE+.3; lamp(62,1760,250,240,170); handstamp(185,y,.8,3); bundle(400,gy(1695,Z),300,11,Z,2); handstamp(470,y,.62,2.4,burg); bell(716,gy(1718,Z),1.0,Z)
+    Z=LEDGE+.3; lamp(62,1760,250,240,170); handstamp(185,y,.8,3); bundle(400,gy(1695,Z),300,11,Z,2); handstamp(470,y,.62,2.4,burg); bell(716,gy(1718,Z),1.0,Z); light('POINT',(*P(634,1500,1.7)[:2],1.7),(0,0,0),60,(1,.84,.62),.4).visible_glossy=False; light('POINT',(*P(90,1200,1.8)[:2],1.8),(0,0,0),45,(1,.84,.62),.5).visible_glossy=False
