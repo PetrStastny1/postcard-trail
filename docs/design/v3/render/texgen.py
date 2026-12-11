@@ -3,35 +3,31 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import numpy as np, math, random, os
 os.makedirs('assets/own',exist_ok=True); O='assets/own/'
 def sky(i,seed):
-    random.seed(seed); S=2; W,H=900*S,220*S; im=Image.new('L',(W,H),0); d=ImageDraw.Draw(im); base=H
-    def house(x,w,h,kind):
-        y=base-h; d.rectangle([x,y,x+w,base],fill=255)
-        if kind=='gable': d.polygon([(x-4,y+1),(x+w/2,y-w*.62),(x+w+4,y+1)],fill=255)
-        elif kind=='mansard': d.polygon([(x-3,y+1),(x+w*.16,y-w*.34),(x+w*.84,y-w*.34),(x+w+3,y+1)],fill=255); d.rectangle([x+w*.22,y-w*.55,x+w*.3,y-w*.3],fill=255)
-        elif kind=='step':
-            for k in range(5): d.rectangle([x+w*k*.1,y-k*w*.12,x+w-w*k*.1,y+2],fill=255)
-        elif kind=='spire': d.polygon([(x-2,y+1),(x+w/2,y-w*3.1),(x+w+2,y+1)],fill=255); d.line([(x+w/2,y-w*3),(x+w/2,y-w*3.5)],fill=255,width=4)
-        elif kind=='dome': d.pieslice([x-4,y-w*.62,x+w+4,y+w*.62],180,360,fill=255); d.rectangle([x+w*.4,y-w*.85,x+w*.6,y-w*.5],fill=255); d.polygon([(x+w*.36,y-w*.82),(x+w/2,y-w*1.3),(x+w*.64,y-w*.82)],fill=255)
-        elif kind=='onion':
-            d.ellipse([x-w*.12,y-w*.95,x+w*1.12,y+w*.2],fill=255); d.polygon([(x+w*.25,y-w*.75),(x+w/2,y-w*1.8),(x+w*.75,y-w*.75)],fill=255)
-        for _ in range(int(w*h/(1100*S*S)*.8)):
-            wx=x+6+random.random()*max(1,w-18); wy=y+8+random.random()*max(1,h-20); d.rectangle([wx,wy,wx+3*S,wy+5*S],fill=70)
-    sets=[['gable','mansard','gable','spire','mansard','dome'],['step','gable','step','onion','step','gable'],['mansard','dome','mansard','gable','spire','mansard'],['gable','onion','gable','step','gable','spire']][i]
-    x=0
-    while x<W:
-        k=random.choice(sets); w=random.randint(34,72)*S if k not in('spire','onion') else random.randint(20,28)*S
-        h=random.randint(26,70)*S if k not in('spire','onion','dome') else random.randint(66,92)*S
-        house(x,w,h,k); x+=w*random.uniform(.8,1.02)
-    if i==1: # masts and boats
-        for q in range(6):
-            mx=random.randint(0,W); d.line([(mx,base-20*S),(mx,base-120*S)],fill=255,width=4); d.polygon([(mx+6,base-112*S),(mx+6,base-40*S),(mx+46*S,base-40*S)],fill=255)
-    if i==2: # arched bridge
-        y0=base-34*S; d.rectangle([0,y0,W,y0+10*S],fill=255)
-        for q in range(0,W,110*S): d.pieslice([q+8,y0+6*S,q+104*S,y0+90*S],180,360,fill=0)
-    a=np.asarray(im.resize((W//S,H//S),Image.LANCZOS)).astype(float)
-    fade=np.clip(np.linspace(-.25,1.15,W//S),0,1)[None,:]
-    Image.fromarray((a*fade).astype('uint8')).save(O+f'sky{i}.png')
-for i,s in enumerate([11,23,5,42]): sky(i,s)
+    """Layered, soft imaginary skyline; far row faint, near row stronger."""
+    rnd=random.Random(seed); S=4; W,H=1100*S,220*S; out=np.zeros((H,W))
+    def row(hmul,n,val):
+        im=Image.new('L',(W,H),0); d=ImageDraw.Draw(im); x=-40*S; land=0
+        while x<W:
+            w=rnd.randint(46,92)*S; h=rnd.randint(34,62)*S*hmul; y=H-h; kind=rnd.choice(['hip','hip','gable','flat','hip'])
+            land+=1
+            if land%n==0: kind=rnd.choice([['tower','dome'],['tower','mast'],['dome','tower'],['spire','tower']][i])
+            if kind in('hip','gable','flat'):
+                d.rectangle([x,y,x+w,H],fill=255); r=w*(.28 if kind=='hip' else .42); k=.2 if kind=='hip' else .5
+                if kind!='flat': d.polygon([(x-3*S,y),(x+w*k,y-r),(x+w*(1-k),y-r),(x+w+3*S,y)],fill=255); d.rectangle([x+w*.66,y-r-7*S,x+w*.72,y-r*.2],fill=255)
+            elif kind=='dome':
+                w=rnd.randint(52,66)*S; h=66*S*hmul; y=H-h; d.rectangle([x-14*S,H-44*S*hmul,x+w+14*S,H],fill=255); d.rectangle([x,y,x+w,H],fill=255)
+                d.pieslice([x-2*S,y-w*.56,x+w+2*S,y+w*.56],180,360,fill=255); d.rectangle([x+w*.43,y-w*.74,x+w*.57,y-w*.5],fill=255); d.pieslice([x+w*.42,y-w*.84,x+w*.58,y-w*.64],180,360,fill=255); d.line([(x+w/2,y-w*.8),(x+w/2,y-w*.98)],fill=255,width=S*2)
+            elif kind in('tower','spire'):
+                w=rnd.randint(22,28)*S; h=96*S*hmul; y=H-h; d.rectangle([x,y,x+w,H],fill=255); t=w*(1.5 if kind=='tower' else 2.6)
+                pts=[(x-2*S,y)]+[(x+w/2-w/2*(1-u)**1.5,y-t*u) for u in [q/12 for q in range(13)]]+[(x+w/2+w/2*u**1.5,y-t*(1-u)) for u in [q/12 for q in range(13)]]+[(x+w+2*S,y)]; d.polygon(pts,fill=255); d.line([(x+w/2,y-t+4*S),(x+w/2,y-t-12*S)],fill=255,width=S*2)
+            elif kind=='mast':
+                w=30*S; d.line([(x+w/2,H),(x+w/2,H-130*S*hmul)],fill=255,width=S*2); pts=[(x+w/2+4*S,H-124*S*hmul)]+[(x+w/2+4*S+38*S*math.sin(u*1.5),H-124*S*hmul+(84*S*hmul)*u) for u in [q/10 for q in range(11)]]+[(x+w/2+4*S,H-40*S*hmul)]; d.polygon(pts,fill=255)
+            x+=w*rnd.uniform(.9,1.04)
+        return np.asarray(im.filter(ImageFilter.GaussianBlur(S*.9))).astype(float)/255*val
+    far=row(1.25,3,.38); near=row(.72,4,1.0); a=np.maximum(far,near); a=np.asarray(Image.fromarray((a*255).astype('uint8')).resize((W//2,H//2),Image.LANCZOS)).astype(float)
+    xx=np.linspace(0,1,W//2); fx=np.clip((xx-.05)/.5,0,1)**1.2*np.clip((1-xx)/.06,.25,1); fy=.55+.45*np.linspace(1,0,H//2)[:,None]
+    Image.fromarray((a*fx[None,:]*fy).clip(0,255).astype('uint8')).save(O+f'sky{i}.png')
+for i,s_ in enumerate([11,23,5,42]): sky(i,s_)
 def postmark():
     S=3; W,H=520*S,300*S; im=Image.new('L',(W,H),0); d=ImageDraw.Draw(im); cx,cy,R=370*S,150*S,128*S
     for r,w in((R,9),(R-16*S,4),(R-52*S,5)): d.ellipse([cx-r,cy-r,cx+r,cy+r],outline=255,width=w)
@@ -83,19 +79,19 @@ airmail()
 def dialA():
     im=Image.open(O+'dial.png').convert('RGBA'); m=Image.new('L',im.size,0); ImageDraw.Draw(m).ellipse([2,2,im.width-2,im.height-2],fill=255); im.putalpha(m); im.save(O+'dial.png')
 dialA()
-def scrib(d,x0,y,x1,amp,seed,col,w):
-    rs=np.random.RandomState(seed); pts=[];x=x0;t=0
-    while x<x1:
-        wl=rs.randint(50,130); 
-        for k in range(wl//2):
-            t+=.55; xx=x+k*2+math.sin(t*1.1)*3; pts.append((xx,y+math.sin(t)*amp*(1+.9*(rs.rand()>.93))+rs.randn()*1.2))
-        d.line(pts,fill=col,width=w,joint='curve'); pts=[]; x+=wl+22
+SC='nm/node_modules/@fontsource/herr-von-muellerhoff/files/herr-von-muellerhoff-latin-400-normal.woff2'
+LINES=['Meravo ilun, se damirel vonte lise','aru lampe ven, solimar tu hevin','nole ciram esta felin avor quem','ti remole sanver ine postelar','Siverin A. Merlova','Ulma dei Tarilen 7','verte, anu domire']
+def scrib(im,x,y,i,size,op=255):
+    f=ImageFont.truetype(SC,size); m=Image.new('L',im.size,0); ImageDraw.Draw(m).text((x,y),LINES[i],font=f,fill=op); n=np.asarray(m).astype(float); rs=np.random.RandomState(i); w=np.asarray(Image.fromarray((rs.rand(im.height//20,im.width//20)*255).astype('uint8')).resize(im.size,Image.BICUBIC)).astype(float)/255
+    im.paste(Image.new('RGB',im.size,(38,36,66)),(0,0),Image.fromarray((n*(.8+.4*w)).clip(0,255).astype('uint8')))
 def envelope(name,stamp,seed,addr=True):
     W,H=1200,800; im=Image.open(O+'airmail.png').convert('RGB'); d=ImageDraw.Draw(im)
-    n=np.asarray(im).astype(float); rs=np.random.RandomState(seed); bl=Image.fromarray((rs.rand(14,20)*255).astype('uint8')).resize((W,H),Image.BICUBIC); n*=(.86+.18*np.asarray(bl)[...,None]/255); im=Image.fromarray(n.clip(0,255).astype('uint8')); d=ImageDraw.Draw(im)
+    n=np.asarray(im).astype(float); rs=np.random.RandomState(seed); bl=Image.fromarray((rs.rand(14,20)*255).astype('uint8')).resize((W,H),Image.BICUBIC); n*=(.95+.06*np.asarray(bl)[...,None]/255); im=Image.fromarray(n.clip(0,255).astype('uint8')); d=ImageDraw.Draw(im)
     if addr:
-        for i,y in enumerate((380,460,540,620)): scrib(d,470+i*24,y,[1010,930,1040,860][i],11,seed*7+i,(44,48,84),5)
-        scrib(d,90,110,420,8,seed+50,(44,48,84),4); scrib(d,90,160,360,8,seed+51,(44,48,84),4)
+        if seed==2:
+            for q in range(4): scrib(im,80,330+q*96,q,96,200)
+        else:
+            for q,(i,y) in enumerate(((4,370),(5,460),(6,550))): scrib(im,480+q*30,y,i,96)
     st=Image.open(O+stamp).convert('RGBA').resize((200,244)); im.paste(st,(930,70),st)
     pm=Image.open(O+'postmark.png').resize((520,300)); im.paste(Image.new('RGB',pm.size,(50,30,26)),(620,60),pm.point(lambda v:int(v*.75))); im.save(O+name)
 envelope('env1.png','stamp_plane.png',1); envelope('env2.png','stamp_ship.png',2); envelope('env3.png','stamp_green.png',3)
@@ -105,3 +101,37 @@ def letter():
     for yy in (H*.5,): m+=.28*np.exp(-((y-yy)/3)**2)
     Image.fromarray((np.clip(m,0,1)*255).astype('uint8')).save(O+'stain.png')
 letter()
+def shopcards():
+    W,H=600,360
+    t=Image.new('RGBA',(W,H),(250,240,214,255)); d=ImageDraw.Draw(t); d.rectangle([0,0,W,54],fill=(176,58,40,255)); d.rectangle([0,H-26,W,H],fill=(176,58,40,255))
+    for y in range(64,H-30,22): d.ellipse([438,y,450,y+12],fill=(190,168,128,255))
+    for k in range(9): d.rectangle([472+k*11,90,472+k*11+(3+k%3*2),H-60],fill=(60,36,22,255))
+    for y in (120,168,216): d.rounded_rectangle([40,y,360-(y%100)*1.2,y+16],8,fill=(214,192,150,255))
+    for y in (H//2,): d.ellipse([-26,y-26,26,y+26],fill=(0,0,0,0)); d.ellipse([W-26,y-26,W+26,y+26],fill=(0,0,0,0))
+    t.save(O+'card_ticket.png')
+    t=Image.new('RGBA',(W,H),(238,232,206,255)); d=ImageDraw.Draw(t)
+    for k in range(-4,5):
+        pts=[(W/2+k*70*math.cos(u)*1.15,H/2-200*math.sin(u)) for u in [-.95+q*.1 for q in range(20)]]; d.line(pts,fill=(78,120,112,255),width=4)
+    for y in range(-2,3): d.line([(x,H/2+y*74-((x-W/2)/W)**2*70*(y if y else .0)) for x in range(0,W+10,10)],fill=(78,120,112,255),width=4)
+    d.rectangle([14,14,W-14,H-14],outline=(78,120,112,255),width=5); t.save(O+'card_grid.png')
+    t=Image.new('RGBA',(W,H),(250,240,214,255)); d=ImageDraw.Draw(t)
+    for y,w in ((90,300),(150,460),(210,400)): d.rounded_rectangle([60,y,60+w,y+20],10,fill=(206,184,144,255))
+    t.save(O+'card_plain.png')
+    W,H=360,440; im=Image.open(O+'stamp_silver.png').convert('RGBA'); d=ImageDraw.Draw(im); d.rectangle([24,24,W-24,H-24],fill=(206,212,220,255)); d.rectangle([32,32,W-32,H-32],outline=(120,130,144,255),width=4)
+    f=ImageFont.truetype(FN,40) if os.path.exists(FN) else None; im.save(O+'stamp_frame.png')
+FN=''
+shopcards()
+def frames():
+    W=400; im=Image.new('RGB',(W,W),(246,238,218)); d=ImageDraw.Draw(im)
+    for x in range(-W,2*W,80):
+        for k,c in((0,(176,52,40)),(40,(40,78,132))): d.polygon([(x+k,0),(x+k+24,0),(x+k+24-W,W),(x+k-W,W)],fill=c)
+    im.save(O+'frame_air.png')
+    W,H=360,440; im=Image.open(O+'stamp_silver.png').convert('RGBA'); d=ImageDraw.Draw(im); a=im.split()[3]
+    g=np.zeros((H,W,4)); y,x=np.mgrid[0:H,0:W]; v=150+46*np.sin((x+y)/90.)+16*np.sin((x*2-y)/37.); g[...,0]=v*.97; g[...,1]=v; g[...,2]=v*1.05; g[...,3]=np.asarray(a); im=Image.fromarray(g.clip(0,255).astype('uint8'),'RGBA'); d=ImageDraw.Draw(im); d.rectangle([26,26,W-26,H-26],outline=(86,92,104,255),width=5); im.save(O+'stamp_frame.png')
+frames()
+def dialfull():
+    im=Image.open(O+'dial.png').convert('RGBA'); d=ImageDraw.Draw(im); f=ImageFont.truetype('nm/node_modules/@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2',96); f.set_variation_by_axes([700]) if hasattr(f,'set_variation_by_axes') else None
+    for k in range(1,13):
+        a=math.radians(k*30-90); d.text((400+268*math.cos(a),400+268*math.sin(a)),str(k),font=f,fill=(38,26,18,255),anchor='mm')
+    im.save(O+'dial_full.png')
+dialfull()

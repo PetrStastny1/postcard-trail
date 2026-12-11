@@ -5,14 +5,14 @@ ROOT=os.environ.get('R4',os.getcwd()); A=ROOT+'/assets/'
 W=H=0; CAM=28.0
 def reset(w,h,cam=28.0,spp=96,scale=150):
     global W,H,CAM; W,H,CAM=w,h,cam
-    bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
+    bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; s.render.threads_mode='FIXED'; s.render.threads=5
     s.render.engine='CYCLES'; p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='METAL'; p.kernel_optimization_level='OFF'; p.get_devices()
     for d in p.devices: d.use=True
     s.cycles.device=os.environ.get('CYDEV','GPU'); s.cycles.samples=spp; s.cycles.use_denoising=True; s.cycles.denoiser='OPENIMAGEDENOISE'; s.cycles.max_bounces=8; s.cycles.sample_clamp_indirect=6
     s.render.resolution_x=w; s.render.resolution_y=h; s.render.resolution_percentage=scale
     c=bpy.data.cameras.new('cam'); o=bpy.data.objects.new('cam',c); s.collection.objects.link(o); o.location=(0,0,cam); s.camera=o
     c.sensor_fit='HORIZONTAL' if w>=h else 'VERTICAL'; c.angle=2*math.atan((max(w,h)/200)/cam); c.clip_end=200
-    s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
+    s.view_settings.view_transform='Khronos PBR Neutral'; s.cycles.denoising_input_passes='RGB_ALBEDO_NORMAL'; s.cycles.denoising_prefilter='ACCURATE'; s.cycles.adaptive_threshold=.012
     return s
 def P(x,y,z=0):
     k=(CAM-z)/CAM; return Vector(((x-W/2)/100*k,(H/2-y)/100*k,z))
@@ -49,13 +49,11 @@ def tex(name,folder,scale=.25,tint=None,tintmix=1,gain=1,bump=.3,bdist=.02,rmul=
         di=im(d,True); bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=bump; bu.inputs['Distance'].default_value=bdist; L.new(di.outputs[0],bu.inputs['Height']); L.new(bu.outputs[0],b.inputs['Normal'])
     b.inputs['Coat Weight'].default_value=coat; b.inputs['Coat Roughness'].default_value=coatr; b.inputs['Specular IOR Level'].default_value=spec
     return m
-def brass(name='brass',col=(.86,.55,.2),rough=.24,bump=.06):
-    m,t,b=nt(name); N=t.nodes; L=t.links; b.inputs['Metallic'].default_value=1; b.inputs['Base Color'].default_value=(*col,1)
-    g=N.new('ShaderNodeNewGeometry'); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=9; n.inputs['Detail'].default_value=8; L.new(g.outputs['Position'],n.inputs['Vector'])
-    mr=N.new('ShaderNodeMapRange'); mr.inputs[1].default_value=.35; mr.inputs[2].default_value=.7; mr.inputs[3].default_value=rough*.7; mr.inputs[4].default_value=rough*1.7; L.new(n.outputs[0],mr.inputs[0]); L.new(mr.outputs[0],b.inputs['Roughness'])
-    cr=N.new('ShaderNodeMapRange'); cr.data_type='FLOAT'; cr.inputs[3].default_value=1; cr.inputs[4].default_value=.6; cr.inputs[1].default_value=.5; cr.inputs[2].default_value=.75; L.new(n.outputs[0],cr.inputs[0])
-    mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=1; mx.inputs[6].default_value=(*col,1); L.new(cr.outputs[0],mx.inputs[7]); L.new(mx.outputs[2],b.inputs['Base Color'])
-    n2=N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=22; L.new(g.outputs['Position'],n2.inputs['Vector']); bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=bump; bu.inputs['Distance'].default_value=.03; L.new(n2.outputs[0],bu.inputs['Height']); L.new(bu.outputs[0],b.inputs['Normal'])
+def brass(name='brass',col=(.96,.64,.20),rough=.18,bump=0,ns=5,dist=.05):
+    """Polished metal; only a very fine hammered bump when asked, never a mottled colour."""
+    m,t,b=nt(name); N=t.nodes; L=t.links; b.inputs['Metallic'].default_value=1; b.inputs['Base Color'].default_value=(*col,1); b.inputs['Roughness'].default_value=rough
+    if bump:
+        g=N.new('ShaderNodeNewGeometry'); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=ns; n.inputs['Detail'].default_value=.5; L.new(g.outputs['Position'],n.inputs['Vector']); bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=bump; bu.inputs['Distance'].default_value=dist; L.new(n.outputs[0],bu.inputs['Height']); L.new(bu.outputs[0],b.inputs['Normal'])
     return m
 def plain(name,col,rough=.5,coat=0,metal=0,coatr=.1,sss=0):
     m,t,b=nt(name); b.inputs['Base Color'].default_value=(*col,1); b.inputs['Roughness'].default_value=rough; b.inputs['Coat Weight'].default_value=coat; b.inputs['Coat Roughness'].default_value=coatr; b.inputs['Metallic'].default_value=metal
@@ -191,14 +189,25 @@ def model(folder,keep=None,drop=(),loc=(0,0,0),rot=(0,0,0),scale=10,center=True,
     for o in ms: o.parent=None; o.matrix_world=T@R@mw[o]
     return ms
 # ---------- light
-def world(hdr,strength,rot=0,tint=None,glossy=0):
+def world(hdr,strength,rot=0,tint=None,glossy=0,bands=85):
     w=bpy.data.worlds.new('w'); bpy.context.scene.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; e=t.nodes.new('ShaderNodeTexEnvironment'); e.image=img(glob.glob(A+hdr+'/*.hdr')[0]); tc=t.nodes.new('ShaderNodeTexCoord'); m=t.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,0,rot)
     t.links.new(tc.outputs['Generated'],m.inputs[0]); t.links.new(m.outputs[0],e.inputs[0]); src=e.outputs[0]
     if tint:
         mx=t.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=1; mx.inputs[7].default_value=(*tint,1); t.links.new(src,mx.inputs[6]); src=mx.outputs[2]
     t.links.new(src,bg.inputs[0]); bg.inputs[1].default_value=strength
     if glossy:
-        lp=t.nodes.new('ShaderNodeLightPath'); mr=t.nodes.new('ShaderNodeMapRange'); mr.inputs[3].default_value=strength; mr.inputs[4].default_value=glossy; t.links.new(lp.outputs['Is Glossy Ray'],mr.inputs[0]); t.links.new(mr.outputs[0],bg.inputs[1])
+        N=t.nodes; L=t.links; lp=N.new('ShaderNodeLightPath'); sx=N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'],sx.inputs[0])
+        def mth(op,a,b=None):
+            n=N.new('ShaderNodeMath'); n.operation=op
+            for i,q in enumerate((a,b)):
+                if q is None: continue
+                if hasattr(q,'is_output'): L.new(q,n.inputs[i])
+                else: n.inputs[i].default_value=q
+            return n.outputs[0]
+        tt=mth('ADD',mth('MULTIPLY',sx.outputs['X'],.78),mth('MULTIPLY',sx.outputs['Y'],-.62)); w1=mth('MULTIPLY',mth('ADD',mth('SINE',mth('MULTIPLY',tt,bands)),1),.5); w2=mth('MULTIPLY',mth('ADD',mth('SINE',mth('ADD',mth('MULTIPLY',tt,bands*2.7),1.3)),1),.12)
+        z=mth('POWER',mth('MAXIMUM',sx.outputs['Z'],0),3); val=mth('MULTIPLY',mth('ADD',mth('MULTIPLY',mth('POWER',w1,2.2),1.2),mth('ADD',w2,.05)),z); col=N.new('ShaderNodeVectorMath'); col.operation='SCALE'; col.inputs[0].default_value=(1,.9,.72); L.new(val,col.inputs['Scale'])
+        hd=N.new('ShaderNodeVectorMath'); hd.operation='SCALE'; L.new(src,hd.inputs[0]); hd.inputs['Scale'].default_value=glossy; ad=N.new('ShaderNodeVectorMath'); L.new(col.outputs[0],ad.inputs[0]); L.new(hd.outputs[0],ad.inputs[1])
+        b2=N.new('ShaderNodeBackground'); L.new(ad.outputs[0],b2.inputs[0]); mxs=N.new('ShaderNodeMixShader'); L.new(lp.outputs['Is Glossy Ray'],mxs.inputs[0]); L.new(bg.outputs[0],mxs.inputs[1]); L.new(b2.outputs[0],mxs.inputs[2]); L.new(mxs.outputs[0],t.nodes['World Output'].inputs[0])
 def light(kind,loc,target,energy,col,size=1,size_y=None,angle=2,spot=40,blend=.6,cam=False):
     l=bpy.data.lights.new('l',kind); l.energy=energy; l.color=col; o=link(bpy.data.objects.new('l',l)); o.location=loc; o.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
     if kind=='AREA': l.shape='RECTANGLE'; l.size=size; l.size_y=size_y or size
@@ -209,6 +218,6 @@ def render(path,picture=None):
     s=bpy.context.scene; s.render.image_settings.file_format='PNG'; s.render.image_settings.color_depth='8'; s.render.filepath=path; bpy.ops.render.render(write_still=True)
     if picture:  # coverage of the scene opening -> alpha mask
         for o in s.objects:
-            if o.type in('MESH','CURVE') and o is not picture: o.is_holdout=True
+            if o.type in('MESH','CURVE') and o not in picture: o.is_holdout=True
         s.render.film_transparent=True; s.cycles.samples=24; s.cycles.use_denoising=False; s.world=None
         s.render.filepath=path.replace('.png','-mask.png'); s.render.image_settings.color_mode='RGBA'; bpy.ops.render.render(write_still=True)

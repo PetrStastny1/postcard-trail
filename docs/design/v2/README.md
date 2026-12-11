@@ -1,5 +1,7 @@
 # Verze 2: tři varianty vzhledu
 
+> **Zamítnuto.** Varianty A, B a C Petr 11. 12. 2026 zamítl (panely položené na obrázku, ploché materiály). Nové varianty jsou v [`../v3/`](../v3/README.md).
+
 Zadání Petra z 11. 12. 2026: ať hra působí jako od herního studia, ne jako web. Současné vydání se nemění. Rozvržení, pravidla a texty vychází z dnešní hry (`../approved/`).
 
 **Doporučení: A · Noční navigátor.** Má nejsilnější vlastní svět, scéna v rámu vypadá jako obraz a kompas je zároveň časomíra i znak hry. Tmavé desky nechají vyniknout barvám všech 200 ilustrací a Petr si zlatý cestovatelský styl sám přál. B je druhá volba, pokud má být hra střízlivější a nejlehčí na stažení. C je nejosobitější, ale nejhustší a nejnáročnější na stavbu.
