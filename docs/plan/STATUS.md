@@ -21,10 +21,10 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Petr 10. 12. (LO
 
 ## Běží
 - PR #17 (https://github.com/PetrStastny1/postcard-trail/pull/17), schválený Petrem. 11. 12.: workery v CI na všech jádrech (ed3d79c), písmo na Linuxu (123210e). Běh `pull_request` zelený (1006 testů včetně Firefoxu, 21,2 min), běh `push` přerušil limit 25 min (pomalejší runner, 1 test přes časový limit), opakování (48746746241) dopadlo stejně. PR proto čeká do pondělí na sharding od Petra. Pozor: test nad limitem (nejspíš `play-layout`, 90 s) může na pomalém runneru spadnout i po rozdělení.
-- Varianty vzhledu v2 podle Kubovy předlohy: designér (opus), `.worktrees/dv2`, větev `design/v2-variants`, `docs/design/v3` (D, pak E). A, B, C Petr odmítl.
+- Varianty vzhledu v2 podle předlohy: D (psací stůl cestovatele) a E (noční pošta) hotové, prošly kontrolou manažera, `docs/design/v3` ve větvi `design/v2-variants` (záloha `backup/design-v2-variants`). Čeká na Petrův výběr. Známé: scéna D na telefonu 314 px (dnes 344), E 323 px; složka má asi 35 MB, po výběru zmenšit.
 
 ## Čeká
-- Zelené CI, `gh pr merge 17 --merge`, ověření Pages na github.io. Pak úklid `.worktrees/ci` a kontejneru `pt-ci`.
+- V pondělí sharding od Petra v `ci.yml`, pak zelené CI, `gh pr merge 17 --merge`, ověření Pages na github.io. Pak úklid `.worktrees/ci` a kontejneru `pt-ci`.
 - Worktree `.worktrees/preview` (port 5180) je náhled pro Petra od ředitele, neměnit.
 
 ## Záloha
