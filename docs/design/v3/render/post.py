@@ -6,7 +6,7 @@ im=np.asarray(Image.open(src).convert('RGB')).astype(np.float32)/255; m=np.asarr
 h,w,_=im.shape; k=min(w,h)/900
 def blur(a,r): 
     a8=Image.fromarray((np.clip(a,0,1)*255).astype('uint8')); return np.asarray(a8.filter(ImageFilter.GaussianBlur(r))).astype(np.float32)/255
-lum=im@np.array([.2126,.7152,.0722]); sh=blur(lum,1.2*k); inside=sh[m>.99]; ref=np.percentile(inside,90) if inside.size else 1; ap=np.clip(1-sh/ref,0,1)*f('shade',.85)
+lum=im@np.array([.2126,.7152,.0722]); sh=blur(lum,1.2*k); inside=sh[m>.99]; ref=np.percentile(inside,90) if inside.size else 1; ap=np.clip(1-sh/ref,0,1)*f('shade',.85)*np.clip(blur(1-m,22*k)*2.4,0,1)  # keep the picture clean: only contact shadows along its edges
 g=im.copy(); hi=np.clip(g*(1-m)[...,None]-f('thr',.86),0,1)*2
 bl=sum(wt*blur(hi,r*k) for wt,r in((.5,6),(.35,18),(.3,50))); g=1-(1-g)*(1-np.clip(bl*f('bloom',.16),0,.9)*np.array([1,.86,.6]))
 g=np.clip((g-.5)*f('con',1.1)+.5,0,1); l=(g@np.array([.2126,.7152,.0722]))[...,None]; g=np.clip(l+(g-l)*f('sat',1.1),0,1)

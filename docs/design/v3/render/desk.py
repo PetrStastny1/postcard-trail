@@ -71,7 +71,7 @@ def tag(x,y,w=176,h=72,c=18):
     pts=[P(px,py,.12) for px,py in((x+c,y),(x+w-8,y),(x+w,y+8),(x+w,y+h-8),(x+w-8,y+h),(x+c,y+h),(x,y+h-c),(x,y+c))][::-1]
     prism('tag',pts,.02,.12,cream,.03,3); tube('tl',[P(px,py,.125) for px,py in((x+c+3,y+7),(x+w-9,y+7),(x+w-7,y+9),(x+w-7,y+h-9),(x+w-9,y+h-7),(x+c+3,y+h-7),(x+7,y+h-c-3),(x+7,y+c+3))],.012,gold)
     lathe('eye',[(.05,0),(.055,.04),(.085,.045),(.105,.02),(.11,0)],gold,32,loc=P(x+26,y+h/2,.12)); m=y+h/2
-    tube('string',[P(x+26,m,.1),P(x+8,m-6,.17),P(x-8,m-14,.1),P(x-16,m-2,.03),P(x-8,m+14,.1),P(x+14,m+8,.17),P(x+24,m+2,.14)],.018,stringm,False)
+    tube('string',[P(x+27,m,.10),P(x+20,m-5,.18),P(x+6,m-12,.19),P(x-8,m-16,.10),P(x-19,m-8,.03),P(x-19,m+5,.03),P(x-8,m+14,.10),P(x+8,m+11,.19),P(x+20,m+5,.18),P(x+27,m,.10)],.016,stringm,False,4,True)
 def watch(wx,wy,wr=.9,ang=18,chain=(),hands=False):
     if hands:
         c=P(wx,wy,.2)
@@ -96,7 +96,12 @@ def fountain(a,b,z=.12): stick(P(*a,z),P(*b,z),[([(0,.0),(.05,.005),(.075,.03),(
 def sealstamp(a,b): stick(P(*a,.22),P(*b,.12),[([(0,0),(.22,.0),(.23,.03),(.21,.1),(.08,.2)],gold),([(.08,.2),(.07,.24),(.11,.28),(.07,.32)],gold),([(.07,.32),(.12,.5),(.14,.7),(.10,.9),(.0,1)],woodf)])
 def cup(x,y,s=1):
     model('tea_set_01',keep=['cup_small_01'],loc=P(x,y,.12*s),rot=(0,0,35),scale=10*s); model('tea_set_01',keep=['saucer_circular_04'],loc=P(x,y,.0),scale=12.5*s); lathe('tea',[(0,0),(.38*s,0)],plain('tea',(.13,.036,.008),.05,coat=1),loc=P(x,y,.6*s))
-def camera(x,y,s=19,r=14): model('Camera_01',keep=['Camera_01'],drop=['strap'],loc=P(x,y,0),rot=(-90,0,r),scale=s)
+def camera(x,y,s=19,r=14):
+    model('Camera_01',keep=['Camera_01'],drop=['strap'],loc=P(x,y,0),rot=(-90,0,r),scale=s)
+    # blank ring and coated glass: the model carries a lens engraving we do not want
+    c=P(x,y,0)+Matrix.Rotation(math.radians(r),3,'Z')@v2(.00987*s,-.0055*s); z=.0822*s
+    lathe('lring',[(.0152*s,-.004*s),(.0158*s,.0006*s),(.0192*s,.0068*s),(.0250*s,.0076*s),(.0256*s,.005*s)],plain('lr',(.012,.011,.010),.3,coat=.6),96,loc=(c.x,c.y,z)); lathe('lgold',[(.0215*s,.0072*s),(.0218*s,.0078*s),(.0222*s,.0073*s)],gold,96,loc=(c.x,c.y,z))
+    lathe('lens',[(0,.0),(.005*s,-.0004*s),(.010*s,-.0016*s),(.0151*s,-.0038*s)],plain('lensg',(.010,.014,.05),.04,coat=1,coatr=.02),96,loc=(c.x,c.y,z))
 def journal(x,y,r=-7,s=14): model('binder_notebook',keep=['binder_notebook_closed'],loc=P(x,y,.02),rot=(0,0,r),scale=s)
 def coins(spots,r=.19):
     for x,y,n in spots:

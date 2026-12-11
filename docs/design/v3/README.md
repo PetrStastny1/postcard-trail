@@ -12,6 +12,8 @@ Snímky: `<d|e>-<game|result|shop>.cs.<390x844|1440x900>.png` (rozměr v názvu 
 - **Písmo:** Alegreya 700–900 (OFL, plná čeština), přibalené.
 - **Paleta:** ořech `#2b1a10`, koňaková kůže `#5a2f14`, lahvová zeleň `#15412b`, zlato `#f2b94a`, dopisní papír `#f1ddb2`, inkoust `#2a150a`, pečeť `#7a1622`, písmo na kůži `#fff3d6`.
 
+Varianta E (noční pošta) se připravuje, v prototypu jsou jen její rozpracované pozice textů.
+
 ## Jak obrazovka vzniká
 
 1. `render/desk.py` postaví scénu v Blenderu (Cycles, modul `bpy`), vyrenderuje ji jednou kamerou a jedním světlem. Druhý průchod vyrobí masku otvorů pro ilustrace.

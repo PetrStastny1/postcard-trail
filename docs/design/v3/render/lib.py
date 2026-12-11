@@ -101,10 +101,12 @@ def prism(name,pts,z0,z1,mat,bevel=.03,seg=3,rot=0):
         w=o.modifiers.new('w','WEIGHTED_NORMAL'); w.keep_sharp=True
     return o
 def slab(name,x0,y0,x1,y1,r,z0,z1,mat,bevel=.04,rot=0): return prism(name,rr(x0,y0,x1,y1,r,z1),z0,z1,mat,bevel,4,rot)
-def tube(name,pts,rad,mat,cyc=True,res=4):
-    c=bpy.data.curves.new(name,'CURVE'); c.dimensions='3D'; c.bevel_depth=rad; c.bevel_resolution=res; s=c.splines.new('POLY'); s.points.add(len(pts)-1)
+def tube(name,pts,rad,mat,cyc=True,res=4,curvy=False):
+    c=bpy.data.curves.new(name,'CURVE'); c.dimensions='3D'; c.bevel_depth=rad; c.bevel_resolution=res; s=c.splines.new('NURBS' if curvy else 'POLY'); s.points.add(len(pts)-1)
     for q,p in zip(s.points,pts): q.co=(*p,1)
-    s.use_cyclic_u=cyc; s.use_smooth=True; c.materials.append(mat); return link(bpy.data.objects.new(name,c))
+    s.use_cyclic_u=cyc; s.use_smooth=True
+    if curvy: s.order_u=4; s.use_endpoint_u=True; s.resolution_u=12
+    c.materials.append(mat); return link(bpy.data.objects.new(name,c))
 def rim(x0,y0,x1,y1,r,z,rad,mat): return tube('rim',rr(x0,y0,x1,y1,r,z,10),rad,mat)
 def lathe(name,prof,mat,seg=72,loc=(0,0,0)):
     me=bpy.data.meshes.new(name); V=[];F=[]
