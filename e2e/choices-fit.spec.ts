@@ -147,6 +147,8 @@ for (const frame of frames) {
           await page.locator('.title-play').click({ force: true })
           await expect(page.locator('[data-focus-id="pause-continue"]')).toBeVisible({ timeout: 15_000 })
           await page.locator('[data-focus-id="pause-continue"]').click({ force: true })
+          // Off the choices, so none of them is raised under the pointer.
+          await page.mouse.move(0, 0)
           for (const [index, question] of game.stops.slice(0, batch.length).entries()) {
             const id = question.stopId
             const length = (choiceId: string) => allStops.get(id)?.choices.find((choice) => choice.id === choiceId)?.label[locale].length ?? 0
