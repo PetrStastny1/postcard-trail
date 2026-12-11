@@ -46,3 +46,4 @@
 .shop .cta{background:linear-gradient(rgba(255,214,140,.34),rgba(255,206,120,.34)) center/93% 72% no-repeat}
 .shop .foil.c:not(.mid):not(.r){padding-left:6px}.num{color:#2a1206}.m .time{background:radial-gradient(closest-side,rgba(255,240,208,.5),transparent)}
 .num,.time{color:#1c0b03}.m .num,.m .time{background:radial-gradient(closest-side,rgba(255,240,208,.6) 55%,transparent)}
+.m .time{background:radial-gradient(closest-side,rgba(255,240,208,.8) 60%,transparent)}.streak{color:#fffdf6;background:radial-gradient(closest-side,rgba(40,6,4,.5),transparent)}
