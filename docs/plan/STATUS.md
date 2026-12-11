@@ -20,10 +20,10 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Petr 10. 12. (LO
 - Kontrola celku a opravy (`wp/release-logic`, `-summary`, `-motion`, `-video`, vše opus): reviewer 3 kola, Codex, QA, designér 2 kola; bez otevřeného blockeru a majoru. Sloučeno eee0d2c, záloha aktuální.
 
 ## Běží
-- Nic. Celá e2e nad eee0d2c: 1005 z 1005, všechny buildy zelené. Snímky a video jsou v `.handoff/showcase/out/` (mimo git), souhrn v [REPORT.md](REPORT.md).
+- PR #17 (https://github.com/PetrStastny1/postcard-trail/pull/17), schválený Petrem. CI 10. 12. spadlo na limitu 25 min. Ve `wp/ci-linux` (`.worktrees/ci`, kontejner `pt-ci`) opus zrychluje e2e na Linuxu a dělí ji v `ci.yml` na 3 části (LOG 10. 12.).
 
 ## Čeká
-- Vrátit snímky, video a výsledky řediteli; PR, merge a Pages až na jeho pokyn. Limit 2 agentů Petr zrušil (LOG 10. 12.).
+- Merge `wp/ci-linux` do release, push, zelené CI ve všech částech, `gh pr merge`, ověření Pages na github.io.
 - Worktree `.worktrees/preview` (port 5180) je náhled pro Petra od ředitele, neměnit.
 
 ## Záloha
