@@ -40,6 +40,15 @@
   line-gap-override: 0%;
 }
 
+/*
+ * Desktop Linux (index.html sets the attribute): system-ui may be DejaVu Sans there, 15 % wider than other system fonts,
+ * and the long choices would not fit. Its specificity wins over the two tokens in :root below.
+ */
+:root[data-system='linux'] {
+  --font-sans: 'Liberation Sans', Arial, 'Noto Sans', Ubuntu, Cantarell, system-ui, sans-serif;
+  --font-text: var(--font-sans);
+}
+
 :root {
   color-scheme: light;
 
@@ -82,7 +91,7 @@
   --scene-underground-ivory: #f0dec0;
 
   /* Typography: a sturdy serif for the logo, bars and headings, the system sans for everything read and pressed. */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, Cantarell, 'Liberation Sans', Arial, system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Postcard Serif', Georgia, serif;
   --text-control: 1rem; /* choices and controls 16 px */
   --weight-semibold: 600;
@@ -201,7 +210,7 @@
   --shadow-window: 0 24px 48px -16px rgb(0 0 0 / 50%);
   --shade-more: 0 -14px 14px -14px rgb(0 0 0 / 45%); /* a stage that scrolls on: a soft shade over its pinned row */
 
-  --font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, Cantarell, 'Liberation Sans', Arial, system-ui, sans-serif;
+  --font-text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-press: 90ms;

@@ -81,12 +81,17 @@ test('the headings font, Source Serif 4, is served with the game in SemiBold to 
   expect(font).toEqual({ faces: [{ status: 'loaded', weight: '600 700' }], missing: [], fallback: true })
   // The logo has the same file under a name with a block period, so it is never shown in a fallback face (STYLE § Úvod).
   await expect(page.locator('.title .logo')).toHaveCSS('font-family', /^"Postcard Logo", "Postcard Serif"/)
+  // Desktop Linux has a set of its own (tokens.css); the browser runs on the same system as the test.
+  const systemSans =
+    process.platform === 'linux'
+      ? '"Liberation Sans", Arial, "Noto Sans", Ubuntu, Cantarell, system-ui, sans-serif'
+      : 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif'
   await page.locator('[data-focus-id="title-levels"]').click()
   // The name of a screen in the bar's glass pill is set in the system font (STYLE § Obrazovky mimo hru).
-  await expect(page.locator('.window-title')).toHaveCSS('font-family', /^system-ui/)
+  await expect(page.locator('.window-title')).toHaveCSS('font-family', systemSans)
   await expect(page.locator('.level-name').first()).toHaveCSS('font-family', /^"Postcard Serif"/)
   // Text that is read and pressed stays in the system sans.
-  await expect(page.locator('.level-play').first()).toHaveCSS('font-family', /^system-ui/)
+  await expect(page.locator('.level-play').first()).toHaveCSS('font-family', systemSans)
   expect(outside).toEqual([])
 })
 

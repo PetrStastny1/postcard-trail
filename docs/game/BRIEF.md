@@ -223,7 +223,7 @@ U všech otázek postavit výstup vedle fotopodkladu daného místa a zkontrolov
 Závazná je bible vzhledu [STYLE.md](../design/STYLE.md) (varianta B „Okno do města“, schváleno 9. 12. 2026) s pocitem a stavy ve [FEEL.md](../design/FEEL.md) a schválenými snímky v [approved/](../design/approved/). Paletu, písmo, velikosti, mezery, materiály, ikony a přístupnost určuje ona; jediným zdrojem hodnot ve hře je `src/styles/tokens.css`.
 
 - **Směr.** Scéna je největší prvek obrazovky a její rozostřená podoba tvoří pozadí hry. Lišta, pás trasy a čipy jsou skleněné, odpovědi a akce jsou hmotná tlačítka se spodní hranou a na obrazovce je jen jedno plné žluté tlačítko.
-- **Písmo.** Text, otázky, volby a tlačítka mají systémové `system-ui`, čísla a titulky přibalené Postcard Serif (podmnožina Source Serif 4, OFL 1.1), logo Postcard Logo.
+- **Písmo.** Text, otázky, volby a tlačítka mají systémové `system-ui` (na desktopovém Linuxu Liberation Sans), čísla a titulky přibalené Postcard Serif (podmnožina Source Serif 4, OFL 1.1), logo Postcard Logo.
 - **Přístupnost.** Text podle WCAG AA, na sklu nebo vlastní ploše. Výsledek vždy nese symbol a slovo, nejen barvu. Cíle dotyku nejméně 44 px, mezi nimi aspoň 8 px. Podpora od 320 × 568 na výšku a 568 × 320 na šířku; delší text se přizpůsobí podle STYLE § Mezery, rozměry, zaoblení.
 
 ```text
