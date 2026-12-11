@@ -1,0 +1,19 @@
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193,U+2212,U+2215}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font:500 16px/1.25 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+ol{list-style:none}img{display:block;width:100%;height:100%;object-fit:cover}
+em{font-style:normal}small{font-size:inherit;font-weight:500}
+.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bg{position:fixed;inset:0;background:#000 center/cover}
+.screen{position:fixed;inset:0}
+.coin{display:inline-block;width:1.2em;height:1.2em;background:center/contain no-repeat;vertical-align:-.24em;flex:none}
+.top,.bar,.route,.dot,.rb,.choice,.joker,.streak,.stake,.chip,.gain,.next,.new,.buybar,.item,.btn2,.cta,.price,.item em,.bal{display:flex;align-items:center}
+.rb,.dot{justify-content:center}
+.choice,.joker,.rb,.cta,.btn2,.item{transition:transform .12s,filter .12s}
+.choice:hover,.joker:hover,.rb:hover,.cta:hover,.btn2:hover,.item:hover{filter:brightness(1.12)}
+.choice:active,.joker:active,.rb:active,.cta:active,.btn2:active{transform:translateY(2px);filter:brightness(.92)}
+.plate,.choice,.joker,.cta,.btn2,.item,.bar,.stake,.new,.near{position:relative;isolation:isolate}
+h1,h2{font-weight:400}
