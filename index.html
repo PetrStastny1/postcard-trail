@@ -6,6 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#E4EFF6" />
     <title>Postcard Trail</title>
+    <script>
+      // Desktop Linux gets its own text fonts (tokens.css), set before anything is drawn or measured. Android and ChromeOS
+      // also report a Linux platform but have a system font of their own; Android that asks for desktop sites hides its
+      // name in the user agent, and its ARM platform gives it away.
+      if (/^Linux (x86_64|i\d86)/.test(navigator.platform) && !/Android|CrOS/.test(navigator.userAgent)) {
+        document.documentElement.dataset.system = 'linux'
+      }
+    </script>
     <link rel="stylesheet" href="/src/styles/tokens.css" />
     <link rel="stylesheet" href="/src/styles/app.css" />
     <link rel="stylesheet" href="/src/styles/title.css" />

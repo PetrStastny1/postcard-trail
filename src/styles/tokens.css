@@ -40,6 +40,15 @@
   line-gap-override: 0%;
 }
 
+/*
+ * Desktop Linux (index.html sets the attribute): system-ui may be DejaVu Sans there, 15 % wider than other system fonts,
+ * and the long choices would not fit. Its specificity wins over the two tokens in :root below.
+ */
+:root[data-system='linux'] {
+  --font-sans: 'Liberation Sans', Arial, 'Noto Sans', Ubuntu, Cantarell, system-ui, sans-serif;
+  --font-text: var(--font-sans);
+}
+
 :root {
   color-scheme: light;
 

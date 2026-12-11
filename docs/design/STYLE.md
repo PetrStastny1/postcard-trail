@@ -61,7 +61,7 @@ Pravidla:
 
 ## Typografie
 
-- **Text**: systémové písmo `system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif`. SF Pro ani SF Symbols se nepřibalují.
+- **Text**: systémové písmo `system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif`; na desktopovém Linuxu, kde `system-ui` bývá o 15 % širší DejaVu Sans, začíná sada písmem Liberation Sans. SF Pro ani SF Symbols se nepřibalují.
 - **Čísla a titulky**: přibalené `Postcard Serif` (podmnožina Source Serif 4, OFL 1.1, `public/fonts/postcard-serif.woff2`), řez 700. Píše se jím číslo volby, skóre, nadpis okna („Pauza“). Město v liště je systémovým písmem 800.
 - **Tloušťky**: 700 popisky a štítky, 750 volby a tlačítka, 800 otázka, město a hlavní tlačítko, 850 verdikt, čas a série. Verzálky s prostrkáním 0,08 em má jen štítek úrovně.
 
