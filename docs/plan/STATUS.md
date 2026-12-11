@@ -20,10 +20,11 @@ Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Petr 10. 12. (LO
 - Kontrola celku a opravy (`wp/release-logic`, `-summary`, `-motion`, `-video`, vše opus): reviewer 3 kola, Codex, QA, designér 2 kola; bez otevřeného blockeru a majoru. Sloučeno eee0d2c, záloha aktuální.
 
 ## Běží
-- PR #17 (https://github.com/PetrStastny1/postcard-trail/pull/17), schválený Petrem. CI 10. 12. spadlo na limitu 25 min. Ve `wp/ci-linux` (`.worktrees/ci`, kontejner `pt-ci`) opus zrychluje e2e na Linuxu a dělí ji v `ci.yml` na 3 části (LOG 10. 12.).
+- PR #17 (https://github.com/PetrStastny1/postcard-trail/pull/17), schválený Petrem. 11. 12.: workery v CI na všech jádrech (ed3d79c), písmo na Linuxu (123210e). Běh `pull_request` zelený (1006 testů včetně Firefoxu, 21,2 min), běh `push` přerušil limit 25 min (pomalejší runner, 1 test přes časový limit), opakování (48746746241) dopadlo stejně. PR proto čeká do pondělí na sharding od Petra. Pozor: test nad limitem (nejspíš `play-layout`, 90 s) může na pomalém runneru spadnout i po rozdělení.
+- Varianty vzhledu v2 podle Kubovy předlohy: designér (opus), `.worktrees/dv2`, větev `design/v2-variants`, `docs/design/v3` (D, pak E). A, B, C Petr odmítl.
 
 ## Čeká
-- Merge `wp/ci-linux` do release, push, zelené CI ve všech částech, `gh pr merge`, ověření Pages na github.io.
+- Zelené CI, `gh pr merge 17 --merge`, ověření Pages na github.io. Pak úklid `.worktrees/ci` a kontejneru `pt-ci`.
 - Worktree `.worktrees/preview` (port 5180) je náhled pro Petra od ředitele, neměnit.
 
 ## Záloha
