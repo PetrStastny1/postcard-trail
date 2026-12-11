@@ -2,6 +2,13 @@ import { appendFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import type { Difficulty, Locale } from '../src/content/types.ts'
 import { allStops, clockStart, expectState, gameStartingWith, levelGame, seedStorage, storageKey } from './game.ts'
+import { drawPlainly, installInPagePlay } from './plainDrawing.ts'
+
+declare global {
+  interface Window {
+    measureStage: typeof measureStage
+  }
+}
 
 /**
  * STYLE § Mezery: every question shows whole with its four choices, and its wrong answer with the correct and the chosen
@@ -55,62 +62,61 @@ const frames: Frame[] = [
 const locales: Locale[] = ['en', 'cs']
 const levels: Difficulty[] = ['easy', 'hard', 'expert']
 
-function measure(page: Page) {
-  return page.evaluate(() => {
-    const main = document.querySelector<HTMLElement>('.play-main') as HTMLElement
-    const play = document.querySelector<HTMLElement>('.play') as HTMLElement
-    const frame = (document.querySelector('.scene-frame') as HTMLElement).getBoundingClientRect()
-    const bottom = (document.querySelector('.action-row') as HTMLElement).getBoundingClientRect().top
-    const top = (document.querySelector('.play-bar') as HTMLElement).getBoundingClientRect().bottom
-    const result = play.dataset.state === 'result'
-    const problems: string[] = []
-    const fontSize = (node: Element) => parseFloat(getComputedStyle(node).fontSize)
-    let hidden = 0
-    let shownShare = 1
-    for (const choice of document.querySelectorAll<HTMLElement>(result ? '.choice:is(.is-correct, .is-wrong)' : '.choice')) {
-      const tile = choice.getBoundingClientRect()
-      const label = choice.querySelector('.choice-label') as HTMLElement
-      const ledge = Number(getComputedStyle(choice).boxShadow.match(/\) 0px ([\d.]+)px 0px 0px/)?.[1] ?? 0)
-      hidden = Math.max(hidden, tile.bottom + ledge - bottom, top - tile.top)
-      shownShare = Math.min(shownShare, (Math.min(tile.bottom, bottom) - Math.max(tile.top, top)) / tile.height)
-      if (tile.width < 43.5 || tile.height < 43.5) problems.push('a choice under 44 px')
-      if (fontSize(label) < 16) problems.push('a choice under 16 px')
-      if (label.scrollWidth > label.clientWidth + 1) problems.push(`"${label.textContent}" is cut or broken`)
-      if (label.offsetHeight / parseFloat(getComputedStyle(label).lineHeight) > 3.5) problems.push(`"${label.textContent}" takes over three lines`)
-      const words = document.createRange()
-      words.selectNodeContents(label)
-      for (const line of words.getClientRects()) {
-        if (line.left < tile.left || line.right > tile.right || line.top < tile.top - 0.5 || line.bottom > tile.bottom + 0.5) problems.push(`"${label.textContent}" leaves its tile`)
-      }
-      if (result) {
-        const mark = choice.querySelector('.choice-mark') as HTMLElement
-        const numbered = getComputedStyle(choice.querySelector('.choice-key') as HTMLElement).display !== 'none'
-        const marked = getComputedStyle(mark).display !== 'none'
-        if (!numbered && !marked) problems.push('a choice with neither its number nor its mark')
-      }
+/** Runs in the page. */
+function measureStage() {
+  const main = document.querySelector<HTMLElement>('.play-main') as HTMLElement
+  const play = document.querySelector<HTMLElement>('.play') as HTMLElement
+  const frame = (document.querySelector('.scene-frame') as HTMLElement).getBoundingClientRect()
+  const bottom = (document.querySelector('.action-row') as HTMLElement).getBoundingClientRect().top
+  const top = (document.querySelector('.play-bar') as HTMLElement).getBoundingClientRect().bottom
+  const result = play.dataset.state === 'result'
+  const problems: string[] = []
+  const fontSize = (node: Element) => parseFloat(getComputedStyle(node).fontSize)
+  let hidden = 0
+  let shownShare = 1
+  for (const choice of document.querySelectorAll<HTMLElement>(result ? '.choice:is(.is-correct, .is-wrong)' : '.choice')) {
+    const tile = choice.getBoundingClientRect()
+    const label = choice.querySelector('.choice-label') as HTMLElement
+    const ledge = Number(getComputedStyle(choice).boxShadow.match(/\) 0px ([\d.]+)px 0px 0px/)?.[1] ?? 0)
+    hidden = Math.max(hidden, tile.bottom + ledge - bottom, top - tile.top)
+    shownShare = Math.min(shownShare, (Math.min(tile.bottom, bottom) - Math.max(tile.top, top)) / tile.height)
+    if (tile.width < 43.5 || tile.height < 43.5) problems.push('a choice under 44 px')
+    if (fontSize(label) < 16) problems.push('a choice under 16 px')
+    if (label.scrollWidth > label.clientWidth + 1) problems.push(`"${label.textContent}" is cut or broken`)
+    if (label.offsetHeight / parseFloat(getComputedStyle(label).lineHeight) > 3.5) problems.push(`"${label.textContent}" takes over three lines`)
+    const words = document.createRange()
+    words.selectNodeContents(label)
+    for (const line of words.getClientRects()) {
+      if (line.left < tile.left || line.right > tile.right || line.top < tile.top - 0.5 || line.bottom > tile.bottom + 0.5) problems.push(`"${label.textContent}" leaves its tile`)
     }
-    const stake = (document.querySelector('.stake') as HTMLElement).getBoundingClientRect()
-    if (stake.width > 0 && stake.right > (document.querySelector('.zoom-button') as HTMLElement).getBoundingClientRect().left) problems.push('the stake runs under the zoom button')
-    const text = document.querySelector(result ? '.result-sentence' : '.question') as HTMLElement
-    const textBox = text.getBoundingClientRect()
-    if (textBox.top < top - 1 || textBox.bottom > bottom + 1) problems.push('the text of the card is not whole')
-    if (result && fontSize(text) < 16) problems.push('the sentence under 16 px')
-    if (main.scrollTop > 0) problems.push('the stage is scrolled')
-    for (const button of document.querySelectorAll('.lifeline, .next, .play-bar button, .zoom-button')) {
-      const box = button.getBoundingClientRect()
-      if (box.width > 0 && (box.width < 43.5 || box.height < 43.5)) problems.push(`${button.className} under 44 px`)
+    if (result) {
+      const mark = choice.querySelector('.choice-mark') as HTMLElement
+      const numbered = getComputedStyle(choice.querySelector('.choice-key') as HTMLElement).display !== 'none'
+      const marked = getComputedStyle(mark).display !== 'none'
+      if (!numbered && !marked) problems.push('a choice with neither its number nor its mark')
     }
-    return {
-      fit: play.dataset.tiles ?? '',
-      stacked: document.querySelector('.choices.is-stacked') !== null,
-      bareResult: play.hasAttribute('data-bare-result'),
-      scene: [frame.left, frame.top, frame.width, frame.height].map(Math.round),
-      boxes: [...document.querySelectorAll('.card, .choice')].map((node) => node.getBoundingClientRect()).map(({ top, height }) => [top, height].map(Math.round)),
-      hidden: Math.round(hidden * 10) / 10,
-      shownShare,
-      problems,
-    }
-  })
+  }
+  const stake = (document.querySelector('.stake') as HTMLElement).getBoundingClientRect()
+  if (stake.width > 0 && stake.right > (document.querySelector('.zoom-button') as HTMLElement).getBoundingClientRect().left) problems.push('the stake runs under the zoom button')
+  const text = document.querySelector(result ? '.result-sentence' : '.question') as HTMLElement
+  const textBox = text.getBoundingClientRect()
+  if (textBox.top < top - 1 || textBox.bottom > bottom + 1) problems.push('the text of the card is not whole')
+  if (result && fontSize(text) < 16) problems.push('the sentence under 16 px')
+  if (main.scrollTop > 0) problems.push('the stage is scrolled')
+  for (const button of document.querySelectorAll('.lifeline, .next, .play-bar button, .zoom-button')) {
+    const box = button.getBoundingClientRect()
+    if (box.width > 0 && (box.width < 43.5 || box.height < 43.5)) problems.push(`${button.className} under 44 px`)
+  }
+  return {
+    fit: play.dataset.tiles ?? '',
+    stacked: document.querySelector('.choices.is-stacked') !== null,
+    bareResult: play.hasAttribute('data-bare-result'),
+    scene: [frame.left, frame.top, frame.width, frame.height].map(Math.round),
+    boxes: [...document.querySelectorAll('.card, .choice')].map((node) => node.getBoundingClientRect()).map(({ top, height }) => [top, height].map(Math.round)),
+    hidden: Math.round(hidden * 10) / 10,
+    shownShare,
+    problems,
+  }
 }
 
 for (const frame of frames) {
@@ -118,6 +124,9 @@ for (const frame of frames) {
     test(`every question and its wrong answer show whole at ${frame.width} × ${frame.height} in ${locale}`, async ({ page }) => {
       test.setTimeout(6 * 60_000)
       await page.setViewportSize(frame)
+      await drawPlainly(page)
+      await installInPagePlay(page)
+      await page.addInitScript({ content: `window.measureStage = ${measureStage}` })
       await seedStorage(page, {
         settings: { locale, soundEnabled: false, musicEnabled: false, volume: 0.6, vibrationEnabled: false, reducedMotion: true, untimed: false, shownHintIds: ['fifty-fifty', 'skip-video'] },
       })
@@ -138,15 +147,25 @@ for (const frame of frames) {
           await page.locator('.title-play').click({ force: true })
           await expect(page.locator('[data-focus-id="pause-continue"]')).toBeVisible({ timeout: 15_000 })
           await page.locator('[data-focus-id="pause-continue"]').click({ force: true })
-          for (const question of game.stops.slice(0, batch.length)) {
-            await expectState(page, 'question')
+          for (const [index, question] of game.stops.slice(0, batch.length).entries()) {
             const id = question.stopId
-            const asked = await measure(page)
             const length = (choiceId: string) => allStops.get(id)?.choices.find((choice) => choice.id === choiceId)?.label[locale].length ?? 0
             const longestWrong = question.choiceIds.filter((choiceId) => choiceId !== question.correctChoiceId).sort((a, b) => length(b) - length(a))[0]
-            await page.keyboard.press(String(question.choiceIds.indexOf(longestWrong) + 1))
-            await expectState(page, 'result')
-            const answered = await measure(page)
+            const { asked, answered } = await page.evaluate(
+              async ({ chosen, last }) => {
+                await window.shown('.play[data-state="question"]')
+                await window.drawn()
+                const asked = window.measureStage()
+                document.querySelectorAll<HTMLElement>('.choice')[chosen].click()
+                await window.shown('.play[data-state="result"]')
+                await window.drawn()
+                const answered = window.measureStage()
+                // × saves the game and goes to the title, where the next one is continued.
+                document.querySelector<HTMLElement>(last ? '[data-focus-id="play-leave"]' : '.next')?.click()
+                return { asked, answered }
+              },
+              { chosen: question.choiceIds.indexOf(longestWrong), last: index === batch.length - 1 },
+            )
             checked++
             if (process.env.FIT_OUT) appendFileSync(process.env.FIT_OUT, JSON.stringify({ locale, size: `${frame.width}x${frame.height}`, id, asked, answered }) + '\n')
             if (asked.hidden > 1) {
@@ -159,10 +178,7 @@ for (const frame of frames) {
             if (asked.scene[2] < frame.sceneFloor - 1) failures.push(`${id}: the scene has ${asked.scene[2]} px`)
             if (String(asked.scene) !== String(answered.scene)) failures.push(`${id}: the scene moved from ${asked.scene} to ${answered.scene}`)
             failures.push(...[...asked.problems, ...answered.problems].map((problem) => `${id}: ${problem}`))
-            await page.locator('.next').click({ force: true })
           }
-          // × saves the game and goes to the title, where the next one is continued; a full game ended in its summary.
-          await page.goto('/')
           await expect(page.locator('.title-play')).toBeVisible()
         }
       }

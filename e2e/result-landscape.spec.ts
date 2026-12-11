@@ -4,6 +4,13 @@ import { startLevelGame, type GameState } from '../src/game/logic/game.ts'
 import { levels } from '../src/game/logic/levelRounds.ts'
 import { firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
 import { catalog, readRoute, seedStorage, storageKey } from './game.ts'
+import { drawPlainly, installInPagePlay } from './plainDrawing.ts'
+
+declare global {
+  interface Window {
+    resultProblems: typeof resultProblems
+  }
+}
 
 /**
  * K15: right after an answer, with no input from the player, the whole sentence of the result lies inside the visible
@@ -11,9 +18,9 @@ import { catalog, readRoute, seedStorage, storageKey } from './game.ts'
  * correct choice are in view as well. Every question in both languages on the five low landscape frames, after a right
  * answer, a wrong one, a timeout and a wrong one after 50:50, without sampling.
  *
- * The clock is paused, so animation frames never run and clicks skip the stability wait (`force`); each control is
- * awaited as visible first. To be fast the test plays games it writes into the save: ten questions of one level each, continued from the title
- * after × saved the previous one. Nothing in the game knows about the test.
+ * The clock is paused, so the page's own animation frames never run and clicks skip the stability wait (`force`). To be
+ * fast the test answers from inside the page (`installInPagePlay`) and plays games it writes into the save: ten questions
+ * of one level each, continued from the title after × saved the previous one. Nothing in the game knows about the test.
  */
 
 const sizes = [
@@ -65,80 +72,78 @@ async function continueSavedGame(page: Page, game: GameState) {
   await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
 }
 
-/** Problems of the result as the game left it: every word of the sentence, the verdict, Next and the marked choices. */
-function resultProblems(page: Page) {
-  return page.evaluate(() => {
-    const found: string[] = []
-    const bar = document.querySelector('.play-bar')?.getBoundingClientRect()
-    const top = bar ? bar.bottom : 0
-    // Pinned rows with the shadow above them; the shadow reaches 12 px up.
-    const shadows = [...document.querySelectorAll('.has-more > .action-row')].filter((node) => getComputedStyle(node).boxShadow !== 'none')
-    const scrollers = (node: Element) => {
-      const list: Element[] = []
-      for (let parent = node.parentElement; parent; parent = parent.parentElement) {
-        const overflow = getComputedStyle(parent).overflowY
-        if (overflow === 'auto' || overflow === 'scroll' || overflow === 'hidden') list.push(parent)
-      }
-      return list
+/** Runs in the page. Problems of the result as the game left it: every word of the sentence, the verdict, Next and the marked choices. */
+function resultProblems() {
+  const found: string[] = []
+  const bar = document.querySelector('.play-bar')?.getBoundingClientRect()
+  const top = bar ? bar.bottom : 0
+  // Pinned rows with the shadow above them; the shadow reaches 12 px up.
+  const shadows = [...document.querySelectorAll('.has-more > .action-row')].filter((node) => getComputedStyle(node).boxShadow !== 'none')
+  const scrollers = (node: Element) => {
+    const list: Element[] = []
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      const overflow = getComputedStyle(parent).overflowY
+      if (overflow === 'auto' || overflow === 'scroll' || overflow === 'hidden') list.push(parent)
     }
-    const inside = (rect: DOMRect | DOMRectReadOnly, node: Element) => {
-      if (rect.top < top - 0.5 || rect.bottom > innerHeight + 0.5 || rect.left < -0.5 || rect.right > innerWidth + 0.5) return false
-      return scrollers(node).every((scroller) => {
-        const box = scroller.getBoundingClientRect()
-        return rect.top >= box.top - 0.5 && rect.bottom <= box.bottom + 0.5
-      })
+    return list
+  }
+  const inside = (rect: DOMRect | DOMRectReadOnly, node: Element) => {
+    if (rect.top < top - 0.5 || rect.bottom > innerHeight + 0.5 || rect.left < -0.5 || rect.right > innerWidth + 0.5) return false
+    return scrollers(node).every((scroller) => {
+      const box = scroller.getBoundingClientRect()
+      return rect.top >= box.top - 0.5 && rect.bottom <= box.bottom + 0.5
+    })
+  }
+  const onTop = (node: Element, rect: DOMRect | DOMRectReadOnly) =>
+    [
+      [0.5, 0.5],
+      [0.1, 0.2],
+      [0.9, 0.2],
+      [0.1, 0.8],
+      [0.9, 0.8],
+    ].every(([fx, fy]) => {
+      const hit = document.elementFromPoint(rect.left + rect.width * fx, rect.top + rect.height * fy)
+      return hit !== null && (node.contains(hit) || hit.contains(node))
+    })
+  const shaded = (node: Element, rect: DOMRect | DOMRectReadOnly) =>
+    shadows.some((row) => {
+      if (row.contains(node)) return false
+      const shadowTop = row.getBoundingClientRect().top - 12
+      return rect.bottom > shadowTop + 0.5 && rect.top < row.getBoundingClientRect().top
+    })
+  const check = (name: string, node: Element | null) => {
+    if (!node) return found.push(`${name} missing`)
+    const rect = node.getBoundingClientRect()
+    if (!inside(rect, node)) found.push(`${name} outside the visible area`)
+    else if (!onTop(node, rect)) found.push(`${name} covered`)
+    else if (shaded(node, rect)) found.push(`${name} under a shadow`)
+  }
+  const sentence = document.querySelector('.result-sentence')
+  check('sentence', sentence)
+  // Every line of the sentence, so a last line under the edge is found even when the box itself is clipped.
+  if (sentence?.firstChild) {
+    const range = document.createRange()
+    range.selectNodeContents(sentence)
+    for (const line of range.getClientRects()) {
+      if (!inside(line, sentence)) found.push('a sentence line outside the visible area')
+      else if (!onTop(sentence, line)) found.push('a sentence line covered')
+      else if (shaded(sentence, line)) found.push('a sentence line under a shadow')
     }
-    const onTop = (node: Element, rect: DOMRect | DOMRectReadOnly) =>
-      [
-        [0.5, 0.5],
-        [0.1, 0.2],
-        [0.9, 0.2],
-        [0.1, 0.8],
-        [0.9, 0.8],
-      ].every(([fx, fy]) => {
-        const hit = document.elementFromPoint(rect.left + rect.width * fx, rect.top + rect.height * fy)
-        return hit !== null && (node.contains(hit) || hit.contains(node))
-      })
-    const shaded = (node: Element, rect: DOMRect | DOMRectReadOnly) =>
-      shadows.some((row) => {
-        if (row.contains(node)) return false
-        const shadowTop = row.getBoundingClientRect().top - 12
-        return rect.bottom > shadowTop + 0.5 && rect.top < row.getBoundingClientRect().top
-      })
-    const check = (name: string, node: Element | null) => {
-      if (!node) return found.push(`${name} missing`)
-      const rect = node.getBoundingClientRect()
-      if (!inside(rect, node)) found.push(`${name} outside the visible area`)
-      else if (!onTop(node, rect)) found.push(`${name} covered`)
-      else if (shaded(node, rect)) found.push(`${name} under a shadow`)
-    }
-    const sentence = document.querySelector('.result-sentence')
-    check('sentence', sentence)
-    // Every line of the sentence, so a last line under the edge is found even when the box itself is clipped.
-    if (sentence?.firstChild) {
-      const range = document.createRange()
-      range.selectNodeContents(sentence)
-      for (const line of range.getClientRects()) {
-        if (!inside(line, sentence)) found.push('a sentence line outside the visible area')
-        else if (!onTop(sentence, line)) found.push('a sentence line covered')
-        else if (shaded(sentence, line)) found.push('a sentence line under a shadow')
-      }
-      if (sentence.scrollHeight > sentence.clientHeight + 1) found.push('the sentence is cut')
-    }
-    check('verdict', document.querySelector('.result-verdict'))
-    check('Next', document.querySelector('.next'))
-    check('correct choice', document.querySelector('.choice.is-correct'))
-    if (document.querySelector('[data-verdict="wrong"]')) check('chosen choice', document.querySelector('.choice.is-wrong'))
-    for (const target of document.querySelectorAll('.next, .play-bar button, .zoom-button')) {
-      const rect = target.getBoundingClientRect()
-      if (rect.width > 0 && (rect.width < 44 || rect.height < 44)) found.push(`${target.className} smaller than 44 px`)
-    }
-    const size = (selector: string) => parseFloat(getComputedStyle(document.querySelector(selector) as Element).fontSize)
-    if (size('.result-sentence') < 16 || size('.result-verdict') < 16) found.push('result type under 16 px')
-    if (size('.question') < 18) found.push('question type under 18 px')
-    if (document.documentElement.scrollWidth > innerWidth) found.push('the page scrolls horizontally')
-    return found
-  })
+    if (sentence.scrollHeight > sentence.clientHeight + 1) found.push('the sentence is cut')
+  }
+  check('verdict', document.querySelector('.result-verdict'))
+  check('Next', document.querySelector('.next'))
+  check('correct choice', document.querySelector('.choice.is-correct'))
+  if (document.querySelector('[data-verdict="wrong"]')) check('chosen choice', document.querySelector('.choice.is-wrong'))
+  for (const target of document.querySelectorAll('.next, .play-bar button, .zoom-button')) {
+    const rect = target.getBoundingClientRect()
+    if (rect.width > 0 && (rect.width < 44 || rect.height < 44)) found.push(`${target.className} smaller than 44 px`)
+  }
+  const size = (selector: string) => parseFloat(getComputedStyle(document.querySelector(selector) as Element).fontSize)
+  if (size('.result-sentence') < 16 || size('.result-verdict') < 16) found.push('result type under 16 px')
+  if (size('.question') < 18) found.push('question type under 18 px')
+  if (document.documentElement.scrollWidth > innerWidth) found.push('the page scrolls horizontally')
+  return found
 }
 
 const runs = [
@@ -152,6 +157,9 @@ for (const { locale, size, checkedOutcomes } of runs) {
     test(`K15: every ${checkedOutcomes.length === 1 ? 'wrong-answer ' : ''}result is in view on ${size.width} × ${size.height} in ${locale}`, async ({ page }) => {
       test.setTimeout(Number(process.env.K15_TIMEOUT ?? 20 * 60_000))
       await page.setViewportSize(size)
+      await drawPlainly(page)
+      await installInPagePlay(page)
+      await page.addInitScript({ content: `window.resultProblems = ${resultProblems}` })
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
       // `seedStorage` also keeps the window of the daily reward from covering the title the test comes back to.
       await seedStorage(page, {
@@ -184,28 +192,30 @@ for (const { locale, size, checkedOutcomes } of runs) {
             const game = savedGame(level, rotated.slice(0, 10), ++gameNumber)
             await continueSavedGame(page, game)
             for (const [index, question] of game.stops.slice(0, perGame).entries()) {
-              if (index > 0) {
-                await page.locator('.next').click({ force: true })
-                await expect(page.locator('.play')).toHaveAttribute('data-state', 'question')
-              }
-              const correctKey = String(question.choiceIds.indexOf(question.correctChoiceId) + 1)
               if (outcome === 'timeout') await page.clock.runFor(timeLimitMs[level] + 1_000)
-              else if (outcome === 'correct') await page.keyboard.press(correctKey)
-              else {
-                if (outcome === 'fiftyFifty') await page.locator('[data-lifeline="fifty"]').click({ force: true })
-                // 50:50 keeps the correct choice and the first wrong one in the shown order (logic R7), so the first
-                // wrong choice can be chosen in both cases.
-                const firstWrong = question.choiceIds.findIndex((choiceId) => choiceId !== question.correctChoiceId)
-                await page.keyboard.press(String(firstWrong + 1))
-              }
-              await expect(page.locator('.play')).toHaveAttribute('data-state', 'result')
-              const problems = await resultProblems(page)
+              // 50:50 keeps the correct choice and the first wrong one in the shown order (logic R7), so the first
+              // wrong choice can be chosen in both cases.
+              const chosen = question.choiceIds.findIndex((choiceId) => (choiceId === question.correctChoiceId) === (outcome === 'correct'))
+              const problems = await page.evaluate(
+                async ({ outcome, chosen, last }) => {
+                  if (outcome === 'fiftyFifty') document.querySelector<HTMLElement>('[data-lifeline="fifty"]')?.click()
+                  if (outcome !== 'timeout') document.querySelectorAll<HTMLElement>('.choice')[chosen].click()
+                  await window.shown('.play[data-state="result"]')
+                  await window.drawn()
+                  const removed = document.querySelectorAll('.choice.is-removed').length
+                  const problems = window.resultProblems()
+                  if (document.querySelector<HTMLElement>('.play')?.dataset.verdict !== (outcome === 'fiftyFifty' ? 'wrong' : outcome)) problems.push('another outcome')
+                  if (removed !== (outcome === 'fiftyFifty' ? 2 : 0)) problems.push(`${removed} choices removed`)
+                  // × saves the game and goes to the title, where the next saved game is continued.
+                  document.querySelector<HTMLElement>(last ? '[data-focus-id="play-leave"]' : '.next')?.click()
+                  await window.shown(last ? '.title-play' : '.play[data-state="question"]')
+                  return problems
+                },
+                { outcome, chosen, last: index === perGame - 1 },
+              )
               checked++
               if (problems.length > 0) failures.push(`${question.stopId} ${outcome}: ${problems.join(', ')}`)
             }
-            // × saves the game and goes to the title, where the next saved game is continued.
-            await page.locator('[data-focus-id="play-leave"]').click({ force: true })
-            await expect(page.locator('.title-play')).toBeVisible()
           }
         }
       }
@@ -229,6 +239,6 @@ for (const size of [
     await expect(page.locator('.play')).toHaveAttribute('data-state', 'result')
     for (const choice of await page.locator('.choice').all()) await expect(choice).toBeInViewport({ ratio: 1 })
     await expect(page.locator('.result-sentence')).toBeInViewport({ ratio: 1 })
-    expect(await resultProblems(page)).toEqual([])
+    expect(await page.evaluate(resultProblems)).toEqual([])
   })
 }
