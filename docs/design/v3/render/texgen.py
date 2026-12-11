@@ -135,3 +135,43 @@ def dialfull():
         a=math.radians(k*30-90); d.text((400+268*math.cos(a),400+268*math.sin(a)),str(k),font=f,fill=(38,26,18,255),anchor='mm')
     im.save(O+'dial_full.png')
 dialfull()
+def night():
+    """Out-of-focus imaginary town at dusk behind the post office window: ink sky, violet horizon, soft lamps."""
+    W,H=3000,1875; rs=np.random.RandomState(12); y=np.linspace(0,1,H)[:,None,None]
+    stops=[(0,(4,10,26)),(.30,(8,20,48)),(.48,(18,30,66)),(.60,(38,36,78)),(.68,(74,48,82)),(.735,(112,66,70)),(.80,(26,24,44)),(1,(8,10,22))]; g=np.zeros((H,W,3))
+    for (a,ca),(b,cb) in zip(stops,stops[1:]):
+        t=np.clip((y-a)/(b-a),0,1); m=(y>=a)&(y<=b); g=np.where(m,np.array(ca)*(1-t)+np.array(cb)*t,g)
+    cl=sum(w*np.asarray(Image.fromarray((rs.rand(ny,nx)*255).astype('uint8')).resize((W,H),Image.BICUBIC)).astype(float)/255 for ny,nx,w in((5,4,.5),(11,7,.3),(24,12,.2)))[...,None]; g=g*(.72+.62*cl)
+    im=Image.fromarray(g.clip(0,255).astype('uint8'))
+    for yy,col,bl in((.72,(36,32,60),30),(.79,(18,20,42),22),(.90,(8,11,26),16)):
+        m=Image.new('L',(W,H),0); d=ImageDraw.Draw(m); x=0
+        while x<W:
+            w=rs.randint(80,190); h=rs.randint(0,120); top=H*yy-h; d.rectangle([x,top,x+w,H],fill=255); d.polygon([(x-6,top),(x+w/2,top-w*.45),(x+w+6,top)],fill=255)
+            if rs.rand()<.16: d.rectangle([x+w*.3,top-160,x+w*.6,top],fill=255); d.polygon([(x+w*.26,top-160),(x+w*.45,top-290),(x+w*.64,top-160)],fill=255)
+            x+=w
+        im.paste(Image.new('RGB',(W,H),col),(0,0),m.filter(ImageFilter.GaussianBlur(bl)))
+    g=(np.asarray(im).astype(float)/255)**2.2
+    def spot(cx,cy,r,c,a,soft):
+        q=r*(1+soft*5); x0,x1,y0,y1=int(max(0,cx-q)),int(min(W,cx+q)),int(max(0,cy-q)),int(min(H,cy+q))
+        if x1<=x0 or y1<=y0: return
+        Y,X=np.mgrid[y0:y1,x0:x1]; d=np.sqrt((X-cx)**2+(Y-cy)**2); g[y0:y1,x0:x1]+=(1/(1+np.exp((d-r)/(r*soft))))[...,None]*np.array(c)*a
+    warm=[(1,.46,.10),(1,.56,.18),(1,.64,.28),(1,.36,.08),(1,.50,.14),(.95,.30,.12)]
+    for k in range(46): spot(rs.randint(0,W),H*rs.normal(.78,.06),rs.uniform(110,240),warm[rs.randint(6)],rs.uniform(.004,.014),.34)
+    for k in range(420):
+        yy=np.clip(rs.normal(.775,.075),.5,.99); r=rs.choice([7,11,16,23,32],p=[.28,.3,.22,.14,.06])*rs.uniform(.8,1.2); spot(rs.randint(0,W),H*yy,r,warm[rs.randint(6)],rs.uniform(.12,.75)*(1 if r<20 else .5),rs.uniform(.16,.30))
+    for k in range(26):  # street lamps: a hot core with a wide halo
+        cx,cy=rs.randint(0,W),H*rs.uniform(.73,.86); spot(cx,cy,14,(1,.74,.40),1.3,.3); spot(cx,cy,60,(1,.48,.14),.06,.4)
+    Image.fromarray((np.clip(g,0,1)**(1/2.2)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(2.5)).save(O+'night.png')
+def glass(name,W,H):
+    """Window pane at screen scale: soft reflections and dew on the glass."""
+    rs=np.random.RandomState(4); y,x=np.mgrid[0:H,0:W].astype(np.float32); a=np.zeros((H,W)); u=(x*.82+y*.57)/900
+    for c,w in((.25,.10),(.62,.035),(1.15,.16),(1.7,.05),(2.2,.12)): a+=.02*np.clip(1-np.abs(u-c)/w,0,1)**.6
+    col=np.ones((H,W,3))*np.array([170,190,225])
+    for k in range(int(W*H/2600)):
+        r=rs.choice([1.2,1.8,2.6,4,6],p=[.4,.3,.18,.09,.03]); cx,cy=rs.uniform(r+2,W-r-2),rs.uniform(r+2,H-r-2)
+        x0,x1,y0,y1=int(cx-r-2),int(cx+r+3),int(cy-r-2),int(cy+r+3); Y,X=np.mgrid[y0:y1,x0:x1]
+        if Y.shape!=a[y0:y1,x0:x1].shape: continue
+        d=np.sqrt((X-cx)**2+((Y-cy)*.88)**2); k1=np.clip(r-d,0,1); sh=np.clip((Y-cy)/r*.5+.5,0,1); hl=np.exp(-(((X-cx+r*.3)/(r*.28))**2+((Y-cy+r*.35)/(r*.28))**2))
+        c=np.stack([30+170*sh+200*hl,30+150*sh+190*hl,52+120*sh+170*hl],-1).clip(0,255); col[y0:y1,x0:x1]=col[y0:y1,x0:x1]*(1-k1[...,None])+c*k1[...,None]; a[y0:y1,x0:x1]=np.maximum(a[y0:y1,x0:x1],k1*(.28+.6*hl))
+    Image.fromarray(np.dstack([col,a*255]).clip(0,255).astype('uint8'),'RGBA').save(O+name)
+night(); glass('glass_w.png',2160,1350); glass('glass_m.png',1170,2532)

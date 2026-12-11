@@ -37,3 +37,11 @@
 .cta{gap:.22em;background:linear-gradient(104deg,transparent 6%,rgba(255,250,222,.55) 19%,rgba(255,250,222,.1) 31%,rgba(96,44,0,.24) 47%,transparent 60%,rgba(255,250,222,.5) 74%,transparent 82%,rgba(96,44,0,.2) 96%) center/95% 74% no-repeat}
 .mid{justify-content:center}.gauge{overflow:visible;pointer-events:none}.gauge path{fill:none;stroke:#8e1d22;stroke-width:5;stroke-linecap:round;opacity:.9}.w .time small{margin-top:4px;font-size:14px}.m .time small{font-size:13px;margin-top:3px}.q{letter-spacing:-.015em}
 .q.lq{text-wrap:wrap}.choice{text-wrap:balance}
+
+.stake{white-space:nowrap}.lvl.tag{justify-content:center;color:#ffe2c0}.w .choice{padding:0 40px 0 98px}.choice,.sec{color:#fff4e4}.gauge path{stroke-width:4}
+.joker:not(.dbl){flex-direction:row;align-items:center;justify-content:center;gap:.4em;padding:0;white-space:nowrap}.joker:not(.dbl) small{margin:0!important;font-size:.9em!important}
+.m .lite{font-weight:600;letter-spacing:-.012em}.m.result .cap b{letter-spacing:-.02em}
+.joker:not(.dbl){gap:.4em}
+.item .use{color:#083f48}.item em{color:#432209}.item .buy{color:#6a150c}.lvl{color:#6a150c}.lvl.tag{color:#ffe2c0}
+.shop .cta{background:linear-gradient(rgba(255,214,140,.34),rgba(255,206,120,.34)) center/93% 72% no-repeat}
+.shop .foil.c:not(.mid):not(.r){padding-left:6px}.num{color:#2a1206}.m .time{background:radial-gradient(closest-side,rgba(255,240,208,.5),transparent)}
