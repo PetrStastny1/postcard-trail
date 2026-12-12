@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
-import { contrast, expectEdgesStandOut, expectReadableScreen, type ContrastReport } from './contrast.ts'
-import { clockStart, continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
+import { contrast, expectEdgesStandOut, expectIconsStandOut, expectReadableScreen, type ContrastReport } from './contrast.ts'
+import { catalog, clockStart, continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedCoins, seedGame, seedRewards, seedStorage, seededStops, storageKey, wrongChoice } from './game.ts'
+import { levels } from '../src/game/logic/levelRounds.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
 const paris = { stops: seededStops }
@@ -18,16 +19,23 @@ async function measure(page: Page, where: string, options?: { rings?: boolean })
 /** Enabled controls and earned collection pieces: their edges on the light ground (WCAG 1.4.11). */
 const edgeSelector = [
   '.primary:not(:disabled)',
+  '.game-window .play-button:not(:disabled)',
   '.secondary:not(:disabled)',
   '.lifeline:not(:disabled)',
   '.choice:not(:disabled, .is-removed)',
   '.zoom-button',
   '.city-row',
   '.tile:not([data-tile="unplayed"])',
-  '.setting-choice',
+  '.setting-choices',
   '.switch-track',
   '.stamp[data-earned="true"]',
+  'dialog:not(.game-window) > .sheet-head button',
+  '.storage-notice .icon-button',
+  '.summary-coins button:not(:disabled)',
 ].join(', ')
+
+/** The icons of the game screen's controls and chips, each drawn in its control's text colour. */
+const gameIcons = ['.play-bar .play-icon-button svg', '.zoom-button svg', '.timer-icon svg', '.trail-stop svg'].join(', ')
 
 async function measureEdges(page: Page, where: string) {
   const lowest = await expectEdgesStandOut(page, where, edgeSelector)
@@ -121,8 +129,9 @@ for (const locale of ['en', 'cs'] as const) {
       await page.goto('/?ad=cancelled')
       await pauseClock(page)
       await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
+      // The title stands over pictures, so its controls are told by their content, not by an edge against the picture
+      // (STYLE § Paleta, decision 13): `measure` reads their text. The settings are a white card, so there the edges count.
       await measureTitleOverEachShot(page, 'title')
-      await measureEdges(page, 'title')
       await page.locator('[data-focus-id="title-settings"]').click()
       await measure(page, 'settings')
       await measureEdges(page, 'settings')
@@ -146,17 +155,38 @@ for (const locale of ['en', 'cs'] as const) {
       })
     }
 
-    test('the edges of choices, lifelines, the zoom and the stake in the game, and the enlarged scene', async ({ page }) => {
+    // The scene is a different picture behind every question, so the game's controls are not told apart by an edge
+    // against it (STYLE § Paleta, decision 13): their text and icons are measured on their own surface over every scene
+    // in 'the game's controls over every scene' below. Here: the filled tiles wear their light rim, and the enlarged scene.
+    test('the filled tiles wear their rim, the icons stand out on their surface, and the enlarged scene', async ({ page }) => {
       await seedStorage(page, { settings })
       await seedGame(page, levelGame())
       await page.goto('/?ad=cancelled')
       await continueGame(page)
       await expectState(page, 'question')
       await page.locator('.scene-art').evaluate((image) => (image as HTMLImageElement).decode())
-      await measureEdges(page, 'question')
+      const rims = await page.locator('.choice').evaluateAll((tiles) => tiles.map((tile) => `${getComputedStyle(tile).borderTopWidth} ${getComputedStyle(tile).borderTopColor}`))
+      expect(rims).toEqual(Array(4).fill('2px rgba(255, 255, 255, 0.9)'))
+      await expectIconsStandOut(page, 'question', gameIcons)
       await page.locator('.scene-frame .zoom-button').click()
       await expect(page.locator('dialog[open] .zoom-art')).toBeVisible()
       await measure(page, 'enlarged scene')
+    })
+
+    test('the secondary buttons of the windows over the game show their edge on the white sheet', async ({ page }) => {
+      await seedStorage(page, { settings })
+      await seedGame(page, { ...levelGame(), usedLifelines: ['fiftyFifty', 'extraTime'] })
+      await seedCoins(page, 100)
+      await page.goto('/?ad=cancelled')
+      await continueGame(page)
+      await expectState(page, 'question')
+      await page.keyboard.press('Escape')
+      await expect(page.locator('dialog[open] [data-focus-id="pause-continue"]')).toBeVisible()
+      await measureEdges(page, 'pause')
+      await page.locator('dialog[open] [data-focus-id="pause-continue"]').click()
+      await page.locator('[data-lifeline="fifty"]').click()
+      await expect(page.locator('dialog[open].help-window')).toBeVisible()
+      await measureEdges(page, 'help window')
     })
 
     test('the game with every result and 50:50', async ({ page }) => {
@@ -174,11 +204,11 @@ for (const locale of ['en', 'cs'] as const) {
       await measure(page, 'pause')
       await page.locator('[data-focus-id="pause-skip"]').click()
       await measure(page, 'skip confirmation')
-      await page.locator('dialog[open] .skip-play').click()
-      await expect(page.locator('dialog[open] .scene-loading-bar')).toBeVisible()
+      await page.locator('dialog[open] [data-focus-id="help-video"]').click()
+      await expect(page.locator('dialog[open] .help-wait-text')).toBeVisible()
       await measure(page, 'wait for the spot', { rings: false })
       await page.clock.runFor(600)
-      await expect(page.locator('dialog[open] [data-focus-id="skip-back"]')).toBeVisible()
+      await expect(page.locator('dialog[open] [data-focus-id="help-back"]')).toBeVisible()
       await measure(page, 'spot cancelled')
     })
 
@@ -196,7 +226,7 @@ for (const locale of ['en', 'cs'] as const) {
       await expectState(page, 'question')
       await page.keyboard.press('Escape')
       await page.locator('[data-focus-id="pause-skip"]').click()
-      await page.locator('dialog[open] .skip-play').click()
+      await page.locator('dialog[open] [data-focus-id="help-video"]').click()
       await page.clock.runFor(600)
       await expect(page.locator('.play')).toHaveAttribute('data-verdict', 'skipped')
       await measure(page, 'result skipped')
@@ -225,9 +255,11 @@ for (const locale of ['en', 'cs'] as const) {
       await openTitleWithProgress(page)
       await page.locator('[data-focus-id="title-levels"]').click()
       await measure(page, 'levels')
+      await measureEdges(page, 'levels')
       await page.locator('[data-focus-id="level-hard"]').click()
       await expect(page.locator('dialog[open]')).toHaveCount(1)
       await measure(page, 'discard confirmation')
+      await measureEdges(page, 'discard confirmation')
     })
 
     test('map, its names, the city detail and played questions', async ({ page }) => {
@@ -235,7 +267,14 @@ for (const locale of ['en', 'cs'] as const) {
       await page.locator('[data-focus-id="title-map"]').click()
       await expect(page.locator('.map-point').first()).toBeVisible()
       await measure(page, 'map')
+      // Measuring the focus rings scrolled the list to its end; the stamps of the first rows come back into view.
+      await page.locator('.city-list').evaluate((list) => list.scrollTo(0, 0))
       await measureEdges(page, 'map')
+      // A row has no edge of its own: its chevron says it opens. The list clips the rows below, so each one is scrolled into view.
+      for (let row = 1; row <= catalog.cities.length; row++) {
+        await page.locator('.city-list > li').nth(row - 1).evaluate((item) => item.scrollIntoView({ block: 'center' }))
+        await expectIconsStandOut(page, `map, city row ${row}`, `.city-list > li:nth-child(${row}) .city-chevron svg`)
+      }
       await page.locator('.map-cluster').first().click()
       await expect(page.locator('.map-label').first()).toBeVisible()
       await measure(page, 'zoomed map with names')
@@ -271,12 +310,20 @@ for (const locale of ['en', 'cs'] as const) {
     test('the game summary', async ({ page }) => {
       await openTitleWithProgress(page)
       await continueToSummary(page)
-      await expect(page.locator('.new-item').first()).toBeVisible()
-      // The texts are located on the page but read from a screenshot that jumps animations to their end, so the new
-      // pieces must have finished sliding in; on a busy machine they may still be moving when the summary shows.
-      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
+      await expect(page.locator('.summary-gain').first()).toBeVisible()
+      // The texts are located on the page but read from a screenshot that jumps animations to their end, so the stars
+      // must have finished jumping; on a busy machine they may still be moving when the summary shows.
+      await page.locator('.summary-screen').evaluate((screen) => Promise.all(screen.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'game summary')
+      // Only the controls on the white coin card need an edge; those over the mosaic are told by their text and icons
+      // on their own surface (STYLE § Paleta).
+      await expect(page.locator('[data-focus-id="summary-double"]')).toBeVisible()
+      // The row toward the next reward leads to the shop, so it is a button whose edge is measured with the others.
+      await expect(page.locator('button.reward-row')).toBeVisible()
+      const edges = await page.locator('.summary-coins button:not(:disabled)').evaluateAll((buttons) => buttons.map((button) => parseFloat(getComputedStyle(button).borderTopWidth)))
+      for (const edge of edges) expect(edge).toBeGreaterThan(0)
       await measureEdges(page, 'game summary')
+      await expectIconsStandOut(page, 'game summary', '.summary-bar button svg, .coins-double svg, .reward-go svg')
     })
 
     test('the daily challenge in progress, its summary and done', async ({ page }) => {
@@ -291,13 +338,64 @@ for (const locale of ['en', 'cs'] as const) {
       await page.keyboard.press('Escape')
       await continueToSummary(page)
       await expect(page.locator('.summary-note')).toBeVisible()
-      // As in the game summary: the new pieces fade in over 550 ms, and while they do, their texts are drawn translucent.
-      await page.locator('.summary-news').evaluate((news) => Promise.all(news.getAnimations({ subtree: true }).map((animation) => animation.finished)))
+      await page.locator('.summary-screen').evaluate((screen) => Promise.all(screen.getAnimations({ subtree: true }).map((animation) => animation.finished)))
       await measure(page, 'daily summary')
       await page.keyboard.press('Escape')
       await page.locator('[data-focus-id="title-daily"]').click()
       await measure(page, 'daily done')
     })
+
+    for (const size of [
+      { width: 390, height: 844 },
+      { width: 1440, height: 900 },
+      // The catalog scrolls here, so the ring must also stand clear of its fade.
+      { width: 844, height: 390 },
+    ]) {
+      const frame = `${size.width} × ${size.height}`
+
+      test(`the shop at ${frame}`, async ({ page }) => {
+        await page.setViewportSize(size)
+        await seedStorage(page, { settings })
+        await seedRewards(page, { coins: 300, purchases: { train: 50, 'brass-rail': 100 }, appearance: { marker: 'train', frame: 'white-border', cardTheme: 'plain-card' } })
+        await page.goto('/')
+        await page.locator('[data-focus-id="title-shop"]').click()
+        // 150 coins: each state of a tile is on screen, and each is chosen once for its button in the footer.
+        for (const [state, itemId] of [
+          ['using', 'train'],
+          ['owned', 'brass-rail'],
+          ['affordable', 'ticket'],
+          ['locked', 'airmail'],
+        ]) {
+          const tile = page.locator(`.shop-tile[data-item="${itemId}"]`)
+          await expect(tile).toHaveAttribute('data-state', state)
+          await tile.click()
+          const where = `shop ${frame}, ${state} chosen`
+          await measure(page, where)
+          await measureEdges(page, where)
+        }
+        // Where the catalog scrolls, its fade stands over the icons of the last row in view.
+        if (size.height > 400) await expectIconsStandOut(page, `shop ${frame}`, '.shop-tile[data-state="using"] .shop-status svg, .shop-tile[data-state="locked"] .shop-status svg, .shop-tile .reward-thumb[data-slot="marker"] svg, .shop-bar button svg, .shop-trail svg')
+      })
+
+      test(`the daily reward at ${frame}`, async ({ page }) => {
+        await page.setViewportSize(size)
+        await seedStorage(page, { settings })
+        await seedRewards(page, { coins: 120, firstPlayed: '2026-12-01', dailyClaims: { '2026-12-03': { day: 1, coins: 10, video: false }, '2026-12-04': { day: 2, coins: 15, video: false } } })
+        await installClock(page)
+        await page.goto('/')
+        await pauseClock(page)
+        await expect(page.locator('.daily-reward-window')).toBeVisible()
+        await measure(page, `daily reward ${frame}`)
+        // The edges of the two buttons and × against the white sheet.
+        await measureEdges(page, `daily reward ${frame}`)
+        await expectEdgesStandOut(page, `daily reward ${frame}, ×`, '.sheet-close')
+        await expectIconsStandOut(page, `daily reward ${frame}`, '.daily-tick svg, .daily-gift svg, .daily-video svg, .daily-reward-window .sheet-close svg')
+        // The paused clock keeps the claimed day on screen.
+        await page.locator('[data-focus-id="daily-claim"]').click()
+        await expect(page.locator('.daily-day[data-state="claimed"]')).toHaveCount(3)
+        await measure(page, `daily reward ${frame}, claimed`, { rings: false })
+      })
+    }
 
     test('the daily overview before the first catalog and the format notice on the title', async ({ page }) => {
       await seedStorage(page, { settings, 'route-migration': { formatNoticePending: true } })
@@ -311,3 +409,48 @@ for (const locale of ['en', 'cs'] as const) {
     })
   })
 }
+
+/*
+ * STYLE § Paleta: on the game screen every control is told by its content, over whatever scene lies behind it: text 4.5:1
+ * (large 3:1) and icons 3:1 against their own surface, as drawn over the blurred backdrop and the scene. Every question
+ * of every level, so every scene of the set is behind the bar, the chips and the tiles once, on a phone and on a
+ * landscape screen, with the paid helps' prices showing.
+ */
+for (const size of [
+  { width: 390, height: 844 },
+  { width: 1280, height: 720 },
+])
+  for (const level of levels)
+    test(`the game's controls over every ${level} scene at ${size.width} × ${size.height}`, async ({ page }) => {
+      test.setTimeout(10 * 60_000)
+      await page.setViewportSize(size)
+      await page.clock.install({ time: clockStart })
+      await seedStorage(page, {
+        settings: { locale: 'en', soundEnabled: false, musicEnabled: false, volume: 0.6, vibrationEnabled: false, reducedMotion: true, untimed: false, shownHintIds: ['fifty-fifty', 'skip-video'] },
+      })
+      await seedCoins(page, 100)
+      await page.goto('/')
+      await expect(page.locator('.title-play')).toBeVisible()
+      await page.clock.pauseAt(clockStart + 60_000)
+      const questionIds = catalog.cities.flatMap((city) => city.questionIds[level])
+      const problems: string[] = []
+      for (let start = 0; start < questionIds.length; start += 10) {
+        const game = { ...levelGame(level, { questionIds: questionIds.slice(start, start + 10), gameId: `contrast-${start}` }), usedLifelines: ['fiftyFifty', 'extraTime'] }
+        await page.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify({ version: 1, data })), [storageKey('active-game'), { ownerTabId: 'contrast', game }] as const)
+        await page.locator('.title-play').click()
+        await page.locator('[data-focus-id="pause-continue"]').click()
+        for (const [index, stop] of game.stops.entries()) {
+          if (index > 0) await page.locator('.next').click()
+          await expectState(page, 'question')
+          const where = `${stop.stopId} at ${size.width} × ${size.height}`
+          // Collected rather than thrown, so one run lists every scene that fails.
+          await expectReadableScreen(page, where, { rings: false }).catch((error: Error) => problems.push(error.message.split('\n').slice(0, 12).join(' ')))
+          await expectIconsStandOut(page, where, gameIcons).catch((error: Error) => problems.push(error.message.split('\n').slice(0, 12).join(' ')))
+          await page.keyboard.press('1')
+          await expectState(page, 'result')
+        }
+        await page.locator('[data-focus-id="play-leave"]').click()
+        await expect(page.locator('.title-play')).toBeVisible()
+      }
+      expect(problems).toEqual([])
+    })

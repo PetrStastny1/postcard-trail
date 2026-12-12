@@ -11,7 +11,7 @@ import { restoreRun } from '../game/logic/run.ts'
 import { PlayerSave } from '../game/storage/playerSave.ts'
 import { playerSaveKeys } from '../game/storage/playerSaveSchema.ts'
 import type { AnalyticsEvent, KeyValueStore, PlatformAdapter, RewardedAdOutcome, RewardedAdRequest } from '../platform/types.ts'
-import { createGameController, type GameCompletion, type GameListener, type SkipSpotListener } from './gameController.ts'
+import { createGameController, type GameCompletion, type GameListener, type VideoSpotListener } from './gameController.ts'
 import { completeFinishedGame } from './games.ts'
 
 // The adapter, the feedback and the clock are the boundary of the app; the storage and the rules are the real ones.
@@ -69,6 +69,7 @@ function harness(run: GameState, options: { store?: KeyValueStore; tabId?: strin
     setPortalMuted: () => undefined,
   }
   const listened: string[] = []
+  let freed = 0
   const completions: GameCompletion[] = []
   const listener: GameListener = {
     changed: () => listened.push('changed'),
@@ -77,6 +78,11 @@ function harness(run: GameState, options: { store?: KeyValueStore; tabId?: strin
       completions.push(completion)
     },
     ownerLost: () => listened.push('ownerLost'),
+    // As the app does, which tells the game on screen.
+    portalFreed: () => {
+      freed += 1
+      controller.signalGameplay()
+    },
   }
   const controller = createGameController({ game: run, storage, adapter, feedback, catalog, now: () => clock, listener })
   return {
@@ -90,6 +96,7 @@ function harness(run: GameState, options: { store?: KeyValueStore; tabId?: strin
     completions,
     advance: (ms: number) => (clock += ms),
     takeCalls: () => calls.splice(0),
+    freed: () => freed,
   }
 }
 
@@ -226,14 +233,18 @@ test('a whole Easy game tracks each question once, the pieces when earned, compl
     events.filter((event) => event.name === 'question_resolved'),
     game.stops.map((question, index) => ({ name: 'question_resolved', cityId: question.cityId, index: index + 1, mode: 'easy', outcome: 'correct' })),
   )
-  assert.deepEqual(events.slice(-2), [
+  // 20 for the right answers, 15 for the stars and 25 for the unlock; no piece, so no `collection` event.
+  assert.deepEqual(events.slice(-5), [
     { name: 'game_completed', mode: 'easy', correct: 10, stars: 3 },
     { name: 'level_unlocked', level: 'hard' },
+    { name: 'coins_earned', amount: 20, reason: 'answer' },
+    { name: 'coins_earned', amount: 15, reason: 'star' },
+    { name: 'coins_earned', amount: 25, reason: 'level_unlock' },
   ])
   // One right answer per city earns no postcard yet: a postcard needs two Easy questions of the city.
   assert.equal(events.some((event) => event.name === 'postcard_unlocked'), false)
   const calls = takeCalls()
-  assert.deepEqual(calls.slice(-3), ['gameplayStop', 'track game_completed', 'track level_unlocked'])
+  assert.deepEqual(calls.slice(-6), ['gameplayStop', 'track game_completed', 'track level_unlocked', 'track coins_earned', 'track coins_earned', 'track coins_earned'])
   assert.deepEqual(listened.at(-1), 'finished')
   assert.equal(completions.length, 1)
   assert.equal(completions[0].game, game)
@@ -241,7 +252,7 @@ test('a whole Easy game tracks each question once, the pieces when earned, compl
   assert.equal(storage.loadActiveGame(), null)
   assert.deepEqual(storage.loadProgress().unlockedLevels, ['easy', 'hard'])
   controller.next()
-  assert.equal(events.length, 12, 'nothing after the finish')
+  assert.equal(events.length, 15, 'nothing after the finish')
 })
 
 test('the second right answer of a city tracks its postcard once and plays the postcard cue', () => {
@@ -275,9 +286,11 @@ test('a daily game completes with the daily events', () => {
     events.filter((event) => event.name === 'question_resolved').map((event) => event.name === 'question_resolved' && [event.index, event.mode]),
     [1, 2, 3, 4, 5].map((index) => [index, 'daily']),
   )
-  assert.deepEqual(events.slice(-2), [
+  // The daily challenge adds no stars, so only the right answers earn coins.
+  assert.deepEqual(events.slice(-3), [
     { name: 'game_completed', mode: 'daily', correct: 5, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 5 },
+    { name: 'coins_earned', amount: 10, reason: 'answer' },
   ])
   const questions = challenge.slots.map((slot) => ({ cityId: slot.cityId, questionId: slot.questionId, outcome: 'correct' }))
   assert.deepEqual(storage.loadDailyScores(), { '2026-12-05': { correct: 5, questionCount: 5, questions } })
@@ -384,8 +397,8 @@ test('rewards that fail to reach the store leave the game saved in its summary p
 })
 
 /** An Easy game paused in the question of the third question after two correct answers, so the skip is on offer. */
-function pausedAtThirdStop() {
-  const setup = harness(newLevelGame())
+function pausedAtThirdStop(store?: KeyValueStore) {
+  const setup = harness(newLevelGame(), { store })
   for (let stop = 0; stop < 2; stop++) {
     setup.controller.sceneReady()
     setup.controller.choose(correctChoiceId(setup.controller.game))
@@ -397,7 +410,7 @@ function pausedAtThirdStop() {
   setup.takeCalls()
   setup.events.length = 0
   const spot: string[] = []
-  const listener: SkipSpotListener = { started: () => spot.push('started'), finished: (outcome) => spot.push(`finished ${outcome}`) }
+  const listener: VideoSpotListener = { started: () => spot.push('started'), finished: (outcome) => spot.push(`finished ${outcome}`) }
   return { ...setup, spot, listener }
 }
 
@@ -413,10 +426,10 @@ test('a completed spot skips the question with the streak kept, once, and sends 
   request.onStart()
   answer(request, 'completed')
   answer(request, 'completed')
-  assert.deepEqual(takeCalls(), ['muteForAd', 'restoreAfterAd', 'track rewarded_ad_outcome', 'track question_resolved', 'track lifeline_used'])
+  assert.deepEqual(takeCalls(), ['muteForAd', 'restoreAfterAd', 'track rewarded_ad_outcome', 'track question_resolved', 'track lifeline_used'], 'a video moves no coins, so no coin cue')
   assert.deepEqual(spot, ['started', 'finished completed'])
   assert.deepEqual(events, [
-    { name: 'rewarded_ad_outcome', outcome: 'completed' },
+    { name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'completed' },
     { name: 'question_resolved', cityId: controller.game.stops[2].cityId, index: 3, mode: 'easy', outcome: 'skipped' },
     { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'easy' },
   ])
@@ -433,7 +446,7 @@ for (const outcome of ['cancelled', 'unavailable'] as const) {
     takeCalls()
     if (outcome === 'cancelled') adRequests[0].onStart()
     answer(adRequests[0], outcome)
-    assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', outcome }])
+    assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', placement: 'skip', outcome }])
     assert.ok(takeCalls().includes('restoreAfterAd'))
     assert.deepEqual(spot.at(-1), `finished ${outcome}`)
     assert.equal(controller.game.paused, true)
@@ -457,7 +470,7 @@ test('a late completed after a cancelled spot skips nothing and is not reported 
   controller.resume()
   answer(adRequests[0], 'completed')
   assert.equal(controller.game.phase, 'question')
-  assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', outcome: 'cancelled' }])
+  assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', placement: 'skip', outcome: 'cancelled' }])
 })
 
 test('a result with a foreign attempt ID changes nothing', () => {
@@ -475,7 +488,7 @@ test('a hung spot given up restores the sound, runs the question from its time a
   adRequests[0].onStart()
   takeCalls()
   advance(90_000)
-  controller.abandonSkip()
+  controller.abandonVideo()
   assert.deepEqual(takeCalls(), ['restoreAfterAd', 'gameplayStart'])
   assert.equal(controller.remainingMs(), 21_000)
   answer(adRequests[0], 'completed')
@@ -487,11 +500,24 @@ test('a hung spot given up restores the sound, runs the question from its time a
   assert.deepEqual(takeCalls(), [], 'a repeated late result sends nothing')
 })
 
+test('the late result of a given up spot is told once, also after the player left the game', () => {
+  const { controller, adRequests, takeCalls, freed, listener } = pausedAtThirdStop()
+  controller.requestSkip('attempt-1', listener)
+  adRequests[0].onStart()
+  controller.abandonVideo()
+  controller.leave()
+  takeCalls()
+  answer(adRequests[0], 'completed')
+  answer(adRequests[0], 'completed')
+  assert.equal(freed(), 1)
+  assert.deepEqual(takeCalls(), [], 'the game that was left sends no signal itself')
+})
+
 test('a late result of a hung spot sends no gameplay signal when the question is not running', () => {
   const { controller, adRequests, takeCalls, listener } = pausedAtThirdStop()
   controller.requestSkip('attempt-1', listener)
   adRequests[0].onStart()
-  controller.abandonSkip()
+  controller.abandonVideo()
   controller.pause()
   takeCalls()
   answer(adRequests[0], 'completed')
@@ -530,4 +556,150 @@ test('a tab that loses the game during a spot restores the sound and ignores the
   answer(adRequests[0], 'completed')
   assert.deepEqual(events, [])
   assert.deepEqual(spot, ['started'])
+})
+
+const walletOf = (coins: number) => ({ wallet: JSON.stringify({ version: 2, data: { earned: { old: { answers: coins, stars: 0, pieces: 0, unlock: 0, doubled: false } }, helpSpent: {}, dailyClaims: {}, purchases: {} } }) })
+
+function memoryStoreWith(coins: number) {
+  const store = memoryStore()
+  for (const [key, value] of Object.entries(walletOf(coins))) store.values.set(key, value)
+  return store
+}
+
+test('a second 50:50 is paid from the balance read from the save, tracked as used and spent, and plays the coin cue', () => {
+  const { controller, storage, events, takeCalls, store } = harness(newLevelGame(), { store: memoryStoreWith(100) })
+  controller.sceneReady()
+  controller.useFiftyFifty()
+  controller.choose(correctChoiceId(controller.game))
+  controller.next()
+  controller.sceneReady()
+  controller.pause()
+  events.length = 0
+  takeCalls()
+  assert.equal(controller.payHelp('fiftyFifty'), true)
+  assert.equal(controller.game.hiddenChoiceIds.length, 2)
+  assert.equal(storage.loadRewards().balance, 70)
+  assert.equal(savedGame(store).coinsSpent, 30)
+  assert.deepEqual(events, [
+    { name: 'lifeline_used', lifeline: 'fiftyFifty', mode: 'easy' },
+    { name: 'coins_spent', amount: 30, reason: 'help_fifty' },
+  ])
+  assert.ok(takeCalls().includes('play coin'))
+  assert.equal(controller.payHelp('fiftyFifty'), false, 'once per question')
+  assert.equal(storage.loadRewards().balance, 70)
+})
+
+test('a payment the balance does not cover changes nothing and plays nothing', () => {
+  const { controller, storage, events, takeCalls } = harness(newLevelGame(), { store: memoryStoreWith(10) })
+  controller.sceneReady()
+  controller.useExtraTime()
+  controller.choose(correctChoiceId(controller.game))
+  controller.next()
+  controller.sceneReady()
+  controller.pause()
+  events.length = 0
+  takeCalls()
+  assert.equal(controller.payHelp('extraTime'), false)
+  assert.equal(storage.loadRewards().balance, 10)
+  assert.deepEqual(events, [])
+  assert.deepEqual(takeCalls(), [])
+})
+
+test('the balance is read fresh at payment, so coins spent by another tab are not spent twice', () => {
+  const store = memoryStoreWith(40)
+  const { controller, storage } = harness(newLevelGame(), { store })
+  controller.sceneReady()
+  controller.useExtraTime()
+  controller.choose(correctChoiceId(controller.game))
+  controller.next()
+  controller.sceneReady()
+  controller.pause()
+  const otherTab = new PlayerSave(store, 'tab-2', catalog)
+  const wallet = JSON.parse(store.values.get('wallet') ?? '')
+  wallet.data.purchases = { train: 30 }
+  store.values.set('wallet', JSON.stringify(wallet))
+  assert.equal(otherTab.loadRewards().balance, 10)
+  assert.equal(controller.payHelp('extraTime'), false)
+  assert.equal(storage.loadRewards().balance, 10)
+})
+
+test('the skip for coins resolves the question as skipped, keeps the streak and tracks the skip and its coins', () => {
+  const { controller, storage, events, takeCalls } = pausedAtThirdStop(memoryStoreWith(100))
+  events.length = 0
+  takeCalls()
+  assert.equal(controller.skipWithCoins(), true)
+  assert.equal(controller.game.results[2].outcome, 'skipped')
+  assert.equal(controller.game.streak, 2)
+  assert.equal(storage.loadRewards().balance, 40)
+  assert.deepEqual(events, [
+    { name: 'question_resolved', cityId: controller.game.stops[2].cityId, index: 3, mode: 'easy', outcome: 'skipped' },
+    { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'easy' },
+    { name: 'coins_spent', amount: 60, reason: 'skip' },
+  ])
+  assert.ok(takeCalls().includes('play coin'))
+  assert.equal(controller.skipWithCoins(), false, 'once per game')
+})
+
+for (const help of ['fiftyFifty', 'extraTime'] as const) {
+  test(`${help} for a video is asked for its own spot, applied on completion without coins or the coin cue`, () => {
+    const { controller, adRequests, events, takeCalls, storage, spot, listener, advance } = pausedAtThirdStop()
+    // The first use of each help is free, so a video is asked only for the paid second use.
+    controller.resume()
+    controller[help === 'fiftyFifty' ? 'useFiftyFifty' : 'useExtraTime']()
+    controller.choose(correctChoiceId(controller.game))
+    controller.next()
+    controller.sceneReady()
+    controller.pause()
+    events.length = 0
+    takeCalls()
+    const balanceBefore = storage.loadRewards().balance
+    assert.equal(controller.requestHelp(help, 'attempt-1', listener), true)
+    assert.equal(controller.requestHelp(help, 'attempt-2', listener), false, 'one attempt at a time')
+    const [request] = adRequests
+    assert.equal(request.placement, help === 'fiftyFifty' ? 'help_fifty' : 'help_time')
+    request.onStart()
+    advance(30_000)
+    answer(request, 'completed')
+    answer(request, 'completed')
+    assert.deepEqual(spot, ['started', 'finished completed'])
+    assert.deepEqual(events, [
+      { name: 'rewarded_ad_outcome', placement: request.placement, outcome: 'completed' },
+      { name: 'lifeline_used', lifeline: help, mode: 'easy' },
+    ])
+    assert.equal(storage.loadRewards().balance, balanceBefore, 'a video costs no coins')
+    assert.equal(controller.game.paused, true, 'the window resumes the question')
+    assert.equal(controller.game.questionHelp.includes(help), true)
+    assert.equal(takeCalls().filter((call) => call === 'play coin').length, 0, 'the coin cue is for coins only')
+  })
+
+  test(`a cancelled or unavailable ${help} video applies nothing and costs nothing`, () => {
+    const setup = pausedAtThirdStop()
+    const { controller, adRequests, events, listener, storage } = setup
+    controller.resume()
+    controller[help === 'fiftyFifty' ? 'useFiftyFifty' : 'useExtraTime']()
+    controller.choose(correctChoiceId(controller.game))
+    controller.next()
+    controller.sceneReady()
+    controller.pause()
+    events.length = 0
+    const balanceBefore = storage.loadRewards().balance
+    controller.requestHelp(help, 'attempt-1', listener)
+    answer(adRequests[0], 'cancelled')
+    assert.deepEqual(events, [{ name: 'rewarded_ad_outcome', placement: adRequests[0].placement, outcome: 'cancelled' }])
+    assert.equal(controller.game.questionHelp.includes(help), false)
+    assert.equal(storage.loadRewards().balance, balanceBefore)
+    assert.equal(controller.requestHelp(help, 'attempt-2', listener), true, 'the offer is still there')
+  })
+}
+
+test('offering a video tracks the spot of the help', () => {
+  const { controller, events } = harness(newLevelGame())
+  controller.videoOffered('fiftyFifty')
+  controller.videoOffered('extraTime')
+  controller.videoOffered('skipVideo')
+  assert.deepEqual(events, [
+    { name: 'rewarded_ad_offered', placement: 'help_fifty' },
+    { name: 'rewarded_ad_offered', placement: 'help_time' },
+    { name: 'rewarded_ad_offered', placement: 'skip' },
+  ])
 })

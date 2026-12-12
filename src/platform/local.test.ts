@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, mock, test } from 'node:test'
 import { createLocalAdapter, LATE_RESULT_DELAY_MS, SIMULATED_SPOT_MS } from './local.ts'
-import type { AnalyticsEvent, PlatformAdapter } from './types.ts'
+import type { AnalyticsEvent, PlatformAdapter, RewardPlacement } from './types.ts'
 
 class MemoryStorage implements Storage {
   readonly entries = new Map<string, string>();
@@ -37,9 +37,12 @@ function developmentAdapter(search: string): PlatformAdapter {
 
 type Callback = { at: number; attemptId: string; call: 'start' } | { at: number; attemptId: string; call: 'result'; outcome: string }
 
-function requestAd(adapter: PlatformAdapter, attemptId: string, callbacks: Callback[]): void {
+const placements: RewardPlacement[] = ['help_fifty', 'help_time', 'skip', 'double', 'daily']
+
+function requestAd(adapter: PlatformAdapter, attemptId: string, callbacks: Callback[], placement: RewardPlacement = 'skip'): void {
   adapter.requestRewardedAd({
     attemptId,
+    placement,
     onStart: () => callbacks.push({ at: Date.now(), attemptId, call: 'start' }),
     onResult: (result) => callbacks.push({ at: Date.now(), attemptId: result.attemptId, call: 'result', outcome: result.outcome }),
   })
@@ -186,18 +189,59 @@ const spotRows: { search: string; offered: boolean; callbacks: Callback[] }[] = 
 ]
 
 for (const row of spotRows) {
-  test(`development build with "${row.search}" simulates the rewarded spot from the table`, () => {
-    const adapter = developmentAdapter(row.search)
-    const callbacks: Callback[] = []
+  for (const placement of placements) {
+    test(`development build with "${row.search}" simulates the rewarded spot for ${placement}`, () => {
+      const adapter = developmentAdapter(row.search)
+      const callbacks: Callback[] = []
 
-    assert.equal(adapter.rewardedAdsOffered(), row.offered)
-    requestAd(adapter, 'a1', callbacks)
-    assert.deepEqual(callbacks, [], 'no callback runs inside requestRewardedAd')
-    advance(SETTLE_MS)
+      assert.equal(adapter.rewardedAdsOffered(), row.offered)
+      requestAd(adapter, 'a1', callbacks, placement)
+      assert.deepEqual(callbacks, [], 'no callback runs inside requestRewardedAd')
+      advance(SETTLE_MS)
 
-    assert.deepEqual(callbacks, row.callbacks)
-  })
+      assert.deepEqual(callbacks, row.callbacks)
+    })
+  }
 }
+
+test('?ad.<placement> changes the outcome of that spot only, ?ad= covers the others', () => {
+  const adapter = developmentAdapter('?ad=completed&ad.double=cancelled&ad.daily=unavailable&ad.skip=bogus')
+  const callbacks = new Map<RewardPlacement, Callback[]>()
+
+  for (const placement of placements) {
+    const spot: Callback[] = []
+    callbacks.set(placement, spot)
+    requestAd(adapter, placement, spot, placement)
+  }
+  advance(SETTLE_MS)
+
+  const outcomes = placements.map((placement) => callbacks.get(placement)?.find((callback) => callback.call === 'result'))
+  assert.deepEqual(
+    outcomes.map((result) => result?.call === 'result' && result.outcome),
+    ['completed', 'completed', 'completed', 'cancelled', 'unavailable'],
+  )
+})
+
+test('?ad.<placement> without ?ad= works, and ?ads=none still wins', () => {
+  const offered = developmentAdapter('?ad.help_time=completed')
+  const none = developmentAdapter('?ads=none&ad.help_time=completed')
+  const callbacks: Callback[] = []
+
+  requestAd(offered, 't1', callbacks, 'help_time')
+  requestAd(offered, 'f1', callbacks, 'help_fifty')
+  requestAd(none, 't2', callbacks, 'help_time')
+  advance(SETTLE_MS)
+
+  assert.deepEqual(
+    callbacks.filter((callback) => callback.call === 'result').map((callback) => callback.call === 'result' && [callback.attemptId, callback.outcome]),
+    [
+      ['f1', 'unavailable'],
+      ['t2', 'unavailable'],
+      ['t1', 'completed'],
+    ],
+  )
+  assert.equal(none.rewardedAdsOffered(), false)
+})
 
 for (const search of ['', '?ad=completed', '?ad=late']) {
   test(`production build ignores "${search}" and reports one unavailable result`, () => {

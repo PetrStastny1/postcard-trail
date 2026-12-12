@@ -101,7 +101,7 @@ for (const locale of ['en', 'cs'] as const) {
         await page.locator('[data-focus-id="title-daily"]').click()
         await page.locator('[data-focus-id="daily-start"]').click()
         await expectState(page, 'question')
-        await expect(page.locator('.play-title')).toHaveText(/1\/5$/)
+        await expect(page.locator('.play-pill')).toHaveText(/(Question|Otázka) 1 (of|z) 5$/)
         expect((await inspectPlayLayout(page)).problems, 'question').toEqual([])
         await answer(page, 'correct', locale)
         expect((await inspectPlayLayout(page)).problems, 'result').toEqual([])
@@ -141,5 +141,32 @@ test('the 44 px check measures the map targets, city rows, cards and window butt
   expect(await page.locator(`.postcard-card:is(${controlSelector})`).count()).toBe(catalog.cities.length)
   await page.locator('.postcard-card').first().click()
   await expectCheckedControls(page, 'postcard')
-  expect(await page.locator(`dialog[open] .window-bar :is(${controlSelector})`).count()).toBe(2)
+  expect(await page.locator(`dialog[open] .sheet-head :is(${controlSelector})`).count()).toBe(2)
 })
+
+for (const size of [...d1Sizes, { width: 390, height: 844 }, { width: 1440, height: 900 }] as const) {
+  test(`${size.width} × ${size.height}: the panel of the static loading stands where the panel of the title stands`, async ({ page }) => {
+    await page.setViewportSize(size)
+    const panel = (selector: string) =>
+      page.locator(selector).evaluate((node) => {
+        const box = node.getBoundingClientRect()
+        const style = getComputedStyle(node)
+        return { left: box.left, width: box.width, middle: box.top + box.height / 2, bottom: box.bottom, radius: style.borderRadius, padding: style.padding }
+      })
+    await page.route('**/src/main.ts*', () => undefined)
+    await page.goto('/', { waitUntil: 'commit' })
+    await expect(page.locator('#boot')).toHaveAttribute('data-state', 'loading')
+    const loading = await panel('.boot-panel')
+    await page.unroute('**/src/main.ts*')
+    await seedStorage(page, { 'route-migration': { formatNoticePending: false } })
+    await page.goto('/')
+    await expect(page.locator('.title-panel')).toBeVisible()
+    const title = await panel('.title-panel')
+    expect(loading.left).toBeCloseTo(title.left, 0)
+    expect(loading.width).toBeCloseTo(title.width, 0)
+    expect([loading.radius, loading.padding]).toEqual([title.radius, title.padding])
+    // The phone's panel stands on the bottom edge, a landscape frame's in the middle.
+    if (size.width < size.height) expect(loading.bottom).toBeCloseTo(title.bottom, 0)
+    else expect(loading.middle).toBeCloseTo(title.middle, 0)
+  })
+}

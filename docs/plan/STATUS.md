@@ -1,6 +1,52 @@
+# Stav: stavba vzhledu B a odměn (větev `release/style-b-rewards`, záloha v `backup/*`)
+
+Plán: [PLAN.md](PLAN.md) (schválený arbitrem s podmínkami). Petr 10. 12. (LOG): po snímcích, když je neschválí do 23:00, a s čistou kontrolou celku a zelenou e2e PR do `main`, zelené CI, merge, Pages. Začíná se až na pokyn ředitele.
+
+## Hotovo
+- Fáze Design: B s Petrovými úpravami a odměnami v `docs/design/approved/`, ceny a katalog potvrzené Petrem (LOG 10. 12.).
+- WP-C kontrakt místa odměny (merge e56c38c), WP-R2 reklama podle místa (merge 1847165), WP-D návrh zbylých obrazovek schválený manažerem (merge a5cd1b2), WP-D2 zvětšení scény, načítání a mapa nového hráče (merge, LOG 10. 12.).
+- WP-R1 logika a uložení odměn (merge 95496b9): 3 kola kontroly (sonnet reviewer, 2× Codex), převzal opus, všechny majory opravené (880922d), spor o denní odměnu rozhodl arbitr (LOG).
+
+- WP-V1 herní obrazovka a okno pomoci (`wp/v1-play-screen` d368ab2): 3 kola kontroly, opravy opus, reviewer opus a visual-reviewer bez blockeru a majoru, 2× celá e2e 710/710.
+
+- WP-V1 opravy (merge 0dbc79e): volby vidět 200/200 i na 1280 × 720 a 1024 × 768, rám scény, časový pruh, ikona značky, známka sázky. Opus, reviewer bez blockeru a majoru, dotčené e2e 322/322.
+
+- WP-V4a společné části, úvod, úrovně, nastavení (sonnet, opravy opus; reviewer sonnet 2 kola bez blockeru a majoru): sloučeno.
+- WP-V2 souhrn se zdvojením (sonnet, opravy opus; reviewer opus 2 kola + 2× Codex, majory opravené): merge 12955ff, lint, typecheck, test, build na release zelené. Celá e2e se pustí po sloučení V4b.
+
+- WP-V4b mapa, sbírka, denní výzva (sonnet, opravy opus; reviewer sonnet 2 kola): sloučeno. Celá e2e na release: 792 prošlo, 4 padly (2× `scenes`, `skip`, `performance`; zastaralá očekávání a klíč i18n, opravuje WP-T).
+- WP-T opravy po první vlně a úklid tokenů (sonnet, oprava blockeru opus; reviewer sonnet): sloučeno, kontroly zelené, dotčené e2e prošly.
+- WP-V3 obchod a denní odměna (sonnet, opravy opus; reviewer opus 2 kola, Codex, visual-reviewer sonnet; majory opravené): sloučeno. Celá e2e nad balíčkem 879 prošlo, 21 padlo (6 opravených, 15 příprava testů).
+- Kontrola celku a opravy (`wp/release-logic`, `-summary`, `-motion`, `-video`, vše opus): reviewer 3 kola, Codex, QA, designér 2 kola; bez otevřeného blockeru a majoru. Sloučeno eee0d2c, záloha aktuální.
+
+## Běží
+- PR #17 (https://github.com/PetrStastny1/postcard-trail/pull/17), schválený Petrem. CI 10. 12. spadlo na limitu 25 min. Ve `wp/ci-linux` (`.worktrees/ci`, kontejner `pt-ci`) opus zrychluje e2e na Linuxu a dělí ji v `ci.yml` na 3 části (LOG 10. 12.).
+
+## Čeká
+- Merge `wp/ci-linux` do release, push, zelené CI ve všech částech, `gh pr merge`, ověření Pages na github.io.
+- Worktree `.worktrees/preview` (port 5180) je náhled pro Petra od ředitele, neměnit.
+
+## Záloha
+- Po každém sloučeném balíčku `git push origin <větev>:refs/heads/backup/<název>` (Petr 10. 12.; nasazení Pages se na `backup/*` nespouští). Bez force. Stav: `backup/style-b-rewards` 35e153a, `backup/wp-v1-play-screen` 4150571. Nic jiného se nepushuje, PR se neotevírá.
+
+## Otevřené body (minor)
+- Souhrn: 360 × 640 se 3–4 kusy se posouvá o 15 px, se 2 kusy přeteče řádek „Nejblíž“; od 5 kusů na telefonu prosvítají známky pod tlačítky; 1280 × 720 s 8 kusy kryje šipka známku.
+- Testy po „Zpět“ ze zaseknutého videa neověřují další pokus (souhrn, denní odměna).
+- Denní odměna po vyzvednutí v jiné kartě ukáže důvod a zůstatek, ne částku.
+- Návrat na build verze 1 uprostřed rozehrané hry může vrátit mince za použitou pomoc.
+- Klávesy P a mezerník neotevírají pauzu (STYLE.md a FEEL.md je uvádějí, hra zná Escape a tlačítko).
+- Po zrušeném videu hlásí okno „Video není dostupné“ stejně jako při výpadku.
+- Poki Inspector před nahráním: čekání na video je modální `<dialog>`, ověřit přehrávač SDK.
+- WP-V1: na 568 × 320 u 3 otázek EN a 9 CS sahá volba až 26 px pod řádek žolíků (mez arbitra); text těsných dlaždic stojí u levé hrany.
+- AC 12 (Poki přes `measure`): kontrakt WP-C mince a vzhledy do `measure` neposílá (API.md), protože částky neunese.
+- WP-C/R2: `?ad.<místo>` je popsané jen ve `docs/specs/platform/spec.md`, ne v API.md; S7.3 ve spec duplikuje API.md.
+- WP-R1: dvě karty platící pomoc ze stejného zůstatku ho mohou přečerpat (zůstatek se ukáže 0); +10 s z verze 1 nejde poznat, když čas klesl pod limit (U15).
+
+---
+
 # Stav: stavba nového formátu hry (varianta A)
 
-Plán: [PLAN.md](PLAN.md). Integrační větev `release/mixed-runs` (worktree `.worktrees/release-mix`) z `origin/main` (PR #9 mergnutý) s mergnutou `design/mixed-difficulty-runs`. Předchozí stav mockupu: [status-mockup.md](status-mockup.md).
+Plán: [plan-mixed-runs.md](plan-mixed-runs.md). Integrační větev `release/mixed-runs` (worktree `.worktrees/release-mix`) z `origin/main` (PR #9 mergnutý) s mergnutou `design/mixed-difficulty-runs`. Předchozí stav mockupu: [status-mockup.md](status-mockup.md).
 
 ## Hotovo
 

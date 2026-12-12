@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Varianta C · Cesta po mapě · Postcard Trail</title>
+<style>
+/* Design prototype only: developers copy the look, never this code. */
+@font-face {
+  font-family: "Postcard Serif";
+  src: url("../../../../public/fonts/postcard-serif.woff2") format("woff2");
+  font-weight: 600 700;
+  ascent-override: 93%;
+  descent-override: 27%;
+}
+:root {
+  --sea: #CFE6F2;
+  --sea-deep: #A9CFE3;
+  --shallow: #E3F1F8;
+  --land: #F6EAD0;
+  --coast: #C9A66B;
+  --paper: #FFFDF8;
+  --paper-2: #F4EEE1;
+  --ink: #12324D;
+  --ink-soft: #445A6E;
+  --navy: #1F3F73;
+  --navy-deep: #132A4F;
+  --mail-red: #C8423A;
+  --gold: #E9B04F;
+  --gold-text: #7A5719;
+  --correct: #1D6B45;
+  --correct-ledge: #124A2F;
+  --wrong: #A83A32;
+  --wrong-ledge: #7A2822;
+  --muted: #8B9BAA;
+  --silver: #6B7788;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  --font-display: "Postcard Serif", Georgia, serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --side: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font-text); color: var(--ink); background: var(--sea); -webkit-font-smoothing: antialiased; user-select: none; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--paper); }
+
+/* ---------- The map board behind every screen ---------- */
+.board { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(120% 90% at 30% 20%, #DDEFF7, var(--sea) 60%, var(--sea-deep)); }
+.board svg.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .shallow { fill: none; stroke: var(--shallow); stroke-width: 10; stroke-linejoin: round; }
+.map .land { fill: var(--land); fill-rule: evenodd; stroke: var(--coast); stroke-width: 1.5; stroke-linejoin: round; }
+.map .grid { stroke: rgba(31,63,115,.08); stroke-width: 1; fill: none; }
+.map .route { fill: none; stroke: var(--navy); stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; stroke-linejoin: round; }
+.map .leg { fill: none; stroke: var(--mail-red); stroke-width: 3.5; stroke-linecap: round; }
+.pins { position: absolute; inset: 0; }
+.pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; }
+.pin .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(18,50,77,.35); flex: none; }
+.pin .dot svg.i { width: 12px; height: 12px; stroke-width: 3.5; }
+.pin.ok .dot { background: var(--correct); }
+.pin.no .dot { background: var(--wrong); }
+.pin.now .dot { width: 34px; height: 34px; background: var(--navy); box-shadow: 0 0 0 6px rgba(31,63,115,.18), 0 2px 4px rgba(18,50,77,.35); }
+.pin.now .dot svg.i { width: 18px; height: 18px; stroke-width: 2; }
+body[data-screen="answer"] .pin.now .dot { background: var(--correct); }
+body[data-screen="answer"][data-outcome="wrong"] .pin.now .dot { background: var(--wrong); }
+.pin .tick, body[data-screen="answer"] .pin.now .plane { display: none; }
+body[data-screen="answer"] .pin.now .tick { display: block; }
+.pin.l .name { left: auto; right: 100%; margin: 0 4px 0 0; }
+.pin.b .name { left: 50%; top: 100%; transform: translateX(-50%); margin: 2px 0 0; }
+.pin .name { position: absolute; left: 100%; margin-left: 4px; white-space: nowrap; font-size: 13px; font-weight: 750; padding: 2px 7px; border-radius: 8px; background: rgba(255,253,248,.92); }
+
+.screen { display: none; height: 100dvh; flex-direction: column; padding: 0 var(--side) max(12px, env(safe-area-inset-bottom)); }
+body[data-screen="game"] .play, body[data-screen="answer"] .play, body[data-screen="result"] .summary { display: flex; }
+
+.btn {
+  --face: var(--paper); --rim: var(--navy); --ledge: var(--navy-deep);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 12px;
+  background: var(--face); border: 2px solid var(--rim); box-shadow: 0 4px 0 var(--ledge); font-weight: 700; font-size: 16px;
+  transition: transform 90ms var(--ease), box-shadow 90ms var(--ease);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ledge); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ledge); }
+.btn.primary { --face: var(--navy); --rim: var(--navy-deep); color: #fff; font-size: 18px; min-height: 56px; }
+.icon-btn { width: 48px; min-width: 48px; padding: 0; border-radius: 50%; }
+
+/* ---------- HUD ---------- */
+.hud { display: flex; align-items: center; gap: 10px; height: 64px; flex: none; }
+.pass { margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 12px; border-radius: 10px; background: var(--paper); box-shadow: 0 3px 0 rgba(18,50,77,.25); font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; position: relative; overflow: hidden; }
+.pass::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(135deg, var(--mail-red) 0 6px, var(--paper) 6px 9px, var(--navy) 9px 15px, var(--paper) 15px 18px); }
+.pass small { font-family: var(--font-text); font-size: 14px; letter-spacing: 0; color: var(--ink-soft); text-transform: none; font-weight: 700; }
+
+/* ---------- Postcard ---------- */
+.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.route-space { height: 96px; flex: none; }
+.postcard { position: relative; margin: 0; align-self: center; width: min(100%, calc(100dvh - 520px)); aspect-ratio: 1; padding: 8px; background: var(--paper); border-radius: 6px; box-shadow: 0 2px 0 rgba(18,50,77,.12), 0 18px 30px -14px rgba(18,50,77,.55); flex: none; }
+.postcard::before { content: ""; position: absolute; inset: 6px -6px -6px 6px; z-index: -1; background: var(--paper-2); border-radius: 6px; transform: rotate(2.5deg); box-shadow: 0 10px 20px -10px rgba(18,50,77,.4); }
+.postcard img.scene { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 2px; }
+.enlarge { position: absolute; left: 16px; bottom: 16px; box-shadow: 0 0 0 3px rgba(255,253,248,.85), 0 4px 0 var(--navy-deep); }
+
+/* Stamp slot on the postcard: the stake before, the won stamp after. */
+.slot { position: absolute; right: -10px; top: -14px; width: 60px; height: 72px; transform: rotate(4deg); display: grid; place-items: center; }
+.slot .empty { width: 100%; height: 100%; border: 2px dashed var(--silver); border-radius: 4px; background: rgba(255,253,248,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink-soft); font-size: 11px; font-weight: 800; text-align: center; line-height: 1.1; }
+.slot .empty b { color: var(--ink); font-size: 13px; }
+.slot .stamp { display: none; }
+body[data-screen="answer"][data-outcome="right"] .slot .empty { display: none; }
+body[data-screen="answer"][data-outcome="right"] .slot .stamp { display: grid; animation: stick 480ms var(--spring) 150ms both; }
+@keyframes stick { from { opacity: 0; transform: translateY(-30px) rotate(-25deg) scale(1.4); } to { opacity: 1; transform: none; } }
+.stamp {
+  --size: 60px; width: var(--size); height: calc(var(--size) * 1.2); padding: 5px; background: #fff; position: relative;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 2.6px at 3.5px 3.5px, #0000 96%, #000) -3.5px -3.5px / 7px 7px;
+          mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 2.6px at 3.5px 3.5px, #0000 96%, #000) -3.5px -3.5px / 7px 7px;
+  filter: drop-shadow(0 3px 3px rgba(18,50,77,.3));
+}
+.stamp .face { width: 100%; height: 100%; background: var(--silver); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; gap: 2px; }
+.stamp .face svg.i { width: 22px; height: 22px; }
+.cancel { position: absolute; right: 18px; top: 18px; width: 120px; height: 44px; stroke: var(--navy); stroke-width: 2.5; fill: none; opacity: .75; display: none; }
+body[data-screen="answer"][data-outcome="right"] .cancel { display: block; }
+
+/* ---------- Ticket ---------- */
+.ticket { position: relative; flex: 1; min-height: 0; background: var(--paper); border-radius: 14px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 -2px 0 rgba(18,50,77,.06), 0 12px 30px -12px rgba(18,50,77,.45); }
+.ticket::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: 14px 14px 0 0; background: repeating-linear-gradient(135deg, var(--mail-red) 0 10px, var(--paper) 10px 14px, var(--navy) 14px 24px, var(--paper) 24px 28px); }
+.head { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.head .lvl { color: var(--gold-text); }
+.flight { flex: 1; position: relative; height: 24px; }
+.flight::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--muted); }
+.flight::after { content: ""; position: absolute; left: 0; width: 70%; top: calc(50% - 1px); border-top: 3px solid var(--navy); }
+.flight svg.i { position: absolute; left: calc(70% - 12px); top: 0; color: var(--navy); background: var(--paper); transform: rotate(45deg); }
+.head .secs { color: var(--ink); font-size: 16px; letter-spacing: 0; text-transform: none; }
+.q { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 750; }
+.told { display: none; }
+.told .verdict { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 850; color: var(--correct); margin-bottom: 2px; }
+.told .verdict svg.i { stroke-width: 3; }
+.told .verdict .streak { margin-left: auto; white-space: nowrap; font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 4px; }
+.told .verdict .streak svg.i { width: 20px; height: 20px; color: var(--mail-red); stroke-width: 2; }
+.told p { margin: 0; font-size: 15px; line-height: 1.4; }
+body[data-screen="answer"] .ask { display: none; }
+body[data-screen="answer"] .told { display: block; animation: print 300ms var(--ease) both; }
+@keyframes print { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+body[data-outcome="wrong"] .told .verdict { color: var(--wrong); }
+body[data-outcome="wrong"] .told .streak { display: none; }
+.when-wrong, body[data-outcome="wrong"] .when-right { display: none; }
+body[data-outcome="wrong"] .when-wrong { display: inline; }
+.top { min-height: 92px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+
+.choices { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(56px, 1fr); gap: 8px; }
+.choice { justify-content: flex-start; text-align: left; padding: 6px 10px 6px 6px; font-size: 16px; line-height: 1.2; height: auto; }
+.num { flex: none; width: 30px; align-self: stretch; min-height: 30px; border-radius: 7px; display: grid; place-items: center; background: var(--navy); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+body[data-screen="answer"] .choice { pointer-events: none; --rim: var(--muted); --ledge: var(--muted); --face: var(--paper-2); color: var(--ink-soft); }
+body[data-screen="answer"] .choice .num { background: #5E6E7E; }
+body[data-screen="answer"] .choice.is-correct { --face: var(--correct); --rim: var(--correct-ledge); --ledge: var(--correct-ledge); color: #fff; animation: pop 260ms var(--spring); }
+body[data-screen="answer"] .choice.is-wrong { --face: var(--wrong); --rim: var(--wrong-ledge); --ledge: var(--wrong-ledge); color: #fff; }
+body[data-screen="answer"] .choice.is-correct .num, body[data-screen="answer"] .choice.is-wrong .num { background: rgba(255,255,255,.22); }
+@keyframes pop { 50% { transform: scale(1.04); } }
+.bar { display: flex; gap: 10px; align-items: center; min-height: 56px; border-top: 2px dashed var(--paper-2); padding-top: 6px; }
+.bar .tool { min-width: 84px; }
+.bar .streak-chip { margin-left: auto; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; color: var(--ink); }
+.bar .streak-chip svg.i { color: var(--mail-red); }
+.bar .next { display: none; flex: 1; }
+body[data-screen="answer"] .bar .tool, body[data-screen="answer"] .bar .streak-chip { display: none; }
+body[data-screen="answer"] .bar .next { display: inline-flex; }
+
+/* ---------- Summary ---------- */
+.sum-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.map-space { flex: 1; min-height: 240px; }
+.sum-ticket { flex: none; gap: 12px; }
+.score-row { display: flex; align-items: center; gap: 12px; }
+.score { font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: 1; }
+.score small { font-size: 26px; color: var(--ink-soft); }
+.stars { display: flex; align-items: flex-end; margin-left: auto; }
+.stars svg { width: 42px; height: 42px; stroke: var(--gold-text); stroke-width: 1.5; stroke-linejoin: round; }
+.stars svg:nth-child(2) { width: 52px; height: 52px; margin-bottom: 8px; }
+.stars .on { fill: var(--gold); animation: star 420ms var(--spring) both; }
+.stars .on:nth-child(2) { animation-delay: 180ms; }
+.stars .off { fill: var(--paper-2); stroke: var(--muted); }
+@keyframes star { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
+.stub { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 2px dashed var(--navy); background: #EAF1FA; font-size: 15px; font-weight: 650; }
+.stub b { font-family: var(--font-display); font-size: 18px; }
+.stub .key { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: var(--navy); color: #fff; flex: none; }
+.best { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 750; }
+.best b { font-family: var(--font-display); font-size: 22px; }
+.best svg.i { color: var(--mail-red); }
+.gains { display: flex; gap: 14px; align-items: center; }
+.gains .stamp { --size: 48px; padding: 4px; }
+.gains .stamp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gain { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 750; line-height: 1.2; }
+.gain small { display: block; color: var(--ink-soft); font-weight: 650; }
+.goal { margin: 0; font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+.goal b { color: var(--ink); }
+.sum-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sum-actions .primary { grid-column: 1 / -1; }
+.sec { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-text); }
+
+/* ---------- Desktop: map column · postcard · ticket ---------- */
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root { --side: 32px; }
+  .hud { height: 84px; }
+  .icon-btn { width: 56px; min-width: 56px; }
+  .btn { min-height: 56px; font-size: 19px; }
+  .btn.primary { min-height: 64px; font-size: 21px; }
+  .pass { height: 52px; font-size: 21px; padding: 0 22px 0 18px; }
+  .pass small { font-size: 16px; }
+  .pin .dot { width: 28px; height: 28px; }
+  .pin .dot svg.i { width: 15px; height: 15px; }
+  .pin.now .dot { width: 44px; height: 44px; }
+  .pin.now .dot svg.i { width: 24px; height: 24px; }
+  .pin .name { font-size: 16px; padding: 3px 9px; }
+  .play .stage { flex-direction: row; gap: 24px; padding-bottom: 8px; }
+  .route-space { width: 300px; padding-bottom: 8px; height: auto; flex: none; display: flex; flex-direction: column; justify-content: flex-end; }
+  .postcard { width: auto; height: min(680px, calc(100dvh - 84px - 40px)); align-self: center; padding: 12px; }
+  .slot { width: 84px; height: 100px; right: -14px; top: -20px; }
+  .slot .empty { font-size: 13px; }
+  .slot .empty b { font-size: 16px; }
+  .stamp { --size: 84px; }
+  .stamp .face { font-size: 12px; }
+  .stamp .face svg.i { width: 32px; height: 32px; }
+  .cancel { width: 170px; height: 60px; right: 26px; top: 26px; }
+  .enlarge { left: 22px; bottom: 22px; }
+  .ticket { padding: 26px 24px 22px; gap: 16px; }
+  .head { font-size: 15px; }
+  .head .secs { font-size: 19px; }
+  .top { min-height: 150px; }
+  .q { font-size: 30px; }
+  .told .verdict { font-size: 26px; }
+  .told .verdict .streak { font-size: 17px; }
+  .told p { font-size: 19px; }
+  .choices { grid-template-columns: 1fr; grid-auto-rows: minmax(64px, 1fr); gap: 12px; }
+  .choice { font-size: 20px; padding: 8px 14px 8px 8px; }
+  .num { width: 40px; font-size: 21px; }
+  .bar .streak-chip { font-size: 18px; }
+  .summary .sum-body { flex-direction: row; gap: 32px; padding-bottom: 20px; }
+  .map-space { flex: 1; }
+  .sum-ticket { width: 480px; flex: none; justify-content: space-between; gap: 18px; padding: 30px 28px 24px; }
+  .score { font-size: 112px; }
+  .score small { font-size: 48px; }
+  .score-row { flex-direction: column; gap: 4px; }
+  .stars { margin: 0; }
+  .stars svg { width: 80px; height: 80px; }
+  .stars svg:nth-child(2) { width: 100px; height: 100px; margin-bottom: 16px; }
+  .stub { font-size: 17px; padding: 14px 16px; }
+  .stub b { font-size: 22px; }
+  .stub .key { width: 48px; height: 48px; }
+  .best { font-size: 19px; }
+  .best b { font-size: 28px; }
+  .best svg.i { width: 28px; height: 28px; }
+  .gains { gap: 24px; }
+  .gains .stamp { --size: 64px; }
+  .gain { font-size: 17px; }
+  .goal { font-size: 16px; }
+  .sec { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body data-screen="game" data-outcome="right">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Lucide icons (ISC), stroke 2 -->
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="maximize" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+  <symbol id="lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
+
+<div class="board" aria-hidden="true"><svg class="map" id="map" preserveAspectRatio="none"></svg><div class="pins" id="pins"></div></div>
+
+<!-- Question and its result -->
+<main class="screen play" aria-label="Otázka">
+  <header class="hud">
+    <button class="btn icon-btn" aria-label="Uložit a odejít na úvod"><svg class="i"><use href="#x"/></svg></button>
+    <div class="pass">Paříž <small>let 10 z 10</small></div>
+    <button class="btn icon-btn" aria-label="Pauza"><svg class="i"><use href="#pause"/></svg></button>
+  </header>
+  <div class="stage">
+    <div class="route-space" id="route-space"></div>
+    <figure class="postcard">
+      <img class="scene" src="../../../../public/scenes/PAR05.webp" alt="Široký nízký most s pozlacenými okřídlenými sochami na vysokých sloupech">
+      <svg class="cancel" viewBox="0 0 120 44" aria-hidden="true"><path d="M0 8c8-6 16-6 24 0s16 6 24 0 16-6 24 0 16 6 24 0 16-6 24 0M0 22c8-6 16-6 24 0s16 6 24 0 16-6 24 0 16 6 24 0 16-6 24 0M0 36c8-6 16-6 24 0s16 6 24 0 16-6 24 0 16 6 24 0 16-6 24 0"/></svg>
+      <div class="slot">
+        <div class="empty" aria-label="V sázce: stříbrné razítko 1/2"><svg class="i" style="width:20px;height:20px"><use href="#award"/></svg>V sázce<b>1/2</b></div>
+        <div class="stamp"><div class="face"><svg class="i"><use href="#award"/></svg>Paříž</div></div>
+      </div>
+      <button class="btn icon-btn enlarge" aria-label="Zvětšit scénu"><svg class="i"><use href="#maximize"/></svg></button>
+    </figure>
+    <section class="ticket">
+      <div class="top" aria-live="polite">
+        <div class="ask">
+          <div class="head"><span class="lvl">Těžká</span><span class="flight" role="timer" aria-label="Zbývá 14 sekund"><svg class="i"><use href="#plane"/></svg></span><span class="secs">14 s</span></div>
+          <h1 class="q">Jak se jmenuje most v záběru?</h1>
+        </div>
+        <div class="told">
+          <div class="verdict"><svg class="i when-right"><use href="#check"/></svg><svg class="i when-wrong"><use href="#x"/></svg><span class="when-right">Správně!</span><span class="when-wrong">Vedle</span><span class="streak"><svg class="i"><use href="#flame"/></svg>Série 5</span></div>
+          <p>Na mostě Alexandra III. procházíš mezi vysokými sloupy s pozlacenými okřídlenými sochami.</p>
+        </div>
+      </div>
+      <div class="choices" role="group" aria-label="Odpovědi">
+        <button class="btn choice" data-id="a"><span class="num">1</span>Pont Neuf</button>
+        <button class="btn choice" data-id="d"><span class="num">2</span>Pont d’Alma</button>
+        <button class="btn choice" data-id="b"><span class="num">3</span>Most Alexandra III.</button>
+        <button class="btn choice" data-id="c"><span class="num">4</span>Pont des Arts</button>
+      </div>
+      <div class="bar">
+        <button class="btn tool" aria-label="Žolík 50:50, odebere dvě volby">50:50</button>
+        <button class="btn tool" aria-label="Žolík plus 10 sekund">+10 s</button>
+        <span class="streak-chip"><svg class="i"><use href="#flame"/></svg>Série 4</span>
+        <button class="btn primary next" id="next">Další let<svg class="i"><use href="#arrow-right"/></svg></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Game summary -->
+<main class="screen summary" aria-label="Souhrn hry">
+  <header class="hud">
+    <button class="btn icon-btn" aria-label="Na úvod"><svg class="i"><use href="#x"/></svg></button>
+    <div class="pass">Cesta dokončena <small>Těžká</small></div>
+    <span style="width:48px"></span>
+  </header>
+  <div class="sum-body">
+    <div class="map-space" id="map-space"></div>
+    <section class="ticket sum-ticket" aria-label="Výsledek">
+      <div class="score-row">
+        <div class="score">8<small>/10</small></div>
+        <div class="stars" aria-label="2 hvězdy ze 3"><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="off"><use href="#star"/></svg></div>
+      </div>
+      <div class="stub"><span class="key"><svg class="i"><use href="#lock-open"/></svg></span><span>Odemčeno: <b>Expert</b><br>18 s na otázku</span></div>
+      <div class="best"><svg class="i"><use href="#flame"/></svg>Nejlepší série <b>5</b></div>
+      <h2 class="sec">Nová razítka</h2>
+      <div class="gains">
+        <div class="gain"><span class="stamp"><img src="../../../../public/scenes/PAR01.webp" alt=""></span><span>Paříž<small>stříbrné razítko</small></span></div>
+        <div class="gain"><span class="stamp"><img src="../../../../public/scenes/B01.webp" alt=""></span><span>Budapešť<small>stříbrné razítko</small></span></div>
+      </div>
+      <p class="goal">Nejblíž: <b>Kodaň</b> a <b>Lisabon</b> · stříbrné razítko 1/2</p>
+      <div class="sum-actions">
+        <button class="btn primary" id="again">Další hra · Těžká</button>
+        <button class="btn">Jiná úroveň</button>
+        <button class="btn">Sbírka</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="../../style-variants/europe.js"></script>
+<script>
+const trip = [
+  ['Lisabon', 'LIS06', 1, 38.708, -9.139], ['Kodaň', 'CPH05', 0, 55.6761, 12.5689], ['Řím', 'ROM07', 1, 41.8931, 12.4828],
+  ['Budapešť', 'B06', 1, 47.4983, 19.0408], ['Oslo', 'OSL06', 0, 59.9133, 10.7389], ['Londýn', 'LON06', 1, 51.5072, -0.1275],
+  ['Vídeň', 'VIE07', 1, 48.2083, 16.3725], ['Amsterdam', 'AMS05', 1, 52.3667, 4.8833], ['Praha', 'P06', 1, 50.0875, 14.4214],
+  ['Paříž', 'PAR05', 1, 48.8567, 2.3522],
+].map(([city, id, ok, lat, lon]) => ({ city, id, ok, side: { 'Londýn': 'l', 'Paříž': 'l', 'Vídeň': 'l', 'Budapešť': 'b' }[city] || 'r', ...window.StyleEurope.project({ lat, lon }) }))
+const named = (...cities) => trip.filter((city) => cities.includes(city.city))
+const icon = (id) => `<svg class="i"><use href="#${id}"/></svg>`
+const desktop = matchMedia('(min-width: 1024px) and (min-height: 700px)')
+
+// Fits the cities `focus` into the page rectangle `target` and extends the same scale to the whole viewport.
+function drawBoard(target, focus, labelled) {
+  const margin = 26
+  const xs = focus.map((city) => city.x), ys = focus.map((city) => city.y)
+  const box = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }
+  const scale = Math.min((target.width - 2 * margin) / Math.max(box.w, 1), (target.height - 2 * margin) / Math.max(box.h, 1), 14)
+  const view = {
+    x: box.x + box.w / 2 - (target.left + target.width / 2) / scale,
+    y: box.y + box.h / 2 - (target.top + target.height / 2) / scale,
+    w: innerWidth / scale, h: innerHeight / scale,
+  }
+  const map = document.getElementById('map')
+  map.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`)
+  const land = window.StyleEurope.landPaths.map((path) => `<path d="${path}"/>`).join('')
+  const step = 50
+  let grid = ''
+  for (let x = Math.floor(view.x / step) * step; x < view.x + view.w; x += step) grid += `M${x} ${view.y}V${view.y + view.h}`
+  for (let y = Math.floor(view.y / step) * step; y < view.y + view.h; y += step) grid += `M${view.x} ${y}H${view.x + view.w}`
+  const points = trip.map((city) => `${city.x} ${city.y}`)
+  map.innerHTML = `<path class="grid" vector-effect="non-scaling-stroke" d="${grid}"/>
+    <g class="shallow" vector-effect="non-scaling-stroke">${land.replaceAll('<path ', '<path vector-effect="non-scaling-stroke" ')}</g>
+    <g class="land">${land.replaceAll('<path ', '<path vector-effect="non-scaling-stroke" ')}</g>
+    <path class="route" vector-effect="non-scaling-stroke" d="M${points.slice(0, 9).join('L')}"/>
+    <path class="leg" vector-effect="non-scaling-stroke" d="M${points[8]}L${points[9]}"/>`
+  document.getElementById('pins').innerHTML = trip.map((city, index) => {
+    const left = (city.x - view.x) * scale, top = (city.y - view.y) * scale
+    const now = index === 9 && document.body.dataset.screen !== 'result'
+    const kind = now ? 'now' : city.ok ? 'ok' : 'no'
+    const mark = now ? `<span class="plane">${icon('plane')}</span><span class="tick">${icon('check')}</span>` : icon(city.ok ? 'check' : 'x')
+    const name = labelled.includes(city) ? `<span class="name">${city.city}</span>` : ''
+    return `<div class="pin ${kind} ${city.side}" style="left:${left}px;top:${top}px"><span class="dot">${mark}</span>${name}</div>`
+  }).join('')
+}
+function layoutBoard() {
+  const screen = document.body.dataset.screen
+  if (screen === 'result') {
+    drawBoard(document.getElementById('map-space').getBoundingClientRect(), trip, trip)
+  } else if (desktop.matches) {
+    const space = document.getElementById('route-space').getBoundingClientRect()
+    drawBoard({ left: space.left, top: space.top, width: space.width, height: space.height }, trip, named('Lisabon', 'Řím', 'Oslo', 'Kodaň', 'Praha', 'Paříž', 'Budapešť'))
+  } else {
+    const space = document.getElementById('route-space').getBoundingClientRect()
+    const lastLegs = trip.slice(6)
+    drawBoard({ left: 40, top: space.top - 4, width: innerWidth - 80, height: space.height + 8 }, lastLegs, named('Praha', 'Paříž', 'Amsterdam'))
+  }
+}
+addEventListener('resize', layoutBoard)
+
+const params = new URLSearchParams(location.search)
+function show(screen, pick) {
+  document.body.dataset.screen = screen
+  document.querySelectorAll('.choice').forEach((choice) => choice.classList.remove('is-correct', 'is-wrong'))
+  if (screen === 'answer') {
+    const picked = pick || 'b'
+    document.body.dataset.outcome = picked === 'b' ? 'right' : 'wrong'
+    document.querySelector('.choice[data-id="b"]').classList.add('is-correct')
+    if (picked !== 'b') document.querySelector(`.choice[data-id="${picked}"]`).classList.add('is-wrong')
+    document.getElementById('next').focus({ preventScroll: true })
+  }
+  layoutBoard()
+}
+document.querySelectorAll('.choice').forEach((choice) => choice.addEventListener('click', () => show('answer', choice.dataset.id)))
+document.getElementById('next').addEventListener('click', () => show('result'))
+document.getElementById('again').addEventListener('click', () => show('game'))
+addEventListener('keydown', (event) => {
+  if (document.body.dataset.screen === 'game' && /^[1-4]$/.test(event.key)) document.querySelectorAll('.choice')[event.key - 1].click()
+})
+show(params.get('screen') || 'game', params.get('pick'))
+</script>
+</body>
+</html>

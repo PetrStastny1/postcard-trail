@@ -4,6 +4,7 @@ import type { Catalog, Difficulty, Locale, Route, Stop } from '../src/content/ty
 import { dailyChallenge, startDailyGame, type DailyQuestionResult } from '../src/game/logic/dailyChallenge.ts'
 import { startLevelGame, type GameQuestion, type GameState } from '../src/game/logic/game.ts'
 import { firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
+import { coinBreakdown, type Wallet } from '../src/game/logic/rewards.ts'
 import type { StopOutcome } from '../src/game/logic/run.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
 
@@ -76,9 +77,10 @@ export async function currentQuestion(page: Page): Promise<{ question: GameQuest
   return { question, stop: stopById(question.stopId), game }
 }
 
-/** The bar title of a question before its result: a flag question names no city (K9). */
+/** The text of the bar's pill for a question before its result: a flag question names no city (K9). */
 export function titleBeforeResult(question: GameQuestion, number: number, total: number, locale: Locale = 'en'): string {
-  return question.hidesCityBeforeAnswer ? `${number}/${total}` : `${cityName(question.cityId, locale)} · ${number}/${total}`
+  const count = locale === 'cs' ? `Otázka ${number} z ${total}` : `Question ${number} of ${total}`
+  return question.hidesCityBeforeAnswer ? count : `${cityName(question.cityId, locale)} ${count}`
 }
 
 /** Answers the question on screen right or wrong by clicking (or tapping) the choice found by its label. */
@@ -121,16 +123,87 @@ export async function continueGame(page: Page) {
 
 let seedings = 0
 
+/** UTC days the tests install their clocks at, besides the real one. */
+const seededClockDays = ['2026-11-30', '2026-12-05', '2026-12-10']
+
 /** Writes saved sections before the first load only, so a reload keeps what the game saved since. Calls add up. */
 export async function seedStorage(page: Page, sections: Record<string, unknown>) {
   await page.addInitScript(
-    ([flag, entries]) => {
+    ([flag, entries, firstPlayedKey, walletKey, clockDays]) => {
       if (sessionStorage.getItem(flag)) return
       sessionStorage.setItem(flag, '1')
       for (const [key, data] of entries) localStorage.setItem(key, JSON.stringify({ version: 1, data }))
+      // The seeded player starts playing today, so the screens these tests open are not covered by the daily reward,
+      // which comes from the 2nd day (the tests of the reward itself seed their own first day).
+      const today = new Date().toISOString().slice(0, 10)
+      if (localStorage.getItem(firstPlayedKey) === null) localStorage.setItem(firstPlayedKey, JSON.stringify({ version: 2, data: today }))
+      // The saved games these tests start began at 1 ms, which would make the first day of playing 1970 and so offer
+      // the reward on the title they come back to. A claim of 0 coins marks today, and the days the tests set their
+      // clocks to, as claimed without paying anything.
+      if (localStorage.getItem(walletKey) === null) {
+        const dailyClaims = Object.fromEntries([today, ...clockDays].map((day) => [day, { day: 1, coins: 0, video: false }]))
+        localStorage.setItem(walletKey, JSON.stringify({ version: 2, data: { earned: {}, helpSpent: {}, dailyClaims, purchases: {} } }))
+      }
     },
-    [`seeded-${++seedings}`, Object.entries(sections).map(([section, data]) => [storageKey(section), data] as const)] as const,
+    [
+      `seeded-${++seedings}`,
+      Object.entries(sections).map(([section, data]) => [storageKey(section), data] as const),
+      storageKey('first-played'),
+      storageKey('wallet'),
+      seededClockDays,
+    ] as const,
   )
+}
+
+export interface RewardsSeed {
+  coins?: number
+  purchases?: Record<string, number>
+  /** UTC dates of the daily rewards already claimed, with the day of the series each paid. */
+  dailyClaims?: Record<string, { day: number; coins: number; video: boolean }>
+  /** The first UTC date of playing; the daily reward is offered from the day after. */
+  firstPlayed?: string
+  appearance?: { marker: string; frame: string; cardTheme: string }
+}
+
+/**
+ * Seeds the reward sections, which are version 2 and so not written by `seedStorage`, before the first load only: the
+ * coins as one finished game that earned them, what was bought and used, the daily rewards claimed and the first day of
+ * playing. Calls add up.
+ */
+export async function seedRewards(page: Page, { coins = 0, purchases = {}, dailyClaims = {}, firstPlayed, appearance }: RewardsSeed) {
+  const wallet = { earned: coins > 0 ? { 'seeded-coins': { answers: coins, stars: 0, pieces: 0, unlock: 0, doubled: false } } : {}, helpSpent: {}, dailyClaims, purchases }
+  const sections: [string, unknown][] = [[storageKey('wallet'), wallet]]
+  if (firstPlayed) sections.push([storageKey('first-played'), firstPlayed])
+  if (appearance) sections.push([storageKey('appearance'), appearance])
+  await page.addInitScript(
+    ([flag, entries, walletKey, clockDays, offered]) => {
+      if (sessionStorage.getItem(flag)) return
+      sessionStorage.setItem(flag, '1')
+      for (const [key, data] of entries) {
+        // A test that does not name the first day of playing is not about the daily reward: see `seedStorage`.
+        if (key === walletKey && !offered) {
+          const today = new Date().toISOString().slice(0, 10)
+          const quiet = Object.fromEntries([today, ...clockDays].map((day) => [day, { day: 1, coins: 0, video: false }]))
+          localStorage.setItem(key, JSON.stringify({ version: 2, data: { ...(data as object), dailyClaims: { ...quiet, ...(data as { dailyClaims: object }).dailyClaims } } }))
+        } else localStorage.setItem(key, JSON.stringify({ version: 2, data }))
+      }
+    },
+    [`seeded-${++seedings}`, sections, storageKey('wallet'), seededClockDays, firstPlayed !== undefined] as const,
+  )
+}
+
+/** Gives the player this many coins, as one finished game that earned them, before the first load only. */
+export async function seedCoins(page: Page, coins: number, purchases: Record<string, number> = {}) {
+  await seedRewards(page, { coins, purchases })
+}
+
+/** The balance as the wallet section stores it: what every tab and a reload derive their balance from. */
+export async function storedBalance(page: Page): Promise<number> {
+  const wallet = await savedSection<Wallet>(page, 'wallet')
+  const gained = Object.values(wallet.earned).reduce((sum, coins) => sum + coinBreakdown(coins).total, 0)
+  const claimed = Object.values(wallet.dailyClaims).reduce((sum, claim) => sum + claim.coins, 0)
+  const spent = Object.values(wallet.helpSpent).reduce((sum, coins) => sum + coins, 0) + Object.values(wallet.purchases).reduce((sum, price) => sum + price, 0)
+  return gained + claimed - spent
 }
 
 export const playState = (page: Page) => page.locator('.play')
@@ -149,6 +222,48 @@ export async function installClock(page: Page) {
 /** Stops the installed clock; the time then moves only by `runFor`. Call once the page has loaded. */
 export async function pauseClock(page: Page) {
   await page.clock.pauseAt(clockStart + 60_000)
+}
+
+/** Keeps the gains the page plays through, so a test can tell whether it is silent. Call before the first navigation. */
+export async function recordSoundOutputs(page: Page) {
+  await page.addInitScript(() => {
+    const outputs: GainNode[] = []
+    Object.assign(window, { soundOutputs: outputs })
+    const connect = AudioNode.prototype.connect as (this: AudioNode, ...args: unknown[]) => AudioNode
+    AudioNode.prototype.connect = function (this: AudioNode, ...args: unknown[]) {
+      if (this instanceof GainNode && args[0] instanceof AudioDestinationNode) outputs.push(this)
+      return connect.apply(this, args)
+    } as typeof AudioNode.prototype.connect
+  })
+}
+
+/** The levels of the cues and of the music. */
+const soundLevels = (page: Page) => page.evaluate(() => (window as unknown as { soundOutputs: GainNode[] }).soundOutputs.map((output) => output.gain.value))
+
+/** The browser closes the window of the wait for a video (and the ones of `under`) twice; it opens again and the sound stays muted. */
+export async function closeWaitTwice(page: Page, wait: Locator, under?: Locator) {
+  await expect.poll(() => soundLevels(page), 'the sound is muted for the spot').toEqual([0, 0])
+  for (let close = 0; close < 2; close++) {
+    await expect(wait).toBeVisible()
+    const windows = await Promise.all([wait, ...(under ? [under] : [])].map((window) => window.elementHandle()))
+    // Resolves once the app has handled the `close` event of every window.
+    await page.evaluate(
+      (dialogs) =>
+        Promise.all(
+          dialogs.map((dialog) => {
+            const handled = new Promise((resolve) => dialog?.addEventListener('close', resolve, { once: true }))
+            ;(dialog as HTMLDialogElement).close()
+            return handled
+          }),
+        ),
+      windows,
+    )
+  }
+  const { x, y, width, height } = (await wait.boundingBox())!
+  expect(await wait.evaluate((dialog, point) => dialog.contains(document.elementFromPoint(point.x, point.y)), { x: x + width / 2, y: y + height / 2 }), 'the wait is on top').toBe(true)
+  // Sound given back would be heard by now: the cues return at once, the music fades in.
+  await new Promise((resolve) => setTimeout(resolve, 200))
+  expect(await soundLevels(page), 'the sound stays muted').toEqual([0, 0])
 }
 
 /** The stops of the default seeded Easy game in play order: PAR01, LON01, ROM01 and on. */
@@ -189,6 +304,21 @@ export async function wrongChoice(page: Page, stop: Stop, locale: Locale = 'en')
   throw new Error(`No wrong choice is shown for ${stop.id}.`)
 }
 
+/**
+ * Gives the local adapter a portal that can stop offering videos in the session (CrazyGames `adsDisabled`); call it
+ * before the page opens. The function returned stops them, together with the result of the next spot.
+ */
+export async function stoppableAds(page: Page): Promise<() => Promise<void>> {
+  await page.route('**/src/platform/local.ts*', async (route) => {
+    const response = await route.fetch()
+    const source = await response.text()
+    const offered = 'rewardedAdsOffered: () => adsOffered'
+    expect(source).toContain(offered)
+    await route.fulfill({ response, body: source.replace(offered, 'rewardedAdsOffered: () => adsOffered && !window.adsStopped') })
+  })
+  return () => page.evaluate(() => void Object.assign(window, { adsStopped: true }))
+}
+
 export async function recordedEvents(page: Page): Promise<AnalyticsEvent[]> {
   return page.evaluate(() => (window as unknown as { __postcardTrail: { recordedEvents(): AnalyticsEvent[] } }).__postcardTrail.recordedEvents())
 }
@@ -212,12 +342,15 @@ export async function playStops(page: Page, stops: Stop[], outcome: 'correct' | 
  * lifelines, Next, verdict and zoom button in view without scrolling, no word broken inside a choice name, the
  * `has-more` signal when choices are cut, 44 px targets and no horizontal scrolling. The prototype's `markMore()` is
  * the game's scroll listener here. On top of those: the scene caption is reachable, uncovered and not cut; the result's
- * verdict and sentence are in view, never faded by a mask, and the result covers no choice; the 50:50 hint lies only
- * over the action row and the time bar, never over a choice, a control or the seconds, and its text stays inside it;
+ * verdict and sentence are in view, never faded by a mask, and the result covers no choice; the 50:50 hint lies inside
+ * the card, clear of the level and the question, and its text stays inside it;
  * exactly one zoom button is shown in the question and the result, none while the scene loads or failed.
  */
 export async function inspectPlayLayout(page: Page) {
-  return page.evaluate(() => {
+  return page.evaluate(async () => {
+    // The card turning into the result and the scene coming in move the boxes; measure what they come to rest on.
+    // A cancelled animation rejects: it is gone, which is as good as finished.
+    await Promise.allSettled(document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished))
     const visible = (el: Element) => {
       const s = getComputedStyle(el)
       const r = el.getBoundingClientRect()
@@ -238,8 +371,13 @@ export async function inspectPlayLayout(page: Page) {
       })
     }
     const className = (el: Element) => (typeof el.className === 'string' ? el.className : el.getAttribute('class') ?? '')
-    const targets = [...document.querySelectorAll('.choice, .lifeline, .timer, .next, .scene-error button, .icon-button, .zoom-button, .question, .result-verdict, .result-sentence')].filter(shown).concat(captions)
-    const scrollers = [...document.querySelectorAll<HTMLElement>('.play-main, .panel')]
+    // After the answer the question stays only for a screen reader, clipped to a pixel under the result.
+    const resultShown = document.querySelector<HTMLElement>('.play')?.dataset.state === 'result'
+    const targets = [...document.querySelectorAll('.choice, .lifeline, .timer, .next, .scene-error button, .icon-button, .zoom-button, .question, .result-verdict, .result-sentence')]
+      .filter(shown)
+      .filter((el) => !(resultShown && el.classList.contains('question')))
+      .concat(captions)
+    const scrollers = [...document.querySelectorAll<HTMLElement>('.play-main')]
     const reachable = (el: Element) => {
       if (!covered(el)) return true
       for (const block of ['nearest', 'center', 'start', 'end'] as const) {
@@ -273,18 +411,15 @@ export async function inspectPlayLayout(page: Page) {
     const resultOverChoices =
       play?.dataset.state === 'result' && result && [...document.querySelectorAll('.choice')].some((choice) => overlapping(choice, result))
     const captionCut = captions.filter((el) => el.scrollHeight > el.clientHeight + 1)
-    // The hint lets clicks through, so `elementFromPoint` finds what lies under it: only the action row and the time bar may.
+    // The hint sits in the card's meta row, beside the level: inside the card, clear of the level chip and of the question.
     const hint = document.querySelector('.lifeline-hint')
     const hintOver = new Set<string>()
     if (hint && visible(hint)) {
+      const card = document.querySelector('.card')
       const r = hint.getBoundingClientRect()
-      for (const fx of [0.05, 0.25, 0.5, 0.75, 0.95]) {
-        for (const fy of [0.05, 0.5, 0.95]) {
-          const under = document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy)
-          const allowed = under && (under.classList.contains('action-row') || under.classList.contains('timer') || under.closest('.timer-track'))
-          if (!allowed) hintOver.add(under ? className(under.closest('.choice, button, .timer-value, .timer-icon, .timer, .question') ?? under) : 'outside the page')
-        }
-      }
+      const box = card?.getBoundingClientRect()
+      if (!box || r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom) hintOver.add('outside the card')
+      for (const other of document.querySelectorAll('.difficulty, .question')) if (overlapping(hint, other)) hintOver.add(className(other))
     }
     // Every word of the hint stays inside its padding, so no letter touches or leaves the edge of the label. Words, not
     // lines: the space at the end of a wrapped line may hang into the padding.
@@ -320,7 +455,7 @@ export async function inspectPlayLayout(page: Page) {
       if (label.scrollWidth > label.clientWidth + 1) brokenWords.push('overflow:' + text)
     }
     const choicesOut = [...document.querySelectorAll('.choice')].filter(shown).filter(covered).length
-    const unsignalled = play?.dataset.state !== 'result' && choicesOut > 0 && !document.querySelector('.action-row')?.classList.contains('has-more')
+    const unsignalled = play?.dataset.state !== 'result' && choicesOut > 0 && !document.querySelector('.play-main')?.classList.contains('has-more')
     const small = [...document.querySelectorAll('button')]
       .filter(shown)
       .filter((b) => {

@@ -4,7 +4,7 @@ import { element, icon } from './element.ts'
 
 /** The postcard or a stamp as a round badge: filled once collected, dashed until then. Decorative; text carries the state. */
 export function stampBadge(piece: CollectionPiece, earned: boolean): HTMLSpanElement {
-  return icon(piece === 'postcard' ? 'postcard' : 'seal', { class: 'stamp', 'data-piece': piece, 'data-earned': String(earned), 'aria-hidden': 'true' })
+  return icon(piece === 'postcard' ? 'mail' : 'award', { class: 'stamp', 'data-piece': piece, 'data-earned': String(earned), 'aria-hidden': 'true' })
 }
 
 /** What a city has, for a screen reader: "has: postcard, silver", or that it has nothing yet. */
@@ -39,10 +39,15 @@ export function stampLines(card: CityCard): HTMLUListElement {
           'span',
           { class: 'stamp-line-count' },
           element('span', { class: 'visually-hidden' }, ', '),
-          progress.earned ? t('piece.earned') : t('result.outOf', { count: progress.correct, total: correctPerPiece }),
+          ...(progress.earned ? [icon('check', { 'aria-hidden': 'true' }), t('piece.earned')] : [t('result.outOf', { count: progress.correct, total: correctPerPiece })]),
         ),
         element('span', { class: 'stamp-line-condition' }, element('span', { class: 'visually-hidden' }, ', '), t(`stamps.condition.${piece}`)),
       )
     }),
   )
+}
+
+/** The dashed place of a postcard the player has not collected yet. */
+export function missingPostcard(): HTMLSpanElement {
+  return element('span', { class: 'postcard-blank-large' }, icon('mail', { class: 'postcard-blank-icon', 'aria-hidden': 'true' }), element('span', {}, t('city.postcardMissing')))
 }

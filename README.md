@@ -11,7 +11,7 @@ npm ci
 npm run dev            # http://localhost:5173
 ```
 
-Ve vývojovém režimu lokální adaptér simuluje reklamu za odměnu parametrem adresy: `?ad=completed|cancelled|unavailable|interrupted|duplicate|late`, `?ads=none` (žolík skrytý). Zaznamenané události měření vrací v konzoli `window.__postcardTrail.recordedEvents()`.
+Ve vývojovém režimu lokální adaptér simuluje reklamu za odměnu parametrem adresy: `?ad=completed|cancelled|unavailable|interrupted|duplicate|late`, `?ads=none` (bez tlačítek videa, pomoc jen za mince). Zaznamenané události měření vrací v konzoli `window.__postcardTrail.recordedEvents()`.
 
 ## Kontroly
 

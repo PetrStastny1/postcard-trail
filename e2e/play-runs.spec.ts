@@ -22,6 +22,7 @@ import {
   storageKey,
   textOutsideChoices,
 } from './game.ts'
+import { summaryClose } from './screens.ts'
 
 /** A game answered with the given outcome up to its summary phase (or only up to the last result), as the rules play it. */
 function playedGame(game: GameState, outcome: 'correct' | 'wrong', { untilLastResult = false } = {}): GameState {
@@ -39,7 +40,7 @@ function playedGame(game: GameState, outcome: 'correct' | 'wrong', { untilLastRe
 
 const elsewhere = (page: Page) => page.getByRole('dialog', { name: 'Game paused' })
 /** The primary Home under the sentence; the window bar has its own Home too. */
-const elsewhereHome = (page: Page) => elsewhere(page).locator('.window-body').getByRole('button', { name: 'Home' })
+const elsewhereHome = (page: Page) => elsewhere(page).locator('.sheet-body').getByRole('button', { name: 'Home' })
 
 async function expectStoppedForOtherTab(page: Page) {
   await expect(elsewhere(page)).toBeVisible()
@@ -53,14 +54,14 @@ test('a game saved in its summary phase completes at start without Continue, and
   await seedGame(page, playedGame(levelGame(), 'correct'))
   await page.goto('/')
   await expect(page.locator('.title-play')).toHaveText('Play · Easy')
-  await expect(stars(page)).toHaveText('★ 33 stars in total')
+  await expect(stars(page)).toHaveText('33 stars in total')
   expect(await recordedEvents(page)).toEqual([])
   expect(await savedSection(page, 'active-game')).toBeNull()
   const games = await savedSection(page, 'games')
   expect(Object.values(games as object)).toEqual([{ level: 'easy', correct: 10 }])
 
   await page.reload()
-  await expect(stars(page)).toHaveText('★ 33 stars in total')
+  await expect(stars(page)).toHaveText('33 stars in total')
   expect(await savedSection(page, 'games')).toEqual(games)
   expect(await recordedEvents(page)).toEqual([])
 })
@@ -112,7 +113,7 @@ test('a saved daily game keeps the place hidden and completes after the fifth Ne
     const stop = stopById(question.stopId)
     await expectState(page, 'question')
     await expect(page.locator('.trail li')).toHaveCount(5)
-    if (!question.hidesCityBeforeAnswer) await expect(page.locator('.play-title')).toHaveText(`${cityName(question.cityId)} · ${index + 1}/5`)
+    if (!question.hidesCityBeforeAnswer) await expect(page.locator('.play-pill')).toHaveText(`${cityName(question.cityId)} Question ${index + 1} of 5`)
     const text = await textOutsideChoices(page)
     for (const place of [stop.place.en, stop.place.cs]) expect(text).not.toContain(place.toLowerCase())
     await correctChoice(page, stop).click()
@@ -121,19 +122,21 @@ test('a saved daily game keeps the place hidden and completes after the fifth Ne
   }
   await expect(page.getByRole('heading', { name: 'Daily challenge done' })).toBeVisible()
   await expect(page.locator('.summary-score-value')).toHaveText('5/5')
-  await expect(page.locator('.summary-stats')).toContainText('Day streak1 day')
+  await expect(page.locator('.summary-facts .fact-long')).toHaveText(['Day streak 1'])
   const events = await recordedEvents(page)
   expect(events[0]).toEqual({ name: 'game_started', mode: 'daily', resumed: true })
   expect(events.filter((event) => event.name === 'question_resolved').map((event) => event.name === 'question_resolved' && [event.index, event.mode])).toEqual(
     [1, 2, 3, 4, 5].map((index) => [index, 'daily']),
   )
-  expect(events.slice(-2)).toEqual([
+  expect(events.slice(-4)).toEqual([
     { name: 'game_completed', mode: 'daily', correct: 5, stars: 0 },
     { name: 'daily_completed', utcDate: '2026-12-05', correct: 5 },
+    { name: 'coins_earned', amount: 10, reason: 'answer' },
+    { name: 'rewarded_ad_offered', placement: 'double' },
   ])
   expect(await savedSection(page, 'daily-scores')).toEqual({ '2026-12-05': { correct: 5, questionCount: 5, questions: dailyQuestionResults(game, ['correct', 'correct', 'correct', 'correct', 'correct']) } })
-  await page.locator('.window-bar').getByRole('button', { name: 'Home' }).click()
-  await expect(stars(page)).toHaveText('★ 00 stars in total')
+  await summaryClose(page).click()
+  await expect(stars(page)).toHaveText('00 stars in total')
   await expect(page.locator('.title-progress li').nth(3)).toHaveText('streak 1 day')
 })
 
@@ -213,9 +216,9 @@ for (const viewport of [
       }
       await expect(page.getByRole('heading', { name: 'Game complete' })).toBeVisible()
       await expect(page.getByRole('button', { name: 'Next game' })).toBeInViewport()
-      await expect(page.locator('.summary-unlocked')).toHaveText('Unlocked: Hard (20 s per question)')
-      await page.getByRole('button', { name: 'Home' }).tap()
-      await expect(stars(page)).toHaveText('★ 33 stars in total')
+      await expect(page.locator('.summary-unlocked .fact-long')).toHaveText('Unlocked: Hard · 20 s')
+      await summaryClose(page).tap()
+      await expect(stars(page)).toHaveText('33 stars in total')
     })
   })
 }
@@ -227,7 +230,7 @@ test('a reload in the middle of a game continues at the same question', async ({
   await page.reload()
   await expect(page.locator('.title-play')).toHaveText('Continue · Easy 4/10')
   await continueGame(page)
-  await expect(page.locator('.play-title')).toHaveText('Berlin · 4/10')
+  await expect(page.locator('.play-pill')).toHaveText('Berlin Question 4 of 10')
   await expect(page.locator('.streak')).toHaveText('Streak 3')
 })
 
@@ -264,7 +267,7 @@ for (const stopId of ['PAR02', 'P01']) {
       expect(placement).toEqual({ inside: true, overlap: false })
     }
     await expectState(page, 'question')
-    await expect(page.locator('.play-title')).toHaveText(`${flagIndex + 1}/10`)
+    await expect(page.locator('.play-pill')).toHaveText(`Question ${flagIndex + 1} of 10`)
     await expect(page.locator('.stake')).toHaveText(/^At stake: (Postcard|Silver stamp|Gold stamp)$/)
     const before = await textOutsideChoices(page)
     for (const name of names) expect(before).not.toContain(name)
@@ -273,7 +276,7 @@ for (const stopId of ['PAR02', 'P01']) {
     for (const name of names) expect(paused).not.toContain(name)
     await page.getByRole('dialog', { name: 'Paused' }).getByRole('button', { name: 'Continue' }).click()
     await correctChoice(page, stopById(stopId)).click()
-    await expect(page.locator('.play-title')).toHaveText(`${cityName(city)} · ${flagIndex + 1}/10`)
+    await expect(page.locator('.play-pill')).toHaveText(`${cityName(city)} Question ${flagIndex + 1} of 10`)
   })
 }
 
@@ -360,7 +363,7 @@ test('a failed placeholders.json is a load failure, and Try again starts the gam
   await page.getByRole('button', { name: 'Try again' }).click()
   await page.getByRole('dialog', { name: 'Paused' }).getByRole('button', { name: 'Continue' }).click()
   await expectState(page, 'question')
-  await expect(page.locator('.play-title')).toHaveText('Paris · 1/10')
+  await expect(page.locator('.play-pill')).toHaveText('Paris Question 1 of 10')
   await expect(page.locator('.scene-caption')).toHaveText(seededStops[0].sceneAlt.en)
 })
 
@@ -376,7 +379,7 @@ test('routes that fail to load offer Try again and Home, and the retry starts th
   await page.getByRole('button', { name: 'Try again' }).click()
   await expectState(page, 'question')
   // The deal is random, and a flag question names no city before its result.
-  await expect(page.locator('.play-title')).toHaveText(/1\/10$/)
+  await expect(page.locator('.play-pill')).toHaveText(/Question 1 of 10$/)
 })
 
 for (const size of [

@@ -23,7 +23,7 @@ async function openTabA(page: Page, kind: Kind) {
 /** Continue from the title up to the last result, which takes the game over in this tab. */
 async function continueToLastResult(page: Page) {
   await page.locator('.title-play').click()
-  await page.getByRole('dialog', { name: 'Paused' }).locator('.window-body .primary').click()
+  await page.getByRole('dialog', { name: 'Paused' }).locator('.sheet-body .primary').click()
   await expectState(page, 'result')
 }
 
@@ -86,7 +86,7 @@ test('a tab open on the title before another tab fails to save the rewards compl
   await finishInTabA(page, 'level')
 
   await expect(tabB.locator('.title-play')).toHaveText('Play · Easy')
-  await expect(tabB.locator('.title-progress li').nth(2)).toHaveText('★ 11 star in total')
+  await expect(tabB.locator('.title-progress li').nth(2)).toHaveText('11 star in total')
   expect(await savedSection(tabB, 'active-game')).toBeNull()
   await expectRewardsOf(tabB, 'level')
   expect(await recordedEvents(tabB)).toEqual([])
@@ -157,7 +157,7 @@ test('a tab showing Game paused completes the game another tab failed to save, a
 
   await finishInTabA(page, 'level')
 
-  await paused.locator('.window-body').getByRole('button', { name: 'Home' }).click()
+  await paused.locator('.sheet-body').getByRole('button', { name: 'Home' }).click()
   await expect(tabB.locator('.title-play')).toHaveText('Play · Easy')
   expect(await savedSection(tabB, 'active-game')).toBeNull()
   await expectRewardsOf(tabB, 'level')
@@ -194,8 +194,8 @@ test('a daily overview open before another tab fails to save the daily result sh
   await finishInTabA(page, 'daily')
 
   await expect(tabB.locator('.daily-state')).toHaveText('Done for today. A new challenge comes tomorrow.')
-  await expect(tabB.locator('.daily .summary-stats > div')).toHaveText([/^Today’s score2\/5$/, /^Day streak1 day$/])
-  await expect(tabB.locator('.daily').getByRole('button')).toHaveText(['Play · Easy'])
+  await expect(tabB.locator('.daily .daily-facts > div')).toHaveText([/^Today’s score2\/5$/, /^Day streak1 day$/])
+  await expect(tabB.locator('.daily-actions').getByRole('button')).toHaveText(['Play · Easy'])
   expect(await savedSection(tabB, 'active-game')).toBeNull()
   await expectRewardsOf(tabB, 'daily')
   expect(await recordedEvents(tabB)).toEqual([])

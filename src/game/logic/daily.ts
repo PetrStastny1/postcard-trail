@@ -45,3 +45,7 @@ export function dayNumber(utcDate: string): number {
   const [year, month, day] = utcDate.split('-').map(Number)
   return Date.UTC(year, month - 1, day) / dayMs
 }
+
+export function previousUtcDate(utcDate: string): string {
+  return utcDateOf((dayNumber(utcDate) - 1) * dayMs)
+}

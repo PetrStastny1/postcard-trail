@@ -90,7 +90,7 @@ test('a daily challenge finished in another tab while the routes load is not sta
   await expect(tabB.locator('#app')).not.toHaveAttribute('data-route-loading')
   await expect(tabB.locator('.play')).toHaveCount(0)
   await expect(tabB.locator('.daily-state')).toHaveText('Done for today. A new challenge comes tomorrow.')
-  await expect(tabB.locator('.daily').getByRole('button')).toHaveText(['Play · Easy'])
+  await expect(tabB.locator('.daily-actions').getByRole('button')).toHaveText(['Play · Easy'])
   expect(await savedActiveGame(tabB)).toBeNull()
   expect(await savedSection(tabB, 'daily-scores')).toEqual(dailyResults)
   expect(await recordedEvents(tabB)).toEqual([])
@@ -230,11 +230,11 @@ test('a pause opened while the third scene loads offers the skip once the scene 
   await page.keyboard.press('Escape')
   const pause = page.getByRole('dialog', { name: 'Paused' })
   await expect(pause).toBeVisible()
-  await expect(pause.getByRole('button', { name: 'Skip with a video' })).toHaveCount(0)
+  await expect(pause.getByRole('button', { name: 'Skip the question' })).toHaveCount(0)
   await pause.getByRole('button', { name: 'Continue' }).focus()
 
   await thirdScene.release()
-  await expect(pause.getByRole('button', { name: 'Skip with a video' })).toBeVisible()
+  await expect(pause.getByRole('button', { name: 'Skip the question' })).toBeVisible()
   await expect(pause.getByRole('button', { name: 'Continue' })).toBeFocused()
 })
 

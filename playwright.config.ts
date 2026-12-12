@@ -9,6 +9,8 @@ const firefoxSmoke = process.env.E2E_FIREFOX === '1'
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
+  // Playwright takes half of the cores by default, which is too slow for the whole suite on the CI runner.
+  workers: process.env.CI ? '100%' : undefined,
   use: {
     ...devices['Desktop Chrome'],
     baseURL: url,

@@ -15,10 +15,10 @@ const playedSave = {
   'unlocked-levels': ['easy', 'hard'],
 }
 
-/** The pinned Next game in view and the summary title whole, never cut or shortened. */
+/** "Next game" in view and the summary title whole, never cut or shortened. */
 async function expectSummaryHead(page: Page) {
   await expect(control(page, 'summary-next')).toBeInViewport({ ratio: 1 })
-  const title = page.locator('.summary-screen .window-title')
+  const title = page.locator('.summary-title')
   expect(await title.evaluate((node) => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight)).toBe(true)
 }
 const control = (page: Page, focusId: string) => page.locator(`[data-focus-id="${focusId}"]`)
@@ -83,7 +83,7 @@ async function expectCardTagsWhole(page: Page) {
 
 /** Five slots in one row, or three over two on a narrow phone, each with its level and time inside it. */
 async function expectSlotsWhole(page: Page) {
-  const problems = await page.locator('.daily-slots li').evaluateAll((slots) =>
+  const problems = await page.locator('.daily-route li').evaluateAll((slots) =>
     slots.flatMap((slot) => {
       const box = slot.getBoundingClientRect()
       return [...slot.children]
@@ -94,7 +94,7 @@ async function expectSlotsWhole(page: Page) {
         .map((part) => `"${part.textContent}" leaves its slot`)
     }),
   )
-  expect(await page.locator('.daily-slots li').count()).toBe(5)
+  expect(await page.locator('.daily-route li').count()).toBe(5)
   expect(problems).toEqual([])
 }
 
@@ -174,7 +174,7 @@ for (const locale of ['en', 'cs'] as const) {
         await continueToSummary(page)
         // The seeded game started before the postcards of the previous version and Prague's silver stamp, so they count
         // as new with Paris: five.
-        await expect(page.locator('.new-item')).toHaveCount(5)
+        await expect(page.locator('.summary-gain')).toHaveCount(5)
         await expect(page.locator('.summary-unlocked')).toBeVisible()
         await expectSummaryHead(page)
         await expectUsableLayout(page)
@@ -201,7 +201,7 @@ for (const locale of ['en', 'cs'] as const) {
           await control(page, 'title-daily').click()
           await expect(page.locator('.daily-heading')).toBeVisible()
           // The one filled action is in view without scrolling.
-          if (state !== 'not offered') await expect(page.locator('.daily .primary')).toBeInViewport({ ratio: 1 })
+          if (state !== 'not offered') await expect(page.locator('.daily-screen .primary')).toBeInViewport({ ratio: 1 })
           if (state === 'in progress') await expectSlotsWhole(page)
           await expectUsableLayout(page)
         })

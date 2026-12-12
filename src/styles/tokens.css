@@ -25,67 +25,57 @@
   line-gap-override: 0%;
 }
 
+/*
+ * The same file for the logo only, with a block period: until it arrives the logo is invisible rather than set in a
+ * fallback face (STYLE § Úvod). The rest of the serif keeps `swap`.
+ */
+@font-face {
+  font-family: 'Postcard Logo';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: block;
+  src: url('/fonts/postcard-serif.woff2') format('woff2');
+  ascent-override: 93%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Desktop Linux (index.html sets the attribute): system-ui may be DejaVu Sans there, 15 % wider than other system fonts,
+ * and the long choices would not fit. Its specificity wins over the two tokens in :root below.
+ */
+:root[data-system='linux'] {
+  --font-sans: 'Liberation Sans', Arial, 'Noto Sans', Ubuntu, Cantarell, system-ui, sans-serif;
+  --font-text: var(--font-sans);
+}
+
 :root {
   color-scheme: light;
 
   /* Interface colours. Ratios against --color-paper are in docs/design/README.md. */
   --color-paper: #f7f2e8; /* sandstone in the sun: the ground of every screen */
-  --color-paper-deep: #ece2cf; /* deeper sandstone: tinted notes and empty places */
-  --color-surface: #fffdf8; /* the face of choices, cards and secondary buttons */
   --color-sky: #e4eff6; /* light morning sky: the bars and the sheet heads */
   --color-sea: #1f5f8a; /* sea blue: the lines of controls and the selected state */
-  --color-on-sea: #ffffff;
-  --color-ink: #12324d; /* deep harbour blue: text */
-  --color-ink-soft: #445a6e;
-  --color-on-ink: #ffffff;
   --color-accent: #e9b04f; /* gold from variant B: the one filled action and the current place */
-  --color-on-accent: #12324d;
   --color-gold-line: #b98a3e; /* decorative gold rules and the gallery frame, never the only edge of a control */
-  --color-gold-text: #7a5719; /* gold as text on the light ground */
-  --color-correct: #1d6b45;
-  --color-on-correct: #ffffff;
-  --color-wrong: #a83a32;
-  --color-on-wrong: #ffffff;
   --color-focus: #12324d;
   --color-focus-halo: var(--color-paper);
-  --color-separator: rgb(18 50 77 / 16%);
-  --color-scrim: rgb(18 50 77 / 55%);
 
   /*
    * Collection pieces: an ochre postcard, a cool steel silver stamp and a deep warm gold stamp, each filled at 3:1 or more
    * against the light face, so an earned piece never looks like an empty one, down to the 8 px dots of the map.
    */
   --color-postcard: #9a5a2c;
-  --color-silver: #6b7788;
   --color-gold-deep: #b07a1c;
-  --color-gold: #e9b04f;
 
   /* The gallery frame around every illustration: a gold line, a light mat, a fine inner line. */
   --frame-mat: 6px;
-  --frame-mat-card: 4px; /* the cards of the collection */
-  --frame-mat-thumb: 3px; /* the 60 px thumbnails of the summary */
   --frame-color: #fffaf0;
   --frame-line: 1px solid var(--color-gold-line);
   --frame-inner: inset 0 0 0 3px var(--frame-color), inset 0 0 0 4px color-mix(in srgb, var(--color-gold-line) 55%, transparent);
   --frame-shadow: 0 1px 2px rgb(18 50 77 / 10%), 0 12px 24px -16px rgb(18 50 77 / 45%);
 
-  /* The painted map: a sea of light water, sandstone land with a gold coast. */
-  --map-sea: #c2dbec;
-  --map-sea-light: #eaf4fa;
-  --map-land-top: #f9eed8;
-  --map-land-bottom: #e2c99c;
-  --map-shore: rgb(31 95 138 / 35%);
-  --map-coast: var(--color-gold-line);
-
-  /* The title over the illustrations: the panel's ground and the veil that leads into it. */
-  --title-veil: rgb(247 242 232 / 0%);
-  --title-panel: rgb(247 242 232 / 94%);
-  /* How far the plate's veil reaches over the picture before the plate is solid: a phone, a short phone, a low frame. */
-  --title-veil-tall: 4.5rem;
-  --title-veil-short: 3rem;
-  --title-veil-narrow: 2.5rem;
-
-  /* Illustration palette from brief §9, used by the placeholder scenes (tools/content/placeholders.ts) */
+  /* Illustration palette from brief §9, read by tools/content/placeholders.ts for the placeholder scenes */
   --scene-stone: #e4a855;
   --scene-cream: #ffd796;
   --scene-light: #fff0c8;
@@ -103,28 +93,12 @@
   /* Typography: a sturdy serif for the logo, bars and headings, the system sans for everything read and pressed. */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Postcard Serif', Georgia, serif;
-  --text-logo: min(clamp(2.25rem, 1.6rem + 3vw, 3.5rem), 10vw); /* 36–56 px, and never wider than a phone */
-  --text-display: clamp(1.5rem, 1rem + 2.5vw, 2.5rem); /* 24–40 px headings */
-  --text-title: 1.5rem;
-  --text-bar: 1.0625rem; /* 17 px: the bar titles in the serif */
-  --text-question: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); /* 18–24 px */
   --text-control: 1rem; /* choices and controls 16 px */
-  --text-small: 0.875rem;
-  --text-notice: var(--text-small);
-  --text-mark: 0.8125rem; /* the count in a complete card's diamond on the map */
-  --text-score: clamp(3rem, 2rem + 5vmin, 5rem); /* 48–80 px, lower on a short landscape screen */
-  --weight-regular: 400;
-  --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 800;
   --weight-display: 600; /* the serif is served from 600 up only, so its thin strokes hold on a phone */
   --leading-tight: 1.15;
-  --leading-display: 1.3; /* the serif's accented capitals and descenders stay inside its line */
   --leading-normal: 1.4;
-  --tracking-logo: 0.14em;
-  --tracking-caps: 0.08em; /* the serif bar titles in capitals */
-  --tracking-button: 0.05em; /* buttons in capitals */
-  --tracking-chip: 0.08em;
 
   /* Spacing: 4 px grid, 8 px default gap */
   --space-1: 4px;
@@ -135,37 +109,26 @@
   --space-8: 32px;
 
   /* Shapes and sizes */
-  --radius-xs: 3px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-card: 14px;
   /* Buttons: a pill at the 44 px height, a soft rounded bar when taller, so the focus ring keeps close to every side. */
-  --radius-control: 22px;
   --radius-full: 999px;
   --border: 2px;
   --border-control: 1.5px;
   --focus-ring: 3px;
   --hit-target: 44px;
   --primary-height: 56px;
-  --control-height: var(--hit-target); /* buttons, lifelines and switches */
-  --choice-height: var(--hit-target);
   --icon-size: 24px;
-  --choice-key: 26px;
-  --play-max-width: 1360px;
-  --sheet-width: 40rem; /* a window over the screen on a tablet or a computer */
   --narrow-sheet-width: 28rem; /* the pause and the confirmations */
-  --city-card-width: 14rem; /* the card column of the city detail in a sheet */
 
   /* Motion from brief §8 */
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
-  --duration-choice: 120ms;
-  --duration-result: 220ms;
-  --duration-scene: 250ms;
-  --duration-postcard: 550ms;
-  /* Variant B: a screen fades in out of the sandstone, the scene after the flight comes out of the light. */
+  /* Variant B: a screen dissolves in out of its own blur, the scene after the flight comes out of the light. */
   --duration-screen-in: 480ms;
+  --screen-blur: blur(24px);
   --duration-scene-in: 500ms;
   /* The title: each illustration holds for one shot under a slow camera, cross-fading into the next. */
   --duration-title-shot: 6000ms;
@@ -178,28 +141,1098 @@
  */
 @media (min-width: 64rem) and (min-height: 45rem) {
   :root {
-    --text-bar: 1.25rem; /* 20 px */
-    --text-question: clamp(1.625rem, 1rem + 1.2vw, 2rem); /* 26–32 px */
     --text-control: 1.1875rem; /* 19 px */
-    --text-small: 1rem; /* 16 px */
     --primary-height: 64px;
-    --control-height: 56px;
-    --choice-height: 64px;
-    --choice-key: 32px;
     --icon-size: 28px;
-    --text-notice: var(--text-control);
-    --sheet-width: 48rem;
-    --city-card-width: 17rem;
   }
 }
 
 /*
- * Phones up to 400 px: the bar titles in capitals take a smaller size and tighter spacing, so "Daily challenge done" fits
- * one line at 375 px; at 320 px a long title takes its second line.
+ * Variant B "Window onto the city" (docs/design/STYLE.md): the tokens of the game screen, the windows over it and the
+ * screens rebuilt after it. They sit beside the harbour tokens above, which the other screens use until they follow.
+ * Sizes are those of a phone held upright; the media queries below set them for the other frames (STYLE § Typografie,
+ * § Mezery). Media conditions cannot read custom properties, so the frame limits are written out in each query.
  */
-@media (max-width: 25rem) {
+:root {
+  --ink: #12324d;
+  --ink-deep: #05111c; /* the outer ring of the focus, dark enough for 3:1 on glass, cards and every scene */
+  --ink-soft: #445a6e;
+  --sheet: #ffffff;
+  --on-fill: #ffffff; /* text and icons on the tiles, verdict colours and ink */
+  --focus-line: #ffffff;
+  --glass: rgb(255 255 255 / 80%);
+  --glass-solid: rgb(255 255 255 / 92%); /* glass where the browser cannot blur behind it */
+  --glass-rim: rgb(255 255 255 / 70%);
+  --glass-blur: blur(16px) saturate(1.4);
+  --mist: #eef4f9;
+  --sheet-edge: rgb(18 50 77 / 55%); /* the edge of a secondary button on a white sheet, 3.4:1 on white (WCAG 1.4.11) */
+  --tile: #1f5f8a;
+  --tile-ledge: #123f5e;
+  --tile-rim: rgb(255 255 255 / 90%);
+  --removed-edge: rgb(255 255 255 / 75%); /* the dashed place of a choice taken away by 50:50 */
+  --accent: #ffc83d;
+  --accent-ledge: #b9830c;
+  --accent-deep: #f0a81c;
+  --accent-halo: rgb(255 200 61 / 45%);
+  --correct: #1d6b45;
+  --correct-ledge: #124a2f;
+  --wrong: #a83a32;
+  --wrong-ledge: #7a2822;
+  --correct-halo: rgb(29 107 69 / 30%);
+  --wrong-halo: rgb(168 58 50 / 30%);
+  --silver: #6b7788;
+  --flame: #d9480f;
+  --muted-rim: #8b9baa;
+  --route-line: rgb(18 50 77 / 35%);
+  --scrim: rgb(18 50 77 / 55%);
+  --scrim-over-window: rgb(18 50 77 / 30%);
+  --separator: rgb(18 50 77 / 12%);
+  --skeleton: #dce6ee;
+  --ledge-white: rgb(18 50 77 / 45%);
+  --ledge-soft: rgb(18 50 77 / 30%);
+  --ledge-card: rgb(18 50 77 / 35%);
+  --brass: #c9973f;
+  --brass-deep: #7a5719;
+  --airmail-red: #c8423a;
+  --airmail-blue: #1f3f73;
+  --meridians: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%2312324D' stroke-opacity='.1' stroke-width='1'%3E%3Cpath d='M100 0C60 30 60 70 100 100M100 0C140 30 140 70 100 100M100 0C25 30 25 70 100 100M100 0C175 30 175 70 100 100M0 28Q100 18 200 28M0 50H200M0 72Q100 82 200 72'/%3E%3C/g%3E%3C/svg%3E"); /* --ink at 10 %: the net of a globe over the question card */
+  --airmail: repeating-linear-gradient(-45deg, var(--airmail-red) 0 6px, #fff 6px 12px, var(--airmail-blue) 12px 18px, #fff 18px 24px);
+  --backdrop-fallback: #2c4a63;
+  --backdrop-blur: blur(34px) saturate(1.35);
+  --backdrop-veil: linear-gradient(180deg, rgb(18 50 77 / 18%), rgb(18 50 77 / 50%));
+  --zoom-blur: blur(8px);
+  --after-choice: rgb(255 255 255 / 88%);
+  --loading-choice: rgb(255 255 255 / 88%);
+
+  /* Shadows: only what lies over the backdrop has one (STYLE § Materiály); buttons have a ledge instead. */
+  --shadow-scene: 0 24px 40px -16px rgb(0 0 0 / 55%);
+  --shadow-sticker: 0 10px 20px -6px rgb(0 0 0 / 45%);
+  --shadow-window: 0 24px 48px -16px rgb(0 0 0 / 50%);
+  --shade-more: 0 -14px 14px -14px rgb(0 0 0 / 45%); /* a stage that scrolls on: a soft shade over its pinned row */
+
+  --font-text: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-press: 90ms;
+  --duration-answer: 220ms;
+  --duration-pop: 260ms;
+  --duration-flip: 380ms;
+  --duration-sticker: 480ms;
+  --duration-sticker-delay: 160ms;
+  --duration-window: 280ms;
+  --duration-scrim: 200ms;
+  --duration-trail-step: 600ms;
+  --duration-tick: 1000ms;
+  --duration-shimmer: 1400ms;
+
+  /* Type (STYLE § Typografie): the phone held upright. */
+  --type-question: 22px;
+  --leading-question: 1.22;
+  --type-choice: 17px;
+  --leading-choice: 1.2;
+  --type-key: 17px;
+  --type-verdict: 22px;
+  --type-sentence: 16px;
+  --leading-sentence: 1.4;
+  --type-city: 17px;
+  --type-count: 14px;
+  --type-level: 13px;
+  --type-chip: 14px; /* the stake chip and the help-window labels */
+  --type-streak: 17px;
+  --type-note: 15px; /* the streak beside the verdict */
+  --type-sticker: 15px;
+  --type-sticker-note: 13px;
+  --type-time: 18px;
+  --type-control: 16px;
+  --type-primary: 19px;
+  --type-price: 13px;
+  --type-caption: 14px;
+  --type-tally: 19px;
+  --type-sheet-title: 26px;
+  --type-wallet: 16px;
+  --type-flight-name: 13px;
+  --type-pause-hint: 13px;
+  --pause-hint-room: 80px; /* the difficulty beside it */
+  --type-flight-mark: 24px;
+  --weight-label: 700;
+  --weight-control: 750;
+  --weight-strong: 800;
+  --weight-heavy: 850;
+  --tracking-level: 0.08em;
+  --tracking-question: -0.01em;
+
+  /* Spacing between the steps of the 4 px grid above, for the measures of the approved B screens. */
+  --space-0-5: 2px;
+  --space-1-5: 6px;
+  --space-2-5: 10px;
+  --space-3-5: 14px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-5-5: 22px;
+  --space-7: 28px;
+
+  /* Radii */
+  --radius-label: 6px;
+  --radius-tile: 20px;
+  --radius-sheet: 24px; /* the question card */
+  --radius-scene: 24px;
+  --radius-sticker: 18px;
+  --radius-window: 28px;
+
+  /* Phone portrait; the media queries below replace them for landscape, low frames and the computer. */
+  --bar-side: 16px;
+  --bar-gap: 10px;
+  --bar-height: 64px;
+  --bar-bottom: max(12px, env(safe-area-inset-bottom));
+  --pill-height: 48px;
+  --trail-height: 40px;
+  --route-dot: 24px;
+  --route-dot-now: 32px;
+  --route-ring: 2px;
+  --route-halo: 5px;
+  --icon-hit: 48px;
+  --primary-hit: 58px;
+  --tile-row: 60px;
+  --tile-padding: 8px 12px 8px 8px;
+  --key-gap: 8px; /* between the key and the name of a choice */
+  --ledge: 5px;
+  --ledge-sheet: 6px;
+  --lift: 2px; /* a button rises by this much under the mouse */
+  --hairline: 1px;
+  --focus-width: 4px;
+  --focus-gap: 2px;
+  --focus-halo-b: 0 0 0 9px var(--ink-deep);
+  --scene-rim: 3px;
+  --scene-ring: 6px; /* the airmail ring of the frame appearance */
+  --scene-min: 96px;
+  --scene-phone-room: 500px; /* the height a phone held upright keeps for everything but the scene */
+  --scene-floor: max(200px, calc(100dvh - 580px)); /* the least scene a long question leaves; a scene already under it stays as it is */
+  --compact-type-choice: 16px;
+  --compact-leading-choice: 1.1;
+  --compact-gap: 8px; /* between the tiles */
+  --compact-type-key: 13px;
+  --compact-key: 22px;
+  --compact-key-gap: 6px;
+  --compact-tile-row: 48px;
+  --compact-tile-padding: 4px;
+  --bare-tile-padding: 4px 10px;
+  --tight-tile-padding: 4px;
+  --tight-tracking: -0.02em; /* a long word keeps its 16 px between two columns */
+  --corner-mark: 20px; /* the mark of the answer on the corner of a tile without its number */
+  --card-min: 136px;
+  --card-pad: 16px 18px 20px;
+  --fuse: 8px;
+  --key: 32px;
+  --glyph: 24px;
+  --glyph-chip: 22px;
+  --glyph-small: 20px;
+  --glyph-time: 24px;
+  --glyph-price: 16px;
+  --result-icon: 28px;
+  --stamp: 28px;
+  --stamp-sticker: 38px;
+  --chip-height: 40px;
+  --chip-inset: 10px; /* chips on the scene from its corners */
+  --price-height: 24px;
+  --lifeline-min: 84px;
+  --lifeline-pad: 12px;
+  --title-max: 560px;
+  --wallet-height: 36px;
+  --coin-wallet: 22px;
+  --spinner: 22px;
+  --spinner-stroke: 3px;
+}
+
+/* A narrow phone (up to 389 px): two helps with their prices and the time share the row. */
+@media (max-aspect-ratio: 1/1) and (max-width: 24.3125rem) {
   :root {
-    --text-bar: 0.9375rem; /* 15 px */
-    --tracking-caps: 0.04em;
+    --type-choice: 16px;
+    --type-key: 15px;
+    --key: 28px;
+    --tile-padding: 8px;
+    --key-gap: 6px;
+    --tight-tile-padding: 2px;
+    --tight-tracking: -0.03em;
+    --tight-radius: 16px;
+    --tight-gap: 8px 6px; /* between the rows and the columns of the tiles */
+    --tight-primary-hit: 52px;
+    --type-price: 13px;
+    --glyph-price: 14px;
+    --price-height: 20px;
+    --lifeline-pad: 10px;
+  }
+}
+
+/* A short phone (an SE at 320 x 568) trades height for a slimmer bar, trail and tiles, so the helps stay in view. */
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+  :root {
+    --bar-gap: 8px;
+    --bar-height: 48px;
+    --bar-bottom: max(8px, env(safe-area-inset-bottom));
+    --pill-height: 44px;
+    --trail-height: 32px;
+    --route-dot: 20px;
+    --route-dot-now: 26px;
+    --icon-hit: 44px;
+    --tile-row: 52px;
+    --tile-padding: 4px;
+    --key-gap: 4px;
+    --scene-min: 64px;
+    --scene-phone-room: 424px; /* on 320 × 568 a scene of 144 px beside a two-line question and two rows of tiles */
+    --card-min: 126px;
+    --card-pad: 10px 14px 14px;
+    --type-question: 18px;
+    --type-choice: 16px;
+    --leading-choice: 1.1;
+    --type-key: 13px;
+    --key: 24px;
+    --type-verdict: 19px;
+    --type-sentence: 14px;
+    --leading-sentence: 1.3;
+    --type-count: 13px;
+    --type-caption: 13px;
+  }
+}
+
+/* Landscape frames (every ratio from 1:1): scene on the left sized by the height, panel on the right. */
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --bar-gap: 8px;
+    --bar-height: 60px;
+    --bar-bottom: max(10px, env(safe-area-inset-bottom));
+    --pill-height: 44px;
+    --route-dot: 18px;
+    --route-dot-now: 24px;
+    --icon-hit: 44px;
+    --primary-hit: 48px;
+    --col-gap: 16px;
+    --panel-min: 260px;
+    --panel-max: 720px;
+    --scene-floor: 320px;
+    --compact-tile-row: 44px;
+    --compact-card-pad: 8px 16px 14px;
+    --compact-leading-question: 1.15;
+    --tile-row: clamp(44px, 14dvh, 64px);
+    --tile-padding: 6px 10px 6px 6px;
+    --key-gap: 6px;
+    --card-min: 0px;
+    --card-pad: 12px 16px 16px;
+    --key: 28px;
+    --type-key: 15px;
+    --type-question: clamp(18px, 4.8dvh, 22px);
+    --type-choice: 16px;
+    --type-verdict: 20px;
+    --type-sentence: 16px;
+    --leading-sentence: 1.38;
+    --type-city: 16px;
+    --type-chip: 13px;
+    --type-streak: 15px;
+    --type-sticker: 14px;
+    --type-time: 16px;
+    --type-primary: 17px;
+    --glyph-time: 20px;
+    --chip-height: 36px;
+    --chip-inset: 8px;
+    --stamp-sticker: 32px;
+    --lifeline-min: 72px;
+    --lifeline-pad: 12px;
+    --radius-tile: 16px;
+    --radius-scene: 20px;
+  }
+}
+
+/* A medium landscape frame (tablet, CrazyGames 1077 x 606) has room for one column of tiles. */
+@media (min-aspect-ratio: 1/1) and (min-height: 560px) {
+  :root {
+    --tile-row: clamp(52px, 10.5dvh, 72px);
+  }
+}
+
+/* The smallest landscape frames are compact; a paid help stacks its name over its price. */
+@media (min-aspect-ratio: 1/1) and (max-height: 380px) {
+  :root {
+    --bar-height: 48px;
+    --bar-bottom: max(8px, env(safe-area-inset-bottom));
+    --card-pad: 8px 12px 12px;
+    --col-gap: 12px;
+    --panel-min: 316px;
+    --scene-floor: 50dvh;
+    --compact-key: 20px;
+    --compact-key-gap: 4px;
+    --compact-tile-padding: 2px 4px;
+    --bare-tile-padding: 2px 10px;
+    --tight-tile-padding: 2px 4px;
+    --compact-gap: 6px;
+    --compact-primary-hit: 44px;
+    --compact-card-pad: 6px 12px 10px;
+    --compact-leading-question: 1.15;
+    --tile-row: 48px;
+    --tile-padding: 4px 6px;
+    --leading-choice: 1.15;
+    --key: 24px;
+    --type-key: 14px;
+    --type-price: 13px;
+    --glyph-price: 14px;
+    --price-height: 20px;
+    --lifeline-pad: 10px;
+  }
+}
+
+/* A computer: big scene by the height, a panel with normal-size tiles in one column. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --bar-side: 32px;
+    --bar-gap: 16px;
+    --bar-height: 84px;
+    --bar-bottom: 24px;
+    --pill-height: 56px;
+    --route-dot: 28px;
+    --route-dot-now: 36px;
+    --icon-hit: 56px;
+    --primary-hit: 64px;
+    --col-gap: 32px;
+    --panel-min: 480px;
+    --panel-max: 736px;
+    --tile-row-min: 72px;
+    --tile-row-max: 120px;
+    --tile-room: 476px; /* the height of a computer frame kept for everything but the four tiles */
+    --tile-row: clamp(var(--tile-row-min), calc((100dvh - var(--tile-room)) / 4), var(--tile-row-max));
+    --tile-padding: 10px 24px 10px 14px;
+    --key-gap: 16px;
+    --card-pad: 20px 28px 24px;
+    --fuse: 10px;
+    --key: 44px;
+    --snug-tile-row: 60px;
+    --snug-tile-padding: 8px 24px 8px 12px;
+    --snug-key: 40px;
+    --compact-type-choice: 20px;
+    --compact-leading-choice: 1.15;
+    --compact-type-question: 28px;
+    --compact-tile-row: 52px;
+    --compact-tile-padding: 6px 18px 6px 10px;
+    --bare-tile-padding: 6px 18px;
+    --tight-tile-padding: 6px 12px;
+    --compact-key: 34px;
+    --compact-type-key: 18px;
+    --compact-key-gap: 12px;
+    --compact-card-pad: 14px 24px 20px;
+    --type-key: 22px;
+    --type-question: 34px;
+    --leading-question: 1.2;
+    --type-choice: 24px;
+    --type-verdict: 28px;
+    --type-sentence: 19px;
+    --leading-sentence: 1.4;
+    --type-city: 20px;
+    --type-count: 16px;
+    --type-level: 15px;
+    --type-chip: 17px;
+    --type-streak: 20px;
+    --type-note: 18px;
+    --type-sticker: 19px;
+    --type-sticker-note: 15px;
+    --type-time: 22px;
+    --type-control: 19px;
+    --type-primary: 22px;
+    --type-price: 17px;
+    --type-sheet-title: 32px;
+    --type-wallet: 18px;
+    --glyph-time: 28px;
+    --glyph-price: 20px;
+    --result-icon: 34px;
+    --stamp: 34px;
+    --stamp-sticker: 52px;
+    --chip-height: 48px;
+    --chip-inset: 14px;
+    --price-height: 28px;
+    --lifeline-min: 120px;
+    --lifeline-pad: 22px;
+    --title-max: 760px;
+    --wallet-height: 40px;
+    --coin-wallet: 26px;
+    --radius-tile: 22px;
+    --radius-sheet: 28px;
+    --radius-scene: 24px;
+  }
+}
+
+/*
+ * Game summary (WP-V2, STYLE § Rozvržení "Souhrn"). Phone upright first; the frames below change only what they list.
+ * Media conditions cannot read custom properties, so the frame limits are written out as in the blocks above.
+ */
+:root {
+  --summary-gap: 10px;
+  --summary-star: 46px;
+  --summary-star-mid: 58px;
+  --summary-star-lift: 8px;
+  --summary-star-stroke: 1.5;
+  --summary-score: 56px;
+  --summary-score-of: 26px;
+  --summary-pad: 14px 16px;
+  --summary-fact-height: 34px;
+  --summary-fact-type: 14px;
+  --summary-fact-icon: 18px;
+  --summary-coin: 36px;
+  --summary-earned: 20px;
+  --summary-balance: 14px;
+  --summary-double-hit: 44px; /* never under the 44 px of a control */
+  --summary-double-type: 15px;
+  --summary-reward-hit: 48px;
+  --summary-reward-name: 15px;
+  --summary-reward-note: 13px;
+  --summary-coins-pad: 12px 14px;
+  --summary-city-pic: 28px;
+  --summary-city-row: 32px;
+  --summary-city-type: 15px;
+  --summary-mark: 20px;
+  --summary-gain-type: 14px;
+  --summary-gain-note: 13px;
+  --summary-gain-stamp: 34px;
+  --summary-goal-type: 14px;
+  --summary-wall-name: 13px;
+  --summary-star-jump: 420ms; /* FEEL § Souhrn hry: each star, one after another after the screen came in */
+  --summary-star-step: 180ms;
+  --summary-label: rgb(18 50 77 / 82%); /* the name under a city of the gallery wall */
+  --summary-pic-shadow: 0 8px 14px -6px rgb(0 0 0 / 50%);
+  --summary-text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+  --summary-tilt: -2deg;
+  --summary-tilt-other: 1.5deg;
+}
+
+/* A landscape frame: result and coins on the left, the journey and the news on the right. */
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --summary-gap: 8px;
+    --summary-star: 48px;
+    --summary-star-mid: 60px;
+    --summary-score: 64px;
+    --summary-pad: 14px 16px;
+    --summary-fact-height: 30px;
+    --summary-fact-type: 13px;
+    --summary-fact-icon: 16px;
+    --summary-coin: 30px;
+    --summary-earned: 18px;
+    --summary-balance: 13px;
+    --summary-double-type: 14px;
+    --summary-reward-hit: 44px;
+    --summary-coins-pad: 10px 12px;
+    --summary-gain-type: 13px;
+    --summary-gain-stamp: 32px;
+    --summary-goal-type: 13px;
+    --summary-wall-name: 13px;
+  }
+}
+
+/* A low frame (height under 30rem, K15): the summary column holds result, coins and actions in 384 px. */
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  :root {
+    --summary-star: 40px;
+    --summary-star-mid: 50px;
+    --summary-star-lift: 6px;
+    --summary-score: 52px;
+    --summary-score-of: 22px;
+    --summary-pad: 10px 14px;
+    --summary-city-row: 26px;
+    --summary-coins-pad: 6px 8px 6px 12px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 400px) {
+  :root {
+    --summary-city-pic: 25px;
+    --summary-city-row: 25px;
+  }
+}
+
+/* The smallest frames are compact. */
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  :root {
+    --summary-star: 32px;
+    --summary-star-mid: 40px;
+    --summary-score: 44px;
+    --summary-score-of: 20px;
+    --summary-pad: 10px 12px;
+    --summary-fact-height: 28px;
+    --summary-city-pic: 22px;
+    --summary-city-type: 13px;
+    --summary-gain-type: 13px;
+    --summary-gain-stamp: 26px;
+    --summary-coins-pad: 2px 8px 2px 10px;
+    --summary-coin: 26px;
+  }
+}
+
+/* A computer: the gallery wall on the left, the result column on the right. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --summary-gap: 16px;
+    --summary-star: 68px;
+    --summary-star-mid: 86px;
+    --summary-star-lift: 14px;
+    --summary-score: 96px;
+    --summary-score-of: 40px;
+    --summary-pad: 22px 26px;
+    --summary-fact-height: 40px;
+    --summary-fact-type: 16px;
+    --summary-fact-icon: 18px;
+    --summary-earned: 24px;
+    --summary-balance: 16px;
+    --summary-double-hit: 52px;
+    --summary-double-type: 17px;
+    --summary-reward-hit: 56px;
+    --summary-reward-name: 17px;
+    --summary-reward-note: 15px;
+    --summary-coins-pad: 16px 18px;
+    --summary-mark: 36px;
+    --summary-gain-type: 17px;
+    --summary-gain-note: 15px;
+    --summary-gain-stamp: 54px;
+    --summary-goal-type: 17px;
+    --summary-wall-name: 18px;
+  }
+}
+
+/*
+ * Screens outside the game, shared (STYLE § Obrazovky mimo hru, Společné části). The bar, the tiles and the type come
+ * from the game tokens above; these are the sizes only the cards, rows and windows of the other screens use.
+ */
+:root {
+  --screen-gap: 12px; /* between the cards of a screen */
+  --screen-title-max: 100%; /* the pill of the bar: it fills the room between the buttons on a phone */
+  --row-height: 52px;
+  --row-switch-height: 56px;
+  --row-indent: 16px; /* the separator starts this far from the left */
+  --type-section: 13px;
+  --tracking-section: 0.08em;
+  --star-size: 20px;
+  --more-fade: 56px;
+  --more-ring: 36px;
+  --more-glyph: 20px;
+  --more-inset: 4px;
+  --window-pad: 20px;
+  --window-margin: 12px;
+  --window-narrow: 448px;
+  --window-medium: 560px;
+  --window-button: 44px;
+  --window-gap: 12px;
+  --type-window-text: 16px;
+  --type-window-question: 22px;
+  --window-head-pad: 16px 16px 0 20px;
+  --window-head-gap: 10px;
+  --window-part-gap: 16px; /* between the parts of a window's body: the groups of the settings, a question and its text */
+  --bar-home-pad: 16px;
+  --bar-title-pad: 18px;
+  --mist-radius: 18px; /* a group of rows inside a card */
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --screen-gap: 10px;
+    --screen-title-max: 560px;
+    --bar-title-pad: 16px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --screen-gap: 16px;
+    --screen-title-max: 760px;
+    --row-height: 56px;
+    --row-switch-height: 64px;
+    --type-section: 15px;
+    --star-size: 26px;
+    --window-pad: 32px;
+    --window-button: 56px;
+    --window-gap: 16px;
+    --type-window-text: 18px;
+    --type-window-question: 22px;
+    --window-head-pad: 24px 24px 0 32px;
+    --window-head-gap: 12px;
+    --window-part-gap: 20px;
+    --bar-home-pad: 22px;
+    --bar-title-pad: 24px;
+  }
+}
+
+/* Title (STYLE § Úvod): a glass panel over the illustrations. Phone upright first, then landscape, short landscape, computer. */
+:root {
+  --title-inset: 12px; /* from the sides and the bottom of a phone held upright */
+  --title-radius: 28px;
+  --title-panel-width: 100%;
+  --title-pad: 20px 16px 16px;
+  --title-gap: 12px;
+  --type-logo: 40px;
+  --route-width: 132px;
+  --route-plane: 18px;
+  --type-progress: 15px;
+  --title-glyph: 18px;
+  --type-title-menu: 16px;
+  --title-menu-gap: 12px 10px;
+  --title-progress-gap: 4px 12px;
+  --title-progress-pad: 2px 4px 0;
+  --tracking-logo-b: 0.1em;
+  --boot-text: 15px;
+  --boot-error-text: 16px;
+  --boot-route-width: 180px;
+  --type-notice: 15px;
+  --notice-max: none;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --title-inset: 16px;
+    --title-panel-width: 360px;
+    --title-pad: 14px 16px;
+    --title-gap: 10px;
+    --type-logo: 28px;
+    --type-progress: 13px;
+    --title-glyph: 16px;
+    --type-title-menu: 15px;
+    --title-menu-gap: 10px 8px;
+  }
+}
+
+/* A low frame trades air for height, so the panel shows whole (640 x 360 and 844 x 390 hold everything). */
+@media (min-aspect-ratio: 1/1) and (max-height: 399px) {
+  :root {
+    --title-pad: 10px 16px;
+    --title-gap: 6px;
+  }
+}
+
+/* The smallest landscape frames: three columns of smaller tiles, no route line. */
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  :root {
+    --title-panel-width: 460px;
+    --title-pad: 8px 12px;
+    --title-gap: 8px;
+    --type-title-menu: 14px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --title-inset: 48px;
+    --title-radius: 32px;
+    --title-panel-width: 464px;
+    --title-pad: 36px 28px 28px;
+    --title-gap: 16px;
+    --type-logo: 52px;
+    --route-width: 180px;
+    --type-progress: 16px;
+    --title-glyph: 20px;
+    --type-title-menu: 18px;
+    --title-menu-gap: 14px 12px;
+    --title-progress-gap: 6px 16px;
+    --title-progress-pad: 4px 6px 0;
+    --boot-text: 17px;
+    --boot-error-text: 18px;
+    --boot-route-width: 240px;
+    --type-notice: 17px;
+    --notice-max: 760px;
+  }
+}
+
+/* Levels (STYLE § Úrovně): a phone has the picture beside the text, landscape and a computer three tall cards. */
+:root {
+  --level-art: 88px;
+  --level-art-radius: 16px;
+  --type-level-name: 26px;
+  --type-level-facts: 14px;
+  --type-level-best: 15px;
+  --type-level-condition: 15px;
+  --level-lock-ring: 40px;
+  --level-art-min: 64px;
+  --levels-max: 1200px;
+  --ledge-locked: rgb(18 50 77 / 20%);
+  --type-levels-intro: 15px;
+  --levels-intro-pad: 12px 16px;
+  --levels-intro-radius: 20px;
+  --level-pad: 14px;
+  --level-gap: 12px 14px;
+  --level-radius: 24px;
+  --level-list-gap: 14px;
+  --level-condition-pad: 14px;
+  --level-lock-glyph: 22px;
+  --art-desaturate: 0.85;
+  --art-locked-opacity: 0.75;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --type-level-name: 22px;
+    --type-level-facts: 13px;
+    --type-level-best: 14px;
+    --type-level-condition: 13px;
+    --type-levels-intro: 13px;
+    --levels-intro-pad: 8px 14px;
+    --level-pad: 10px;
+    --level-gap: 8px;
+    --level-radius: 20px;
+    --level-condition-pad: 10px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --type-level-name: 36px;
+    --type-level-facts: 16px;
+    --type-level-best: 18px;
+    --type-level-condition: 17px;
+    --level-lock-ring: 64px;
+    --level-art-min: 160px;
+    --type-levels-intro: 17px;
+    --levels-intro-pad: 14px 20px;
+    --level-pad: 16px;
+    --level-gap: 16px;
+    --level-radius: 28px;
+    --level-condition-pad: 18px;
+    --level-lock-glyph: 32px;
+  }
+}
+
+/* Settings (STYLE § Nastavení). */
+:root {
+  --segment-height: 44px;
+  --type-segment: 16px;
+  --type-setting: 17px;
+  --type-setting-note: 14px;
+  --switch-width: 52px;
+  --switch-height: 32px;
+  --switch-thumb: 22px;
+  --segment-pad: 4px;
+  --segment-glyph: 18px;
+  --switch-pad: 14px; /* right of a switch */
+  --switch-indent: 16px; /* left of its name */
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --segment-height: 52px;
+    --type-segment: 18px;
+    --switch-pad: 18px;
+    --switch-indent: 20px;
+    --type-setting: 19px;
+    --type-setting-note: 16px;
+  }
+}
+
+/*
+ * Map, city detail, question from the map, collection, postcard and daily challenge (STYLE § Mapa a detail města,
+ * § Sbírka, § Denní výzva). Phone upright first, then landscape, then a computer.
+ */
+:root {
+  --postcard: #9a5a2c;
+  --gold-deep: #b07a1c;
+  --sea: #cfe2f0;
+  --flight-coast: rgb(18 50 77 / 28%);
+  --map-pip-gold: #e9b04f; /* brighter than the gold stamp, so the dot is not taken for the postcard beside it */
+  --map-pip-gold-edge: #7a5719;
+  --stamp-empty: #e0e9f0; /* a stamp not collected yet */
+  --land-edge: rgb(18 50 77 / 28%);
+  --focus-room: 16px; /* what a focus ring of a row in a scroller needs around it */
+  --map-sheet-pad: 6px;
+  --map-frame-radius: 18px;
+  --map-ratio: 314 / 316.5;
+  --map-hit: 44px;
+  --map-dot: 30px;
+  --map-dot-complete: 26px;
+  --type-map-dot: 16px;
+  --map-pip: 7px;
+  --map-group-height: 36px;
+  --map-group-pad: 6px; /* narrow, so on a phone the words stay on one line (see drawPoints in map.ts) */
+  --type-map-group: 14px;
+  --type-map-label: 13px;
+  --map-edge: 8px; /* the zoom-out button from the edge of the frame */
+  --zoom-out-height: 44px;
+  --type-zoom-out: 15px;
+  --map-key-mark: 80px;
+  --legend-pad: 12px 16px;
+  --type-legend: 14px;
+  --type-map-empty: 16px;
+  --map-side-width: clamp(300px, 42vw, 568px);
+  --type-city-row: 17px;
+  --type-city-count: 15px;
+  --stamp-row: 20px;
+  --stamp-line: 32px;
+  --stamp-line-column: 48px;
+  --stamp-rule: 16px;
+  --type-stamp-name: 16px;
+  --type-stamp-condition: 14px;
+  --type-stamp-state: 15px;
+  --city-art: 128px;
+  --type-city-score: 48px;
+  --type-city-score-total: 24px;
+  --type-city-word: 16px;
+  --city-tile: 48px;
+  --city-tile-radius: 14px;
+  --city-tile-gap: 10px;
+  --city-level-column: 72px;
+  --type-city-level: 15px;
+  --type-tile-unplayed: 18px;
+  --type-tile-legend: 14px;
+  --type-city-hint: 15px;
+  --tile-legend-mark: 20px;
+  --postcard-radius: 18px;
+  --postcard-shadow: 0 14px 24px -14px rgb(0 0 0 / 55%);
+  --review-radius: 20px;
+  --review-answer-mark: 32px;
+  --type-review-verdict: 18px;
+  --review-verdict-mark: 28px;
+  --type-review-question: 22px;
+  --type-review-label: 13px;
+  --type-review-answer: 17px;
+  --type-review-sentence: 16px;
+  --window-city-width: var(--window-medium);
+  --window-review-width: var(--window-medium);
+  --window-postcard-width: var(--window-medium);
+  --collection-columns: 2;
+  --collection-gap: 12px;
+  --type-collection-count: 22px;
+  --type-collection-rules: 14px;
+  --postcard-card-radius: 20px;
+  --postcard-card-pad: 8px 8px 10px;
+  --postcard-card-gap: 8px;
+  --postcard-card-inset: 8px;
+  --type-postcard-name: 18px;
+  --card-tag-height: 26px;
+  --type-card-tag: 13px;
+  --daily-pad: 16px;
+  --daily-radius: 24px;
+  --daily-gap: 14px;
+  --calendar-width: 72px;
+  --calendar-radius: 14px;
+  --type-calendar-top: 13px;
+  --type-calendar-day: 32px;
+  --type-calendar-month: 13px;
+  --type-daily-heading: 28px;
+  --daily-stop: 44px;
+  --type-daily-stop: 19px;
+  --daily-stop-glyph: 22px;
+  --daily-route-gap: 10px;
+  --type-daily-level: 17px;
+  --type-daily-time: 15px;
+  --type-daily-state: 16px;
+  --type-daily-fact: 15px;
+  --type-daily-value: 17px;
+  --daily-fact-height: 52px;
+  --daily-fact-glyph: 20px;
+  --type-daily-note: 14px;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --collection-columns: 4;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --map-sheet-pad: 8px;
+    --map-frame-radius: 22px;
+    --map-hit: 48px;
+    --map-dot: 36px;
+    --map-dot-complete: 30px;
+    --type-map-dot: 19px;
+    --map-pip: 8px;
+    --map-group-height: 40px;
+    --map-group-pad: 12px;
+    --type-map-group: 16px;
+    --zoom-out-height: 56px;
+    --type-zoom-out: 18px;
+    --legend-pad: 16px 20px;
+    --type-legend: 15px;
+    --type-map-empty: 17px;
+    --map-side-width: 568px;
+    --type-city-row: 19px;
+    --type-city-count: 17px;
+    --stamp-row: 24px;
+    --stamp-line: 40px;
+    --type-stamp-name: 18px;
+    --type-stamp-condition: 15px;
+    --city-art: 280px;
+    --type-city-score: 64px;
+    --city-tile: 64px;
+    --city-tile-radius: 16px;
+    --city-tile-gap: 12px;
+    --city-level-column: 96px;
+    --type-city-level: 18px;
+    --type-tile-legend: 17px;
+    --type-city-hint: 17px;
+    --postcard-shadow: 0 18px 28px -16px rgb(0 0 0 / 55%);
+    --review-answer-mark: 44px;
+    --type-review-verdict: 22px;
+    --type-review-question: 30px;
+    --type-review-label: 15px;
+    --type-review-answer: 22px;
+    --type-review-sentence: 18px;
+    --window-city-width: 1040px;
+    --window-review-width: 960px;
+    --window-postcard-width: 900px;
+    --collection-columns: 7;
+    --collection-gap: 16px;
+    --type-collection-count: 26px;
+    --type-collection-rules: 16px;
+    --postcard-card-radius: 22px;
+    --postcard-card-pad: 10px 10px 12px;
+    --postcard-card-gap: 10px;
+    --postcard-card-inset: 6px;
+    --type-postcard-name: 20px;
+    --daily-pad: 32px 40px;
+    --daily-radius: 32px;
+    --daily-gap: 28px;
+    --calendar-width: 120px;
+    --calendar-radius: 20px;
+    --type-calendar-top: 15px;
+    --type-calendar-day: 56px;
+    --type-calendar-month: 16px;
+    --type-daily-heading: 48px;
+    --daily-stop: 72px;
+    --type-daily-stop: 30px;
+    --daily-stop-glyph: 34px;
+    --type-daily-level: 22px;
+    --type-daily-time: 18px;
+    --type-daily-state: 19px;
+    --type-daily-fact: 17px;
+    --type-daily-value: 20px;
+    --daily-fact-height: 56px;
+    --type-daily-note: 16px;
+  }
+}
+
+/*
+ * Shop and daily reward (WP-V3, STYLE § Obchod and § Denní odměna). Phone upright first; the frames below change only
+ * what they list. Media conditions cannot read custom properties, so the frame limits are written out as above.
+ */
+:root {
+  --shop-gap: 10px;
+  --shop-preview-pad: 10px;
+  --shop-scene: 156px;
+  --shop-route-dot: 24px;
+  --shop-card-pad: 12px;
+  --shop-catalog-pad: 12px;
+  --shop-question: 16px;
+  --shop-section-gap: 10px;
+  --shop-heading-gap: 8px;
+  --shop-tile-gap: 8px;
+  --shop-tile-height: 108px;
+  --shop-tile-pad: 6px 2px;
+  --shop-tile-radius: 18px;
+  --shop-thumb: 44px;
+  --shop-lock: 16px;
+  --shop-check: 10px;
+  --shop-using: 12.5px; /* "Používáš" with its check inside the narrowest tile */
+  --shop-ring-room: 10px; /* the focus ring with its halo (9px); at most --shop-catalog-pad and --shop-footer-gap */
+  --shop-name: 13.5px;
+  --shop-status: 14px;
+  --shop-footer-gap: 10px;
+  --shop-footer-name: 16px;
+  --shop-footer-kind: 14px;
+  --shop-action-min: 160px;
+  --shop-title-pad: 14px;
+  --title-shop-coin: 22px;
+  --daily-reward-gap: 10px;
+  --daily-day-height: 78px;
+  --daily-day-radius: 18px;
+  --daily-day-label: 15px;
+  --daily-day-amount: 22px;
+  --daily-coin: 24px;
+  --daily-tick: 26px;
+  --daily-gift: 40px;
+  --type-daily-reward-title: 22px;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --shop-preview-col: clamp(200px, 32vw, 340px);
+    --shop-card-pad: 12px;
+    --shop-question: 17px;
+    --shop-tile-height: 100px;
+    --shop-thumb: 40px;
+    --shop-route-dot: 22px;
+    --type-daily-reward-title: var(--type-sheet-title);
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 479px) {
+  :root {
+    --type-pause-hint: 11.5px; /* one line beside the difficulty: the low card has no room for two */
+    --pause-hint-room: 58px;
+    --pause-hint-right: -8px;
+    --shop-gap: 8px;
+    --shop-preview-pad: 8px;
+    --shop-card-pad: 10px;
+    --shop-question: 15px;
+    --shop-section-gap: 10px;
+    --shop-heading-gap: 6px;
+    --shop-tile-gap: 6px;
+    --shop-tile-height: 84px;
+    --shop-tile-pad: 6px 4px;
+    --shop-tile-radius: 14px;
+    --shop-thumb: 34px;
+    --shop-name: 14px;
+    --shop-status: 14px;
+    --shop-footer-gap: 10px;
+    --shop-footer-name: 17px;
+    --shop-footer-kind: 13px;
+    --shop-route-dot: 18px;
+    --daily-reward-gap: 6px;
+    --daily-day-height: 50px;
+    --daily-day-radius: 14px;
+    --daily-day-label: 12px;
+    --daily-day-amount: 17px;
+    --daily-coin: 17px;
+    --daily-tick: 20px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 359px) {
+  :root {
+    --shop-tile-height: 74px;
+    --shop-thumb: 28px;
+    --shop-name: 13px;
+    --shop-status: 13px;
+    --shop-using: 12px;
+    --shop-route-dot: 16px;
+    --daily-day-height: 44px;
+    --daily-day-amount: 15px;
+    --daily-day-label: 11px;
+    --daily-coin: 15px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --shop-gap: 32px;
+    --shop-preview-col: 560px;
+    --shop-preview-pad: 20px;
+    --shop-scene: 330px;
+    --shop-route-dot: 32px;
+    --shop-card-pad: 20px;
+    --shop-catalog-pad: 28px;
+    --shop-question: 24px;
+    --shop-section-gap: 16px;
+    --shop-heading-gap: 10px;
+    --shop-tile-gap: 14px;
+    --shop-tile-height: 172px;
+    --shop-tile-pad: 14px 8px;
+    --shop-tile-radius: 22px;
+    --shop-thumb: 68px;
+    --shop-name: 15px;
+    --shop-status: 15px;
+    --shop-check: 16px;
+    --shop-using: 15px;
+    --shop-footer-gap: 20px;
+    --shop-footer-name: 22px;
+    --shop-footer-kind: 16px;
+    --shop-action-min: 240px;
+    --daily-reward-gap: 12px;
+    --daily-day-height: 96px;
+    --daily-day-radius: 22px;
+    --daily-day-label: 17px;
+    --daily-day-amount: 28px;
+    --daily-coin: 30px;
+    --daily-tick: 32px;
+    --daily-gift: 52px;
   }
 }

@@ -142,3 +142,48 @@ test('with a group target at most a quarter of the map wide, every city gets its
     }
   }
 })
+
+// The zoom-out button in the top left corner with the gap around it: on a phone, and on a computer with its larger targets.
+const zoomOutCorners = [
+  { device: 'a phone', widths: [280, 331, 346, 520], target: 44, groupWidth: 84, keepClear: { width: 120, height: 56 } },
+  { device: 'a computer', widths: [570, 744, 900], target: 48, groupWidth: 109, keepClear: { width: 156, height: 68 } },
+]
+
+/** Every view reached by clicks on groups from the overview, at most `depth` clicks deep, with its targets drawn around the button. */
+function zoomedViews(frame: { width: number; height: number; target: number; groupWidth: number; keepClear: { width: number; height: number } }, depth: number): MapCluster[][] {
+  const explore = (view: MapView, clusters: MapCluster[], left: number): MapCluster[][] =>
+    clusters
+      .filter((cluster) => cluster.cityIds.length > 1)
+      .flatMap((cluster) => {
+        const members = placed.filter((city) => cluster.cityIds.includes(city.cityId))
+        const zoomed = zoomView(members, view, { width: frame.width, spacing: frame.target + 8 })
+        const drawn = clusterCities(placed, zoomed, frame)
+        return [drawn, ...(left > 1 ? explore(zoomed, drawn, left - 1) : [])]
+      })
+  const overview = citiesView(placed)
+  // The whole map has no zoom-out button, so nothing is kept clear there.
+  return explore(overview, clusterCities(placed, overview, { ...frame, keepClear: undefined }), depth)
+}
+
+for (const { device, widths, target: side, groupWidth: groupSide, keepClear } of zoomOutCorners) {
+  test(`on ${device} no target of a zoomed map lies under the zoom-out button, none touch and all stay in the frame`, () => {
+    for (const width of widths) {
+      const frame = { width, height: (width * fullMapView.height) / fullMapView.width, target: side, groupWidth: groupSide, keepClear }
+      const views = zoomedViews(frame, 3)
+      assert.ok(views.length > 0, `${width} px has groups to zoom`)
+      for (const clusters of views) {
+        const boxes = clusters.map((cluster) => {
+          const half = (cluster.cityIds.length > 1 ? groupSide : side) / 2
+          return { name: cluster.cityIds.join(' '), left: cluster.x - half, right: cluster.x + half, top: cluster.y - side / 2, bottom: cluster.y + side / 2 }
+        })
+        for (const [index, box] of boxes.entries()) {
+          assert.ok(box.left >= keepClear.width - 1e-9 || box.top >= keepClear.height - 1e-9, `${box.name} at ${width} px is clear of the button`)
+          assert.ok(box.left >= -1e-9 && box.right <= width + 1e-9 && box.top >= -1e-9 && box.bottom <= frame.height + 1e-9, `${box.name} at ${width} px is inside the frame`)
+          for (const other of boxes.slice(index + 1)) {
+            assert.ok(box.right <= other.left + 1e-9 || other.right <= box.left + 1e-9 || box.bottom <= other.top + 1e-9 || other.bottom <= box.top + 1e-9, `${box.name} and ${other.name} at ${width} px do not touch`)
+          }
+        }
+      }
+    }
+  })
+}

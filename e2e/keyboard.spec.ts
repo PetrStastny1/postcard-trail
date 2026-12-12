@@ -170,7 +170,7 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await expect(control(page, 'title-daily')).toBeFocused()
   })
 
-  test('game question, result, pause, settings over the pause, zoom, skip windows and the other tab', async ({ page }) => {
+  test('game question, result, pause, settings over the pause, zoom, the skip offer and the other tab', async ({ page }) => {
     await seedGame(page, levelGame())
     await installClock(page)
     await page.goto('/?ad=cancelled')
@@ -193,12 +193,12 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await control(page, 'play-next').focus()
     await page.keyboard.press('Enter')
     await expectState(page, 'question')
-    await expect(page.locator('.play-title')).toHaveText('London · 2/10')
+    await expect(page.locator('.play-pill')).toHaveText('London Question 2 of 10')
     await expect(page.locator('.question')).toBeFocused()
     await correctChoice(page, paris.stops[1]).focus()
     await page.keyboard.press('Enter')
     await page.keyboard.press('Enter')
-    await expect(page.locator('.play-title')).toHaveText('Rome · 3/10')
+    await expect(page.locator('.play-pill')).toHaveText('Rome Question 3 of 10')
     // A pause opened while the scene still loads gains the skip once the scene shows, so wait for the question.
     await expectState(page, 'question')
 
@@ -220,13 +220,13 @@ test.describe('Tab and Shift+Tab on every screen', () => {
 
     await control(page, 'pause-skip').focus()
     await page.keyboard.press('Enter')
-    const skip = page.getByRole('dialog', { name: 'Skip with a video' })
-    await expect(control(page, 'skip-back')).toBeFocused()
-    await expectTabCycle(page, 'skip confirmation')
-    await control(page, 'skip-play').focus()
+    // Without coins the main button is disabled, so × is the first control the focus can take.
+    await expect(control(page, 'window-close')).toBeFocused()
+    await expectTabCycle(page, 'skip offer')
+    await control(page, 'help-video').focus()
     await page.keyboard.press('Space')
     await page.clock.runFor(600)
-    await expect(skip).toContainText('The video didn’t finish')
+    await expect(page.getByRole('dialog', { name: 'Video unavailable' })).toContainText('The video couldn’t be played right now')
     await expectTabCycle(page, 'skip outcome')
     await page.keyboard.press('Escape')
     await expect(pause).toBeVisible()
@@ -342,7 +342,7 @@ test.describe('keys 1–4', () => {
     const marked = await page.locator('.choice.is-correct, .choice.is-wrong').count()
     for (const key of ['1', '2', '3', '4']) await page.keyboard.press(key)
     await expect(page.locator('.choice.is-correct, .choice.is-wrong')).toHaveCount(marked)
-    await expect(page.locator('.play-title')).toHaveText('Paris · 1/10')
+    await expect(page.locator('.play-pill')).toHaveText('Paris Question 1 of 10')
   })
 
   test('a key presses the choice in its shown position', async ({ page }) => {

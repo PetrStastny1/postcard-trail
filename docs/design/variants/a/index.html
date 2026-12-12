@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Varianta A · Přístav ve hře · Postcard Trail</title>
+<style>
+/* Design prototype only: developers copy the look, never this code. */
+@font-face {
+  font-family: "Postcard Serif";
+  src: url("../../../../public/fonts/postcard-serif.woff2") format("woff2");
+  font-weight: 600 700;
+  ascent-override: 93%;
+  descent-override: 27%;
+}
+:root {
+  --paper: #F7F2E8;
+  --paper-deep: #ECE2CF;
+  --surface: #FFFDF8;
+  --mat: #FFFAF0;
+  --sky: #E4EFF6;
+  --ink: #12324D;
+  --ink-soft: #445A6E;
+  --sea: #1F5F8A;
+  --sea-deep: #143F5E;
+  --accent: #E9B04F;
+  --accent-ledge: #B07A1C;
+  --gold-text: #7A5719;
+  --gold-line: #B98A3E;
+  --correct: #1D6B45;
+  --correct-ledge: #124A2F;
+  --wrong: #A83A32;
+  --silver: #6B7788;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
+  --font-display: "Postcard Serif", Georgia, serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --hud: 56px;
+  --gap: 12px;
+  --side: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font-text);
+  color: var(--ink);
+  background:
+    radial-gradient(120% 60% at 50% 0%, #FFFDF6 0%, transparent 60%),
+    var(--paper);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.screen { display: none; height: 100dvh; }
+body[data-screen="game"] .play, body[data-screen="answer"] .play { display: flex; }
+body[data-screen="result"] .summary { display: flex; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--paper); }
+
+/* Chunky controls: a face on a ledge that sinks on press. */
+.btn {
+  --face: var(--surface); --rim: var(--sea); --ledge: var(--sea-deep);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 18px; border-radius: 16px;
+  background: var(--face); border: 2px solid var(--rim);
+  box-shadow: 0 4px 0 var(--ledge);
+  font-weight: 650; font-size: 16px;
+  transition: transform 90ms var(--ease), box-shadow 90ms var(--ease), background 120ms;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ledge); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ledge); }
+.btn.primary { --face: var(--accent); --rim: var(--accent-ledge); --ledge: var(--accent-ledge); color: var(--ink); font-size: 18px; min-height: 56px; }
+.icon-btn { width: 48px; min-width: 48px; padding: 0; border-radius: 50%; }
+
+/* ---------- HUD ---------- */
+.hud { display: flex; align-items: center; gap: 12px; height: var(--hud); padding: 0 var(--side); flex: none; }
+.where { flex: 1; text-align: center; line-height: 1.1; }
+.where .city { display: block; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: .06em; text-transform: uppercase; }
+.where .sub { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+.lvl { color: var(--gold-text); font-weight: 750; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+
+/* Route of the game: ten stops on a dashed travel line. */
+.route { list-style: none; margin: 0; padding: 0 var(--side); height: 40px; display: flex; align-items: center; justify-content: space-between; position: relative; flex: none; }
+.route::before { content: ""; position: absolute; left: calc(var(--side) + 12px); right: calc(var(--side) + 12px); top: 50%; border-top: 2px dashed var(--gold-line); }
+.route li { position: relative; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.route li svg.i { width: 14px; height: 14px; stroke-width: 3; }
+.route .ok { background: var(--correct); }
+.route .no { background: var(--wrong); }
+.route .now { width: 34px; height: 34px; background: var(--accent); color: var(--ink); border: 2px solid var(--accent-ledge); box-shadow: 0 0 0 4px rgba(233,176,79,.28); }
+.route .now svg.i { width: 18px; height: 18px; stroke-width: 2; }
+body[data-screen="answer"] .route .now { background: var(--correct); border-color: var(--correct-ledge); color: #fff; box-shadow: 0 0 0 4px rgba(29,107,69,.22); }
+body[data-screen="answer"][data-outcome="wrong"] .route .now { background: var(--wrong); border-color: #7A2822; }
+.route .now .plane, body[data-screen="answer"] .route .now .tick { display: block; }
+.route .now .tick, body[data-screen="answer"] .route .now .plane { display: none; }
+
+/* ---------- Play ---------- */
+.play { flex-direction: column; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.stage { flex: 1; display: flex; flex-direction: column; gap: var(--gap); padding: 4px var(--side) 0; min-height: 0; }
+.frame {
+  position: relative; margin: 0; align-self: center;
+  width: min(100%, calc(100dvh - 470px)); aspect-ratio: 1;
+  padding: 6px; border-radius: 14px; background: var(--mat);
+  border: 1px solid var(--gold-line);
+  box-shadow: inset 0 0 0 5px var(--mat), inset 0 0 0 6px rgba(185,138,62,.55), 0 10px 24px -10px rgba(18,50,77,.35);
+}
+.frame img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 9px; }
+.timer {
+  position: absolute; left: -10px; top: -10px; width: 60px; height: 60px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--sea); box-shadow: 0 4px 0 var(--sea-deep);
+  display: grid; place-items: center;
+}
+.timer svg { position: absolute; inset: 3px; width: 50px; height: 50px; transform: rotate(-90deg); }
+.timer circle { fill: none; stroke-width: 5; }
+.timer .track { stroke: var(--sky); }
+.timer .left { stroke: var(--sea); stroke-linecap: round; stroke-dasharray: 141.4; stroke-dashoffset: 42; }
+.timer b { font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1; }
+.streak {
+  position: absolute; right: -8px; top: -10px; height: 40px; padding: 0 14px 0 10px; border-radius: 20px;
+  background: var(--ink); color: #fff; display: flex; align-items: center; gap: 6px; font-weight: 750; font-size: 16px;
+  box-shadow: 0 4px 0 #0A1E30;
+}
+.streak svg.i { color: var(--accent); width: 20px; height: 20px; }
+.streak .n5, body[data-screen="answer"] .streak .n4 { display: none; }
+body[data-screen="answer"] .streak .n5 { display: inline; }
+body[data-outcome="wrong"] .streak { display: none; }
+.enlarge { position: absolute; right: 14px; bottom: 14px; background: var(--surface); box-shadow: 0 0 0 3px rgba(255,253,248,.85), 0 4px 0 var(--sea-deep); }
+body[data-screen="answer"] .enlarge { bottom: auto; top: 14px; right: auto; left: 60px; }
+
+/* Postmark stamped over the scene after the answer. */
+.postmark {
+  position: absolute; right: 18px; top: 26px; width: 124px; height: 124px; border-radius: 50%;
+  border: 5px double var(--correct); color: var(--correct); background: rgba(255,250,240,.9);
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  transform: rotate(-12deg); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 12px;
+}
+.postmark .big { font-family: var(--font-display); font-size: 17px; letter-spacing: .02em; }
+.postmark svg.i { width: 30px; height: 30px; stroke-width: 3; }
+.postmark .waves { position: absolute; right: 100%; top: 34px; width: 70px; height: 46px; margin-right: -6px; stroke: var(--correct); stroke-width: 3; fill: none; }
+body[data-screen="answer"] .postmark { display: flex; animation: slam 420ms var(--spring) both; }
+body[data-outcome="wrong"] .postmark { border-color: var(--wrong); color: var(--wrong); }
+body[data-outcome="wrong"] .postmark .waves { stroke: var(--wrong); }
+@keyframes slam { 0% { opacity: 0; transform: rotate(-30deg) scale(1.8); } 60% { opacity: 1; } 100% { opacity: 1; transform: rotate(-12deg) scale(1); } }
+
+/* Phone: the place sentence is the postcard's caption. */
+.caption {
+  position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 12px 14px 12px;
+  background: rgba(255,250,240,.96); border-top: 1px solid var(--gold-line); border-radius: 0 0 9px 9px;
+  font-size: 15px; line-height: 1.4; display: none;
+}
+body[data-screen="answer"] .caption { display: block; animation: rise 320ms var(--ease) 120ms both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.panel { display: flex; flex-direction: column; gap: var(--gap); flex: 1; min-height: 0; }
+.question { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 700; }
+
+/* Postage stamp: perforated edge from a mask, no artwork needed. */
+.stamp {
+  --size: 28px; width: var(--size); height: calc(var(--size) * 1.18); padding: 3px; flex: none;
+  background: var(--silver); display: grid; place-items: center; color: #fff;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
+          mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 2.2px at 3px 3px, #0000 96%, #000) -3px -3px / 6px 6px;
+}
+.stamp svg.i { width: 60%; height: 60%; }
+.stamp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* The stake card turns into the reward in the same place. */
+.stake {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 14px 6px 10px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--gold-line); font-size: 14px; color: var(--ink-soft); font-weight: 650;
+}
+.stake .stamp { --size: 34px; }
+.stake-text { display: none; line-height: 1.25; }
+.stake-text b { display: block; color: var(--ink); font-size: 16px; }
+body[data-screen="game"] .stake .s-play, body[data-screen="answer"][data-outcome="right"] .stake .s-won, body[data-screen="answer"][data-outcome="wrong"] .stake .s-kept { display: block; }
+.pips { margin-left: auto; display: flex; gap: 6px; }
+.pips i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--silver); }
+.pips i.on { background: var(--silver); }
+body[data-screen="answer"][data-outcome="right"] .pips i { background: var(--silver); }
+body[data-screen="answer"][data-outcome="right"] .stake {
+  background: linear-gradient(100deg, #FBE7BF, #FFFAF0 70%); border: 2px solid var(--accent-ledge); color: var(--gold-text);
+  animation: reward 550ms var(--spring) 200ms both;
+}
+body[data-screen="answer"][data-outcome="right"] .stake::after { content: ""; position: absolute; left: -6px; top: 50%; width: 64px; height: 64px; margin-top: -32px; border-radius: 50%; background: repeating-conic-gradient(rgba(233,176,79,.55) 0 10deg, transparent 10deg 30deg); z-index: -1; }
+body[data-screen="answer"][data-outcome="right"] .stake .stamp { transform: rotate(-8deg) scale(1.12); }
+@keyframes reward { from { transform: scale(.85); } to { transform: none; } }
+
+.choices { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(60px, 1fr); gap: 10px; }
+.choice {
+  --face: var(--surface); --rim: var(--sea); --ledge: var(--sea-deep);
+  justify-content: flex-start; text-align: left; height: auto; padding: 8px 12px 8px 8px; font-size: 17px; line-height: 1.2; border-radius: 16px;
+}
+.num {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); border: 2px solid var(--accent-ledge); color: var(--ink);
+  font-family: var(--font-display); font-weight: 700; font-size: 16px;
+}
+body[data-screen="answer"] .choice { pointer-events: none; color: var(--ink-soft); --rim: #8B9BAA; --ledge: #8B9BAA; --face: var(--paper); }
+body[data-screen="answer"] .choice .num { background: transparent; border-color: #8B9BAA; color: var(--ink-soft); }
+body[data-screen="answer"] .choice.is-correct { --face: var(--correct); --rim: var(--correct-ledge); --ledge: var(--correct-ledge); color: #fff; animation: pop 260ms var(--spring); }
+body[data-screen="answer"] .choice.is-wrong { --face: var(--wrong); --rim: #7A2822; --ledge: #7A2822; color: #fff; }
+body[data-screen="answer"] .choice.is-correct .num, body[data-screen="answer"] .choice.is-wrong .num { background: #fff; border-color: #fff; color: var(--correct); }
+body[data-screen="answer"] .choice.is-wrong .num { color: var(--wrong); }
+@keyframes pop { 50% { transform: scale(1.05); } }
+
+.bar { display: flex; align-items: center; gap: 10px; min-height: 56px; }
+.tools { display: flex; align-items: center; gap: 10px; flex: 1; }
+.tools .btn { min-width: 76px; }
+.tools .hint { margin-left: auto; font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+.verdict { display: none; align-items: center; gap: 12px; flex: 1; }
+body[data-screen="answer"] .tools { display: none; }
+body[data-screen="answer"] .verdict { display: flex; }
+.verdict .word { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 20px; color: var(--correct); }
+.verdict .word svg.i { stroke-width: 3; }
+body[data-outcome="wrong"] .verdict .word { color: var(--wrong); }
+.next { flex: 1; }
+.when-wrong, body[data-outcome="wrong"] .when-right { display: none; }
+body[data-outcome="wrong"] .when-wrong { display: inline; }
+
+/* ---------- Summary ---------- */
+.summary { flex-direction: column; }
+.sum-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 8px var(--side) max(16px, env(safe-area-inset-bottom)); }
+.sum-main, .sum-side { display: contents; }
+.medal { order: 1; } .unlock { order: 2; } .trip-wrap { order: 3; } .gains-wrap { order: 4; } .sum-actions { order: 5; }
+.medal { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 18px; padding: 14px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--gold-line); box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px rgba(185,138,62,.45); }
+.stars { display: flex; align-items: flex-end; gap: 2px; grid-row: span 2; }
+.stars svg { width: 44px; height: 44px; stroke: var(--gold-text); stroke-width: 1.5; stroke-linejoin: round; }
+.stars svg:nth-child(2) { width: 56px; height: 56px; margin-bottom: 10px; }
+.stars .on { fill: var(--accent); animation: star 420ms var(--spring) both; }
+.stars .on:nth-child(2) { animation-delay: 180ms; }
+.stars .off { fill: var(--paper-deep); stroke: #8E7243; stroke-dasharray: 3 3; }
+@keyframes star { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: none; } }
+.score { font-family: var(--font-display); font-weight: 700; font-size: 52px; line-height: 1; }
+.score small { font-size: 26px; color: var(--ink-soft); }
+.medal .meta { font-size: 15px; font-weight: 650; color: var(--ink-soft); }
+.medal .meta b { color: var(--ink); }
+.unlock {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px; border-radius: 14px;
+  background: linear-gradient(90deg, #FBE7BF, #FFF6E2); border: 2px dashed var(--accent-ledge); font-size: 15px; font-weight: 650;
+}
+.unlock .key { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); border: 2px solid var(--accent-ledge); flex: none; }
+.unlock b { font-family: var(--font-display); font-size: 18px; }
+.sec-title { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-text); }
+.trip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 8px; }
+.trip li { position: relative; text-align: center; font-size: 13px; font-weight: 650; white-space: nowrap; display: flex; flex-direction: column; align-items: center; }
+.trip .card { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 3px; background: var(--mat); border: 1px solid var(--gold-line); border-radius: 8px; box-shadow: 0 3px 8px -4px rgba(18,50,77,.4); margin-bottom: 4px; }
+.trip .card img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 5px; }
+.trip li:nth-child(odd) .card { transform: rotate(-2deg); }
+.trip li:nth-child(even) .card { transform: rotate(1.5deg); }
+.trip .mark { position: absolute; right: -5px; top: -6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 2px solid var(--surface); }
+.trip .mark svg.i { width: 14px; height: 14px; stroke-width: 3; }
+.trip .ok .mark { background: var(--correct); }
+.trip .no .mark { background: var(--wrong); }
+.trip .no .card img { filter: grayscale(.6) brightness(1.05); }
+.gains { display: flex; gap: 14px; align-items: stretch; }
+.gain { flex: 1; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--paper-deep); font-size: 14px; font-weight: 650; }
+.gain small { display: block; color: var(--ink-soft); font-weight: 600; }
+.gain .stamp { --size: 46px; background: var(--silver); padding: 5px; }
+.gain .stamp img { width: 100%; height: 100%; object-fit: cover; }
+.goal { font-size: 14px; color: var(--ink-soft); font-weight: 600; margin: 8px 0 0; }
+.goal b { color: var(--ink); }
+.sum-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sum-actions .primary { grid-column: 1 / -1; }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root { --hud: 80px; --side: 32px; --gap: 20px; }
+  .hud { gap: 20px; }
+  .where { flex: none; text-align: left; }
+  .where .city { font-size: 28px; }
+  .where .sub { font-size: 16px; }
+  .play .hud .route { flex: 1; padding: 0 24px; height: 48px; }
+  .route::before { left: 36px; right: 36px; }
+  .route li { width: 28px; height: 28px; }
+  .route .now { width: 40px; height: 40px; }
+  .stage { flex-direction: row; padding: 8px var(--side) 0; gap: 32px; }
+  .frame { width: auto; height: calc(100dvh - var(--hud) - 40px); align-self: flex-start; padding: 8px; }
+  .timer { width: 76px; height: 76px; left: -14px; top: -14px; }
+  .timer svg { width: 66px; height: 66px; }
+  .timer b { font-size: 28px; }
+  .streak { height: 48px; font-size: 19px; padding: 0 18px 0 12px; }
+  .panel {
+    height: calc(100dvh - var(--hud) - 40px); padding: 28px 32px 32px; border-radius: 22px;
+    background: var(--surface); border: 1px solid var(--paper-deep); box-shadow: 0 12px 30px -18px rgba(18,50,77,.35);
+  }
+  .question { font-size: 32px; }
+  .choices { grid-template-columns: 1fr; grid-auto-rows: minmax(72px, 1fr); gap: 14px; }
+  .choice { font-size: 21px; padding-left: 16px; border-radius: 18px; }
+  .num { width: 40px; height: 40px; font-size: 21px; }
+  .btn { min-height: 56px; font-size: 19px; }
+  .btn.primary { min-height: 64px; font-size: 21px; }
+  .icon-btn { width: 56px; min-width: 56px; }
+  .tools .btn { min-width: 96px; }
+  .tools .hint { font-size: 16px; }
+  .caption { font-size: 19px; padding: 18px 24px; left: 8px; right: 8px; bottom: 8px; }
+  .verdict .word { font-size: 26px; }
+  .stake { min-height: 72px; font-size: 16px; padding: 8px 18px 8px 14px; }
+  .stake .stamp { --size: 44px; }
+  .stake-text b { font-size: 19px; }
+  .pips i { width: 20px; height: 20px; }
+  .bar { min-height: 64px; }
+  .postmark { width: 176px; height: 176px; right: 40px; top: 44px; font-size: 15px; }
+  .postmark .big { font-size: 24px; }
+  .postmark svg.i { width: 40px; height: 40px; }
+  .postmark .waves { width: 110px; height: 60px; top: 50px; }
+  body[data-screen="answer"] .enlarge { top: 18px; left: 84px; }
+
+  .sum-body { flex-direction: row; gap: 32px; padding: 8px var(--side) 32px; }
+  .sum-main, .sum-side { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+  .sum-main { width: 440px; flex: none; }
+  .sum-side { flex: 1; }
+  .medal { flex: 1; grid-template-columns: 1fr; justify-items: center; align-content: center; text-align: center; padding: 28px; gap: 12px; }
+  .stars { grid-row: auto; }
+  .stars svg { width: 96px; height: 96px; }
+  .stars svg:nth-child(2) { width: 128px; height: 128px; margin-bottom: 24px; }
+  .score { font-size: 140px; }
+  .score small { font-size: 60px; }
+  .medal .meta { font-size: 20px; line-height: 1.5; }
+  .unlock { font-size: 17px; min-height: 72px; }
+  .unlock b { font-size: 21px; }
+  .unlock .key { width: 48px; height: 48px; }
+  .trip-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .sec-title { font-size: 18px; margin-bottom: 14px; }
+  .trip { flex: 1; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
+  .trip li { font-size: 17px; min-height: 0; }
+  .trip .card { flex: 1; aspect-ratio: auto; min-height: 0; padding: 6px; margin-bottom: 8px; }
+  .trip .mark { width: 34px; height: 34px; right: -8px; top: -8px; }
+  .trip .mark svg.i { width: 18px; height: 18px; }
+  .gain { font-size: 17px; padding: 12px 16px; gap: 16px; }
+  .gain .stamp { --size: 64px; }
+  .goal { font-size: 17px; margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body data-screen="game" data-outcome="right">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Lucide icons (ISC), stroke 2 -->
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="maximize" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+  <symbol id="lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
+
+<!-- Question and its result -->
+<main class="screen play" aria-label="Otázka">
+  <header class="hud">
+    <button class="btn icon-btn" aria-label="Uložit a odejít na úvod"><svg class="i"><use href="#x"/></svg></button>
+    <div class="where"><span class="city">Paříž</span><span class="sub"><span class="lvl">Těžká</span> · otázka 10 z 10</span></div>
+    <ol class="route" id="route-desktop" aria-label="Postup hry"></ol>
+    <button class="btn icon-btn" aria-label="Pauza"><svg class="i"><use href="#pause"/></svg></button>
+  </header>
+  <ol class="route" id="route-phone" aria-label="Postup hry"></ol>
+  <div class="stage">
+    <figure class="frame">
+      <img src="../../../../public/scenes/PAR05.webp" alt="Široký nízký most s pozlacenými okřídlenými sochami na vysokých sloupech">
+      <div class="timer" role="timer" aria-label="Zbývá 14 sekund"><svg viewBox="0 0 50 50"><circle class="track" cx="25" cy="25" r="22.5"/><circle class="left" cx="25" cy="25" r="22.5"/></svg><b>14</b></div>
+      <div class="streak" aria-label="Série"><svg class="i"><use href="#flame"/></svg><span class="n4">4</span><span class="n5">5</span></div>
+      <button class="btn icon-btn enlarge" aria-label="Zvětšit scénu"><svg class="i"><use href="#maximize"/></svg></button>
+      <div class="postmark" aria-hidden="true">
+        <svg class="waves" viewBox="0 0 70 46"><path d="M0 6c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 16 0M0 23c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 16 0M0 40c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 16 0"/></svg>
+        <span>Paříž</span><svg class="i when-right"><use href="#check"/></svg><svg class="i when-wrong"><use href="#x"/></svg><span class="big when-right">Správně</span><span class="big when-wrong">Vedle</span><span>9. 12. 2026</span>
+      </div>
+      <figcaption class="caption">Na mostě Alexandra III. procházíš mezi vysokými sloupy s pozlacenými okřídlenými sochami.</figcaption>
+    </figure>
+    <section class="panel">
+      <h1 class="question">Jak se jmenuje most v záběru?</h1>
+      <div class="stake">
+        <span class="stamp"><svg class="i"><use href="#award"/></svg></span>
+        <span class="stake-text s-play">V sázce<b>Stříbrné razítko 1/2</b></span>
+        <span class="stake-text s-won">Nové stříbrné razítko!<b>Paříž · 2/2</b></span>
+        <span class="stake-text s-kept">Razítko zůstává<b>Stříbrné razítko 1/2</b></span>
+        <span class="pips" aria-hidden="true"><i class="on"></i><i></i></span>
+      </div>
+      <div class="choices" role="group" aria-label="Odpovědi">
+        <button class="btn choice" data-id="a"><span class="num">1</span>Pont Neuf</button>
+        <button class="btn choice" data-id="d"><span class="num">2</span>Pont d’Alma</button>
+        <button class="btn choice" data-id="b"><span class="num">3</span>Most Alexandra III.</button>
+        <button class="btn choice" data-id="c"><span class="num">4</span>Pont des Arts</button>
+      </div>
+      <div class="bar">
+        <div class="tools">
+          <button class="btn" aria-label="Žolík 50:50, odebere dvě volby">50:50</button>
+          <button class="btn" aria-label="Žolík plus 10 sekund">+10 s</button>
+          <span class="hint">Vyber 1–4</span>
+        </div>
+        <div class="verdict" aria-live="polite">
+          <span class="word"><svg class="i when-right"><use href="#check"/></svg><svg class="i when-wrong"><use href="#x"/></svg><span class="when-right">Správně!</span><span class="when-wrong">Vedle</span></span>
+          <button class="btn primary next" id="next">Další<svg class="i"><use href="#arrow-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Game summary -->
+<main class="screen summary" aria-label="Souhrn hry">
+  <header class="hud">
+    <button class="btn icon-btn" aria-label="Na úvod"><svg class="i"><use href="#x"/></svg></button>
+    <div class="where"><span class="city">Hra dokončena</span><span class="sub"><span class="lvl">Těžká</span> · 10 měst</span></div>
+    <span style="width:48px"></span>
+  </header>
+  <div class="sum-body">
+    <div class="sum-main">
+    <section class="medal" aria-label="Výsledek">
+      <div class="stars" aria-label="2 hvězdy ze 3">
+        <svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="on"><use href="#star"/></svg><svg viewBox="0 0 24 24" class="off"><use href="#star"/></svg>
+      </div>
+      <div class="score">8<small>/10</small></div>
+      <div class="meta">Nejlepší série <b>5</b><br>Rekord úrovně <b>8/10</b></div>
+    </section>
+    <div class="unlock"><span class="key"><svg class="i"><use href="#lock-open"/></svg></span><span>Odemčeno: <b>Expert</b><br>18 s na otázku</span></div>
+    <div class="sum-actions">
+      <button class="btn primary" id="again">Další hra · Těžká</button>
+      <button class="btn">Jiná úroveň</button>
+      <button class="btn">Sbírka</button>
+    </div>
+    </div>
+    <div class="sum-side">
+    <section class="trip-wrap"><h2 class="sec-title">Tvoje cesta</h2><ol class="trip" id="trip"></ol></section>
+    <section class="gains-wrap">
+      <h2 class="sec-title">Nově ve sbírce</h2>
+      <div class="gains">
+        <div class="gain"><span class="stamp"><img src="../../../../public/scenes/PAR01.webp" alt=""></span><span>Paříž<small>stříbrné razítko</small></span></div>
+        <div class="gain"><span class="stamp"><img src="../../../../public/scenes/B01.webp" alt=""></span><span>Budapešť<small>stříbrné razítko</small></span></div>
+      </div>
+      <p class="goal">Nejblíž: <b>Kodaň</b> · stříbrné razítko 1/2 · <b>Lisabon</b> · stříbrné razítko 1/2</p>
+    </section>
+    </div>
+  </div>
+</main>
+
+<script>
+const trip = [
+  ['Lisabon', 'LIS06', 1], ['Kodaň', 'CPH05', 0], ['Řím', 'ROM07', 1], ['Budapešť', 'B06', 1], ['Oslo', 'OSL06', 0],
+  ['Londýn', 'LON06', 1], ['Vídeň', 'VIE07', 1], ['Amsterdam', 'AMS05', 1], ['Praha', 'P06', 1], ['Paříž', 'PAR05', 1],
+]
+const icon = (id) => `<svg class="i"><use href="#${id}"/></svg>`
+const routeNodes = trip.map(([city, , ok], index) => index === 9
+  ? `<li class="now" title="${city}"><span class="plane">${icon('plane')}</span><span class="tick">${icon('check')}</span></li>`
+  : `<li class="${ok ? 'ok' : 'no'}" title="${city}">${icon(ok ? 'check' : 'x')}</li>`).join('')
+document.getElementById('route-phone').innerHTML = routeNodes
+document.getElementById('route-desktop').innerHTML = routeNodes
+document.getElementById('trip').innerHTML = trip.map(([city, id, ok]) =>
+  `<li class="${ok ? 'ok' : 'no'}"><span class="card"><img src="../../../../public/scenes/${id}.webp" alt=""></span><span class="mark">${icon(ok ? 'check' : 'x')}</span>${city}</li>`).join('')
+
+const desktop = matchMedia('(min-width: 1024px) and (min-height: 700px)')
+const placeRoute = () => {
+  document.getElementById('route-desktop').hidden = !desktop.matches
+  document.getElementById('route-phone').hidden = desktop.matches
+}
+placeRoute(); desktop.addEventListener('change', placeRoute)
+
+const params = new URLSearchParams(location.search)
+function show(screen, pick) {
+  document.body.dataset.screen = screen
+  document.querySelectorAll('.choice').forEach((choice) => choice.classList.remove('is-correct', 'is-wrong'))
+  if (screen === 'answer') {
+    const picked = pick || 'b'
+    document.body.dataset.outcome = picked === 'b' ? 'right' : 'wrong'
+    document.querySelector('.choice[data-id="b"]').classList.add('is-correct')
+    if (picked !== 'b') document.querySelector(`.choice[data-id="${picked}"]`).classList.add('is-wrong')
+    document.getElementById('next').focus({ preventScroll: true })
+  }
+}
+document.querySelectorAll('.choice').forEach((choice) => choice.addEventListener('click', () => show('answer', choice.dataset.id)))
+document.getElementById('next').addEventListener('click', () => show('result'))
+document.getElementById('again').addEventListener('click', () => show('game'))
+addEventListener('keydown', (event) => {
+  if (document.body.dataset.screen === 'game' && /^[1-4]$/.test(event.key)) document.querySelectorAll('.choice')[event.key - 1].click()
+})
+show(params.get('screen') || 'game', params.get('pick'))
+</script>
+</body>
+</html>

@@ -6,12 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#E4EFF6" />
     <title>Postcard Trail</title>
+    <script>
+      // Desktop Linux gets its own text fonts (tokens.css), set before anything is drawn or measured. Android and ChromeOS
+      // also report a Linux platform but have a system font of their own; Android that asks for desktop sites hides its
+      // name in the user agent, and its ARM platform gives it away.
+      if (/^Linux (x86_64|i\d86)/.test(navigator.platform) && !/Android|CrOS/.test(navigator.userAgent)) {
+        document.documentElement.dataset.system = 'linux'
+      }
+    </script>
     <link rel="stylesheet" href="/src/styles/tokens.css" />
     <link rel="stylesheet" href="/src/styles/app.css" />
     <link rel="stylesheet" href="/src/styles/title.css" />
     <link rel="stylesheet" href="/src/styles/settings.css" />
     <link rel="stylesheet" href="/src/styles/play.css" />
     <link rel="stylesheet" href="/src/styles/screens.css" />
+    <link rel="stylesheet" href="/src/styles/summary.css" />
+    <link rel="stylesheet" href="/src/styles/atlas.css" />
+    <link rel="stylesheet" href="/src/styles/shop.css" />
     <script>
       // Runs before the entry module: when the entry module or one of its imports fails to load, the error state with
       // "Try again" appears. Portal SDKs are classic scripts (src/platform/script.ts); one an ad blocker stops does not
@@ -33,13 +44,22 @@
   <body>
     <div id="app">
       <div id="boot" class="boot" data-state="loading">
-        <h1 class="logo">
-          <span class="logo-line">Postcard</span> <span class="logo-line">Trail</span>
-        </h1>
-        <p class="boot-status" role="status"><span class="boot-bar" aria-hidden="true"></span>Loading…</p>
-        <div class="boot-error" role="alert">
-          <p>The game could not load. Check your connection and try again.</p>
-          <button id="boot-retry" class="primary" type="button">Try again</button>
+        <img class="boot-art" src="/title/CPH06.webp" alt="" />
+        <div class="boot-panel">
+          <h1 class="logo">
+            <span class="logo-line">Postcard</span> <span class="logo-line">Trail</span>
+          </h1>
+          <span class="boot-route" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>
+          </span>
+          <p class="boot-status" role="status">Loading…</p>
+          <div class="boot-error" role="alert">
+            <p>The game could not load. Check your connection and try again.</p>
+            <button id="boot-retry" class="primary" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5" /></svg>
+              Try again
+            </button>
+          </div>
         </div>
       </div>
     </div>

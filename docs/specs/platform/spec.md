@@ -123,7 +123,9 @@ Ve vývojovém režimu se chování čte jednou při vytvoření adaptéru z par
 | `ad=interrupted` | `true` | `onStart` a žádný výsledek (spot skončí reloadem stránky) |
 | `ad=duplicate` | `true` | `onStart`, po `SIMULATED_SPOT_MS` dvakrát po sobě výsledek `completed` se stejným `attemptId` |
 | `ad=late` | `true` | `onStart`, po `SIMULATED_SPOT_MS` výsledek `cancelled`, po dalších `LATE_RESULT_DELAY_MS` výsledek `completed` se stejným `attemptId` přes callback téhož požadavku |
-| `ads=none` (přednost před `ad`) | `false` | výsledek `unavailable`, bez `onStart` |
+| `ads=none` (přednost před `ad` i `ad.<místo>`) | `false` | výsledek `unavailable`, bez `onStart` |
+
+Chování platí pro všechna místa `RewardPlacement` (`help_fifty`, `help_time`, `skip`, `double`, `daily`). Volitelný parametr `ad.<místo>` (např. `?ad.double=cancelled`) přebije `ad` jen pro dané místo; má stejné hodnoty jako `ad`, neznámá hodnota se přeskočí a platí `ad`. `rewardedAdsOffered()` na něm nezávisí.
 
 Konstanty: `SIMULATED_SPOT_MS = 500`, `LATE_RESULT_DELAY_MS = 2000`.
 
@@ -155,7 +157,8 @@ Platí pro adaptéry Poki a CrazyGames.
 - **S6.3** Když `rewardedAdsOffered()` je `false`, požadavek skončí `unavailable` bez volání reklamy v SDK a bez `onStart`, asynchronně. Běžící hraní se i tak zastaví podle S5.2.
 - **S6.4** Adaptér předá každý callback, který SDK zavolá, i opakovaně nebo pozdě, vždy s `attemptId` požadavku. Odfiltrování řeší logic.
 - **S6.5** Když přijde nový požadavek, zatímco předchozí na portálu ještě nemá výsledek, nový skončí `unavailable` bez volání SDK.
-- **S6.6** App čte `rewardedAdsOffered()` při každém vykreslení pauzy, ne jen při startu.
+- **S6.6** App čte `rewardedAdsOffered()` při každém vykreslení nabídky videa (okno pomoci, souhrn, denní odměna), ne jen při startu, a znovu po výsledku videa: když portál videa přestal nabízet (`adsDisabled`), tlačítko zmizí a nabídka bez videa zůstane.
+- **S6.7** Všechna místa odměny (`help_fifty`, `help_time`, `skip`, `double`, `daily`) projdou adaptérem stejně: `placement` se jen přenáší, nemění volání SDK ani výsledky. Jedno video je jeden požadavek s jedním `attemptId` (S6.4 až S6.5).
 
 ### P7 Měření na portálech
 
@@ -171,11 +174,13 @@ Platí pro adaptéry Poki a CrazyGames.
 | `stamp_earned` | `('stamp', cityId, stamp)` |
 | `level_unlocked` | `('level', level, 'unlocked')` |
 | `postcard_unlocked` | `('postcard', cityId, 'unlocked')` |
-| `rewarded_ad_outcome`, `daily_completed` | neposílá se (Poki měří reklamy samo, denní dokončení pokrývá `game_completed` s `mode: 'daily'`) |
+| `rewarded_ad_offered`, `rewarded_ad_outcome`, `daily_completed` | neposílá se (Poki měří reklamy samo, denní dokončení pokrývá `game_completed` s `mode: 'daily'`) |
+| `coins_earned`, `coins_spent`, `cosmetic_bought`, `cosmetic_equipped`, `daily_reward_claimed` | neposílá se (`measure` má jen tři textová pole bez čísla, takže částky ani den řady neunesou; metriky jsou v `recordedEvents()`) |
 
 Stejná tabulka je v [`docs/plan/API.md`](../../plan/API.md) (platform → app).
 
-- **S7.2** CrazyGames SDK v3 nemá obecné vlastní události, adaptér je neposílá.
+- **S7.2** CrazyGames SDK v3 nemá obecné vlastní události, adaptér je neposílá. Lokální adaptér ve vývoji všechny události včetně `rewarded_ad_offered`, `rewarded_ad_outcome` (s `placement`), `coins_*`, `cosmetic_*` a `daily_reward_claimed` jen zaznamená do `recordedEvents()` (S3.1), navenek nic neposílá.
+- **S7.3** Události odměn (`rewarded_ad_offered`, `rewarded_ad_outcome` s `placement`, `coins_earned`, `coins_spent`, `cosmetic_bought`, `cosmetic_equipped`, `daily_reward_claimed`) adaptér jen zaznamená (S3.1); Poki pro ně nevolá `measure`. Jejich pole vyplňuje app, adaptér je nemění. Zdvojení denní odměny se hlásí jen jako `daily_reward_claimed` (`doubled: true`, `coins` = celá částka) a `coins_earned` s `reason: 'daily'` a celou částkou; `reason: 'double'` je jen pro zdvojení odměny za hru.
 
 ### P8 Zvuk
 
@@ -188,6 +193,7 @@ Stejná tabulka je v [`docs/plan/API.md`](../../plan/API.md) (platform → app).
 | `correct` | dva vzestupné tóny po sobě |
 | `wrong` | jeden měkký nízký tón |
 | `postcard` | krátký akord: tři tóny současně, do 600 ms |
+| `coin` | mince: dva krátké vysoké tóny po sobě, dohromady do 150 ms |
 
 Zvolené hodnoty (pojmenované konstanty v `src/game/feedback/index.ts`). Každý tón jde přes vlastní obálku: od 0 náběh 4 ms na vrchol a lineární doběh na 0 v okamžiku zastavení oscilátoru. Obálky vedou do hlavní hlasitosti.
 
@@ -197,6 +203,7 @@ Zvolené hodnoty (pojmenované konstanty v `src/game/feedback/index.ts`). Každ�
 | `correct` | sinus 523,25 Hz (C5) 90 ms, hned po něm sinus 783,99 Hz (G5) 140 ms, vrchol 0,3 |
 | `wrong` | trojúhelník 196 Hz (G3), 220 ms, vrchol 0,3 |
 | `postcard` | sinus 523,25, 659,25 a 783,99 Hz (C dur) současně, 500 ms, vrchol 0,18 na hlas |
+| `coin` | trojúhelník 1318,51 Hz (E6) 50 ms, hned po něm trojúhelník 1760 Hz (A6) 90 ms, vrchol 0,2 |
 
 Tóny se plánují do kontextu ve stavu `running`, nebo když `unlock()` požádal o obnovu v tomtéž synchronním běhu kódu (příznak se maže v microtasku, tedy po návratu z aktuálního listeneru nebo při prvním `await`). Nový i obnovovaný kontext přejde do `running` až asynchronně, takže `play` ve stejném handleru jako `unlock()` (např. první volba po obnovené otázce) zazní hned po rozběhnutí. V pozdější úloze kontext, který neběží (`suspended`, `interrupted`, `closed`, i po odmítnutém nebo nedokončeném `resume()`), oscilátor nedostane, aby podněty z doby pozastavení nezazněly po obnovení najednou. Vibrace se tím nemění. Když se `resume()` nedaří (například během hovoru na iOS), může po pozdějším obnovení zaznít nejvýš jeden podnět za každý takový pokus o odemčení. Toto riziko je přijaté.
 
@@ -206,7 +213,7 @@ Tóny se plánují do kontextu ve stavu `running`, nebo když `unlock()` požád
 
 ### P9 Vibrace
 
-- **S9.1** `correct` vibruje 25 ms a `postcard` 35 ms přes `navigator.vibrate`, jen když je vibrace zapnutá a API existuje. `choice` a `wrong` nevibrují.
+- **S9.1** `correct` vibruje 25 ms, `postcard` 35 ms a `coin` 15 ms přes `navigator.vibrate`, jen když je vibrace zapnutá a API existuje. `choice` a `wrong` nevibrují.
 - **S9.2** Vibrace nezávisí na zvuku ani na `unlock()`. Během `muteForAd()` se nevibruje.
 - **S9.3** Bez `navigator.vibrate` nebo při vypnutém nastavení se nic neděje a nic nehází.
 

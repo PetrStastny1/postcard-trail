@@ -1,7 +1,11 @@
 import type { KeyValueStore } from '../../platform/types.ts'
 
-/** The version of every section this build writes; each section key carries its own `{ version, data }`. */
-export const schemaVersion = 1
+/**
+ * The highest section version this build reads; each section key carries its own `{ version, data }`, where the version
+ * is that of the section's format. A section is written with the version its format got last (`SectionStore`), so a
+ * section whose format did not change stays readable by the build that introduced it.
+ */
+export const schemaVersion = 2
 
 /**
  * `usable` is a section of the current version, `newer` one written by a newer build that must stay untouched,
@@ -9,8 +13,8 @@ export const schemaVersion = 1
  */
 export type DecodedSection = { status: 'usable'; data: unknown } | { status: 'newer' } | { status: 'damaged' }
 
-export function encodeSection(data: unknown): string {
-  return JSON.stringify({ version: schemaVersion, data })
+export function encodeSection(data: unknown, version: number): string {
+  return JSON.stringify({ version, data })
 }
 
 export function decodeSection(stored: string | null): DecodedSection {
@@ -36,14 +40,17 @@ export function decodeSection(stored: string | null): DecodedSection {
  */
 export class SectionStore {
   readonly #store: KeyValueStore
+  /** The format version of the sections whose format is not version 1. */
+  readonly #formatVersions: Readonly<Record<string, number>>
   /** Last value read from or written for each section, used once the section is memory-only. */
   readonly #memory = new Map<string, string | null>()
   /** Why each section is memory-only: its store call threw, or a newer build wrote it. */
   readonly #memoryOnlyKeys = new Map<string, 'failed' | 'newer'>()
   #notice: 'none' | 'pending' | 'taken' = 'none'
 
-  constructor(store: KeyValueStore) {
+  constructor(store: KeyValueStore, formatVersions: Readonly<Record<string, number>>) {
     this.#store = store
+    this.#formatVersions = formatVersions
   }
 
   /** The data of a usable section, `undefined` when the section falls back to its default. */
@@ -69,7 +76,7 @@ export class SectionStore {
   write(key: string, data: unknown): void {
     // Reading first finds a section saved by a newer build, which must not be overwritten.
     this.read(key)
-    const encoded = encodeSection(data)
+    const encoded = encodeSection(data, this.#formatVersions[key] ?? 1)
     this.#memory.set(key, encoded)
     if (this.#memoryOnlyKeys.has(key)) return
     try {
@@ -85,9 +92,14 @@ export class SectionStore {
     return this.#memoryOnlyKeys.get(key) === 'failed'
   }
 
-  /** From now on the section is read and written only in this session's memory, as after a failed store call. */
+  /**
+   * From now on the section is read and written only in this session's memory, as after a failed store call. It is read
+   * first, so the session keeps what the store holds.
+   */
   detach(key: string): void {
-    this.#keepInMemory(key, 'failed')
+    if (this.#memoryOnlyKeys.has(key)) return
+    this.read(key)
+    if (!this.#memoryOnlyKeys.has(key)) this.#keepInMemory(key, 'failed')
   }
 
   /** `true` exactly once per session after the store failed or a newer section was found. */

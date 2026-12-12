@@ -4,14 +4,15 @@ import { stakeFor } from '../game/logic/collection.ts'
 import type { GameQuestion, GameState } from '../game/logic/game.ts'
 import { elsewhereTitleId, elsewhereWindow, pauseTitleId, pauseWindow, zoomTitleId, zoomWindow } from '../game/render/playDialogs.ts'
 import { createPlayScreen, type FlightCity, type PlayScene, type PlayStake } from '../game/render/playScreen.ts'
-import { canUseSkip, currentStop } from '../game/logic/run.ts'
+import { canUseSkip, currentStop, helpOffer, type QuestionHelp } from '../game/logic/run.ts'
 import { ownsActiveGame, playerSaveKeys } from '../game/storage/playerSaveSchema.ts'
 import { openDialog, topDialog, type OpenDialog } from '../ui/dialog.ts'
 import { citiesView, project } from '../ui/europeMap.ts'
 import { t } from '../i18n/index.ts'
 import { createGameController, gameMode, type GameCompletion } from './gameController.ts'
 import { rememberHint } from './settings.ts'
-import { openSkip, type SkipWindow } from './skip.ts'
+import { openHelp, type HelpWindow } from './help.ts'
+import type { LifelineKind } from '../platform/types.ts'
 import type { GameSession } from './start.ts'
 
 /** The adapter's key for the active game, as `storage` events name it. */
@@ -39,6 +40,8 @@ export interface PlayOptions {
   goHome(): void
   /** The game is completed: the app disposes the game screen and shows the summary. */
   finished(completion: GameCompletion): void
+  /** The result of a video given up in a help window arrived; the game on screen by now may be another one. */
+  portalFreed(): void
 }
 
 export interface PlaySession {
@@ -46,6 +49,8 @@ export interface PlaySession {
   redraw(): void
   /** × and Home: saves the game paused and reports `game_left`; nothing happens after a finish or a takeover. */
   leave(): void
+  /** A spot given up before this game has its result, so the portal takes signals again and hears of a running question. */
+  portalFreed(): void
   dispose(): void
 }
 
@@ -88,7 +93,7 @@ export function reducedMotion(session: GameSession): boolean {
  * The game screen of one game: loads the scenes, turns input, time, page visibility and `storage` events into
  * controller calls, flies between the cities and opens the pause, zoom and "continues in another tab" windows.
  */
-export function startPlay({ session, catalog, stops, placeholderSceneIds, game, mount, openSettings, goHome, finished }: PlayOptions): PlaySession {
+export function startPlay({ session, catalog, stops, placeholderSceneIds, game, mount, openSettings, goHome, finished, portalFreed }: PlayOptions): PlaySession {
   const listeners = new AbortController()
   let disposed = false
   let scene: PlayScene = { status: 'loading', image: null, placeholder: false }
@@ -99,7 +104,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
   let hintVisible = false
   let skipHintTimer: ReturnType<typeof setTimeout> | undefined
   let skipHintVisible = false
-  let skipWindow: SkipWindow | null = null
+  let helpWindow: HelpWindow | null = null
   let pauseDialog: OpenDialog | null = null
   let zoomDialog: OpenDialog | null = null
   let elsewhereDialog: OpenDialog | null = null
@@ -113,6 +118,8 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
   // The stake is read from the save once per question and once more with its result, not on every tick.
   let stake = stakeOf(currentStop(game))
   let stakeRound = game.round
+
+  const appearance = session.storage.loadRewards().appearance
 
   const controller = createGameController({
     game,
@@ -135,6 +142,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       },
       finished,
       ownerLost: showElsewhere,
+      portalFreed,
     },
   })
 
@@ -145,12 +153,18 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     onZoom: openZoom,
     onRetry: () => void loadScene(),
     onChoose: (choiceId) => controller.choose(choiceId),
-    onFiftyFifty: () => controller.useFiftyFifty(),
-    onExtraTime: () => controller.useExtraTime(),
+    onHelp: useHelp,
     onNext: () => controller.next(),
     },
     citiesView(catalog.cities.map((city) => project(city.coordinates))),
   )
+
+  /** The first 50:50 and +10 s of a game are free and used at once; a paid one asks in the help window, where the time stands. */
+  function useHelp(help: QuestionHelp): void {
+    const offer = helpOffer(controller.game, help, 0)
+    if (offer.status === 'free') return help === 'fiftyFifty' ? controller.useFiftyFifty() : controller.useExtraTime()
+    if (offer.status === 'paid') openHelpWindow(help, help === 'fiftyFifty' ? 'lifeline-fifty' : 'lifeline-time')
+  }
 
   /** A new question reads its stake; its result reads it again and tells whether this answer earned the piece. */
   function updateStake(changedGame: GameState): void {
@@ -177,6 +191,12 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       stake,
       scene,
       remainingMs: controller.remainingMs(),
+      helpOffers: {
+        // The price is all the buttons show; what is missing is told in the window, from a fresh balance.
+        fiftyFifty: helpOffer(controller.game, 'fiftyFifty', 0),
+        extraTime: helpOffer(controller.game, 'extraTime', 0),
+      },
+      appearance,
       fiftyFiftyHint: hintVisible,
       skipHint: skipHintVisible,
     })
@@ -213,7 +233,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
   /** Brief §6: the first time a question runs with a streak of 3, the pause button says once that the skip is inside. */
   function showSkipHintOnce(changedRun: GameState): void {
     if (session.settings.shownHintIds.includes(skipHintId) || changedRun.phase !== 'question' || changedRun.paused) return
-    if (changedRun.streak < 3 || changedRun.usedLifelines.includes('skipVideo') || !session.adapter.rewardedAdsOffered()) return
+    if (changedRun.streak < 3 || changedRun.usedLifelines.includes('skipVideo')) return
     rememberHint(session, skipHintId)
     skipHintVisible = true
     skipHintTimer = setTimeout(() => {
@@ -311,7 +331,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       labelledBy: pauseTitleId,
       content: pauseContent(),
       returnFocusId: 'play-pause',
-      className: 'pause-window',
+      className: 'pause-window game-window',
       onClosed: () => {
         if (pauseDialog === dialog) continueFromPause()
       },
@@ -338,27 +358,37 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
   }
 
   function pauseContent(): HTMLElement[] {
-    // The portal may stop offering spots during the session, so the offer is read on every draw.
-    const skipOffered = canUseSkip(controller.game) && session.adapter.rewardedAdsOffered()
     const game = controller.game
     const position = t(`pause.position.${gameMode(game)}`, { question: game.stopIndex + 1, total: game.stops.length })
-    return pauseWindow({ position, onContinue: continueFromPause, onSettings: () => openSettings('pause-settings'), onHome: goHome, onSkip: skipOffered ? openSkipWindow : null })
+    return pauseWindow({ position, onContinue: continueFromPause, onSettings: () => openSettings('pause-settings'), onHome: goHome, onSkip: canUseSkip(game) ? () => openHelpWindow('skipVideo', 'play-pause') : null })
   }
 
-  /** The skip windows take the place of the pause; × there opens the pause again. */
-  function openSkipWindow(): void {
-    closePauseQuietly()
-    skipWindow = openSkip({
+  /**
+   * The help window of a paid help. The skip takes the place of the pause and × there opens the pause again; 50:50 and
+   * +10 s open over the running question, which waits paused, and × resumes it.
+   */
+  function openHelpWindow(help: LifelineKind, returnFocusId: string): void {
+    if (help === 'skipVideo') closePauseQuietly()
+    else controller.pause()
+    if (controller.stopped) return
+    helpWindow = openHelp({
       controller,
+      help,
+      videoOffered: () => session.adapter.rewardedAdsOffered(),
+      reducedMotion: reducedMotion(session),
       createAttemptId: () => crypto.randomUUID(),
+      returnFocusId,
       closed: () => {
-        skipWindow = null
+        helpWindow = null
       },
-      backToPause: () => {
+      backToGame: () => {
+        if (help !== 'skipVideo') return controller.resume()
         openPause()
         topDialog()?.querySelector<HTMLElement>('[data-focus-id="pause-skip"]')?.focus()
       },
-      goHome,
+      helped: () => {
+        if (help !== 'skipVideo') controller.resume()
+      },
     })
   }
 
@@ -393,7 +423,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
 
   /** Closes the game windows and settings without resuming the question. */
   function closeWindowsQuietly(): void {
-    skipWindow?.close()
+    helpWindow?.close()
     closePauseQuietly()
     if (zoomDialog) closeZoom(false)
     for (let open = topDialog(); open; open = topDialog()) open.close()
@@ -408,6 +438,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       labelledBy: elsewhereTitleId,
       content: elsewhereWindow({ onHome: () => elsewhereDialog?.close() }),
       returnFocusId: 'play-pause',
+      className: 'elsewhere-window game-window',
       onClosed: () => {
         elsewhereDialog = null
         if (!disposed) goHome()
@@ -464,7 +495,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     redraw() {
       render()
       pauseDialog?.replaceContent(pauseContent())
-      skipWindow?.redraw()
+      helpWindow?.redraw()
       if (zoomDialog && scene.image) zoomDialog.replaceContent(zoomContent(scene.image))
       elsewhereDialog?.replaceContent(elsewhereWindow({ onHome: () => elsewhereDialog?.close() }))
     },
@@ -474,6 +505,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       closeWindowsQuietly()
       controller.leave()
     },
+    portalFreed: controller.signalGameplay,
     dispose() {
       disposed = true
       clearTimeout(tickTimer)

@@ -634,6 +634,17 @@ test('S8.2 postcard is three simultaneous tones within 600 ms', () => {
   }
 })
 
+test('S8.2 coin is two short rising tones, the second after the first', () => {
+  const { context, oscillators } = playedTones('coin')
+  assert.equal(oscillators.length, 2)
+  const [low, high] = oscillators
+  assert.ok(low && high && low.stopTime !== undefined && high.startTime !== undefined)
+  assert.ok(frequencyOf(high) > frequencyOf(low))
+  assert.ok(high.startTime >= low.stopTime, 'second tone starts after the first ends')
+  assert.ok(durationOf(low) + durationOf(high) <= 0.15)
+  for (const tone of oscillators) assertSilentEnvelope(context, tone)
+})
+
 test('S8.3 turning sound off mutes at the current time and stops new tones', () => {
   const feedback = createFeedback(allOn, musicUrls)
   feedback.unlock()
@@ -717,13 +728,14 @@ test('S8.4 turning sound off during an ad keeps silence after restore', () => {
   assert.equal(context.master().gain.lastValue(), 0)
 })
 
-test('S9.1 S9.2 correct vibrates 25 ms and postcard 35 ms without sound or unlock', () => {
+test('S9.1 S9.2 correct vibrates 25 ms, postcard 35 ms and coin 15 ms without sound or unlock', () => {
   const feedback = createFeedback({ sound: false, music: true, vibration: true }, musicUrls)
   feedback.play('choice')
   feedback.play('correct')
   feedback.play('wrong')
   feedback.play('postcard')
-  assert.deepEqual(vibrations, [25, 35])
+  feedback.play('coin')
+  assert.deepEqual(vibrations, [25, 35, 15])
   assert.equal(FakeAudioContext.instances.length, 0)
 })
 

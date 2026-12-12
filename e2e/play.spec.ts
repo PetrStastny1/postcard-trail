@@ -19,6 +19,7 @@ import {
   textOutsideChoices,
   wrongChoice,
 } from './game.ts'
+import { summaryClose } from './screens.ts'
 
 const timer = (page: Page) => page.locator('.timer-value')
 const verdict = (page: Page) => page.locator('.result-verdict')
@@ -58,7 +59,7 @@ test('the question screen has the bar, route line, difficulty, scene, question, 
   await expect(page.getByRole('button', { name: 'Save and go to Home' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
   await expect(page.locator('.trail li')).toHaveCount(10)
-  await expect(page.locator('.trail')).toHaveAttribute('aria-label', 'Question 1 of 10')
+  await expect(page.locator('.trail')).toHaveAttribute('aria-label', 'Game progress: 0 right, 0 wrong')
   await expect(page.locator('.trail .current')).toHaveAttribute('aria-current', 'step')
   await expect(page.locator('.difficulty')).toHaveText('Easy')
   await expect(page.locator('.streak')).toBeHidden()
@@ -203,13 +204,34 @@ test('a placeholder scene shows its description under the image once for screen 
   expect(snapshot.split(stop.sceneAlt.en).length - 1).toBe(1)
 })
 
+test('the bar of the scene zoom on a computer has the sizes of the approved screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await startParis(page)
+  await page.locator('.scene-frame .zoom-button').click()
+  const dialog = page.getByRole('dialog', { name: 'Scene' })
+  await dialog.evaluate((node) => Promise.all(node.getAnimations().map((animation) => animation.finished)))
+  const box = async (name: string | RegExp) => {
+    const found = await dialog.getByRole('button', { name }).boundingBox()
+    if (!found) throw new Error(`No ${name} in the zoom.`)
+    return found
+  }
+  const close = await box('Close')
+  const home = await box('Home')
+  const title = await dialog.getByRole('heading', { name: 'Scene' }).boundingBox()
+  // approved/zoom.cs.1440x900.png: × 56 px, "Home" a pill of 56 px, the title pill 760 px in the middle of the frame.
+  expect([close.width, close.height, home.height]).toEqual([56, 56, 56])
+  expect(home.width).toBeLessThan(100)
+  expect(title?.width).toBe(760)
+  expect(Math.abs((title?.x ?? 0) + (title?.width ?? 0) / 2 - 720)).toBeLessThanOrEqual(1)
+})
+
 test('a final scene, not listed in placeholders.json, has no description under it', async ({ page }) => {
   await page.route('**/scenes/placeholders.json', (route) => route.fulfill({ json: { stopIds: [seededStops[1].id] } }))
   await startParis(page)
   await expect(page.locator('.scene-art')).toHaveAttribute('alt', seededStops[0].sceneAlt.en)
   await expect(page.locator('.scene-caption')).toHaveCount(0)
   await page.locator('.scene-frame .zoom-button').click()
-  await expect(page.locator('dialog[open] .zoom-art')).toHaveCSS('border-radius', '12px')
+  await expect(page.locator('dialog[open] .zoom-art')).toHaveCSS('border-radius', '24px')
   await expect(page.locator('dialog[open] .scene-caption')).toHaveCount(0)
 })
 
@@ -231,7 +253,7 @@ test('a choice locks the question and the result shows the verdict, the sentence
   await expect(verdict(page).locator('svg')).toBeVisible()
   const status = page.getByRole('status').filter({ hasText: 'Not quite' })
   await expect(status).toContainText(stop.feedback.en)
-  await expect(page.locator('.result-place')).toHaveCount(0)
+  expect((await status.innerText()).replace(/\s+/g, ' ').trim()).toBe(`Not quite ${stop.feedback.en}`)
   await expect(page.locator('.lifelines')).toBeHidden()
   await expect(page.locator('.timer')).toBeHidden()
   await expect(page.locator('.timer')).not.toHaveAttribute('aria-live')
@@ -242,7 +264,7 @@ test('a choice locks the question and the result shows the verdict, the sentence
 
   await page.keyboard.press('Enter')
   await expectState(page, 'question')
-  await expect(page.locator('.play-title')).toHaveText('London · 2/10')
+  await expect(page.locator('.play-pill')).toHaveText('London Question 2 of 10')
   // Next goes away with the result, so the keyboard continues from the new question, which is no control to outline.
   await expect(page.locator('.question')).toBeFocused()
   await expect(page.locator('.question')).toHaveCSS('outline-style', 'none')
@@ -256,7 +278,7 @@ test('a choice locks the question and the result shows the verdict, the sentence
   await expect(page.locator('.choice.is-wrong')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
   await page.keyboard.press('Space')
-  await expect(page.locator('.play-title')).toHaveText('Rome · 3/10')
+  await expect(page.locator('.play-pill')).toHaveText('Rome Question 3 of 10')
   await expectState(page, 'question')
   await expect(page.locator('.question')).toBeFocused()
 })
@@ -295,7 +317,7 @@ test('50:50 and +10 s work together on one question, then a correct answer count
   for (const choice of await removed.all()) {
     await expect(choice).toBeDisabled()
     await expect(choice).toHaveAttribute('aria-hidden', 'true')
-    await expect(choice).toHaveCSS('border-top-style', 'dashed')
+    await expect(choice).toHaveCSS('outline-style', 'dashed')
   }
   await expect(correctChoice(page, stop)).not.toHaveClass(/is-removed/)
   await expect(fifty).toBeDisabled()
@@ -322,7 +344,9 @@ test('50:50 and +10 s work together on one question, then a correct answer count
 
   await page.locator('.next').click()
   await expectState(page, 'question')
-  await expect(page.locator('[data-lifeline="fifty"]')).toBeDisabled()
+  // The first 50:50 of a game is free; the next question offers it again for coins, and nothing stays removed.
+  await expect(page.locator('[data-lifeline="fifty"]')).toBeEnabled()
+  await expect(page.locator('[data-lifeline="fifty"] .lifeline-price')).toHaveText('30')
   await expect(page.locator('.choice.is-removed')).toHaveCount(0)
 })
 
@@ -471,38 +495,32 @@ test('the scene zoom holds the question time, returns with × and Escape and wor
   await expectState(page, 'result')
 })
 
-test('in the portrait result the zoom moves into the result band, takes the focus back and leaves the scene corner', async ({ page }) => {
+test('the zoom stays in the corner of the scene, in the question and the result, in portrait and landscape, and takes the focus back', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await startParis(page, { pausedClock: true })
-  const cornerZoom = page.locator('[data-focus-id="play-zoom"]')
-  const bandZoom = page.locator('[data-focus-id="result-zoom"]')
-  await expect(cornerZoom).toBeVisible()
-  await expect(bandZoom).toBeHidden()
+  const zoom = page.locator('[data-focus-id="play-zoom"]')
+  await expect(page.locator('.zoom-button')).toHaveCount(1)
+  await expect(zoom).toBeVisible()
+  await expect(zoom).toHaveAccessibleName('Enlarge the scene')
 
   await correctChoice(page, seededStops[0]).click()
   await expectState(page, 'result')
   await expect(page.locator('.next')).toBeFocused()
-  await expect(cornerZoom).toBeHidden()
-  await expect(bandZoom).toBeVisible()
-  await expect(bandZoom).toHaveAccessibleName('Enlarge the scene')
-  await expect(page.locator('.result .primary')).toHaveCount(1)
-  await page.keyboard.press('Shift+Tab')
-  await expect(bandZoom).toBeFocused()
-  await page.keyboard.press('Enter')
+  await expect(page.locator('.zoom-button')).toHaveCount(1)
+  await expect(zoom).toBeVisible()
+  await expect(page.locator('.result .primary')).toHaveCount(0)
+  await zoom.click()
   await expect(page.getByRole('dialog', { name: 'Scene' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(bandZoom).toBeFocused()
+  await expect(zoom).toBeFocused()
 
-  // Landscape keeps the zoom in the scene's corner, also in the result.
   await page.setViewportSize({ width: 812, height: 375 })
-  await expect(cornerZoom).toBeVisible()
-  await expect(bandZoom).toBeHidden()
+  await expect(zoom).toBeVisible()
   await page.setViewportSize({ width: 375, height: 812 })
   await page.locator('.next').click()
   await expectState(page, 'question')
-  await expect(cornerZoom).toBeVisible()
-  await expect(bandZoom).toBeHidden()
+  await expect(zoom).toBeVisible()
 })
 
 test('Home in the scene zoom saves the run paused and goes to the title like Home elsewhere in the game', async ({ page }) => {
@@ -533,7 +551,7 @@ test('pause by button and Escape holds the time and offers Continue, Settings an
   const pause = page.getByRole('dialog', { name: 'Paused' })
   await expect(pause).toBeVisible()
   await expect(pause.getByRole('button', { name: 'Continue' })).toBeFocused()
-  await expect(pause.locator('.pause-position')).toHaveText('Easy game · question 1 of 10')
+  await expect(pause.locator('.sheet-sub')).toHaveText('Easy game · question 1 of 10')
   for (const name of ['Close', 'Home', 'Settings']) await expect(pause.getByRole('button', { name })).toBeVisible()
   await expect(pause.getByRole('button', { name: /video/i })).toHaveCount(0)
   await page.clock.runFor(5_000)
@@ -578,7 +596,7 @@ test('settings open over the pause, × returns to it and Čeština translates th
   await pause.getByRole('button', { name: 'Pokračovat' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(stop.question.cs)
   expect(await choiceLabels(page)).toEqual(order.map((id) => stop.choices.find((choice) => choice.id === id)?.label.cs))
-  await expect(page.locator('.play-title')).toHaveText('Paříž · 1/10')
+  await expect(page.locator('.play-pill')).toHaveText('Paříž Otázka 1 z 10')
 })
 
 test('× saves the run, the title offers Continue, and Continue restores the stop, lifelines, time and order in the pause', async ({ page }) => {
@@ -618,7 +636,7 @@ test('× saves the run, the title offers Continue, and Continue restores the sto
   await expect(verdict(page)).toHaveText('Not quite')
   await pause.getByRole('button', { name: 'Continue' }).click()
   await page.locator('.next').click()
-  await expect(page.locator('.play-title')).toHaveText('London · 2/10')
+  await expect(page.locator('.play-pill')).toHaveText('London Question 2 of 10')
 })
 
 test('Home on the game screen and in the settings over the pause both save and return to the title', async ({ page }) => {
@@ -698,9 +716,14 @@ test('a game in progress is played through to the end with every event once', as
     })),
     { name: 'game_completed', mode: 'easy', correct: 5, stars: 1 },
     { name: 'level_unlocked', level: 'hard' },
+    // 10 for the five right answers, 5 for the star and 25 for the unlock.
+    { name: 'coins_earned', amount: 10, reason: 'answer' },
+    { name: 'coins_earned', amount: 5, reason: 'star' },
+    { name: 'coins_earned', amount: 25, reason: 'level_unlock' },
+    { name: 'rewarded_ad_offered', placement: 'double' },
   ])
-  await page.getByRole('button', { name: 'Home' }).click()
-  await expect(page.locator('.title-progress li').nth(2)).toHaveText('★ 11 star in total')
+  await summaryClose(page).click()
+  await expect(page.locator('.title-progress li').nth(2)).toHaveText('11 star in total')
 })
 
 test('an Easy game with three right answers adds a star but unlocks nothing, and Play starts the next Easy game', async ({ page }) => {
@@ -711,8 +734,10 @@ test('an Easy game with three right answers adds a star but unlocks nothing, and
   await expect(page.locator('.summary-unlocked')).toHaveCount(0)
   expect(await savedSection(page, 'active-game')).toBeNull()
   const events = await recordedEvents(page)
-  expect(events.at(-1)).toEqual({ name: 'game_completed', mode: 'easy', correct: 3, stars: 0 })
-  await page.getByRole('button', { name: 'Home' }).click()
+  expect(events.filter((event) => event.name === 'game_completed')).toEqual([{ name: 'game_completed', mode: 'easy', correct: 3, stars: 0 }])
+  // Three right answers earn 6 coins and no star; the game adds no postcard or unlock.
+  expect(events.filter((event) => event.name === 'coins_earned')).toEqual([{ name: 'coins_earned', amount: 6, reason: 'answer' }])
+  await summaryClose(page).click()
   await page.getByRole('button', { name: 'Levels' }).click()
   await expect(page.locator('.level-card[data-locked="true"]')).toHaveCount(2)
   await page.getByRole('button', { name: 'Home' }).click()

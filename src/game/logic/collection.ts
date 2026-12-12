@@ -3,6 +3,7 @@ import { dailyStreak } from './daily.ts'
 import type { DailyScores } from './dailyChallenge.ts'
 import type { GameKind, GameQuestion, GameState } from './game.ts'
 import { levels } from './levelRounds.ts'
+import { coinBreakdown, earnedCoins, type CoinBreakdown } from './rewards.ts'
 import { isLevelUnlocked, starsFor, totalStars, type PlayerProgress, type Stars } from './playerProgress.ts'
 import type { StopOutcome } from './run.ts'
 
@@ -89,6 +90,8 @@ export interface GameSummary {
   /** Pieces earned since the game started, in catalog order and piece order. */
   newPieces: EarnedPiece[]
   newlyUnlockedLevel: Difficulty | null
+  /** Coins the game earns; `doubled` is `false` here, the save knows whether the player doubled them. */
+  coins: CoinBreakdown
   goals: CollectionGoal[]
 }
 
@@ -171,12 +174,15 @@ export function earnedPieces(progress: PlayerProgress, catalog: Catalog): Earned
 export function summarizeGame(progress: PlayerProgress, game: GameState, catalog: Catalog): GameSummary {
   const piecesAtStart = new Set(game.progressAtStart.pieces.map((earned) => `${earned.cityId}:${earned.piece}`))
   const newPieces = earnedPieces(progress, catalog).filter((earned) => !piecesAtStart.has(`${earned.cityId}:${earned.piece}`))
+  const stars = game.kind === 'level' ? starsFor(game.correct) : null
+  const newlyUnlockedLevel =
+    levels.find((level) => isLevelUnlocked(progress, level) && level !== 'easy' && !game.progressAtStart.unlockedLevels.includes(level)) ?? null
   return {
     kind: game.kind,
     level: game.level,
     correct: game.correct,
     questionCount: game.stops.length,
-    stars: game.kind === 'level' ? starsFor(game.correct) : null,
+    stars,
     bestStreak: game.bestStreak,
     questions: game.results.map((result, index) => ({
       cityId: game.stops[index].cityId,
@@ -184,8 +190,10 @@ export function summarizeGame(progress: PlayerProgress, game: GameState, catalog
       outcome: result.outcome,
     })),
     newPieces,
-    newlyUnlockedLevel:
-      levels.find((level) => isLevelUnlocked(progress, level) && level !== 'easy' && !game.progressAtStart.unlockedLevels.includes(level)) ?? null,
+    newlyUnlockedLevel,
+    coins: coinBreakdown(
+      earnedCoins({ correct: game.correct, stars: stars ?? 0, newPieceCount: newPieces.length, unlockedLevel: newlyUnlockedLevel !== null }),
+    ),
     goals: nearestGoals(progress, catalog),
   }
 }

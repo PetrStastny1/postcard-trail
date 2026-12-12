@@ -1,10 +1,11 @@
 import type { Catalog, CatalogCity, Locale } from '../content/types.ts'
-import type { GameSummary } from '../game/logic/collection.ts'
+import type { CollectionGoal, GameSummary } from '../game/logic/collection.ts'
 import { levelTimeLimitMs } from '../game/logic/game.ts'
-import { plural, t } from '../i18n/index.ts'
-import { element, icon, icons } from './element.ts'
-import { starRating } from './stars.ts'
-import { windowScreen } from './windowBar.ts'
+import type { Stars } from '../game/logic/playerProgress.ts'
+import { playIcon, playIconButton } from '../game/render/playIcons.ts'
+import { t } from '../i18n/index.ts'
+import { element } from './element.ts'
+import { markMoreContent } from './moreContent.ts'
 
 export interface GameSummaryOptions {
   summary: GameSummary
@@ -14,68 +15,133 @@ export interface GameSummaryOptions {
   locale: Locale
   /** "Next game" of a level game, "Play · level" after the daily challenge. */
   nextText: string
+  /** The coin card (`coinCard.ts`), which the app keeps to update it after a doubling. */
+  coinCard: HTMLElement
   onNext(): void
   onLevels(): void
   onCollection(): void
   onClose(): void
-  onHome(): void
 }
 
 export const gameSummaryTitleId = 'game-summary-title'
 
+/** The screen fades in over this long, then the stars jump one after another (FEEL § Souhrn hry). */
+const screenInMs = 480
+const starJumpMs = 420
+const starGapMs = 180
+
+/** When the coin numbers start to run: after the last star has jumped. */
+export function coinRunUpDelayMs(stars: Stars | null): number {
+  return stars === null || stars === 0 ? screenInMs : screenInMs + (stars - 1) * starGapMs + starJumpMs
+}
+
+const sceneSrc = (stopId: string) => `${import.meta.env.BASE_URL}scenes/${stopId}.webp`
+
 const postcardSrc = (city: CatalogCity) => `${import.meta.env.BASE_URL}${city.postcard.sceneAsset}`
 
+/** The three stars of a level game, the middle one larger; each earned one has its place in the jump order. */
+function starRow(stars: Stars): HTMLElement {
+  const star = (index: number) => {
+    const earned = index < stars
+    const mark = element('span', { class: 'summary-star', 'data-earned': String(earned), ...(earned ? { 'data-order': String(index) } : {}) })
+    mark.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>'
+    return mark
+  }
+  return element('span', { class: 'summary-stars' }, element('span', { 'aria-hidden': 'true' }, star(0), star(1), star(2)), element('span', { class: 'visually-hidden' }, t('stars.spoken', { stars })))
+}
+
+/** Lucide `lock-open` (ISC); the game's icon set has no open lock. */
+function unlockIcon(): HTMLElement {
+  const holder = element('span', { class: 'play-icon' })
+  holder.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>'
+  return holder
+}
+
+/** A fact in a pill, long where there is room and short where there is not (the reader always gets the long one). */
+function fact(symbol: HTMLElement, long: string, short: string, modifier = ''): HTMLElement {
+  return element(
+    'li',
+    { class: modifier === '' ? 'summary-fact' : `summary-fact ${modifier}` },
+    symbol,
+    element('span', { class: 'fact-long' }, long),
+    element('span', { class: 'fact-short', 'aria-hidden': 'true' }, short),
+  )
+}
+
+/** Goals that ask for the same piece share a line: "Copenhagen and Lisbon · silver stamp 1/2". */
+function goalLine(goals: CollectionGoal[], cityName: (cityId: string) => string, locale: Locale): string {
+  const pieces = [...new Set(goals.map(({ piece }) => piece))]
+  const list = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' })
+  const groups = pieces.map((piece) =>
+    t('summary.goal', {
+      city: list.format(goals.filter((goal) => goal.piece === piece).map(({ cityId }) => cityName(cityId))),
+      piece: t(`piece.${piece}`).toLocaleLowerCase(locale),
+    }),
+  )
+  return t('summary.nearest', { goals: groups.join('; ') })
+}
+
 /**
- * The summary after the last Next of a level game or the daily challenge: the score and stars, the best answer streak,
- * the cities right and wrong in two columns, the pieces this game added, an unlocked level, the nearest collection goals
- * and the one filled "Next game" in a pinned row.
+ * The summary after the last Next of a level game or the daily challenge (STYLE § Rozvržení "Souhrn"): a backdrop of
+ * the game's scenes, the stars and the score, the cities right and wrong, the pieces this game added, the nearest
+ * collection goal, the coin card and the one yellow "Next game".
  */
 export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
   const { summary, catalog, locale } = options
-  const cityName = (cityId: string) => (catalog.cities.find((city) => city.id === cityId) as CatalogCity).name[locale]
+  const city = (cityId: string) => catalog.cities.find((candidate) => candidate.id === cityId) as CatalogCity
+  const cityName = (cityId: string) => city(cityId).name[locale]
   const daily = summary.kind === 'daily'
 
-  const score = element(
-    'p',
-    { class: 'summary-score' },
-    element('span', { class: 'summary-score-value' }, t('result.outOf', { count: summary.correct, total: summary.questionCount })),
-    ...(summary.stars === null ? [] : [' ', starRating(summary.stars)]),
+  const close = playIconButton('close', t('window.close'), { 'data-focus-id': 'window-close' })
+  close.addEventListener('click', options.onClose)
+  const bar = element(
+    'header',
+    { class: 'summary-bar' },
+    close,
+    element('h2', { id: gameSummaryTitleId, class: 'summary-title' }, element('span', {}, t(daily ? 'dailySummary.title' : 'summary.title')), ...(summary.level === null ? [] : [element('span', { class: 'summary-level' }, t(`play.difficulty.${summary.level}`))])),
   )
-  const stat = (label: string, value: string) => element('div', {}, element('dt', {}, label), element('dd', {}, value))
-  const stats = element(
-    'dl',
-    { class: 'summary-stats' },
-    summary.level === null ? stat(t('daily.streak'), plural('daily.days', options.dailyStreak)) : stat(t('summary.level'), t(`play.difficulty.${summary.level}`)),
-    stat(t('summary.bestStreak'), String(summary.bestStreak)),
-  )
+
+  const scenes = summary.questions.map(({ questionId }) => sceneSrc(questionId))
+  const backdrop = element('div', { class: 'summary-backdrop', 'aria-hidden': 'true' }, ...scenes.map((src) => element('img', { src, alt: '' })))
+
+  const unlockedLevel = summary.newlyUnlockedLevel
   const unlocked =
-    summary.newlyUnlockedLevel === null
+    unlockedLevel === null
       ? []
       : [
-          element(
-            'p',
-            { class: 'summary-unlocked' },
-            element(
-              'span',
-              { class: 'summary-unlocked-text' },
-              element('span', {}, icon('check', { class: 'summary-unlocked-icon' }), t('summary.unlocked', { level: t(`play.difficulty.${summary.newlyUnlockedLevel}`) })),
-              ' ',
-              element('span', {}, t('summary.unlockedTime', { seconds: levelTimeLimitMs(summary.newlyUnlockedLevel) / 1000 })),
-            ),
+          fact(
+            unlockIcon(),
+            t('summary.unlockedFact', { level: t(`play.difficulty.${unlockedLevel}`), seconds: levelTimeLimitMs(unlockedLevel) / 1000 }),
+            t('summary.unlockedShort', { level: t(`play.difficulty.${unlockedLevel}`), seconds: levelTimeLimitMs(unlockedLevel) / 1000 }),
+            'summary-unlocked',
           ),
         ]
-  const note = daily ? [element('p', { class: 'summary-note' }, t('summary.dailyNote'))] : []
+  const streakCount = daily ? options.dailyStreak : summary.bestStreak
+  const streak = fact(playIcon('flame'), t(daily ? 'summary.dayStreakFact' : 'summary.streakFact', { count: streakCount }), t('summary.streakShort', { count: streakCount }))
+  const result = element(
+    'section',
+    { class: 'summary-result' },
+    element(
+      'div',
+      { class: 'summary-top' },
+      ...(summary.stars === null ? [] : [starRow(summary.stars)]),
+      element('p', { class: 'summary-score' }, element('span', { class: 'summary-score-value' }, String(summary.correct), element('small', {}, `/${summary.questionCount}`))),
+    ),
+    element('ul', { class: 'summary-facts' }, streak, ...unlocked),
+    ...(daily ? [element('p', { class: 'summary-note' }, t('summary.dailyNote'))] : []),
+  )
 
-  const cities = element(
+  const wall = element(
     'ol',
-    { class: 'result-cities', 'aria-label': t(daily ? 'summary.dailyCities' : 'summary.cities') },
-    ...summary.questions.map(({ cityId, outcome }) => {
+    { class: 'summary-wall', 'aria-label': t(daily ? 'summary.dailyCities' : 'summary.wall') },
+    ...summary.questions.map(({ cityId, questionId, outcome }) => {
       const right = outcome === 'correct'
       return element(
         'li',
-        { class: 'result-city', 'data-correct': String(right) },
-        icon(right ? 'check' : 'close', { class: 'result-city-icon' }),
-        element('span', {}, cityName(cityId)),
+        { class: 'summary-city', 'data-correct': String(right) },
+        element('span', { class: 'summary-city-pic' }, element('img', { src: sceneSrc(questionId), alt: '' })),
+        element('span', { class: 'summary-city-name' }, cityName(cityId)),
+        element('span', { class: 'summary-city-mark', 'aria-hidden': 'true' }, playIcon(right ? 'check' : 'close')),
         element('span', { class: 'visually-hidden' }, t(right ? 'summary.correct' : 'summary.wrong')),
       )
     }),
@@ -86,59 +152,37 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
       ? element('p', { class: 'summary-nothing' }, t('summary.nothing'))
       : element(
           'ul',
-          { class: 'new-items' },
-          ...summary.newPieces.map(({ cityId, piece }) => {
-            const city = catalog.cities.find((candidate) => candidate.id === cityId) as CatalogCity
-            const art =
-              piece === 'postcard'
-                ? element('img', { class: 'postcard-art', src: postcardSrc(city), alt: '' })
-                : element('span', { class: 'stamp', 'data-piece': piece, 'data-earned': 'true', 'aria-hidden': 'true' })
-            if (piece !== 'postcard') art.innerHTML = icons.seal
-            return element(
+          { class: 'summary-gains', 'aria-label': t('summary.news') },
+          ...summary.newPieces.map(({ cityId, piece }) =>
+            element(
               'li',
-              { class: 'new-item', 'data-piece': piece },
-              art,
-              element('span', { class: 'new-item-city' }, city.name[locale]),
-              element('span', { class: 'new-item-kind' }, element('span', { 'aria-hidden': 'true' }, t(`piece.short.${piece}`)), element('span', { class: 'visually-hidden' }, t(`piece.new.${piece}`))),
-            )
-          }),
-        )
-
-  const goals =
-    summary.goals.length === 0
-      ? []
-      : [
-          element(
-            'div',
-            { class: 'summary-goals' },
-            element('h3', { class: 'section-title' }, t('summary.goals')),
-            element('ul', { class: 'goal-list' }, ...summary.goals.map(({ cityId, piece }) => element('li', {}, t('summary.goal', { city: cityName(cityId), piece: t(`piece.short.${piece}`) })))),
+              { class: 'summary-gain', 'data-piece': piece },
+              element('span', { class: 'summary-stamp', 'aria-hidden': 'true' }, element('img', { src: postcardSrc(city(cityId)), alt: '' })),
+              element('span', { class: 'summary-gain-text' }, element('b', {}, cityName(cityId)), element('small', {}, t(`piece.${piece}`).toLocaleLowerCase(locale))),
+            ),
           ),
-        ]
+          ...(summary.newPieces.length > 2 ? [element('li', { class: 'summary-gain-more', 'aria-hidden': 'true' }, `+${summary.newPieces.length - 2}`)] : []),
+        )
+  const goal = summary.goals.length === 0 ? [] : [element('p', { class: 'summary-goal' }, goalLine(summary.goals, cityName, locale))]
 
-  const next = element('button', { class: 'primary', type: 'button', 'data-focus-id': 'summary-next' }, options.nextText)
+  const next = element('button', { class: 'summary-button is-main', type: 'button', 'data-focus-id': 'summary-next' }, options.nextText)
   next.addEventListener('click', options.onNext)
-  const levels = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'summary-levels' }, t('summary.otherLevel'))
+  const levels = element('button', { class: 'summary-button', type: 'button', 'data-focus-id': 'summary-levels' }, t('summary.otherLevel'))
   levels.addEventListener('click', options.onLevels)
-  const collection = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'summary-collection' }, t('summary.collection'))
+  const collection = element('button', { class: 'summary-button', type: 'button', 'data-focus-id': 'summary-collection' }, t('summary.collection'))
   collection.addEventListener('click', options.onCollection)
 
-  return windowScreen({
-    className: 'summary-screen',
-    titleId: gameSummaryTitleId,
-    title: t(daily ? 'dailySummary.title' : 'summary.title'),
-    onClose: options.onClose,
-    onHome: options.onHome,
-    content: [
-      element(
-        'div',
-        { class: 'summary' },
-        element('div', { class: 'summary-result' }, score, stats, ...unlocked, ...note),
-        cities,
-        element('div', { class: 'summary-news' }, element('h3', { class: 'section-title' }, t('summary.news')), news),
-        ...goals,
-        element('div', { class: 'window-actions is-pinned' }, next, ...(daily ? [] : [levels]), collection),
-      ),
-    ],
-  })
+  const body = element(
+    'main',
+    { class: 'summary-body' },
+    result,
+    options.coinCard,
+    wall,
+    news,
+    ...goal,
+    element('div', { class: 'summary-actions' }, next, ...(daily ? [] : [levels]), collection),
+  )
+  // A frame too low for everything scrolls the body, which says so (the signal every scroller of the game gives).
+  markMoreContent(body)
+  return element('div', { class: 'summary-screen', 'data-kind': summary.kind }, backdrop, bar, body)
 }

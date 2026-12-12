@@ -156,11 +156,12 @@ test('each progress field, the daily scores and the game live under their own ke
   // The route-era save has no legacy stars or postcards, so the merge leaves those sections unwritten.
   assert.deepEqual(
     [...store.values.keys()].sort(),
-    ['active-game', 'correct-questions', 'daily-scores', 'games', 'last-played-city', 'last-played-level', 'level-rounds', 'played-questions', 'route-migration', 'settings', 'unlocked-levels'],
+    ['active-game', 'correct-questions', 'daily-scores', 'first-played', 'games', 'last-played-city', 'last-played-level', 'level-rounds', 'played-questions', 'route-migration', 'settings', 'unlocked-levels', 'wallet'],
   )
-  for (const value of store.values.values()) {
+  for (const [key, value] of store.values) {
     assert.deepEqual(Object.keys(JSON.parse(value) as object).sort(), ['data', 'version'])
-    assert.equal((JSON.parse(value) as { version: unknown }).version, 1)
+    // Only the reward sections have the format of version 2; the rest stays readable by a version 1 build.
+    assert.equal((JSON.parse(value) as { version: unknown }).version, ['wallet', 'first-played'].includes(key) ? 2 : 1, key)
   }
   assert.deepEqual(stored(store, playerSaveKeys.games), { g1: { level: 'easy', correct: 10 } })
   assert.deepEqual(stored(store, playerSaveKeys.dailyScores), { '2026-12-02': { correct: 5, questionCount: 5, questions: slotResults(daily) } })
@@ -250,8 +251,8 @@ test('a daily game finished on a date whose stored score has no slot results kee
 })
 
 test('a section written by a newer version is neither used nor overwritten and the session keeps its own in memory', () => {
-  const newerGames = JSON.stringify({ version: 2, data: { g0: { level: 'expert', correct: 10, medal: 'gold' } } })
-  const newerScores = JSON.stringify({ version: 2, data: {} })
+  const newerGames = JSON.stringify({ version: 3, data: { g0: { level: 'expert', correct: 10, medal: 'gold' } } })
+  const newerScores = JSON.stringify({ version: 3, data: {} })
   const store = memoryStore({ games: newerGames, 'daily-scores': newerScores })
   const save = new PlayerSave(store, 'tab-a', catalog)
   assert.deepEqual(save.loadProgress().games, {})
@@ -328,7 +329,7 @@ test('the tab that resumes a game owns it and the previous tab can no longer wri
   const otherGame = levelGame('easy', 'g2', 2)
   assert.equal(tabB.saveGameCheckpoint(otherGame), 'notOwner')
   assert.equal(ownsActiveGame(null, 'tab-b'), false)
-  assert.equal(ownsActiveGame('{"version":2,"data":null}', 'tab-b'), false)
+  assert.equal(ownsActiveGame('{"version":3,"data":null}', 'tab-b'), false)
   assert.equal(ownsActiveGame('{', 'tab-b'), false)
 })
 

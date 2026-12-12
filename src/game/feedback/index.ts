@@ -1,4 +1,4 @@
-export type FeedbackCue = 'choice' | 'correct' | 'wrong' | 'postcard'
+export type FeedbackCue = 'choice' | 'correct' | 'wrong' | 'postcard' | 'coin'
 
 /** `menu` plays on the title, map, collection, daily overview and summaries, `game` on the game screen. */
 export type MusicTrack = 'menu' | 'game'
@@ -82,6 +82,14 @@ const CORRECT_HIGH: Tone = {
   waveform: 'sine',
 }
 const WRONG_LOW: Tone = { frequencyHz: 196, startSeconds: 0, durationSeconds: 0.22, peakGain: 0.3, waveform: 'triangle' }
+const COIN_LOW: Tone = { frequencyHz: 1318.51, startSeconds: 0, durationSeconds: 0.05, peakGain: 0.2, waveform: 'triangle' }
+const COIN_HIGH: Tone = {
+  frequencyHz: 1760,
+  startSeconds: COIN_LOW.startSeconds + COIN_LOW.durationSeconds,
+  durationSeconds: 0.09,
+  peakGain: 0.2,
+  waveform: 'triangle',
+}
 const POSTCARD_CHORD_SECONDS = 0.5
 // Three voices sum below 1 so the chord does not clip at full master volume.
 const POSTCARD_VOICE_GAIN = 0.18
@@ -90,6 +98,7 @@ const CUE_TONES: Readonly<Record<FeedbackCue, readonly Tone[]>> = {
   choice: [CHOICE_CLICK],
   correct: [CORRECT_LOW, CORRECT_HIGH],
   wrong: [WRONG_LOW],
+  coin: [COIN_LOW, COIN_HIGH],
   postcard: [C5_HZ, E5_HZ, G5_HZ].map((frequencyHz) => ({
     frequencyHz,
     startSeconds: 0,
@@ -102,6 +111,7 @@ const CUE_TONES: Readonly<Record<FeedbackCue, readonly Tone[]>> = {
 const CUE_VIBRATION_MS: Readonly<Partial<Record<FeedbackCue, number>>> = {
   correct: 25,
   postcard: 35,
+  coin: 15,
 }
 
 interface PlayingMusic {

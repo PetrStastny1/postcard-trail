@@ -1,11 +1,13 @@
 import type { Locale, Stop } from '../../content/types.ts'
 import { t, type MessageKey } from '../../i18n/index.ts'
-import { element, icon, iconButton, icons } from '../../ui/element.ts'
+import { element } from '../../ui/element.ts'
 import { landPaths, type MapPoint } from '../../ui/europeMap.ts'
-import { markMoreContent } from '../../ui/moreContent.ts'
+import type { Appearance } from '../logic/appearances.ts'
 import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
-import { currentStop } from '../logic/run.ts'
+import { currentStop, type HelpOffer, type QuestionHelp, type StopOutcome } from '../logic/run.ts'
+import { playIcon, playIconButton, playIcons, type PlayIcon } from './playIcons.ts'
+import { fitQuestion } from './questionFit.ts'
 
 export type SceneStatus = 'loading' | 'ready' | 'error'
 
@@ -37,9 +39,13 @@ export interface PlayView {
   stake: PlayStake
   scene: PlayScene
   remainingMs: number
-  /** The one-time "Removes two choices" label next to 50:50 (brief §6). */
+  /** What the player can do with each help now; a paid one shows its price on the button. */
+  helpOffers: Record<QuestionHelp, HelpOffer>
+  /** The used appearance of each slot. */
+  appearance: Appearance
+  /** The one-time "Removes two choices" label in the question card (brief §6). */
   fiftyFiftyHint: boolean
-  /** The one-time label by the pause button that the skip for a video is inside (brief §6). */
+  /** The one-time label by the pause button that skipping is inside (brief §6). */
   skipHint: boolean
 }
 
@@ -50,8 +56,8 @@ export interface PlayHandlers {
   onZoom(returnFocusId: string): void
   onRetry(): void
   onChoose(choiceId: string): void
-  onFiftyFifty(): void
-  onExtraTime(): void
+  /** A free help is used at once, a paid one opens the help window; the caller decides. */
+  onHelp(help: QuestionHelp): void
   onNext(): void
 }
 
@@ -85,161 +91,197 @@ function stakeText({ piece, progress, earnedNow }: PlayStake): string {
   return t(keys.count, { count: progress.correct })
 }
 
+/** The short chip of a low frame: stamps lose their colour, the postcard keeps its name. */
+function shortStakeText({ piece, progress, earnedNow }: PlayStake, fullText: string): string {
+  if (piece === 'postcard') return fullText
+  if (progress === null) return t('stake.stampHiddenShort')
+  if (earnedNow || progress.earned) return t('stake.stampOwnedShort')
+  return t('stake.stampShort', { count: progress.correct })
+}
+
 function overlaps(a: DOMRect, b: DOMRect): boolean {
   return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 }
 
 type PlayState = 'loading' | 'error' | 'question' | 'result'
 
+/** The route marker of each appearance of the marker slot. */
+const markerIcons: Record<string, PlayIcon> = { plane: 'plane', train: 'train', yacht: 'yacht', 'cable-car': 'cableCar' }
+
+/** Below this height a landscape frame has no room for the long stake text. */
+const lowFrame = '(orientation: landscape) and (max-height: 380px)'
+
+const lastSeconds = 5000
+
+const verdicts = {
+  correct: { icon: 'check', key: 'play.verdict.correct' },
+  wrong: { icon: 'close', key: 'play.verdict.wrong' },
+  timeout: { icon: 'timer', key: 'play.verdict.timeout' },
+  skipped: { icon: 'clapperboard', key: 'play.verdict.skipped' },
+} as const satisfies Record<StopOutcome, { icon: PlayIcon; key: MessageKey }>
+
+/** The verdict with the streak it keeps, and the sentence about the place. */
+function resultLines(outcome: StopOutcome, streak: number, sentence: string): HTMLElement[] {
+  const { icon, key } = verdicts[outcome]
+  const streakNote =
+    (outcome === 'correct' || outcome === 'skipped') && streak >= 2 ? [element('span', { class: 'result-streak' }, playIcon('flame'), `${t('play.streak')} ${streak}`)] : []
+  return [
+    element('p', { class: 'result-verdict' }, playIcon(icon, 'result-icon'), element('span', { class: 'result-word' }, t(key)), ...streakNote),
+    element('p', { class: 'result-sentence' }, sentence),
+  ]
+}
+
 /**
- * The question and result screen with the class names of docs/design/prototype, so its layout checks apply.
+ * The question and result screen (docs/design/STYLE.md, variant B): the blurred scene is the backdrop, the bar and the
+ * route sit on glass, the question is a card that turns into the result, and the choices are tiles under the scene.
  * The skeleton stays for the whole run; a new stop or language rebuilds the parts with text, and every other
  * change only updates states in place, so a press on a choice is never lost to a re-render.
  */
 export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number; y: number; width: number; height: number }): PlayScreen {
-  const leave = iconButton('close', '', { 'data-focus-id': 'play-leave' })
+  const backdrop = element('div', { class: 'play-backdrop', 'aria-hidden': 'true' })
+
+  const leave = playIconButton('close', '', { class: 'play-icon-button', 'data-focus-id': 'play-leave' })
   leave.addEventListener('click', handlers.onLeave)
-  const pause = iconButton('pause', '', { class: 'icon-button pause-button', 'data-focus-id': 'play-pause' })
+  const pause = playIconButton('pause', '', { class: 'play-icon-button pause-button', 'data-focus-id': 'play-pause' })
   pause.addEventListener('click', handlers.onPause)
-  let title = element('p', { class: 'play-title' })
-  // Below the bar, aligned to the right edge of the trail row; the pause button takes it as its description.
+  let city = element('span', { class: 'play-city' })
+  let count = element('span', { class: 'play-count' })
+  // The trail is one picture for a screen reader; its circles are the same on glass under the bar and inside the pill.
+  const trail = element('ol', { class: 'trail', role: 'img' })
+  const title = element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, city, ' ', count), trail)
+  const bar = element('header', { class: 'play-bar' }, leave, title, pause)
+
+  const difficulty = element('span', { class: 'difficulty' })
+  // In the card, level with the difficulty; the pause button takes it as its description.
   const skipHint = element('span', { id: 'pause-hint', class: 'pause-hint', 'aria-hidden': 'true', hidden: true })
-  const bar = element('header', { class: 'play-bar' }, leave, title, pause, skipHint)
+  const fiftyFiftyHint = element('span', { class: 'lifeline-hint', 'aria-hidden': 'true' })
+  const question = element('h1', { id: 'question', class: 'question', tabindex: '-1' })
+  const timerFill = element('span', { class: 'timer-fill' })
+  const fuse = element('div', { class: 'fuse', 'aria-hidden': 'true' }, timerFill)
+  const ask = element('div', { class: 'card-ask' }, element('p', { class: 'card-meta' }, difficulty, fiftyFiftyHint, skipHint), question, fuse)
+  const result = element('div', { class: 'result', role: 'status' })
+  const card = element('section', { class: 'card' }, ask, result)
 
-  const trail = element('ol', { class: 'trail' })
-  const difficulty = element('p', { class: 'difficulty' })
-  const streakCount = element('span', { class: 'streak-count' })
-  const streakWord = element('span')
-  const streak = element('p', { class: 'streak' }, streakWord, ' ', streakCount)
-  const trailRow = element('div', { class: 'trail-row' }, trail, difficulty, streak)
-
-  const loadingText = element('span')
-  const loading = element('div', { class: 'scene-loading', role: 'status' }, element('span', { class: 'scene-loading-bar', 'aria-hidden': 'true' }), loadingText)
+  const loadingText = element('span', { class: 'visually-hidden' })
+  const loading = element('div', { class: 'scene-loading', role: 'status' }, loadingText)
   const errorText = element('p')
-  const retry = element('button', { class: 'primary', type: 'button', 'data-focus-id': 'scene-retry' })
+  const retry = element('button', { class: 'play-button primary', type: 'button', 'data-focus-id': 'scene-retry' })
   retry.addEventListener('click', handlers.onRetry)
-  const errorHome = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'scene-home' })
+  const errorHome = element('button', { class: 'play-button', type: 'button', 'data-focus-id': 'scene-home' })
   errorHome.addEventListener('click', handlers.onLeave)
   const sceneError = element('div', { class: 'scene-error', role: 'alert' }, errorText, element('div', { class: 'scene-error-actions' }, retry, errorHome))
-  const zoom = element('button', { class: 'zoom-button', type: 'button', 'data-focus-id': 'play-zoom' })
-  zoom.innerHTML = icons.enlarge
+  const streakCount = element('span', { class: 'streak-count' })
+  const streakWord = element('span', { class: 'visually-hidden' })
+  const streak = element('p', { class: 'streak' }, playIcon('flame'), streakWord, ' ', streakCount)
+  const stakeStamp = element('span', { class: 'stamp', 'aria-hidden': 'true' })
+  const stakeLine = element('span', { class: 'stake-text' })
+  const stake = element('p', { class: 'stake' }, stakeStamp, stakeLine)
+  const zoom = element('button', { class: 'play-icon-button zoom-button', type: 'button', 'data-focus-id': 'play-zoom' })
+  zoom.innerHTML = playIcons.enlarge
   zoom.addEventListener('click', () => handlers.onZoom('play-zoom'))
-  // In the portrait result the zoom moves into the result band: scrolled to the result, a tall answer would push the
-  // scene's corner under the bar. Only one of the two is ever shown.
-  const resultZoom = element('button', { class: 'zoom-button result-zoom', type: 'button', 'data-focus-id': 'result-zoom' })
-  resultZoom.innerHTML = icons.enlarge
-  resultZoom.addEventListener('click', () => handlers.onZoom('result-zoom'))
-  // The zoom button sits in the scene's corner, so a caption of any length below the scene stays clear.
-  const frame = element('figure', { class: 'scene-frame' }, loading, sceneError, zoom)
+  const sticker = element('p', { class: 'sticker', role: 'status', hidden: true })
+  const frame = element('figure', { class: 'scene-frame' }, loading, sceneError, streak, stake, sticker, zoom)
   const sceneBox = element('div', { class: 'scene-box' }, frame)
   const scene = element('section', { class: 'scene' }, sceneBox)
 
-  // Focused when a new stop is drawn, so keyboard and screen reader users start at the new question.
-  const question = element('h1', { id: 'question', class: 'question', tabindex: '-1' })
-  const stakeIcon = element('span', { class: 'stamp', 'aria-hidden': 'true' })
-  const stakePrefix = element('span', { class: 'visually-hidden' })
-  const stakeValue = element('span')
-  const stake = element('p', { class: 'stake' }, stakeIcon, element('span', {}, stakePrefix, stakeValue))
   const choices = element('ol', { class: 'choices' })
   const timerValue = element('span', { class: 'timer-value' })
-  const timerFill = element('span', { class: 'timer-fill' })
-  const timer = element(
-    'div',
-    { class: 'timer', role: 'timer' },
-    icon('clock', { class: 'timer-icon' }),
-    timerValue,
-    element('span', { class: 'timer-track', 'aria-hidden': 'true' }, timerFill),
-  )
-  const fiftyFifty = element('button', { class: 'lifeline', type: 'button', 'data-lifeline': 'fifty', 'data-focus-id': 'lifeline-fifty' }, '50:50')
-  fiftyFifty.addEventListener('click', handlers.onFiftyFifty)
-  const extraTime = element('button', { class: 'lifeline', type: 'button', 'data-lifeline': 'time', 'data-focus-id': 'lifeline-time' }, '+10 s')
-  extraTime.addEventListener('click', handlers.onExtraTime)
-  // The name of 50:50 already says what it does, so the visible hint is hidden from screen readers.
-  const fiftyFiftyHint = element('span', { class: 'lifeline-hint', 'aria-hidden': 'true' })
-  const lifelines = element('div', { class: 'lifelines', role: 'group' }, fiftyFiftyHint, fiftyFifty, extraTime)
-  const result = element('div', { class: 'result', role: 'status' })
-  const actionRow = element('div', { class: 'action-row' }, timer, lifelines, result)
-  const panel = element('section', { class: 'panel' }, question, stake, choices, actionRow)
+  const timer = element('div', { class: 'timer', role: 'timer' }, playIcon('timer', 'timer-icon'), timerValue)
+  const helpButtons = {
+    fiftyFifty: element('button', { class: 'play-button lifeline', type: 'button', 'data-lifeline': 'fifty', 'data-focus-id': 'lifeline-fifty' }),
+    extraTime: element('button', { class: 'play-button lifeline', type: 'button', 'data-lifeline': 'time', 'data-focus-id': 'lifeline-time' }),
+  }
+  const helpPrices = {
+    fiftyFifty: element('span', { class: 'lifeline-price', 'aria-hidden': 'true' }),
+    extraTime: element('span', { class: 'lifeline-price', 'aria-hidden': 'true' }),
+  }
+  const helpNames = { fiftyFifty: element('span', { class: 'lifeline-name' }, '50:50'), extraTime: element('span', { class: 'lifeline-name' }, '+10 s') }
+  for (const help of ['fiftyFifty', 'extraTime'] as const) {
+    helpButtons[help].append(helpNames[help], helpPrices[help])
+    helpButtons[help].addEventListener('click', () => handlers.onHelp(help))
+  }
+  const lifelines = element('div', { class: 'lifelines', role: 'group' }, helpButtons.fiftyFifty, helpButtons.extraTime)
+  const tally = element('p', { class: 'tally' }, playIcon('check'), element('span', { class: 'tally-text' }))
+  const next = element('button', { class: 'play-button primary next', type: 'button', 'data-focus-id': 'play-next' })
+  next.addEventListener('click', handlers.onNext)
+  const actionRow = element('div', { class: 'action-row' }, lifelines, timer, tally, next)
 
-  const main = element('main', { class: 'play-main', 'aria-labelledby': 'question' }, trailRow, scene, panel)
-  const root = element('div', { class: 'play', 'data-state': 'loading' }, bar, main)
+  const main = element('main', { class: 'play-main', 'aria-labelledby': 'question' }, card, scene, choices, actionRow)
+  const root = element('div', { class: 'play', 'data-state': 'loading' }, backdrop, bar, main)
   const svgNamespace = 'http://www.w3.org/2000/svg'
 
   let builtKey = ''
+  let fittedKey = ''
   let choiceButtons: { choiceId: string; button: HTMLButtonElement; mark: HTMLElement }[] = []
   let caption: HTMLElement | null = null
+  let backdropSource = ''
+  let lastView: PlayView | undefined
 
-  /** A choice name never breaks inside a word: when one does not fit two columns, the grid stacks. */
-  function fitChoices(): void {
-    choices.classList.remove('is-stacked')
-    const overflowing = [...choices.querySelectorAll<HTMLElement>('.choice-label')].some((label) => label.scrollWidth > label.clientWidth + 1)
-    choices.classList.toggle('is-stacked', overflowing)
-  }
-
-  /** A shadow above the pinned action row while content continues below it. */
-  function markActionRow(): void {
-    const scroller = [panel, main].find((node) => node.scrollHeight > node.clientHeight + 1 && getComputedStyle(node).overflowY === 'auto')
-    actionRow.classList.toggle('has-more', scroller !== undefined && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1)
-    coverCutQuestionLine()
-  }
-
+  const lowFrameQuery = matchMedia(lowFrame)
   /**
-   * The landscape panel scrolls the question away above the result, and its top edge may cut a line of it in half. The
-   * panel covers what is left of that line, so the question leaves line by line and the lines below stay whole. Only a
-   * panel scrolled away from its top cuts a line: a line box may reach a few pixels above its text (the tall accents of
-   * some fonts), which is not a cut.
+   * The low frame shows the stake short, and a scene too small for its chip beside the zoom button the first shorter form
+   * that fits: without "At stake:", the short text, without the stamp, or the stamp alone. A collected piece is no longer
+   * at stake, so its line stands alone. A screen reader always gets the whole line.
    */
-  function coverCutQuestionLine(): void {
-    const edge = panel.getBoundingClientRect().top + panel.clientTop
-    const lines = document.createRange()
-    lines.selectNodeContents(question)
-    const overhang = 3
-    const cut = panel.scrollTop > 0 ? [...lines.getClientRects()].find((line) => line.top < edge - overhang && line.bottom > edge + 0.5) : undefined
-    panel.style.setProperty('--cut-line', `${cut ? cut.bottom - edge : 0}px`)
+  function drawStake(view: PlayView): void {
+    const full = stakeText(view.stake)
+    const collected = view.stake.earnedNow || view.stake.progress?.earned
+    for (const form of lowFrameQuery.matches ? (['short', 'text', 'icon'] as const) : (['full', 'name', 'short', 'text', 'icon'] as const)) {
+      stake.dataset.form = form
+      const short = shortStakeText(view.stake, full)
+      const hiddenLabel = element('span', { class: 'visually-hidden' }, t('stake.label'))
+      if (form === 'full' && collected) continue
+      if (form === 'full') stakeLine.replaceChildren(element('span', {}, t('stake.label')), element('span', {}, full))
+      else if (form === 'icon') stakeLine.replaceChildren(hiddenLabel, element('span', { class: 'visually-hidden' }, full))
+      else if (form === 'name' || short === full) stakeLine.replaceChildren(hiddenLabel, element('span', {}, full))
+      else stakeLine.replaceChildren(element('span', { 'aria-hidden': 'true' }, short), element('span', { class: 'visually-hidden' }, t('stake.label') + full))
+      if (stake.getBoundingClientRect().right < zoom.getBoundingClientRect().left) return
+    }
   }
 
   new ResizeObserver(() => {
-    fitChoices()
-    markActionRow()
+    if (!lastView) return
+    fit(lastView)
+    drawStake(lastView)
   }).observe(root)
-  for (const scroller of [main, panel]) {
-    markMoreContent(scroller)
-    scroller.addEventListener('scroll', markActionRow, { passive: true })
+  /**
+   * The stage shows `has-more` while content continues under the pinned action row or below the bottom edge, so a cut
+   * tile reads as "scroll for more". The pinned row itself never ends below the edge, so it is measured against it.
+   */
+  function markMore(): void {
+    const scrolls = main.scrollHeight > main.clientHeight + 1
+    const pinnedTop = actionRow.getBoundingClientRect().top
+    const below = [card, scene, choices].some((part) => part.getBoundingClientRect().bottom - pinnedTop > 1)
+    main.classList.toggle('has-more', scrolls && below)
   }
+  new ResizeObserver(markMore).observe(main)
+  main.addEventListener('scroll', markMore, { passive: true })
 
   function build(view: PlayView): void {
     // A new node for every question: changing only the text left a stroke of the previous title's diacritics (the
     // hook of "Ř") behind in the bar in some browsers.
-    const freshTitle = element('p', { class: 'play-title' })
-    title.replaceWith(freshTitle)
-    title = freshTitle
+    const freshCity = element('span', { class: 'play-city' })
+    const freshCount = element('span', { class: 'play-count' })
+    city.replaceWith(freshCity)
+    count.replaceWith(freshCount)
+    city = freshCity
+    count = freshCount
     const { game: run, locale, stop } = view
     // The previous stop's Next goes away with its result, so focus would otherwise fall back to the page.
     const focusWasOnScreen = document.activeElement === document.body || root.contains(document.activeElement)
     const stopNumber = run.stopIndex + 1
-    const total = run.stops.length
     leave.setAttribute('aria-label', t('play.leave'))
     pause.setAttribute('aria-label', t('play.pause'))
     skipHint.textContent = t('play.skipHint')
-    trail.setAttribute('aria-label', t('play.trail', { stop: stopNumber, total }))
-    trail.replaceChildren(
-      ...run.stops.map((_stop, index) =>
-        element('li', { class: index < run.stopIndex ? 'done' : index === run.stopIndex ? 'current' : undefined, 'aria-current': index === run.stopIndex ? 'step' : undefined }),
-      ),
-    )
-    // Brief §6: the third question shows how the marker moves along the dots.
-    trail.toggleAttribute('data-advance', run.stopIndex === 2)
     difficulty.textContent = t(`play.difficulty.${view.question.level}`)
     streakWord.textContent = t('play.streak')
 
     scene.setAttribute('aria-label', t('play.scene'))
     loadingText.textContent = t('play.sceneLoading')
     errorText.textContent = t('play.sceneError', { stop: stopNumber })
-    stakePrefix.textContent = t('stake.label')
-    retry.textContent = t('play.retry')
+    retry.replaceChildren(t('play.retry'), playIcon('retry'))
     errorHome.textContent = t('window.home')
     zoom.setAttribute('aria-label', t('play.zoom'))
-    resultZoom.setAttribute('aria-label', t('play.zoom'))
     caption?.remove()
     // Shown visually only: the image's alt text carries the same description for screen readers.
     caption = view.scene.placeholder
@@ -254,7 +296,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       const mark = element('span', { class: 'choice-mark' })
       const button = element(
         'button',
-        { class: 'choice', type: 'button', 'data-focus-id': `choice-${index + 1}` },
+        { class: 'play-button choice', type: 'button', 'data-focus-id': `choice-${index + 1}` },
         element('span', { class: 'choice-key', 'aria-hidden': 'true' }, String(index + 1)),
         element('span', { class: 'choice-label' }, choice.label[locale]),
         mark,
@@ -266,33 +308,68 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
     timer.setAttribute('aria-label', t('play.timer'))
     lifelines.setAttribute('aria-label', t('play.lifelines'))
-    fiftyFifty.setAttribute('aria-label', t('play.fiftyFifty'))
     fiftyFiftyHint.textContent = t('play.fiftyFiftyHint')
-    extraTime.setAttribute('aria-label', t('play.extraTime'))
+    next.replaceChildren(t('play.next'), playIcon('arrowRight'))
     result.replaceChildren()
     main.scrollTo(0, 0)
-    panel.scrollTo(0, 0)
     if (focusWasOnScreen) question.focus({ preventScroll: true })
   }
 
+  function drawTrail(view: PlayView): void {
+    const { game: run } = view
+    const marker = markerIcons[view.appearance.marker] ?? 'plane'
+    const resolved = run.results.length
+    const wrong = run.results.filter((entry) => entry.outcome === 'wrong' || entry.outcome === 'timeout').length
+    const skipped = run.results.filter((entry) => entry.outcome === 'skipped').length
+    trail.setAttribute('aria-label', skipped > 0 ? t('play.trailSkipped', { correct: run.correct, wrong, skipped }) : t('play.trail', { correct: run.correct, wrong }))
+    trail.replaceChildren(
+      ...run.stops.map((_stop, index) => {
+        const outcome = index < resolved ? run.results[index].outcome : undefined
+        const current = index === run.stopIndex
+        const glyph: PlayIcon | null = outcome === 'correct' ? 'check' : outcome === 'wrong' || outcome === 'timeout' ? 'close' : outcome === 'skipped' ? null : current ? marker : null
+        const circle = element('li', { class: ['trail-stop', current ? 'current' : outcome === undefined ? 'ahead' : '', outcome ? `is-${outcome}` : ''].filter(Boolean).join(' ') })
+        if (current) circle.setAttribute('aria-current', 'step')
+        if (glyph) circle.append(playIcon(glyph))
+        return circle
+      }),
+    )
+    // Brief §6: the third question shows how the marker moves along the route; the step is the distance it travels.
+    const advancing = run.stopIndex === 2 && resolved <= run.stopIndex
+    trail.toggleAttribute('data-advance', advancing)
+    if (advancing) {
+      const [previous, now] = [trail.children[1], trail.children[2]] as HTMLElement[]
+      trail.style.setProperty('--trail-step', `${now.offsetLeft - previous.offsetLeft}px`)
+    }
+  }
+
   function showResult(view: PlayView): void {
-    const { game: run, locale, stop } = view
-    const stopResult = run.results[run.stopIndex]
-    const verdict = {
-      correct: { icon: 'check', key: 'play.verdict.correct' },
-      wrong: { icon: 'close', key: 'play.verdict.wrong' },
-      timeout: { icon: 'clock', key: 'play.verdict.timeout' },
-      skipped: { icon: 'skip', key: 'play.verdict.skipped' },
-    } as const satisfies Record<typeof stopResult.outcome, { icon: keyof typeof icons; key: string }>
-    const { icon: verdictIcon, key: verdictKey } = verdict[stopResult.outcome]
-    root.dataset.verdict = stopResult.outcome
-    const next = element('button', { class: 'primary next', type: 'button', 'data-focus-id': 'play-next' }, t('play.next'))
-    next.addEventListener('click', handlers.onNext)
-    result.replaceChildren(
-      element('p', { class: 'result-verdict' }, icon(verdictIcon, { class: 'result-icon' }), element('span', { class: 'result-word' }, t(verdictKey))),
-      resultZoom,
-      element('p', { class: 'result-sentence' }, stop.feedback[locale]),
-      next,
+    const { game: run, stop, locale } = view
+    const { outcome } = run.results[run.stopIndex]
+    root.dataset.verdict = outcome
+    result.replaceChildren(...resultLines(outcome, run.streak, stop.feedback[locale]))
+  }
+
+  /** Chosen once for a question in a frame of this size, so nothing about it changes until the next question (STYLE § Mezery). */
+  function fit(view: PlayView): void {
+    const key = `${builtKey}:${root.offsetWidth}x${root.offsetHeight}`
+    if (key === fittedKey || root.offsetWidth === 0) return
+    fittedKey = key
+    const correctIndex = choiceButtons.findIndex(({ choiceId }) => choiceId === currentStop(view.game).correctChoiceId)
+    const resultText = resultLines('timeout', view.game.streak, view.stop.feedback[view.locale])
+    fitQuestion({ root, bar, main, card, scene, sceneBox, frame, caption, choices, actionRow }, resultText, correctIndex)
+    markMore()
+  }
+
+  /** The new piece is slapped onto the scene as a sticker, in the place of the stake chip. */
+  function drawSticker(view: PlayView, state: PlayState): void {
+    const earned = state === 'result' && view.stake.earnedNow
+    sticker.hidden = !earned
+    if (!earned) return
+    const { progress, piece } = view.stake
+    const where = progress === null ? view.cityName : `${view.cityName} · ${progress.correct}/2`
+    sticker.replaceChildren(
+      element('span', { class: 'stamp', 'aria-hidden': 'true', 'data-piece': piece }, playIcon('award')),
+      element('span', { class: 'sticker-text' }, stakeText(view.stake), element('small', {}, where)),
     )
   }
 
@@ -320,12 +397,47 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
         return
       }
       const label = correct && stopResult?.chosenChoiceId !== choiceId ? t('play.correctChoice') : t('play.yourChoice')
-      mark.innerHTML = correct ? icons.check : icons.close
+      mark.innerHTML = correct ? playIcons.check : playIcons.close
       mark.append(element('span', { class: 'visually-hidden' }, label))
     })
   }
 
+  function drawHelps(view: PlayView, state: PlayState): void {
+    const { game: run } = view
+    const focusedHelp = Object.values(helpButtons).find((button) => button === document.activeElement)
+    for (const help of ['fiftyFifty', 'extraTime'] as const) {
+      const offer = view.helpOffers[help]
+      const button = helpButtons[help]
+      const paid = offer.status === 'paid'
+      button.disabled = state !== 'question' || offer.status === 'unavailable'
+      button.classList.toggle('is-used', state === 'question' && offer.status === 'unavailable' && !run.untimed)
+      button.classList.toggle('is-paid', paid)
+      helpPrices[help].replaceChildren(...(paid ? [playIcon('coin'), String(offer.price)] : []))
+      const [plain, priced]: MessageKey[] = help === 'fiftyFifty' ? ['play.fiftyFifty', 'play.fiftyFiftyPaid'] : ['play.extraTime', 'play.extraTimePaid']
+      button.setAttribute('aria-label', paid ? t(priced, { price: offer.price }) : t(plain))
+    }
+    // Disabling the focused button would drop focus to the page, so a used lifeline hands it on.
+    if (state === 'question' && focusedHelp?.disabled) {
+      const otherHelp = focusedHelp === helpButtons.fiftyFifty && !run.untimed ? helpButtons.extraTime : helpButtons.fiftyFifty
+      const nextFocus = otherHelp.disabled ? question : otherHelp
+      nextFocus.focus({ preventScroll: true })
+    }
+  }
+
+  /** The backdrop is the scene of the question, blurred; a new scene fades in over the one before it. */
+  function drawBackdrop(image: HTMLImageElement | null): void {
+    if (image === null || image.src === backdropSource) return
+    backdropSource = image.src
+    const incoming = element('img', { class: 'play-backdrop-art', src: image.src, alt: '' })
+    const older = [...backdrop.children]
+    backdrop.append(incoming)
+    const dropOlder = () => older.forEach((node) => node.remove())
+    if (getComputedStyle(incoming).animationName === 'none') dropOlder()
+    else incoming.addEventListener('animationend', dropOlder, { once: true })
+  }
+
   function show(view: PlayView): void {
+    lastView = view
     const { game: run, stop, scene: sceneState } = view
     const key = `${run.gameId}:${run.round}:${view.locale}:${sceneState.placeholder}`
     const rebuilt = key !== builtKey
@@ -339,17 +451,21 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const enteringResult = state === 'result' && (root.dataset.state !== 'result' || rebuilt)
     root.dataset.state = state
     root.dataset.untimed = String(run.untimed)
+    root.dataset.frame = view.appearance.frame
+    root.dataset.card = view.appearance.cardTheme
+    root.dataset.low = String(state === 'question' && !run.untimed && view.remainingMs <= lastSeconds)
     // A flag question names neither its city nor its count before the result (K9).
     const cityShown = !view.question.hidesCityBeforeAnswer || state === 'result'
-    title.textContent = cityShown
-      ? t('play.position', { city: view.cityName, stop: run.stopIndex + 1, total: run.stops.length })
-      : t('play.positionHidden', { stop: run.stopIndex + 1, total: run.stops.length })
-    stakeIcon.dataset.piece = view.stake.piece
-    stakeIcon.dataset.earned = String(view.stake.progress?.earned ?? false)
+    city.textContent = cityShown ? view.cityName : ''
+    city.hidden = !cityShown
+    count.textContent = t('play.count', { stop: run.stopIndex + 1, total: run.stops.length })
+    stakeStamp.dataset.piece = view.stake.piece
     stake.dataset.done = String(view.stake.progress?.earned ?? false)
-    stakeIcon.innerHTML = view.stake.piece === 'postcard' ? icons.postcard : icons.seal
-    stakeValue.textContent = stakeText(view.stake)
+    stakeStamp.replaceChildren(playIcon('award'))
+    drawSticker(view, state)
     if (state !== 'result') delete root.dataset.verdict
+    drawTrail(view)
+    drawBackdrop(sceneState.image)
 
     if (!sceneState.image) {
       frame.querySelector('.scene-art')?.remove()
@@ -369,41 +485,23 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const seconds = Math.ceil(view.remainingMs / 1000)
     timerValue.textContent = t('play.seconds', { seconds })
     timerFill.style.width = `${Math.min(100, (view.remainingMs / currentStop(run).timeLimitMs) * 100)}%`
-    // Disabling the focused button would drop focus to the page, so a used lifeline hands it on.
-    const focusedLifeline = [fiftyFifty, extraTime].find((button) => button === document.activeElement)
-    const fiftyUsed = run.usedLifelines.includes('fiftyFifty')
-    const extraUsed = run.usedLifelines.includes('extraTime')
-    fiftyFifty.disabled = state !== 'question' || fiftyUsed
-    fiftyFifty.classList.toggle('is-used', fiftyUsed)
-    extraTime.disabled = state !== 'question' || extraUsed
-    extraTime.classList.toggle('is-used', extraUsed)
-    if (state === 'question' && focusedLifeline?.disabled) {
-      const otherLifeline = focusedLifeline === fiftyFifty && !run.untimed ? extraTime : fiftyFifty
-      const nextFocus = otherLifeline.disabled ? question : otherLifeline
-      nextFocus.focus({ preventScroll: true })
-    }
+    drawHelps(view, state)
     fiftyFiftyHint.hidden = !view.fiftyFiftyHint
     skipHint.hidden = !view.skipHint
     if (view.skipHint) pause.setAttribute('aria-describedby', skipHint.id)
     else pause.removeAttribute('aria-describedby')
-    if (view.fiftyFiftyHint) {
-      // The label may cover the time bar but not the seconds; without the time it has the row up to its start. Half the
-      // row's gap on each side leaves the longest word of the label room on a 320 px screen.
-      const rowStyle = getComputedStyle(actionRow)
-      const start = run.untimed ? actionRow.getBoundingClientRect().left + parseFloat(rowStyle.paddingLeft) : timerValue.getBoundingClientRect().right
-      lifelines.style.setProperty('--hint-room', `${lifelines.getBoundingClientRect().left - start - parseFloat(rowStyle.columnGap)}px`)
-    }
+    tally.querySelector('.tally-text')?.replaceChildren(t('play.tally', { correct: run.correct, total: run.stops.length }))
 
     if (state !== 'result') result.replaceChildren()
     if (enteringResult) showResult(view)
-    // Before the scroll: measuring unstacks the choices for a moment, and the shorter content would clamp it.
-    fitChoices()
+    fit(view)
+    drawStake(view)
+    // The result starts at its verdict; Next is pinned in view.
     if (enteringResult) {
-      // The scrollers end with the result, so it comes into view whole and right under the choices.
-      for (const scroller of [main, panel]) scroller.scrollTo(0, scroller.scrollHeight)
-      result.querySelector<HTMLElement>('.next')?.focus({ preventScroll: true })
+      main.scrollTo(0, 0)
+      next.focus({ preventScroll: true })
     }
-    markActionRow()
+    markMore()
   }
 
   function fly(from: FlightCity, to: FlightCity | null): Promise<void> {
@@ -416,14 +514,12 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       svg.append(node)
       return node
     }
-    // The land's paint, coloured by the stop classes from the tokens (see .flight .map-land).
-    svg.innerHTML = '<defs><linearGradient id="flight-land-paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="map-land-top" /><stop offset="1" class="map-land-bottom" /></linearGradient></defs>'
     for (const path of landPaths) shape('path', { class: 'map-land', d: path })
     // A flag question's city has no place yet: the flight ends at a question mark in the middle of the cut.
     const target = to?.point ?? { x: flightCut.x + flightCut.width / 2, y: flightCut.y + flightCut.height / 2 }
     shape('path', { class: 'flight-line', d: `M${from.point.x} ${from.point.y}L${target.x} ${target.y}` })
     const marks: { node: SVGElement; radius?: number; point?: MapPoint; dy?: number }[] = []
-    // Drawn in layers: the city marks (or the question mark), the dot flying over them, and the names with their halo
+    // Drawn in layers: the city marks (or the question mark), the dot flying over them, and the names on their pills
     // on top, so the dot never vanishes under a mark and a name stays whole where the dot passes it.
     marks.push({ node: shape('circle', { class: 'flight-city', cx: from.point.x, cy: from.point.y }), radius: 6 })
     if (to) marks.push({ node: shape('circle', { class: 'flight-city', cx: to.point.x, cy: to.point.y }), radius: 6 })
@@ -441,15 +537,22 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       svg.append(unknown)
       marks.push({ node: circle, radius: 16 }, { node: mark, point: target, dy: 8 })
     }
-    const dot = shape('circle', { class: 'flight-dot', cx: from.point.x, cy: from.point.y })
-    marks.push({ node: dot, radius: 9 })
+    // The player's marker on its yellow circle, in screen pixels; the animation moves the group around it.
+    const dot = shape('g', { class: 'flight-dot' })
+    dot.innerHTML = `<g><circle r="16" /><g class="flight-marker" transform="translate(-9 -9) scale(0.75)">${playIcons[markerIcons[lastView?.appearance.marker ?? ''] ?? 'plane']}</g></g>`
+    const disc = dot.firstElementChild as SVGGElement
+    const icon = disc.querySelector('svg')
+    icon?.replaceWith(...icon.childNodes)
+    const names: { node: SVGElement; city: MapPoint; dy: number }[] = []
     const name = (city: FlightCity, dy: number) => {
-      const text = shape('text', { class: 'flight-name', x: city.point.x, 'text-anchor': 'middle', 'data-city-x': city.point.x, 'data-city-y': city.point.y, 'data-dy': dy })
-      text.textContent = city.name
+      const node = shape('g', { class: 'flight-name' })
+      node.innerHTML = '<rect y="-13" height="26" rx="13" /><text y="4.5" text-anchor="middle"></text>'
+      node.querySelector('text')?.append(city.name)
+      names.push({ node, city: city.point, dy })
     }
     // Each name first tries the side of its city away from the other end of the flight.
-    const below = 24
-    const above = -12
+    const below = 35
+    const above = -35
     name(from, target.y > from.point.y ? above : below)
     if (to) name(to, to.point.y >= from.point.y ? below : above)
     const layer = element('div', { class: 'flight', 'aria-hidden': 'true' }, svg)
@@ -462,6 +565,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       if (radius !== undefined) node.setAttribute('r', String(radius * unit))
       if (point && dy !== undefined) node.setAttribute('y', String(point.y + dy * unit))
     }
+    disc.setAttribute('transform', `translate(${from.point.x} ${from.point.y}) scale(${unit})`)
     // Each name takes the first place by its city (its preferred side, the other side, right, left) that stays inside
     // the cut and clear of the city marks, the question mark and the names placed before it; failing that, the first
     // one inside and clear of the marks, then the first one inside.
@@ -469,20 +573,22 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const inside = (box: DOMRect) => box.left >= area.left && box.right <= area.right && box.top >= area.top && box.bottom <= area.bottom
     const markBoxes = [...svg.querySelectorAll('.flight-city, .flight-unknown circle')].map((node) => node.getBoundingClientRect())
     const placedNames: DOMRect[] = []
-    for (const text of svg.querySelectorAll<SVGTextElement>('.flight-name')) {
-      const city = Number(text.dataset.cityX)
-      const cityY = Number(text.dataset.cityY)
+    for (const { node, city, dy } of names) {
+      const pill = (node.querySelector('text')?.getComputedTextLength() ?? 0) + 20
+      const backing = node.querySelector('rect')
+      backing?.setAttribute('x', String(-pill / 2))
+      backing?.setAttribute('width', String(pill))
+      const put = (place: MapPoint) => node.setAttribute('transform', `translate(${place.x} ${place.y}) scale(${unit})`)
+      const aside = (pill / 2 + 22) * unit
       const places = [
-        { x: city, y: cityY + Number(text.dataset.dy) * unit, anchor: 'middle' },
-        { x: city, y: cityY + (Number(text.dataset.dy) > 0 ? above : below) * unit, anchor: 'middle' },
-        { x: city + 12 * unit, y: cityY + 5 * unit, anchor: 'start' },
-        { x: city - 12 * unit, y: cityY + 5 * unit, anchor: 'end' },
+        { x: city.x, y: city.y + dy * unit },
+        { x: city.x, y: city.y - dy * unit },
+        { x: city.x + aside, y: city.y },
+        { x: city.x - aside, y: city.y },
       ]
       const fits = places.map((place) => {
-        text.setAttribute('x', String(place.x))
-        text.setAttribute('y', String(place.y))
-        text.setAttribute('text-anchor', place.anchor)
-        const box = text.getBoundingClientRect()
+        put(place)
+        const box = node.getBoundingClientRect()
         return {
           place,
           inside: inside(box),
@@ -492,14 +598,12 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       })
       const chosen =
         fits.find((fit) => fit.inside && fit.clearOfMarks && fit.clearOfNames) ?? fits.find((fit) => fit.inside && fit.clearOfMarks) ?? fits.find((fit) => fit.inside) ?? fits[0]
-      text.setAttribute('x', String(chosen.place.x))
-      text.setAttribute('y', String(chosen.place.y))
-      text.setAttribute('text-anchor', chosen.place.anchor)
+      put(chosen.place)
       // A name wider than the room left at the edge of the cut moves inward to stay whole.
-      const box = text.getBoundingClientRect()
+      const box = node.getBoundingClientRect()
       const shift = Math.max(0, area.left - box.left) - Math.max(0, box.right - area.right)
-      if (shift !== 0) text.setAttribute('x', String(chosen.place.x + shift * unit))
-      placedNames.push(text.getBoundingClientRect())
+      if (shift !== 0) put({ x: chosen.place.x + shift * unit, y: chosen.place.y })
+      placedNames.push(node.getBoundingClientRect())
     }
     // An animation on the document timeline, not frame callbacks, so it lands on time whatever drives the page's timers.
     const flight = dot.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }], {
@@ -520,16 +624,17 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
 /** Shown when the route itself could not load, before any stop exists. */
 export function routeErrorScreen({ onRetry, onHome }: { onRetry(): void; onHome(): void }): HTMLElement {
-  const close = iconButton('close', t('window.close'), { 'data-focus-id': 'play-leave' })
+  const close = playIconButton('close', t('window.close'), { 'data-focus-id': 'play-leave' })
   close.addEventListener('click', onHome)
-  const retry = element('button', { class: 'primary', type: 'button', 'data-focus-id': 'route-retry' }, t('play.retry'))
+  const retry = element('button', { class: 'play-button primary', type: 'button', 'data-focus-id': 'route-retry' }, t('play.retry'), playIcon('retry'))
   retry.addEventListener('click', onRetry)
-  const home = element('button', { class: 'secondary', type: 'button', 'data-focus-id': 'route-home' }, t('window.home'))
+  const home = element('button', { class: 'play-button', type: 'button', 'data-focus-id': 'route-home' }, t('window.home'))
   home.addEventListener('click', onHome)
   return element(
     'div',
     { class: 'play route-error-screen', 'data-state': 'error' },
-    element('header', { class: 'play-bar' }, close, element('p', { class: 'play-title' }, 'Postcard Trail')),
+    element('div', { class: 'play-backdrop', 'aria-hidden': 'true' }),
+    element('header', { class: 'play-bar' }, close, element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, 'Postcard Trail'))),
     element('main', { class: 'route-error', role: 'alert' }, element('p', {}, t('play.routeError')), element('div', { class: 'scene-error-actions' }, retry, home)),
   )
 }

@@ -7,6 +7,11 @@ export interface DialogOptions {
   returnFocusId: string
   /** Extra class next to `window`, e.g. for a window that fills the whole viewport. */
   className?: string
+  /**
+   * While it answers `true`, only `close()` closes the window: a close request of the browser (the Back gesture of a
+   * phone, Escape) is refused, and a window the browser closes anyway (a repeated gesture) opens again.
+   */
+  holdsOpen?(): boolean
   onClosed(): void
 }
 
@@ -23,8 +28,9 @@ export function topDialog(): HTMLDialogElement | null {
 }
 
 /** A modal window. Escape closes it like ×, Tab and Shift+Tab stay inside, focus returns to the opener. */
-export function openDialog({ labelledBy, content, returnFocusId, className, onClosed }: DialogOptions): OpenDialog {
+export function openDialog({ labelledBy, content, returnFocusId, className, holdsOpen, onClosed }: DialogOptions): OpenDialog {
   const dialog = element('dialog', { class: className ? `window ${className}` : 'window', 'aria-labelledby': labelledBy }, ...content)
+  let closedByApp = false
 
   dialog.addEventListener('keydown', (event) => {
     if (event.key !== 'Tab') return
@@ -39,14 +45,26 @@ export function openDialog({ labelledBy, content, returnFocusId, className, onCl
       first.focus()
     }
   })
+  dialog.addEventListener('cancel', (event) => {
+    if (holdsOpen?.()) event.preventDefault()
+  })
   // Escape fires `cancel` and then `close`; × calls `close()`. Both end here.
   dialog.addEventListener('close', () => {
+    if (!closedByApp && holdsOpen?.()) return reopen()
     dialog.remove()
     // The opener lives in the window below: the next open dialog, or the screen when none is left.
     const parent: ParentNode = topDialog() ?? document
     parent.querySelector<HTMLElement>(`[data-focus-id="${returnFocusId}"]`)?.focus()
     onClosed()
   })
+
+  function reopen(): void {
+    dialog.showModal()
+    // One gesture may close several windows, so a held window above has opened first; closed, it opens again on top.
+    for (const open of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) {
+      if (dialog.compareDocumentPosition(open) & Node.DOCUMENT_POSITION_FOLLOWING) open.close()
+    }
+  }
 
   document.body.append(dialog)
   dialog.showModal()
@@ -58,6 +76,9 @@ export function openDialog({ labelledBy, content, returnFocusId, className, onCl
       if (focused === undefined) return
       ;(dialog.querySelector<HTMLElement>(`[data-focus-id="${focused}"]`) ?? dialog.querySelector<HTMLElement>('[data-focus-id="window-close"]'))?.focus()
     },
-    close: () => dialog.close(),
+    close() {
+      closedByApp = true
+      dialog.close()
+    },
   }
 }
