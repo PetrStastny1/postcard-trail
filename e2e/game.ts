@@ -349,8 +349,15 @@ export async function playStops(page: Page, stops: Stop[], outcome: 'correct' | 
 export async function inspectPlayLayout(page: Page) {
   return page.evaluate(async () => {
     // The card turning into the result and the scene coming in move the boxes; measure what they come to rest on.
-    // A cancelled animation rejects: it is gone, which is as good as finished.
-    await Promise.allSettled(document.getAnimations().filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity).map((animation) => animation.finished))
+    // A cancelled animation rejects: it is gone, which is as good as finished. The pieces flying in the celebration
+    // layer (confetti, coins, ribbon, marker) lie over the screen and move no box, so the measure does not wait for them.
+    const movesBoxes = (animation: Animation) => !((animation.effect as KeyframeEffect | null)?.target as Element | null)?.closest('.celebration')
+    await Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity && movesBoxes(animation))
+        .map((animation) => animation.finished),
+    )
     const visible = (el: Element) => {
       const s = getComputedStyle(el)
       const r = el.getBoundingClientRect()

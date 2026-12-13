@@ -253,7 +253,7 @@
   --delay-tile-shake: 80ms;
   --duration-miss-glow: 700ms;
   --delay-miss-glow: 60ms;
-  --duration-reveal-pulse: 900ms; /* the right tile after a miss, twice */
+  --duration-reveal-pulse: 900ms; /* the right tile after a miss: two pulses in this time */
   --delay-reveal-pulse: 400ms;
   --duration-last-second: 1000ms; /* the ring and the number of the last five seconds, once a second */
   --duration-postcard-flip: 760ms;

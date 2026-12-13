@@ -2409,7 +2409,7 @@ dialog.window.zoom-window::backdrop {
 }
 
 .play[data-state='result']:is([data-verdict='wrong'], [data-verdict='timeout']) .play-button.choice.is-correct {
-  animation: reveal-pulse var(--duration-reveal-pulse) var(--ease-out) var(--delay-reveal-pulse) 2;
+  animation: reveal-pulse calc(var(--duration-reveal-pulse) / 2) var(--ease-out) var(--delay-reveal-pulse) 2;
 }
 
 @keyframes reveal-pulse {
@@ -2564,8 +2564,11 @@ dialog.window.zoom-window::backdrop {
   background: repeating-conic-gradient(var(--accent-halo) 0 10deg, transparent 10deg 30deg);
   -webkit-mask: radial-gradient(closest-side, #000 30%, transparent);
   mask: radial-gradient(closest-side, #000 30%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
   pointer-events: none;
-  animation: rays var(--duration-rays) linear var(--delay-postcard-flip) both;
+  /* Before and after their turn the rays take no room. */
+  animation: rays var(--duration-rays) linear var(--delay-postcard-flip) backwards;
 }
 
 @keyframes rays {

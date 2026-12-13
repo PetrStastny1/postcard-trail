@@ -1385,8 +1385,16 @@ button.reward-row {
   background: repeating-conic-gradient(var(--accent-halo) 0 10deg, transparent 10deg 30deg);
   -webkit-mask: radial-gradient(closest-side, #000 30%, transparent);
   mask: radial-gradient(closest-side, #000 30%, transparent);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
   pointer-events: none;
-  animation: summary-rays var(--duration-rays) linear both;
+  /* Before and after their turn the rays take no room, so the body never gets wider than the screen. */
+  animation: summary-rays var(--duration-rays) linear backwards;
+}
+
+/* While the rays turn they may reach past the edge of the screen: the body still only scrolls down. */
+.summary-body {
+  overflow-x: hidden;
 }
 
 .summary-star[data-earned='true']::before {

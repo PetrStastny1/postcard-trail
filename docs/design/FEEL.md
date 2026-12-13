@@ -85,7 +85,7 @@ Pravidla: žádné třesení obrazovky (třese se jen zvolená dlaždice), nejv�
 | Nová pohlednice | nálepka se otočí jako karta, za ní se rozzáří a otočí paprsky (`--accent-halo`) a zhasnou | 120 ms | 760 ms, paprsky 2 400 ms | `--ease`, paprsky lineárně |
 | Chyba (i čas vypršel) | zvolená dlaždice se zatřese ±9 px (jen u chyby) | 80 ms | 420 ms | lineárně |
 | | okraj obrazovky jednou zčervená (`--miss-glow`) | 60 ms | 700 ms | lineárně |
-| | správná dlaždice dvakrát pulzuje na 1,04 | 400 ms | 2 × 900 ms | `--ease-out` |
+| | správná dlaždice dvakrát pulzuje na 1,04 | 400 ms | 900 ms (2 × 450 ms, podle tabulky návrhu; prototyp měl 2 × 900 ms) | `--ease-out` |
 | | kroužek trasy ✗ naskočí, značka přeskočí | jako Správně | | |
 | Posledních 5 s | od čipu času odejde červený prstenec (`--wrong`) a číslo pulzuje na 1,16, při každé změně sekundy znovu | každou s | 1 000 ms | `--ease-out` |
 | Souhrn | za každou získanou hvězdou paprsky ve chvíli jejího skoku; mince v kartě naskočí s paprsky, když začnou běžet čísla; pohlednice v „Nové do sbírky“ se otočí s paprsky | se skokem hvězd / s během čísel / 120 ms po příchodu | paprsky 2 400 ms, mince 360 ms, otočení 760 ms | lineárně / `--ease` |
