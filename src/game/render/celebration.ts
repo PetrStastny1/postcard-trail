@@ -94,10 +94,12 @@ export function createCelebration(): Celebration {
     const box = tile.getBoundingClientRect()
     const origin = layer.getBoundingClientRect()
     const target = centre(counter.querySelector('.coin') ?? counter)
+    // Read now: when the coins land the screen may already have left the page, where no token can be read.
+    const bump = { duration: ms('--duration-coins-bump'), easing: easing('--ease') }
     let waiting = count
-    const bump = () => {
+    const land = () => {
       if (--waiting > 0) return
-      counter.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)', offset: 0.4 }, { transform: 'scale(1)' }], { duration: ms('--duration-coins-bump'), easing: easing('--ease') })
+      if (counter.isConnected) counter.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)', offset: 0.4 }, { transform: 'scale(1)' }], bump)
       landed()
     }
     for (let index = 0; index < count; index++) {
@@ -116,7 +118,7 @@ export function createCelebration(): Celebration {
           { transform: `${at(dx, dy)} scale(0.5)`, opacity: 0 },
         ],
         { duration: ms('--duration-coin-flight'), delay: ms('--delay-coin-flight') + index * ms('--delay-coin-gap'), easing: easing('--ease-coin-flight') },
-        bump,
+        land,
       )
     }
   }

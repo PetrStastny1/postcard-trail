@@ -476,7 +476,7 @@ export function createPlayScreen(
       sceneState.status !== 'ready' ? sceneState.status : run.phase === 'feedback' ? 'result' : run.phase === 'question' ? 'question' : 'loading'
     const enteringResult = state === 'result' && (root.dataset.state !== 'result' || rebuilt)
     // Only an answer given on this screen is celebrated; a result restored after a reload or redrawn in another language is not.
-    const celebrate = enteringResult && !rebuilt && root.dataset.state === 'question' && !still()
+    const celebrate = enteringResult && !rebuilt && root.dataset.state === 'question' && root.isConnected && !still()
     if (enteringResult && !celebrate) markerAheadRound = run.round
     root.dataset.state = state
     root.dataset.untimed = String(run.untimed)

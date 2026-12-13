@@ -2228,6 +2228,11 @@ dialog.window.zoom-window::backdrop {
   position: absolute;
 }
 
+/* Without a piece in flight the layer is not there at all, so nothing can ever land on it. */
+.celebration:empty {
+  display: none;
+}
+
 /* The "Correct!" ribbon over the scene, in the verdict colour of a right tile, with notched ends. */
 .cheer {
   margin: 0;
