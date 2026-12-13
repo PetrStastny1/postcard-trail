@@ -34,12 +34,12 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 |---|---|---|---|---|
 | Příchod otázky po přeletu | scéna vyjde ze světla (průhlednost, jas, oddálení z 1,04), rozostřené pozadí se prolne na novou scénu, aktuální kroužek trasy se přesune o zastávku; doutnák plný, čas začne běžet až po příchodu | žádný | žádná | přelet 400 ms ease-out, pak 500 ms ease-out |
 | Běh času | doutnák u spodní hrany karty ubývá zprava, čip ukazuje celé sekundy | žádný | žádná | plynule, lineárně |
-| Posledních 5 s | doutnák a čip času mají výplň `--wrong`, číslo bílé | žádný (čas se neohlašuje ani čtečce po sekundách) | žádná | změna barvy 200 ms `--ease` |
+| Posledních 5 s | doutnák a čip času mají výplň `--wrong`, číslo bílé; každou sekundu od čipu odejde červený prstenec a číslo pulzuje (§ Oslavy) | žádný (čas se neohlašuje ani čtečce po sekundách) | žádná | změna barvy 200 ms `--ease` |
 | Tap nebo klávesa 1–4 na volbu | volba se uzamkne (ostatní přestanou reagovat), hned poté výsledek níže | `choice` (660 Hz, 30 ms) | žádná | 120 ms `--ease` |
-| Výsledek: správně | karta otázky se otočí na „✓ Správně!“, série „Série 5“ a větu; správná volba zezelená (`--correct`) a poskočí; ostatní zbělají (`rgba(255,255,255,.88)`, text `--ink-soft`); kroužek trasy se změní na ✓ a poskočí; čip série ukáže nové číslo; místo žolíků a času je „Další“ (na počítači vlevo „8 z 10 správně“) | `correct` (C5 → G5, 90 + 140 ms) | 25 ms | barva 220 ms `--ease`, karta 380 ms `--ease`, poskočení 260 ms `--spring` |
-| Výsledek: nový kus sbírky | čip sázky zmizí, na jeho místo se plácne nálepka „Nové stříbrné razítko! · Paříž 2/2“ s konfetami | `postcard` (akord C5-E5-G5, 500 ms) současně s `correct` | 35 ms (místo 25 ms) | 480 ms `--spring`, začne po 160 ms |
+| Výsledek: správně | karta otázky se otočí na „✓ Správně!“, série „Série 5“ a větu; správná volba zezelená (`--correct`) s překmitem; ostatní zbělají (`rgba(255,255,255,.88)`, text `--ink-soft`); kroužek trasy se změní na ✓ a naskočí, značka trasy přeskočí na další zastávku; čip série ukáže nové číslo; na scéně čip mincí této hry, oslava podle § Oslavy; místo žolíků a času je „Další“ (na počítači vlevo „8 z 10 správně“) | `correct` (C5 → G5, 90 + 140 ms) | 25 ms | barva 220 ms `--ease`, karta 380 ms `--ease`, poskočení 260 ms `--spring` |
+| Výsledek: nový kus sbírky | čip sázky zmizí, na jeho místo se plácne nálepka „Nové stříbrné razítko! · Paříž 2/2“ s konfetami; razítko na ni dopadne, pohlednice se místo plácnutí otočí s paprsky za sebou (§ Oslavy) | `postcard` (akord C5-E5-G5, 500 ms) současně s `correct` | 35 ms (místo 25 ms) | 480 ms `--spring`, začne po 160 ms |
 | Výsledek: správně, ale kus nepřibyl | čip sázky zmizí, nálepka se neukáže; stav kusu je ve větě souhrnu | jen `correct` | 25 ms | jako správně |
-| Výsledek: chybně | karta „✗ Vedle“ a věta; zvolená volba zčervená (`--wrong`), správná zezelená a poskočí; kroužek trasy ✗; čip série zmizí | `wrong` (196 Hz, 220 ms) | žádná | jako správně |
+| Výsledek: chybně | karta „✗ Vedle“ a věta; zvolená volba zčervená (`--wrong`) a zatřese se, okraj obrazovky jednou zčervená, správná zezelená a dvakrát pulzuje; kroužek trasy ✗; čip série zmizí | `wrong` (196 Hz, 220 ms) | žádná | jako správně |
 | Výsledek: čas vypršel | karta „Čas vypršel“ s ikonou `timer` v kroužku `--ink-soft`; zvýrazní se jen správná volba; kroužek trasy ✗; série zmizí | `wrong` | žádná | jako správně |
 | Nízký rám po výsledku (K15, výška do 479 px) | zůstane jen zvolená a správná volba vedle sebe (jinak jen správná přes celou šířku), ostatní a místa po 50:50 zmizí bez animace; věta je celá vidět bez posouvání | – | – | okamžitě se změnou výsledku |
 | Fokus po výsledku | z klávesnice přejde na „Další“ (obrys je vidět); po tapu myší nebo prstem se fokus přesune bez viditelného obrysu | – | – | okamžitě |
@@ -64,14 +64,42 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | Reklama nedostupná (chyba, cooldown, adblock, nedokončený spot) | okno „Video není k dispozici“: „Video se teď nepodařilo pustit. Nic ti neubylo, čas stojí.“ a jediné tlačítko „Zpět“, které vrací do okna, odkud video vzešlo (pomoc, přeskočení, souhrn, denní odměna); tam zůstává možnost za mince. Žádná odměna, žádná hláška o adblocku. | zvuk se obnoví | žádná | okno 280 ms `--ease` |
 | Hra pokračuje v jiné kartě | okno „Hra pozastavena“, věta „Hra pokračuje v jiné kartě.“ a „Úvod“ | žádný | žádná | okno 280 ms |
 | Uložená hra po obnovení stránky | obrazovka v uloženém stavu pod oknem pauzy, čas stojí | žádný | žádná | bez animace příchodu |
-| `prefers-reduced-motion` a „Bez animací“ | nic se nehýbe: stisk se projeví okamžitě (posun o hranu bez přechodu), karta, nálepka, kroužek trasy, hvězdy a okna jsou rovnou v konečném stavu do 100 ms, přelet se přeskočí, skeleton nemá lesk, točící se kroužek je nahrazen statickou ikonou `timer` a textem | zvuky beze změny | beze změny | do 100 ms |
+| `prefers-reduced-motion` a „Bez animací“ | nic se nehýbe: stisk se projeví okamžitě (posun o hranu bez přechodu), karta, nálepka, kroužek trasy, hvězdy a okna jsou rovnou v konečném stavu do 100 ms, oslavy (§ Oslavy) se nehrají: čip mincí ukáže nový počet hned, značka trasy stojí rovnou na další zastávce, poslední sekundy nepulzují, přelet se přeskočí, skeleton nemá lesk, točící se kroužek je nahrazen statickou ikonou `timer` a textem | zvuky beze změny | beze změny | do 100 ms |
+
+## Oslavy
+
+Herní šťáva převzatá z návrhu kola 2 (`pt-design/kolo2/README.md`, tabulka „Načasování momentů“) v barvách a tokenech současného vzhledu, bez nových písem, 3D obrázků a motivu Soumrak. Časy jsou tokeny `--duration-*`, `--delay-*` a `--ease-*` v `src/styles/tokens.css` (§ Celebrations); zpoždění se počítá od odpovědi. Kód: `src/game/render/celebration.ts` (vrstva nad hrou) a pravidla „Celebrations“ v `play.css` a `summary.css`.
+
+Pravidla: žádné třesení obrazovky (třese se jen zvolená dlaždice), nejvýš jeden záblesk za sekundu, vrstva oslav nebere vstup (`pointer-events: none`, `aria-hidden`), „Další“ funguje hned. Postup se ukládá při odpovědi jako dosud, animace na nic nečekají; jen čip mincí ukazuje nový počet až po doletu mincí (čtečka dostane konečný počet hned). Oslava hraje jen po odpovědi na této obrazovce, ne po obnovení stránky ani po přepnutí jazyka. Nic z oslav není v DOM před odpovědí. `prefers-reduced-motion` a „Bez animací“: nic z tabulky se nehraje, stavy jsou hned konečné.
+
+| Moment | Prvek | Začátek | Délka | Křivka |
+|---|---|---|---|---|
+| Správně | dlaždice se stiskne a překmitne 0,94 → 1,05 → 1 při zezelenání | 0 ms | 420 ms | `--ease-out` |
+| | značka ✓ na dlaždici naskočí (kde ji rozvržení ukazuje) | 140 ms | 420 ms | `--ease`, překmit 1,35 |
+| | stuha „Správně!“ (`--correct`, bílé písmo) dopadne doprostřed scény, drží a odletí | 80 ms | 1 500 ms | ease-out |
+| | 26 konfet z dlaždice (`--accent`, `--correct`, `--tile`, `--flame`, `--sheet`), pevný vějíř bez náhody | 120 ms | 1 700 ms | `--ease-confetti` |
+| | 2 mince letí obloukem z dlaždice do čipu mincí na scéně (vlevo nahoře, sklo jako čip série), čip pak naskočí a ukáže nový počet | 320 ms, odstup 90 ms | 760 ms, čip 360 ms | `--ease-coin-flight` |
+| | kroužek trasy s ✓ naskočí | 380 ms | 460 ms | `--ease`, překmit 1,5 |
+| | značka trasy (letadlo nebo kupovaná značka) přeskočí obloukem na další zastávku a zůstane tam do „Další“ | 640 ms | 620 ms | `--ease-marker-hop` |
+| Nové razítko | nálepka se plácne jako dosud, razítko na ní dopadne | 160 + 240 ms | 380 ms | `--ease-stamp-drop` |
+| Nová pohlednice | nálepka se otočí jako karta, za ní se rozzáří a otočí paprsky (`--accent-halo`) a zhasnou | 120 ms | 760 ms, paprsky 2 400 ms | `--ease`, paprsky lineárně |
+| Chyba (i čas vypršel) | zvolená dlaždice se zatřese ±9 px (jen u chyby) | 80 ms | 420 ms | lineárně |
+| | okraj obrazovky jednou zčervená (`--miss-glow`) | 60 ms | 700 ms | lineárně |
+| | správná dlaždice dvakrát pulzuje na 1,04 | 400 ms | 2 × 900 ms | `--ease-out` |
+| | kroužek trasy ✗ naskočí, značka přeskočí | jako Správně | | |
+| Posledních 5 s | od čipu času odejde červený prstenec (`--wrong`) a číslo pulzuje na 1,16, při každé změně sekundy znovu | každou s | 1 000 ms | `--ease-out` |
+| Souhrn | za každou získanou hvězdou paprsky ve chvíli jejího skoku; mince v kartě naskočí s paprsky, když začnou běžet čísla; pohlednice v „Nové do sbírky“ se otočí s paprsky | se skokem hvězd / s během čísel / 120 ms po příchodu | paprsky 2 400 ms, mince 360 ms, otočení 760 ms | lineárně / `--ease` |
+
+Zvuky a vibrace zůstávají u odpovědi, kde je hraje hra už dnes: `correct` a 25 ms se stiskem a překmitem dlaždice, `wrong` s chybou, `postcard` a 35 ms s nálepkou (proto razítko dopadá s ní, ne v 900 ms jako v návrhu). Let mincí je tichý: mince za odpovědi se připíšou až na konci hry a `coin` zní jen při připsání nebo utracení činem hráče (§ Zvuky).
+
+Odchylky od návrhu: paprsky trvají 2 400 ms místo 6 000 ms a na konci zhasnou (nic nezůstane v pohybu); scéna se při dopadu razítka nezhoupne (žádný pohyb scény); okraj obrazovky v posledních 5 s nepulzuje (jen prstenec a číslo, jak chce zadání); peněženka celkového zůstatku v kartě otázky z návrhu se nepřidala, čip na scéně ukazuje mince této hry, protože zůstatek se o ně zvýší až po dohrání (jinak by se rozcházel se zůstatkem v oknech pomoci); stuhy, 3D mince, hvězdy a velké okno pohlednice z návrhu nejsou, protože by změnily vzhled.
 
 ## Souhrn hry
 
 | Spouštěč | Vizuální odezva | Zvuk | Vibrace | Délka a křivka |
 |---|---|---|---|---|
 | Příchod souhrnu | obrazovka se prolne, pozadí se změní na rozostřenou mozaiku 10 scén; hudba přejde na `menu` | prolnutí hudby asi 1 s | žádná | 480 ms ease-in-out |
-| Hvězdy | získané hvězdy naskočí jedna po druhé ze zmenšení a natočení; prázdná je hned na místě | žádný | žádná | 420 ms `--spring`, odstup 180 ms, začíná po přechodu |
+| Hvězdy | získané hvězdy naskočí jedna po druhé ze zmenšení a natočení, za každou se rozzáří a otočí paprsky; prázdná je hned na místě | žádný | žádná | 420 ms `--spring`, odstup 180 ms, začíná po přechodu |
 | Nové kusy | nálepky jsou na místě, pootočené o −2° a 1,5° | žádný (akord zazněl u otázky) | žádná | bez animace |
 | Prázdný stav: nic nového | místo nálepek skleněný řádek „Tentokrát nic nového do sbírky.“ ve stejné výšce jako nálepky | – | – | – |
 | Odemčená úroveň | fakt „Odemčeno: Expert · 18 s“ ve žluté | – | – | bez animace |
@@ -91,7 +119,7 @@ Každý stisk má viditelnou odezvu do 100 ms (90 ms posun). Hover jen na zaří
 | „50:50 za video“ (stejně „+10 s za video“, „Přeskočit za video“) | okno se zavře, hra pod ztmavením se stavem „Načítám video…“; po dokončení se pomoc projeví stejně jako po platbě, zůstatek se nemění | ztlumení po dobu spotu, pak `coin` | 15 ms | jako „Čekání na spot“ v § Stavy |
 | Video přerušené, nedostupné, cooldown | okno „Video není k dispozici“ (§ Stavy), pak návrat do okna pomoci se stejnou nabídkou za mince | žádný | žádná | 280 ms |
 | Bez reklam (snímek `help-noads`, Basic Launch) | v okně jen hlavní tlačítko za mince; v souhrnu chybí „Zdvojit“, v denní odměně „za video“; nikde nezůstává prázdné místo | – | – | – |
-| Příchod souhrnu: karta mincí | po hvězdách naběhne „+71 mincí“ od 0 a „máš 94“, pruh do další odměny se doplní z předchozího zůstatku | žádný | žádná | čísla 600 ms `--ease` po posledním skoku hvězdy, pruh 600 ms `--ease` |
+| Příchod souhrnu: karta mincí | po hvězdách mince v kartě naskočí s paprsky a naběhne „+71 mincí“ od 0 a „máš 94“, pruh do další odměny se doplní z předchozího zůstatku | žádný | žádná | čísla 600 ms `--ease` po posledním skoku hvězdy, pruh 600 ms `--ease` |
 | „Zdvojit +26“ | stav načítání videa; po dokončení číslo naběhne 71 → 97 a zůstatek 94 → 120, tlačítko se vymění za „✓ Zdvojeno“ (`--correct`, poskočí), pruh se doplní na 100 % a text se změní na „je na tebe, do obchodu“ | `coin` | 15 ms | čísla 600 ms `--ease`, poskočení 260 ms `--spring` |
 | Zdvojení po obnovení stránky | „✓ Zdvojeno“ bez animace, nabídka se neopakuje | – | – | – |
 | Tap na řádek do další odměny | přechod do obchodu s touto položkou vybranou v náhledu | žádný | žádná | přechod obrazovky 480 ms |

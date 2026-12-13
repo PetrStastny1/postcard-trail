@@ -157,6 +157,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     onNext: () => controller.next(),
     },
     citiesView(catalog.cities.map((city) => project(city.coordinates))),
+    () => reducedMotion(session),
   )
 
   /** The first 50:50 and +10 s of a game are free and used at once; a paid one asks in the help window, where the time stands. */

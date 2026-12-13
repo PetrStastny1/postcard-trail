@@ -5,7 +5,9 @@ import { landPaths, type MapPoint } from '../../ui/europeMap.ts'
 import type { Appearance } from '../logic/appearances.ts'
 import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
+import { coinsPerCorrectAnswer } from '../logic/rewards.ts'
 import { currentStop, type HelpOffer, type QuestionHelp, type StopOutcome } from '../logic/run.ts'
+import { createCelebration } from './celebration.ts'
 import { playIcon, playIconButton, playIcons, type PlayIcon } from './playIcons.ts'
 import { fitQuestion } from './questionFit.ts'
 
@@ -137,7 +139,12 @@ function resultLines(outcome: StopOutcome, streak: number, sentence: string): HT
  * The skeleton stays for the whole run; a new stop or language rebuilds the parts with text, and every other
  * change only updates states in place, so a press on a choice is never lost to a re-render.
  */
-export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number; y: number; width: number; height: number }): PlayScreen {
+export function createPlayScreen(
+  handlers: PlayHandlers,
+  flightCut: { x: number; y: number; width: number; height: number },
+  /** Less motion is asked for: no celebration plays, every state is final at once. */
+  still: () => boolean,
+): PlayScreen {
   const backdrop = element('div', { class: 'play-backdrop', 'aria-hidden': 'true' })
 
   const leave = playIconButton('close', '', { class: 'play-icon-button', 'data-focus-id': 'play-leave' })
@@ -180,7 +187,12 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   zoom.innerHTML = playIcons.enlarge
   zoom.addEventListener('click', () => handlers.onZoom('play-zoom'))
   const sticker = element('p', { class: 'sticker', role: 'status', hidden: true })
-  const frame = element('figure', { class: 'scene-frame' }, loading, sceneError, streak, stake, sticker, zoom)
+  // The coins this game's answers earned, shown with a result; the coins of a right answer fly into it.
+  const coinsWord = element('span', { class: 'visually-hidden' })
+  const coinsSpoken = element('span', { class: 'visually-hidden' })
+  const coinsShown = element('span', { class: 'game-coins-value', 'aria-hidden': 'true' })
+  const gameCoins = element('p', { class: 'game-coins', hidden: true }, playIcon('coin', 'coin'), coinsWord, coinsSpoken, coinsShown)
+  const frame = element('figure', { class: 'scene-frame' }, loading, sceneError, streak, gameCoins, stake, sticker, zoom)
   const sceneBox = element('div', { class: 'scene-box' }, frame)
   const scene = element('section', { class: 'scene' }, sceneBox)
 
@@ -207,7 +219,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   const actionRow = element('div', { class: 'action-row' }, lifelines, timer, tally, next)
 
   const main = element('main', { class: 'play-main', 'aria-labelledby': 'question' }, card, scene, choices, actionRow)
-  const root = element('div', { class: 'play', 'data-state': 'loading' }, backdrop, bar, main)
+  const celebration = createCelebration()
+  const root = element('div', { class: 'play', 'data-state': 'loading' }, backdrop, bar, main, celebration.element)
   const svgNamespace = 'http://www.w3.org/2000/svg'
 
   let builtKey = ''
@@ -216,6 +229,10 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   let caption: HTMLElement | null = null
   let backdropSource = ''
   let lastView: PlayView | undefined
+  /** The coins of a right answer are on their way: the counter keeps the number before them until they land. */
+  let coinsInFlight = false
+  /** The round whose result shows the marker on the next stop; it gets there with its hop. */
+  let markerAheadRound = -1
 
   const lowFrameQuery = matchMedia(lowFrame)
   /**
@@ -270,6 +287,9 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     // The previous stop's Next goes away with its result, so focus would otherwise fall back to the page.
     const focusWasOnScreen = document.activeElement === document.body || root.contains(document.activeElement)
     const stopNumber = run.stopIndex + 1
+    celebration.clear()
+    coinsInFlight = false
+    coinsWord.textContent = t('play.gameCoins')
     leave.setAttribute('aria-label', t('play.leave'))
     pause.setAttribute('aria-label', t('play.pause'))
     skipHint.textContent = t('play.skipHint')
@@ -315,9 +335,10 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     if (focusWasOnScreen) question.focus({ preventScroll: true })
   }
 
-  function drawTrail(view: PlayView): void {
+  function drawTrail(view: PlayView, state: PlayState): void {
     const { game: run } = view
     const marker = markerIcons[view.appearance.marker] ?? 'plane'
+    const aheadIndex = state === 'result' && markerAheadRound === run.round ? run.stopIndex + 1 : -1
     const resolved = run.results.length
     const wrong = run.results.filter((entry) => entry.outcome === 'wrong' || entry.outcome === 'timeout').length
     const skipped = run.results.filter((entry) => entry.outcome === 'skipped').length
@@ -326,8 +347,12 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       ...run.stops.map((_stop, index) => {
         const outcome = index < resolved ? run.results[index].outcome : undefined
         const current = index === run.stopIndex
-        const glyph: PlayIcon | null = outcome === 'correct' ? 'check' : outcome === 'wrong' || outcome === 'timeout' ? 'close' : outcome === 'skipped' ? null : current ? marker : null
-        const circle = element('li', { class: ['trail-stop', current ? 'current' : outcome === undefined ? 'ahead' : '', outcome ? `is-${outcome}` : ''].filter(Boolean).join(' ') })
+        const next = index === aheadIndex
+        const glyph: PlayIcon | null =
+          outcome === 'correct' ? 'check' : outcome === 'wrong' || outcome === 'timeout' ? 'close' : outcome === 'skipped' ? null : current || next ? marker : null
+        const circle = element('li', {
+          class: ['trail-stop', current ? 'current' : next ? 'is-next' : outcome === undefined ? 'ahead' : '', outcome ? `is-${outcome}` : ''].filter(Boolean).join(' '),
+        })
         if (current) circle.setAttribute('aria-current', 'step')
         if (glyph) circle.append(playIcon(glyph))
         return circle
@@ -366,6 +391,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     sticker.hidden = !earned
     if (!earned) return
     const { progress, piece } = view.stake
+    sticker.dataset.piece = piece
     const where = progress === null ? view.cityName : `${view.cityName} · ${progress.correct}/2`
     sticker.replaceChildren(
       element('span', { class: 'stamp', 'aria-hidden': 'true', 'data-piece': piece }, playIcon('award')),
@@ -449,11 +475,18 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const state: PlayState =
       sceneState.status !== 'ready' ? sceneState.status : run.phase === 'feedback' ? 'result' : run.phase === 'question' ? 'question' : 'loading'
     const enteringResult = state === 'result' && (root.dataset.state !== 'result' || rebuilt)
+    // Only an answer given on this screen is celebrated; a result restored after a reload or redrawn in another language is not.
+    const celebrate = enteringResult && !rebuilt && root.dataset.state === 'question' && !still()
+    if (enteringResult && !celebrate) markerAheadRound = run.round
     root.dataset.state = state
     root.dataset.untimed = String(run.untimed)
     root.dataset.frame = view.appearance.frame
     root.dataset.card = view.appearance.cardTheme
-    root.dataset.low = String(state === 'question' && !run.untimed && view.remainingMs <= lastSeconds)
+    const low = state === 'question' && !run.untimed && view.remainingMs <= lastSeconds
+    root.dataset.low = String(low)
+    // Each second of the last five restarts the pulse of the ring and the number: two names of the same animation.
+    if (low) root.dataset.second = Math.ceil(view.remainingMs / 1000) % 2 === 0 ? 'even' : 'odd'
+    else delete root.dataset.second
     // A flag question names neither its city nor its count before the result (K9).
     const cityShown = !view.question.hidesCityBeforeAnswer || state === 'result'
     city.textContent = cityShown ? view.cityName : ''
@@ -464,7 +497,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     stakeStamp.replaceChildren(playIcon('award'))
     drawSticker(view, state)
     if (state !== 'result') delete root.dataset.verdict
-    drawTrail(view)
+    drawTrail(view, state)
     drawBackdrop(sceneState.image)
 
     if (!sceneState.image) {
@@ -480,6 +513,9 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
     streak.hidden = run.streak < 2
     streakCount.textContent = String(run.streak)
+    const outcome = state === 'result' ? run.results[run.stopIndex].outcome : undefined
+    if (celebrate && outcome === 'correct') coinsInFlight = true
+    drawCoins(view, state)
     markChoices(view, state)
 
     const seconds = Math.ceil(view.remainingMs / 1000)
@@ -502,6 +538,40 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       next.focus({ preventScroll: true })
     }
     markMore()
+    if (celebrate && outcome) celebrateAnswer(view, outcome)
+  }
+
+  /** The chip shows from the result on; it gives way where the scene is too narrow for it beside the streak. */
+  function drawCoins(view: PlayView, state: PlayState): void {
+    const coins = view.game.correct * coinsPerCorrectAnswer
+    coinsSpoken.textContent = ` ${coins}`
+    coinsShown.textContent = String(coinsInFlight ? coins - coinsPerCorrectAnswer : coins)
+    gameCoins.hidden = state !== 'result'
+    if (!gameCoins.hidden && !streak.hidden && overlaps(gameCoins.getBoundingClientRect(), streak.getBoundingClientRect())) gameCoins.hidden = true
+  }
+
+  /** FEEL § Oslavy: what plays after an answer given here, over the states the screen has already drawn. */
+  function celebrateAnswer(view: PlayView, outcome: StopOutcome): void {
+    const { game: run } = view
+    const round = run.round
+    const rightTile = choiceButtons.find(({ choiceId }) => choiceId === currentStop(run).correctChoiceId)?.button
+    if (outcome === 'correct' && rightTile) {
+      celebration.cheer(frame, rightTile, t('play.verdict.correct'))
+      const landed = () => {
+        coinsInFlight = false
+        if (lastView?.game.round === round) drawCoins(lastView, 'result')
+      }
+      if (gameCoins.hidden) landed()
+      else celebration.flyCoins(rightTile, gameCoins, coinsPerCorrectAnswer, landed)
+    }
+    if (outcome === 'wrong' || outcome === 'timeout') celebration.miss()
+    const [from, to] = [trail.children[run.stopIndex], trail.children[run.stopIndex + 1]]
+    if (!to) return
+    const marker = markerIcons[view.appearance.marker] ?? 'plane'
+    celebration.hop(from, to, playIcon(marker), () => {
+      markerAheadRound = round
+      if (lastView?.game.round === round && root.dataset.state === 'result') drawTrail(lastView, 'result')
+    })
   }
 
   function fly(from: FlightCity, to: FlightCity | null): Promise<void> {

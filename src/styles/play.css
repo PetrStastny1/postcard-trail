@@ -397,7 +397,6 @@
 .trail-stop.current.is-wrong,
 .trail-stop.current.is-timeout {
   color: var(--on-fill);
-  animation: pop var(--duration-pop) var(--spring);
 }
 
 .trail-stop.current.is-correct {
@@ -2211,6 +2210,373 @@ dialog.window.zoom-window::backdrop {
 
   .wallet {
     padding: 0 var(--space-3-5) 0 var(--space-2-5);
+  }
+}
+
+/* ---------- Celebrations (FEEL § Oslavy) ---------- */
+
+/* The free layer over the screen that celebration.ts fills after an answer; it takes no input. */
+.celebration {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.celebration > * {
+  position: absolute;
+}
+
+/* The "Correct!" ribbon over the scene, in the verdict colour of a right tile, with notched ends. */
+.cheer {
+  margin: 0;
+  padding: var(--cheer-pad);
+  background: var(--correct);
+  box-shadow: 0 var(--ledge) 0 var(--correct-ledge);
+  color: var(--on-fill);
+  font-size: calc(var(--type-verdict) * 1.6);
+  font-weight: var(--weight-heavy);
+  line-height: 1.1;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
+}
+
+.confetto {
+  width: var(--confetti-size);
+  height: calc(var(--confetti-size) * 0.6);
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.confetto[data-round] {
+  height: var(--confetti-size);
+  border-radius: 50%;
+}
+
+.confetto[data-hue='1'] {
+  background: var(--correct);
+}
+
+.confetto[data-hue='2'] {
+  background: var(--tile);
+}
+
+.confetto[data-hue='3'] {
+  background: var(--flame);
+}
+
+.confetto[data-hue='4'] {
+  background: var(--sheet);
+}
+
+.flying-coin svg,
+.game-coins .coin {
+  display: block;
+}
+
+.flying-coin svg {
+  width: var(--flying-coin);
+  height: var(--flying-coin);
+}
+
+.miss-glow {
+  inset: 0;
+  box-shadow: var(--miss-glow);
+}
+
+/* The marker on its way to the next stop: the current stop's disc. */
+.marker-hop {
+  display: grid;
+  place-items: center;
+  width: var(--route-dot-now);
+  height: var(--route-dot-now);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--route-ring) var(--ink);
+}
+
+.marker-hop .play-icon {
+  width: 58%;
+  height: 58%;
+}
+
+.marker-hop svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.25;
+}
+
+/* With a result the marker waits on the next stop, a played stop's size in the current stop's colours. */
+.trail-stop.is-next {
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--route-ring) var(--ink);
+}
+
+.trail-stop.is-next svg {
+  stroke-width: 2.25;
+}
+
+/* The coins this game's answers earned, on the scene opposite the streak. */
+.game-coins {
+  position: absolute;
+  top: var(--chip-inset);
+  left: var(--chip-inset);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  height: var(--chip-height);
+  margin: 0;
+  padding: 0 var(--space-3-5) 0 var(--space-2-5);
+  border: var(--hairline) solid var(--glass-rim);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-size: var(--type-streak);
+  font-weight: var(--weight-heavy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.game-coins[hidden] {
+  display: none;
+}
+
+.game-coins .coin {
+  width: var(--glyph-chip);
+  height: var(--glyph-chip);
+}
+
+/* A right tile is pressed in, overshoots and settles as it turns green; its mark springs in. */
+.play[data-state='result'][data-verdict='correct'] .play-button.choice.is-correct {
+  animation: tile-bounce var(--duration-tile-bounce) var(--ease-out);
+}
+
+@keyframes tile-bounce {
+  25% {
+    transform: scale(0.94);
+  }
+
+  60% {
+    transform: scale(1.05);
+  }
+}
+
+.play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark svg {
+  animation: mark-in var(--duration-mark-in) var(--ease) var(--delay-mark-in) both;
+}
+
+@keyframes mark-in {
+  from {
+    transform: scale(0) rotate(-40deg);
+  }
+
+  60% {
+    transform: scale(1.35) rotate(8deg);
+  }
+}
+
+/* A miss: the chosen tile shakes (the tile only, never the screen) and the right one pulses twice after it. */
+.play[data-state='result'] .play-button.choice.is-wrong {
+  animation: tile-shake var(--duration-tile-shake) linear var(--delay-tile-shake);
+}
+
+@keyframes tile-shake {
+  20% {
+    transform: translateX(-9px);
+  }
+
+  40% {
+    transform: translateX(8px);
+  }
+
+  60% {
+    transform: translateX(-6px);
+  }
+
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.play[data-state='result']:is([data-verdict='wrong'], [data-verdict='timeout']) .play-button.choice.is-correct {
+  animation: reveal-pulse var(--duration-reveal-pulse) var(--ease-out) var(--delay-reveal-pulse) 2;
+}
+
+@keyframes reveal-pulse {
+  30% {
+    transform: scale(1.04);
+  }
+}
+
+/* The stop just answered pops up with its mark. */
+.trail-stop.current.is-correct,
+.trail-stop.current.is-wrong,
+.trail-stop.current.is-timeout {
+  animation: node-pop var(--duration-node-pop) var(--ease) var(--delay-node-pop) both;
+}
+
+@keyframes node-pop {
+  from {
+    transform: scale(0.4);
+  }
+
+  60% {
+    transform: scale(1.5);
+  }
+}
+
+/* The last five seconds: a red ring leaves the time chip and its number pulses, once a second. */
+[data-low='true'] .timer {
+  position: relative;
+}
+
+[data-low='true'] .timer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 var(--focus-ring) var(--wrong);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-low='true'] .timer-value {
+  display: inline-block;
+}
+
+[data-low='true'][data-second='odd'] .timer::after {
+  animation: last-second-ring var(--duration-last-second) var(--ease-out);
+}
+
+[data-low='true'][data-second='even'] .timer::after {
+  animation: last-second-ring-again var(--duration-last-second) var(--ease-out);
+}
+
+[data-low='true'][data-second='odd'] .timer-value {
+  animation: last-second-number var(--duration-last-second) var(--ease-out);
+}
+
+[data-low='true'][data-second='even'] .timer-value {
+  animation: last-second-number-again var(--duration-last-second) var(--ease-out);
+}
+
+@keyframes last-second-ring {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.3, 1.6);
+  }
+}
+
+@keyframes last-second-ring-again {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.3, 1.6);
+  }
+}
+
+@keyframes last-second-number {
+  15% {
+    transform: scale(1.16);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+}
+
+@keyframes last-second-number-again {
+  15% {
+    transform: scale(1.16);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+}
+
+/* A new stamp lands on the sticker; a new postcard turns over with rays behind it. */
+.sticker:not([data-piece='postcard']) .stamp {
+  animation: stamp-drop var(--duration-stamp-drop) var(--ease-stamp-drop) calc(var(--duration-sticker-delay) + var(--delay-stamp-drop)) both;
+}
+
+@keyframes stamp-drop {
+  from {
+    opacity: 0;
+    transform: scale(2.6) rotate(18deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(0.9) rotate(-8deg);
+  }
+}
+
+.sticker[data-piece='postcard'] {
+  animation: postcard-flip var(--duration-postcard-flip) var(--ease) var(--delay-postcard-flip) both;
+}
+
+@keyframes postcard-flip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateY(-100deg) rotate(-14deg) scale(0.6);
+  }
+
+  65% {
+    opacity: 1;
+    transform: perspective(600px) rotateY(12deg) rotate(-3deg) scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateY(0deg) rotate(-4deg) scale(1);
+  }
+}
+
+.sticker[data-piece='postcard']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--space-2) + var(--stamp-sticker) / 2);
+  z-index: -2;
+  width: calc(var(--stamp-sticker) * 5);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--accent-halo) 0 10deg, transparent 10deg 30deg);
+  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent);
+  mask: radial-gradient(closest-side, #000 30%, transparent);
+  pointer-events: none;
+  animation: rays var(--duration-rays) linear var(--delay-postcard-flip) both;
+}
+
+@keyframes rays {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.4);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(40deg) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(140deg) scale(1);
   }
 }
 

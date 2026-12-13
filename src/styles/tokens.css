@@ -224,6 +224,46 @@
   --duration-trail-step: 600ms;
   --duration-tick: 1000ms;
   --duration-shimmer: 1400ms;
+  /*
+   * Celebrations (FEEL § Oslavy, after the round 2 design): the moments after an answer, the last seconds, a new piece
+   * and the summary. A delay is counted from the answer; screen.ts reads the ones it plays from script.
+   */
+  --duration-tile-bounce: 420ms; /* the chosen right tile: pressed in, overshoots, settles */
+  --duration-mark-in: 420ms;
+  --delay-mark-in: 140ms;
+  --duration-cheer: 1500ms; /* the "Correct!" ribbon drops on the scene, holds and goes */
+  --delay-cheer: 80ms;
+  --duration-confetti: 1700ms;
+  --delay-confetti: 120ms;
+  --ease-confetti: cubic-bezier(0.15, 0.7, 0.4, 1);
+  --duration-coin-flight: 760ms;
+  --delay-coin-flight: 320ms;
+  --delay-coin-gap: 90ms;
+  --ease-coin-flight: cubic-bezier(0.3, 0.6, 0.4, 1);
+  --duration-coins-bump: 360ms;
+  --duration-node-pop: 460ms;
+  --delay-node-pop: 380ms;
+  --duration-marker-hop: 620ms;
+  --delay-marker-hop: 640ms;
+  --ease-marker-hop: cubic-bezier(0.45, 0, 0.3, 1);
+  --duration-stamp-drop: 380ms;
+  --delay-stamp-drop: 240ms; /* with the sticker and the postcard chord, which sound at the answer */
+  --ease-stamp-drop: cubic-bezier(0.5, 0, 0.75, 0);
+  --duration-tile-shake: 420ms;
+  --delay-tile-shake: 80ms;
+  --duration-miss-glow: 700ms;
+  --delay-miss-glow: 60ms;
+  --duration-reveal-pulse: 900ms; /* the right tile after a miss, twice */
+  --delay-reveal-pulse: 400ms;
+  --duration-last-second: 1000ms; /* the ring and the number of the last five seconds, once a second */
+  --duration-postcard-flip: 760ms;
+  --delay-postcard-flip: 120ms;
+  --duration-rays: 2400ms;
+  --confetti-size: 9px;
+  --flying-coin: 26px;
+  --cheer-pad: 10px 26px;
+  --miss-glow: inset 0 0 80px 8px var(--wrong);
+  --miss-glow-peak: 0.75;
 
   /* Type (STYLE § Typografie): the phone held upright. */
   --type-question: 22px;
