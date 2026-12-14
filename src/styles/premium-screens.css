@@ -33,8 +33,6 @@
   --rim: var(--rim-gold-deep);
   --ledge-color: var(--rim-gold-deep);
   color: var(--parchment-ink);
-  font-family: var(--font-premium);
-  font-weight: 800;
 }
 
 .secondary:not(.play-button) {
@@ -69,8 +67,6 @@ dialog.window:not(.zoom-window) {
     linear-gradient(180deg, rgb(255 255 255 / 40%) 0 8%, transparent 40%),
     var(--rim-gold);
   color: var(--parchment-ink);
-  font-family: var(--font-premium);
-  font-weight: 800;
 }
 
 /* Every window but the enlarged scene stays inside the safe areas of the phone (tokens.css § Safe areas). */
@@ -80,6 +76,14 @@ dialog.window:not(.zoom-window) {
 }
 
 /* Headings in the engraved serif of the game screen; the logo of the title keeps its own face. */
-:is(.sheet-title, .window-title, .level-name, .daily-heading, .section-heading, .summary-heading, .collection-count, .postcard-name) {
+:is(.sheet-title, .daily-heading, .summary-heading, .collection-count, .postcard-name) {
   font-family: var(--font-premium);
+}
+
+/* The main action of the summary is the same gold enamel. */
+.summary-button.is-main {
+  --face: var(--rim-gold);
+  --rim: var(--rim-gold-deep);
+  --ledge-color: var(--rim-gold-deep);
+  color: var(--parchment-ink);
 }

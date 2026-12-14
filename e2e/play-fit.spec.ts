@@ -267,9 +267,23 @@ test('the marker and the stamp of the stake have the size and the shape of the a
   await expect(page.locator('.stake .stake-text > :first-child')).toHaveCSS('position', 'static')
 })
 
-// approved/game.cs.1440x900.png and the landscape screens: the bar reads city, trail, then "Question n of 10".
+// The premium screen on a computer (docs/design/approved-premium/): the route lies on the strip under the panel, the
+// trail with its chest on top, the city and then "Question n of 10" under it.
+test('on a computer the strip reads the trail, then the city and the question count', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await seedStorage(page, { settings: { locale: 'cs' } })
+  await seedGame(page, levelGame())
+  await page.goto('/')
+  await continueGame(page)
+  await expectState(page, 'question')
+  const [city, trail, count] = await page.evaluate(() => ['.play-city', '.trail', '.play-count'].map((selector) => document.querySelector(selector)?.getBoundingClientRect().toJSON() as DOMRect))
+  expect(trail.bottom).toBeLessThanOrEqual(city.top)
+  expect(city.left).toBeLessThan(count.left)
+  await expect(page.locator('.action-row .trail')).toBeVisible()
+})
+
+// The landscape screens: the bar reads city, trail, then "Question n of 10".
 for (const size of [
-  { width: 1440, height: 900 },
   { width: 844, height: 390 },
   { width: 568, height: 320 },
 ]) {

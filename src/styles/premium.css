@@ -61,22 +61,15 @@
   cursor: pointer;
 }
 
-/* Its focus ring is drawn over the medal, the pencil and the counters beside it. */
+/* Its focus ring lies over the counters beside it; the medal drops its shadow so nothing of it covers the ring. */
 .avatar-button:focus-visible {
   z-index: 3;
-  outline: none;
-  box-shadow: none;
+  /* A rounded square, so the ring keeps its distance from the box on every side. */
+  border-radius: var(--radius-md);
 }
 
-.avatar-button:focus-visible::after {
-  content: '';
-  position: absolute;
-  inset: calc(var(--focus-gap) * -1);
-  z-index: 2;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 var(--focus-width) var(--focus-line),
-    0 0 0 calc(var(--focus-width) + 5px) var(--ink-deep);
+.avatar-button:focus-visible .avatar-medal {
+  box-shadow: none;
 }
 
 /* A gold medal round the clip; the clip's own navy rim lies under the gold. */
@@ -130,8 +123,8 @@
 
 .avatar-pencil {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
+  right: 0;
+  bottom: 0;
   display: grid;
   place-items: center;
   width: 38%;
@@ -824,6 +817,18 @@
   backdrop-filter: none;
 }
 
+/* A paid help stacks its name over its price, so both helps, the city and the time share the strip. */
+.play .play-button.lifeline.is-paid {
+  flex-direction: column;
+  gap: 0;
+  padding-inline: var(--space-2);
+  line-height: 1.1;
+}
+
+.play .play-count {
+  white-space: normal;
+}
+
 /* Next: a gold enamel button. */
 .play .play-button.next {
   --face: var(--rim-gold-light);
@@ -1079,13 +1084,6 @@
     white-space: normal;
   }
 
-  /* A paid help stacks its name over its price, so both helps, the city and the time share the strip. */
-  .play .play-button.lifeline.is-paid {
-    flex-direction: column;
-    gap: 0;
-    padding-inline: var(--space-2);
-    line-height: 1.1;
-  }
 
   .play-main {
     --next-width: 9.5rem;
@@ -1660,7 +1658,9 @@
     padding: var(--card-pad);
   }
 
+  /* Static, so the fuse lies along the lower edge of the card, under the question. */
   .play .card-ask {
+    position: static;
     padding-left: 0;
   }
 
@@ -1673,7 +1673,22 @@
     font-size: var(--type-question);
     font-style: normal;
     font-weight: var(--weight-strong);
+    letter-spacing: var(--tracking-question);
     line-height: var(--leading-question);
+    text-align: left;
+    text-wrap: wrap;
+  }
+
+  .play .result-verdict {
+    justify-content: flex-start;
+    font-family: var(--font-text);
+    font-size: var(--type-verdict);
+    font-weight: var(--weight-heavy);
+  }
+
+  .play .result-sentence {
+    font-size: var(--type-sentence);
+    line-height: var(--leading-sentence);
     text-align: left;
   }
 
