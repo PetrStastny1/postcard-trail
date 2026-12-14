@@ -1592,3 +1592,10 @@
 :root {
   --summary-wall-least: 112px;
 }
+
+/* Premium pages (src/styles/premium-pages.css). */
+:root {
+  --page-prop-icon: 26px;
+  --page-level-art: 64px;
+  --page-list-least: 120px;
+}

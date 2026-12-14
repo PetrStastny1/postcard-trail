@@ -1,0 +1,468 @@
+/*
+ * The screens outside the game in the premium look (docs/design/approved-premium/reference.jpg): the name of each
+ * screen on a navy enamel plaque with its object (wax seal, gift, compass, passport, chest), cards of old paper with a
+ * gold rule, enamel buttons, the daily route as wax seals and the props of the table at its edges. Petr, 14. 12. 2026:
+ * no screen scrolls; a long list (map, collection, shop) scrolls inside its own panel.
+ */
+
+/* ---------- The plaque of the bar ---------- */
+
+.window-screen > .window-bar .window-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 2px solid var(--rim-gold);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 14%) 0 10%, transparent 40%),
+    linear-gradient(180deg, var(--hud-face), var(--hud-face-deep));
+  color: var(--hud-text);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    0 4px 8px rgb(0 0 0 / 40%);
+  font-family: var(--font-premium);
+  font-weight: 800;
+}
+
+.window-screen > .window-bar .window-title::before {
+  content: '';
+  flex: none;
+  width: var(--page-prop-icon);
+  height: var(--page-prop-icon);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.window-screen.levels-screen > .window-bar .window-title::before {
+  background-image: url('/premium/wax-seal.webp');
+}
+
+.window-screen.daily-screen > .window-bar .window-title::before {
+  background-image: url('/premium/gift.webp');
+}
+
+.window-screen.map-screen > .window-bar .window-title::before {
+  background-image: url('/premium/compass.webp');
+}
+
+.window-screen.collection-screen > .window-bar .window-title::before {
+  background-image: url('/premium/passport.webp');
+}
+
+.window-screen.shop-screen > .window-bar .window-title::before {
+  background-image: url('/premium/chest.webp');
+}
+
+.window-screen > .window-bar :is(.icon-button, .window-home) {
+  border: 2px solid var(--rim-gold);
+  background: radial-gradient(circle at 50% 35%, var(--hud-face), var(--hud-face-deep));
+  color: var(--hud-text);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    0 3px 6px rgb(0 0 0 / 40%);
+}
+
+/* ---------- Paper cards with a gold rule ---------- */
+
+.window-screen :is(.screen-card, .screen-group, .level-card),
+dialog.window:not(.zoom-window) {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 30%), transparent 30%),
+    var(--parchment-light);
+}
+
+.window-screen :is(.screen-card, .level-card) {
+  box-shadow:
+    inset 0 0 0 1px var(--parchment-rim),
+    inset 0 0 0 4px var(--parchment-light),
+    inset 0 0 0 5px color-mix(in srgb, var(--rim-gold) 45%, transparent),
+    0 6px 14px -8px rgb(31 18 10 / 60%);
+}
+
+/* Headings of a section between two gold rules, like the label of the series. */
+.window-screen .section-heading,
+dialog.window .section-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--parchment-soft-ink);
+}
+
+.window-screen .section-heading::after,
+dialog.window .section-heading::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--parchment-rim);
+}
+
+/* ---------- Levels: each level on its own enamel band ---------- */
+
+.level-name {
+  font-family: var(--font-premium);
+}
+
+.level-card {
+  border-left: 6px solid var(--level-band, var(--enamel-teal));
+}
+
+.level-card:has([data-level='hard']) {
+  --level-band: var(--enamel-plum);
+}
+
+.level-card:has([data-level='expert']) {
+  --level-band: var(--enamel-terracotta);
+}
+
+.level-picture {
+  box-shadow:
+    0 0 0 3px var(--postcard-paper),
+    0 0 0 4px var(--parchment-rim),
+    0 6px 10px -4px rgb(0 0 0 / 45%);
+}
+
+/* Upright and short: the picture, the name and Play in one row, so the three levels show whole. */
+@media (max-aspect-ratio: 1/1) and (max-height: 800px) {
+  .levels-screen > .window-body {
+    gap: var(--space-2);
+  }
+
+  .levels-intro {
+    padding: var(--space-2) var(--space-3);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .level-list {
+    gap: var(--space-2);
+  }
+
+  .level-card {
+    grid-template-columns: var(--page-level-art) minmax(0, 1fr);
+    gap: var(--space-1-5) var(--space-2-5);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .level-card .level-art {
+    width: var(--page-level-art);
+    height: var(--page-level-art);
+  }
+
+  .level-card .level-name {
+    font-size: 20px;
+  }
+
+  .level-card .level-facts,
+  .level-card .level-best {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .level-card > :is(.level-play, .level-condition) {
+    min-height: var(--icon-hit);
+  }
+}
+
+/* ---------- Daily challenge: the route as wax seals on a brass calendar ---------- */
+
+.daily-calendar {
+  box-shadow:
+    0 0 0 2px var(--rim-gold),
+    0 4px 8px rgb(0 0 0 / 35%);
+}
+
+.daily-calendar-top {
+  background: var(--wax);
+  color: var(--wax-text);
+}
+
+.daily-stop {
+  border: 2px solid var(--wax-deep);
+  background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--wax) 80%, var(--sheet)), var(--wax) 50%, var(--wax-deep));
+  color: var(--wax-text);
+  font-family: var(--font-premium);
+}
+
+.daily-stop-row[data-correct='true'] .daily-stop {
+  border-color: var(--correct-ledge);
+  background: var(--correct);
+  color: var(--on-fill);
+}
+
+.daily-stop-row[data-correct='false'] .daily-stop {
+  border-color: var(--wrong-ledge);
+  background: var(--wrong);
+  color: var(--on-fill);
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 800px) {
+  .daily-card {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .daily-screen .daily-stop-row {
+    min-height: 28px;
+  }
+
+  .daily-screen .daily-route {
+    gap: 2px;
+  }
+
+  .daily-screen .daily-state {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .daily-screen {
+    --daily-stop: 26px;
+    --calendar-width: 56px;
+    --type-calendar-day: 22px;
+    --type-daily-heading: 22px;
+  }
+}
+
+/* A phone on its side: the route on the left, the calendar, the facts and Start on the right. */
+@media (min-aspect-ratio: 1/1) and (max-height: 699px) {
+  .daily-screen .daily-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: dense;
+    align-items: start;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3);
+  }
+
+  .daily-screen .daily-card > * {
+    grid-column: 2;
+  }
+
+  .daily-screen .daily-card > .daily-route {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+  }
+
+  .daily-screen .daily-state {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .daily-screen .daily-stop-row {
+    min-height: 28px;
+  }
+
+  .daily-screen .daily-route {
+    gap: 2px;
+  }
+
+  .daily-screen {
+    --daily-stop: 26px;
+    --screen-gap: 8px;
+  }
+
+  .daily-screen .daily-card {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  /* Start stands on the right, under the facts, a little lower than on a phone. */
+  .daily-screen .daily-actions {
+    justify-items: end;
+    padding-top: var(--space-1);
+  }
+
+  .daily-screen .daily-actions .primary {
+    width: calc(50% - var(--space-2));
+    min-height: var(--icon-hit);
+  }
+
+  .daily-screen .daily-facts {
+    gap: 0;
+  }
+
+  .daily-screen > .window-body {
+    padding-bottom: var(--space-1);
+  }
+}
+
+/* ---------- Map: the sheet stands, the key and the cities scroll in their own panel ---------- */
+
+.map-sheet {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 25%), transparent 40%),
+    var(--parchment);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .map-screen > .window-body {
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .map-layout {
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .map-sheet {
+    max-height: 46dvh;
+  }
+
+  .map-sheet .map-frame {
+    height: 100%;
+  }
+}
+
+@media (max-aspect-ratio: 1/1), (min-aspect-ratio: 1/1) and (max-height: 699px) {
+  .map-side {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* ---------- Collection: the count stands, the postcards scroll in their panel ---------- */
+
+.collection-screen > .window-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.collection-head {
+  flex: none;
+}
+
+.postcard-grid {
+  flex: 1;
+  grid-auto-rows: max-content;
+  align-content: start;
+  min-height: 0;
+  margin: 0 calc(var(--space-2) * -1);
+  padding: var(--space-2);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+/* Each postcard lies on the table, turned a little, in a paper mat. */
+.postcard-card .postcard-frame {
+  background: var(--postcard-paper);
+  box-shadow:
+    0 0 0 4px var(--postcard-paper),
+    0 0 0 5px var(--parchment-rim),
+    0 6px 10px -4px rgb(0 0 0 / 45%);
+}
+
+.postcard-slot:nth-child(odd) .postcard-frame {
+  transform: rotate(-1.2deg);
+}
+
+.postcard-slot:nth-child(even) .postcard-frame {
+  transform: rotate(1.2deg);
+}
+
+.postcard-name {
+  font-family: var(--font-premium);
+}
+
+@media (max-height: 760px) {
+  .collection-head {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .collection-rules {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+
+/* ---------- Shop: the catalog scrolls in its panel, the screen does not ---------- */
+
+.shop-screen > .window-body {
+  overflow: hidden;
+}
+
+/* ---------- Windows: the name on paper, with the object of the window ---------- */
+
+dialog.window:not(.zoom-window) .sheet-head {
+  border-bottom: 1px solid var(--parchment-rim);
+}
+
+.sheet-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+:is(.pause-window, .settings-window, .daily-reward-window) .sheet-title::before {
+  content: '';
+  flex: none;
+  width: var(--page-prop-icon);
+  height: var(--page-prop-icon);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.pause-window .sheet-title::before {
+  background-image: url('/premium/wax-seal.webp');
+}
+
+.settings-window .sheet-title::before {
+  background-image: url('/premium/stamp-icon.webp');
+}
+
+.daily-reward-window .sheet-title::before {
+  background-image: url('/premium/gift.webp');
+}
+
+/* Settings on a short frame: tighter rows, so the window shows whole. */
+@media (max-height: 600px) {
+  .settings {
+    gap: var(--space-2);
+  }
+
+  .settings .row {
+    min-height: 44px;
+  }
+
+  .settings .setting-note {
+    margin-top: 0;
+    font-size: 12px;
+  }
+}
+
+/* Settings on a phone on its side: the traveller and the language beside the switches. */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  dialog.window.settings-window {
+    --window-width: 44rem;
+  }
+
+  .settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .settings > :is(.setting-avatar, .setting-language) {
+    grid-column: 1;
+  }
+
+  .settings > .setting-group {
+    grid-column: 2;
+  }
+
+  .settings > .setting-group.is-audio {
+    grid-column: 1;
+  }
+
+  .settings > .setting-group.is-comfort {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* The balance in the plaque of the shop: a paper chip with dark numbers (11:1). */
+.shop-bar .shop-balance {
+  background: var(--parchment-light);
+  color: var(--parchment-ink);
+  font-family: var(--font-text);
+}

@@ -273,6 +273,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       labelledBy: settingsTitleId,
       content: settingsContent(),
       returnFocusId,
+      className: 'settings-window',
       onClosed: () => {
         settingsDialog = null
         for (const settingsClosed of settingsClosedWaiters) settingsClosed()
