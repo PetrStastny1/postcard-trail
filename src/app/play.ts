@@ -283,7 +283,8 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     const previous = controller.game.stops[controller.game.stopIndex - 1]
     const next = currentStop(controller.game)
     const point = (question: GameQuestion): FlightCity => ({ name: cityOf(question).name[session.settings.locale], point: project(cityOf(question).coordinates) })
-    const flight = previous && !reducedMotion(session) ? screen.fly(point(previous), next.hidesCityBeforeAnswer ? null : point(next)) : Promise.resolve()
+    // A flag question's city stays a question mark: its name is never shown before the answer.
+    const flight = previous ? screen.fly(point(previous), next.hidesCityBeforeAnswer ? null : point(next), reducedMotion(session)) : Promise.resolve()
     flying = true
     const landed = flight.then(() => {
       flying = false

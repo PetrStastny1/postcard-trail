@@ -126,8 +126,26 @@ let seedings = 0
 /** UTC days the tests install their clocks at, besides the real one. */
 const seededClockDays = ['2026-11-30', '2026-12-05', '2026-12-10']
 
+/**
+ * The flight between two questions takes 2 s in the game (tokens.css); a test that does not look at it flies in 400 ms,
+ * as before, and gets no still picture with less motion, so the suite does not wait for every flight. A test of the
+ * flight itself calls `realFlightTimes` first.
+ */
+async function shortFlights(page: Page) {
+  await page.addInitScript(() => {
+    const rule = ':root:root:not([data-real-flight]) { --duration-flight: 300ms; --duration-flight-hold: 100ms; --duration-flight-still: 0ms; }'
+    document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: rule })))
+  })
+}
+
+/** The flight with the times of the game. Call before the first navigation. */
+export async function realFlightTimes(page: Page) {
+  await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => document.documentElement.setAttribute('data-real-flight', '')))
+}
+
 /** Writes saved sections before the first load only, so a reload keeps what the game saved since. Calls add up. */
 export async function seedStorage(page: Page, sections: Record<string, unknown>) {
+  await shortFlights(page)
   await page.addInitScript(
     ([flag, entries, firstPlayedKey, walletKey, clockDays]) => {
       if (sessionStorage.getItem(flag)) return

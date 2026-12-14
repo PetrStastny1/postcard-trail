@@ -89,11 +89,21 @@ export interface FlightCity {
 export interface PlayScreen {
   element: HTMLElement
   show(view: PlayView): void
-  /** The dot flies from the last city to the next one over the schematic Europe; resolves when it has landed. */
-  fly(from: FlightCity, to: FlightCity | null): Promise<void>
+  /**
+   * The dot flies from the last city to the next one over the schematic Europe and holds there while the name of the
+   * destination stands out; resolves when the question may come. A tap, a click or Enter skips the rest. `still`:
+   * less motion, a still picture of both cities for a moment instead.
+   */
+  fly(from: FlightCity, to: FlightCity | null, still: boolean): Promise<void>
 }
 
-const flightMs = 400
+/** A time of tokens.css in ms (`--duration-flight` and its kin); `ms` and `s` both read. */
+function durationOf(node: Element, property: string): number {
+  const value = getComputedStyle(node).getPropertyValue(property).trim()
+  const amount = parseFloat(value)
+  if (Number.isNaN(amount)) return 0
+  return value.endsWith('ms') ? amount : amount * 1000
+}
 
 /** Stake lines by piece: its name with the count, collected, newly earned, and the name alone for a flag question. */
 const stakeKeys = {
@@ -285,6 +295,8 @@ export function createPlayScreen(
   const svgNamespace = 'http://www.w3.org/2000/svg'
 
   let builtKey = ''
+  /** Numbers the masks of the flights, so a new one never draws with the mask of the one before. */
+  let flights = 0
   let fittedKey = ''
   let choiceButtons: { choiceId: string; button: HTMLButtonElement; mark: HTMLElement }[] = []
   let caption: HTMLElement | null = null
@@ -665,7 +677,10 @@ export function createPlayScreen(
     })
   }
 
-  function fly(from: FlightCity, to: FlightCity | null): Promise<void> {
+  function fly(from: FlightCity, to: FlightCity | null, still: boolean): Promise<void> {
+    const flightMs = durationOf(root, '--duration-flight')
+    const holdMs = durationOf(root, still ? '--duration-flight-still' : '--duration-flight-hold')
+    if (still && holdMs === 0) return Promise.resolve()
     const svg = document.createElementNS(svgNamespace, 'svg')
     svg.setAttribute('viewBox', `${flightCut.x} ${flightCut.y} ${flightCut.width} ${flightCut.height}`)
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet')
@@ -678,12 +693,26 @@ export function createPlayScreen(
     for (const path of landPaths) shape('path', { class: 'map-land', d: path })
     // A flag question's city has no place yet: the flight ends at a question mark in the middle of the cut.
     const target = to?.point ?? { x: flightCut.x + flightCut.width / 2, y: flightCut.y + flightCut.height / 2 }
-    shape('path', { class: 'flight-line', d: `M${from.point.x} ${from.point.y}L${target.x} ${target.y}` })
+    // The dashed line is drawn behind the plane: a mask of a solid stroke grows from the start along it.
+    const route = `M${from.point.x} ${from.point.y}L${target.x} ${target.y}`
+    const maskId = `flight-trace-${++flights}`
+    const mask = document.createElementNS(svgNamespace, 'mask')
+    mask.setAttribute('id', maskId)
+    mask.setAttribute('maskUnits', 'userSpaceOnUse')
+    const trace = document.createElementNS(svgNamespace, 'path')
+    trace.setAttribute('class', 'flight-trace')
+    trace.setAttribute('d', route)
+    trace.setAttribute('pathLength', '1')
+    mask.append(trace)
+    const defs = document.createElementNS(svgNamespace, 'defs')
+    defs.append(mask)
+    svg.append(defs)
+    shape('path', { class: 'flight-line', d: route, mask: `url(#${maskId})` })
     const marks: { node: SVGElement; radius?: number; point?: MapPoint; dy?: number }[] = []
     // Drawn in layers: the city marks (or the question mark), the dot flying over them, and the names on their pills
     // on top, so the dot never vanishes under a mark and a name stays whole where the dot passes it.
     marks.push({ node: shape('circle', { class: 'flight-city', cx: from.point.x, cy: from.point.y }), radius: 6 })
-    if (to) marks.push({ node: shape('circle', { class: 'flight-city', cx: to.point.x, cy: to.point.y }), radius: 6 })
+    if (to) marks.push({ node: shape('circle', { class: 'flight-city', 'data-to': '', cx: to.point.x, cy: to.point.y }), radius: 6 })
     else {
       const unknown = document.createElementNS(svgNamespace, 'g')
       unknown.setAttribute('class', 'flight-unknown')
@@ -705,9 +734,10 @@ export function createPlayScreen(
     const icon = disc.querySelector('svg')
     icon?.replaceWith(...icon.childNodes)
     const names: { node: SVGElement; city: MapPoint; dy: number }[] = []
-    const name = (city: FlightCity, dy: number) => {
-      const node = shape('g', { class: 'flight-name' })
-      node.innerHTML = '<rect y="-13" height="26" rx="13" /><text y="4.5" text-anchor="middle"></text>'
+    const name = (city: FlightCity, dy: number, destination = false) => {
+      const node = shape('g', { class: 'flight-name', ...(destination ? { 'data-to': '' } : {}) })
+      // The inner group takes the pop of the destination, the outer one keeps the place.
+      node.innerHTML = '<g class="flight-name-pop"><rect y="-13" height="26" rx="13" /><text y="4.5" text-anchor="middle"></text></g>'
       node.querySelector('text')?.append(city.name)
       names.push({ node, city: city.point, dy })
     }
@@ -715,8 +745,8 @@ export function createPlayScreen(
     const below = 35
     const above = -35
     name(from, target.y > from.point.y ? above : below)
-    if (to) name(to, to.point.y >= from.point.y ? below : above)
-    const layer = element('div', { class: 'flight', 'aria-hidden': 'true' }, svg)
+    if (to) name(to, to.point.y >= from.point.y ? below : above, true)
+    const layer = element('div', { class: still ? 'flight is-still' : 'flight', 'aria-hidden': 'true' }, svg)
     root.append(layer)
     main.inert = true
     // Marks and names keep their screen size: one screen pixel in the cut's units, once the layer has its size.
@@ -766,13 +796,25 @@ export function createPlayScreen(
       if (shift !== 0) put({ x: chosen.place.x + shift * unit, y: chosen.place.y })
       placedNames.push(node.getBoundingClientRect())
     }
-    // An animation on the document timeline, not frame callbacks, so it lands on time whatever drives the page's timers.
-    const flight = dot.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }], {
-      duration: flightMs,
-      easing: 'cubic-bezier(0.33, 1, 0.68, 1)',
-      fill: 'forwards',
-    })
-    return flight.finished.then(() => {
+    // Animations on the document timeline, not frame callbacks, so they keep time whatever drives the page's timers.
+    // Still: the dot stands at the destination and the line is whole; the picture only holds.
+    const travel = [{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }]
+    const timing = { duration: still ? 0 : flightMs, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' as const }
+    const motions = [dot.animate(travel, timing), trace.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], timing)]
+    // The hold: the destination stands out (its name pops, its mark pulses) for as long as tokens.css says.
+    const hold = layer.animate([{ opacity: 1 }, { opacity: 1 }], { duration: holdMs, delay: still ? 0 : flightMs, fill: 'forwards' })
+    motions.push(hold)
+    void motions[0].finished.then(() => layer.classList.add('is-arrived'), () => undefined)
+    // A tap, a click or Enter anywhere skips to the question at once; a player who wants to go fast is never held.
+    const skip = (event: Event) => {
+      if (event instanceof KeyboardEvent && event.key !== 'Enter' && event.key !== ' ') return
+      event.preventDefault()
+      for (const motion of motions) motion.finish()
+    }
+    layer.addEventListener('pointerdown', skip)
+    document.addEventListener('keydown', skip, true)
+    return hold.finished.then(() => {
+      document.removeEventListener('keydown', skip, true)
       layer.remove()
       main.inert = false
       // The new question could not take the focus while the game lay under the flight.

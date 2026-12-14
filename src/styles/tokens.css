@@ -1599,3 +1599,15 @@
   --page-level-art: 64px;
   --page-list-least: 120px;
 }
+
+/*
+ * The flight between two questions (playScreen.ts fly()): Petr, 14. 12. 2026, slow enough to see where it goes. The
+ * plane flies, then holds at the destination while its name stands out; with less motion a still picture holds instead.
+ * The e2e tests set shorter times (e2e/game.ts), so the suite does not wait for every flight.
+ */
+:root {
+  --duration-flight: 1300ms;
+  --duration-flight-hold: 700ms;
+  --duration-flight-still: 600ms;
+  --flight-pop: 1.18;
+}

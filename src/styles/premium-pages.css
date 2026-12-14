@@ -341,20 +341,12 @@ dialog.window .section-heading::after {
   scrollbar-width: none;
 }
 
-/* Each postcard lies on its card, turned a little, in a paper mat; no shadow reaches the stamps under it. */
+/* Each postcard lies on its card in a paper mat; no shadow reaches the stamps under it. */
 .postcard-card .postcard-frame {
   background: var(--postcard-paper);
   box-shadow:
     0 0 0 3px var(--postcard-paper),
     0 0 0 4px var(--parchment-rim);
-}
-
-.postcard-slot:nth-child(odd) .postcard-frame {
-  transform: rotate(-1.2deg);
-}
-
-.postcard-slot:nth-child(even) .postcard-frame {
-  transform: rotate(1.2deg);
 }
 
 .postcard-name {
