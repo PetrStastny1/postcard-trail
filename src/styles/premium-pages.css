@@ -341,13 +341,12 @@ dialog.window .section-heading::after {
   scrollbar-width: none;
 }
 
-/* Each postcard lies on the table, turned a little, in a paper mat. */
+/* Each postcard lies on its card, turned a little, in a paper mat; no shadow reaches the stamps under it. */
 .postcard-card .postcard-frame {
   background: var(--postcard-paper);
   box-shadow:
-    0 0 0 4px var(--postcard-paper),
-    0 0 0 5px var(--parchment-rim),
-    0 6px 10px -4px rgb(0 0 0 / 45%);
+    0 0 0 3px var(--postcard-paper),
+    0 0 0 4px var(--parchment-rim);
 }
 
 .postcard-slot:nth-child(odd) .postcard-frame {
@@ -363,8 +362,9 @@ dialog.window .section-heading::after {
 }
 
 @media (max-height: 760px) {
+  /* The stamps of the rules keep clear of the gold rule inside the card. */
   .collection-head {
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-3);
   }
 
   .collection-rules {
@@ -465,4 +465,11 @@ dialog.window:not(.zoom-window) .sheet-head {
   background: var(--parchment-light);
   color: var(--parchment-ink);
   font-family: var(--font-text);
+}
+
+/* The note under the traveller is read on the paper of the window (7:1). */
+.setting-avatar .setting-note {
+  margin: var(--space-1) 0 0;
+  padding: 0 var(--space-2);
+  color: var(--parchment-soft-ink);
 }
