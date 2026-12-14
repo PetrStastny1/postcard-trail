@@ -1,6 +1,7 @@
 /**
- * Records the CrazyGames gameplay preview: the title, Play (a new Easy game), three questions with the flights between them and the
- * avatar's reactions, in English, without sound and without a cursor. The raw recording goes to `outDir/raw-*.webm`;
+ * Records the CrazyGames gameplay preview: the title, a switch of the traveller in settings (its hat as the preview),
+ * Play (a new Easy game), two questions with the flight between them and the new traveller's reactions, in English,
+ * without sound and without a cursor. The raw recording goes to `outDir/raw-*.webm`;
  * tools/release/video.sh puts the cover in front, cuts it to 15–20 s and encodes the two sizes.
  *
  *   node tools/release/video.ts landscape|portrait outDir
@@ -36,7 +37,15 @@ await page.evaluate(() => document.fonts.ready)
 // The title's illustration in its postcard, decoded, before the title counts as shown.
 await page.locator('.title-shot.is-shown').evaluate((image: HTMLImageElement) => image.decode())
 const titleShown = Date.now() - started
-await page.waitForTimeout(1500)
+await page.waitForTimeout(1000)
+// The photographer's medal opens the choice; the professor tips his hat and takes the medal of the title.
+await page.locator('.title-avatar').click()
+await page.locator('dialog.settings-window [data-focus-id="settings-avatar-profesor"]').waitFor()
+await page.waitForTimeout(700)
+await page.locator('dialog.settings-window [data-focus-id="settings-avatar-profesor"]').click()
+await page.waitForTimeout(2200)
+await page.keyboard.press('Escape')
+await page.waitForTimeout(1300)
 await page.locator('.title-play').click()
 // A new Easy game, as a new player starts it; the right choice is read from the saved game, never from the page.
 const answer = async (right: boolean) => {
@@ -50,8 +59,6 @@ const answer = async (right: boolean) => {
 await answer(true)
 await page.locator('.next').click()
 await answer(false)
-await page.locator('.next').click()
-await answer(true)
 await page.waitForTimeout(400)
 const video = page.video()
 await context.close()

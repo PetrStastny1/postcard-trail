@@ -6,16 +6,19 @@ Návrh materiálů k odevzdání. Texty pro portál jsou anglicky, hra má vých
 
 - Build: `npm run build:crazygames` → složka `dist/crazygames/` (nahrává se **složka**, ne ZIP; viz [PORTALS.md](../plan/PORTALS.md)).
 - Ve formuláři zvolit **Progress Save** (ukládání přes SDK Data Module).
-- Měření (`node tools/release/measure-crazygames.ts`, 14. 12. 2026, ze sdílené podsložky `/games/postcard-trail/`):
+- Měření (`node tools/release/measure-crazygames.ts`, 15. 12. 2026, s osmi cestovateli, ze sdílené podsložky `/games/postcard-trail/`):
 
 | | Hodnota | Limit CrazyGames |
 |---|---|---|
-| Souborů | 266 | 1 500 |
-| Celkem | 43,8 MB | 250 MB |
-| Stažení po úvodní obrazovku | 0,22 MB | – |
-| Stažení po první otázku (první `gameplayStart`) | 0,62 MB | 50 MB (20 MB pro mobil) |
+| Souborů | 343 | 1 500 |
+| Celkem | 51,0 MB | 250 MB |
+| Stažení po úvodní obrazovku | 0,6–0,8 MB | – |
+| Stažení po první otázku (první `gameplayStart`) | 1,0–2,5 MB | 50 MB (20 MB pro mobil) |
+| Soubory avatara před první otázkou | jen zvolený cestovatel: plakát, klip klobouku, po první scéně předem 4 herní klipy jednoho formátu | – |
 | Požadavky mimo balíček | jen skript SDK `sdk.crazygames.com` | – |
 | Chybějící soubory z podsložky | 0 | – |
+
+Rozsah stažení kolísá podle toho, kolik ilustrací úvodu a hudby se stihne stáhnout, než měření zachytí klid sítě (dvě měření po sobě). Ostatních sedm cestovatelů (~1 MB každý) se stahuje, až když je hráč v nastavení zvolí; okno nastavení načte jen jejich plakáty (~17 kB).
 
 ## Integrace SDK (stav)
 
@@ -39,7 +42,7 @@ Návrh materiálů k odevzdání. Texty pro portál jsou anglicky, hra má vých
 Složka [docs/design/covers/](../design/covers/), skripty v `tools/release/` (`covers.ts` + `cover.html`, `video.ts` + `video.sh`):
 
 - `cover-landscape-1920x1080.jpg`, `cover-portrait-800x1200.jpg`, `cover-square-800x800.jpg`. Jediný text je název hry, bez rámečku a log; obrázky jsou ilustrace scén hry, fotografka a kompas.
-- `preview-landscape-1920x1080.mp4`, `preview-portrait-1080x1620.mp4`: 18 s, H.264, bez zvuku a kurzoru. Prvním snímkem je obálka (0,8 s), pak úvod, nová Lehká hra, tři otázky s lety a reakcemi avatara.
+- `preview-landscape-1920x1080.mp4` (19,3 s, 5,3 MB), `preview-portrait-1080x1620.mp4` (18,2 s, 2,6 MB): H.264, bez zvuku a kurzoru. Prvním snímkem je obálka (0,8 s), pak úvod, klepnutí na medailon, výběr cestovatele v nastavení (Profesor smekne klobouk), návrat na úvod s novým cestovatelem, nová Lehká hra, dvě otázky s letem a reakcemi Profesora.
 
 ## Texty (návrh)
 
