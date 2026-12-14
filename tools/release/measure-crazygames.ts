@@ -41,8 +41,12 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
 let bytes = 0
 const outside: string[] = []
 const missing: string[] = []
+// Only the chosen traveller's files may load before a game; the other seven load when they are chosen.
+const avatarFiles: string[] = []
 page.on('response', async (response) => {
   const url = response.url()
+  const avatarFile = /\/avatars\/(.+)$/.exec(url)?.[1]
+  if (avatarFile) avatarFiles.push(avatarFile)
   if (!url.startsWith('http://127.0.0.1:43399/')) return outside.push(url)
   if (response.status() === 404) missing.push(url)
   bytes += Number(response.headers()['content-length'] ?? (await response.body().catch(() => Buffer.alloc(0))).length)
@@ -64,6 +68,7 @@ process.stdout.write(
     `total: ${mb(total)} (limit 250 MB)`,
     `downloaded until the title: ${mb(title)}`,
     `downloaded until the first question (first gameplayStart): ${mb(question)} (limit 50 MB, 20 MB for mobile)`,
+    `avatar files until the first question: ${avatarFiles.join(', ') || 'none'}`,
     `requests outside the bundle: ${outside.length ? outside.join(', ') : 'none'}`,
     `missing files from a subfolder: ${missing.length ? missing.join(', ') : 'none'}`,
   ].join('\n') + '\n',
