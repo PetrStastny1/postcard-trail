@@ -1577,7 +1577,7 @@
     --title-p-avatar: 80px;
     --title-p-logo: 120px;
     --title-p-mat: 12px;
-    --title-p-play: 72px;
+    --title-p-play: 64px; /* as tall as every filled action of a computer */
     --title-p-play-type: 28px;
     --title-p-tile: 104px;
     --title-p-tile-gap: 12px;

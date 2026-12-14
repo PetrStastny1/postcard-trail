@@ -112,3 +112,13 @@ dialog.window:not(.zoom-window) {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* A focused group of the map keeps its white label, so its ring shows on the compact labels too. */
+.map-cluster:focus-visible .map-group {
+  background: var(--on-fill);
+}
+
+/* The note of the daily summary stands on the brass plaque in the brown of the paper ink (6:1). */
+.summary-result :is(.summary-note, .summary-level) {
+  color: var(--parchment-soft-ink);
+}

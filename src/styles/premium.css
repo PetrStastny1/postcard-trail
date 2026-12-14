@@ -417,6 +417,14 @@
   filter: drop-shadow(0 4px 5px rgb(0 0 0 / 45%));
 }
 
+/* The motif of the shop "Meridians" lies on the paper of the ribbon: its middle is drawn as a background then. */
+.play[data-card='meridians'] .card {
+  border-image-slice: 12 80;
+  background:
+    var(--meridians) center / 100% 100% no-repeat padding-box,
+    var(--parchment) padding-box;
+}
+
 /* The map pin at the left end of the ribbon. */
 .play .card-ask {
   position: relative;
@@ -1087,7 +1095,8 @@
 
   .play-main {
     --next-width: 9.5rem;
-    grid-template-columns: minmax(0, 1fr) min(var(--choices-width), 100%) minmax(0, 1fr);
+    /* One column: the passport and the compass lie beside the choices in the same row, under them. */
+    grid-template-columns: minmax(0, 1fr);
     /*
      * The postcard takes what the rest leaves, but not less than its floor (with the mat: 318 px on 390 × 844, 214 px on
      * 360 × 740), so a long question first takes smaller tiles (questionFit.ts) and only then a cut of the scene.
@@ -1097,11 +1106,11 @@
       minmax(calc(max(var(--scene-min), var(--premium-scene-floor) - var(--scene-cut, 0px)) + var(--caption-room, 0px)), 1fr)
       auto auto auto;
     grid-template-areas:
-      'series series series'
-      'scene scene scene'
-      'card card card'
-      'passport choices compass'
-      'bar bar bar';
+      'series'
+      'scene'
+      'card'
+      'choices'
+      'bar';
     row-gap: var(--premium-gap);
     column-gap: 0;
     padding-top: 0;
@@ -1151,6 +1160,9 @@
   }
 
   .play .choices {
+    z-index: 1;
+    justify-self: center;
+    width: min(var(--choices-width), 100%);
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: auto;
     gap: var(--enamel-gap);
@@ -1166,17 +1178,18 @@
     filter: drop-shadow(0 4px 6px rgb(0 0 0 / 50%));
   }
 
+  /* Both lie in the row of the choices, at its ends and partly under the enamel. */
   .decor-passport {
-    grid-area: passport;
-    justify-self: end;
-    margin-right: calc(var(--decor-width) * -0.25);
+    grid-area: choices;
+    justify-self: start;
+    margin-left: calc((100% - min(var(--choices-width), 100%)) / 2 - var(--decor-width) * 0.75);
     transform: rotate(-6deg);
   }
 
   .decor-compass {
-    grid-area: compass;
-    justify-self: start;
-    margin-left: calc(var(--decor-width) * -0.15);
+    grid-area: choices;
+    justify-self: end;
+    margin-right: calc((100% - min(var(--choices-width), 100%)) / 2 - var(--decor-width) * 0.85);
   }
 
   /* A question whose names need the plainest tiles gives the postcard the room of the series as well. */
@@ -1243,11 +1256,11 @@
 
   /* The short phone keeps one postcard size from question to question (STYLE § Mezery: 100dvh − 424 px). */
   .play-main {
-    grid-template-columns: 0 minmax(0, 1fr) 0;
     grid-template-rows: auto calc(max(var(--scene-min), 100dvh - 424px - var(--scene-cut, 0px)) + var(--caption-room, 0px)) auto auto auto;
   }
 
   .play .choices {
+    width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1301,8 +1314,8 @@
     display: none;
   }
 
-  .play-main {
-    grid-template-columns: 0 minmax(0, 1fr) 0;
+  .play .choices {
+    width: 100%;
   }
 }
 
@@ -1661,7 +1674,31 @@
   /* Static, so the fuse lies along the lower edge of the card, under the question. */
   .play .card-ask {
     position: static;
+    padding-top: 15px;
     padding-left: 0;
+  }
+
+  /* The level is a tab on the upper edge of the paper, as upright, so the question has its line. */
+  .play .card {
+    overflow: visible;
+    padding-top: 0;
+    padding-bottom: 7px;
+  }
+
+  .play .card-meta {
+    position: absolute;
+    top: 2px;
+    right: var(--space-3);
+    left: var(--space-3);
+    justify-content: flex-start;
+    height: 14px;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .play .difficulty {
+    padding: 1px var(--space-1-5);
+    font-size: 10px;
   }
 
   .play .card-ask::before {
