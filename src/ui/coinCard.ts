@@ -159,6 +159,9 @@ export function coinCard(options: CoinCardOptions): CoinCard {
   drawFinal()
   drawAction(options.doubleBonus)
   if (runUp) {
+    // The coin bursts out with rays as its numbers start to run (FEEL § Oslavy).
+    card.classList.add('is-running-up')
+    card.style.setProperty('--coins-run-up-delay', `${runUp.delayMs}ms`)
     const before = Math.max(0, balance - coins.total)
     runNumbers({ earned: 0, balance: before, fraction: goal ? Math.min(1, before / goal.price) : 0 }, runUp.delayMs)
   }

@@ -166,7 +166,8 @@ for (const locale of ['en', 'cs'] as const) {
       await expectState(page, 'question')
       await page.locator('.scene-art').evaluate((image) => (image as HTMLImageElement).decode())
       const rims = await page.locator('.choice').evaluateAll((tiles) => tiles.map((tile) => `${getComputedStyle(tile).borderTopWidth} ${getComputedStyle(tile).borderTopColor}`))
-      expect(rims).toEqual(Array(4).fill('2px rgba(255, 255, 255, 0.9)'))
+      // The enamel tiles of the premium screen wear a gold rim.
+      expect(rims).toEqual(Array(4).fill('3px rgb(216, 167, 67)'))
       await expectIconsStandOut(page, 'question', gameIcons)
       await page.locator('.scene-frame .zoom-button').click()
       await expect(page.locator('dialog[open] .zoom-art')).toBeVisible()

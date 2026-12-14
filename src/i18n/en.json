@@ -29,6 +29,7 @@
   "play.difficulty.easy": "Easy",
   "play.difficulty.hard": "Hard",
   "play.difficulty.expert": "Expert",
+  "play.gameCoins": "Coins this game",
   "play.streak": "Streak",
   "play.scene": "Scene",
   "play.sceneLoading": "Loading the scene…",
@@ -135,7 +136,6 @@
   "summary.correct": ", correct",
   "summary.wrong": ", not correct",
   "summary.news": "New in your collection",
-  "summary.nothing": "Nothing new for your collection this time.",
   "summary.goal": "{city} · {piece} 1/2",
   "summary.nextGame": "Next game · {level}",
   "summary.otherLevel": "Other level",
@@ -311,5 +311,14 @@
   "dailyReward.video": "{coins} coins for the video",
   "dailyReward.claimed": "Claimed {coins} coins.",
   "dailyReward.claimedElsewhere": "Claimed already in another tab.",
-  "dailyReward.unavailable.text": "The video couldn’t be played right now. You can still claim the coins."
+  "dailyReward.unavailable.text": "The video couldn’t be played right now. You can still claim the coins.",
+  "play.hud.postcards": "Postcards",
+  "play.hud.coins": "Coins",
+  "play.hud.stamps": "Stamps",
+  "play.series": "Daily streak",
+  "play.seriesSpoken": "Daily reward series: {days} of {total} days claimed",
+  "play.avatar": "Choose your traveller",
+  "settings.avatar": "Traveller",
+  "settings.avatarNote": "More travellers are on their way.",
+  "avatar.fotografka": "Photographer"
 }

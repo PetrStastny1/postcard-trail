@@ -60,6 +60,9 @@ export function collectionScreen({ catalog, cards, totals, locale, onOpenCard, o
     button.addEventListener('click', () => onOpenCard(city.id, focusId))
     return element('li', { class: 'postcard-slot' }, button)
   })
+  // The postcards scroll in their own panel under the count, so the screen itself never scrolls (Petr, 14. 12. 2026).
+  const grid = element('ul', { class: 'postcard-grid' }, ...slots)
+  markMoreContent(grid, { ring: false })
   return windowScreen({
     className: 'collection-screen',
     titleId: collectionTitleId,
@@ -82,7 +85,7 @@ export function collectionScreen({ catalog, cards, totals, locale, onOpenCard, o
           ` ${t('collection.ruleGold')}`,
         ),
       ),
-      element('ul', { class: 'postcard-grid' }, ...slots),
+      grid,
     ],
   })
 }

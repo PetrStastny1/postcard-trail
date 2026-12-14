@@ -569,18 +569,24 @@ test.describe('the layout of each frame', () => {
         expect(await cutTexts(page)).toEqual([])
       })
 
-  test('390 × 844 with five new pieces: the summary says that it goes on under the buttons, until it is scrolled to its end', async ({ page }) => {
+  // Petr, 14. 12. 2026: the summary never scrolls. Five new pieces are a ribbon of two stickers and "+3", and the
+  // buttons stand at the bottom with nothing under them.
+  test('390 × 844 with five new pieces: the summary shows whole with two stickers and +3, and nothing goes on under the buttons', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await seedNewPieces(page, 5)
     await openSummary(page)
     const body = page.locator('.summary-body')
-    await expect(body).toHaveClass(/has-more/)
-    const ring = await page.locator('.summary-screen > .more-indicator').boundingBox()
-    const actions = await page.locator('.summary-actions').boundingBox()
-    expect((ring?.y ?? 0) + (ring?.height ?? 0)).toBeLessThanOrEqual(actions?.y ?? 0)
-    await body.evaluate((node) => node.scrollTo(0, node.scrollHeight))
+    await expect(page.locator('.summary-gain-more')).toHaveText('+3')
     await expect(body).not.toHaveClass(/has-more/)
+    expect(await body.evaluate((node) => node.scrollHeight <= node.clientHeight + 1)).toBe(true)
+    await expect(page.locator('.summary-actions')).toBeInViewport({ ratio: 1 })
+    // Two stickers show, whole on the screen; the others stay in the list for a screen reader only, as on a low frame.
+    const seen = await page.locator('.summary-gain').evaluateAll((items) => items.filter((item) => getComputedStyle(item).clipPath === 'none').length)
+    expect(seen).toBe(2)
+    for (const sticker of (await page.locator('.summary-gain').all()).slice(0, 2)) await expect(sticker).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('list', { name: 'New in your collection' }).getByRole('listitem')).toHaveCount(5)
   })
+
 
   test('on a phone the ten cities are two columns of five, and only one button is yellow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
@@ -588,7 +594,7 @@ test.describe('the layout of each frame', () => {
     const tops = await page.locator('.summary-city').evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)))
     expect(tops[5]).toBe(tops[0])
     expect(tops[1]).toBeGreaterThan(tops[0])
-    const yellow = await page.locator('.summary-screen button').evaluateAll((buttons) => buttons.filter((button) => getComputedStyle(button).backgroundColor === 'rgb(255, 200, 61)').length)
+    const yellow = await page.locator('.summary-screen button').evaluateAll((buttons) => buttons.filter((button) => getComputedStyle(button).backgroundColor === 'rgb(216, 167, 67)').length)
     expect(yellow).toBe(1)
   })
 
@@ -631,7 +637,8 @@ test.describe('the layout of each frame', () => {
 
   test('the double button is mist and never green, and the "Doubled" tag is', async ({ page }) => {
     await openSummary(page, { search: '?ad=completed' })
-    await expect(doubleButton(page)).toHaveCSS('background-color', 'rgb(238, 244, 249)')
+    // The light paper of the premium look's secondary buttons, never green.
+    await expect(doubleButton(page)).toHaveCSS('background-color', 'rgb(251, 243, 225)')
     await doubleButton(page).click()
     await expect(card(page).locator('.coins-doubled')).toHaveCSS('color', 'rgb(29, 107, 69)')
   })

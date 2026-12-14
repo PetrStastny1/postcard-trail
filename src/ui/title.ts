@@ -1,4 +1,5 @@
 import type { TitleTotals } from '../game/logic/collection.ts'
+import { createAvatar } from '../game/render/avatar.ts'
 import { playIcon } from '../game/render/playIcons.ts'
 import { plural, t } from '../i18n/index.ts'
 import { element, icon } from './element.ts'
@@ -36,12 +37,21 @@ export function drawShopButton(button: HTMLElement, coins: number): void {
 }
 
 /**
- * The title screen: the illustrations across the whole screen, and on a glass panel the logo, the one filled Play or
- * Continue, the ways to the other screens and the progress. Shop is the sixth button and carries the balance.
+ * The title screen in the premium look (docs/design/approved-premium/): on the dark table the traveller's medal, the
+ * logo, the illustrations as a postcard with an airmail stamp, the one enamel Play or Continue, the ways to the other
+ * screens as enamel tiles with their objects, and the progress on a brass plaque. Shop carries the balance.
  */
 export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings, coins, onOpenShop, still }: TitleOptions): HTMLElement {
+  // The heading keeps its words for a screen reader and the measures of the logo face; the picture shows the logo.
   const logo = element('h1', { class: 'logo' })
   logo.innerHTML = logoMarkup
+  logo.prepend(element('img', { class: 'title-logo-art', src: `${import.meta.env.BASE_URL}premium/logo.webp`, alt: '', draggable: 'false' }))
+
+  // The traveller tips the hat once when the title opens; a tap leads to the choice of the traveller in settings.
+  const avatar = createAvatar({ playSlap: () => undefined, reducedMotion: () => still })
+  const avatarButton = element('button', { class: 'avatar-button title-avatar', type: 'button', 'data-focus-id': 'title-avatar', 'aria-label': t('play.avatar') }, avatar.element)
+  avatarButton.addEventListener('click', onOpenSettings)
+  requestAnimationFrame(() => avatar.react('gameEnd'))
 
   const play = element('button', { class: 'primary title-play', type: 'button', 'data-focus-id': 'title-play' }, playText)
   play.addEventListener('click', onPlay)
@@ -54,12 +64,12 @@ export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDail
       ['title-settings', 'title.settings', onOpenSettings],
     ] as const
   ).map(([focusId, label, open]) => {
-    const tile = element('button', { class: 'secondary', type: 'button', 'data-focus-id': focusId }, t(label))
+    const tile = element('button', { class: 'secondary title-tile', type: 'button', 'data-focus-id': focusId }, t(label))
     tile.addEventListener('click', open)
     return tile
   })
 
-  const shop = element('button', { class: 'secondary title-shop', type: 'button', 'data-focus-id': 'title-shop' })
+  const shop = element('button', { class: 'secondary title-tile title-shop', type: 'button', 'data-focus-id': 'title-shop' })
   drawShopButton(shop, coins)
   shop.addEventListener('click', onOpenShop)
   tiles.push(shop)
@@ -77,8 +87,9 @@ export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDail
 
   // The panel scrolls on its own when a short viewport cannot hold it.
   const route = element('span', { class: 'title-route', 'aria-hidden': 'true' }, icon('plane'))
+  const postcard = element('div', { class: 'title-postcard' }, element('div', { class: 'title-postcard-frame' }, titleScene({ still }), element('span', { class: 'title-stamp', 'aria-hidden': 'true' })))
   const panel = element('div', { class: 'title-panel' }, logo, route, play, element('div', { class: 'title-menu' }, ...tiles), progress)
   markMoreContent(panel)
 
-  return element('main', { class: 'title' }, titleScene({ still }), panel)
+  return element('main', { class: 'title' }, avatarButton, postcard, panel)
 }

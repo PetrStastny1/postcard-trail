@@ -37,6 +37,16 @@ async function expectSceneRing(page: Page, selector: string) {
   expect(look.shadow, selector).toContain('rgba(255, 255, 255, 0.9) 0px 0px 0px 3px')
 }
 
+/** The scene of the premium game screen (docs/design/approved-premium/): a postcard with a cream paper mat round it. */
+async function expectPostcard(page: Page, selector: string) {
+  const look = await page.locator(selector).first().evaluate((node) => {
+    const style = getComputedStyle(node)
+    return { radius: parseFloat(style.borderTopLeftRadius), shadow: style.boxShadow }
+  })
+  expect(look.radius, selector).toBeGreaterThanOrEqual(2)
+  expect(look.shadow, selector).toMatch(/rgb\(251, 243, 226\) 0px 0px 0px (7|10)px/)
+}
+
 /** A postcard or scene in a window (STYLE § Mapa a detail města): a white ring of 3 px, a hairline and a soft shadow, no gold line or mat. */
 async function expectWhiteRing(page: Page, selector: string) {
   const frames = page.locator(selector)
@@ -48,7 +58,8 @@ async function expectWhiteRing(page: Page, selector: string) {
     })
     expect(look, selector).toMatchObject({ line: 0, mat: 0 })
     expect(look.radius, selector).toBeGreaterThanOrEqual(18)
-    expect(look.shadow, selector).toContain('rgb(255, 255, 255) 0px 0px 0px 3px')
+    // The ring takes the paper of the premium look (--sheet).
+    expect(look.shadow, selector).toContain('rgb(251, 243, 225) 0px 0px 0px 3px')
   }
 }
 
@@ -87,9 +98,9 @@ test('the headings font, Source Serif 4, is served with the game in SemiBold to 
       ? '"Liberation Sans", Arial, "Noto Sans", Ubuntu, Cantarell, system-ui, sans-serif'
       : 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif'
   await page.locator('[data-focus-id="title-levels"]').click()
-  // The name of a screen in the bar's glass pill is set in the system font (STYLE § Obrazovky mimo hru).
-  await expect(page.locator('.window-title')).toHaveCSS('font-family', systemSans)
-  await expect(page.locator('.level-name').first()).toHaveCSS('font-family', /^"Postcard Serif"/)
+  // The name of a screen and of a level stand in the engraved serif of the premium look (premium-pages.css).
+  await expect(page.locator('.window-title')).toHaveCSS('font-family', /^"Premium Display"/)
+  await expect(page.locator('.level-name').first()).toHaveCSS('font-family', /^"Premium Display"/)
   // Text that is read and pressed stays in the system sans.
   await expect(page.locator('.level-play').first()).toHaveCSS('font-family', systemSans)
   expect(outside).toEqual([])
@@ -105,7 +116,7 @@ test('every text in the serif, on every screen that has one, is SemiBold or heav
   const collect = async () => {
     const texts = await page.evaluate(() =>
       [...document.querySelectorAll('body *')]
-        .filter((node) => /^"Postcard (Serif|Logo)"/.test(getComputedStyle(node).fontFamily) && node.checkVisibility())
+        .filter((node) => /^"(Postcard (Serif|Logo)|Premium Display)"/.test(getComputedStyle(node).fontFamily) && node.checkVisibility())
         .filter((node) => [...node.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim()))
         .map((node) => ({ name: node.classList[0] ?? `${node.parentElement?.classList[0]} ${node.localName}`, weight: Number(getComputedStyle(node).fontWeight) })),
     )
@@ -174,7 +185,8 @@ test('every surface is light: the ground, the bars, the plate of the title, the 
   expect(await luminanceOf(page, 'body')).toBeGreaterThan(0.8)
   await continueGame(page)
   await expectState(page, 'question')
-  expect(await luminanceOf(page, '.play-title')).toBeGreaterThan(0.8)
+  // The route lies on the parchment strip of the premium screen; its pill is light paper.
+  expect(await luminanceOf(page, '.play-pill')).toBeGreaterThan(0.7)
   await page.locator('.scene-frame .zoom-button').click()
   // The enlarged scene sits on a dark scrim over the blurred game; its bar is made of light glass chips.
   expect(await luminanceOf(page, 'dialog[open] .window-bar-glass .window-title')).toBeGreaterThan(0.8)
@@ -191,10 +203,10 @@ test('every illustration hangs in its frame: game, result, enlarged scene, city 
   await page.goto('/?ad=cancelled')
   await continueGame(page)
   await expectState(page, 'question')
-  await expectSceneRing(page, '.scene-frame')
+  await expectPostcard(page, '.scene-frame')
   await correctChoice(page, seededStops[0]).click()
   await expectState(page, 'result')
-  await expectSceneRing(page, '.scene-frame')
+  await expectPostcard(page, '.scene-frame')
   await page.locator('.scene-frame .zoom-button').click()
   await expectSceneRing(page, 'dialog[open] .zoom-art')
   await page.keyboard.press('Escape')
@@ -245,7 +257,7 @@ test('the summary shows its new pieces as stickers with a perforated stamp (STYL
     const stamp = getComputedStyle(node.querySelector('.summary-stamp') as Element)
     return { face: style.backgroundColor, ring: style.boxShadow, mask: stamp.maskImage || stamp.webkitMaskImage }
   })
-  expect(look.face).toBe('rgb(255, 255, 255)')
+  expect(look.face).toBe('rgb(251, 243, 225)')
   expect(look.ring).toContain('rgb(255, 200, 61)')
   expect(look.mask).toContain('radial-gradient')
 })
@@ -291,8 +303,9 @@ test('a phone keeps the compact sizes', async ({ page }) => {
   await page.goto('/?ad=cancelled')
   await continueGame(page)
   await expectState(page, 'question')
-  await expect(page.locator('.choice').first()).toHaveCSS('font-size', '16px')
-  await expect(page.locator('.choice').first()).toHaveCSS('min-height', '48px')
+  // The enamel choices of the premium screen: 18 px engraved serif (16 px in the compact forms), at least 44 px high.
+  await expect(page.locator('.choice').first()).toHaveCSS('font-size', '18px')
+  await expect(page.locator('.choice').first()).toHaveCSS('min-height', '44px')
 })
 
 for (const locale of ['en', 'cs'] as const) {

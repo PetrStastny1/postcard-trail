@@ -224,6 +224,46 @@
   --duration-trail-step: 600ms;
   --duration-tick: 1000ms;
   --duration-shimmer: 1400ms;
+  /*
+   * Celebrations (FEEL § Oslavy, after the round 2 design): the moments after an answer, the last seconds, a new piece
+   * and the summary. A delay is counted from the answer; screen.ts reads the ones it plays from script.
+   */
+  --duration-tile-bounce: 420ms; /* the chosen right tile: pressed in, overshoots, settles */
+  --duration-mark-in: 420ms;
+  --delay-mark-in: 140ms;
+  --duration-cheer: 1500ms; /* the "Correct!" ribbon drops on the scene, holds and goes */
+  --delay-cheer: 80ms;
+  --duration-confetti: 1700ms;
+  --delay-confetti: 120ms;
+  --ease-confetti: cubic-bezier(0.15, 0.7, 0.4, 1);
+  --duration-coin-flight: 760ms;
+  --delay-coin-flight: 320ms;
+  --delay-coin-gap: 90ms;
+  --ease-coin-flight: cubic-bezier(0.3, 0.6, 0.4, 1);
+  --duration-coins-bump: 360ms;
+  --duration-node-pop: 460ms;
+  --delay-node-pop: 380ms;
+  --duration-marker-hop: 620ms;
+  --delay-marker-hop: 640ms;
+  --ease-marker-hop: cubic-bezier(0.45, 0, 0.3, 1);
+  --duration-stamp-drop: 380ms;
+  --delay-stamp-drop: 240ms; /* with the sticker and the postcard chord, which sound at the answer */
+  --ease-stamp-drop: cubic-bezier(0.5, 0, 0.75, 0);
+  --duration-tile-shake: 420ms;
+  --delay-tile-shake: 80ms;
+  --duration-miss-glow: 700ms;
+  --delay-miss-glow: 60ms;
+  --duration-reveal-pulse: 900ms; /* the right tile after a miss: two pulses in this time */
+  --delay-reveal-pulse: 400ms;
+  --duration-last-second: 1000ms; /* the ring and the number of the last five seconds, once a second */
+  --duration-postcard-flip: 760ms;
+  --delay-postcard-flip: 120ms;
+  --duration-rays: 2400ms;
+  --confetti-size: 9px;
+  --flying-coin: 26px;
+  --cheer-pad: 10px 26px;
+  --miss-glow: inset 0 0 80px 8px var(--wrong);
+  --miss-glow-peak: 0.75;
 
   /* Type (STYLE § Typografie): the phone held upright. */
   --type-question: 22px;
@@ -283,7 +323,7 @@
   --bar-side: 16px;
   --bar-gap: 10px;
   --bar-height: 64px;
-  --bar-bottom: max(12px, env(safe-area-inset-bottom));
+  --bar-bottom: 12px;
   --pill-height: 48px;
   --trail-height: 40px;
   --route-dot: 24px;
@@ -368,7 +408,7 @@
   :root {
     --bar-gap: 8px;
     --bar-height: 48px;
-    --bar-bottom: max(8px, env(safe-area-inset-bottom));
+    --bar-bottom: 8px;
     --pill-height: 44px;
     --trail-height: 32px;
     --route-dot: 20px;
@@ -399,7 +439,7 @@
   :root {
     --bar-gap: 8px;
     --bar-height: 60px;
-    --bar-bottom: max(10px, env(safe-area-inset-bottom));
+    --bar-bottom: 10px;
     --pill-height: 44px;
     --route-dot: 18px;
     --route-dot-now: 24px;
@@ -452,7 +492,7 @@
 @media (min-aspect-ratio: 1/1) and (max-height: 380px) {
   :root {
     --bar-height: 48px;
-    --bar-bottom: max(8px, env(safe-area-inset-bottom));
+    --bar-bottom: 8px;
     --card-pad: 8px 12px 12px;
     --col-gap: 12px;
     --panel-min: 316px;
@@ -1235,4 +1275,346 @@
     --daily-tick: 32px;
     --daily-gift: 52px;
   }
+}
+
+/*
+ * Premium game screen (docs/design/approved-premium/reference.jpg, approved by Petr 14. 12. 2026): enamel choices in
+ * gold rims, parchment labels, a brass HUD over the blurred city and a wooden table under the route. The pictures are
+ * cut from the approved picture into public/premium/ until the generated set of docs/design/assets/ASSETS.md replaces them.
+ * Ratios of every text against its ground are in the comments; all are 4.5:1 or more.
+ */
+@font-face {
+  font-family: 'Premium Display';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/playfair-display-latin-700-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Premium Display';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/playfair-display-latin-ext-700-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Premium Display';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/playfair-display-latin-800-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Premium Display';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/playfair-display-latin-ext-800-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Playfair Display (SIL OFL 1.1, public/fonts/OFL-playfair-display.txt): the engraved serif of the approved picture. */
+  --font-premium: 'Premium Display', Georgia, serif;
+
+  /* Enamel of the four choices, top to bottom of the face; cream text on the lighter stop is 6:1 or more. */
+  --enamel-text: #fff6e3;
+  --enamel-navy: #224b9c;
+  --enamel-navy-deep: #0f2a66;
+  --enamel-teal: #0e6470;
+  --enamel-teal-deep: #08454d;
+  --enamel-plum: #72225a;
+  --enamel-plum-deep: #45103a;
+  --enamel-terracotta: #983b1a;
+  --enamel-terracotta-deep: #61220c;
+  /* Verdict only: green for the right choice, red for a wrong one (never an advert). */
+  --enamel-correct: var(--correct);
+  --enamel-correct-deep: #0b3a22;
+  --enamel-wrong: var(--wrong);
+  --enamel-wrong-deep: #5e1712;
+  --enamel-gloss: rgb(255 255 255 / 16%);
+  /* Locked and passed-over choices: the enamel darkens under the text, which keeps its cream (8:1 or more). */
+  --enamel-dim: rgb(22 18 26 / 55%);
+
+  /* Gold rims, brass and the HUD */
+  --rim-gold-light: #f6dd8f;
+  --rim-gold: #d8a743;
+  --rim-gold-deep: #7a5212;
+  --brass-face: #e9c46a;
+  --hud-face: #13254a;
+  --hud-face-deep: #0a1630;
+  --hud-text: #fff6e3; /* 15:1 on --hud-face */
+  --hud-bar: linear-gradient(180deg, #7b3fb4, #4e1f86);
+  --hud-shadow: 0 2px 6px rgb(0 0 0 / 45%);
+
+  /* Parchment and wax */
+  --parchment: #f2e0b6;
+  --parchment-deep: #d9bd83;
+  --parchment-ink: #2e1a0b; /* 12:1 on --parchment */
+  --parchment-soft-ink: #5a3a1a; /* 7:1 on --parchment */
+  --wax: #8e1c1c;
+  --wax-deep: #5a0e0e;
+  --wax-text: #fff1d6; /* 8:1 on --wax */
+  --postcard-paper: #fbf3e2;
+  --postcard-drop: 0 10px 22px -6px rgb(0 0 0 / 60%);
+  --postcard-back: #cfe0ec;
+
+  /* The table and the sky behind everything */
+  --wood: #3b2414;
+  --wood-deep: #1f120a;
+  --wood-grain: repeating-linear-gradient(176deg, rgb(255 220 170 / 5%) 0 2px, transparent 2px 9px, rgb(0 0 0 / 10%) 9px 11px, transparent 11px 23px);
+  --sky-veil: linear-gradient(180deg, rgb(8 22 52 / 55%) 0%, rgb(8 22 52 / 20%) 30%, rgb(8 22 52 / 10%) 50%, rgb(31 18 10 / 0%) 58%);
+  --premium-backdrop-blur: blur(18px) saturate(1.25) brightness(0.85);
+
+  /* Trail */
+  --trail-done: #2f9a4a;
+  --trail-miss: #b3261e;
+  --trail-ahead: #fffaf0;
+  --trail-ahead-rim: #3a2a1a;
+  --trail-line: #3a2a1a;
+
+  /* Drawn parts: the map pin of the question, the postmark waves beside the stamp, the pencil badge. */
+  --pin-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e2453a'/%3E%3Cstop offset='1' stop-color='%238c1410'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 31C12 31 2 18.5 2 11.5A10 10 0 0 1 22 11.5C22 18.5 12 31 12 31Z' fill='url(%23g)' stroke='%235a0c08' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='11.5' r='4' fill='%23fff3dc'/%3E%3C/svg%3E");
+  --postmark-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 34' fill='none' stroke='%236b3a6e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 5c6-4 10 4 16 0s10 4 16 0 10 4 16 0'/%3E%3Cpath d='M2 13c6-4 10 4 16 0s10 4 16 0 10 4 16 0'/%3E%3Cpath d='M2 21c6-4 10 4 16 0s10 4 16 0 10 4 16 0'/%3E%3Cpath d='M2 29c6-4 10 4 16 0s10 4 16 0 10 4 16 0'/%3E%3C/svg%3E");
+  /* A torn top edge for the paper of the route strip (a mask: only its alpha counts). */
+  --torn-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0 9 L14 6 L22 10 L37 4 L49 8 L63 5 L71 9 L88 3 L97 7 L112 5 L121 10 L136 4 L150 8 L161 6 L177 11 L190 5 L203 8 L215 3 L229 9 L241 6 L256 10 L268 4 L283 8 L294 5 L309 9 L322 3 L335 8 L347 6 L362 10 L374 4 L388 8 L400 5 V14 H0 Z'/%3E%3C/svg%3E");
+  --postcard-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a5212' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='1.5' fill='%23fff6e3'/%3E%3Cpath d='M12 8v8M14.5 9h4M14.5 12h4M14.5 15h3'/%3E%3Crect x='4.5' y='8' width='5' height='5' fill='%23d8a743' stroke='none'/%3E%3C/svg%3E");
+
+  /* The avatar's medal (src/game/render/avatar.ts). */
+  --avatar-gold: conic-gradient(from 210deg, #ffe7a3, #b27a14, #ffe7a3, #8a5a08, #f4c24f, #ffe7a3, #b27a14, #ffe7a3);
+  --avatar-gold-deep: #5e3c05;
+  --avatar-sky: #14233a; /* the navy round the disc of the clips */
+  --avatar-clip-zoom: 1.18; /* 420 / 356: the clip's disc to the medal */
+
+  /* Sizes of a phone held upright; the avatar's scale is its size over the 480 px stage of the rig. */
+  --avatar-size: 64px;
+  --hud-height: 34px;
+  --logo-height: 36px;
+  --series-height: 30px;
+  --premium-side: 10px;
+  --premium-gap: 4px;
+  --enamel-height: 44px;
+  --enamel-rim: 2.5px;
+  --enamel-icon: 30px;
+  --type-enamel: 18px;
+  --type-enamel-compact: 16px;
+  --type-premium-question: 17px;
+  --type-premium-sentence: 16px;
+  --type-premium-verdict: 20px;
+  --type-hud: 15px;
+  --type-series: 15px;
+  --ribbon-end: 30px;
+  --strip-trail: 26px;
+  --strip-pad: 5px;
+  --torn-height: 7px; /* the torn upper edge of the strip, kept clear of text */
+  --trail-stop: 22px;
+  --trail-stop-now: 30px;
+  --chest-size: 48px;
+  --lifeline-seal: 44px;
+  --dial-size: 50px;
+  --decor-width: 92px;
+  --choices-width: 300px;
+  --premium-scene-floor: calc(100dvh - 526px); /* the least postcard with its mat on a phone held upright */
+  --enamel-gap: 4px;
+  --enamel-height-compact: 48px; /* a computer's enamel for a long question */
+  --type-premium-question-compact: 20px;
+  --type-premium-sentence-compact: 16px;
+}
+
+/* A short phone: a slimmer bar and strip. */
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+  :root {
+    --avatar-size: 48px;
+    --hud-height: 30px;
+    --type-hud: 13px;
+    --enamel-height: 44px;
+    --type-enamel: 16px;
+    --type-premium-question: 16px;
+    --type-premium-sentence: 15px;
+    --strip-trail: 28px;
+    --trail-stop: 18px;
+    --trail-stop-now: 24px;
+    --chest-size: 36px;
+    --lifeline-seal: 48px;
+    --dial-size: 48px;
+  }
+}
+
+/* A computer: the same materials at a larger size beside a big scene. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --avatar-size: 76px;
+    --hud-height: 40px;
+    --logo-height: 72px;
+    --series-height: 42px;
+    --premium-side: 28px;
+    --premium-gap: 12px;
+    --enamel-height: 64px;
+    --enamel-rim: 3px;
+    --enamel-icon: 40px;
+    --type-enamel: 24px;
+    --type-enamel-compact: 20px;
+    --type-premium-question: 26px;
+    --type-premium-sentence: 19px;
+    --type-premium-verdict: 26px;
+    --type-hud: 18px;
+    --type-series: 18px;
+    --ribbon-end: 44px;
+    --strip-trail: 44px;
+    --strip-pad: 12px;
+    --trail-stop: 24px;
+    --trail-stop-now: 32px;
+    --chest-size: 72px;
+    --lifeline-seal: 64px;
+    --dial-size: 72px;
+    --decor-width: 170px;
+  }
+}
+
+/* A lower computer (1280 × 720, 1366 × 768): the same panel, a size smaller, so it fits beside the scene. */
+@media (min-width: 1024px) and (min-height: 700px) and (max-height: 760px) {
+  :root {
+    --avatar-size: 60px;
+    --hud-height: 34px;
+    --logo-height: 56px;
+    --series-height: 34px;
+    --premium-gap: 8px;
+    --enamel-height: 48px;
+    --enamel-icon: 32px;
+    --type-enamel: 20px;
+    --type-enamel-compact: 17px;
+    --type-premium-question: 21px;
+    --type-premium-sentence: 17px;
+    --type-premium-verdict: 22px;
+    --type-hud: 16px;
+    --type-series: 16px;
+    --strip-trail: 34px;
+    --strip-pad: 8px;
+    --trail-stop: 20px;
+    --trail-stop-now: 28px;
+    --chest-size: 48px;
+    --lifeline-seal: 52px;
+    --dial-size: 56px;
+  }
+}
+
+/* Premium screens (src/styles/premium-screens.css): the paper of the game screen for every other screen. */
+:root {
+  --parchment-light: #fbf3e1; /* --ink 11:1, --ink-soft 6:1 on it */
+  --parchment-glass: rgb(251 243 225 / 90%);
+  --parchment-rim: rgb(185 138 62 / 70%);
+  --parchment-edge: rgb(90 58 26 / 60%); /* 3:1 on the paper (WCAG 1.4.11) */
+  --parchment-separator: rgb(90 58 26 / 16%);
+  --premium-veil: linear-gradient(180deg, rgb(31 18 10 / 20%), rgb(31 18 10 / 55%));
+}
+
+/*
+ * Safe areas: the cut-outs, rounded corners and home bar of a phone in full screen. #app keeps all of its screens inside
+ * them, and the windows keep inside them too. In a portal's frame the insets are 0, so the minimum top keeps air above
+ * the bar anyway. The e2e tests set these four properties to simulate a phone (e2e/safe-area.spec.ts).
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Premium title (src/styles/premium-title.css), sizes of a phone held upright and below them the other frames. */
+:root {
+  --title-p-glow: rgb(80 120 190 / 35%);
+  --title-p-pad: 8px;
+  --title-p-side: 14px;
+  --title-p-gap: 10px;
+  --title-p-avatar: 56px;
+  --title-p-logo: 76px;
+  --title-p-mat: 7px;
+  --title-p-play: 58px;
+  --title-p-play-type: 22px;
+  --title-p-tile: 64px;
+  --title-p-tile-gap: 8px;
+  --title-p-tile-type: 14px;
+  --title-p-icon: 30px;
+  --title-p-stat: 14px;
+  --title-p-panel: 360px;
+}
+
+@media (max-height: 640px) {
+  :root {
+    --title-p-gap: 6px;
+    --title-p-avatar: 48px;
+    --title-p-logo: 48px;
+    --title-p-mat: 5px;
+    --title-p-play: 48px;
+    --title-p-play-type: 19px;
+    --title-p-tile: 48px;
+    --title-p-tile-gap: 6px;
+    --title-p-tile-type: 13px;
+    --title-p-icon: 20px;
+    --title-p-stat: 12px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) {
+  :root {
+    --title-p-gap: 6px;
+    --title-p-logo: 40px;
+    --title-p-play: 46px;
+    --title-p-play-type: 19px;
+    --title-p-tile: 44px;
+    --title-p-tile-gap: 6px;
+    --title-p-icon: 16px;
+    --title-p-tile-type: 13px;
+    --title-p-stat: 12px;
+    --title-p-panel: 330px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --title-p-pad: 20px;
+    --title-p-side: 32px;
+    --title-p-gap: 16px;
+    --title-p-avatar: 80px;
+    --title-p-logo: 120px;
+    --title-p-mat: 12px;
+    --title-p-play: 64px; /* as tall as every filled action of a computer */
+    --title-p-play-type: 28px;
+    --title-p-tile: 104px;
+    --title-p-tile-gap: 12px;
+    --title-p-tile-type: 17px;
+    --title-p-icon: 44px;
+    --title-p-stat: 17px;
+    --title-p-panel: 560px;
+  }
+}
+
+/* Premium summary (src/styles/premium-summary.css): the least height of the list of cities on a short phone. */
+:root {
+  --summary-wall-least: 112px;
+}
+
+/* Premium pages (src/styles/premium-pages.css). */
+:root {
+  --page-prop-icon: 26px;
+  --page-level-art: 64px;
+  --page-list-least: 120px;
+}
+
+/*
+ * The flight between two questions (playScreen.ts fly()): Petr, 14. 12. 2026, slow enough to see where it goes. The
+ * plane flies, then holds at the destination while its name stands out; with less motion a still picture holds instead.
+ * The e2e tests set shorter times (e2e/game.ts), so the suite does not wait for every flight.
+ */
+:root {
+  --duration-flight: 1300ms;
+  --duration-flight-hold: 700ms;
+  --duration-flight-still: 600ms;
+  --flight-pop: 1.18;
 }

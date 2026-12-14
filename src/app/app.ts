@@ -221,7 +221,9 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
           if (notice === 'format') session.storage.confirmFormatNotice()
           openNotices.delete(notice)
           renderNotices()
-          screenSlot.querySelector<HTMLElement>('button')?.focus()
+          // The title's main action, not its first button (the traveller's medal stands before it).
+          const first = screenSlot.querySelector<HTMLElement>('[data-focus-id="title-play"]') ?? screenSlot.querySelector<HTMLElement>('button')
+          first?.focus()
         }),
       ),
     )
@@ -273,6 +275,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       labelledBy: settingsTitleId,
       content: settingsContent(),
       returnFocusId,
+      className: 'settings-window',
       onClosed: () => {
         settingsDialog = null
         for (const settingsClosed of settingsClosedWaiters) settingsClosed()

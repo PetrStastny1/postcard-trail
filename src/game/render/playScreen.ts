@@ -5,7 +5,10 @@ import { landPaths, type MapPoint } from '../../ui/europeMap.ts'
 import type { Appearance } from '../logic/appearances.ts'
 import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
+import { coinsPerCorrectAnswer, dailyRewardSeries } from '../logic/rewards.ts'
 import { currentStop, type HelpOffer, type QuestionHelp, type StopOutcome } from '../logic/run.ts'
+import { createAvatar } from './avatar.ts'
+import { createCelebration } from './celebration.ts'
 import { playIcon, playIconButton, playIcons, type PlayIcon } from './playIcons.ts'
 import { fitQuestion } from './questionFit.ts'
 
@@ -28,6 +31,17 @@ export interface PlayStake {
   earnedNow: boolean
 }
 
+/** The player's totals in the bar, read from the save once per question and with its result. */
+export interface PlayHud {
+  /** Postcards of the collection. */
+  postcards: number
+  /** Silver and gold stamps of the collection. */
+  stamps: number
+  coins: number
+  /** Claimed days of the running daily reward series, 0–7; its 7th day is the gift. */
+  rewardDays: number
+}
+
 export interface PlayView {
   locale: Locale
   game: GameState
@@ -47,11 +61,14 @@ export interface PlayView {
   fiftyFiftyHint: boolean
   /** The one-time label by the pause button that skipping is inside (brief §6). */
   skipHint: boolean
+  hud: PlayHud
 }
 
 export interface PlayHandlers {
   onLeave(): void
   onPause(): void
+  /** A tap on the avatar: the choice of the traveller. */
+  onAvatar(): void
   /** `returnFocusId` is the zoom button that was used, where the focus returns when the zoom closes. */
   onZoom(returnFocusId: string): void
   onRetry(): void
@@ -59,6 +76,8 @@ export interface PlayHandlers {
   /** A free help is used at once, a paid one opens the help window; the caller decides. */
   onHelp(help: QuestionHelp): void
   onNext(): void
+  /** The avatar's facepalm lands: its sound goes through the game's feedback. */
+  onAvatarSlap(): void
 }
 
 /** One end of the flight between two questions: a city, or `null` for a flag question's hidden city. */
@@ -70,11 +89,21 @@ export interface FlightCity {
 export interface PlayScreen {
   element: HTMLElement
   show(view: PlayView): void
-  /** The dot flies from the last city to the next one over the schematic Europe; resolves when it has landed. */
-  fly(from: FlightCity, to: FlightCity | null): Promise<void>
+  /**
+   * The dot flies from the last city to the next one over the schematic Europe and holds there while the name of the
+   * destination stands out; resolves when the question may come. A tap, a click or Enter skips the rest. `still`:
+   * less motion, a still picture of both cities for a moment instead.
+   */
+  fly(from: FlightCity, to: FlightCity | null, still: boolean): Promise<void>
 }
 
-const flightMs = 400
+/** A time of tokens.css in ms (`--duration-flight` and its kin); `ms` and `s` both read. */
+function durationOf(node: Element, property: string): number {
+  const value = getComputedStyle(node).getPropertyValue(property).trim()
+  const amount = parseFloat(value)
+  if (Number.isNaN(amount)) return 0
+  return value.endsWith('ms') ? amount : amount * 1000
+}
 
 /** Stake lines by piece: its name with the count, collected, newly earned, and the name alone for a flag question. */
 const stakeKeys = {
@@ -113,6 +142,20 @@ const lowFrame = '(orientation: landscape) and (max-height: 380px)'
 
 const lastSeconds = 5000
 
+/** The pictures of the approved premium screen (docs/design/approved-premium/), served from public/premium/. */
+const premiumArt = (name: string) => `${import.meta.env.BASE_URL}premium/${name}.webp`
+
+/** A landmark on each enamel choice by its position, never by its name, so it tells nothing about the answer. */
+const choiceIcons = ['castle', 'wheel', 'domes', 'towers'] as const
+
+/** A counter of the bar: an icon, the spoken name and the number. */
+function hudStat(kind: 'postcards' | 'coins' | 'stamps') {
+  const label = element('span', { class: 'visually-hidden' })
+  const value = element('span', { class: 'hud-value' })
+  const icon = kind === 'coins' ? playIcon('coin', 'hud-icon') : element('span', { class: 'hud-icon', 'aria-hidden': 'true' })
+  return { node: element('p', { class: 'hud-stat', 'data-stat': kind }, icon, label, value), label, value }
+}
+
 const verdicts = {
   correct: { icon: 'check', key: 'play.verdict.correct' },
   wrong: { icon: 'close', key: 'play.verdict.wrong' },
@@ -137,7 +180,12 @@ function resultLines(outcome: StopOutcome, streak: number, sentence: string): HT
  * The skeleton stays for the whole run; a new stop or language rebuilds the parts with text, and every other
  * change only updates states in place, so a press on a choice is never lost to a re-render.
  */
-export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number; y: number; width: number; height: number }): PlayScreen {
+export function createPlayScreen(
+  handlers: PlayHandlers,
+  flightCut: { x: number; y: number; width: number; height: number },
+  /** Less motion is asked for: no celebration plays, every state is final at once. */
+  still: () => boolean,
+): PlayScreen {
   const backdrop = element('div', { class: 'play-backdrop', 'aria-hidden': 'true' })
 
   const leave = playIconButton('close', '', { class: 'play-icon-button', 'data-focus-id': 'play-leave' })
@@ -148,8 +196,16 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   let count = element('span', { class: 'play-count' })
   // The trail is one picture for a screen reader; its circles are the same on glass under the bar and inside the pill.
   const trail = element('ol', { class: 'trail', role: 'img' })
-  const title = element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, city, ' ', count), trail)
-  const bar = element('header', { class: 'play-bar' }, leave, title, pause)
+  // The chest at the end of the route is the reward of a finished game; a picture only.
+  const chest = element('img', { class: 'trail-chest', src: premiumArt('chest'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
+  const title = element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, city, ' ', count), trail, chest)
+  const avatar = createAvatar({ playSlap: handlers.onAvatarSlap, reducedMotion: still })
+  const hudStats = { postcards: hudStat('postcards'), coins: hudStat('coins'), stamps: hudStat('stamps') }
+  const hud = element('div', { class: 'hud' }, hudStats.postcards.node, hudStats.coins.node, hudStats.stamps.node)
+  const logo = element('img', { class: 'play-logo', src: premiumArt('logo'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
+  const avatarButton = element('button', { class: 'avatar-button', type: 'button', 'data-focus-id': 'play-avatar' }, avatar.element)
+  avatarButton.addEventListener('click', handlers.onAvatar)
+  const bar = element('header', { class: 'play-bar' }, avatarButton, hud, logo, leave, title, pause)
 
   const difficulty = element('span', { class: 'difficulty' })
   // In the card, level with the difficulty; the pause button takes it as its description.
@@ -180,11 +236,29 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   zoom.innerHTML = playIcons.enlarge
   zoom.addEventListener('click', () => handlers.onZoom('play-zoom'))
   const sticker = element('p', { class: 'sticker', role: 'status', hidden: true })
-  const frame = element('figure', { class: 'scene-frame' }, loading, sceneError, streak, stake, sticker, zoom)
+  // The coins this game's answers earned, shown with a result; the coins of a right answer fly into it.
+  const coinsWord = element('span', { class: 'visually-hidden' })
+  const coinsSpoken = element('span', { class: 'visually-hidden' })
+  const coinsShown = element('span', { class: 'game-coins-value', 'aria-hidden': 'true' })
+  const gameCoins = element('p', { class: 'game-coins', hidden: true }, playIcon('coin', 'coin'), coinsWord, coinsSpoken, coinsShown)
+  // The airmail stamp of the postcard shows a plane only, never the place (brief: nothing tells the answer before it).
+  const postcardStamp = element('span', { class: 'postcard-stamp', 'aria-hidden': 'true' })
+  const frame = element('figure', { class: 'scene-frame' }, loading, sceneError, postcardStamp, streak, gameCoins, stake, sticker, zoom)
   const sceneBox = element('div', { class: 'scene-box' }, frame)
   const scene = element('section', { class: 'scene' }, sceneBox)
 
+  // The daily reward series: six laurels and the gift of the 7th day, filled as far as the player has claimed them.
+  const seriesLabel = element('span', { class: 'series-label', 'aria-hidden': 'true' })
+  const seriesDays = element(
+    'ol',
+    { class: 'series-days', 'aria-hidden': 'true' },
+    ...dailyRewardSeries.map((_coins, index) => element('li', { class: index === dailyRewardSeries.length - 1 ? 'series-day is-gift' : 'series-day' })),
+  )
+  const series = element('div', { class: 'daily-series', role: 'img' }, seriesLabel, seriesDays)
+
   const choices = element('ol', { class: 'choices' })
+  const passport = element('img', { class: 'decor-passport', src: premiumArt('passport'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
+  const compass = element('img', { class: 'decor-compass', src: premiumArt('compass'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
   const timerValue = element('span', { class: 'timer-value' })
   const timer = element('div', { class: 'timer', role: 'timer' }, playIcon('timer', 'timer-icon'), timerValue)
   const helpButtons = {
@@ -206,16 +280,32 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
   next.addEventListener('click', handlers.onNext)
   const actionRow = element('div', { class: 'action-row' }, lifelines, timer, tally, next)
 
-  const main = element('main', { class: 'play-main', 'aria-labelledby': 'question' }, card, scene, choices, actionRow)
-  const root = element('div', { class: 'play', 'data-state': 'loading' }, backdrop, bar, main)
+  const main = element('main', { class: 'play-main', 'aria-labelledby': 'question' }, series, card, scene, passport, compass, choices, actionRow)
+  // The approved premium screen reads the route on the strip at the bottom (a phone upright, a computer); the low
+  // landscape frames keep it in the bar.
+  const routeOnStrip = matchMedia('(max-aspect-ratio: 1/1), (min-aspect-ratio: 1/1) and (min-width: 1024px) and (min-height: 700px)')
+  const placeRoute = () => {
+    if (routeOnStrip.matches) actionRow.prepend(title)
+    else bar.insertBefore(title, pause)
+  }
+  placeRoute()
+  routeOnStrip.addEventListener('change', placeRoute)
+  const celebration = createCelebration()
+  const root = element('div', { class: 'play', 'data-state': 'loading' }, backdrop, bar, main, celebration.element)
   const svgNamespace = 'http://www.w3.org/2000/svg'
 
   let builtKey = ''
+  /** Numbers the masks of the flights, so a new one never draws with the mask of the one before. */
+  let flights = 0
   let fittedKey = ''
   let choiceButtons: { choiceId: string; button: HTMLButtonElement; mark: HTMLElement }[] = []
   let caption: HTMLElement | null = null
   let backdropSource = ''
   let lastView: PlayView | undefined
+  /** The coins of a right answer are on their way: the counter keeps the number before them until they land. */
+  let coinsInFlight = false
+  /** The round whose result shows the marker on the next stop; it gets there with its hop. */
+  let markerAheadRound = -1
 
   const lowFrameQuery = matchMedia(lowFrame)
   /**
@@ -244,6 +334,14 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     fit(lastView)
     drawStake(lastView)
   }).observe(root)
+  // The engraved serif of the ribbon and the choices loads with the first question; its lines differ from the fallback's.
+  // Asked for at once, so they are in before the first question is fitted; a result keeps the form of its question.
+  for (const face of ['italic 700 16px "Premium Display"', '800 16px "Premium Display"']) void document.fonts.load(face)
+  document.fonts.addEventListener('loadingdone', () => {
+    if (!lastView || root.dataset.state === 'result') return
+    fittedKey = ''
+    fit(lastView)
+  })
   /**
    * The stage shows `has-more` while content continues under the pinned action row or below the bottom edge, so a cut
    * tile reads as "scroll for more". The pinned row itself never ends below the edge, so it is measured against it.
@@ -270,11 +368,17 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     // The previous stop's Next goes away with its result, so focus would otherwise fall back to the page.
     const focusWasOnScreen = document.activeElement === document.body || root.contains(document.activeElement)
     const stopNumber = run.stopIndex + 1
+    celebration.clear()
+    coinsInFlight = false
+    coinsWord.textContent = t('play.gameCoins')
     leave.setAttribute('aria-label', t('play.leave'))
     pause.setAttribute('aria-label', t('play.pause'))
     skipHint.textContent = t('play.skipHint')
     difficulty.textContent = t(`play.difficulty.${view.question.level}`)
     streakWord.textContent = t('play.streak')
+    seriesLabel.textContent = t('play.series')
+    avatarButton.setAttribute('aria-label', t('play.avatar'))
+    avatar.react('idle')
 
     scene.setAttribute('aria-label', t('play.scene'))
     loadingText.textContent = t('play.sceneLoading')
@@ -288,6 +392,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       ? element('p', { class: 'scene-caption', 'aria-hidden': 'true' }, element('span', { class: 'scene-caption-text' }, stop.sceneAlt[locale]))
       : null
     if (caption) frame.after(caption)
+    root.toggleAttribute('data-caption', caption !== null)
 
     question.textContent = stop.question[locale]
     const shownOrder = currentStop(run).choiceIds
@@ -298,6 +403,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
         'button',
         { class: 'play-button choice', type: 'button', 'data-focus-id': `choice-${index + 1}` },
         element('span', { class: 'choice-key', 'aria-hidden': 'true' }, String(index + 1)),
+        element('span', { class: 'choice-icon', 'aria-hidden': 'true', 'data-icon': choiceIcons[index] }),
         element('span', { class: 'choice-label' }, choice.label[locale]),
         mark,
       )
@@ -315,9 +421,10 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     if (focusWasOnScreen) question.focus({ preventScroll: true })
   }
 
-  function drawTrail(view: PlayView): void {
+  function drawTrail(view: PlayView, state: PlayState): void {
     const { game: run } = view
     const marker = markerIcons[view.appearance.marker] ?? 'plane'
+    const aheadIndex = state === 'result' && markerAheadRound === run.round ? run.stopIndex + 1 : -1
     const resolved = run.results.length
     const wrong = run.results.filter((entry) => entry.outcome === 'wrong' || entry.outcome === 'timeout').length
     const skipped = run.results.filter((entry) => entry.outcome === 'skipped').length
@@ -326,8 +433,12 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       ...run.stops.map((_stop, index) => {
         const outcome = index < resolved ? run.results[index].outcome : undefined
         const current = index === run.stopIndex
-        const glyph: PlayIcon | null = outcome === 'correct' ? 'check' : outcome === 'wrong' || outcome === 'timeout' ? 'close' : outcome === 'skipped' ? null : current ? marker : null
-        const circle = element('li', { class: ['trail-stop', current ? 'current' : outcome === undefined ? 'ahead' : '', outcome ? `is-${outcome}` : ''].filter(Boolean).join(' ') })
+        const next = index === aheadIndex
+        const glyph: PlayIcon | null =
+          outcome === 'correct' ? 'check' : outcome === 'wrong' || outcome === 'timeout' ? 'close' : outcome === 'skipped' ? null : current || next ? marker : null
+        const circle = element('li', {
+          class: ['trail-stop', current ? 'current' : next ? 'is-next' : outcome === undefined ? 'ahead' : '', outcome ? `is-${outcome}` : ''].filter(Boolean).join(' '),
+        })
         if (current) circle.setAttribute('aria-current', 'step')
         if (glyph) circle.append(playIcon(glyph))
         return circle
@@ -356,7 +467,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     fittedKey = key
     const correctIndex = choiceButtons.findIndex(({ choiceId }) => choiceId === currentStop(view.game).correctChoiceId)
     const resultText = resultLines('timeout', view.game.streak, view.stop.feedback[view.locale])
-    fitQuestion({ root, bar, main, card, scene, sceneBox, frame, caption, choices, actionRow }, resultText, correctIndex)
+    fitQuestion({ root, bar, main, card, scene, sceneBox, frame, caption, choices, actionRow, extras: [series, passport, compass] }, resultText, correctIndex)
     markMore()
   }
 
@@ -366,6 +477,7 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     sticker.hidden = !earned
     if (!earned) return
     const { progress, piece } = view.stake
+    sticker.dataset.piece = piece
     const where = progress === null ? view.cityName : `${view.cityName} · ${progress.correct}/2`
     sticker.replaceChildren(
       element('span', { class: 'stamp', 'aria-hidden': 'true', 'data-piece': piece }, playIcon('award')),
@@ -449,11 +561,19 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const state: PlayState =
       sceneState.status !== 'ready' ? sceneState.status : run.phase === 'feedback' ? 'result' : run.phase === 'question' ? 'question' : 'loading'
     const enteringResult = state === 'result' && (root.dataset.state !== 'result' || rebuilt)
+    // Only an answer given on this screen is celebrated; a result restored after a reload or redrawn in another language is not.
+    const celebrate = enteringResult && !rebuilt && root.dataset.state === 'question' && root.isConnected && !still()
+    if (enteringResult && !celebrate) markerAheadRound = run.round
     root.dataset.state = state
     root.dataset.untimed = String(run.untimed)
     root.dataset.frame = view.appearance.frame
     root.dataset.card = view.appearance.cardTheme
-    root.dataset.low = String(state === 'question' && !run.untimed && view.remainingMs <= lastSeconds)
+    const low = state === 'question' && !run.untimed && view.remainingMs <= lastSeconds
+    if (low && root.dataset.low !== 'true') avatar.react('lastSeconds')
+    root.dataset.low = String(low)
+    // Each second of the last five restarts the pulse of the ring and the number: two names of the same animation.
+    if (low) root.dataset.second = Math.ceil(view.remainingMs / 1000) % 2 === 0 ? 'even' : 'odd'
+    else delete root.dataset.second
     // A flag question names neither its city nor its count before the result (K9).
     const cityShown = !view.question.hidesCityBeforeAnswer || state === 'result'
     city.textContent = cityShown ? view.cityName : ''
@@ -463,8 +583,9 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     stake.dataset.done = String(view.stake.progress?.earned ?? false)
     stakeStamp.replaceChildren(playIcon('award'))
     drawSticker(view, state)
+    drawHud(view)
     if (state !== 'result') delete root.dataset.verdict
-    drawTrail(view)
+    drawTrail(view, state)
     drawBackdrop(sceneState.image)
 
     if (!sceneState.image) {
@@ -480,11 +601,16 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
 
     streak.hidden = run.streak < 2
     streakCount.textContent = String(run.streak)
+    const outcome = state === 'result' ? run.results[run.stopIndex].outcome : undefined
+    if (celebrate && outcome === 'correct') coinsInFlight = true
+    drawCoins(view, state)
     markChoices(view, state)
 
     const seconds = Math.ceil(view.remainingMs / 1000)
     timerValue.textContent = t('play.seconds', { seconds })
-    timerFill.style.width = `${Math.min(100, (view.remainingMs / currentStop(run).timeLimitMs) * 100)}%`
+    const timeLeft = Math.min(1, view.remainingMs / currentStop(run).timeLimitMs)
+    timerFill.style.width = `${timeLeft * 100}%`
+    timer.style.setProperty('--time-left', String(timeLeft))
     drawHelps(view, state)
     fiftyFiftyHint.hidden = !view.fiftyFiftyHint
     skipHint.hidden = !view.skipHint
@@ -502,9 +628,59 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       next.focus({ preventScroll: true })
     }
     markMore()
+    if (celebrate && outcome) celebrateAnswer(view, outcome)
   }
 
-  function fly(from: FlightCity, to: FlightCity | null): Promise<void> {
+  function drawHud({ hud: totals }: PlayView): void {
+    for (const kind of ['postcards', 'coins', 'stamps'] as const) {
+      hudStats[kind].label.textContent = `${t(`play.hud.${kind}`)} `
+      hudStats[kind].value.textContent = String(totals[kind])
+    }
+    series.setAttribute('aria-label', t('play.seriesSpoken', { days: totals.rewardDays, total: dailyRewardSeries.length }))
+    for (const [index, day] of [...seriesDays.children].entries()) day.classList.toggle('is-claimed', index < totals.rewardDays)
+  }
+
+  /** The chip shows from the result on; it gives way where the scene is too narrow for it beside the streak. */
+  function drawCoins(view: PlayView, state: PlayState): void {
+    const coins = view.game.correct * coinsPerCorrectAnswer
+    coinsSpoken.textContent = ` ${coins}`
+    coinsShown.textContent = String(coinsInFlight ? coins - coinsPerCorrectAnswer : coins)
+    gameCoins.hidden = state !== 'result'
+    if (!gameCoins.hidden && !streak.hidden && overlaps(gameCoins.getBoundingClientRect(), streak.getBoundingClientRect())) gameCoins.hidden = true
+  }
+
+  /** FEEL § Oslavy: what plays after an answer given here, over the states the screen has already drawn. */
+  function celebrateAnswer(view: PlayView, outcome: StopOutcome): void {
+    const { game: run } = view
+    const round = run.round
+    const rightTile = choiceButtons.find(({ choiceId }) => choiceId === currentStop(run).correctChoiceId)?.button
+    if (outcome === 'correct' && rightTile) {
+      celebration.cheer(frame, rightTile, t('play.verdict.correct'))
+      const landed = () => {
+        coinsInFlight = false
+        if (lastView?.game.round === round) drawCoins(lastView, 'result')
+      }
+      if (gameCoins.hidden) landed()
+      else celebration.flyCoins(rightTile, gameCoins, coinsPerCorrectAnswer, landed)
+    }
+    if (outcome === 'wrong' || outcome === 'timeout') celebration.miss()
+    const missed = outcome === 'wrong' || outcome === 'timeout'
+    const lastQuestion = run.stopIndex === run.stops.length - 1
+    // A new piece wins; the last answer of the game tips the hat unless it missed.
+    avatar.react(view.stake.earnedNow ? 'reward' : missed ? 'wrong' : lastQuestion ? 'gameEnd' : outcome === 'correct' ? 'correct' : 'idle')
+    const [from, to] = [trail.children[run.stopIndex], trail.children[run.stopIndex + 1]]
+    if (!to) return
+    const marker = markerIcons[view.appearance.marker] ?? 'plane'
+    celebration.hop(from, to, playIcon(marker), () => {
+      markerAheadRound = round
+      if (lastView?.game.round === round && root.dataset.state === 'result') drawTrail(lastView, 'result')
+    })
+  }
+
+  function fly(from: FlightCity, to: FlightCity | null, still: boolean): Promise<void> {
+    const flightMs = durationOf(root, '--duration-flight')
+    const holdMs = durationOf(root, still ? '--duration-flight-still' : '--duration-flight-hold')
+    if (still && holdMs === 0) return Promise.resolve()
     const svg = document.createElementNS(svgNamespace, 'svg')
     svg.setAttribute('viewBox', `${flightCut.x} ${flightCut.y} ${flightCut.width} ${flightCut.height}`)
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet')
@@ -517,12 +693,26 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     for (const path of landPaths) shape('path', { class: 'map-land', d: path })
     // A flag question's city has no place yet: the flight ends at a question mark in the middle of the cut.
     const target = to?.point ?? { x: flightCut.x + flightCut.width / 2, y: flightCut.y + flightCut.height / 2 }
-    shape('path', { class: 'flight-line', d: `M${from.point.x} ${from.point.y}L${target.x} ${target.y}` })
+    // The dashed line is drawn behind the plane: a mask of a solid stroke grows from the start along it.
+    const route = `M${from.point.x} ${from.point.y}L${target.x} ${target.y}`
+    const maskId = `flight-trace-${++flights}`
+    const mask = document.createElementNS(svgNamespace, 'mask')
+    mask.setAttribute('id', maskId)
+    mask.setAttribute('maskUnits', 'userSpaceOnUse')
+    const trace = document.createElementNS(svgNamespace, 'path')
+    trace.setAttribute('class', 'flight-trace')
+    trace.setAttribute('d', route)
+    trace.setAttribute('pathLength', '1')
+    mask.append(trace)
+    const defs = document.createElementNS(svgNamespace, 'defs')
+    defs.append(mask)
+    svg.append(defs)
+    shape('path', { class: 'flight-line', d: route, mask: `url(#${maskId})` })
     const marks: { node: SVGElement; radius?: number; point?: MapPoint; dy?: number }[] = []
     // Drawn in layers: the city marks (or the question mark), the dot flying over them, and the names on their pills
     // on top, so the dot never vanishes under a mark and a name stays whole where the dot passes it.
     marks.push({ node: shape('circle', { class: 'flight-city', cx: from.point.x, cy: from.point.y }), radius: 6 })
-    if (to) marks.push({ node: shape('circle', { class: 'flight-city', cx: to.point.x, cy: to.point.y }), radius: 6 })
+    if (to) marks.push({ node: shape('circle', { class: 'flight-city', 'data-to': '', cx: to.point.x, cy: to.point.y }), radius: 6 })
     else {
       const unknown = document.createElementNS(svgNamespace, 'g')
       unknown.setAttribute('class', 'flight-unknown')
@@ -544,9 +734,10 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const icon = disc.querySelector('svg')
     icon?.replaceWith(...icon.childNodes)
     const names: { node: SVGElement; city: MapPoint; dy: number }[] = []
-    const name = (city: FlightCity, dy: number) => {
-      const node = shape('g', { class: 'flight-name' })
-      node.innerHTML = '<rect y="-13" height="26" rx="13" /><text y="4.5" text-anchor="middle"></text>'
+    const name = (city: FlightCity, dy: number, destination = false) => {
+      const node = shape('g', { class: 'flight-name', ...(destination ? { 'data-to': '' } : {}) })
+      // The inner group takes the pop of the destination, the outer one keeps the place.
+      node.innerHTML = '<g class="flight-name-pop"><rect y="-13" height="26" rx="13" /><text y="4.5" text-anchor="middle"></text></g>'
       node.querySelector('text')?.append(city.name)
       names.push({ node, city: city.point, dy })
     }
@@ -554,8 +745,8 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
     const below = 35
     const above = -35
     name(from, target.y > from.point.y ? above : below)
-    if (to) name(to, to.point.y >= from.point.y ? below : above)
-    const layer = element('div', { class: 'flight', 'aria-hidden': 'true' }, svg)
+    if (to) name(to, to.point.y >= from.point.y ? below : above, true)
+    const layer = element('div', { class: still ? 'flight is-still' : 'flight', 'aria-hidden': 'true' }, svg)
     root.append(layer)
     main.inert = true
     // Marks and names keep their screen size: one screen pixel in the cut's units, once the layer has its size.
@@ -605,13 +796,25 @@ export function createPlayScreen(handlers: PlayHandlers, flightCut: { x: number;
       if (shift !== 0) put({ x: chosen.place.x + shift * unit, y: chosen.place.y })
       placedNames.push(node.getBoundingClientRect())
     }
-    // An animation on the document timeline, not frame callbacks, so it lands on time whatever drives the page's timers.
-    const flight = dot.animate([{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }], {
-      duration: flightMs,
-      easing: 'cubic-bezier(0.33, 1, 0.68, 1)',
-      fill: 'forwards',
-    })
-    return flight.finished.then(() => {
+    // Animations on the document timeline, not frame callbacks, so they keep time whatever drives the page's timers.
+    // Still: the dot stands at the destination and the line is whole; the picture only holds.
+    const travel = [{ transform: 'translate(0, 0)' }, { transform: `translate(${target.x - from.point.x}px, ${target.y - from.point.y}px)` }]
+    const timing = { duration: still ? 0 : flightMs, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', fill: 'forwards' as const }
+    const motions = [dot.animate(travel, timing), trace.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], timing)]
+    // The hold: the destination stands out (its name pops, its mark pulses) for as long as tokens.css says.
+    const hold = layer.animate([{ opacity: 1 }, { opacity: 1 }], { duration: holdMs, delay: still ? 0 : flightMs, fill: 'forwards' })
+    motions.push(hold)
+    void motions[0].finished.then(() => layer.classList.add('is-arrived'), () => undefined)
+    // A tap, a click or Enter anywhere skips to the question at once; a player who wants to go fast is never held.
+    const skip = (event: Event) => {
+      if (event instanceof KeyboardEvent && event.key !== 'Enter' && event.key !== ' ') return
+      event.preventDefault()
+      for (const motion of motions) motion.finish()
+    }
+    layer.addEventListener('pointerdown', skip)
+    document.addEventListener('keydown', skip, true)
+    return hold.finished.then(() => {
+      document.removeEventListener('keydown', skip, true)
       layer.remove()
       main.inert = false
       // The new question could not take the focus while the game lay under the flight.

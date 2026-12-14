@@ -121,7 +121,8 @@ for (const locale of locales) {
 }
 
 // STYLE § Rozvržení: on a phone held upright the scene and the choices do not move when the card turns to the result,
-// the scene keeps the size of the viewport, and the card keeps its padding of the approved screen (16 px above, 20 px below, at least 136 px high).
+// the scene keeps the size of the viewport, and the question lies whole on the paper ribbon of the approved premium screen
+// (docs/design/approved-premium/reference.jpg), at least as high as a choice.
 for (const locale of locales) {
   test(`at 390 × 844 the scene and the choices keep their place after the answer in ${locale}`, async ({ browser, baseURL }) => {
     for (const stopId of ['PAR01', 'STO10', ...longestChoices(locale, 2)]) {
@@ -146,13 +147,21 @@ for (const locale of locales) {
           return {
             scene: box(document.querySelector('.scene-frame') as Element),
             choices: [...document.querySelectorAll('.choices li')].map(box),
-            card: { top: style.paddingTop, bottom: style.paddingBottom, height: card.getBoundingClientRect().height },
+            card: {
+              ribbon: style.borderImageSource,
+              height: card.getBoundingClientRect().height,
+              questionInside: (() => {
+                const outer = card.getBoundingClientRect()
+                const text = (document.querySelector('.question') as HTMLElement).getBoundingClientRect()
+                return text.top >= outer.top + parseFloat(style.borderTopWidth) && text.bottom <= outer.bottom - parseFloat(style.borderBottomWidth)
+              })(),
+            },
           }
         })
       const asked = await geometry()
-      expect(asked.card.top, stopId).toBe('16px')
-      expect(asked.card.bottom, stopId).toBe('20px')
-      expect(asked.card.height, stopId).toBeGreaterThanOrEqual(136)
+      expect(asked.card.ribbon, stopId).toContain('ribbon.webp')
+      expect(asked.card.questionInside, stopId).toBe(true)
+      expect(asked.card.height, stopId).toBeGreaterThanOrEqual(44)
       // STYLE § Mezery: the scene's size comes from the viewport alone, 344 px here and never under 304 px.
       expect(asked.scene[2], `${stopId} scene size`).toBeGreaterThanOrEqual(304)
       await page.keyboard.press('1')
@@ -258,9 +267,23 @@ test('the marker and the stamp of the stake have the size and the shape of the a
   await expect(page.locator('.stake .stake-text > :first-child')).toHaveCSS('position', 'static')
 })
 
-// approved/game.cs.1440x900.png and the landscape screens: the bar reads city, trail, then "Question n of 10".
+// The premium screen on a computer (docs/design/approved-premium/): the route lies on the strip under the panel, the
+// trail with its chest on top, the city and then "Question n of 10" under it.
+test('on a computer the strip reads the trail, then the city and the question count', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await seedStorage(page, { settings: { locale: 'cs' } })
+  await seedGame(page, levelGame())
+  await page.goto('/')
+  await continueGame(page)
+  await expectState(page, 'question')
+  const [city, trail, count] = await page.evaluate(() => ['.play-city', '.trail', '.play-count'].map((selector) => document.querySelector(selector)?.getBoundingClientRect().toJSON() as DOMRect))
+  expect(trail.bottom).toBeLessThanOrEqual(city.top)
+  expect(city.left).toBeLessThan(count.left)
+  await expect(page.locator('.action-row .trail')).toBeVisible()
+})
+
+// The landscape screens: the bar reads city, trail, then "Question n of 10".
 for (const size of [
-  { width: 1440, height: 900 },
   { width: 844, height: 390 },
   { width: 568, height: 320 },
 ]) {

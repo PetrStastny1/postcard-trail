@@ -29,6 +29,7 @@
   "play.difficulty.easy": "Lehká",
   "play.difficulty.hard": "Těžká",
   "play.difficulty.expert": "Expert",
+  "play.gameCoins": "Mince v této hře",
   "play.streak": "Série",
   "play.scene": "Scéna",
   "play.sceneLoading": "Načítám scénu…",
@@ -135,7 +136,6 @@
   "summary.correct": ", správně",
   "summary.wrong": ", chybně",
   "summary.news": "Nově ve sbírce",
-  "summary.nothing": "Tentokrát nic nového do sbírky.",
   "summary.goal": "{city} · {piece} 1/2",
   "summary.nextGame": "Další hra · {level}",
   "summary.otherLevel": "Jiná úroveň",
@@ -311,5 +311,14 @@
   "dailyReward.video": "{coins} mincí za video",
   "dailyReward.claimed": "Vyzvednuto {coins} mincí.",
   "dailyReward.claimedElsewhere": "Vyzvednuto už v jiné kartě.",
-  "dailyReward.unavailable.text": "Video se teď nepodařilo pustit. Mince si můžeš pořád vyzvednout."
+  "dailyReward.unavailable.text": "Video se teď nepodařilo pustit. Mince si můžeš pořád vyzvednout.",
+  "play.hud.postcards": "Pohlednice",
+  "play.hud.coins": "Mince",
+  "play.hud.stamps": "Razítka",
+  "play.series": "Denní série",
+  "play.seriesSpoken": "Série denních odměn: vyzvednuto {days} ze {total} dnů",
+  "play.avatar": "Vybrat cestovatele",
+  "settings.avatar": "Cestovatel",
+  "settings.avatarNote": "Další cestovatelé brzy přibudou.",
+  "avatar.fotografka": "Fotografka"
 }

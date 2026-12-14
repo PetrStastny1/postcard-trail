@@ -45,8 +45,9 @@ test.describe('title screen', () => {
     await expect(logo.locator('.logo-line')).toHaveText(['Postcard', 'Trail'])
     await expect(logo).toHaveCSS('font-family', /^"Postcard Logo", "Postcard Serif"/)
     await expect(logo).toHaveCSS('text-transform', 'uppercase')
-    const lineTops = await logo.locator('.logo-line').evaluateAll((lines) => lines.map((line) => line.getBoundingClientRect().top))
-    expect(lineTops[1]).toBeGreaterThan(lineTops[0])
+    // The premium title shows the logo as its picture; the words stay in the heading for a screen reader.
+    await expect(logo.locator('.title-logo-art')).toBeVisible()
+    await expect(logo.locator('.title-logo-art')).toHaveAttribute('alt', '')
 
     // A computer (the 1280 × 720 of the test browser) gets the larger primary button.
     const play = page.locator('.title-play')
@@ -65,7 +66,9 @@ test.describe('title screen', () => {
     ['en', 'streak 0 days'],
     ['cs', 'série 0 dní'],
   ] as const) {
-    test(`the six tiles with Shop last keep two columns (three on a low frame), and the progress two whole pairs per row down to 320 px in ${locale}`, async ({ page }) => {
+    // The premium title (docs/design/approved-premium/): six enamel tiles three by two, Shop last; the plaque holds
+    // the four facts in one row, or two by two on a phone narrower than 400 px.
+    test(`the six tiles with Shop last stand three by two, and the plaque keeps its facts whole down to 320 px in ${locale}`, async ({ page }) => {
       await seedStorage(page, { settings: { locale } })
       for (const size of [
         { width: 320, height: 568 },
@@ -80,24 +83,18 @@ test.describe('title screen', () => {
         expect(tiles).toHaveLength(6)
         const [levels, daily, map, collection, settings, shop] = tiles
         expect(Math.abs(daily.top - levels.top)).toBeLessThan(1)
-        if (size.height < 360) {
-          // The smallest landscape frame sets three tiles in a row; Shop, the sixth, ends the second one.
-          expect(Math.abs(map.top - levels.top)).toBeLessThan(1)
-          expect(collection.top).toBeGreaterThan(levels.top)
-          expect(Math.abs(settings.top - collection.top)).toBeLessThan(1)
-        } else {
-          expect(Math.abs(collection.top - map.top)).toBeLessThan(1)
-          expect(map.top).toBeGreaterThan(levels.top)
-          expect(Math.abs(settings.left - levels.left)).toBeLessThan(1)
-          // Settings keeps one column's width: Shop, the sixth, stands beside it.
-          expect(Math.abs(settings.width - levels.width)).toBeLessThan(1)
-        }
+        expect(Math.abs(map.top - levels.top)).toBeLessThan(1)
+        expect(collection.top).toBeGreaterThan(levels.top)
+        expect(Math.abs(settings.top - collection.top)).toBeLessThan(1)
         expect(Math.abs(shop.top - settings.top)).toBeLessThan(1)
+        expect(Math.abs(collection.left - levels.left)).toBeLessThan(1)
         expect(shop.left).toBeGreaterThan(settings.left)
+        expect(Math.abs(shop.width - levels.width)).toBeLessThan(1)
         const facts = await page.locator('.title-progress li').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON() as DOMRect))
         expect(Math.abs(facts[0].top - facts[1].top), `${size.width} × ${size.height}`).toBeLessThan(1)
         expect(Math.abs(facts[2].top - facts[3].top)).toBeLessThan(1)
-        expect(facts[2].top).toBeGreaterThan(facts[0].top)
+        if (size.width <= 400) expect(facts[2].top).toBeGreaterThan(facts[0].top)
+        else expect(Math.abs(facts[2].top - facts[0].top)).toBeLessThan(1)
         // On a landscape screen the facts stand in the right column under the tiles, as in the mockup.
         if (size.width > size.height) expect(facts[0].left).toBeGreaterThanOrEqual(levels.left)
         // Each fact on one line, never broken inside, and none leaves the screen.
@@ -159,25 +156,30 @@ test.describe('title screen', () => {
     expect(named).not.toMatch(/nyhavn|bel[eé]m|tower bridge|colosseum/i)
   })
 
-  test('on a desktop the picture fills the screen and the controls are centred on the plate at the right', async ({ page }) => {
+  // The premium title (docs/design/approved-premium/): the illustrations are a postcard on the table, the logo, Play,
+  // the tiles and the plaque stand beside it in landscape and under it upright.
+  test('on a desktop the postcard lies on the left and the logo heads the controls on the right', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await openTitle(page)
     const scene = (await page.locator('.title-scene').boundingBox())!
     const panel = (await page.locator('.title-panel').boundingBox())!
     const logo = (await page.locator('.title .logo').boundingBox())!
-    expect(scene).toEqual({ x: 0, y: 0, width: 1440, height: 900 })
+    expect(scene.x + scene.width).toBeLessThan(panel.x)
+    expect(scene.height).toBeGreaterThan(900 * 0.5)
     expect(panel.x).toBeGreaterThan(720)
     expect(Math.abs(logo.x + logo.width / 2 - (panel.x + panel.width / 2))).toBeLessThan(2)
   })
 
-  test('in portrait the picture fills the screen and the plate with the logo and the controls sits at the bottom', async ({ page }) => {
+  test('in portrait the logo stands on top, the postcard under it and the controls with the plaque at the bottom', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await openTitle(page)
-    expect(await page.locator('.title-scene').boundingBox()).toEqual({ x: 0, y: 0, width: 375, height: 812 })
+    const scene = (await page.locator('.title-scene').boundingBox())!
     const logo = (await page.locator('.title .logo').boundingBox())!
+    const play = (await page.locator('.title-play').boundingBox())!
     const progress = (await page.locator('.title-progress').boundingBox())!
-    // The upper part of the screen is picture only; the plate ends at the bottom edge with its padding.
-    expect(logo.y).toBeGreaterThan(812 * 0.35)
+    expect(logo.y).toBeLessThan(812 * 0.1)
+    expect(scene.y).toBeGreaterThanOrEqual(logo.y + logo.height - 1)
+    expect(play.y).toBeGreaterThan(scene.y + scene.height)
     expect(812 - (progress.y + progress.height)).toBeLessThan(32)
   })
 
@@ -189,23 +191,24 @@ test.describe('title screen', () => {
     await expect(play).toHaveCSS('background-color', amber)
   })
 
-  test('in landscape the picture lies under the whole screen with the controls right of the logo, in portrait on its lower half', async ({ page }) => {
+  test('in landscape the postcard lies on the left with the controls right of it under the logo, in portrait above Play', async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 })
     await openTitle(page)
     let scene = (await page.locator('.title-scene').boundingBox())!
     let play = (await page.locator('.title-play').boundingBox())!
     const logo = (await page.locator('.title .logo').boundingBox())!
-    expect(scene).toEqual({ x: 0, y: 0, width: 844, height: 390 })
-    // The glass panel stands on the right; the logo is its first line, Play below it.
+    expect(scene.x + scene.width).toBeLessThan(844 / 2 + 80)
+    // The logo is the first line of the panel on the right, Play below it.
     expect(logo.x).toBeGreaterThan(844 / 2)
     expect(play.y).toBeGreaterThan(logo.y + logo.height)
 
     await page.setViewportSize({ width: 390, height: 844 })
     scene = (await page.locator('.title-scene').boundingBox())!
     play = (await page.locator('.title-play').boundingBox())!
-    expect(scene).toEqual({ x: 0, y: 0, width: 390, height: 844 })
+    expect(play.y).toBeGreaterThan(scene.y + scene.height)
     expect(play.y).toBeGreaterThan(844 / 2)
   })
+
 })
 
 test('an illustration that has not loaded yet is not shown: the one on screen holds until it is ready', async ({ page }) => {
@@ -546,15 +549,6 @@ async function zoomTo200(page: Page) {
   await page.setViewportSize({ width: Math.round(size.width / 2), height: Math.round(size.height / 2) })
 }
 
-/** Every matching part, scrolled to in turn, lies whole in view: nothing is out of reach where a panel scrolls. */
-async function expectEachWholeWhenScrolledTo(page: Page, selector: string) {
-  const parts = page.locator(selector)
-  for (let index = 0; index < (await parts.count()); index += 1) {
-    await parts.nth(index).scrollIntoViewIfNeeded()
-    expect((await wholeInView(page, selector))[index]).toBe('whole')
-  }
-}
-
 test.describe('short landscape screens show the whole title, and settings scroll to every switch', () => {
   for (const locale of ['en', 'cs'] as const) {
     for (const size of [
@@ -576,9 +570,9 @@ test.describe('short landscape screens show the whole title, and settings scroll
       await page.goto('/')
       await page.locator('[data-focus-id="title-settings"]').click()
       await expect(page.getByRole('dialog')).toBeVisible()
-      // The window body scrolls with the has-more signal (STYLE § Obrazovky mimo hru); every control can be scrolled to.
-      await expect(page.locator('dialog .window-body')).toHaveClass(/has-more/)
-      await expectEachWholeWhenScrolledTo(page, 'dialog .window-body button, dialog .setting-note')
+      // The premium settings show whole without scrolling (Petr, 14. 12. 2026): every control and note is in view at once.
+      await expect(page.locator('dialog .window-body')).not.toHaveClass(/has-more/)
+      for (const state of await wholeInView(page, 'dialog .window-body button, dialog .setting-note')) expect(state).toBe('whole')
     })
   }
 
@@ -609,13 +603,12 @@ test.describe('short landscape screens show the whole title, and settings scroll
             await expect(page.getByRole('dialog')).toHaveCount(0)
           }
           await expect(page.getByText(locale === 'en' ? 'This browser is not saving the game.' : 'Prohlížeč hru neukládá.')).toBeVisible()
-          // The notice takes a part of a low frame, so the panel scrolls on its own (STYLE § Úvod): it says so with the
-          // has-more signal, and every part is whole once it is scrolled to. Closing the settings gave the focus back to
-          // their button, which scrolls the panel to its end; the signal is asked for at the start, where content is cut.
-          await page.locator('.title-panel').evaluate((panel) => panel.scrollTo(0, 0))
-          await expect(page.locator('.title-panel')).toHaveClass(/has-more/)
+          // The notice takes a part of a low frame, and the premium title still shows whole under it (Petr, 14. 12. 2026:
+          // no screen scrolls): no has-more signal, and every part is in view at once.
+          await expect(page.locator('.title-panel')).not.toHaveClass(/has-more/)
+          await expect(page.locator('.screen')).not.toHaveClass(/has-more/)
           await expectUsableLayout(page)
-          await expectEachWholeWhenScrolledTo(page, titleParts)
+          for (const state of await wholeInView(page, titleParts)) expect(state).toBe('whole')
         })
       }
     }
@@ -633,70 +626,32 @@ test.describe('the has-more signal on the title panel with the storage notice', 
     })
   })
 
-  test('title at 568 × 320 fades the panel edge exactly while content is cut below it', async ({ page }) => {
+  // Petr, 14. 12. 2026: no screen scrolls. The premium title shows whole on the smallest frame, with the storage notice too.
+  test('title at 568 × 320 shows the whole panel with the storage notice, and nothing scrolls', async ({ page }) => {
     await page.setViewportSize({ width: 568, height: 320 })
     await openTitle(page)
     await expect(page.getByText('This browser is not saving the game.')).toBeVisible()
-    const panel = page.locator('.title-panel')
-    const contentCut = () =>
-      panel.evaluate((node) => {
-        const visibleBottom = node.getBoundingClientRect().top + node.clientTop + node.clientHeight
-        return [...node.children].some((child) => child.getBoundingClientRect().bottom - visibleBottom > 1)
-      })
-    expect(await contentCut()).toBe(true)
-    await expect(panel).toHaveClass(/has-more/)
+    const scrolling = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.screen, .title, .title *')]
+        .filter((node) => ['auto', 'scroll'].includes(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight + 1)
+        .map((node) => node.className),
+    )
+    expect(scrolling).toEqual([])
+    for (const state of await wholeInView(page, titleParts)) expect(state).toBe('whole')
     await expectUsableLayout(page)
-
-    await panel.evaluate((node) => node.scrollTo({ top: node.scrollHeight }))
-    await expect(panel).not.toHaveClass(/has-more/)
-    for (const state of await wholeInView(page, '.title-progress')) expect(state).toBe('whole')
   })
 
-  test('at 568 × 320 Tab brings every button of the panel above the fade', async ({ page }) => {
+  test('at 568 × 320 Tab reaches every button of the panel in view', async ({ page }) => {
     await page.setViewportSize({ width: 568, height: 320 })
     await openTitle(page)
-    const panel = page.locator('.title-panel')
-    await expect(panel).toHaveClass(/has-more/)
-    const buttons = panel.locator('button')
+    const buttons = page.locator('.title-panel button')
     await buttons.first().focus()
     const count = await buttons.count()
     for (let index = 0; index < count; index += 1) {
       if (index > 0) await page.keyboard.press('Tab')
       await expect(buttons.nth(index)).toBeFocused()
-      // How far the button reaches into the faded strip; at the end of the scroll there is none.
-      await expect
-        .poll(
-          () =>
-            panel.evaluate((node) => {
-              const fade = node.classList.contains('has-more') ? parseFloat(getComputedStyle(node).getPropertyValue('--more-fade')) : 0
-              const button = document.activeElement as HTMLElement
-              return button.getBoundingClientRect().bottom - (node.getBoundingClientRect().bottom - fade)
-            }),
-          { message: `button ${index + 1}` },
-        )
-        .toBeLessThanOrEqual(0)
+      await expect(buttons.nth(index)).toBeInViewport({ ratio: 1 })
     }
-  })
-
-  test('overflow made only of the panel padding does not fade the edge', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 })
-    await openTitle(page)
-    const panel = page.locator('.title-panel')
-    await expect(panel).not.toHaveClass(/has-more/)
-    await page.addStyleTag({ content: '.title-panel { padding-bottom: 20rem; }' })
-    await expect.poll(() => panel.evaluate((node) => node.scrollHeight > node.clientHeight + 1)).toBe(true)
-    for (const state of await wholeInView(page, titleParts)) expect(state).toBe('whole')
-    await expect(panel).not.toHaveClass(/has-more/)
-    await expectUsableLayout(page)
-  })
-
-  test('the layout check still demands the signal when content is cut', async ({ page }) => {
-    await page.setViewportSize({ width: 568, height: 320 })
-    await openTitle(page)
-    const panel = page.locator('.title-panel')
-    await expect(panel).toHaveClass(/has-more/)
-    await panel.evaluate((node) => node.classList.remove('has-more'))
-    await expect(expectUsableLayout(page)).rejects.toThrow(/hides content below without the has-more signal/)
   })
 })
 

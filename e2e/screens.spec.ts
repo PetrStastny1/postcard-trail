@@ -86,7 +86,8 @@ test.describe('levels', () => {
       const actions = await page.locator('.level-play').evaluateAll((buttons) =>
         buttons.map((button) => ({ id: button.getAttribute('data-focus-id'), color: getComputedStyle(button).backgroundColor })),
       )
-      const [accent, mist] = ['rgb(255, 200, 61)', 'rgb(238, 244, 249)']
+      // The premium look: gold enamel for the main action, paper enamel for the other (premium-screens.css).
+      const [accent, mist] = ['rgb(216, 167, 67)', 'rgb(251, 243, 225)']
       expect(actions).toEqual(['level-easy', 'level-hard'].map((id) => ({ id, color: yellow.includes(id) ? accent : mist })))
     })
 
@@ -122,7 +123,8 @@ test.describe('game summary', () => {
     await expect(cities).toHaveCount(10)
     await expect(cities.first()).toHaveText('Paris, correct')
     await expect(cities.nth(4)).toHaveText('Madrid, not correct')
-    await expect(page.locator('.summary-nothing')).toHaveText('Nothing new for your collection this time.')
+    // Nothing new takes no room on the summary (Petr, 14. 12. 2026).
+    await expect(page.locator('.summary-nothing, .summary-gains')).toHaveCount(0)
     await expect(page.locator('.summary-goal')).toHaveText('Nearest: Paris, London, and Rome · postcard 1/2')
     await expect(page.locator('.summary-button.is-main')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Next game' })).toBeFocused()

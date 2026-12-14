@@ -1,0 +1,1774 @@
+/*
+ * The premium game screen (docs/design/approved-premium/reference.jpg). It dresses the question and result screen of
+ * play.css in the approved materials: a brass HUD with the avatar and the logo over the blurred city, the daily series
+ * on a parchment label, the scene as a postcard with an airmail stamp, the question on a paper ribbon, four enamel
+ * choices in gold rims between a passport and a compass, and the route with its chest on a strip of the old map.
+ *
+ * A phone held upright and a computer get the layout of the picture; the low landscape frames keep the layout of
+ * play.css in the same materials. Every colour, font and size comes from tokens.css (§ Premium game screen).
+ */
+
+/* ---------- Ground: the blurred city above, the wooden table below ---------- */
+
+.play {
+  background: var(--wood-deep);
+}
+
+.play-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    var(--sky-veil),
+    linear-gradient(180deg, transparent 52%, var(--wood) 62%, var(--wood-deep) 100%);
+}
+
+.play-backdrop::after {
+  z-index: 2;
+  background: var(--wood-grain);
+  -webkit-mask: linear-gradient(180deg, transparent 55%, #000 66%);
+  mask: linear-gradient(180deg, transparent 55%, #000 66%);
+}
+
+.play-backdrop-art {
+  filter: var(--premium-backdrop-blur);
+}
+
+/* ---------- HUD: avatar, counters, logo ---------- */
+
+.avatar {
+  position: relative;
+  flex: none;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  pointer-events: none;
+}
+
+/* The avatar is the button to the choice of the traveller. */
+.avatar-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--avatar-size);
+  min-width: var(--icon-hit);
+  height: var(--avatar-size);
+  min-height: var(--icon-hit);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+/* Its focus ring lies over the counters beside it; the medal drops its shadow so nothing of it covers the ring. */
+.avatar-button:focus-visible {
+  z-index: 3;
+  /* A rounded square, so the ring keeps its distance from the box on every side. */
+  border-radius: var(--radius-md);
+}
+
+.avatar-button:focus-visible .avatar-medal {
+  box-shadow: none;
+}
+
+/* A gold medal round the clip; the clip's own navy rim lies under the gold. */
+.avatar-medal {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--avatar-gold);
+  box-shadow:
+    0 2px 0 var(--avatar-gold-deep),
+    0 5px 7px rgb(0 0 0 / 50%);
+}
+
+.avatar-medal::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--avatar-gold-deep) 55%, transparent),
+    inset 0 1px 2px rgb(255 255 255 / 60%);
+}
+
+.avatar-clip {
+  position: absolute;
+  inset: 5%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--avatar-sky);
+}
+
+/* The clip's disc fills 85 % of its square: scaled up, the disc fills the medal and its navy corners fall outside. */
+.avatar-poster,
+.avatar-clip-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--avatar-clip-zoom));
+}
+
+.avatar-clip-video {
+  opacity: 0;
+}
+
+.avatar:not([data-clip='none']) .avatar-clip-video {
+  opacity: 1;
+}
+
+.avatar-pencil {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  background: var(--hud-face);
+  box-shadow: 0 0 0 2px var(--rim-gold);
+  color: var(--hud-text);
+}
+
+.avatar-pencil svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: var(--premium-gap);
+  min-width: 0;
+}
+
+.hud-stat {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  height: var(--hud-height);
+  margin: 0 0 0 calc(var(--hud-height) * 0.45);
+  padding: 0 calc(var(--hud-height) * 0.35) 0 calc(var(--hud-height) * 0.7);
+  border-radius: var(--radius-full);
+  background: linear-gradient(180deg, var(--hud-face), var(--hud-face-deep));
+  box-shadow:
+    inset 0 0 0 1.5px var(--rim-gold),
+    var(--hud-shadow);
+  color: var(--hud-text);
+  font-family: var(--font-premium);
+  font-size: var(--type-hud);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The postcards replace the level of the picture: the purple bar of its experience keeps its colour. */
+.hud-stat[data-stat='postcards'] {
+  background: var(--hud-bar);
+}
+
+.hud-icon {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--hud-height) * -0.45);
+  width: calc(var(--hud-height) * 1.1);
+  height: calc(var(--hud-height) * 1.1);
+  transform: translateY(-50%);
+}
+
+.hud-stat[data-stat='postcards'] .hud-icon {
+  border-radius: 6px 6px 50% 50%;
+  background: var(--postcard-glyph) center / 72% no-repeat, linear-gradient(180deg, var(--rim-gold-light), var(--rim-gold));
+  box-shadow: 0 0 0 1.5px var(--rim-gold-deep);
+}
+
+.hud-stat[data-stat='stamps'] .hud-icon {
+  background: url('/premium/stamp-icon.webp') center / contain no-repeat;
+}
+
+.hud-stat .coin svg {
+  width: 100%;
+  height: 100%;
+}
+
+.play-logo {
+  display: block;
+  justify-self: center;
+  width: auto;
+  height: var(--logo-height);
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* ---------- Bar buttons: brass discs ---------- */
+
+.play-bar .play-icon-button {
+  border: 2px solid var(--rim-gold);
+  background: radial-gradient(circle at 50% 35%, var(--hud-face), var(--hud-face-deep));
+  color: var(--hud-text);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    var(--hud-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (hover: hover) {
+  .play-bar .play-icon-button:hover {
+    box-shadow:
+      0 0 0 1px var(--rim-gold-deep),
+      0 4px 10px rgb(0 0 0 / 50%);
+  }
+}
+
+.play-bar .play-icon-button:focus-visible {
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    var(--focus-halo-b);
+}
+
+/* ---------- Daily series on a parchment label ---------- */
+
+.daily-series {
+  grid-area: series;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--series-height);
+  margin: 0 calc(var(--series-height) * 0.9) 0 calc(var(--series-height) * 0.75);
+  padding: 0 calc(var(--series-height) * 1.1) 0 calc(var(--series-height) * 0.85);
+  border-style: solid;
+  border-width: 0 14px;
+  border-image: url('/premium/plaque.webp') 0 40 fill / 0 14px stretch;
+  color: var(--parchment-ink);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 45%));
+}
+
+/* The wax seal of the picture at the left end, the gift of the 7th day at the right one. */
+/* Both stand on the lower edge of the label and rise above it, so nothing reaches down over the postcard. */
+.daily-series::before,
+.daily-series::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  background: center bottom / contain no-repeat;
+}
+
+.daily-series::before {
+  left: calc(var(--series-height) * -0.9);
+  width: calc(var(--series-height) * 1.15);
+  height: calc(var(--series-height) * 1.6);
+  background-image: url('/premium/wax-seal.webp');
+}
+
+.daily-series::after {
+  right: calc(var(--series-height) * -1.1);
+  width: calc(var(--series-height) * 1.75);
+  height: calc(var(--series-height) * 1.65);
+  background-image: url('/premium/gift.webp');
+}
+
+.series-label {
+  flex: none;
+  font-family: var(--font-premium);
+  font-size: var(--type-series);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.series-days {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.series-day {
+  width: calc(var(--series-height) * 0.66);
+  height: calc(var(--series-height) * 0.66);
+  background: url('/premium/laurel-empty.webp') center / contain no-repeat;
+}
+
+.series-day.is-claimed {
+  background-image: url('/premium/laurel-full.webp');
+}
+
+/* The gift is the 7th day: drawn large at the end of the label. */
+.series-day.is-gift {
+  display: none;
+}
+
+/* ---------- Scene: a postcard with an airmail stamp ---------- */
+
+.play .scene-frame {
+  isolation: auto;
+  border-radius: 3px;
+  background: var(--postcard-paper);
+}
+
+.play[data-frame='white-border'] .scene-frame {
+  box-shadow:
+    0 0 0 var(--postcard-mat, 7px) var(--postcard-paper),
+    0 0 0 calc(var(--postcard-mat, 7px) + 1px) var(--parchment-deep),
+    var(--postcard-drop);
+}
+
+/* The airmail ring of the shop lies under the frame, as in play.css. */
+.play[data-frame='airmail'] .scene-frame {
+  isolation: isolate;
+}
+
+.play[data-frame='airmail'] .scene-frame::before {
+  border-radius: calc(3px + var(--scene-ring));
+}
+
+/* A second postcard lies under it, turned a little. */
+.play[data-frame='white-border'] .scene-frame::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--postcard-mat, 7px) * -1);
+  z-index: -1;
+  border-radius: 3px;
+  background: linear-gradient(160deg, var(--postcard-back), var(--postcard-paper));
+  box-shadow: var(--postcard-drop);
+  transform: rotate(3.5deg) translate(4px, -2px);
+}
+
+.play .scene-art {
+  border-radius: 2px;
+}
+
+.postcard-stamp {
+  position: absolute;
+  top: 3%;
+  right: 3%;
+  z-index: 1;
+  width: 21%;
+  aspect-ratio: 166 / 142;
+  background: url('/premium/plane-stamp.webp') center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 40%));
+  transform: rotate(5deg);
+  pointer-events: none;
+}
+
+.postcard-stamp::before {
+  content: '';
+  position: absolute;
+  top: 18%;
+  right: 92%;
+  width: 70%;
+  height: 60%;
+  background: var(--postmark-art) center / contain no-repeat;
+  opacity: 0.85;
+}
+
+/* The chips of the scene: brass-rimmed navy, like the HUD. */
+.play :is(.streak, .stake, .game-coins) {
+  border: 1.5px solid var(--rim-gold);
+  background: linear-gradient(180deg, var(--hud-face), var(--hud-face-deep));
+  color: var(--hud-text);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.play .streak {
+  right: auto;
+  left: var(--chip-inset);
+}
+
+.play .zoom-button {
+  border: 2px solid var(--rim-gold);
+  background: radial-gradient(circle at 50% 35%, var(--hud-face), var(--hud-face-deep));
+  color: var(--hud-text);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Question on a paper ribbon ---------- */
+
+.play .card {
+  overflow: visible;
+  border-style: solid;
+  border-width: 6px var(--ribbon-end);
+  border-radius: 0;
+  border-image: url('/premium/ribbon.webp') 12 80 fill / 6px var(--ribbon-end) stretch;
+  background: none;
+  box-shadow: none;
+  color: var(--parchment-ink);
+  filter: drop-shadow(0 4px 5px rgb(0 0 0 / 45%));
+}
+
+/* The motif of the shop "Meridians" lies on the paper of the ribbon: its middle is drawn as a background then. */
+.play[data-card='meridians'] .card {
+  border-image-slice: 12 80;
+  background:
+    var(--meridians) center / 100% 100% no-repeat padding-box,
+    var(--parchment) padding-box;
+}
+
+/* The map pin at the left end of the ribbon. */
+.play .card-ask {
+  position: relative;
+  padding-left: calc(var(--type-premium-question) * 1.3);
+}
+
+.play .card-ask::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--type-premium-question) * -0.45);
+  width: calc(var(--type-premium-question) * 1.35);
+  height: calc(var(--type-premium-question) * 1.8);
+  background: var(--pin-art) center / contain no-repeat;
+  transform: translateY(-50%);
+}
+
+.play .card-meta {
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.play .difficulty {
+  padding: 1px var(--space-2);
+  background: var(--parchment-soft-ink);
+  color: var(--parchment);
+  font-size: 11px;
+}
+
+.play .lifeline-hint {
+  color: var(--parchment-soft-ink);
+}
+
+.play .question {
+  font-family: var(--font-premium);
+  font-size: var(--type-premium-question);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.16;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The fuse becomes the ornament under the question; it shortens with the time. */
+.play .fuse {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: 60%;
+  height: 3px;
+  margin: 5px auto 0;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--parchment-deep) 70%, transparent);
+}
+
+.play .timer-fill {
+  margin: 0 auto;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--rim-gold-deep), var(--rim-gold), var(--rim-gold-deep));
+}
+
+.play[data-low='true'] .timer-fill {
+  background: var(--enamel-wrong);
+}
+
+.play .result {
+  --verdict: var(--enamel-correct);
+}
+
+.play[data-verdict='wrong'] .result {
+  --verdict: var(--enamel-wrong);
+}
+
+.play .result-verdict {
+  justify-content: center;
+  font-family: var(--font-premium);
+  font-size: var(--type-premium-verdict);
+  font-weight: 800;
+}
+
+.play .result-sentence {
+  font-size: var(--type-premium-sentence);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.play .result-streak {
+  margin-left: var(--space-2);
+}
+
+/* ---------- Enamel choices in gold rims ---------- */
+
+.play .choices {
+  position: relative;
+  z-index: 1;
+}
+
+.play .play-button.choice {
+  --face: var(--enamel-navy);
+  --face-deep: var(--enamel-navy-deep);
+  display: grid;
+  grid-template-columns: var(--enamel-icon) minmax(0, 1fr) var(--enamel-icon);
+  justify-content: stretch;
+  gap: var(--space-2);
+  min-height: var(--enamel-height);
+  padding: 3px var(--space-3);
+  border: var(--enamel-rim) solid var(--rim-gold);
+  border-radius: var(--radius-full);
+  background:
+    linear-gradient(180deg, var(--enamel-gloss) 0 6%, transparent 30%, transparent 82%, rgb(0 0 0 / 18%)),
+    linear-gradient(180deg, var(--face), var(--face-deep));
+  background-color: var(--face);
+  color: var(--enamel-text);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    inset 0 0 0 1px rgb(0 0 0 / 35%),
+    0 4px 8px rgb(0 0 0 / 45%);
+  font-family: var(--font-premium);
+  font-size: var(--type-enamel);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.play .choices :where(li:nth-child(2)) .play-button.choice {
+  --face: var(--enamel-teal);
+  --face-deep: var(--enamel-teal-deep);
+}
+
+.play .choices :where(li:nth-child(3)) .play-button.choice {
+  --face: var(--enamel-plum);
+  --face-deep: var(--enamel-plum-deep);
+}
+
+.play .choices :where(li:nth-child(4)) .play-button.choice {
+  --face: var(--enamel-terracotta);
+  --face-deep: var(--enamel-terracotta-deep);
+}
+
+@media (hover: hover) {
+  .play .play-button.choice:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 0 0 1px var(--rim-gold-deep),
+      inset 0 0 0 1px rgb(0 0 0 / 35%),
+      0 6px 12px rgb(0 0 0 / 50%);
+  }
+}
+
+.play .play-button.choice:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    inset 0 0 0 1px rgb(0 0 0 / 35%),
+    0 1px 2px rgb(0 0 0 / 45%);
+}
+
+.play .play-button.choice:focus-visible {
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    var(--focus-halo-b);
+}
+
+/* The number stays for the keys 1–4; the landmark takes its place on the enamel. */
+.play .choice-key {
+  display: none;
+}
+
+.choice-icon {
+  grid-column: 1;
+  width: var(--enamel-icon);
+  height: calc(var(--enamel-icon) * 0.85);
+  background: var(--enamel-text);
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.choice-icon[data-icon='castle'] {
+  -webkit-mask-image: url('/premium/icon-castle.webp');
+  mask-image: url('/premium/icon-castle.webp');
+}
+
+.choice-icon[data-icon='wheel'] {
+  -webkit-mask-image: url('/premium/icon-wheel.webp');
+  mask-image: url('/premium/icon-wheel.webp');
+}
+
+.choice-icon[data-icon='domes'] {
+  -webkit-mask-image: url('/premium/icon-domes.webp');
+  mask-image: url('/premium/icon-domes.webp');
+}
+
+.choice-icon[data-icon='towers'] {
+  -webkit-mask-image: url('/premium/icon-towers.webp');
+  mask-image: url('/premium/icon-towers.webp');
+}
+
+.play .choice-label {
+  grid-column: 2;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 45%);
+}
+
+.play .choice-mark {
+  grid-column: 3;
+  justify-self: center;
+  margin: 0;
+}
+
+/* A long name gives up the landmark first, then the room it kept on the right. */
+/* The engraved serif is wide: a long name switches to the text face, which the fit of play.css measures the same way. */
+.play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) .play-button.choice {
+  font-family: var(--font-text);
+  font-size: var(--type-enamel-compact);
+  font-weight: var(--weight-control);
+}
+
+.play:is([data-tiles='bare'], [data-tiles='tight']) .play-button.choice {
+  grid-template-columns: 0 minmax(0, 1fr) var(--glyph);
+  gap: var(--space-1);
+}
+
+.play:is([data-tiles='bare'], [data-tiles='tight']) .choice-icon {
+  display: none;
+}
+
+/* Locked while the scene loads: the enamel dims, the text stays far above AA. */
+.play:is([data-state='loading'], [data-state='error']) .play-button.choice {
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    inset 0 0 0 999px var(--enamel-dim);
+  color: var(--enamel-text);
+}
+
+/* After the answer: green for the right choice, red for a wrong pick, the others dim. */
+.play[data-state='result'] .play-button.choice {
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    inset 0 0 0 999px var(--enamel-dim);
+  color: var(--enamel-text);
+}
+
+.play[data-state='result'] .play-button.choice.is-correct {
+  --face: var(--enamel-correct);
+  --face-deep: var(--enamel-correct-deep);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    0 4px 8px rgb(0 0 0 / 45%);
+  color: var(--enamel-text);
+}
+
+.play[data-state='result'] .play-button.choice.is-wrong {
+  --face: var(--enamel-wrong);
+  --face-deep: var(--enamel-wrong-deep);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    0 4px 8px rgb(0 0 0 / 45%);
+  color: var(--enamel-text);
+}
+
+.play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
+  display: block;
+}
+
+.play[data-state='result'] :is(.is-correct, .is-wrong) .choice-icon {
+  visibility: hidden;
+}
+
+.play .play-button.choice.is-removed {
+  background: none;
+  box-shadow: none;
+  outline-color: var(--rim-gold);
+}
+
+/* ---------- Passport and compass beside the choices ---------- */
+
+.decor-passport,
+.decor-compass {
+  display: none;
+  pointer-events: none;
+}
+
+/* ---------- Route strip: the trail, the chest, the helps and the time on the old map ---------- */
+
+.play .action-row {
+  isolation: isolate;
+}
+
+.play .action-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 calc(var(--bar-bottom) * -1);
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgb(90 58 26 / 35%)),
+    url('/premium/paper.webp') center / 240px auto;
+  -webkit-mask: var(--torn-edge) top / 100% 14px no-repeat, linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat;
+  mask: var(--torn-edge) top / 100% 14px no-repeat, linear-gradient(#000 0 0) 0 13px / 100% 100% no-repeat;
+}
+
+/* The shadow of the torn edge on the table. */
+.play .action-row::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0 auto;
+  z-index: -2;
+  height: 24px;
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 45%));
+  pointer-events: none;
+}
+
+.trail-chest {
+  display: none;
+}
+
+/* Helps: two wax seals; the price rides on a gold chip. */
+.play .play-button.lifeline {
+  --face: var(--wax);
+  min-width: var(--lifeline-seal);
+  min-height: var(--lifeline-seal);
+  padding: 0 var(--space-2);
+  border: 2px solid var(--wax-deep);
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--wax) 80%, var(--sheet)), var(--wax) 45%, var(--wax-deep));
+  color: var(--wax-text);
+  box-shadow:
+    inset 0 0 0 3px color-mix(in srgb, var(--wax-deep) 60%, transparent),
+    0 3px 6px rgb(0 0 0 / 45%);
+  font-family: var(--font-premium);
+  font-weight: 800;
+}
+
+.play .play-button.lifeline:focus-visible {
+  box-shadow:
+    inset 0 0 0 3px color-mix(in srgb, var(--wax-deep) 60%, transparent),
+    var(--focus-halo-b);
+}
+
+.play .lifeline-price {
+  background: var(--brass-face);
+  color: var(--parchment-ink);
+}
+
+.play .play-button.lifeline.is-used {
+  background: none;
+  border: 2px dashed var(--parchment-soft-ink);
+  color: var(--parchment-soft-ink);
+  box-shadow: none;
+}
+
+.play:is([data-state='loading'], [data-state='error']) .play-button.lifeline {
+  background: none;
+  border-color: var(--parchment-soft-ink);
+  color: var(--parchment-soft-ink);
+  box-shadow: none;
+}
+
+/* The time: a brass dial whose gold ring runs down with the seconds. */
+.play .timer {
+  position: relative;
+  justify-content: center;
+  width: var(--dial-size);
+  height: var(--dial-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--postcard-paper) 0 58%, transparent 59%),
+    conic-gradient(var(--rim-gold) calc(var(--time-left, 1) * 360deg), var(--rim-gold-deep) 0);
+  color: var(--parchment-ink);
+  box-shadow:
+    0 0 0 2px var(--rim-gold-deep),
+    0 3px 6px rgb(0 0 0 / 45%);
+  font-family: var(--font-premium);
+  font-size: calc(var(--dial-size) * 0.3);
+  font-weight: 800;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.play .timer-icon {
+  display: none;
+}
+
+.play[data-low='true'] .timer {
+  background:
+    radial-gradient(circle, var(--postcard-paper) 0 58%, transparent 59%),
+    conic-gradient(var(--enamel-wrong) calc(var(--time-left, 1) * 360deg), var(--wax-deep) 0);
+  color: var(--enamel-wrong-deep);
+}
+
+.play .tally {
+  border: 1.5px solid var(--rim-gold);
+  background: linear-gradient(180deg, var(--hud-face), var(--hud-face-deep));
+  color: var(--hud-text);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* A paid help stacks its name over its price, so both helps, the city and the time share the strip. */
+.play .play-button.lifeline.is-paid {
+  flex-direction: column;
+  gap: 0;
+  padding-inline: var(--space-2);
+  line-height: 1.1;
+}
+
+.play .play-count {
+  white-space: normal;
+}
+
+/* Next: a gold enamel button. */
+.play .play-button.next {
+  --face: var(--rim-gold-light);
+  border: var(--enamel-rim) solid var(--rim-gold-deep);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 35%) 0 8%, transparent 35%),
+    linear-gradient(180deg, var(--rim-gold-light), var(--rim-gold));
+  color: var(--parchment-ink);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    0 4px 8px rgb(0 0 0 / 45%);
+  font-family: var(--font-premium);
+  font-weight: 800;
+}
+
+.play .play-button.next:focus-visible {
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    var(--focus-halo-b);
+}
+
+/* The trail on the strip: done stops in green or red enamel, the current one a gold disc, the rest open rings. */
+.play .trail::before {
+  border-top-color: var(--trail-line);
+}
+
+.play .trail-stop {
+  background: var(--trail-ahead);
+  box-shadow: 0 0 0 2px var(--trail-ahead-rim);
+}
+
+.play .trail-stop.is-correct {
+  background: var(--trail-done);
+  box-shadow: 0 0 0 2px var(--rim-gold);
+}
+
+.play :is(.trail-stop.is-wrong, .trail-stop.is-timeout) {
+  background: var(--trail-miss);
+  box-shadow: 0 0 0 2px var(--rim-gold);
+}
+
+.play .trail-stop.ahead {
+  background: var(--trail-ahead);
+  box-shadow: inset 0 0 0 2px var(--trail-ahead-rim);
+}
+
+.play .trail-stop.current {
+  background: radial-gradient(circle at 45% 35%, var(--rim-gold-light), var(--rim-gold) 60%, var(--rim-gold-deep));
+  color: var(--parchment-ink);
+  box-shadow:
+    0 0 0 2px var(--rim-gold-deep),
+    0 3px 5px rgb(0 0 0 / 40%);
+}
+
+.play .trail-stop.is-next {
+  background: radial-gradient(circle at 45% 35%, var(--rim-gold-light), var(--rim-gold) 60%, var(--rim-gold-deep));
+  color: var(--parchment-ink);
+  box-shadow: 0 0 0 2px var(--rim-gold-deep);
+}
+
+.play .trail-stop.current.is-correct {
+  background: var(--trail-done);
+  color: var(--enamel-text);
+}
+
+.play :is(.trail-stop.current.is-wrong, .trail-stop.current.is-timeout) {
+  background: var(--trail-miss);
+  color: var(--enamel-text);
+}
+
+.play .play-pill {
+  border: 1.5px solid var(--rim-gold-deep);
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.play .play-city {
+  font-family: var(--font-premium);
+  font-weight: 800;
+}
+
+.play .play-count {
+  color: var(--parchment-soft-ink);
+  font-weight: 700;
+}
+
+/* ---------- A phone held upright: the layout of the picture ---------- */
+
+@media (max-aspect-ratio: 1/1) {
+  .play {
+    --bar-side: var(--premium-side);
+  }
+
+  /* One row for the avatar, the counters, × and pause, each in its own place; the logo stands under it. */
+  .play-bar {
+    --avatar-size: 50px;
+    --hud-height: 30px;
+    --type-hud: 14px;
+    position: static;
+    grid-template-columns: var(--avatar-size) minmax(0, 1fr) var(--icon-hit) var(--icon-hit);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      'avatar hud leave pause'
+      'logo logo logo logo';
+    align-items: center;
+    column-gap: var(--premium-gap);
+    row-gap: 0;
+    padding-top: 8px;
+    padding-bottom: 2px;
+  }
+
+  .play-bar .avatar-button {
+    grid-area: avatar;
+  }
+
+  .play-bar .hud {
+    grid-area: hud;
+  }
+
+  .play-bar .play-logo {
+    grid-area: logo;
+  }
+
+  .play-bar > [data-focus-id='play-leave'] {
+    grid-area: leave;
+    align-self: center;
+  }
+
+  .play-bar > .pause-button {
+    grid-area: pause;
+    align-self: center;
+  }
+
+  /*
+   * The strip at the bottom, as in the picture: the trail with the chest on top, under it the helps, the city with the
+   * count and the time; Next takes the right after the answer. The route's title lies in the strip (playScreen.ts).
+   */
+  .play .action-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: var(--strip-trail) var(--lifeline-seal);
+    grid-template-areas:
+      'trail trail trail chest'
+      'helps pill time time';
+    align-items: center;
+    column-gap: var(--space-2);
+    row-gap: var(--strip-pad);
+    height: calc(var(--torn-height) + 3 * var(--strip-pad) + var(--strip-trail) + var(--lifeline-seal));
+    min-height: 0;
+    margin-inline: calc(var(--premium-side) * -1);
+    padding: calc(var(--strip-pad) + var(--torn-height)) calc(var(--premium-side) + var(--space-1)) var(--strip-pad);
+  }
+
+  .play[data-state='result'] .action-row {
+    grid-template-areas:
+      'trail trail trail chest'
+      'pill pill time time';
+  }
+
+  .play .action-row .play-title {
+    display: contents;
+  }
+
+  .play .lifelines {
+    grid-area: helps;
+    gap: var(--space-2);
+  }
+
+  .play .timer {
+    grid-area: time;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .play .play-button.next {
+    grid-area: time;
+    justify-self: end;
+    flex: none;
+    width: var(--next-width);
+    min-height: var(--lifeline-seal);
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .play[data-state='result'] .tally {
+    display: none;
+  }
+
+  .play .trail {
+    grid-area: trail;
+    height: var(--strip-trail);
+    padding: 0 var(--space-1);
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .play .trail-stop {
+    width: var(--trail-stop);
+    height: var(--trail-stop);
+  }
+
+  .play .trail-stop.ahead {
+    width: calc(var(--trail-stop) * 0.7);
+    height: calc(var(--trail-stop) * 0.7);
+  }
+
+  .play .trail-stop.current {
+    width: var(--trail-stop-now);
+    height: var(--trail-stop-now);
+  }
+
+  .play .trail-chest {
+    grid-area: chest;
+    display: block;
+    width: var(--chest-size);
+    height: auto;
+    margin-top: calc(var(--chest-size) * -0.3);
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 45%));
+  }
+
+  /* A long city and count wrap to two lines inside the pill instead of running over the time. */
+  .play .play-pill {
+    grid-area: pill;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-self: center;
+    column-gap: var(--space-2);
+    row-gap: 0;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 32px;
+    padding: var(--space-1) var(--space-3);
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .play[data-state='result'] .play-pill {
+    justify-self: start;
+  }
+
+  .play .play-city {
+    font-size: 15px;
+  }
+
+  .play .play-count {
+    margin-left: 0;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+
+  .play-main {
+    --next-width: 9.5rem;
+    /* One column: the passport and the compass lie beside the choices in the same row, under them. */
+    grid-template-columns: minmax(0, 1fr);
+    /*
+     * The postcard takes what the rest leaves, but not less than its floor (with the mat: 318 px on 390 × 844, 214 px on
+     * 360 × 740), so a long question first takes smaller tiles (questionFit.ts) and only then a cut of the scene.
+     */
+    grid-template-rows:
+      auto
+      minmax(calc(max(var(--scene-min), var(--premium-scene-floor) - var(--scene-cut, 0px)) + var(--caption-room, 0px)), 1fr)
+      auto auto auto;
+    grid-template-areas:
+      'series'
+      'scene'
+      'card'
+      'choices'
+      'bar';
+    row-gap: var(--premium-gap);
+    column-gap: 0;
+    padding-top: 0;
+  }
+
+  /*
+   * The picture lays the label of the series and the ribbon over the edges of the postcard; here they only touch it, so
+   * the ring of every frame look of the shop shows whole (STYLE § Odměny).
+   */
+  .daily-series {
+    z-index: 2;
+  }
+
+  .play .scene {
+    --postcard-mat: 7px;
+    padding: var(--postcard-mat);
+  }
+
+  /* A placeholder's description keeps its room under the postcard. */
+  .play .scene-frame {
+    flex-basis: min(100cqw, 100cqh - var(--caption-room, 0px));
+  }
+
+  .play .card {
+    z-index: 2;
+    min-height: max(var(--enamel-height), var(--card-room, 0px));
+    margin: 0 calc(var(--premium-side) * -0.5);
+    padding: 4px var(--space-2) 3px;
+  }
+
+  /* The level is a tab on the upper edge of the ribbon, so it takes no line of its own. */
+  .play .card-meta {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    left: 0;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .play .card-ask {
+    padding-top: 7px;
+  }
+
+  .play .fuse {
+    margin-top: 2px;
+  }
+
+  .play .choices {
+    z-index: 1;
+    justify-self: center;
+    width: min(var(--choices-width), 100%);
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: var(--enamel-gap);
+  }
+
+  .decor-passport,
+  .decor-compass {
+    display: block;
+    align-self: center;
+    width: var(--decor-width);
+    max-width: none;
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgb(0 0 0 / 50%));
+  }
+
+  /* Both lie in the row of the choices, at its ends and partly under the enamel. */
+  .decor-passport {
+    grid-area: choices;
+    justify-self: start;
+    margin-left: calc((100% - min(var(--choices-width), 100%)) / 2 - var(--decor-width) * 0.75);
+    transform: rotate(-6deg);
+  }
+
+  .decor-compass {
+    grid-area: choices;
+    justify-self: end;
+    margin-right: calc((100% - min(var(--choices-width), 100%)) / 2 - var(--decor-width) * 0.85);
+  }
+
+  /* A question whose names need the plainest tiles gives the postcard the room of the series as well. */
+  .play:is([data-tiles='bare'], [data-tiles='tight']) .daily-series {
+    display: none;
+  }
+
+  /*
+   * On a tall phone the result does not lengthen the ribbon: it unrolls upwards over the lower part of the postcard,
+   * so the scene keeps its size through the turn. The zoom moves to the free upper corner for that time.
+   */
+  @media (min-height: 700px) {
+    .play[data-state='result']:not([data-caption]) .result {
+      position: absolute;
+      right: calc(var(--ribbon-end) * -1);
+      bottom: -6px;
+      left: calc(var(--ribbon-end) * -1);
+      padding: var(--space-3) calc(var(--ribbon-end) + var(--space-1)) var(--space-3);
+      border-style: solid;
+      border-width: 8px var(--ribbon-end);
+      border-image: url('/premium/ribbon.webp') 12 80 fill / 8px var(--ribbon-end) stretch;
+    }
+
+    .play[data-state='result']:not([data-caption]) .zoom-button {
+      top: var(--chip-inset);
+      right: auto;
+      bottom: auto;
+      left: var(--chip-inset);
+    }
+
+    .play[data-state='result']:not([data-caption]) :is(.streak, .game-coins) {
+      left: calc(var(--chip-inset) * 2 + var(--icon-hit));
+    }
+
+    .play[data-state='result']:not([data-caption]) .sticker {
+      top: calc(var(--chip-inset) * 2 + var(--icon-hit));
+      bottom: auto;
+    }
+  }
+}
+
+/*
+ * Under 830 px the logo would take the postcard below its floor (STYLE § Mezery: 304 px on 375 × 812), so the bar keeps
+ * the avatar, the counters and the two buttons on one row.
+ */
+@media (max-aspect-ratio: 1/1) and (max-height: 829px) {
+  .play-logo {
+    display: none;
+  }
+
+  .play-bar {
+    grid-template-rows: auto;
+    grid-template-areas: 'avatar hud leave pause';
+  }
+}
+
+/* The short phone has no room for the series and the table props either; the choices stand two by two. */
+@media (max-aspect-ratio: 1/1) and (max-height: 640px) {
+  .daily-series,
+  .decor-passport,
+  .decor-compass {
+    display: none;
+  }
+
+  /* The short phone keeps one postcard size from question to question (STYLE § Mezery: 100dvh − 424 px). */
+  .play-main {
+    grid-template-rows: auto calc(max(var(--scene-min), 100dvh - 424px - var(--scene-cut, 0px)) + var(--caption-room, 0px)) auto auto auto;
+  }
+
+  .play .choices {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .play .choices.is-stacked {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .play[data-tiles] .play-button.choice {
+    grid-template-columns: 0 minmax(0, 1fr) auto;
+    gap: 0;
+    height: 100%;
+    padding-inline: var(--space-1-5);
+    border-width: 2px;
+    border-radius: var(--radius-tile);
+  }
+
+  .play .choice-mark {
+    margin-left: var(--space-1);
+  }
+
+  .play .play-pill {
+    gap: var(--space-1);
+    min-height: 0;
+    padding: 2px var(--space-1-5);
+    line-height: 1;
+  }
+
+  .play .play-city {
+    font-size: 12px;
+    line-height: 1.05;
+  }
+
+  .play .play-count {
+    font-size: 11px;
+    line-height: 1.05;
+  }
+
+  .play .choice-icon {
+    display: none;
+  }
+}
+
+/* A narrow phone gives the choices the full width; the bar keeps the coins and the postcards. */
+@media (max-aspect-ratio: 1/1) and (max-width: 359px) {
+  .hud-stat[data-stat='stamps'] {
+    display: none;
+  }
+
+  .decor-passport,
+  .decor-compass {
+    display: none;
+  }
+
+  .play .choices {
+    width: 100%;
+  }
+}
+
+/* ---------- A computer: the postcard on the left, the panel of the picture on the right ---------- */
+
+@media (min-aspect-ratio: 1/1) and (min-width: 1024px) and (min-height: 700px) {
+  /* The bar holds the logo; the scene and the panel share the rest as in play.css, and the strip finds the panel by them. */
+  .play {
+    --bar-height: calc(var(--logo-height) + var(--premium-gap));
+    --panel-width: clamp(26rem, 36vw, 36rem);
+    --panel-min: var(--panel-width);
+    --scene-room: min(
+      calc(100dvh - var(--safe-top) - var(--safe-bottom) - var(--bar-height) - var(--bar-gap) - var(--bar-bottom)),
+      calc(100vw - 2 * var(--bar-side) - var(--col-gap) - var(--panel-min))
+    );
+    --scene: max(min(var(--scene-room), var(--scene-floor)), var(--scene-room) - var(--scene-cut, 0px));
+  }
+
+  .play-bar {
+    position: static;
+    grid-template-columns: var(--avatar-size) minmax(0, 30rem) minmax(0, 1fr) var(--icon-hit) var(--icon-hit);
+    grid-template-rows: var(--bar-height);
+    grid-template-areas: 'avatar hud logo leave pause';
+    align-items: center;
+    column-gap: var(--premium-gap);
+  }
+
+  .play-bar .avatar-button {
+    grid-area: avatar;
+  }
+
+  .play-bar .hud {
+    grid-area: hud;
+  }
+
+  .play-bar .play-logo {
+    grid-area: logo;
+  }
+
+  .play-bar > [data-focus-id='play-leave'] {
+    grid-area: leave;
+  }
+
+  .play-bar > .pause-button {
+    grid-area: pause;
+  }
+
+  /* The strip under the panel, as on the phone: the trail with the chest, under it the helps, the city and the time. */
+  .play .action-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: var(--strip-trail) var(--lifeline-seal);
+    grid-template-areas:
+      'trail trail trail chest'
+      'helps pill time time';
+    align-items: center;
+    column-gap: var(--space-3);
+    row-gap: var(--strip-pad);
+    height: calc(var(--torn-height) + 3 * var(--strip-pad) + var(--strip-trail) + var(--lifeline-seal));
+    min-height: 0;
+    padding: calc(var(--strip-pad) + var(--torn-height)) var(--space-4) var(--strip-pad);
+  }
+
+  .play[data-state='result'] .action-row {
+    grid-template-areas:
+      'trail trail trail chest'
+      'pill pill time time';
+  }
+
+  .play .action-row::before {
+    inset: 0 0 calc(var(--bar-bottom) * -1);
+  }
+
+  .play .action-row .play-title {
+    display: contents;
+  }
+
+  .play .action-row .play-pill {
+    grid-area: pill;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-self: center;
+    column-gap: var(--space-2);
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    padding: var(--space-1) var(--space-4);
+  }
+
+  .play[data-state='result'] .action-row .play-pill {
+    justify-self: start;
+  }
+
+  .play .play-city {
+    font-size: 20px;
+  }
+
+  .play .play-count {
+    margin-left: 0;
+    color: var(--parchment-soft-ink);
+    font-size: 16px;
+  }
+
+  .play .trail {
+    grid-area: trail;
+    justify-content: space-between;
+    min-width: 0;
+    height: var(--strip-trail);
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .play .trail-stop {
+    width: var(--trail-stop);
+    height: var(--trail-stop);
+  }
+
+  .play .trail-stop.ahead {
+    width: calc(var(--trail-stop) * 0.7);
+    height: calc(var(--trail-stop) * 0.7);
+  }
+
+  .play .trail-stop.current {
+    width: var(--trail-stop-now);
+    height: var(--trail-stop-now);
+  }
+
+  .play .trail-chest {
+    grid-area: chest;
+    display: block;
+    width: var(--chest-size);
+    height: auto;
+    margin-top: calc(var(--chest-size) * -0.3);
+    filter: drop-shadow(0 4px 6px rgb(0 0 0 / 45%));
+  }
+
+  .play .lifelines {
+    grid-area: helps;
+  }
+
+  /* A computer shows the key of each choice at its right end; the mark takes the place after the answer. */
+  .play .choice-key {
+    display: grid;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+    width: calc(var(--enamel-icon) * 0.8);
+    height: calc(var(--enamel-icon) * 0.8);
+    background: var(--enamel-text);
+    color: var(--parchment-ink);
+    font-family: var(--font-premium);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .play[data-state='result'] :is(.is-correct, .is-wrong) .choice-key {
+    display: none;
+  }
+
+  .play .timer {
+    grid-area: time;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .play .play-button.next {
+    grid-area: time;
+    justify-self: end;
+    width: 14rem;
+    min-height: var(--lifeline-seal);
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .play[data-state='result'] .tally {
+    display: none;
+  }
+
+  .play-main {
+    grid-template-columns: var(--scene) var(--panel-width);
+    grid-template-rows: auto auto minmax(min-content, 1fr) auto;
+    grid-template-areas:
+      'scene card'
+      'scene series'
+      'scene choices'
+      'scene bar';
+  }
+
+  .play .scene {
+    --postcard-mat: 10px;
+  }
+
+  .play .card {
+    align-self: start;
+    min-height: max(var(--enamel-height), var(--card-room, 0px));
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+
+  .play .choices {
+    align-self: center;
+    grid-auto-rows: auto;
+    gap: var(--premium-gap);
+  }
+
+  .daily-series {
+    align-self: start;
+    margin-top: var(--space-2);
+  }
+
+  /* The passport and the compass lie on the table at the corners of the window. */
+  .decor-passport,
+  .decor-compass {
+    position: absolute;
+    bottom: var(--space-4);
+    z-index: -1;
+    display: block;
+    width: var(--decor-width);
+    height: auto;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 55%));
+  }
+
+  .decor-passport {
+    left: var(--space-4);
+    transform: rotate(-8deg);
+  }
+
+  .decor-compass {
+    right: 0;
+  }
+}
+
+/* The route lies on the strip there, so a scene that failed keeps the strip with its trail; its controls step aside. */
+@media (max-aspect-ratio: 1/1), (min-aspect-ratio: 1/1) and (min-width: 1024px) and (min-height: 700px) {
+  .play[data-state='error'] .action-row {
+    visibility: visible;
+  }
+
+  .play[data-state='error'] .action-row :is(.lifelines, .timer, .tally, .next) {
+    visibility: hidden;
+  }
+}
+
+/* A computer: a question that does not fit in full first gives up the series, then the height of the enamel. */
+@media (min-aspect-ratio: 1/1) and (min-width: 1024px) and (min-height: 700px) {
+  .play:not([data-tiles='full']) .daily-series {
+    display: none;
+  }
+
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
+    --enamel-height: var(--enamel-height-compact);
+    --type-premium-question: var(--type-premium-question-compact);
+    --type-premium-sentence: var(--type-premium-sentence-compact);
+  }
+
+  .play:is([data-tiles='bare'], [data-tiles='tight']) {
+    --lifeline-seal: var(--enamel-height-compact);
+    --dial-size: var(--enamel-height-compact);
+    --strip-trail: 28px;
+  }
+}
+
+/* ---------- Low landscape frames: the layout of play.css in the new materials ---------- */
+
+@media (min-aspect-ratio: 1/1) and (not ((min-width: 1024px) and (min-height: 700px))) {
+  .play-bar :is(.avatar-button, .hud, .play-logo) {
+    display: none;
+  }
+
+  .daily-series {
+    display: none;
+  }
+
+  .play .trail-stop.current {
+    color: var(--parchment-ink);
+  }
+
+  /* The tiles keep the sizes the fit of play.css counts with; the enamel, the rim and the type stay. */
+  .play.play[data-tiles] .play-button.choice {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0;
+    height: 100%;
+    min-height: 0;
+    padding: var(--tile-padding);
+    border-width: var(--border);
+    border-radius: var(--radius-tile);
+    font-family: var(--font-text);
+    font-size: var(--type-choice);
+    font-weight: var(--weight-control);
+    line-height: var(--leading-choice);
+  }
+
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) .play-button.choice {
+    font-size: var(--type-choice);
+  }
+
+  .play .choice-icon {
+    display: none;
+  }
+
+  .play .choice-mark {
+    margin-left: var(--space-1);
+  }
+
+  /* As in play.css, the number marks each tile where it fits, and carries the verdict with the colour beside it. */
+  .play:is([data-tiles='full'], [data-tiles='snug'], [data-tiles='compact']):not([data-bare-result][data-state='result']) .choice-key {
+    display: grid;
+    grid-column: 1;
+    margin-right: var(--key-gap);
+  }
+
+  .play[data-state='result'] .choice-key {
+    background: var(--enamel-text);
+    color: var(--parchment-ink);
+  }
+
+  @media (max-height: 559px) {
+    .play:is([data-tiles='full'], [data-tiles='snug'], [data-tiles='compact']):not([data-bare-result])[data-state='result'] .choices:not(.is-stacked) :is(.is-correct, .is-wrong) .choice-mark {
+      display: none;
+    }
+  }
+
+  .play .play-button.lifeline {
+    min-width: var(--lifeline-min);
+    min-height: var(--icon-hit);
+    padding: 0 var(--lifeline-pad);
+  }
+
+  .play .timer {
+    width: auto;
+    min-width: var(--icon-hit);
+    height: var(--icon-hit);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--postcard-paper);
+    font-size: var(--type-time);
+  }
+
+  .play[data-low='true'] .timer {
+    background: var(--enamel-wrong);
+    color: var(--enamel-text);
+  }
+
+  .play .play-button.next {
+    font-size: var(--type-primary);
+  }
+
+  /* The ribbon keeps the measure of the card of play.css: a narrow paper edge and its padding. */
+  .play .card {
+    border-width: 0 var(--space-3);
+    border-image-width: 0 var(--space-3);
+    padding: var(--card-pad);
+  }
+
+  /* Static, so the fuse lies along the lower edge of the card, under the question. */
+  .play .card-ask {
+    position: static;
+    padding-top: 15px;
+    padding-left: 0;
+  }
+
+  /* The level is a tab on the upper edge of the paper, as upright, so the question has its line. */
+  .play .card {
+    overflow: visible;
+    padding-top: 0;
+    padding-bottom: 7px;
+  }
+
+  .play .card-meta {
+    position: absolute;
+    top: 1px;
+    right: var(--space-3);
+    left: var(--space-3);
+    justify-content: flex-start;
+    height: 14px;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .play .difficulty {
+    padding: 1px var(--space-1-5);
+    font-size: 10px;
+  }
+
+  .play .card-ask::before {
+    display: none;
+  }
+
+  .play .question {
+    font-family: var(--font-text);
+    font-size: var(--type-question);
+    font-style: normal;
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--tracking-question);
+    line-height: var(--leading-question);
+    text-align: left;
+    text-wrap: wrap;
+  }
+
+  .play .result-verdict {
+    justify-content: flex-start;
+    font-family: var(--font-text);
+    font-size: var(--type-verdict);
+    font-weight: var(--weight-heavy);
+  }
+
+  .play .result-sentence {
+    font-size: var(--type-sentence);
+    line-height: var(--leading-sentence);
+    text-align: left;
+  }
+
+  .play .fuse {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    margin: 0;
+  }
+}
+
+/* ---------- Settings: the choice of the traveller ---------- */
+
+.avatar-choice {
+  gap: var(--space-2);
+}
+
+.avatar-choice-face {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--avatar-sky);
+  box-shadow: 0 0 0 2px var(--rim-gold);
+  object-fit: cover;
+  transform: scale(var(--avatar-clip-zoom));
+  clip-path: circle(42%);
+}
+
+/* The one-time hint by the pause button lies in the level's row of the ribbon: one line, inside the card. */
+.play .card-meta {
+  justify-content: flex-start;
+}
+
+.play .pause-hint {
+  top: 0;
+  bottom: auto;
+  overflow: hidden;
+  padding: 0 var(--space-1-5);
+  font-size: 11px;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}

@@ -257,7 +257,8 @@ test('a question fitted to a low frame takes the form of a larger window when th
 test('the form of a question holds through 50:50, more time and a pause', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await seedStorage(page, { settings: { locale: 'cs', reducedMotion: true, shownHintIds: ['fifty-fifty', 'skip-video'] } })
-  const ids = ['VIE05', ...[...allStops.values()].filter((stop) => stop.difficulty === 'hard' && stop.id !== 'VIE05').map((stop) => stop.id)].slice(0, 10)
+  // BRA06 needs a fitted form of the premium screen at this size (VIE05 did on the screen before it).
+  const ids = ['BRA06', ...[...allStops.values()].filter((stop) => stop.difficulty === 'hard' && stop.id !== 'BRA06').map((stop) => stop.id)].slice(0, 10)
   await seedStorage(page, { 'active-game': { ownerTabId: 'fit', game: levelGame('hard', { questionIds: ids }) } })
   await page.goto('/')
   await page.locator('.title-play').click()
@@ -265,7 +266,7 @@ test('the form of a question holds through 50:50, more time and a pause', async 
   await expectState(page, 'question')
   const form = async () => ({ tiles: await page.locator('.play').getAttribute('data-tiles'), boxes: await boxes(page), choices: await page.locator('.choices li').evaluateAll((places) => places.map((place) => Math.round(place.getBoundingClientRect().top))) })
   const asked = await form()
-  expect(asked.tiles).toBe('tight')
+  expect(asked.tiles).toBe('bare')
   await page.locator('[data-lifeline="fifty"]').click()
   await expect(page.locator('.choice.is-removed')).toHaveCount(2)
   await page.locator('[data-lifeline="time"]').click()

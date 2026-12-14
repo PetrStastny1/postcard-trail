@@ -1,9 +1,10 @@
 import { loadRoute } from '../content/index.ts'
 import type { Catalog, CatalogCity, Stop } from '../content/types.ts'
-import { stakeFor } from '../game/logic/collection.ts'
+import { collection, stakeFor } from '../game/logic/collection.ts'
+import { utcDateOf } from '../game/logic/daily.ts'
 import type { GameQuestion, GameState } from '../game/logic/game.ts'
 import { elsewhereTitleId, elsewhereWindow, pauseTitleId, pauseWindow, zoomTitleId, zoomWindow } from '../game/render/playDialogs.ts'
-import { createPlayScreen, type FlightCity, type PlayScene, type PlayStake } from '../game/render/playScreen.ts'
+import { createPlayScreen, type FlightCity, type PlayHud, type PlayScene, type PlayStake } from '../game/render/playScreen.ts'
 import { canUseSkip, currentStop, helpOffer, type QuestionHelp } from '../game/logic/run.ts'
 import { ownsActiveGame, playerSaveKeys } from '../game/storage/playerSaveSchema.ts'
 import { openDialog, topDialog, type OpenDialog } from '../ui/dialog.ts'
@@ -118,6 +119,18 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
   // The stake is read from the save once per question and once more with its result, not on every tick.
   let stake = stakeOf(currentStop(game))
   let stakeRound = game.round
+  /** The totals of the bar, read with the stake: a new question and its result can change them, a tick cannot. */
+  const hudOf = (): PlayHud => {
+    const cards = collection(session.storage.loadProgress(), catalog)
+    return {
+      postcards: cards.filter((card) => card.pieces.postcard.earned).length,
+      stamps: cards.reduce((sum, card) => sum + Number(card.pieces.silver.earned) + Number(card.pieces.gold.earned), 0),
+      coins: session.storage.loadRewards().balance,
+      rewardDays: session.storage.claimedRewardDays(utcDateOf(Date.now())),
+    }
+  }
+  let hud = hudOf()
+  let hudSpent = game.coinsSpent
 
   const appearance = session.storage.loadRewards().appearance
 
@@ -150,13 +163,20 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     {
     onLeave: goHome,
     onPause: openPause,
+    // The choice of the traveller is in settings, which open over the pause so the time stands.
+    onAvatar: () => {
+      openPause()
+      if (pauseDialog) openSettings('pause-settings')
+    },
     onZoom: openZoom,
     onRetry: () => void loadScene(),
     onChoose: (choiceId) => controller.choose(choiceId),
     onHelp: useHelp,
     onNext: () => controller.next(),
+    onAvatarSlap: () => session.feedback.play('slap'),
     },
     citiesView(catalog.cities.map((city) => project(city.coordinates))),
+    () => reducedMotion(session),
   )
 
   /** The first 50:50 and +10 s of a game are free and used at once; a paid one asks in the help window, where the time stands. */
@@ -169,12 +189,19 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
   /** A new question reads its stake; its result reads it again and tells whether this answer earned the piece. */
   function updateStake(changedGame: GameState): void {
     const question = currentStop(changedGame)
+    // A paid help takes its coins from the balance in the bar at once.
+    if (changedGame.coinsSpent !== hudSpent) {
+      hudSpent = changedGame.coinsSpent
+      hud = hudOf()
+    }
     if (changedGame.round !== stakeRound) {
       stakeRound = changedGame.round
       stake = stakeOf(question)
+      hud = hudOf()
     } else if (changedGame.phase === 'feedback' && changedGame.results.length === changedGame.stopIndex + 1) {
       const before = stake
       const after = stakeOf(question)
+      hud = hudOf()
       stake = { ...after, earnedNow: before.earnedNow || (after.progress?.earned === true && before.progress?.earned === false) }
     }
   }
@@ -189,6 +216,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       stop: routeStop(question),
       cityName: cityOf(question).name[session.settings.locale],
       stake,
+      hud,
       scene,
       remainingMs: controller.remainingMs(),
       helpOffers: {
@@ -255,7 +283,8 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     const previous = controller.game.stops[controller.game.stopIndex - 1]
     const next = currentStop(controller.game)
     const point = (question: GameQuestion): FlightCity => ({ name: cityOf(question).name[session.settings.locale], point: project(cityOf(question).coordinates) })
-    const flight = previous && !reducedMotion(session) ? screen.fly(point(previous), next.hidesCityBeforeAnswer ? null : point(next)) : Promise.resolve()
+    // A flag question's city stays a question mark: its name is never shown before the answer.
+    const flight = previous ? screen.fly(point(previous), next.hidesCityBeforeAnswer ? null : point(next), reducedMotion(session)) : Promise.resolve()
     flying = true
     const landed = flight.then(() => {
       flying = false

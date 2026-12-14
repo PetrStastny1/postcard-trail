@@ -141,6 +141,17 @@ export function dailyRewardOffer(wallet: Wallet, firstPlayedUtcDate: string | nu
   }
 }
 
+/**
+ * The days of the running daily reward series that are claimed, 0–7: today's claim tells it, otherwise yesterday's
+ * while the series goes on to today (a 7th day starts a new series, a missed day ends it).
+ */
+export function claimedRewardDays(wallet: Wallet, todayUtcDate: string): number {
+  const today = wallet.dailyClaims[todayUtcDate]
+  if (today !== undefined) return today.day
+  const yesterday = wallet.dailyClaims[previousUtcDate(todayUtcDate)]
+  return yesterday === undefined || yesterday.day === dailyRewardSeries.length ? 0 : yesterday.day
+}
+
 export function claimDailyReward(wallet: Wallet, offer: DailyRewardOffer, method: RewardMethod): Wallet {
   const video = method === 'video'
   const claim: DailyClaim = { day: offer.day, coins: video ? offer.videoCoins : offer.coins, video }

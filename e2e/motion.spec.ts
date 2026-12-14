@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, seedGame, seedStorage, seededStops, storageKey } from './game.ts'
+import { continueGame, correctChoice, expectState, installClock, levelGame, pauseClock, realFlightTimes, seedGame, seedStorage, seededStops, storageKey } from './game.ts'
 import { continueToSummary, dailyGameBeforeLastNext, levelGameBeforeLastNext } from './screens.ts'
 
 const paris = { stops: seededStops }
@@ -226,7 +226,9 @@ test('without reduced motion the check does find the motion', async ({ page }) =
   await expect(expectNoLongMotion(page, 'title')).rejects.toThrow(/title-shot/)
 })
 
-test('without reduced motion the dot flies from city to city for 400 ms after Next', async ({ page }) => {
+// Petr, 14. 12. 2026: the flight is slow enough to see where it goes, and a tap skips it.
+test('without reduced motion the plane flies for 1.3 s, holds 0.7 s on the destination, whose name stands out, and a tap skips the rest', async ({ page }) => {
+  await realFlightTimes(page)
   await seedGame(page, levelGame())
   await page.goto('/')
   await continueGame(page)
@@ -235,9 +237,50 @@ test('without reduced motion the dot flies from city to city for 400 ms after Ne
   const flight = page.locator('.flight')
   await expect(flight).toBeVisible()
   await expect(flight.locator('.flight-name')).toHaveText(['Paris', 'London'])
-  const duration = await page.evaluate(() => document.querySelector('.flight-dot')?.getAnimations()[0]?.effect?.getComputedTiming().duration)
-  expect(duration).toBe(400)
+  const timing = await page.evaluate(() => {
+    const [travel] = document.querySelector('.flight-dot')?.getAnimations() ?? []
+    const hold = document.querySelector('.flight')?.getAnimations()[0]
+    return { travel: travel?.effect?.getComputedTiming().duration, easing: travel?.effect?.getTiming().easing, hold: hold?.effect?.getComputedTiming().duration }
+  })
+  expect(timing).toEqual({ travel: 1300, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', hold: 700 })
+  await expect(flight).toHaveClass(/is-arrived/)
+  await expect(flight.locator('.flight-name[data-to]')).toHaveText('London')
+  await flight.click()
   await expect(flight).toHaveCount(0)
   await expectState(page, 'question')
   await expect(page.locator('.question')).toBeFocused()
+})
+
+test('Enter skips the flight at once', async ({ page }) => {
+  await realFlightTimes(page)
+  await seedGame(page, levelGame())
+  await page.goto('/')
+  await continueGame(page)
+  await correctChoice(page, paris.stops[0]).click()
+  await page.locator('.next').click()
+  await expect(page.locator('.flight')).toBeVisible()
+  const started = Date.now()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.flight')).toHaveCount(0)
+  await expectState(page, 'question')
+  expect(Date.now() - started).toBeLessThan(1_000)
+})
+
+test('with reduced motion both cities show still for a moment, with no motion', async ({ page }) => {
+  await realFlightTimes(page)
+  await seedStorage(page, { settings: { locale: 'en', reducedMotion: true, shownHintIds: ['fifty-fifty', 'skip-video'] } })
+  await seedGame(page, levelGame())
+  await page.goto('/')
+  await continueGame(page)
+  await correctChoice(page, paris.stops[0]).click()
+  await page.locator('.next').click()
+  const flight = page.locator('.flight')
+  await expect(flight).toHaveClass(/is-still/)
+  await expect(flight.locator('.flight-name')).toHaveText(['Paris', 'London'])
+  const moving = await page.evaluate(() =>
+    [...document.querySelectorAll('.flight *')].flatMap((node) => node.getAnimations()).filter((animation) => (animation.effect?.getComputedTiming().duration as number) > 0 && !(animation instanceof CSSAnimation)).length,
+  )
+  expect(moving).toBe(0)
+  await expect(flight).toHaveCount(0)
+  await expectState(page, 'question')
 })

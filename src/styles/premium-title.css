@@ -1,0 +1,423 @@
+/*
+ * The title screen in the premium look (docs/design/approved-premium/reference.jpg): the dark table, the traveller's
+ * medal, the logo, the illustrations as a postcard, an enamel Play and enamel tiles with their objects, and the
+ * progress on a brass plaque. Everything shows at once, without scrolling, from 320 × 568 up (portrait) and from
+ * 568 × 320 up (landscape). Colours and sizes come from tokens.css (§ Premium title).
+ */
+
+.title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'top' 'postcard' 'panel';
+  position: relative;
+  justify-content: stretch;
+  gap: var(--title-p-gap);
+  /* At large text sizes the controls grow past the screen, which then scrolls; the postcard gives up its room first. */
+  height: auto;
+  min-height: 100%;
+  padding: var(--title-p-pad) var(--title-p-side) var(--bar-bottom);
+  background:
+    var(--sky-veil),
+    radial-gradient(ellipse at 50% 15%, var(--title-p-glow), transparent 60%),
+    var(--wood-grain),
+    linear-gradient(180deg, var(--hud-face) 0%, var(--wood) 60%, var(--wood-deep) 100%);
+  color: var(--parchment-ink);
+}
+
+/* The medal of the traveller, top left; the logo stands in the middle of the same row. */
+.title-avatar {
+  grid-area: top;
+  z-index: 1;
+  justify-self: start;
+  align-self: start;
+  --avatar-size: var(--title-p-avatar);
+}
+
+.title .avatar {
+  width: var(--title-p-avatar);
+  height: var(--title-p-avatar);
+}
+
+/* The illustrations as a postcard on the table, with its airmail stamp: a picture, never the answer of a question. */
+.title-postcard {
+  grid-area: postcard;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+
+/* As large as the room allows at 4:3. */
+.title-postcard-frame {
+  position: relative;
+  width: min(100cqw, 133.33cqh);
+  aspect-ratio: 4 / 3;
+  border: var(--title-p-mat) solid var(--postcard-paper);
+  border-radius: 3px;
+  background: var(--postcard-paper);
+  box-shadow: var(--postcard-drop);
+  transform: rotate(-1.5deg);
+}
+
+.title .title-scene {
+  position: absolute;
+  inset: 0;
+  z-index: auto;
+  border-radius: 2px;
+}
+
+.title-stamp {
+  position: absolute;
+  top: 4%;
+  right: 3%;
+  width: 22%;
+  aspect-ratio: 166 / 142;
+  background: url('/premium/plane-stamp.webp') center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 40%));
+  transform: rotate(6deg);
+}
+
+/* The panel is no glass card any more: the logo, Play, the tiles and the plaque lie on the table. */
+.title-panel {
+  grid-area: panel;
+  gap: var(--title-p-gap);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* On a phone the logo stands in the row of the medal; in landscape it heads the panel. */
+.title .logo {
+  display: block;
+  justify-self: center;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.title-logo-art {
+  display: block;
+  width: auto;
+  height: var(--title-p-logo);
+  margin: 0 auto;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  /* Between the medal and the right edge, never wider than the room there. */
+  .title .logo {
+    position: absolute;
+    top: calc(var(--safe-top) + var(--title-p-pad));
+    left: 50%;
+    width: calc(100% - 2 * (var(--title-p-avatar) + var(--title-p-side) + var(--space-1)));
+    transform: translateX(-50%);
+  }
+
+  .title-logo-art {
+    width: 100%;
+    object-fit: contain;
+  }
+}
+
+/* The words stay for a screen reader and keep the logo face; the picture shows them. */
+.title .logo-line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.title-route {
+  display: none;
+}
+
+/* Play: terracotta enamel in a brass rim, the one large action. */
+.title .primary.title-play {
+  --face: var(--enamel-terracotta);
+  --rim: var(--rim-gold);
+  --ledge-color: var(--enamel-terracotta-deep);
+  min-height: var(--title-p-play);
+  border: 3px solid var(--rim-gold);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 22%) 0 8%, transparent 35%, transparent 80%, rgb(0 0 0 / 22%)),
+    var(--enamel-terracotta);
+  color: var(--enamel-text);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    0 var(--ledge) 0 var(--enamel-terracotta-deep),
+    0 8px 16px rgb(0 0 0 / 45%);
+  font-family: var(--font-premium);
+  font-size: var(--title-p-play-type);
+  font-weight: 800;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 45%);
+}
+
+.title .primary.title-play:focus-visible {
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    var(--focus-halo-b);
+}
+
+/* The tiles: navy enamel with the object of each place; three by two on a phone. */
+.title-menu {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--title-p-tile-gap);
+}
+
+.title-menu .secondary.title-tile {
+  --face: var(--enamel-navy);
+  --rim: var(--rim-gold);
+  --ledge-color: var(--enamel-navy-deep);
+  flex-direction: column;
+  gap: 2px;
+  min-height: var(--title-p-tile);
+  padding: var(--space-1) var(--space-1);
+  border: 2px solid var(--rim-gold);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 16%) 0 8%, transparent 35%),
+    var(--enamel-navy);
+  color: var(--enamel-text);
+  font-size: var(--title-p-tile-type);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.title-menu .title-tile::before {
+  content: '';
+  flex: none;
+  width: var(--title-p-icon);
+  height: var(--title-p-icon);
+  background: center / contain no-repeat;
+}
+
+.title-menu [data-focus-id='title-levels']::before {
+  background-image: url('/premium/wax-seal.webp');
+}
+
+.title-menu [data-focus-id='title-daily']::before {
+  background-image: url('/premium/gift.webp');
+}
+
+.title-menu [data-focus-id='title-map']::before {
+  background-image: url('/premium/compass.webp');
+}
+
+.title-menu [data-focus-id='title-collection']::before {
+  background-image: url('/premium/passport.webp');
+}
+
+.title-menu [data-focus-id='title-settings']::before {
+  background-image: url('/premium/stamp-icon.webp');
+}
+
+.title-menu .title-shop::before {
+  background-image: url('/premium/chest.webp');
+}
+
+.title-shop-dot {
+  display: none;
+}
+
+.title-shop-balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.title-shop-balance svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* The progress on a brass plaque. */
+.title-progress {
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1-5) var(--space-3);
+  border: 2px solid var(--rim-gold-deep);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 35%), transparent 50%),
+    var(--brass-face);
+  color: var(--parchment-ink);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 40%);
+  font-size: var(--title-p-stat);
+  font-weight: 800;
+}
+
+.title-progress .title-flame {
+  color: var(--enamel-terracotta-deep);
+}
+
+.title-progress .title-star svg {
+  fill: var(--rim-gold-light);
+  stroke: var(--rim-gold-deep);
+}
+
+/* Landscape: the medal and the postcard on the left, the panel on the right. */
+@media (min-aspect-ratio: 1/1) {
+  .title {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--title-p-panel));
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'postcard panel';
+    padding: var(--title-p-pad) var(--title-p-side) var(--bar-bottom);
+  }
+
+  .title-panel {
+    align-self: center;
+    justify-content: center;
+    width: auto;
+    max-height: 100%;
+  }
+
+  .title-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A computer: everything larger, and two columns of the progress. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .title {
+    align-items: stretch;
+  }
+
+  .title-panel {
+    max-height: none;
+  }
+}
+
+/* In landscape the medal lies on the corner of the postcard. */
+@media (min-aspect-ratio: 1/1) {
+  .title-avatar {
+    grid-area: postcard;
+  }
+}
+
+/* Upright, the postcard stands upright too and fills the room under the logo. */
+@media (max-aspect-ratio: 1/1) {
+  .title {
+    grid-template-rows: var(--title-p-logo) minmax(0, 1fr) auto;
+  }
+
+  .title-postcard-frame {
+    width: min(100cqw, 75cqh);
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* A narrow phone sets the plaque in two rows. */
+@media (max-width: 400px) {
+  .title-progress {
+    display: flex;
+    flex-wrap: wrap;
+    padding-block: var(--space-1);
+  }
+
+  /* Two facts a row while each fits its half, else one under another (large text). */
+  .title-progress li {
+    flex: 1 1 40%;
+    justify-content: center;
+    min-width: max-content;
+  }
+}
+
+/* At large text sizes the tiles stack, so no label spills out of its tile; the screen then scrolls. */
+@media (max-aspect-ratio: 1/1) {
+  .title-menu {
+    grid-template-columns: repeat(auto-fill, minmax(max(5.5rem, calc(33.3% - var(--title-p-tile-gap))), 1fr));
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) {
+  .title-progress {
+    padding-block: var(--space-1);
+  }
+}
+
+/* A low frame sets the object beside the name in each tile; the balance of the shop wraps under them. */
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) {
+  .title-menu .secondary.title-tile {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2px var(--space-1);
+    min-height: var(--title-p-tile);
+    padding: 2px;
+    font-size: 12px;
+  }
+}
+
+/* With the storage notice over it the smallest frame keeps everything in view: a slimmer logo and gaps. */
+@media (min-aspect-ratio: 1/1) and (max-height: 340px) {
+  .title {
+    --title-p-logo: 30px;
+    --title-p-gap: 4px;
+    --title-p-tile-gap: 4px;
+  }
+}
+
+/*
+ * The static loading screen of index.html in the same look: the dark table and the logo of the title, in the middle,
+ * so the title comes in on the same ground without a flash of another picture.
+ */
+.boot {
+  background:
+    var(--sky-veil),
+    radial-gradient(ellipse at 50% 15%, var(--title-p-glow), transparent 60%),
+    var(--wood-grain),
+    linear-gradient(180deg, var(--hud-face) 0%, var(--wood) 60%, var(--wood-deep) 100%);
+}
+
+.boot .boot-art,
+.boot .boot-route {
+  display: none;
+}
+
+.boot .boot-panel {
+  align-self: center;
+  margin: auto;
+  border: 0;
+  background: none;
+  color: var(--hud-text);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.boot .logo .logo-line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.boot .title-logo-art {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.boot .boot-panel {
+  width: min(100%, 420px);
+  overflow: visible;
+}
+
+.boot .logo {
+  width: 100%;
+}
+
+.boot .boot-status,
+.boot .boot-error p {
+  color: var(--hud-text);
+}
