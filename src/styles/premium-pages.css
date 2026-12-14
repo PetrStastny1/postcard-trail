@@ -426,8 +426,15 @@ dialog.window:not(.zoom-window) .sheet-head {
   }
 }
 
-/* A short phone held upright: sound and music share one row, so the eight travellers fit without scrolling. */
-@media (max-aspect-ratio: 1/1) and (max-height: 600px) {
+/* A phone of middle height: smaller medals, so the eight travellers fit without scrolling. */
+@media (min-height: 601px) and (max-height: 700px) {
+  .settings {
+    --traveller-medal: 44px;
+  }
+}
+
+/* A phone held upright up to middle height: sound and music share one row, so the eight travellers fit without scrolling. */
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
   .setting-group.is-audio {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -444,13 +451,22 @@ dialog.window:not(.zoom-window) .sheet-head {
 }
 
 /* Sound and music side by side on a short frame: a narrower pad, so both switches keep inside their halves. */
-@media (max-height: 600px) {
+@media (max-height: 700px) {
   .setting-group.is-audio .setting-switch {
-    padding: 0 var(--space-2) 0 var(--space-3);
+    gap: var(--space-1-5);
+    padding: 0 var(--space-1-5) 0 var(--space-2-5);
   }
 
   .setting-avatar {
     gap: var(--space-1);
+  }
+
+  .setting-avatar-name {
+    line-height: 1.1;
+  }
+
+  .traveller-grid {
+    row-gap: 2px;
   }
 }
 

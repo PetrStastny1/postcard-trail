@@ -1753,7 +1753,8 @@
 }
 
 .setting-avatar-head .section-heading {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* The name of the chosen traveller closes the rule of the heading (7:1 on the paper). */
@@ -1762,7 +1763,10 @@
   font-size: var(--type-setting-note);
   font-weight: var(--weight-label);
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: right;
+  /* A long name ("Dáma se stříbrnými vlasy") takes a second line rather than widening the window. */
+  min-width: 0;
+  max-width: 60%;
 }
 
 /* Eight medals in two rows of four, each a whole touch target. */
