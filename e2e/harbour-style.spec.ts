@@ -27,14 +27,15 @@ async function luminanceOf(page: Page, selector: string, property: 'backgroundCo
   }, property)
 }
 
-/** The game's scene frame (variant B): rounded corners and a white ring of 3 px, over a shadow that lifts it off the backdrop. */
+/** The game's scene frame (player look): a postcard with small rounded corners and a white edge of 6 px, over a shadow that lifts it off the backdrop. */
 async function expectSceneRing(page: Page, selector: string) {
   const look = await page.locator(selector).first().evaluate((node) => {
     const style = getComputedStyle(node)
     return { radius: parseFloat(style.borderTopLeftRadius), shadow: style.boxShadow }
   })
-  expect(look.radius, selector).toBeGreaterThanOrEqual(20)
-  expect(look.shadow, selector).toContain('rgba(255, 255, 255, 0.9) 0px 0px 0px 3px')
+  expect(look.radius, selector).toBe(10)
+  expect(look.shadow, selector).toContain('rgb(255, 255, 255) 0px 0px 0px 6px')
+  expect(look.shadow, selector).toContain('rgba(18, 50, 77, 0.55)')
 }
 
 /** A postcard or scene in a window (STYLE § Mapa a detail města): a white ring of 3 px, a hairline and a soft shadow, no gold line or mat. */

@@ -346,6 +346,7 @@
   --scene-ring: 6px; /* the airmail ring of the frame appearance */
   --scene-min: 96px;
   --scene-phone-room: 500px; /* the height a phone held upright keeps for everything but the scene */
+  --postcard-lift: 4px; /* taken from between the bar and the trail on a phone held upright, for the room above the postcard */
   --scene-floor: max(200px, calc(100dvh - 580px)); /* the least scene a long question leaves; a scene already under it stays as it is */
   --compact-type-choice: 16px;
   --compact-leading-choice: 1.1;
@@ -381,6 +382,32 @@
   --coin-wallet: 22px;
   --spinner: 22px;
   --spinner-stroke: 3px;
+}
+
+/*
+ * The player look of the game screen (feat/player-look): a bright, calm screen for a wide casual audience. The scene is
+ * a postcard with a white edge, the choices are light blue tiles with dark text and a firm lower edge, the helps are
+ * neutral and only the verdict is green or red. The blurred scene behind is washed light, and nothing on the screen
+ * blurs what is behind it, which is slow on weak phones.
+ */
+:root {
+  --choice-face: #dcebf5;
+  --choice-ink: #12324d; /* 10.9:1 on the face */
+  --choice-rim: rgb(255 255 255 / 90%);
+  --choice-ledge: #6a90b0;
+  --choice-key: #1f5f8a; /* the number's disc; white on it is 6.9:1 */
+  --choice-hover: #e8f2f9;
+  --lifeline-rim: #1f5f8a; /* the blue line of the neutral helps */
+  --play-glass: rgb(255 255 255 / 94%);
+  --play-veil: linear-gradient(180deg, rgb(255 255 255 / 38%), rgb(236 245 251 / 18%) 45%, rgb(18 50 77 / 30%));
+  --play-backdrop-blur: blur(30px) saturate(1.25) brightness(1.08);
+  --postcard-edge: 6px; /* the white edge of the scene */
+  --postcard-corner: 10px;
+  --postcard-tilt: 2.2deg; /* the postcard lying under the scene */
+  --postcard-under: #fbf7ef;
+  --shadow-postcard-under: 0 6px 14px -6px rgb(18 50 77 / 45%);
+  --shadow-postcard: 0 18px 30px -14px rgb(18 50 77 / 55%), 0 2px 6px rgb(18 50 77 / 18%);
+  --shadow-tile: 0 8px 14px -10px rgb(18 50 77 / 60%);
 }
 
 /* A narrow phone (up to 389 px): two helps with their prices and the time share the row. */

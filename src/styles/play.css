@@ -36,6 +36,11 @@
  * question (questionFit.ts); never on the state.
  */
 .play {
+  /* The player look: solid light glass instead of blur behind every chip, and a light wash over the scene behind. */
+  --glass: var(--play-glass);
+  --glass-blur: none;
+  --backdrop-veil: var(--play-veil);
+  --backdrop-blur: var(--play-backdrop-blur);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -111,6 +116,7 @@
   --face: var(--sheet);
   --rim: var(--sheet);
   --ledge-color: var(--ledge-white);
+  --drop: 0 0 0 transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -122,7 +128,9 @@
   border-radius: var(--radius-full);
   background: var(--face);
   color: var(--ink);
-  box-shadow: 0 var(--ledge) 0 var(--ledge-color);
+  box-shadow:
+    0 var(--ledge) 0 var(--ledge-color),
+    var(--drop);
   font-size: var(--type-control);
   font-weight: var(--weight-control);
   line-height: var(--leading-tight);
@@ -135,7 +143,9 @@
   .play .play-button:not(:disabled):hover,
   .game-window .play-button:not(:disabled):hover {
     transform: translateY(calc(var(--lift) * -1));
-    box-shadow: 0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-color);
+    box-shadow:
+      0 calc(var(--ledge) + var(--lift)) 0 var(--ledge-color),
+      var(--drop);
   }
 }
 
@@ -166,6 +176,7 @@
 .game-window .play-button:focus-visible {
   box-shadow:
     0 var(--ledge) 0 var(--ledge-color),
+    var(--drop),
     var(--focus-halo-b);
 }
 
@@ -727,11 +738,12 @@
   max-width: 100%;
   aspect-ratio: 1;
   margin: 0;
-  border-radius: var(--radius-scene);
+  border-radius: var(--postcard-corner);
   background: var(--sheet);
+  /* A postcard: a white edge round the picture, laid on the screen with a soft shadow. */
   box-shadow:
-    0 0 0 var(--scene-rim) var(--tile-rim),
-    var(--shadow-scene);
+    0 0 0 var(--postcard-edge) var(--sheet),
+    var(--shadow-postcard);
 }
 
 .scene-art {
@@ -750,6 +762,22 @@
     filter: brightness(1.5);
     transform: scale(1.04);
   }
+}
+
+/*
+ * A second postcard lies askew under the scene, so the picture reads as a postcard on a table while the picture itself
+ * stays straight and whole. Painted inside the frame's own layer, under the picture and its chips; it moves no box.
+ */
+.play[data-frame='white-border'] .scene-frame::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--postcard-edge) * -1);
+  z-index: -1;
+  border-radius: var(--postcard-corner);
+  background: var(--postcard-under);
+  box-shadow: var(--shadow-postcard-under);
+  rotate: var(--postcard-tilt);
+  pointer-events: none;
 }
 
 /* The gallery frame of the illustrations outside the game (question detail, collection, summary), which still wear it. */
@@ -779,7 +807,7 @@
   position: absolute;
   inset: calc(var(--scene-ring) * -1);
   z-index: -1;
-  border-radius: calc(var(--radius-scene) + var(--scene-ring));
+  border-radius: calc(var(--postcard-corner) + var(--scene-ring));
   background: var(--airmail);
 }
 
@@ -1065,15 +1093,16 @@
 }
 
 .play .play-button.choice {
-  --face: var(--tile);
-  --rim: var(--tile-rim);
-  --ledge-color: var(--tile-ledge);
+  --face: var(--choice-face);
+  --rim: var(--choice-rim);
+  --ledge-color: var(--choice-ledge);
+  --drop: var(--shadow-tile);
   justify-content: flex-start;
   gap: var(--key-gap);
   height: 100%;
   padding: var(--tile-padding);
   border-radius: var(--radius-tile);
-  color: var(--on-fill);
+  color: var(--choice-ink);
   font-size: var(--type-choice);
   line-height: var(--leading-choice);
   text-align: left;
@@ -1086,8 +1115,8 @@
   width: var(--key);
   height: var(--key);
   border-radius: 50%;
-  background: var(--on-fill);
-  color: var(--tile);
+  background: var(--choice-key);
+  color: var(--on-fill);
   font-family: var(--font-display);
   font-size: var(--type-key);
   font-weight: 700;
@@ -1175,13 +1204,28 @@
  * never moves between the question and the answer. A placeholder's description comes on top of that room.
  */
 @media (max-aspect-ratio: 1/1) {
+  /*
+   * The player look: the postcard first, then the question right above the choices, so the eye goes from the picture to
+   * the question to the answers, and the thumb finds the answers under the question it has just read.
+   */
   .play-main {
     --scene-room: min(calc(100vw - 2 * var(--bar-side)), calc(100dvh - var(--scene-phone-room)));
     grid-template-rows:
-      minmax(min-content, max-content)
       calc(max(var(--scene-min), min(var(--scene-room), var(--scene-floor)), var(--scene-room) - var(--scene-cut, 0px)) + var(--caption-room, 0px))
+      minmax(min-content, max-content)
       auto
       minmax(min-content, max-content);
+    grid-template-areas: 'scene' 'card' 'choices' 'bar';
+    /*
+     * Room above the postcard for its white edge and the card under it, which the stage's scroll box would cut off. It
+     * comes from the bar's lower padding and a little of the gap over the trail, so the screen keeps its height.
+     */
+    padding-top: calc(var(--bar-gap) + var(--postcard-lift));
+  }
+
+  .play-bar {
+    row-gap: calc(var(--bar-gap) - var(--postcard-lift));
+    padding-bottom: 0;
   }
 
   /* The card holds the room of both its sides, so turning it to the result moves nothing. */
@@ -1321,6 +1365,7 @@
   --face: transparent;
   --rim: transparent;
   --ledge-color: transparent;
+  --drop: 0 0 0 transparent;
   color: transparent;
   outline: var(--border) dashed var(--removed-edge);
   outline-offset: calc(var(--border) * -1);
@@ -1350,7 +1395,9 @@
   gap: var(--space-2);
 }
 
+/* The helps are neutral, white with a blue line: green and red belong to the verdict only. */
 .play .play-button.lifeline {
+  --rim: var(--lifeline-rim);
   min-width: var(--lifeline-min);
   padding: 0 var(--lifeline-pad);
 }
@@ -2166,10 +2213,10 @@ dialog.window.zoom-window::backdrop {
   display: block;
   width: min(100cqw, 100cqh);
   aspect-ratio: 1;
-  border-radius: var(--radius-scene);
+  border-radius: var(--postcard-corner);
   box-shadow:
-    0 0 0 var(--scene-rim) var(--tile-rim),
-    var(--shadow-scene);
+    0 0 0 var(--postcard-edge) var(--sheet),
+    var(--shadow-postcard);
   object-fit: contain;
 }
 

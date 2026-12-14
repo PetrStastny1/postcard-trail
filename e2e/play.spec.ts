@@ -231,7 +231,7 @@ test('a final scene, not listed in placeholders.json, has no description under i
   await expect(page.locator('.scene-art')).toHaveAttribute('alt', seededStops[0].sceneAlt.en)
   await expect(page.locator('.scene-caption')).toHaveCount(0)
   await page.locator('.scene-frame .zoom-button').click()
-  await expect(page.locator('dialog[open] .zoom-art')).toHaveCSS('border-radius', '24px')
+  await expect(page.locator('dialog[open] .zoom-art')).toHaveCSS('border-radius', '10px')
   await expect(page.locator('dialog[open] .scene-caption')).toHaveCount(0)
 })
 
