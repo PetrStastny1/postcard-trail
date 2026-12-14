@@ -1392,6 +1392,11 @@
   --avatar-sky: #14233a; /* the navy round the disc of the clips */
   --avatar-clip-zoom: 1.18; /* 420 / 356: the clip's disc to the medal */
 
+  /* A traveller's medal in the choice of settings, the ring round the chosen one and its check. */
+  --traveller-medal: 52px;
+  --traveller-ring: 3px;
+  --traveller-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf3e1' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+
   /* Sizes of a phone held upright; the avatar's scale is its size over the 480 px stage of the rig. */
   --avatar-size: 64px;
   --hud-height: 34px;

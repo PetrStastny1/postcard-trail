@@ -1,6 +1,7 @@
 import type { SettingsChange } from '../app/settings.ts'
 import type { Locale } from '../content/types.ts'
-import { avatarCharacters, avatarPoster } from '../game/render/avatar.ts'
+import type { TravellerId } from '../game/logic/travellers.ts'
+import { avatarCharacters, createAvatar } from '../game/render/avatar.ts'
 import type { Settings } from '../game/storage/playerSaveSchema.ts'
 import { t, type MessageKey } from '../i18n/index.ts'
 import { element, icon } from './element.ts'
@@ -12,6 +13,8 @@ export interface SettingsOptions {
   onChange(change: SettingsChange): void
   onClose(): void
   onHome(): void
+  /** Less motion is asked for: a chosen traveller keeps the poster and plays no preview. */
+  reducedMotion(): boolean
 }
 
 type SwitchSetting = 'soundEnabled' | 'musicEnabled' | 'vibrationEnabled' | 'reducedMotion' | 'untimed'
@@ -44,8 +47,51 @@ const languages: { locale: Locale; label: MessageKey }[] = [
 
 export const settingsTitleId = 'settings-title'
 
+/** A traveller just chosen: the window drawn again for the choice plays the hat of that one as its preview. */
+let previewPending: TravellerId | null = null
+
+/** The eight travellers as medals in a grid; the chosen one is pressed, and a tap on any plays its hat as a preview. */
+function travellerChoice(chosen: TravellerId, onChange: (change: SettingsChange) => void, reducedMotion: () => boolean): HTMLElement {
+  const preview = previewPending === chosen
+  previewPending = null
+  const medals = avatarCharacters.map((character) => {
+    const avatar = createAvatar({ playSlap: () => undefined, reducedMotion }, character)
+    const button = element(
+      'button',
+      {
+        class: 'traveller-choice',
+        type: 'button',
+        'aria-pressed': String(character === chosen),
+        'aria-label': t(`avatar.${character}`),
+        'data-focus-id': `settings-avatar-${character}`,
+        'data-traveller': character,
+      },
+      avatar.element,
+    )
+    button.addEventListener('click', () => {
+      if (character === chosen) return avatar.react('gameEnd')
+      previewPending = character
+      onChange({ traveller: character })
+    })
+    if (preview && character === chosen) requestAnimationFrame(() => avatar.react('gameEnd'))
+    return button
+  })
+  return element(
+    'div',
+    { class: 'setting-avatar', role: 'group', 'aria-labelledby': 'settings-avatar' },
+    element(
+      'div',
+      { class: 'setting-avatar-head' },
+      element('h3', { id: 'settings-avatar', class: 'section-heading' }, t('settings.avatar')),
+      // The pressed medal already says who is chosen to a screen reader; the name is for the eye.
+      element('span', { class: 'setting-avatar-name', 'aria-hidden': 'true' }, t(`avatar.${chosen}`)),
+    ),
+    element('div', { class: 'traveller-grid' }, ...medals),
+  )
+}
+
 /** The settings window content: the bar and the options. Every control applies its change at once. */
-export function settingsWindow({ settings, onChange, onClose, onHome }: SettingsOptions): HTMLElement[] {
+export function settingsWindow({ settings, onChange, onClose, onHome, reducedMotion }: SettingsOptions): HTMLElement[] {
   const languageButtons = languages.map(({ locale, label }) => {
     const button = element(
       'button',
@@ -81,26 +127,13 @@ export function settingsWindow({ settings, onChange, onClose, onHome }: Settings
     ),
   )
 
-  // The travellers with a finished figure; the photographer is the only one so far, so she is always the chosen one.
-  const travellers = element(
+  const travellers = travellerChoice(settings.traveller, onChange, reducedMotion)
+  // Two columns on a phone on its side, one column of all four parts otherwise; the order of reading is the same.
+  const body = element(
     'div',
-    { class: 'setting-avatar', role: 'group', 'aria-labelledby': 'settings-avatar' },
-    element('h3', { id: 'settings-avatar', class: 'section-heading' }, t('settings.avatar')),
-    element(
-      'div',
-      { class: 'setting-choices' },
-      ...avatarCharacters.map((character) =>
-        element(
-          'button',
-          { class: 'setting-choice avatar-choice', type: 'button', 'aria-pressed': 'true', 'data-focus-id': `settings-avatar-${character}` },
-          element('img', { class: 'avatar-choice-face', src: avatarPoster(character), alt: '' }),
-          t(`avatar.${character}`),
-        ),
-      ),
-    ),
-    element('p', { class: 'setting-note' }, t('settings.avatarNote')),
+    { class: 'window-body' },
+    element('div', { class: 'settings' }, element('div', { class: 'settings-column' }, travellers, language), element('div', { class: 'settings-column' }, ...groups)),
   )
-  const body = element('div', { class: 'window-body' }, element('div', { class: 'settings' }, travellers, language, ...groups))
   markMoreContent(body)
   return [sheetHeader({ titleId: settingsTitleId, title: t('settings.title'), onClose, onHome }), body]
 }

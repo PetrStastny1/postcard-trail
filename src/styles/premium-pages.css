@@ -419,12 +419,49 @@ dialog.window:not(.zoom-window) .sheet-head {
     margin-top: 0;
     font-size: 12px;
   }
+
+  /* The travellers' medals at the smallest whole touch target. */
+  .settings {
+    --traveller-medal: 40px;
+  }
+}
+
+/* A short phone held upright: sound and music share one row, so the eight travellers fit without scrolling. */
+@media (max-aspect-ratio: 1/1) and (max-height: 600px) {
+  .setting-group.is-audio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .setting-group.is-audio > li {
+    background: none;
+  }
+
+  .setting-group.is-audio > li + li {
+    background: linear-gradient(var(--separator), var(--separator)) left center / var(--hairline) calc(100% - 2 * var(--space-3)) no-repeat;
+  }
+
+}
+
+/* Sound and music side by side on a short frame: a narrower pad, so both switches keep inside their halves. */
+@media (max-height: 600px) {
+  .setting-group.is-audio .setting-switch {
+    padding: 0 var(--space-2) 0 var(--space-3);
+  }
+
+  .setting-avatar {
+    gap: var(--space-1);
+  }
 }
 
 /* Settings on a phone on its side: the traveller and the language beside the switches. */
 @media (min-aspect-ratio: 1/1) and (max-height: 520px) {
   dialog.window.settings-window {
     --window-width: 44rem;
+  }
+
+  dialog.window.settings-window > .window-body {
+    padding-bottom: var(--space-3);
   }
 
   .settings {
@@ -434,21 +471,10 @@ dialog.window:not(.zoom-window) .sheet-head {
     gap: var(--space-2) var(--space-3);
   }
 
-  .settings > :is(.setting-avatar, .setting-language) {
-    grid-column: 1;
-  }
-
-  .settings > .setting-group {
-    grid-column: 2;
-  }
-
-  .settings > .setting-group.is-audio {
-    grid-column: 1;
-  }
-
-  .settings > .setting-group.is-comfort {
-    grid-column: 2;
-    grid-row: 1 / span 3;
+  .settings-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
   }
 }
 
@@ -457,11 +483,4 @@ dialog.window:not(.zoom-window) .sheet-head {
   background: var(--parchment-light);
   color: var(--parchment-ink);
   font-family: var(--font-text);
-}
-
-/* The note under the traveller is read on the paper of the window (7:1). */
-.setting-avatar .setting-note {
-  margin: var(--space-1) 0 0;
-  padding: 0 var(--space-2);
-  color: var(--parchment-soft-ink);
 }

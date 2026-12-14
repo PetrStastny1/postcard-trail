@@ -4,6 +4,7 @@ import { collection, stakeFor } from '../game/logic/collection.ts'
 import { utcDateOf } from '../game/logic/daily.ts'
 import type { GameQuestion, GameState } from '../game/logic/game.ts'
 import { elsewhereTitleId, elsewhereWindow, pauseTitleId, pauseWindow, zoomTitleId, zoomWindow } from '../game/render/playDialogs.ts'
+import { prefetchClips } from '../game/render/avatar.ts'
 import { createPlayScreen, type FlightCity, type PlayHud, type PlayScene, type PlayStake } from '../game/render/playScreen.ts'
 import { canUseSkip, currentStop, helpOffer, type QuestionHelp } from '../game/logic/run.ts'
 import { ownsActiveGame, playerSaveKeys } from '../game/storage/playerSaveSchema.ts'
@@ -227,6 +228,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
       appearance,
       fiftyFiftyHint: hintVisible,
       skipHint: skipHintVisible,
+      traveller: session.settings.traveller,
     })
     scheduleTick()
   }
@@ -345,6 +347,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     controller.sceneReady()
     const nextQuestion = controller.game.stops[controller.game.stopIndex + 1]
     if (nextQuestion) preloadScene(routeStop(nextQuestion))
+    prefetchClips(session.settings.traveller)
     // A pause opened while the scene loaded offered no skip, since only a question can be skipped; now it can.
     if (pauseDialog) redrawPause()
     // A restored run comes back paused and waits in the pause window.

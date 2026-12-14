@@ -16,6 +16,7 @@ import {
 } from '../logic/playerProgress.ts'
 import { dailyRewardSeries, mergeWallet, type DailyClaim, type GameCoins, type Wallet } from '../logic/rewards.ts'
 import type { DailyRunInfo, HelpAttempt, PlayState, PlayStop, QuestionHelp, RunPhase, StopOutcome, StopResult } from '../logic/run.ts'
+import { defaultTraveller, isTraveller, type TravellerId } from '../logic/travellers.ts'
 import { decodeSection } from './sectionStore.ts'
 
 const dailyQuestionCount = dailySlotLevels.length
@@ -68,6 +69,8 @@ export interface Settings {
   untimed: boolean
   /** One-time hints the player has already seen. */
   shownHintIds: string[]
+  /** The avatar. A save from before the choice of travellers has none and gets the default. */
+  traveller: TravellerId
 }
 
 export const defaultSettings: Settings = {
@@ -79,6 +82,7 @@ export const defaultSettings: Settings = {
   reducedMotion: false,
   untimed: false,
   shownHintIds: [],
+  traveller: defaultTraveller,
 }
 
 /** The single game of the device and the tab that last explicitly started or resumed it. */
@@ -98,7 +102,7 @@ export interface RouteMigration {
  */
 export function parseSettings(data: unknown, fallbackLocale: Locale = defaultSettings.locale): Settings {
   const fields = isRecord(data) ? data : {}
-  const { locale, soundEnabled, musicEnabled, volume, vibrationEnabled, reducedMotion, untimed, shownHintIds } = fields
+  const { locale, soundEnabled, musicEnabled, volume, vibrationEnabled, reducedMotion, untimed, shownHintIds, traveller } = fields
   return {
     locale: locale === 'en' || locale === 'cs' ? locale : fallbackLocale,
     soundEnabled: typeof soundEnabled === 'boolean' ? soundEnabled : defaultSettings.soundEnabled,
@@ -108,6 +112,7 @@ export function parseSettings(data: unknown, fallbackLocale: Locale = defaultSet
     reducedMotion: typeof reducedMotion === 'boolean' ? reducedMotion : defaultSettings.reducedMotion,
     untimed: typeof untimed === 'boolean' ? untimed : defaultSettings.untimed,
     shownHintIds: isStringArray(shownHintIds) ? [...new Set(shownHintIds)] : [...defaultSettings.shownHintIds],
+    traveller: isTraveller(traveller) ? traveller : defaultSettings.traveller,
   }
 }
 

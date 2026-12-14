@@ -319,6 +319,12 @@
   "play.seriesSpoken": "Daily reward series: {days} of {total} days claimed",
   "play.avatar": "Choose your traveller",
   "settings.avatar": "Traveller",
-  "settings.avatarNote": "More travellers are on their way.",
-  "avatar.fotografka": "Photographer"
+  "avatar.fotografka": "Photographer",
+  "avatar.pilotka": "Aviator",
+  "avatar.batuzkar": "Backpacker",
+  "avatar.profesor": "Professor",
+  "avatar.dama-satek": "Lady in a Scarf",
+  "avatar.cestovatel": "Wanderer",
+  "avatar.strib-dama": "Silver Lady",
+  "avatar.trpaslik": "Gnome"
 }

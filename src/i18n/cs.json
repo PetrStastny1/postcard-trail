@@ -319,6 +319,12 @@
   "play.seriesSpoken": "Série denních odměn: vyzvednuto {days} ze {total} dnů",
   "play.avatar": "Vybrat cestovatele",
   "settings.avatar": "Cestovatel",
-  "settings.avatarNote": "Další cestovatelé brzy přibudou.",
-  "avatar.fotografka": "Fotografka"
+  "avatar.fotografka": "Fotografka",
+  "avatar.pilotka": "Pilotka",
+  "avatar.batuzkar": "Batůžkář",
+  "avatar.profesor": "Profesor",
+  "avatar.dama-satek": "Dáma v šátku",
+  "avatar.cestovatel": "Cestovatel",
+  "avatar.strib-dama": "Dáma se stříbrnými vlasy",
+  "avatar.trpaslik": "Trpaslík"
 }
