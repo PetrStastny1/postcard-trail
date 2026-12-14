@@ -19,7 +19,8 @@
 
 /* Buttons: gold enamel for the one main action, paper enamel with a gold rim for the others. */
 :is(.primary, .secondary):not(.play-button) {
-  border-color: var(--rim-gold);
+  --rim: var(--rim-gold-deep);
+  border-color: var(--rim);
   background:
     linear-gradient(180deg, rgb(255 255 255 / 45%) 0 8%, transparent 40%, rgb(90 58 26 / 8%)),
     var(--face);
@@ -71,4 +72,10 @@ dialog.window:not(.zoom-window) {
   color: var(--parchment-ink);
   font-family: var(--font-premium);
   font-weight: 800;
+}
+
+/* Every window but the enlarged scene stays inside the safe areas of the phone (tokens.css § Safe areas). */
+dialog.window:not(.zoom-window) {
+  inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 2 * var(--window-margin, var(--space-2)));
 }

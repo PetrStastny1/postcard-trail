@@ -47,6 +47,7 @@
 
 /* The avatar is the button to the choice of the traveller. */
 .avatar-button {
+  position: relative;
   display: grid;
   place-items: center;
   width: var(--avatar-size);
@@ -58,6 +59,11 @@
   border-radius: 50%;
   background: none;
   cursor: pointer;
+}
+
+/* Its focus ring lies over the counters beside it. */
+.avatar-button:focus-visible {
+  z-index: 3;
 }
 
 /* The figure is drawn on a 480 × 480 stage and scaled to the medal. */
@@ -948,7 +954,7 @@
     align-items: center;
     column-gap: var(--premium-gap);
     row-gap: 2px;
-    padding-top: max(4px, env(safe-area-inset-top));
+    padding-top: 10px;
     padding-bottom: 2px;
   }
 
@@ -1091,6 +1097,15 @@
   .play .play-count {
     margin-left: 0;
     font-size: 13px;
+    white-space: normal;
+  }
+
+  /* A paid help stacks its name over its price, so both helps, the city and the time share the strip. */
+  .play .play-button.lifeline.is-paid {
+    flex-direction: column;
+    gap: 0;
+    padding-inline: var(--space-2);
+    line-height: 1.1;
   }
 
   .play-main {
@@ -1278,15 +1293,19 @@
 
   .play .play-pill {
     gap: var(--space-1);
-    padding-inline: var(--space-2);
+    min-height: 0;
+    padding: 2px var(--space-1-5);
+    line-height: 1;
   }
 
   .play .play-city {
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.05;
   }
 
   .play .play-count {
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 1.05;
   }
 
   .play .choice-icon {
@@ -1319,7 +1338,7 @@
     --panel-width: clamp(26rem, 36vw, 36rem);
     --panel-min: var(--panel-width);
     --scene-room: min(
-      calc(100dvh - env(safe-area-inset-top) - var(--bar-height) - var(--bar-gap) - var(--bar-bottom)),
+      calc(100dvh - var(--safe-top) - var(--safe-bottom) - var(--bar-height) - var(--bar-gap) - var(--bar-bottom)),
       calc(100vw - 2 * var(--bar-side) - var(--col-gap) - var(--panel-min))
     );
     --scene: max(min(var(--scene-room), var(--scene-floor)), var(--scene-room) - var(--scene-cut, 0px));
@@ -1534,6 +1553,17 @@
   }
 }
 
+/* A computer: a question that does not fit in full first gives up the series, then the height of the enamel. */
+@media (min-aspect-ratio: 1/1) and (min-width: 1024px) and (min-height: 700px) {
+  .play:not([data-tiles='full']) .daily-series {
+    display: none;
+  }
+
+  .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
+    --enamel-height: var(--enamel-height-compact);
+  }
+}
+
 /* ---------- Low landscape frames: the layout of play.css in the new materials ---------- */
 
 @media (min-aspect-ratio: 1/1) and (not ((min-width: 1024px) and (min-height: 700px))) {
@@ -1556,6 +1586,7 @@
     height: 100%;
     min-height: 0;
     padding: var(--tile-padding);
+    border-width: var(--border);
     border-radius: var(--radius-tile);
     font-family: var(--font-text);
     font-size: var(--type-choice);
@@ -1598,6 +1629,25 @@
 
   .play .play-button.next {
     font-size: var(--type-primary);
+  }
+
+  /* The ribbon keeps the measure of the card of play.css: a narrow paper edge and its padding. */
+  .play .card {
+    border-width: 3px var(--space-3);
+    border-image-width: 3px var(--space-3);
+    padding: var(--card-pad);
+  }
+
+  .play .card-ask {
+    padding-left: 0;
+  }
+
+  .play .card-ask::before {
+    display: none;
+  }
+
+  .play .question {
+    text-align: left;
   }
 }
 

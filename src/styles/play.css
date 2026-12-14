@@ -260,7 +260,7 @@
   align-items: center;
   column-gap: var(--bar-gap);
   row-gap: var(--bar-gap);
-  padding: env(safe-area-inset-top) max(var(--bar-side), env(safe-area-inset-right)) var(--bar-gap) max(var(--bar-side), env(safe-area-inset-left));
+  padding: 0 var(--bar-side) var(--bar-gap) var(--bar-side);
 }
 
 .play-bar > [data-focus-id='play-leave'] {
@@ -476,7 +476,7 @@
   grid-template-areas: 'card' 'scene' 'choices' 'bar';
   gap: var(--bar-gap);
   min-height: 0;
-  padding: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
+  padding: 0 var(--bar-side) var(--bar-bottom) var(--bar-side);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: none;
@@ -1547,7 +1547,7 @@
 
   .play-main {
     --scene-room: min(
-      calc(100dvh - env(safe-area-inset-top) - var(--bar-height) - var(--bar-gap) - var(--bar-bottom)),
+      calc(100dvh - var(--safe-top) - var(--safe-bottom) - var(--bar-height) - var(--bar-gap) - var(--bar-bottom)),
       calc(100vw - 2 * var(--bar-side) - var(--col-gap) - var(--panel-min))
     );
     --scene: max(min(var(--scene-room), var(--scene-floor)), var(--scene-room) - var(--scene-cut, 0px));
@@ -1748,7 +1748,7 @@
   grid-area: 2 / 1;
   z-index: 1;
   min-height: 0;
-  margin: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
+  margin: 0 var(--bar-side) var(--bar-bottom) var(--bar-side);
   overflow: hidden;
   border-radius: var(--radius-scene);
   background: var(--sea);
@@ -2057,7 +2057,7 @@ dialog.window.zoom-window[open] {
   height: 100dvh;
   max-height: 100dvh;
   margin: 0;
-  padding: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
+  padding: 0 calc(var(--bar-side) + var(--safe-right)) calc(var(--bar-bottom) + var(--safe-bottom)) calc(var(--bar-side) + var(--safe-left));
   border-radius: 0;
   background: var(--scrim);
   -webkit-backdrop-filter: var(--zoom-blur);
@@ -2086,7 +2086,7 @@ dialog.window.zoom-window::backdrop {
   align-items: center;
   gap: var(--bar-gap);
   min-height: var(--bar-height);
-  padding: env(safe-area-inset-top) 0 0;
+  padding: var(--safe-top) 0 0;
   border: 0;
   background: none;
 }

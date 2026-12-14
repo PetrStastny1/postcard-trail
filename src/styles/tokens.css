@@ -323,7 +323,7 @@
   --bar-side: 16px;
   --bar-gap: 10px;
   --bar-height: 64px;
-  --bar-bottom: max(12px, env(safe-area-inset-bottom));
+  --bar-bottom: 12px;
   --pill-height: 48px;
   --trail-height: 40px;
   --route-dot: 24px;
@@ -408,7 +408,7 @@
   :root {
     --bar-gap: 8px;
     --bar-height: 48px;
-    --bar-bottom: max(8px, env(safe-area-inset-bottom));
+    --bar-bottom: 8px;
     --pill-height: 44px;
     --trail-height: 32px;
     --route-dot: 20px;
@@ -439,7 +439,7 @@
   :root {
     --bar-gap: 8px;
     --bar-height: 60px;
-    --bar-bottom: max(10px, env(safe-area-inset-bottom));
+    --bar-bottom: 10px;
     --pill-height: 44px;
     --route-dot: 18px;
     --route-dot-now: 24px;
@@ -492,7 +492,7 @@
 @media (min-aspect-ratio: 1/1) and (max-height: 380px) {
   :root {
     --bar-height: 48px;
-    --bar-bottom: max(8px, env(safe-area-inset-bottom));
+    --bar-bottom: 8px;
     --card-pad: 8px 12px 12px;
     --col-gap: 12px;
     --panel-min: 316px;
@@ -1424,6 +1424,7 @@
   --choices-width: 300px;
   --premium-scene-floor: calc(100dvh - 526px); /* the least postcard with its mat on a phone held upright */
   --enamel-gap: 4px;
+  --enamel-height-compact: 48px; /* a computer's enamel for a long question */
 }
 
 /* A short phone: a slimmer bar and strip. */
@@ -1514,4 +1515,16 @@
   --parchment-edge: rgb(90 58 26 / 60%); /* 3:1 on the paper (WCAG 1.4.11) */
   --parchment-separator: rgb(90 58 26 / 16%);
   --premium-veil: linear-gradient(180deg, rgb(31 18 10 / 20%), rgb(31 18 10 / 55%));
+}
+
+/*
+ * Safe areas: the cut-outs, rounded corners and home bar of a phone in full screen. #app keeps all of its screens inside
+ * them, and the windows keep inside them too. In a portal's frame the insets are 0, so the minimum top keeps air above
+ * the bar anyway. The e2e tests set these four properties to simulate a phone (e2e/safe-area.spec.ts).
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }

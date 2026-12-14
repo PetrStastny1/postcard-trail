@@ -12,7 +12,7 @@
   flex-direction: column;
   gap: var(--summary-gap);
   height: 100%;
-  padding: 0 max(var(--bar-side), env(safe-area-inset-right)) var(--bar-bottom) max(var(--bar-side), env(safe-area-inset-left));
+  padding: 0 var(--bar-side) var(--bar-bottom) var(--bar-side);
   overflow: clip;
   background: var(--backdrop-fallback);
   color: var(--ink);
@@ -61,7 +61,7 @@
   align-items: center;
   gap: var(--bar-gap);
   min-height: var(--bar-height);
-  padding-top: env(safe-area-inset-top);
+  padding-top: 0;
 }
 
 /* As wide as × on the right too, so the pill stands in the middle of the screen. The narrowest phones have no room. */
