@@ -133,3 +133,36 @@
     font-size: 12px;
   }
 }
+
+/*
+ * Upright, up to four new pieces show as stickers above the buttons; from five on the ribbon keeps two and "+N", the
+ * others stay for a screen reader, so the summary never scrolls.
+ */
+@media (orientation: portrait) {
+  .summary-gains:has(> .summary-gain:nth-child(5)) {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-1-5);
+  }
+
+  .summary-gains:has(> .summary-gain:nth-child(5)) .summary-gain:nth-child(n + 3) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .summary-gains:has(> .summary-gain:nth-child(5)) .summary-gain-more {
+    display: grid;
+    flex: none;
+    place-items: center;
+    align-self: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--parchment-light);
+    color: var(--parchment-ink);
+    font-weight: var(--weight-heavy);
+  }
+}

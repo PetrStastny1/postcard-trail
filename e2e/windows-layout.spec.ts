@@ -145,28 +145,33 @@ test('the 44 px check measures the map targets, city rows, cards and window butt
 })
 
 for (const size of [...d1Sizes, { width: 390, height: 844 }, { width: 1440, height: 900 }] as const) {
-  test(`${size.width} × ${size.height}: the panel of the static loading stands where the panel of the title stands`, async ({ page }) => {
+  // The premium look (docs/design/approved-premium/): the static loading screen lies on the dark table of the title and
+  // shows the same logo picture, so the title comes in on the same ground; its text is readable on that ground.
+  test(`${size.width} × ${size.height}: the static loading shows the logo of the title on the same table`, async ({ page }) => {
     await page.setViewportSize(size)
-    const panel = (selector: string) =>
-      page.locator(selector).evaluate((node) => {
-        const box = node.getBoundingClientRect()
-        const style = getComputedStyle(node)
-        return { left: box.left, width: box.width, middle: box.top + box.height / 2, bottom: box.bottom, radius: style.borderRadius, padding: style.padding }
-      })
+    const look = (ground: string, logo: string) =>
+      page.evaluate(
+        ([groundSelector, logoSelector]) => {
+          const art = document.querySelector<HTMLImageElement>(logoSelector) as HTMLImageElement
+          const box = art.getBoundingClientRect()
+          return { ground: getComputedStyle(document.querySelector(groundSelector) as Element).backgroundImage, logo: new URL(art.src).pathname, shown: box.width > 100 && box.top >= 0 && box.bottom <= innerHeight }
+        },
+        [ground, logo] as const,
+      )
     await page.route('**/src/main.ts*', () => undefined)
     await page.goto('/', { waitUntil: 'commit' })
     await expect(page.locator('#boot')).toHaveAttribute('data-state', 'loading')
-    const loading = await panel('.boot-panel')
+    await expect(page.locator('.boot .title-logo-art')).toBeVisible()
+    const loading = await look('.boot', '.boot .title-logo-art')
+    await expect(page.locator('.boot-status')).toBeVisible()
     await page.unroute('**/src/main.ts*')
     await seedStorage(page, { 'route-migration': { formatNoticePending: false } })
     await page.goto('/')
     await expect(page.locator('.title-panel')).toBeVisible()
-    const title = await panel('.title-panel')
-    expect(loading.left).toBeCloseTo(title.left, 0)
-    expect(loading.width).toBeCloseTo(title.width, 0)
-    expect([loading.radius, loading.padding]).toEqual([title.radius, title.padding])
-    // The phone's panel stands on the bottom edge, a landscape frame's in the middle.
-    if (size.width < size.height) expect(loading.bottom).toBeCloseTo(title.bottom, 0)
-    else expect(loading.middle).toBeCloseTo(title.middle, 0)
+    const title = await look('.title', '.title .title-logo-art')
+    expect(loading.logo).toBe(title.logo)
+    expect(loading.ground).toBe(title.ground)
+    expect(loading.shown).toBe(true)
   })
+
 }

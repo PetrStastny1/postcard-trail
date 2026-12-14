@@ -363,3 +363,61 @@
     --title-p-tile-gap: 4px;
   }
 }
+
+/*
+ * The static loading screen of index.html in the same look: the dark table and the logo of the title, in the middle,
+ * so the title comes in on the same ground without a flash of another picture.
+ */
+.boot {
+  background:
+    var(--sky-veil),
+    radial-gradient(ellipse at 50% 15%, var(--title-p-glow), transparent 60%),
+    var(--wood-grain),
+    linear-gradient(180deg, var(--hud-face) 0%, var(--wood) 60%, var(--wood-deep) 100%);
+}
+
+.boot .boot-art,
+.boot .boot-route {
+  display: none;
+}
+
+.boot .boot-panel {
+  align-self: center;
+  margin: auto;
+  border: 0;
+  background: none;
+  color: var(--hud-text);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.boot .logo .logo-line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.boot .title-logo-art {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.boot .boot-panel {
+  width: min(100%, 420px);
+  overflow: visible;
+}
+
+.boot .logo {
+  width: 100%;
+}
+
+.boot .boot-status,
+.boot .boot-error p {
+  color: var(--hud-text);
+}
