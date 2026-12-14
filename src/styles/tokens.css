@@ -1563,8 +1563,15 @@
 
 @media (min-aspect-ratio: 1/1) and (max-height: 420px) {
   :root {
-    --title-p-tile: 46px;
-    --title-p-icon: 18px;
+    --title-p-gap: 6px;
+    --title-p-logo: 40px;
+    --title-p-play: 46px;
+    --title-p-play-type: 19px;
+    --title-p-tile: 44px;
+    --title-p-tile-gap: 6px;
+    --title-p-icon: 16px;
+    --title-p-tile-type: 13px;
+    --title-p-stat: 12px;
     --title-p-panel: 330px;
   }
 }

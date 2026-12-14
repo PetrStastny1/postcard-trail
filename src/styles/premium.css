@@ -1152,7 +1152,7 @@
   }
 
   .play .card-ask {
-    padding-top: 4px;
+    padding-top: 7px;
   }
 
   .play .fuse {
@@ -1687,7 +1687,7 @@
 
   .play .card-meta {
     position: absolute;
-    top: 2px;
+    top: 1px;
     right: var(--space-3);
     left: var(--space-3);
     justify-content: flex-start;
@@ -1754,4 +1754,21 @@
   object-fit: cover;
   transform: scale(var(--avatar-clip-zoom));
   clip-path: circle(42%);
+}
+
+/* The one-time hint by the pause button lies in the level's row of the ribbon: one line, inside the card. */
+.play .card-meta {
+  justify-content: flex-start;
+}
+
+.play .pause-hint {
+  top: 0;
+  bottom: auto;
+  overflow: hidden;
+  padding: 0 var(--space-1-5);
+  font-size: 11px;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-wrap: nowrap;
 }

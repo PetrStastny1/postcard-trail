@@ -13,10 +13,10 @@
   position: relative;
   justify-content: stretch;
   gap: var(--title-p-gap);
-  height: 100%;
-  min-height: 0;
+  /* At large text sizes the controls grow past the screen, which then scrolls; the postcard gives up its room first. */
+  height: auto;
+  min-height: 100%;
   padding: var(--title-p-pad) var(--title-p-side) var(--bar-bottom);
-  overflow: hidden;
   background:
     var(--sky-veil),
     radial-gradient(ellipse at 50% 15%, var(--title-p-glow), transparent 60%),
@@ -107,11 +107,18 @@
 }
 
 @media (max-aspect-ratio: 1/1) {
+  /* Between the medal and the right edge, never wider than the room there. */
   .title .logo {
     position: absolute;
     top: calc(var(--safe-top) + var(--title-p-pad));
     left: 50%;
+    width: calc(100% - 2 * (var(--title-p-avatar) + var(--title-p-side) + var(--space-1)));
     transform: translateX(-50%);
+  }
+
+  .title-logo-art {
+    width: 100%;
+    object-fit: contain;
   }
 }
 
@@ -296,6 +303,10 @@
 
 /* Upright, the postcard stands upright too and fills the room under the logo. */
 @media (max-aspect-ratio: 1/1) {
+  .title {
+    grid-template-rows: var(--title-p-logo) minmax(0, 1fr) auto;
+  }
+
   .title-postcard-frame {
     width: min(100cqw, 75cqh);
     aspect-ratio: 3 / 4;
@@ -305,8 +316,50 @@
 /* A narrow phone sets the plaque in two rows. */
 @media (max-width: 400px) {
   .title-progress {
-    grid-template-columns: repeat(2, auto);
-    justify-content: space-around;
+    display: flex;
+    flex-wrap: wrap;
     padding-block: var(--space-1);
+  }
+
+  /* Two facts a row while each fits its half, else one under another (large text). */
+  .title-progress li {
+    flex: 1 1 40%;
+    justify-content: center;
+    min-width: max-content;
+  }
+}
+
+/* At large text sizes the tiles stack, so no label spills out of its tile; the screen then scrolls. */
+@media (max-aspect-ratio: 1/1) {
+  .title-menu {
+    grid-template-columns: repeat(auto-fill, minmax(max(5.5rem, calc(33.3% - var(--title-p-tile-gap))), 1fr));
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) {
+  .title-progress {
+    padding-block: var(--space-1);
+  }
+}
+
+/* A low frame sets the object beside the name in each tile; the balance of the shop wraps under them. */
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) {
+  .title-menu .secondary.title-tile {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2px var(--space-1);
+    min-height: var(--title-p-tile);
+    padding: 2px;
+    font-size: 12px;
+  }
+}
+
+/* With the storage notice over it the smallest frame keeps everything in view: a slimmer logo and gaps. */
+@media (min-aspect-ratio: 1/1) and (max-height: 340px) {
+  .title {
+    --title-p-logo: 30px;
+    --title-p-gap: 4px;
+    --title-p-tile-gap: 4px;
   }
 }
