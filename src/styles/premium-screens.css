@@ -1,0 +1,74 @@
+/*
+ * The premium look for every screen outside the game (docs/design/approved-premium/reference.jpg): the same old paper,
+ * gold enamel and engraved serif as the game screen. The screens keep their layouts; their surfaces, buttons and
+ * headings take the materials here. Colours and type come from tokens.css (§ Premium screens).
+ */
+
+:root {
+  --font-display: var(--font-premium);
+  --sheet: var(--parchment-light);
+  --glass: var(--parchment-glass);
+  --glass-solid: var(--parchment-light);
+  --glass-rim: var(--parchment-rim);
+  --mist: var(--parchment);
+  --skeleton: var(--parchment-deep);
+  --sheet-edge: var(--parchment-edge);
+  --separator: var(--parchment-separator);
+  --backdrop-veil: var(--premium-veil);
+}
+
+/* Buttons: gold enamel for the one main action, paper enamel with a gold rim for the others. */
+:is(.primary, .secondary):not(.play-button) {
+  border-color: var(--rim-gold);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 45%) 0 8%, transparent 40%, rgb(90 58 26 / 8%)),
+    var(--face);
+  box-shadow:
+    0 0 0 1px var(--rim-gold-deep),
+    0 var(--ledge) 0 var(--ledge-color);
+}
+
+.primary:not(.play-button) {
+  --face: linear-gradient(180deg, var(--rim-gold-light), var(--rim-gold));
+  --rim: var(--rim-gold-deep);
+  --ledge-color: var(--rim-gold-deep);
+  color: var(--parchment-ink);
+  font-family: var(--font-premium);
+  font-weight: 800;
+}
+
+.secondary:not(.play-button) {
+  --face: var(--parchment-light);
+  --ledge-color: var(--parchment-edge);
+  color: var(--parchment-ink);
+}
+
+/* Cards and windows lie on the table like paper: a thin gold line and a soft shadow. */
+:is(.screen-card, .screen-group, .level-card) {
+  box-shadow:
+    0 0 0 1px var(--parchment-rim),
+    0 6px 14px -8px rgb(31 18 10 / 55%);
+}
+
+dialog.window:not(.zoom-window) {
+  box-shadow:
+    0 0 0 2px var(--rim-gold),
+    var(--shadow-window);
+}
+
+/* The logo of the title in the engraved gold of the game's logo. */
+.title .logo {
+  color: var(--rim-gold-deep);
+}
+
+/* The main action of the windows over the game and of the summary: the same gold enamel. */
+:is(.game-window, .summary, .screen) .play-button.primary,
+.play .play-button.primary:not(.next) {
+  border-color: var(--rim-gold-deep);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 40%) 0 8%, transparent 40%),
+    linear-gradient(180deg, var(--rim-gold-light), var(--rim-gold));
+  color: var(--parchment-ink);
+  font-family: var(--font-premium);
+  font-weight: 800;
+}

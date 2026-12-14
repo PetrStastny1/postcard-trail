@@ -1,5 +1,6 @@
 import type { SettingsChange } from '../app/settings.ts'
 import type { Locale } from '../content/types.ts'
+import { avatarCharacters } from '../game/render/avatar.ts'
 import type { Settings } from '../game/storage/playerSaveSchema.ts'
 import { t, type MessageKey } from '../i18n/index.ts'
 import { element, icon } from './element.ts'
@@ -80,7 +81,26 @@ export function settingsWindow({ settings, onChange, onClose, onHome }: Settings
     ),
   )
 
-  const body = element('div', { class: 'window-body' }, element('div', { class: 'settings' }, language, ...groups))
+  // The travellers with a finished figure; the photographer is the only one so far, so she is always the chosen one.
+  const travellers = element(
+    'div',
+    { class: 'setting-avatar', role: 'group', 'aria-labelledby': 'settings-avatar' },
+    element('h3', { id: 'settings-avatar', class: 'section-heading' }, t('settings.avatar')),
+    element(
+      'div',
+      { class: 'setting-choices' },
+      ...avatarCharacters.map((character) =>
+        element(
+          'button',
+          { class: 'setting-choice avatar-choice', type: 'button', 'aria-pressed': 'true', 'data-focus-id': `settings-avatar-${character}` },
+          element('img', { class: 'avatar-choice-face', src: `${import.meta.env.BASE_URL}avatars/${character}/head-neutral.webp`, alt: '' }),
+          t(`avatar.${character}`),
+        ),
+      ),
+    ),
+    element('p', { class: 'setting-note' }, t('settings.avatarNote')),
+  )
+  const body = element('div', { class: 'window-body' }, element('div', { class: 'settings' }, travellers, language, ...groups))
   markMoreContent(body)
   return [sheetHeader({ titleId: settingsTitleId, title: t('settings.title'), onClose, onHome }), body]
 }

@@ -163,6 +163,11 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
     {
     onLeave: goHome,
     onPause: openPause,
+    // The choice of the traveller is in settings, which open over the pause so the time stands.
+    onAvatar: () => {
+      openPause()
+      if (pauseDialog) openSettings('pause-settings')
+    },
     onZoom: openZoom,
     onRetry: () => void loadScene(),
     onChoose: (choiceId) => controller.choose(choiceId),

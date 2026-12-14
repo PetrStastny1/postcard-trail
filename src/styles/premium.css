@@ -45,6 +45,21 @@
   pointer-events: none;
 }
 
+/* The avatar is the button to the choice of the traveller. */
+.avatar-button {
+  display: grid;
+  place-items: center;
+  width: var(--avatar-size);
+  min-width: var(--icon-hit);
+  height: var(--avatar-size);
+  min-height: var(--icon-hit);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
 /* The rig is drawn on a 480 × 480 stage and scaled to the medal; its sparks reach 12 % past the medal. */
 .avatar-stage {
   position: absolute;
@@ -972,7 +987,7 @@
     padding-bottom: 2px;
   }
 
-  .play-bar .avatar {
+  .play-bar .avatar-button {
     grid-area: avatar;
   }
 
@@ -1354,7 +1369,7 @@
     column-gap: var(--premium-gap);
   }
 
-  .play-bar .avatar {
+  .play-bar .avatar-button {
     grid-area: avatar;
   }
 
@@ -1557,7 +1572,7 @@
 /* ---------- Low landscape frames: the layout of play.css in the new materials ---------- */
 
 @media (min-aspect-ratio: 1/1) and (not ((min-width: 1024px) and (min-height: 700px))) {
-  .play-bar :is(.avatar, .hud, .play-logo) {
+  .play-bar :is(.avatar-button, .hud, .play-logo) {
     display: none;
   }
 
@@ -1619,4 +1634,20 @@
   .play .play-button.next {
     font-size: var(--type-primary);
   }
+}
+
+/* ---------- Settings: the choice of the traveller ---------- */
+
+.avatar-choice {
+  gap: var(--space-2);
+}
+
+.avatar-choice-face {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--avatar-sky);
+  box-shadow: 0 0 0 2px var(--rim-gold);
+  object-fit: cover;
+  object-position: 50% 15%;
 }

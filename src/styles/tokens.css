@@ -1508,3 +1508,13 @@
     --dial-size: 56px;
   }
 }
+
+/* Premium screens (src/styles/premium-screens.css): the paper of the game screen for every other screen. */
+:root {
+  --parchment-light: #fbf3e1; /* --ink 11:1, --ink-soft 6:1 on it */
+  --parchment-glass: rgb(251 243 225 / 90%);
+  --parchment-rim: rgb(185 138 62 / 70%);
+  --parchment-edge: rgb(90 58 26 / 60%); /* 3:1 on the paper (WCAG 1.4.11) */
+  --parchment-separator: rgb(90 58 26 / 16%);
+  --premium-veil: linear-gradient(180deg, rgb(31 18 10 / 20%), rgb(31 18 10 / 55%));
+}

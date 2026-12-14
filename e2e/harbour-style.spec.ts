@@ -115,7 +115,7 @@ test('every text in the serif, on every screen that has one, is SemiBold or heav
   const collect = async () => {
     const texts = await page.evaluate(() =>
       [...document.querySelectorAll('body *')]
-        .filter((node) => /^"Postcard (Serif|Logo)"/.test(getComputedStyle(node).fontFamily) && node.checkVisibility())
+        .filter((node) => /^"(Postcard (Serif|Logo)|Premium Display)"/.test(getComputedStyle(node).fontFamily) && node.checkVisibility())
         .filter((node) => [...node.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim()))
         .map((node) => ({ name: node.classList[0] ?? `${node.parentElement?.classList[0]} ${node.localName}`, weight: Number(getComputedStyle(node).fontWeight) })),
     )

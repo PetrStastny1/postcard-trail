@@ -317,5 +317,9 @@
   "play.hud.coins": "Mince",
   "play.hud.stamps": "Razítka",
   "play.series": "Denní série",
-  "play.seriesSpoken": "Série denních odměn: vyzvednuto {days} ze {total} dnů"
+  "play.seriesSpoken": "Série denních odměn: vyzvednuto {days} ze {total} dnů",
+  "play.avatar": "Tvůj cestovatel: výběr v nastavení",
+  "settings.avatar": "Cestovatel",
+  "settings.avatarNote": "Další cestovatelé brzy přibudou.",
+  "avatar.fotografka": "Fotografka"
 }

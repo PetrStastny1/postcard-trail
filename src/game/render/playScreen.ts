@@ -67,6 +67,8 @@ export interface PlayView {
 export interface PlayHandlers {
   onLeave(): void
   onPause(): void
+  /** A tap on the avatar: the choice of the traveller. */
+  onAvatar(): void
   /** `returnFocusId` is the zoom button that was used, where the focus returns when the zoom closes. */
   onZoom(returnFocusId: string): void
   onRetry(): void
@@ -191,7 +193,9 @@ export function createPlayScreen(
   const hudStats = { postcards: hudStat('postcards'), coins: hudStat('coins'), stamps: hudStat('stamps') }
   const hud = element('div', { class: 'hud' }, hudStats.postcards.node, hudStats.coins.node, hudStats.stamps.node)
   const logo = element('img', { class: 'play-logo', src: premiumArt('logo'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
-  const bar = element('header', { class: 'play-bar' }, avatar.element, hud, logo, leave, title, pause)
+  const avatarButton = element('button', { class: 'avatar-button', type: 'button', 'data-focus-id': 'play-avatar' }, avatar.element)
+  avatarButton.addEventListener('click', handlers.onAvatar)
+  const bar = element('header', { class: 'play-bar' }, avatarButton, hud, logo, leave, title, pause)
 
   const difficulty = element('span', { class: 'difficulty' })
   // In the card, level with the difficulty; the pause button takes it as its description.
@@ -361,6 +365,7 @@ export function createPlayScreen(
     difficulty.textContent = t(`play.difficulty.${view.question.level}`)
     streakWord.textContent = t('play.streak')
     seriesLabel.textContent = t('play.series')
+    avatarButton.setAttribute('aria-label', t('play.avatar'))
     avatar.react('idle')
 
     scene.setAttribute('aria-label', t('play.scene'))
