@@ -1339,6 +1339,8 @@
   --enamel-wrong: var(--wrong);
   --enamel-wrong-deep: #5e1712;
   --enamel-gloss: rgb(255 255 255 / 16%);
+  /* Locked and passed-over choices: the enamel darkens under the text, which keeps its cream (8:1 or more). */
+  --enamel-dim: rgb(22 18 26 / 55%);
 
   /* Gold rims, brass and the HUD */
   --rim-gold-light: #f6dd8f;
@@ -1398,7 +1400,7 @@
   --avatar-size: 64px;
   --avatar-scale: calc(64 / 480);
   --hud-height: 34px;
-  --logo-height: 48px;
+  --logo-height: 40px;
   --series-height: 30px;
   --premium-side: 10px;
   --premium-gap: 4px;
@@ -1413,9 +1415,9 @@
   --type-hud: 15px;
   --type-series: 15px;
   --ribbon-end: 30px;
-  --strip-trail: 28px;
-  --strip-pad: 6px;
-  --torn-height: 10px; /* the torn upper edge of the strip, kept clear of text */
+  --strip-trail: 26px;
+  --strip-pad: 5px;
+  --torn-height: 7px; /* the torn upper edge of the strip, kept clear of text */
   --trail-stop: 22px;
   --trail-stop-now: 30px;
   --chest-size: 48px;
