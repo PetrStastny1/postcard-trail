@@ -28,6 +28,8 @@ export interface QuestionParts {
   caption: HTMLElement | null
   choices: HTMLElement
   actionRow: HTMLElement
+  /** Further parts of the stage that take room in it (the daily series, the props beside the choices). */
+  extras: HTMLElement[]
 }
 
 const smallestLowFrame = '(min-aspect-ratio: 1/1) and (max-height: 380px)'
@@ -44,14 +46,14 @@ function applyFit(root: HTMLElement, choices: HTMLElement, fit: QuestionFit): vo
 }
 
 /** The screen without its pictures, out of sight, to measure the question and its results on before they are shown. */
-function measuringCopy({ root, bar, main, card, scene, sceneBox, frame, caption, choices, actionRow }: QuestionParts) {
+function measuringCopy({ root, bar, main, card, scene, sceneBox, frame, caption, choices, actionRow, extras }: QuestionParts) {
   const copy = <T extends HTMLElement>(node: T, deep: boolean) => node.cloneNode(deep) as T
   const copied = { root: copy(root, false), main: copy(main, false), card: copy(card, true), scene: copy(scene, false), frame: copy(frame, false), choices: copy(choices, true) }
   const copiedBox = copy(sceneBox, false)
   const copiedCaption = caption ? copy(caption, true) : null
   copiedBox.append(copied.frame, ...(copiedCaption ? [copiedCaption] : []))
   copied.scene.append(copiedBox)
-  copied.main.append(copied.card, copied.scene, copied.choices, copy(actionRow, true))
+  copied.main.append(...extras.map((extra) => copy(extra, true)), copied.card, copied.scene, copied.choices, copy(actionRow, true))
   copied.root.append(copy(bar, true), copied.main)
   copied.root.setAttribute('aria-hidden', 'true')
   copied.root.classList.add('is-measured')
@@ -139,6 +141,8 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   }
   /** How much of the scene the frame lets go. */
   const largestCut = () => {
+    // Measured on the question: a result that lies over the scene leaves the card empty and the scene all the room.
+    showState('question')
     applyFit(probe.root, probe.choices, { ...fullFit, tiles: 'tight' })
     const whole = probe.frame.offsetWidth
     probe.root.style.setProperty('--scene-cut', `${whole}px`)

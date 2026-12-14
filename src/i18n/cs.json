@@ -312,5 +312,10 @@
   "dailyReward.video": "{coins} mincí za video",
   "dailyReward.claimed": "Vyzvednuto {coins} mincí.",
   "dailyReward.claimedElsewhere": "Vyzvednuto už v jiné kartě.",
-  "dailyReward.unavailable.text": "Video se teď nepodařilo pustit. Mince si můžeš pořád vyzvednout."
+  "dailyReward.unavailable.text": "Video se teď nepodařilo pustit. Mince si můžeš pořád vyzvednout.",
+  "play.hud.postcards": "Pohlednice",
+  "play.hud.coins": "Mince",
+  "play.hud.stamps": "Razítka",
+  "play.series": "Denní série",
+  "play.seriesSpoken": "Série denních odměn: vyzvednuto {days} ze {total} dnů"
 }

@@ -18,6 +18,7 @@ import {
 } from '../logic/playerProgress.ts'
 import {
   claimDailyReward,
+  claimedRewardDays,
   coinBreakdown,
   dailyRewardOffer,
   doublingBonus,
@@ -238,6 +239,11 @@ export class PlayerSave {
   /** The reward of `todayUtcDate`, `null` on the first day of playing and once it is claimed. */
   dailyRewardOffer(todayUtcDate: string): DailyRewardOffer | null {
     return dailyRewardOffer(this.#loadWallet(), this.#firstPlayed(), todayUtcDate)
+  }
+
+  /** How many days of the running daily reward series are claimed on `todayUtcDate` (0–7). */
+  claimedRewardDays(todayUtcDate: string): number {
+    return claimedRewardDays(this.#loadWallet(), todayUtcDate)
   }
 
   /** Claims today's reward from the stored wallet, so a second tab or a reload cannot claim it again. */

@@ -1,4 +1,4 @@
-export type FeedbackCue = 'choice' | 'correct' | 'wrong' | 'postcard' | 'coin'
+export type FeedbackCue = 'choice' | 'correct' | 'wrong' | 'postcard' | 'coin' | 'slap'
 
 /** `menu` plays on the title, map, collection, daily overview and summaries, `game` on the game screen. */
 export type MusicTrack = 'menu' | 'game'
@@ -90,6 +90,9 @@ const COIN_HIGH: Tone = {
   peakGain: 0.2,
   waveform: 'triangle',
 }
+// The avatar's facepalm: a dull thump under a short smack.
+const SLAP_THUMP: Tone = { frequencyHz: 120, startSeconds: 0, durationSeconds: 0.12, peakGain: 0.4, waveform: 'sine' }
+const SLAP_SMACK: Tone = { frequencyHz: 1700, startSeconds: 0, durationSeconds: 0.035, peakGain: 0.12, waveform: 'square' }
 const POSTCARD_CHORD_SECONDS = 0.5
 // Three voices sum below 1 so the chord does not clip at full master volume.
 const POSTCARD_VOICE_GAIN = 0.18
@@ -99,6 +102,7 @@ const CUE_TONES: Readonly<Record<FeedbackCue, readonly Tone[]>> = {
   correct: [CORRECT_LOW, CORRECT_HIGH],
   wrong: [WRONG_LOW],
   coin: [COIN_LOW, COIN_HIGH],
+  slap: [SLAP_THUMP, SLAP_SMACK],
   postcard: [C5_HZ, E5_HZ, G5_HZ].map((frequencyHz) => ({
     frequencyHz,
     startSeconds: 0,

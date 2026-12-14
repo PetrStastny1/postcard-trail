@@ -37,6 +37,16 @@ async function expectSceneRing(page: Page, selector: string) {
   expect(look.shadow, selector).toContain('rgba(255, 255, 255, 0.9) 0px 0px 0px 3px')
 }
 
+/** The scene of the premium game screen (docs/design/approved-premium/): a postcard with a cream paper mat round it. */
+async function expectPostcard(page: Page, selector: string) {
+  const look = await page.locator(selector).first().evaluate((node) => {
+    const style = getComputedStyle(node)
+    return { radius: parseFloat(style.borderTopLeftRadius), shadow: style.boxShadow }
+  })
+  expect(look.radius, selector).toBeGreaterThanOrEqual(2)
+  expect(look.shadow, selector).toMatch(/rgb\(251, 243, 226\) 0px 0px 0px (7|10)px/)
+}
+
 /** A postcard or scene in a window (STYLE § Mapa a detail města): a white ring of 3 px, a hairline and a soft shadow, no gold line or mat. */
 async function expectWhiteRing(page: Page, selector: string) {
   const frames = page.locator(selector)
@@ -174,7 +184,8 @@ test('every surface is light: the ground, the bars, the plate of the title, the 
   expect(await luminanceOf(page, 'body')).toBeGreaterThan(0.8)
   await continueGame(page)
   await expectState(page, 'question')
-  expect(await luminanceOf(page, '.play-title')).toBeGreaterThan(0.8)
+  // The route lies on the parchment strip of the premium screen; its pill is light paper.
+  expect(await luminanceOf(page, '.play-pill')).toBeGreaterThan(0.7)
   await page.locator('.scene-frame .zoom-button').click()
   // The enlarged scene sits on a dark scrim over the blurred game; its bar is made of light glass chips.
   expect(await luminanceOf(page, 'dialog[open] .window-bar-glass .window-title')).toBeGreaterThan(0.8)
@@ -191,10 +202,10 @@ test('every illustration hangs in its frame: game, result, enlarged scene, city 
   await page.goto('/?ad=cancelled')
   await continueGame(page)
   await expectState(page, 'question')
-  await expectSceneRing(page, '.scene-frame')
+  await expectPostcard(page, '.scene-frame')
   await correctChoice(page, seededStops[0]).click()
   await expectState(page, 'result')
-  await expectSceneRing(page, '.scene-frame')
+  await expectPostcard(page, '.scene-frame')
   await page.locator('.scene-frame .zoom-button').click()
   await expectSceneRing(page, 'dialog[open] .zoom-art')
   await page.keyboard.press('Escape')
@@ -291,8 +302,9 @@ test('a phone keeps the compact sizes', async ({ page }) => {
   await page.goto('/?ad=cancelled')
   await continueGame(page)
   await expectState(page, 'question')
-  await expect(page.locator('.choice').first()).toHaveCSS('font-size', '16px')
-  await expect(page.locator('.choice').first()).toHaveCSS('min-height', '48px')
+  // The enamel choices of the premium screen: 18 px engraved serif (16 px in the compact forms), at least 44 px high.
+  await expect(page.locator('.choice').first()).toHaveCSS('font-size', '18px')
+  await expect(page.locator('.choice').first()).toHaveCSS('min-height', '44px')
 })
 
 for (const locale of ['en', 'cs'] as const) {

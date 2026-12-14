@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { appearanceItems, buyAppearance, defaultAppearance, ownedAppearanceIds, rewardGoal, selectAppearance } from './appearances.ts'
 import {
   claimDailyReward,
+  claimedRewardDays,
   coinBreakdown,
   dailyRewardOffer,
   doublingBonus,
@@ -165,4 +166,18 @@ test('the goal is the cheapest item not bought yet, the first of the catalog amo
   const withoutBrass = { ...all }
   delete withoutBrass['brass-rail']
   assert.equal(rewardGoal(withoutBrass, 0)?.itemId, 'brass-rail')
+})
+
+test('the claimed days of the daily reward series come from today, or from yesterday while the series goes on', () => {
+  const claims = (entries: Record<string, number>): Wallet => ({
+    ...emptyWallet,
+    dailyClaims: Object.fromEntries(Object.entries(entries).map(([date, day]) => [date, { day, coins: 10, video: false }])),
+  })
+  assert.equal(claimedRewardDays(emptyWallet, '2026-12-10'), 0)
+  assert.equal(claimedRewardDays(claims({ '2026-12-09': 2, '2026-12-10': 3 }), '2026-12-10'), 3)
+  assert.equal(claimedRewardDays(claims({ '2026-12-09': 3 }), '2026-12-10'), 3)
+  // A missed day ends the series, the 7th day closes it.
+  assert.equal(claimedRewardDays(claims({ '2026-12-08': 3 }), '2026-12-10'), 0)
+  assert.equal(claimedRewardDays(claims({ '2026-12-09': 7 }), '2026-12-10'), 0)
+  assert.equal(claimedRewardDays(claims({ '2026-12-10': 7 }), '2026-12-10'), 7)
 })

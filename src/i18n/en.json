@@ -312,5 +312,10 @@
   "dailyReward.video": "{coins} coins for the video",
   "dailyReward.claimed": "Claimed {coins} coins.",
   "dailyReward.claimedElsewhere": "Claimed already in another tab.",
-  "dailyReward.unavailable.text": "The video couldn’t be played right now. You can still claim the coins."
+  "dailyReward.unavailable.text": "The video couldn’t be played right now. You can still claim the coins.",
+  "play.hud.postcards": "Postcards",
+  "play.hud.coins": "Coins",
+  "play.hud.stamps": "Stamps",
+  "play.series": "Daily streak",
+  "play.seriesSpoken": "Daily reward series: {days} of {total} days claimed"
 }

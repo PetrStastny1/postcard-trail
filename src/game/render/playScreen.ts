@@ -5,8 +5,9 @@ import { landPaths, type MapPoint } from '../../ui/europeMap.ts'
 import type { Appearance } from '../logic/appearances.ts'
 import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
-import { coinsPerCorrectAnswer } from '../logic/rewards.ts'
+import { coinsPerCorrectAnswer, dailyRewardSeries } from '../logic/rewards.ts'
 import { currentStop, type HelpOffer, type QuestionHelp, type StopOutcome } from '../logic/run.ts'
+import { createAvatar } from './avatar.ts'
 import { createCelebration } from './celebration.ts'
 import { playIcon, playIconButton, playIcons, type PlayIcon } from './playIcons.ts'
 import { fitQuestion } from './questionFit.ts'
@@ -30,6 +31,17 @@ export interface PlayStake {
   earnedNow: boolean
 }
 
+/** The player's totals in the bar, read from the save once per question and with its result. */
+export interface PlayHud {
+  /** Postcards of the collection. */
+  postcards: number
+  /** Silver and gold stamps of the collection. */
+  stamps: number
+  coins: number
+  /** Claimed days of the running daily reward series, 0–7; its 7th day is the gift. */
+  rewardDays: number
+}
+
 export interface PlayView {
   locale: Locale
   game: GameState
@@ -49,6 +61,7 @@ export interface PlayView {
   fiftyFiftyHint: boolean
   /** The one-time label by the pause button that skipping is inside (brief §6). */
   skipHint: boolean
+  hud: PlayHud
 }
 
 export interface PlayHandlers {
@@ -61,6 +74,8 @@ export interface PlayHandlers {
   /** A free help is used at once, a paid one opens the help window; the caller decides. */
   onHelp(help: QuestionHelp): void
   onNext(): void
+  /** The avatar's facepalm lands: its sound goes through the game's feedback. */
+  onAvatarSlap(): void
 }
 
 /** One end of the flight between two questions: a city, or `null` for a flag question's hidden city. */
@@ -115,6 +130,20 @@ const lowFrame = '(orientation: landscape) and (max-height: 380px)'
 
 const lastSeconds = 5000
 
+/** The pictures of the approved premium screen (docs/design/approved-premium/), served from public/premium/. */
+const premiumArt = (name: string) => `${import.meta.env.BASE_URL}premium/${name}.webp`
+
+/** A landmark on each enamel choice by its position, never by its name, so it tells nothing about the answer. */
+const choiceIcons = ['castle', 'wheel', 'domes', 'towers'] as const
+
+/** A counter of the bar: an icon, the spoken name and the number. */
+function hudStat(kind: 'postcards' | 'coins' | 'stamps') {
+  const label = element('span', { class: 'visually-hidden' })
+  const value = element('span', { class: 'hud-value' })
+  const icon = kind === 'coins' ? playIcon('coin', 'hud-icon') : element('span', { class: 'hud-icon', 'aria-hidden': 'true' })
+  return { node: element('p', { class: 'hud-stat', 'data-stat': kind }, icon, label, value), label, value }
+}
+
 const verdicts = {
   correct: { icon: 'check', key: 'play.verdict.correct' },
   wrong: { icon: 'close', key: 'play.verdict.wrong' },
@@ -155,8 +184,14 @@ export function createPlayScreen(
   let count = element('span', { class: 'play-count' })
   // The trail is one picture for a screen reader; its circles are the same on glass under the bar and inside the pill.
   const trail = element('ol', { class: 'trail', role: 'img' })
-  const title = element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, city, ' ', count), trail)
-  const bar = element('header', { class: 'play-bar' }, leave, title, pause)
+  // The chest at the end of the route is the reward of a finished game; a picture only.
+  const chest = element('img', { class: 'trail-chest', src: premiumArt('chest'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
+  const title = element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, city, ' ', count), trail, chest)
+  const avatar = createAvatar({ playSlap: handlers.onAvatarSlap, reducedMotion: still })
+  const hudStats = { postcards: hudStat('postcards'), coins: hudStat('coins'), stamps: hudStat('stamps') }
+  const hud = element('div', { class: 'hud' }, hudStats.postcards.node, hudStats.coins.node, hudStats.stamps.node)
+  const logo = element('img', { class: 'play-logo', src: premiumArt('logo'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
+  const bar = element('header', { class: 'play-bar' }, avatar.element, hud, logo, leave, title, pause)
 
   const difficulty = element('span', { class: 'difficulty' })
   // In the card, level with the difficulty; the pause button takes it as its description.
@@ -192,11 +227,24 @@ export function createPlayScreen(
   const coinsSpoken = element('span', { class: 'visually-hidden' })
   const coinsShown = element('span', { class: 'game-coins-value', 'aria-hidden': 'true' })
   const gameCoins = element('p', { class: 'game-coins', hidden: true }, playIcon('coin', 'coin'), coinsWord, coinsSpoken, coinsShown)
-  const frame = element('figure', { class: 'scene-frame' }, loading, sceneError, streak, gameCoins, stake, sticker, zoom)
+  // The airmail stamp of the postcard shows a plane only, never the place (brief: nothing tells the answer before it).
+  const postcardStamp = element('span', { class: 'postcard-stamp', 'aria-hidden': 'true' })
+  const frame = element('figure', { class: 'scene-frame' }, loading, sceneError, postcardStamp, streak, gameCoins, stake, sticker, zoom)
   const sceneBox = element('div', { class: 'scene-box' }, frame)
   const scene = element('section', { class: 'scene' }, sceneBox)
 
+  // The daily reward series: six laurels and the gift of the 7th day, filled as far as the player has claimed them.
+  const seriesLabel = element('span', { class: 'series-label', 'aria-hidden': 'true' })
+  const seriesDays = element(
+    'ol',
+    { class: 'series-days', 'aria-hidden': 'true' },
+    ...dailyRewardSeries.map((_coins, index) => element('li', { class: index === dailyRewardSeries.length - 1 ? 'series-day is-gift' : 'series-day' })),
+  )
+  const series = element('div', { class: 'daily-series', role: 'img' }, seriesLabel, seriesDays)
+
   const choices = element('ol', { class: 'choices' })
+  const passport = element('img', { class: 'decor-passport', src: premiumArt('passport'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
+  const compass = element('img', { class: 'decor-compass', src: premiumArt('compass'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
   const timerValue = element('span', { class: 'timer-value' })
   const timer = element('div', { class: 'timer', role: 'timer' }, playIcon('timer', 'timer-icon'), timerValue)
   const helpButtons = {
@@ -218,7 +266,16 @@ export function createPlayScreen(
   next.addEventListener('click', handlers.onNext)
   const actionRow = element('div', { class: 'action-row' }, lifelines, timer, tally, next)
 
-  const main = element('main', { class: 'play-main', 'aria-labelledby': 'question' }, card, scene, choices, actionRow)
+  const main = element('main', { class: 'play-main', 'aria-labelledby': 'question' }, series, card, scene, passport, compass, choices, actionRow)
+  // The approved premium screen reads the route on the strip at the bottom (a phone upright, a computer); the low
+  // landscape frames keep it in the bar.
+  const routeOnStrip = matchMedia('(max-aspect-ratio: 1/1), (min-aspect-ratio: 1/1) and (min-width: 1024px) and (min-height: 700px)')
+  const placeRoute = () => {
+    if (routeOnStrip.matches) actionRow.prepend(title)
+    else bar.insertBefore(title, pause)
+  }
+  placeRoute()
+  routeOnStrip.addEventListener('change', placeRoute)
   const celebration = createCelebration()
   const root = element('div', { class: 'play', 'data-state': 'loading' }, backdrop, bar, main, celebration.element)
   const svgNamespace = 'http://www.w3.org/2000/svg'
@@ -261,6 +318,14 @@ export function createPlayScreen(
     fit(lastView)
     drawStake(lastView)
   }).observe(root)
+  // The engraved serif of the ribbon and the choices loads with the first question; its lines differ from the fallback's.
+  // Asked for at once, so they are in before the first question is fitted; a result keeps the form of its question.
+  for (const face of ['italic 700 16px "Premium Display"', '800 16px "Premium Display"']) void document.fonts.load(face)
+  document.fonts.addEventListener('loadingdone', () => {
+    if (!lastView || root.dataset.state === 'result') return
+    fittedKey = ''
+    fit(lastView)
+  })
   /**
    * The stage shows `has-more` while content continues under the pinned action row or below the bottom edge, so a cut
    * tile reads as "scroll for more". The pinned row itself never ends below the edge, so it is measured against it.
@@ -295,6 +360,8 @@ export function createPlayScreen(
     skipHint.textContent = t('play.skipHint')
     difficulty.textContent = t(`play.difficulty.${view.question.level}`)
     streakWord.textContent = t('play.streak')
+    seriesLabel.textContent = t('play.series')
+    avatar.react('idle')
 
     scene.setAttribute('aria-label', t('play.scene'))
     loadingText.textContent = t('play.sceneLoading')
@@ -308,6 +375,7 @@ export function createPlayScreen(
       ? element('p', { class: 'scene-caption', 'aria-hidden': 'true' }, element('span', { class: 'scene-caption-text' }, stop.sceneAlt[locale]))
       : null
     if (caption) frame.after(caption)
+    root.toggleAttribute('data-caption', caption !== null)
 
     question.textContent = stop.question[locale]
     const shownOrder = currentStop(run).choiceIds
@@ -318,6 +386,7 @@ export function createPlayScreen(
         'button',
         { class: 'play-button choice', type: 'button', 'data-focus-id': `choice-${index + 1}` },
         element('span', { class: 'choice-key', 'aria-hidden': 'true' }, String(index + 1)),
+        element('span', { class: 'choice-icon', 'aria-hidden': 'true', 'data-icon': choiceIcons[index] }),
         element('span', { class: 'choice-label' }, choice.label[locale]),
         mark,
       )
@@ -381,7 +450,7 @@ export function createPlayScreen(
     fittedKey = key
     const correctIndex = choiceButtons.findIndex(({ choiceId }) => choiceId === currentStop(view.game).correctChoiceId)
     const resultText = resultLines('timeout', view.game.streak, view.stop.feedback[view.locale])
-    fitQuestion({ root, bar, main, card, scene, sceneBox, frame, caption, choices, actionRow }, resultText, correctIndex)
+    fitQuestion({ root, bar, main, card, scene, sceneBox, frame, caption, choices, actionRow, extras: [series, passport, compass] }, resultText, correctIndex)
     markMore()
   }
 
@@ -483,6 +552,7 @@ export function createPlayScreen(
     root.dataset.frame = view.appearance.frame
     root.dataset.card = view.appearance.cardTheme
     const low = state === 'question' && !run.untimed && view.remainingMs <= lastSeconds
+    if (low && root.dataset.low !== 'true') avatar.react('lastSeconds')
     root.dataset.low = String(low)
     // Each second of the last five restarts the pulse of the ring and the number: two names of the same animation.
     if (low) root.dataset.second = Math.ceil(view.remainingMs / 1000) % 2 === 0 ? 'even' : 'odd'
@@ -496,6 +566,7 @@ export function createPlayScreen(
     stake.dataset.done = String(view.stake.progress?.earned ?? false)
     stakeStamp.replaceChildren(playIcon('award'))
     drawSticker(view, state)
+    drawHud(view)
     if (state !== 'result') delete root.dataset.verdict
     drawTrail(view, state)
     drawBackdrop(sceneState.image)
@@ -520,7 +591,9 @@ export function createPlayScreen(
 
     const seconds = Math.ceil(view.remainingMs / 1000)
     timerValue.textContent = t('play.seconds', { seconds })
-    timerFill.style.width = `${Math.min(100, (view.remainingMs / currentStop(run).timeLimitMs) * 100)}%`
+    const timeLeft = Math.min(1, view.remainingMs / currentStop(run).timeLimitMs)
+    timerFill.style.width = `${timeLeft * 100}%`
+    timer.style.setProperty('--time-left', String(timeLeft))
     drawHelps(view, state)
     fiftyFiftyHint.hidden = !view.fiftyFiftyHint
     skipHint.hidden = !view.skipHint
@@ -539,6 +612,15 @@ export function createPlayScreen(
     }
     markMore()
     if (celebrate && outcome) celebrateAnswer(view, outcome)
+  }
+
+  function drawHud({ hud: totals }: PlayView): void {
+    for (const kind of ['postcards', 'coins', 'stamps'] as const) {
+      hudStats[kind].label.textContent = `${t(`play.hud.${kind}`)} `
+      hudStats[kind].value.textContent = String(totals[kind])
+    }
+    series.setAttribute('aria-label', t('play.seriesSpoken', { days: totals.rewardDays, total: dailyRewardSeries.length }))
+    for (const [index, day] of [...seriesDays.children].entries()) day.classList.toggle('is-claimed', index < totals.rewardDays)
   }
 
   /** The chip shows from the result on; it gives way where the scene is too narrow for it beside the streak. */
@@ -565,6 +647,7 @@ export function createPlayScreen(
       else celebration.flyCoins(rightTile, gameCoins, coinsPerCorrectAnswer, landed)
     }
     if (outcome === 'wrong' || outcome === 'timeout') celebration.miss()
+    avatar.react(view.stake.earnedNow ? 'reward' : outcome === 'correct' ? 'correct' : outcome === 'skipped' ? 'idle' : 'wrong')
     const [from, to] = [trail.children[run.stopIndex], trail.children[run.stopIndex + 1]]
     if (!to) return
     const marker = markerIcons[view.appearance.marker] ?? 'plane'
