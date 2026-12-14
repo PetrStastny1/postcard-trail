@@ -98,9 +98,9 @@ test('the headings font, Source Serif 4, is served with the game in SemiBold to 
       ? '"Liberation Sans", Arial, "Noto Sans", Ubuntu, Cantarell, system-ui, sans-serif'
       : 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif'
   await page.locator('[data-focus-id="title-levels"]').click()
-  // The name of a screen in the bar's glass pill is set in the system font (STYLE § Obrazovky mimo hru).
-  await expect(page.locator('.window-title')).toHaveCSS('font-family', systemSans)
-  await expect(page.locator('.level-name').first()).toHaveCSS('font-family', /^"Postcard Serif"/)
+  // The name of a screen and of a level stand in the engraved serif of the premium look (premium-pages.css).
+  await expect(page.locator('.window-title')).toHaveCSS('font-family', /^"Premium Display"/)
+  await expect(page.locator('.level-name').first()).toHaveCSS('font-family', /^"Premium Display"/)
   // Text that is read and pressed stays in the system sans.
   await expect(page.locator('.level-play').first()).toHaveCSS('font-family', systemSans)
   expect(outside).toEqual([])
