@@ -58,7 +58,8 @@ async function expectWhiteRing(page: Page, selector: string) {
     })
     expect(look, selector).toMatchObject({ line: 0, mat: 0 })
     expect(look.radius, selector).toBeGreaterThanOrEqual(18)
-    expect(look.shadow, selector).toContain('rgb(255, 255, 255) 0px 0px 0px 3px')
+    // The ring takes the paper of the premium look (--sheet).
+    expect(look.shadow, selector).toContain('rgb(251, 243, 225) 0px 0px 0px 3px')
   }
 }
 
@@ -256,7 +257,7 @@ test('the summary shows its new pieces as stickers with a perforated stamp (STYL
     const stamp = getComputedStyle(node.querySelector('.summary-stamp') as Element)
     return { face: style.backgroundColor, ring: style.boxShadow, mask: stamp.maskImage || stamp.webkitMaskImage }
   })
-  expect(look.face).toBe('rgb(255, 255, 255)')
+  expect(look.face).toBe('rgb(251, 243, 225)')
   expect(look.ring).toContain('rgb(255, 200, 61)')
   expect(look.mask).toContain('radial-gradient')
 })

@@ -61,91 +61,71 @@
   cursor: pointer;
 }
 
-/* Its focus ring lies over the counters beside it. */
+/* Its focus ring is drawn over the medal, the pencil and the counters beside it. */
 .avatar-button:focus-visible {
   z-index: 3;
+  outline: none;
+  box-shadow: none;
 }
 
-/* The figure is drawn on a 480 × 480 stage and scaled to the medal. */
-.avatar-stage {
+.avatar-button:focus-visible::after {
+  content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 480px;
-  height: 480px;
-  transform: scale(var(--avatar-scale));
-  transform-origin: 0 0;
+  inset: calc(var(--focus-gap) * -1);
+  z-index: 2;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 var(--focus-width) var(--focus-line),
+    0 0 0 calc(var(--focus-width) + 5px) var(--ink-deep);
 }
 
+/* A gold medal round the clip; the clip's own navy rim lies under the gold. */
 .avatar-medal {
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background: var(--avatar-gold);
   box-shadow:
-    0 10px 0 var(--avatar-gold-deep),
-    0 26px 34px rgb(0 0 0 / 50%);
+    0 2px 0 var(--avatar-gold-deep),
+    0 5px 7px rgb(0 0 0 / 50%);
 }
 
 .avatar-medal::before {
   content: '';
   position: absolute;
-  inset: 8px;
+  inset: 2px;
   border-radius: 50%;
   box-shadow:
-    inset 0 0 0 3px color-mix(in srgb, var(--avatar-gold-deep) 55%, transparent),
-    inset 0 4px 6px rgb(255 255 255 / 60%);
+    inset 0 0 0 1px color-mix(in srgb, var(--avatar-gold-deep) 55%, transparent),
+    inset 0 1px 2px rgb(255 255 255 / 60%);
 }
 
 .avatar-clip {
   position: absolute;
-  inset: 24px;
+  inset: 5%;
   overflow: hidden;
   border-radius: 50%;
   background: var(--avatar-sky);
-  box-shadow: inset 0 0 0 3px var(--avatar-clip-edge);
 }
 
-.avatar-clip::after {
-  content: '';
+/* The clip's disc fills 85 % of its square: scaled up, the disc fills the medal and its navy corners fall outside. */
+.avatar-poster,
+.avatar-clip-video {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  box-shadow:
-    inset 0 14px 22px var(--avatar-clip-edge),
-    inset 0 -10px 18px var(--avatar-clip-edge);
-}
-
-.avatar-rig,
-.avatar-head,
-.avatar-body,
-.avatar-arm {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-}
-
-.avatar-rig {
-  transform-origin: 0 0;
-}
-
-.avatar-rig img {
-  position: absolute;
   display: block;
-  max-width: none;
-  backface-visibility: hidden;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--avatar-clip-zoom));
 }
 
-.avatar-neck {
-  position: absolute;
-  top: 14px;
-  left: 166px;
-  width: 92px;
-  height: 70px;
-  border-radius: 40%;
-  background: var(--avatar-neck);
+.avatar-clip-video {
+  opacity: 0;
+}
+
+.avatar:not([data-clip='none']) .avatar-clip-video {
+  opacity: 1;
 }
 
 .avatar-pencil {
@@ -287,13 +267,13 @@
 }
 
 /* The wax seal of the picture at the left end, the gift of the 7th day at the right one. */
+/* Both stand on the lower edge of the label and rise above it, so nothing reaches down over the postcard. */
 .daily-series::before,
 .daily-series::after {
   content: '';
   position: absolute;
-  top: 50%;
-  background: center / contain no-repeat;
-  transform: translateY(-50%);
+  bottom: 0;
+  background: center bottom / contain no-repeat;
 }
 
 .daily-series::before {
@@ -942,7 +922,6 @@
   /* One row for the avatar, the counters, × and pause, each in its own place; the logo stands under it. */
   .play-bar {
     --avatar-size: 50px;
-    --avatar-scale: calc(50 / 480);
     --hud-height: 30px;
     --type-hud: 14px;
     position: static;
@@ -953,8 +932,8 @@
       'logo logo logo logo';
     align-items: center;
     column-gap: var(--premium-gap);
-    row-gap: 2px;
-    padding-top: 10px;
+    row-gap: 0;
+    padding-top: 8px;
     padding-bottom: 2px;
   }
 
@@ -1373,17 +1352,14 @@
     grid-area: pause;
   }
 
-  /*
-   * The strip under the panel, as on the phone; a computer has the width to read city, trail and count on one line
-   * (approved/game.*.1440x900), with the chest at its end.
-   */
+  /* The strip under the panel, as on the phone: the trail with the chest, under it the helps, the city and the time. */
   .play .action-row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     grid-template-rows: var(--strip-trail) var(--lifeline-seal);
     grid-template-areas:
-      'city trail count chest'
-      'helps . time time';
+      'trail trail trail chest'
+      'helps pill time time';
     align-items: center;
     column-gap: var(--space-3);
     row-gap: var(--strip-pad);
@@ -1392,22 +1368,42 @@
     padding: calc(var(--strip-pad) + var(--torn-height)) var(--space-4) var(--strip-pad);
   }
 
+  .play[data-state='result'] .action-row {
+    grid-template-areas:
+      'trail trail trail chest'
+      'pill pill time time';
+  }
+
   .play .action-row::before {
     inset: 0 0 calc(var(--bar-bottom) * -1);
   }
 
-  .play .action-row .play-title,
-  .play .action-row .play-pill {
+  .play .action-row .play-title {
     display: contents;
   }
 
+  .play .action-row .play-pill {
+    grid-area: pill;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-self: center;
+    column-gap: var(--space-2);
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    padding: var(--space-1) var(--space-4);
+  }
+
+  .play[data-state='result'] .action-row .play-pill {
+    justify-self: start;
+  }
+
   .play .play-city {
-    grid-area: city;
     font-size: 20px;
   }
 
   .play .play-count {
-    grid-area: count;
     margin-left: 0;
     color: var(--parchment-soft-ink);
     font-size: 16px;
@@ -1561,6 +1557,14 @@
 
   .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) {
     --enamel-height: var(--enamel-height-compact);
+    --type-premium-question: var(--type-premium-question-compact);
+    --type-premium-sentence: var(--type-premium-sentence-compact);
+  }
+
+  .play:is([data-tiles='bare'], [data-tiles='tight']) {
+    --lifeline-seal: var(--enamel-height-compact);
+    --dial-size: var(--enamel-height-compact);
+    --strip-trail: 28px;
   }
 }
 
@@ -1580,8 +1584,8 @@
   }
 
   /* The tiles keep the sizes the fit of play.css counts with; the enamel, the rim and the type stay. */
-  .play .play-button.choice {
-    grid-template-columns: 0 minmax(0, 1fr) auto;
+  .play.play[data-tiles] .play-button.choice {
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 0;
     height: 100%;
     min-height: 0;
@@ -1604,6 +1608,24 @@
 
   .play .choice-mark {
     margin-left: var(--space-1);
+  }
+
+  /* As in play.css, the number marks each tile where it fits, and carries the verdict with the colour beside it. */
+  .play:is([data-tiles='full'], [data-tiles='snug'], [data-tiles='compact']):not([data-bare-result][data-state='result']) .choice-key {
+    display: grid;
+    grid-column: 1;
+    margin-right: var(--key-gap);
+  }
+
+  .play[data-state='result'] .choice-key {
+    background: var(--enamel-text);
+    color: var(--parchment-ink);
+  }
+
+  @media (max-height: 559px) {
+    .play:is([data-tiles='full'], [data-tiles='snug'], [data-tiles='compact']):not([data-bare-result])[data-state='result'] .choices:not(.is-stacked) :is(.is-correct, .is-wrong) .choice-mark {
+      display: none;
+    }
   }
 
   .play .play-button.lifeline {
@@ -1633,8 +1655,8 @@
 
   /* The ribbon keeps the measure of the card of play.css: a narrow paper edge and its padding. */
   .play .card {
-    border-width: 3px var(--space-3);
-    border-image-width: 3px var(--space-3);
+    border-width: 0 var(--space-3);
+    border-image-width: 0 var(--space-3);
     padding: var(--card-pad);
   }
 
@@ -1647,7 +1669,21 @@
   }
 
   .play .question {
+    font-family: var(--font-text);
+    font-size: var(--type-question);
+    font-style: normal;
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-question);
     text-align: left;
+  }
+
+  .play .fuse {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    margin: 0;
   }
 }
 
@@ -1664,5 +1700,6 @@
   background: var(--avatar-sky);
   box-shadow: 0 0 0 2px var(--rim-gold);
   object-fit: cover;
-  object-position: 50% 15%;
+  transform: scale(var(--avatar-clip-zoom));
+  clip-path: circle(42%);
 }

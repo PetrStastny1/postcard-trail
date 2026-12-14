@@ -1389,15 +1389,13 @@
   /* The avatar's medal (src/game/render/avatar.ts). */
   --avatar-gold: conic-gradient(from 210deg, #ffe7a3, #b27a14, #ffe7a3, #8a5a08, #f4c24f, #ffe7a3, #b27a14, #ffe7a3);
   --avatar-gold-deep: #5e3c05;
-  --avatar-sky: radial-gradient(circle at 50% 28%, #2f5aa8 0%, #16295a 62%, #0a1431 100%);
-  --avatar-clip-edge: rgb(10 20 49 / 45%);
-  --avatar-neck: linear-gradient(180deg, #c98a5e, #9c6240);
+  --avatar-sky: #14233a; /* the navy round the disc of the clips */
+  --avatar-clip-zoom: 1.18; /* 420 / 356: the clip's disc to the medal */
 
   /* Sizes of a phone held upright; the avatar's scale is its size over the 480 px stage of the rig. */
   --avatar-size: 64px;
-  --avatar-scale: calc(64 / 480);
   --hud-height: 34px;
-  --logo-height: 40px;
+  --logo-height: 36px;
   --series-height: 30px;
   --premium-side: 10px;
   --premium-gap: 4px;
@@ -1425,13 +1423,14 @@
   --premium-scene-floor: calc(100dvh - 526px); /* the least postcard with its mat on a phone held upright */
   --enamel-gap: 4px;
   --enamel-height-compact: 48px; /* a computer's enamel for a long question */
+  --type-premium-question-compact: 20px;
+  --type-premium-sentence-compact: 16px;
 }
 
 /* A short phone: a slimmer bar and strip. */
 @media (max-aspect-ratio: 1/1) and (max-height: 640px) {
   :root {
     --avatar-size: 48px;
-    --avatar-scale: calc(48 / 480);
     --hud-height: 30px;
     --type-hud: 13px;
     --enamel-height: 44px;
@@ -1451,7 +1450,6 @@
 @media (min-width: 1024px) and (min-height: 700px) {
   :root {
     --avatar-size: 76px;
-    --avatar-scale: calc(76 / 480);
     --hud-height: 40px;
     --logo-height: 72px;
     --series-height: 42px;
@@ -1483,7 +1481,6 @@
 @media (min-width: 1024px) and (min-height: 700px) and (max-height: 760px) {
   :root {
     --avatar-size: 60px;
-    --avatar-scale: calc(60 / 480);
     --hud-height: 34px;
     --logo-height: 56px;
     --series-height: 34px;

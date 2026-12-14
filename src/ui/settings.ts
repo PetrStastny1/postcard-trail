@@ -1,6 +1,6 @@
 import type { SettingsChange } from '../app/settings.ts'
 import type { Locale } from '../content/types.ts'
-import { avatarCharacters } from '../game/render/avatar.ts'
+import { avatarCharacters, avatarPoster } from '../game/render/avatar.ts'
 import type { Settings } from '../game/storage/playerSaveSchema.ts'
 import { t, type MessageKey } from '../i18n/index.ts'
 import { element, icon } from './element.ts'
@@ -93,7 +93,7 @@ export function settingsWindow({ settings, onChange, onClose, onHome }: Settings
         element(
           'button',
           { class: 'setting-choice avatar-choice', type: 'button', 'aria-pressed': 'true', 'data-focus-id': `settings-avatar-${character}` },
-          element('img', { class: 'avatar-choice-face', src: `${import.meta.env.BASE_URL}avatars/${character}/head-neutral.webp`, alt: '' }),
+          element('img', { class: 'avatar-choice-face', src: avatarPoster(character), alt: '' }),
           t(`avatar.${character}`),
         ),
       ),

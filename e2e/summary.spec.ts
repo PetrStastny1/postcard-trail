@@ -588,7 +588,7 @@ test.describe('the layout of each frame', () => {
     const tops = await page.locator('.summary-city').evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)))
     expect(tops[5]).toBe(tops[0])
     expect(tops[1]).toBeGreaterThan(tops[0])
-    const yellow = await page.locator('.summary-screen button').evaluateAll((buttons) => buttons.filter((button) => getComputedStyle(button).backgroundColor === 'rgb(255, 200, 61)').length)
+    const yellow = await page.locator('.summary-screen button').evaluateAll((buttons) => buttons.filter((button) => getComputedStyle(button).backgroundColor === 'rgb(216, 167, 67)').length)
     expect(yellow).toBe(1)
   })
 
@@ -631,7 +631,8 @@ test.describe('the layout of each frame', () => {
 
   test('the double button is mist and never green, and the "Doubled" tag is', async ({ page }) => {
     await openSummary(page, { search: '?ad=completed' })
-    await expect(doubleButton(page)).toHaveCSS('background-color', 'rgb(238, 244, 249)')
+    // The paper of the premium look, never green.
+    await expect(doubleButton(page)).toHaveCSS('background-color', 'rgb(242, 224, 182)')
     await doubleButton(page).click()
     await expect(card(page).locator('.coins-doubled')).toHaveCSS('color', 'rgb(29, 107, 69)')
   })

@@ -86,7 +86,8 @@ test.describe('levels', () => {
       const actions = await page.locator('.level-play').evaluateAll((buttons) =>
         buttons.map((button) => ({ id: button.getAttribute('data-focus-id'), color: getComputedStyle(button).backgroundColor })),
       )
-      const [accent, mist] = ['rgb(255, 200, 61)', 'rgb(238, 244, 249)']
+      // The premium look: gold enamel for the main action, paper enamel for the other (premium-screens.css).
+      const [accent, mist] = ['rgb(216, 167, 67)', 'rgb(251, 243, 225)']
       expect(actions).toEqual(['level-easy', 'level-hard'].map((id) => ({ id, color: yellow.includes(id) ? accent : mist })))
     })
 
