@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import {
   createCrazyGamesAdapter,
+  isHappyMoment,
   loadCrazyGamesSdk,
   type CrazyGamesAdError,
   type CrazyGamesSdk,
@@ -110,6 +111,7 @@ function fakeCrazyGames(
       loadingStop: () => call('loadingStop'),
       gameplayStart: () => call('gameplayStart'),
       gameplayStop: () => call('gameplayStop'),
+      happytime: () => call('happytime'),
       get settings() {
         if (environment === 'disabled') throw new Error('CrazyGames SDK is disabled: settings')
         return settings
@@ -1407,3 +1409,27 @@ for (const [setup, sdkBehaviour] of [
     assert.equal(adapter.store.read('settings'), '{"version":1}')
   })
 }
+
+test('crazygames: happytime follows a three-star game and a perfect daily challenge only', () => {
+  assert.equal(isHappyMoment({ name: 'game_completed', mode: 'easy', correct: 10, stars: 3 }), true)
+  assert.equal(isHappyMoment({ name: 'game_completed', mode: 'hard', correct: 7, stars: 2 }), false)
+  assert.equal(isHappyMoment({ name: 'game_completed', mode: 'daily', correct: 5, stars: 0 }), true)
+  assert.equal(isHappyMoment({ name: 'game_completed', mode: 'daily', correct: 4, stars: 0 }), false)
+  assert.equal(isHappyMoment({ name: 'level_unlocked', level: 'hard' }), false)
+})
+
+test('crazygames: a three-star game calls happytime once the SDK is connected, never before and never during a spot', async () => {
+  const crazyGames = fakeCrazyGames()
+  const adapter = createCrazyGamesAdapter({ development: true, launch: 'full', openStorage: () => new MemoryStorage(), loadSdk: () => Promise.resolve(crazyGames.sdk) })
+  const perfect: AnalyticsEvent = { name: 'game_completed', mode: 'easy', correct: 10, stars: 3 }
+  adapter.track(perfect)
+  await adapter.init()
+  adapter.track({ name: 'game_completed', mode: 'easy', correct: 6, stars: 1 })
+  adapter.track(perfect)
+  assert.deepEqual(crazyGames.calls, ['happytime'])
+  const callbacks: Callback[] = []
+  requestAd(adapter, 'a1', callbacks)
+  crazyGames.ads.at(-1)?.adStarted()
+  adapter.track(perfect)
+  assert.deepEqual(crazyGames.calls, ['happytime', 'requestAd rewarded'])
+})

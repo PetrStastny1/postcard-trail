@@ -277,7 +277,7 @@ export function startPlay({ session, catalog, stops, placeholderSceneIds, game, 
 
   /**
    * After Next the dot flies from the city just answered to the next one (to a question mark for a flag question)
-   * while the next scene loads; the countdown starts once both are done. Less motion skips the flight.
+   * while the next scene loads; the countdown starts once both are done. Less motion shows both cities still for a moment instead of the flight.
    */
   async function flyToNextQuestion(): Promise<void> {
     const previous = controller.game.stops[controller.game.stopIndex - 1]
