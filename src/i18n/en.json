@@ -136,7 +136,6 @@
   "summary.correct": ", correct",
   "summary.wrong": ", not correct",
   "summary.news": "New in your collection",
-  "summary.nothing": "Nothing new for your collection this time.",
   "summary.goal": "{city} · {piece} 1/2",
   "summary.nextGame": "Next game · {level}",
   "summary.otherLevel": "Other level",

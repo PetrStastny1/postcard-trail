@@ -12,7 +12,7 @@ import { continueToSummary, levelGameBeforeLastNext, mapDrawn } from '../../e2e/
 
 const outDir = resolve(process.argv[2] ?? '/home/claude/pt-premium/screens')
 const chrome = process.env.CHROME_PATH ?? '/usr/bin/google-chrome'
-const sizes = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 } } as const
+const sizes = { phone: { width: 390, height: 844 }, desktop: { width: 1440, height: 900 }, small: { width: 320, height: 568 }, side: { width: 844, height: 390 }, low: { width: 568, height: 320 }, frame: { width: 390, height: 720 } } as const
 const settings = { locale: 'cs', reducedMotion: true, shownHintIds: ['fifty-fifty', 'skip-video'] }
 const progress = { 'correct-questions': ['PAR01', 'PAR02', 'LON01', 'LON02', 'PAR05', 'PAR06'], 'played-questions': ['PAR01', 'PAR02', 'LON01', 'LON02', 'PAR05', 'PAR06'], 'unlocked-levels': ['easy', 'hard'] }
 
@@ -103,7 +103,7 @@ const browser = await chromium.launch({ executablePath: chrome })
 const only = process.env.ONLY?.split(',')
 try {
   for (const name of Object.keys(shots).filter((key) => !only || only.includes(key))) {
-    for (const size of ['phone', 'desktop'] as const) {
+    for (const size of (process.env.SIZES?.split(',') ?? ['phone', 'desktop']) as (keyof typeof sizes)[]) {
       try {
         await shoot(browser, url, name, size)
       } catch (error) {

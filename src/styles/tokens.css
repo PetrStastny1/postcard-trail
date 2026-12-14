@@ -1525,3 +1525,70 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
 }
+
+/* Premium title (src/styles/premium-title.css), sizes of a phone held upright and below them the other frames. */
+:root {
+  --title-p-glow: rgb(80 120 190 / 35%);
+  --title-p-pad: 8px;
+  --title-p-side: 14px;
+  --title-p-gap: 10px;
+  --title-p-avatar: 56px;
+  --title-p-logo: 76px;
+  --title-p-mat: 7px;
+  --title-p-play: 58px;
+  --title-p-play-type: 22px;
+  --title-p-tile: 64px;
+  --title-p-tile-gap: 8px;
+  --title-p-tile-type: 14px;
+  --title-p-icon: 30px;
+  --title-p-stat: 14px;
+  --title-p-panel: 360px;
+}
+
+@media (max-height: 640px) {
+  :root {
+    --title-p-gap: 6px;
+    --title-p-avatar: 48px;
+    --title-p-logo: 48px;
+    --title-p-mat: 5px;
+    --title-p-play: 48px;
+    --title-p-play-type: 19px;
+    --title-p-tile: 48px;
+    --title-p-tile-gap: 6px;
+    --title-p-tile-type: 13px;
+    --title-p-icon: 20px;
+    --title-p-stat: 12px;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) {
+  :root {
+    --title-p-tile: 46px;
+    --title-p-icon: 18px;
+    --title-p-panel: 330px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  :root {
+    --title-p-pad: 20px;
+    --title-p-side: 32px;
+    --title-p-gap: 16px;
+    --title-p-avatar: 80px;
+    --title-p-logo: 120px;
+    --title-p-mat: 12px;
+    --title-p-play: 72px;
+    --title-p-play-type: 28px;
+    --title-p-tile: 104px;
+    --title-p-tile-gap: 12px;
+    --title-p-tile-type: 17px;
+    --title-p-icon: 44px;
+    --title-p-stat: 17px;
+    --title-p-panel: 560px;
+  }
+}
+
+/* Premium summary (src/styles/premium-summary.css): the least height of the list of cities on a short phone. */
+:root {
+  --summary-wall-least: 112px;
+}

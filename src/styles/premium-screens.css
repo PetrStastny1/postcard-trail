@@ -87,3 +87,28 @@ dialog.window:not(.zoom-window) {
   --ledge-color: var(--rim-gold-deep);
   color: var(--parchment-ink);
 }
+
+/* Every screen lies on the same dark table as the title and the game: navy at the top, wood below. */
+:root {
+  --premium-table:
+    radial-gradient(ellipse at 50% 0%, var(--title-p-glow), transparent 60%),
+    var(--wood-grain),
+    linear-gradient(180deg, var(--hud-face) 0%, var(--wood) 65%, var(--wood-deep) 100%);
+}
+
+.window-screen::before,
+.notice-slot:not(:empty)::before {
+  inset: 0;
+  background: var(--premium-table);
+  filter: none;
+}
+
+/* The glass pills of the bars become brass-rimmed paper. */
+.window-bar .window-title,
+.window-bar :is(.icon-button, .window-home) {
+  border: 1.5px solid var(--rim-gold);
+  background: var(--parchment-light);
+  color: var(--parchment-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

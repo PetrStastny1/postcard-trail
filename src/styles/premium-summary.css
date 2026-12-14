@@ -1,0 +1,135 @@
+/*
+ * The game summary in the premium look: the dark table under the mosaic of the game, the result on a brass plaque and
+ * enamel buttons. Petr, 14. 12. 2026: it shows whole without scrolling, down to 320 × 568 and to a frame of 390 × 720,
+ * so the list of the cities gives up its height first and the buttons stand at the bottom without lying over anything.
+ */
+
+.summary-screen::after {
+  background:
+    var(--sky-veil),
+    linear-gradient(180deg, rgb(19 37 74 / 82%), rgb(31 18 10 / 92%));
+}
+
+.summary-result {
+  border: 2px solid var(--rim-gold-deep);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 30%), transparent 45%),
+    var(--brass-face);
+  color: var(--parchment-ink);
+}
+
+.summary-button:not(.is-main) {
+  --face: var(--parchment-light);
+  --rim: var(--rim-gold-deep);
+  color: var(--parchment-ink);
+}
+
+/* Upright: the cities take the room the rest leaves, row by row, and nothing scrolls. */
+@media (orientation: portrait) {
+  .summary-body {
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+    align-content: stretch;
+    overflow: hidden;
+  }
+
+  .summary-actions {
+    position: static;
+  }
+
+  .summary-wall {
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    min-height: 0;
+    padding-block: var(--space-1);
+    overflow: hidden;
+  }
+
+  .summary-screen[data-kind='daily'] .summary-wall {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .summary-city {
+    min-height: 0;
+  }
+
+  .summary-city-pic {
+    width: auto;
+    height: min(var(--summary-city-pic), 100%);
+  }
+
+  /* New pieces: one ribbon of at most two small stickers. */
+  .summary-gains {
+    margin-block: 0;
+  }
+}
+
+/* A short phone and a low frame of a portal: the plaque, the coins and the ribbon of new pieces take one line each. */
+@media (orientation: portrait) and (max-height: 760px) {
+  .summary-screen {
+    --summary-star: 26px;
+    --summary-star-mid: 32px;
+    --summary-star-lift: 3px;
+    --summary-score: 34px;
+    --summary-pad: 6px 12px;
+    --summary-coins-pad: 6px 10px;
+    --summary-city-pic: 22px;
+    --summary-city-type: 13px;
+  }
+
+  .summary-body {
+    grid-template-rows: auto auto minmax(var(--summary-wall-least), 1fr) auto auto auto;
+    gap: 6px;
+  }
+
+  .summary-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px var(--space-2);
+  }
+
+  .summary-result .summary-facts {
+    grid-column: 1 / -1;
+  }
+
+  .summary-coins {
+    gap: 4px;
+  }
+
+  .summary-coins .reward-text small,
+  .summary-coins .coins-why {
+    display: none;
+  }
+
+  .summary-gains {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-1-5);
+    max-height: 40px;
+    overflow: hidden;
+  }
+
+  .summary-gain {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+}
+
+/* The narrowest phones keep two columns of cities too, in smaller type, so nothing has to scroll. */
+@media (orientation: portrait) and (max-width: 359px) {
+  .summary-screen .summary-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    grid-auto-flow: column;
+    column-gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  .summary-screen[data-kind='daily'] .summary-wall {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .summary-screen .summary-city {
+    gap: var(--space-1);
+    font-size: 12px;
+  }
+}

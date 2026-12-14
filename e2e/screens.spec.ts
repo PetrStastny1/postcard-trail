@@ -123,7 +123,8 @@ test.describe('game summary', () => {
     await expect(cities).toHaveCount(10)
     await expect(cities.first()).toHaveText('Paris, correct')
     await expect(cities.nth(4)).toHaveText('Madrid, not correct')
-    await expect(page.locator('.summary-nothing')).toHaveText('Nothing new for your collection this time.')
+    // Nothing new takes no room on the summary (Petr, 14. 12. 2026).
+    await expect(page.locator('.summary-nothing, .summary-gains')).toHaveCount(0)
     await expect(page.locator('.summary-goal')).toHaveText('Nearest: Paris, London, and Rome · postcard 1/2')
     await expect(page.locator('.summary-button.is-main')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Next game' })).toBeFocused()

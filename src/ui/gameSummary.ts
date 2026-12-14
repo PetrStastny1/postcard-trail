@@ -147,10 +147,12 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
     }),
   )
 
+  // Petr, 14. 12. 2026: nothing new takes no room; new pieces show as a small ribbon of stickers.
   const news =
     summary.newPieces.length === 0
-      ? element('p', { class: 'summary-nothing' }, t('summary.nothing'))
-      : element(
+      ? []
+      : [
+          element(
           'ul',
           { class: 'summary-gains', 'aria-label': t('summary.news') },
           ...summary.newPieces.map(({ cityId, piece }) =>
@@ -162,7 +164,8 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
             ),
           ),
           ...(summary.newPieces.length > 2 ? [element('li', { class: 'summary-gain-more', 'aria-hidden': 'true' }, `+${summary.newPieces.length - 2}`)] : []),
-        )
+          ),
+        ]
   const goal = summary.goals.length === 0 ? [] : [element('p', { class: 'summary-goal' }, goalLine(summary.goals, cityName, locale))]
 
   const next = element('button', { class: 'summary-button is-main', type: 'button', 'data-focus-id': 'summary-next' }, options.nextText)
@@ -178,7 +181,7 @@ export function gameSummaryScreen(options: GameSummaryOptions): HTMLElement {
     result,
     options.coinCard,
     wall,
-    news,
+    ...news,
     ...goal,
     element('div', { class: 'summary-actions' }, next, ...(daily ? [] : [levels]), collection),
   )
