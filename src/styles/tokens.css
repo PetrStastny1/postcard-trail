@@ -1386,15 +1386,12 @@
   --torn-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0 9 L14 6 L22 10 L37 4 L49 8 L63 5 L71 9 L88 3 L97 7 L112 5 L121 10 L136 4 L150 8 L161 6 L177 11 L190 5 L203 8 L215 3 L229 9 L241 6 L256 10 L268 4 L283 8 L294 5 L309 9 L322 3 L335 8 L347 6 L362 10 L374 4 L388 8 L400 5 V14 H0 Z'/%3E%3C/svg%3E");
   --postcard-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a5212' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='1.5' fill='%23fff6e3'/%3E%3Cpath d='M12 8v8M14.5 9h4M14.5 12h4M14.5 15h3'/%3E%3Crect x='4.5' y='8' width='5' height='5' fill='%23d8a743' stroke='none'/%3E%3C/svg%3E");
 
-  /* The avatar's medal and the sparks of its reactions (src/game/render/avatar.ts). */
+  /* The avatar's medal (src/game/render/avatar.ts). */
   --avatar-gold: conic-gradient(from 210deg, #ffe7a3, #b27a14, #ffe7a3, #8a5a08, #f4c24f, #ffe7a3, #b27a14, #ffe7a3);
   --avatar-gold-deep: #5e3c05;
-  --avatar-glow: radial-gradient(circle, rgb(255 231 163 / 0%) 56%, rgb(255 231 163 / 95%) 63%, rgb(244 194 79 / 50%) 72%, rgb(244 194 79 / 0%) 84%);
   --avatar-sky: radial-gradient(circle at 50% 28%, #2f5aa8 0%, #16295a 62%, #0a1431 100%);
   --avatar-clip-edge: rgb(10 20 49 / 45%);
   --avatar-neck: linear-gradient(180deg, #c98a5e, #9c6240);
-  --avatar-spark-gold: #ffe7a3;
-  --avatar-spark-white: #ffffff;
 
   /* Sizes of a phone held upright; the avatar's scale is its size over the 480 px stage of the rig. */
   --avatar-size: 64px;

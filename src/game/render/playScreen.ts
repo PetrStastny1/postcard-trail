@@ -189,7 +189,7 @@ export function createPlayScreen(
   // The chest at the end of the route is the reward of a finished game; a picture only.
   const chest = element('img', { class: 'trail-chest', src: premiumArt('chest'), alt: '', 'aria-hidden': 'true', draggable: 'false' })
   const title = element('div', { class: 'play-title' }, element('span', { class: 'play-pill' }, city, ' ', count), trail, chest)
-  const avatar = createAvatar({ playSlap: handlers.onAvatarSlap, reducedMotion: still })
+  const avatar = createAvatar({ playSlap: handlers.onAvatarSlap })
   const hudStats = { postcards: hudStat('postcards'), coins: hudStat('coins'), stamps: hudStat('stamps') }
   const hud = element('div', { class: 'hud' }, hudStats.postcards.node, hudStats.coins.node, hudStats.stamps.node)
   const logo = element('img', { class: 'play-logo', src: premiumArt('logo'), alt: '', 'aria-hidden': 'true', draggable: 'false' })

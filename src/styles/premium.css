@@ -60,7 +60,7 @@
   cursor: pointer;
 }
 
-/* The rig is drawn on a 480 × 480 stage and scaled to the medal; its sparks reach 12 % past the medal. */
+/* The figure is drawn on a 480 × 480 stage and scaled to the medal. */
 .avatar-stage {
   position: absolute;
   top: 0;
@@ -79,7 +79,6 @@
   box-shadow:
     0 10px 0 var(--avatar-gold-deep),
     0 26px 34px rgb(0 0 0 / 50%);
-  will-change: transform;
 }
 
 .avatar-medal::before {
@@ -90,14 +89,6 @@
   box-shadow:
     inset 0 0 0 3px color-mix(in srgb, var(--avatar-gold-deep) 55%, transparent),
     inset 0 4px 6px rgb(255 255 255 / 60%);
-}
-
-.avatar-glow {
-  position: absolute;
-  inset: -34px;
-  border-radius: 50%;
-  background: var(--avatar-glow);
-  opacity: 0;
 }
 
 .avatar-clip {
@@ -128,7 +119,6 @@
   left: 0;
   width: 0;
   height: 0;
-  will-change: transform;
 }
 
 .avatar-rig {
@@ -140,7 +130,6 @@
   display: block;
   max-width: none;
   backface-visibility: hidden;
-  will-change: transform, opacity;
 }
 
 .avatar-neck {
@@ -151,30 +140,6 @@
   height: 70px;
   border-radius: 40%;
   background: var(--avatar-neck);
-  will-change: transform;
-}
-
-.avatar-sparks {
-  position: absolute;
-  inset: -60px;
-  overflow: visible;
-}
-
-.avatar-sparks svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.avatar-spark {
-  fill: var(--avatar-spark-gold);
-}
-
-.avatar-spark.is-star:not(.is-gold) {
-  fill: var(--avatar-spark-white);
 }
 
 .avatar-pencil {
