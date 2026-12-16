@@ -163,6 +163,15 @@
     var(--focus-halo-b);
 }
 
+/*
+ * A focused control lies over the tilted postcard beside it, so its ring and halo are never covered by the paper on a
+ * short frame, where the postcard comes within the width of the halo of the tiles (568 × 320).
+ */
+.title :focus-visible {
+  position: relative;
+  z-index: 2;
+}
+
 /* The tiles: navy enamel with the object of each place; three by two on a phone. */
 .title-menu {
   grid-template-columns: repeat(3, minmax(0, 1fr));
