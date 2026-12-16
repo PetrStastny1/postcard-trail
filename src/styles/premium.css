@@ -1246,6 +1246,18 @@
   }
 }
 
+/* A question that does not show whole with the logo drops it before the scene gets smaller (src/game/render/questionFit.ts). */
+@media (max-aspect-ratio: 1/1) {
+  .play[data-no-logo] .play-logo {
+    display: none;
+  }
+
+  .play[data-no-logo] .play-bar {
+    grid-template-rows: auto;
+    grid-template-areas: 'avatar hud leave pause';
+  }
+}
+
 /* The short phone has no room for the series and the table props either; the choices stand two by two. */
 @media (max-aspect-ratio: 1/1) and (max-height: 640px) {
   .daily-series,
