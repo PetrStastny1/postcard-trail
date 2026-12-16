@@ -297,6 +297,9 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await continueToSummary(page)
     await expect(control(page, 'summary-next')).toBeFocused()
     await expectTabCycle(page, 'daily summary')
+    // The cycle passes the browser's own UI once more one way than the other (Chrome lets Shift+Tab wrap inside the
+    // page on its second round), so it does not end where it started; Enter is pressed on Next itself.
+    await control(page, 'summary-next').focus()
     await page.keyboard.press('Enter')
     await expectState(page, 'question')
   })
