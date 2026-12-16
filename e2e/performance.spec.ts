@@ -147,7 +147,11 @@ test('the start payload of the title stays within 700 kB gzip, the build within 
 })
 
 test('the title fetches each later illustration while the one before it holds, and moves on once it is decoded', async ({ page }) => {
-  await page.clock.install()
+  // Paused from the start, the title's time moves only by `runFor`; a running clock counted the load of the page too,
+  // which on a busy machine took the 3 s of the first half-hold past the first look below.
+  const start = Date.now()
+  await page.clock.install({ time: start })
+  await page.clock.pauseAt(start)
   const paths = recordRequests(page)
   await page.goto(`${origin}${base}`)
   await expect(page.locator('[data-focus-id="title-play"]')).toBeVisible()
