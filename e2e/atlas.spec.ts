@@ -140,14 +140,14 @@ for (const device of [
 
     test('a played question whose route fails to load says so, and Try again loads it', async ({ page }) => {
       await seedStorage(page, { ...noNotice, 'played-questions': ['LON01'] })
-      await page.route('**/src/content/routes/london.json*', (route) => route.abort())
+      await page.route('**/src/content/routes/london.json', (route) => route.abort())
       await page.goto('/')
       await control(page, 'title-map').click()
       await row(page, 'london').click()
       await control(page, 'tile-LON01').click()
       const review = page.getByRole('dialog', { name: 'London · Easy' })
       await expect(review.getByRole('alert')).toHaveText('The question could not load.')
-      await page.unroute('**/src/content/routes/london.json*')
+      await page.unroute('**/src/content/routes/london.json')
       await review.getByRole('button', { name: 'Try again' }).click()
       await expect(review.locator('.review-question')).toHaveText(stopById('LON01').question.en)
       await expect(review.getByRole('button', { name: 'Close' })).toBeFocused()

@@ -170,7 +170,7 @@ test('a game that fails to save while the routes of Discard and start load is co
   await tabA(page, 'level')
   const tabB = await openTabB(context)
   const held: (() => void)[] = []
-  await tabB.route('**/src/content/routes/*.json*', (route) => {
+  await tabB.route('**/src/content/routes/*.json', (route) => {
     held.push(() => void route.continue())
   })
   await playFromLevels(tabB, 'level')
@@ -220,7 +220,7 @@ test('Continue does not start when another tab replaced the game while its route
   const otherGame = levelGameBeforeLastNext(3, 'other-game')
   await seedGame(page, levelGameBeforeLastNext(0))
   const held: (() => void)[] = []
-  await page.route('**/src/content/routes/*.json*', (route) => {
+  await page.route('**/src/content/routes/*.json', (route) => {
     held.push(() => void route.continue())
   })
   await page.goto('/')

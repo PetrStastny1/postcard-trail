@@ -23,7 +23,7 @@ const base = '/postcard-trail/'
 let origin = ''
 let outDir = ''
 let server: PreviewServer | undefined
-/** Built file names of the route chunks, by city ID. */
+/** Built file names of the route files, by city ID. */
 const routeChunks = new Map<string, string>()
 
 test.describe.configure({ mode: 'serial' })
@@ -34,9 +34,10 @@ test.beforeAll(async () => {
   const result = (await build({ root: repoRoot, logLevel: 'silent', build: { outDir, emptyOutDir: true } })) as Rolldown.RolldownOutput
   for (const city of catalog.cities) {
     const routeModule = path.join(repoRoot, 'src/content/routes', `${city.id}.json`)
-    const chunk = result.output.find((file): file is Rolldown.OutputChunk => file.type === 'chunk' && file.moduleIds.includes(routeModule))
-    if (!chunk) throw new Error(`No chunk holds the ${city.id} route.`)
-    routeChunks.set(city.id, chunk.fileName)
+    // Each route is fetched as its own JSON file (src/content/index.ts).
+    const file = result.output.find((output): output is Rolldown.OutputAsset => output.type === 'asset' && output.originalFileNames.some((name) => path.resolve(repoRoot, name) === routeModule))
+    if (!file) throw new Error(`No file holds the ${city.id} route.`)
+    routeChunks.set(city.id, file.fileName)
   }
   server = await preview({ root: repoRoot, logLevel: 'silent', build: { outDir }, preview: { host: '127.0.0.1', port: previewPort, strictPort: false } })
   const address = server.httpServer.address()

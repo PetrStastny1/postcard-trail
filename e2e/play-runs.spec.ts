@@ -284,7 +284,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`while the routes load after Play a bar across the top shows the game is working (${reducedMotion} motion)`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion })
     const held: (() => void)[] = []
-    await page.route('**/src/content/routes/*.json*', (route) => {
+    await page.route('**/src/content/routes/*.json', (route) => {
       held.push(() => void route.continue())
     })
     await page.goto('/')
@@ -317,7 +317,7 @@ for (const start of ['level', 'daily'] as const) {
   test(`a ${start} start without a discard keeps a game another tab started while the routes loaded`, async ({ page }) => {
     const otherGame = levelGame('easy', { gameId: 'other-game' })
     const held: (() => void)[] = []
-    await page.route('**/src/content/routes/*.json*', (route) => {
+    await page.route('**/src/content/routes/*.json', (route) => {
       held.push(() => void route.continue())
     })
     await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
@@ -341,7 +341,7 @@ for (const start of ['level', 'daily'] as const) {
 }
 
 test('a route load error takes the focus on Try again, and Escape works like × back to the title', async ({ page }) => {
-  await page.route('**/src/content/routes/*.json*', (route) => route.abort())
+  await page.route('**/src/content/routes/*.json', (route) => route.abort())
   await page.goto('/')
   await page.locator('.title-play').click()
   await expect(page.getByRole('alert')).toHaveText(/The questions could not load\./)
@@ -369,7 +369,7 @@ test('a failed placeholders.json is a load failure, and Try again starts the gam
 
 test('routes that fail to load offer Try again and Home, and the retry starts the game', async ({ page }) => {
   let failing = true
-  await page.route('**/src/content/routes/*.json*', (route) => (failing ? route.abort() : route.continue()))
+  await page.route('**/src/content/routes/*.json', (route) => (failing ? route.abort() : route.continue()))
   await page.goto('/')
   await page.locator('.title-play').click()
   await expect(page.getByRole('alert')).toHaveText(/The questions could not load\./)

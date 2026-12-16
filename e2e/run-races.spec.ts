@@ -7,7 +7,7 @@ import { answer, catalog, continueGame, expectState, levelGame, playStops, recor
 // Races between tabs and between loading and the player, found by the review of the whole first version.
 
 const today = '2026-12-05'
-const routes = '**/src/content/routes/*.json*'
+const routes = '**/src/content/routes/*.json'
 
 /** Holds every request for `pattern` until `release()`; `requested` resolves on the first one. */
 function holdRequests(page: Page, pattern: string) {

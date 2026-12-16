@@ -33,7 +33,9 @@ async function expectPlaceHidden(page: Page, stop: Stop) {
 test('Play starts a new timed Easy game of ten cities and downloads only their routes', async ({ page }) => {
   const routeRequests: string[] = []
   page.on('request', (request) => {
-    if (request.url().includes('/src/content/routes/')) routeRequests.push(new URL(request.url()).pathname)
+    // The route texts themselves; the addresses of the files come with the app (`?url` modules in development).
+    const url = new URL(request.url())
+    if (url.pathname.startsWith('/src/content/routes/') && url.search === '') routeRequests.push(url.pathname)
   })
   await page.goto('/')
   await expect(page.getByRole('button', { name: 'Play · Easy' })).toBeVisible()

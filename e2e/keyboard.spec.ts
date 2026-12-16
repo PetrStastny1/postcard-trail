@@ -263,7 +263,7 @@ test.describe('Tab and Shift+Tab on every screen', () => {
     await page.keyboard.press('Enter')
 
     // A new page load, so the routes are not in the module cache any more.
-    await page.route('**/src/content/routes/*.json*', (route) => route.abort())
+    await page.route('**/src/content/routes/*.json', (route) => route.abort())
     await page.reload()
     await control(page, 'title-play').focus()
     await page.keyboard.press('Enter')

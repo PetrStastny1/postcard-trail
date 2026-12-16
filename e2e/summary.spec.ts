@@ -316,7 +316,7 @@ test.describe('doubling with a rewarded video', () => {
     await openSummary(page, { search: '?ad=completed' })
     let release = () => undefined as void
     const held = new Promise<void>((done) => (release = done))
-    await page.route('**/src/content/routes/*.json*', async (route) => {
+    await page.route('**/src/content/routes/*.json', async (route) => {
       await held
       await route.continue()
     })

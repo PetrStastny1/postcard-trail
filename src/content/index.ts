@@ -1,10 +1,14 @@
 import type { Route } from './types.ts'
 
-// Lazy glob: Vite emits every route as its own chunk, so the entry chunk carries no route texts.
-const routeLoaders = import.meta.glob<Route>('./routes/*.json', { import: 'default' })
+// Every route stays its own file, so the entry chunk carries only their addresses, not their texts. The routes are
+// fetched as JSON rather than imported: a browser keeps a failed dynamic import of a module for good, so "Try again"
+// after a dropped connection failed again without asking the network; a fetch that failed is simply made again.
+const routeUrls = import.meta.glob<string>('./routes/*.json', { query: '?url', import: 'default', eager: true })
 
-export function loadRoute(cityId: string): Promise<Route> {
-  const load = routeLoaders[`./routes/${cityId}.json`]
-  if (!load) return Promise.reject(new Error(`Unknown route "${cityId}"`))
-  return load()
+export async function loadRoute(cityId: string): Promise<Route> {
+  const url = routeUrls[`./routes/${cityId}.json`]
+  if (!url) throw new Error(`Unknown route "${cityId}"`)
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Route "${cityId}" did not load: ${response.status}`)
+  return (await response.json()) as Route
 }
