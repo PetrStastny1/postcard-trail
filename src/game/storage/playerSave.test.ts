@@ -207,6 +207,22 @@ test('a damaged section falls back to its default on its own; invalid entries ar
   assert.equal(save.takeUnavailableNotice(), false)
 })
 
+test('the chosen traveller is saved; a save from before the choice or with an unknown traveller gets the photographer', () => {
+  const settings = (data: Record<string, unknown>) => new PlayerSave(memoryStore({ settings: v1({ ...defaultSettings, ...data }) }), 'tab-a', catalog).loadSettings()
+  const beforeTheChoice = Object.fromEntries(Object.entries(defaultSettings).filter(([key]) => key !== 'traveller'))
+  assert.equal(new PlayerSave(memoryStore({ settings: v1({ ...beforeTheChoice, locale: 'cs' }) }), 'tab-a', catalog).loadSettings().traveller, 'fotografka')
+  assert.equal(settings({ traveller: 'pilotka' }).traveller, 'pilotka')
+  assert.equal(settings({ traveller: 'dragon' }).traveller, 'fotografka')
+  assert.equal(settings({ traveller: 3 }).traveller, 'fotografka')
+  // An invalid traveller costs nothing else of the settings.
+  assert.equal(settings({ traveller: 'dragon', untimed: true }).untimed, true)
+
+  const store = memoryStore()
+  const save = new PlayerSave(store, 'tab-a', catalog)
+  save.saveSettings({ ...save.loadSettings(), traveller: 'trpaslik' })
+  assert.equal(new PlayerSave(store, 'tab-b', catalog).loadSettings().traveller, 'trpaslik')
+})
+
 test('a daily score keeps its slot results only when they are five valid results matching the score; the score stays either way', () => {
   const results = (outcomes: StopOutcome[]) => outcomes.map((outcome, index) => ({ cityId: cityId(index), questionId: `${cityId(index)}E1`, outcome }))
   const consistent = results(['correct', 'wrong', 'timeout', 'skipped', 'correct'])

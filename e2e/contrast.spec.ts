@@ -237,7 +237,7 @@ for (const locale of ['en', 'cs'] as const) {
       await expectState(page, 'error')
       await measure(page, 'scene error')
 
-      await page.route('**/src/content/routes/*.json*', (route) => route.abort())
+      await page.route('**/src/content/routes/*.json', (route) => route.abort())
       await page.reload()
       await page.locator('[data-focus-id="title-play"]').click()
       await expect(page.locator('.route-error')).toBeVisible()

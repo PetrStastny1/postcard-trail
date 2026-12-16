@@ -1,4 +1,5 @@
 import type { TitleTotals } from '../game/logic/collection.ts'
+import type { TravellerId } from '../game/logic/travellers.ts'
 import { createAvatar } from '../game/render/avatar.ts'
 import { playIcon } from '../game/render/playIcons.ts'
 import { plural, t } from '../i18n/index.ts'
@@ -21,6 +22,8 @@ export interface TitleOptions {
   onOpenShop(): void
   /** Less motion asked for: the title shows one still illustration. */
   still: boolean
+  /** The chosen traveller in the medal. */
+  traveller: TravellerId
 }
 
 // Same markup as the static logo in index.html, so the loading screen and the title show the same logo; keep them in sync.
@@ -41,14 +44,14 @@ export function drawShopButton(button: HTMLElement, coins: number): void {
  * logo, the illustrations as a postcard with an airmail stamp, the one enamel Play or Continue, the ways to the other
  * screens as enamel tiles with their objects, and the progress on a brass plaque. Shop carries the balance.
  */
-export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings, coins, onOpenShop, still }: TitleOptions): HTMLElement {
+export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDaily, onOpenMap, onOpenCollection, onOpenSettings, coins, onOpenShop, still, traveller }: TitleOptions): HTMLElement {
   // The heading keeps its words for a screen reader and the measures of the logo face; the picture shows the logo.
   const logo = element('h1', { class: 'logo' })
   logo.innerHTML = logoMarkup
   logo.prepend(element('img', { class: 'title-logo-art', src: `${import.meta.env.BASE_URL}premium/logo.webp`, alt: '', draggable: 'false' }))
 
   // The traveller tips the hat once when the title opens; a tap leads to the choice of the traveller in settings.
-  const avatar = createAvatar({ playSlap: () => undefined, reducedMotion: () => still })
+  const avatar = createAvatar({ playSlap: () => undefined, reducedMotion: () => still }, traveller)
   const avatarButton = element('button', { class: 'avatar-button title-avatar', type: 'button', 'data-focus-id': 'title-avatar', 'aria-label': t('play.avatar') }, avatar.element)
   avatarButton.addEventListener('click', onOpenSettings)
   requestAnimationFrame(() => avatar.react('gameEnd'))

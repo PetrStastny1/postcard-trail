@@ -12,6 +12,11 @@ dialog.window:has(> .window-body > .settings) {
   gap: var(--window-part-gap);
 }
 
+/* The columns are drawn only on a phone on its side (premium-pages.css); otherwise their parts stand in one column. */
+.settings-column {
+  display: contents;
+}
+
 .setting-language {
   display: grid;
   gap: var(--space-2);

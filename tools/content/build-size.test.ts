@@ -44,7 +44,7 @@ function kilobytes(bytes: number): string {
   return `${(bytes / 1000).toFixed(1)} kB`
 }
 
-test('the build splits every route into its own chunk, stays within the portal limits and the first question within 8 MB', async (t) => {
+test('the build keeps every route in its own file, stays within the portal limits and the first question within 8 MB', async (t) => {
   const entry = path.join(workDirectory, 'entry.ts')
   const outDir = path.join(workDirectory, 'dist')
   writeFileSync(
@@ -67,14 +67,15 @@ test('the build splits every route into its own chunk, stays within the portal l
   const output = (result as Rolldown.RolldownOutput).output
   const chunks = output.filter((file): file is Rolldown.OutputChunk => file.type === 'chunk')
 
-  const routeChunks = catalog.cities.map((city) => {
+  const assets = output.filter((file): file is Rolldown.OutputAsset => file.type === 'asset')
+  const routeFiles = catalog.cities.map((city) => {
     const routeModule = path.join(repoRoot, 'src/content/routes', `${city.id}.json`)
-    const containing = chunks.filter((chunk) => chunk.moduleIds.includes(routeModule))
-    assert.equal(containing.length, 1, `${city.id} is in exactly one chunk`)
-    assert.equal(containing[0].isEntry, false, `${city.id} is not in the entry chunk`)
+    assert.ok(!chunks.some((chunk) => chunk.moduleIds.includes(routeModule)), `${city.id} is in no chunk of code`)
+    const containing = assets.filter((asset) => asset.originalFileNames.some((name) => path.resolve(repoRoot, name) === routeModule))
+    assert.equal(containing.length, 1, `${city.id} is exactly one file`)
     return containing[0].fileName
   })
-  assert.equal(new Set(routeChunks).size, 20, 'every route has its own chunk')
+  assert.equal(new Set(routeFiles).size, 20, 'every route has its own file')
 
   const entryChunks = chunks.filter((chunk) => chunk.isEntry)
   assert.equal(entryChunks.length, 1)
@@ -93,7 +94,7 @@ test('the build splits every route into its own chunk, stays within the portal l
   const sceneBytes = directoryBytes(path.join(outDir, 'scenes'))
   const buildBytes = directoryBytes(outDir)
   t.diagnostic(`entry chunk: ${kilobytes(Buffer.byteLength(entryCode))}, gzip ${kilobytes(entryGzipBytes)}`)
-  t.diagnostic(`route chunks: ${routeChunks.length}`)
+  t.diagnostic(`route files: ${routeFiles.length}`)
   t.diagnostic(`scenes: ${scenes.length} files, ${kilobytes(sceneBytes)}`)
   const buildFiles = directoryFiles(outDir).length
   t.diagnostic(`whole build: ${kilobytes(buildBytes)} of ${kilobytes(maxBuildBytes)}, ${buildFiles} of ${maxBuildFiles} files`)
@@ -104,7 +105,7 @@ test('the build splits every route into its own chunk, stays within the portal l
   // list (gzip), both music tracks (MP3 does not compress), the two largest scenes, the first and the preloaded one, and
   // the bytes lost by stopped music requests.
   const largestRouteGzipBytes = Math.max(
-    ...routeChunks.map((fileName) => gzipSync(readFileSync(path.join(outDir, fileName))).length),
+    ...routeFiles.map((fileName) => gzipSync(readFileSync(path.join(outDir, fileName))).length),
   )
   const placeholderListGzipBytes = gzipSync(readFileSync(path.join(outDir, 'scenes/placeholders.json'))).length
   const musicBytes = directoryBytes(path.join(outDir, 'music'))

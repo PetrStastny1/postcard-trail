@@ -151,7 +151,7 @@ for (const [mode, setting] of [
       await page.keyboard.press('Escape')
 
       // A played question while its route loads: the skeleton has no shine.
-      await page.route('**/src/content/routes/paris.json*', () => undefined)
+      await page.route('**/src/content/routes/paris.json', () => undefined)
       await page.locator('[data-focus-id="map-city-paris"]').click()
       const tile = page.locator('[data-focus-id="tile-PAR02"]')
       await tile.hover()
@@ -161,7 +161,7 @@ for (const [mode, setting] of [
       await expect(page.locator('.review-skeleton')).toBeVisible()
       await expect(page.locator('.review-skeleton')).toHaveCSS('background-image', 'none')
       await expectNoLongMotion(page, 'question loading')
-      await page.unroute('**/src/content/routes/paris.json*')
+      await page.unroute('**/src/content/routes/paris.json')
       await page.locator('.window-bar, .sheet-head').getByRole('button', { name: 'Home' }).last().click()
       await expect(page.locator('dialog')).toHaveCount(0)
 
@@ -283,4 +283,22 @@ test('with reduced motion both cities show still for a moment, with no motion', 
   expect(moving).toBe(0)
   await expect(flight).toHaveCount(0)
   await expectState(page, 'question')
+})
+
+// The flight names the cities in the language of the game, also after the language is switched in the middle of a game.
+test('in Czech the flight names both cities in Czech, also after switching the language in the pause', async ({ page }) => {
+  await realFlightTimes(page)
+  await seedStorage(page, { settings: { locale: 'en', reducedMotion: false, shownHintIds: ['fifty-fifty', 'skip-video'] } })
+  await seedGame(page, levelGame())
+  await page.goto('/')
+  await continueGame(page)
+  await page.keyboard.press('Escape')
+  await page.locator('[data-focus-id="pause-settings"]').click()
+  await page.getByRole('button', { name: 'Čeština' }).click()
+  await page.keyboard.press('Escape')
+  await page.getByRole('dialog').getByRole('button', { name: 'Pokračovat' }).click()
+  await expectState(page, 'question')
+  await correctChoice(page, paris.stops[0], 'cs').click()
+  await page.locator('.next').click()
+  await expect(page.locator('.flight .flight-name')).toHaveText(['Paříž', 'Londýn'])
 })

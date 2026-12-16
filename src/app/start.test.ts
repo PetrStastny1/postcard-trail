@@ -228,6 +228,7 @@ function fakeCrazyGamesSdk(calls: string[], environment: CrazyGamesSdk['environm
       loadingStart: call('loadingStart'),
       loadingStop: call('loadingStop'),
       gameplayStart: call('gameplayStart'),
+      happytime: call('happytime'),
       gameplayStop: call('gameplayStop'),
       settings: { muteAudio: false, disableChat: false },
       addSettingsChangeListener: () => undefined,

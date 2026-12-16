@@ -1246,6 +1246,18 @@
   }
 }
 
+/* A question that does not show whole with the logo drops it before the scene gets smaller (src/game/render/questionFit.ts). */
+@media (max-aspect-ratio: 1/1) {
+  .play[data-no-logo] .play-logo {
+    display: none;
+  }
+
+  .play[data-no-logo] .play-bar {
+    grid-template-rows: auto;
+    grid-template-areas: 'avatar hud leave pause';
+  }
+}
+
 /* The short phone has no room for the series and the table props either; the choices stand two by two. */
 @media (max-aspect-ratio: 1/1) and (max-height: 640px) {
   .daily-series,
@@ -1741,19 +1753,100 @@
 
 /* ---------- Settings: the choice of the traveller ---------- */
 
-.avatar-choice {
+.setting-avatar {
+  display: grid;
   gap: var(--space-2);
 }
 
-.avatar-choice-face {
-  width: 32px;
-  height: 32px;
+.setting-avatar-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.setting-avatar-head .section-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The name of the chosen traveller closes the rule of the heading (7:1 on the paper). */
+.setting-avatar-name {
+  color: var(--parchment-ink);
+  font-size: var(--type-setting-note);
+  font-weight: var(--weight-label);
+  line-height: 1.2;
+  text-align: right;
+  /* A long name ("Dáma se stříbrnými vlasy") takes a second line rather than widening the window. */
+  min-width: 0;
+  max-width: 60%;
+}
+
+/* Eight medals in two rows of four, each a whole touch target. */
+.traveller-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+  justify-items: center;
+}
+
+/* A wide window has room for all eight in one row. */
+@media (min-width: 640px) and (min-height: 601px) {
+  .traveller-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.traveller-choice {
+  --avatar-size: var(--traveller-medal);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--traveller-medal) + 2 * var(--traveller-ring));
+  min-width: 44px;
+  height: calc(var(--traveller-medal) + 2 * var(--traveller-ring));
+  min-height: 44px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background: var(--avatar-sky);
+  background: none;
+  cursor: pointer;
+}
+
+/* A medal not chosen lies a little dimmer; the chosen one wears a navy ring and a check. */
+.traveller-choice[aria-pressed='false'] .avatar {
+  filter: saturate(0.75) brightness(0.92);
+}
+
+.traveller-choice[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 var(--traveller-ring) var(--parchment-ink);
+}
+
+.traveller-choice .avatar-pencil {
+  display: none;
+}
+
+.traveller-choice[aria-pressed='true'] .avatar::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 36%;
+  height: 36%;
+  border-radius: 50%;
+  background:
+    var(--traveller-check) center / 64% no-repeat,
+    var(--parchment-ink);
   box-shadow: 0 0 0 2px var(--rim-gold);
-  object-fit: cover;
-  transform: scale(var(--avatar-clip-zoom));
-  clip-path: circle(42%);
+}
+
+.traveller-choice:focus-visible {
+  z-index: 1;
+  border-radius: var(--radius-md);
 }
 
 /* The one-time hint by the pause button lies in the level's row of the ribbon: one line, inside the card. */

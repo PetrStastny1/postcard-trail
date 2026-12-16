@@ -555,7 +555,8 @@ test('a save of version 1 keeps all progress and settings, starts with 0 coins a
   const before = readByVersion1(store)
   const save = new PlayerSave(store, 'tab-b', catalog)
   assert.deepEqual(save.loadProgress(), before.progress)
-  assert.deepEqual(save.loadSettings(), before.settings)
+  // The traveller came after version 1; its save has none and the player starts with the photographer.
+  assert.deepEqual(save.loadSettings(), { ...before.settings, traveller: 'fotografka' })
   assert.deepEqual(save.loadDailyScores(), before.dailyScores)
   assert.equal(save.formatNoticePending(), false)
   assert.equal(save.loadRewards().balance, 0)
@@ -671,7 +672,10 @@ test('only the reward sections are written as version 2, and a version 1 build r
   )
   const read = readByVersion1(store)
   assert.deepEqual(read.progress, save.loadProgress())
-  assert.deepEqual(read.settings, save.loadSettings())
+  // Version 1 knows no traveller and reads every other setting as version 2 saved it.
+  const { traveller, ...settingsKnownToVersion1 } = save.loadSettings()
+  assert.equal(traveller, 'fotografka')
+  assert.deepEqual(read.settings, settingsKnownToVersion1)
   assert.deepEqual(read.dailyScores, save.loadDailyScores())
   assert.deepEqual(read.routeMigration, { formatNoticePending: false })
   assert.ok(read.activeGame, 'version 1 continues the game version 2 left')

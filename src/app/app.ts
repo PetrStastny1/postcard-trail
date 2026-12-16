@@ -78,6 +78,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       coins: titleCoins,
       onOpenShop: () => openShop(null, null),
       still: reducedMotion(session),
+      traveller: session.settings.traveller,
     })
   }
   let renderScreen = renderTitle
@@ -254,6 +255,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
     return settingsWindow({
       settings: session.settings,
       onChange: updateSettings,
+      reducedMotion: () => reducedMotion(session),
       onClose: () => settingsDialog?.close(),
       onHome: () => {
         settingsDialog?.close()

@@ -161,7 +161,7 @@ test('a server that ignores the range sends each music file whole once, never st
 })
 
 for (const [failure, blocked] of [
-  ['routes that do not load', '**/src/content/routes/*.json*'],
+  ['routes that do not load', '**/src/content/routes/*.json'],
   ['a first scene that does not load', `**/scenes/${seededStops[0].id}.webp`],
 ] as const) {
   test(`after ${failure} the hold ends and both music files download whole`, async ({ page }) => {

@@ -7,6 +7,7 @@ import type { CollectionPiece, PieceProgress } from '../logic/collection.ts'
 import type { GameQuestion, GameState } from '../logic/game.ts'
 import { coinsPerCorrectAnswer, dailyRewardSeries } from '../logic/rewards.ts'
 import { currentStop, type HelpOffer, type QuestionHelp, type StopOutcome } from '../logic/run.ts'
+import type { TravellerId } from '../logic/travellers.ts'
 import { createAvatar } from './avatar.ts'
 import { createCelebration } from './celebration.ts'
 import { playIcon, playIconButton, playIcons, type PlayIcon } from './playIcons.ts'
@@ -62,6 +63,8 @@ export interface PlayView {
   /** The one-time label by the pause button that skipping is inside (brief §6). */
   skipHint: boolean
   hud: PlayHud
+  /** The chosen traveller in the medal of the bar; a choice in settings over the pause takes it at once. */
+  traveller: TravellerId
 }
 
 export interface PlayHandlers {
@@ -550,6 +553,7 @@ export function createPlayScreen(
 
   function show(view: PlayView): void {
     lastView = view
+    avatar.setCharacter(view.traveller)
     const { game: run, stop, scene: sceneState } = view
     const key = `${run.gameId}:${run.round}:${view.locale}:${sceneState.placeholder}`
     const rebuilt = key !== builtKey

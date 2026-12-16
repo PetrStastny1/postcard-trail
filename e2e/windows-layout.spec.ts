@@ -87,7 +87,7 @@ for (const locale of ['en', 'cs'] as const) {
 
       test('the route load error is usable', async ({ page }) => {
         await seedStorage(page, { settings: settingsIn(locale) })
-        await page.route('**/src/content/routes/*.json*', (route) => route.abort())
+        await page.route('**/src/content/routes/*.json', (route) => route.abort())
         await page.goto('/')
         await startCity(page)
         await expect(page.locator('.route-error')).toBeVisible()

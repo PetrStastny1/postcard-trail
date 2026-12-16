@@ -12,6 +12,11 @@ interface QuestionFit {
   stacked: boolean
   /** On the smallest low frame the two tiles of the result lose their number. */
   bareResult: boolean
+  /**
+   * A phone held upright drops the logo from the bar before it makes the scene smaller: the logo is decoration, the
+   * scene keeps its floor (STYLE § Mezery: 304 px on 390 × 844) with a long question and a two-line choice.
+   */
+  noLogo: boolean
   /** The height of the taller side of the card, in px. */
   cardRoom: number
 }
@@ -35,11 +40,12 @@ export interface QuestionParts {
 const smallestLowFrame = '(min-aspect-ratio: 1/1) and (max-height: 380px)'
 const mostLines = 3
 
-const fullFit: QuestionFit = { tiles: 'full', sceneCut: 0, stacked: false, bareResult: false, cardRoom: 0 }
+const fullFit: QuestionFit = { tiles: 'full', sceneCut: 0, stacked: false, bareResult: false, cardRoom: 0, noLogo: false }
 
 function applyFit(root: HTMLElement, choices: HTMLElement, fit: QuestionFit): void {
   root.dataset.tiles = fit.tiles
   root.toggleAttribute('data-bare-result', fit.bareResult)
+  root.toggleAttribute('data-no-logo', fit.noLogo)
   root.style.setProperty('--scene-cut', `${fit.sceneCut}px`)
   root.style.setProperty('--card-room', `${fit.cardRoom}px`)
   choices.classList.toggle('is-stacked', fit.stacked)
@@ -120,8 +126,8 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
     })
   const smallest = matchMedia(smallestLowFrame).matches
   /** The fit with its result settled, and whether all of it shows. */
-  const tryFit = (tiles: QuestionFit['tiles'], sceneCut: number, stacked = false) => {
-    const fit: QuestionFit = { ...fullFit, tiles, sceneCut, stacked }
+  const tryFit = (tiles: QuestionFit['tiles'], sceneCut: number, stacked = false, noLogo = false) => {
+    const fit: QuestionFit = { ...fullFit, tiles, sceneCut, stacked, noLogo }
     applyFit(probe.root, probe.choices, fit)
     fit.cardRoom = measureCard()
     applyFit(probe.root, probe.choices, fit)
@@ -143,7 +149,7 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   const largestCut = () => {
     // Measured on the question: a result that lies over the scene leaves the card empty and the scene all the room.
     showState('question')
-    applyFit(probe.root, probe.choices, { ...fullFit, tiles: 'tight' })
+    applyFit(probe.root, probe.choices, { ...fullFit, tiles: 'tight', noLogo: true })
     const whole = probe.frame.offsetWidth
     probe.root.style.setProperty('--scene-cut', `${whole}px`)
     return whole - probe.frame.offsetWidth
@@ -151,12 +157,12 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   /** The least cut of the scene with which all shows, or the largest one when none is enough. */
   const cutScene = (stacked: boolean) => {
     let most = largestCut()
-    let best = tryFit('tight', most, stacked)
+    let best = tryFit('tight', most, stacked, true)
     if (!best.shows) return best
     let least = 0
     while (most - least > 1) {
       const middle = Math.floor((least + most) / 2)
-      const tried = tryFit('tight', middle, stacked)
+      const tried = tryFit('tight', middle, stacked, true)
       if (tried.shows) {
         best = tried
         most = middle
@@ -166,9 +172,11 @@ export function fitQuestion(parts: QuestionParts, resultText: HTMLElement[], cor
   }
 
   const choose = (): QuestionFit => {
-    for (const tiles of ['full', 'snug', 'compact', 'bare', 'tight'] as const) {
-      const tried = tryFit(tiles, 0)
-      if (tried.shows) return tried.fit
+    for (const noLogo of [false, true]) {
+      for (const tiles of ['full', 'snug', 'compact', 'bare', 'tight'] as const) {
+        const tried = tryFit(tiles, 0, false, noLogo)
+        if (tried.shows) return tried.fit
+      }
     }
     const cut = cutScene(false)
     return cut.words ? cut.fit : cutScene(true).fit

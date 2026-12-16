@@ -2,7 +2,7 @@ import { createAnalyticsRecorder } from './analytics.ts'
 import { connectWithinLimit, createPortalSession } from './portal.ts'
 import { loadScript } from './script.ts'
 import { createLocalStorageStore } from './storage.ts'
-import type { KeyValueStore, PlatformAdapter } from './types.ts'
+import type { AnalyticsEvent, KeyValueStore, PlatformAdapter } from './types.ts'
 
 export const CRAZYGAMES_SDK_URL = 'https://sdk.crazygames.com/crazygames-sdk-v3.js'
 
@@ -33,6 +33,8 @@ export interface CrazyGamesSdk {
     loadingStop(): void
     gameplayStart(): void
     gameplayStop(): void
+    /** A moment of joy: CrazyGames celebrates it on the portal. To be called rarely, on a real achievement. */
+    happytime(): void
     /** Read after `init()` resolves; in the `local` environment `?muteAudio=true` forces the value. */
     readonly settings: CrazyGamesSettings
     /** Called on every settings change, also when only `disableChat` changes. */
@@ -64,6 +66,15 @@ export async function loadCrazyGamesSdk(): Promise<CrazyGamesSdk> {
 export type CrazyGamesLaunch = 'basic' | 'full'
 
 const DATA_KEY_PREFIX = 'postcard-trail:'
+
+/**
+ * The results worth a happytime: a level game with all three stars, a daily challenge with every answer right. The
+ * adapter reads them from the events the game tracks, so the contract with the game needs no call of its own.
+ */
+export function isHappyMoment(event: AnalyticsEvent): boolean {
+  if (event.name !== 'game_completed') return false
+  return event.mode === 'daily' ? event.correct === 5 : event.stars === 3
+}
 
 /**
  * The data module once it answers a read. Without Progress Save it throws `dataModuleDisabled`; any failing read
@@ -187,7 +198,11 @@ export function createCrazyGamesAdapter({ development, launch, openStorage, load
         }
       })
     },
-    track: analytics.record,
+    track(event) {
+      analytics.record(event)
+      // Not during an ad spot: the session runs it only when idle, and never before the SDK is connected.
+      if (isHappyMoment(event)) session.whenIdle((sdk) => sdk.game.happytime())
+    },
     recordedEvents: analytics.recordedEvents,
     portalAudioMuted: () => portalAudioMuted,
     onPortalAudioMutedChange(listener) {

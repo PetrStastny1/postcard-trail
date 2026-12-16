@@ -448,7 +448,8 @@ svg {
 
 .window-screen :focus-visible,
 dialog.window:not(.game-window) :focus-visible,
-.title :focus-visible {
+.title :focus-visible,
+.boot :focus-visible {
   outline: var(--focus-width) solid var(--focus-line);
   outline-offset: var(--focus-gap);
   box-shadow: var(--focus-halo-b);
