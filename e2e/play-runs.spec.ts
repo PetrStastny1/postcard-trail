@@ -164,13 +164,15 @@ test.describe('two tabs', () => {
 
   test.describe('without the storage event', () => {
     test.beforeEach(async ({ context }) => {
-      // Registered before the game's listener, so the first tab never hears that the game moved.
+      // Registered before the game's listener, so the first tab never hears that the game moved. The first tab's clock
+      // stands (`pausedClock`): both pages stay visible in a headless browser, so its countdown would otherwise run on
+      // and the checkpoint of its next whole second would find the other owner before the step each test looks at.
       await context.addInitScript(() => addEventListener('storage', (event) => event.stopImmediatePropagation()))
     })
 
     test('coming back to the page finds that another tab owns the game', async ({ context }) => {
       const first = await context.newPage()
-      await startParis(first)
+      await startParis(first, { pausedClock: true })
       const second = await context.newPage()
       await second.goto('/')
       await second.locator('.title-play').click()
@@ -186,7 +188,7 @@ test.describe('two tabs', () => {
 
     test('a checkpoint refused as notOwner stops the tab', async ({ context }) => {
       const first = await context.newPage()
-      await startParis(first)
+      await startParis(first, { pausedClock: true })
       const second = await context.newPage()
       await second.goto('/')
       await second.locator('.title-play').click()
