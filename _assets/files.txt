@@ -7,8 +7,8 @@ crazygames/assets/budapest-Cwhe-IX2.json
 crazygames/assets/copenhagen-4fUFpg-1.json
 crazygames/assets/dublin-DcIQVjIS.json
 crazygames/assets/helsinki-BulsYuG-.json
-crazygames/assets/index-CDngbFV5.js
-crazygames/assets/index-DAQ0y2M5.css
+crazygames/assets/index-CZKTRl20.css
+crazygames/assets/index-iH6csNM-.js
 crazygames/assets/lisbon-CMIi5dB4.json
 crazygames/assets/london-BWD83EHP.json
 crazygames/assets/madrid-Dstgd3U6.json
@@ -134,7 +134,9 @@ crazygames/premium/passport.webp
 crazygames/premium/plane-stamp.webp
 crazygames/premium/plaque.webp
 crazygames/premium/ribbon.webp
+crazygames/premium/route-strip.webp
 crazygames/premium/stamp-icon.webp
+crazygames/premium/table-background.webp
 crazygames/premium/wax-seal.webp
 crazygames/scenes/AMS01.webp
 crazygames/scenes/AMS02.webp
