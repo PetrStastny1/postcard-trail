@@ -30,7 +30,7 @@ async function expectPlaceHidden(page: Page, stop: Stop) {
   for (const place of [stop.place.en, stop.place.cs]) expect(text, `${stop.id} shows "${place}" before the answer`).not.toContain(place.toLowerCase())
 }
 
-test('Play starts a new timed Easy game of ten cities and downloads only their routes', async ({ page }) => {
+test('Play starts a new untimed Easy game of ten cities that opens with the curated landmarks, and downloads only their routes', async ({ page }) => {
   const routeRequests: string[] = []
   page.on('request', (request) => {
     // The route texts themselves; the addresses of the files come with the app (`?url` modules in development).
@@ -50,7 +50,11 @@ test('Play starts a new timed Easy game of ten cities and downloads only their r
   expect(routeRequests.toSorted()).toEqual(cities.map((cityId) => `/src/content/routes/${cityId}.json`).toSorted())
   const active = await savedSection<{ ownerTabId: string }>(page, 'active-game')
   expect(active.ownerTabId).toMatch(/^[0-9a-f-]{36}$/)
-  expect(game).toMatchObject({ kind: 'level', level: 'easy', untimed: false, stopIndex: 0 })
+  // Petr, 17. 12. 2026: Easy has no countdown, and the very first game opens with the most famous landmarks.
+  expect(game).toMatchObject({ kind: 'level', level: 'easy', untimed: true, stopIndex: 0 })
+  expect(game.stops.slice(0, 3).map((question) => question.stopId)).toEqual(['PAR01', 'LON01', 'ROM01'])
+  await expect(page.locator('.timer')).toBeHidden()
+  await expect(page.locator('[data-lifeline="time"]')).toBeHidden()
   expect(game.gameId).toMatch(/^[0-9a-f-]{36}$/)
   expect(await recordedEvents(page)).toEqual([{ name: 'game_started', mode: 'easy', resumed: false }])
 })

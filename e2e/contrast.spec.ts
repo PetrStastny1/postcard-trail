@@ -247,7 +247,7 @@ for (const locale of ['en', 'cs'] as const) {
     /** The saved state the screens outside the game are measured with: a game one Next from its summary and some progress. */
     async function openTitleWithProgress(page: Page) {
       await seedStorage(page, { settings })
-      await seedGame(page, levelGameBeforeLastNext(6), { 'legacy-postcards': ['london', 'paris'], 'correct-questions': ['PAR03', 'ROM05', 'P05', 'P06'], 'played-questions': ['PAR02', 'PAR03'], 'unlocked-levels': ['easy', 'hard'] })
+      await seedGame(page, levelGameBeforeLastNext(6), { 'legacy-postcards': ['london', 'paris'], 'correct-questions': ['PAR03', 'ROM05', 'P04', 'P06'], 'played-questions': ['PAR02', 'PAR03'], 'unlocked-levels': ['easy', 'hard'] })
       await page.clock.install({ time: new Date('2026-12-05T08:00:00Z') })
       await page.goto('/')
     }

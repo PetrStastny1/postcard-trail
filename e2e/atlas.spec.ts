@@ -156,7 +156,7 @@ for (const device of [
     test('the collection has 20 cards with their stamps and states in words; a card keeps its Expert sentence until that stop is played', async ({ page }) => {
       expect(catalog.cities.find((city) => city.id === 'london')?.postcard.stopId).toBe('LON10')
       expect(catalog.cities.find((city) => city.id === 'london')?.questionIds.expert).toContain('LON10')
-      const correct = ['LON01', 'LON02', 'P05', 'P06', 'ROM01', 'ROM02', 'ROM05', 'ROM06', 'ROM09', 'ROM10']
+      const correct = ['LON01', 'LON02', 'P04', 'P06', 'ROM01', 'ROM02', 'ROM05', 'ROM06', 'ROM09', 'ROM10']
       await seedStorage(page, { ...noNotice, 'correct-questions': correct, 'played-questions': correct })
       await page.goto('/')
       await expect(page.locator('.title-progress li').nth(0)).toHaveText('postcards 2/20Postcards 2 of 20')
@@ -226,8 +226,8 @@ for (const device of [
       await seedStorage(page, {
         ...noNotice,
         settings: { locale: 'cs', soundEnabled: true, volume: 0.6, vibrationEnabled: true, reducedMotion: false, untimed: false, shownHintIds: [] },
-        'correct-questions': ['P05', 'P06'],
-        'played-questions': ['P05', 'P06'],
+        'correct-questions': ['P04', 'P06'],
+        'played-questions': ['P04', 'P06'],
       })
       await page.goto('/')
       await control(page, 'title-map').click()

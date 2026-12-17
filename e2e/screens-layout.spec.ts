@@ -10,8 +10,8 @@ const settingsIn = (locale: 'en' | 'cs') => ({ locale, soundEnabled: true, volum
  */
 const playedSave = {
   'legacy-postcards': ['berlin', 'london', 'rome'],
-  'correct-questions': ['PAR03', 'P05', 'P06'],
-  'played-questions': ['PAR03', 'MAD01', 'P05', 'P06'],
+  'correct-questions': ['PAR03', 'P04', 'P06'],
+  'played-questions': ['PAR03', 'MAD01', 'P04', 'P06'],
   'unlocked-levels': ['easy', 'hard'],
 }
 
