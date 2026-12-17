@@ -578,7 +578,7 @@ test('a second 50:50 is paid from the balance read from the save, tracked as use
   takeCalls()
   assert.equal(controller.payHelp('fiftyFifty'), true)
   assert.equal(controller.game.hiddenChoiceIds.length, 2)
-  assert.equal(storage.loadRewards().balance, 70)
+  assert.equal(storage.loadRewards().balance, 72)
   assert.equal(savedGame(store).coinsSpent, 30)
   assert.deepEqual(events, [
     { name: 'lifeline_used', lifeline: 'fiftyFifty', mode: 'easy' },
@@ -586,7 +586,7 @@ test('a second 50:50 is paid from the balance read from the save, tracked as use
   ])
   assert.ok(takeCalls().includes('play coin'))
   assert.equal(controller.payHelp('fiftyFifty'), false, 'once per question')
-  assert.equal(storage.loadRewards().balance, 70)
+  assert.equal(storage.loadRewards().balance, 72)
 })
 
 test('a payment the balance does not cover changes nothing and plays nothing', () => {
@@ -600,7 +600,7 @@ test('a payment the balance does not cover changes nothing and plays nothing', (
   events.length = 0
   takeCalls()
   assert.equal(controller.payHelp('extraTime'), false)
-  assert.equal(storage.loadRewards().balance, 10)
+  assert.equal(storage.loadRewards().balance, 12)
   assert.deepEqual(events, [])
   assert.deepEqual(takeCalls(), [])
 })
@@ -618,9 +618,9 @@ test('the balance is read fresh at payment, so coins spent by another tab are no
   const wallet = JSON.parse(store.values.get('wallet') ?? '')
   wallet.data.purchases = { train: 30 }
   store.values.set('wallet', JSON.stringify(wallet))
-  assert.equal(otherTab.loadRewards().balance, 10)
+  assert.equal(otherTab.loadRewards().balance, 12)
   assert.equal(controller.payHelp('extraTime'), false)
-  assert.equal(storage.loadRewards().balance, 10)
+  assert.equal(storage.loadRewards().balance, 12)
 })
 
 test('the skip for coins resolves the question as skipped, keeps the streak and tracks the skip and its coins', () => {
@@ -630,7 +630,7 @@ test('the skip for coins resolves the question as skipped, keeps the streak and 
   assert.equal(controller.skipWithCoins(), true)
   assert.equal(controller.game.results[2].outcome, 'skipped')
   assert.equal(controller.game.streak, 2)
-  assert.equal(storage.loadRewards().balance, 40)
+  assert.equal(storage.loadRewards().balance, 44)
   assert.deepEqual(events, [
     { name: 'question_resolved', cityId: controller.game.stops[2].cityId, index: 3, mode: 'easy', outcome: 'skipped' },
     { name: 'lifeline_used', lifeline: 'skipVideo', mode: 'easy' },

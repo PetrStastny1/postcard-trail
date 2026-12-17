@@ -29,7 +29,13 @@ export function createCelebration(): Celebration {
   let generation = 0
 
   const style = () => getComputedStyle(layer)
-  const ms = (token: string) => parseFloat(style().getPropertyValue(token))
+  /** A time token in ms. The production build minifies `760ms` to `.76s`, so both units are read. */
+  const ms = (token: string) => {
+    const value = style().getPropertyValue(token).trim()
+    const amount = parseFloat(value)
+    if (Number.isNaN(amount)) return 0
+    return value.endsWith('ms') ? amount : amount * 1000
+  }
   const easing = (token: string) => style().getPropertyValue(token).trim()
   /** The centre of a node in the layer's coordinates. */
   const centre = (node: Element) => {
