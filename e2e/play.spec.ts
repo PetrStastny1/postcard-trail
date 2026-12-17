@@ -85,6 +85,9 @@ test('the question screen has the bar, route line, difficulty, scene, question, 
 })
 
 test('the place of a stop is never on the question screen, in a run and after a reload; the result shows the feedback sentence', async ({ page }) => {
+  // Ten questions, each reloaded and continued, in the game's own times (≈ 2.5 s a question): 25–30 s on its own, past
+  // the default 30 s on a busy runner.
+  test.slow()
   await startParis(page)
   for (const stop of seededStops) {
     await expectState(page, 'question')

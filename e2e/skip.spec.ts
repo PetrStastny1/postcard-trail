@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import type { Locale, Stop } from '../src/content/types.ts'
 import type { GameState } from '../src/game/logic/game.ts'
+import { coinsPerCorrectAnswer } from '../src/game/logic/rewards.ts'
 import { reduceRun } from '../src/game/logic/run.ts'
 import type { AnalyticsEvent } from '../src/platform/types.ts'
 import {
@@ -35,7 +36,7 @@ const texts = {
     loading: 'Loading the video…',
     unavailable: 'Video unavailable',
     unavailableText: 'The video couldn’t be played right now. Nothing was taken, time stands.',
-    missing: '60 coins missing',
+    missing: '56 coins missing',
     hint: 'Skipping a question is in the pause',
   },
   cs: {
@@ -47,7 +48,7 @@ const texts = {
     loading: 'Načítám video…',
     unavailable: 'Video není k dispozici',
     unavailableText: 'Video se teď nepodařilo pustit. Nic ti neubylo, čas stojí.',
-    missing: 'Chybí 60 mincí',
+    missing: 'Chybí 56 mincí',
     hint: 'Přeskočení otázky najdeš v pauze',
   },
 } as const
@@ -76,14 +77,22 @@ const stopOf = (run: RunState): Stop => stopById(run.stops[run.stopIndex].stopId
 interface OpenOptions {
   search?: string
   locale?: Locale
+  /**
+   * The balance the player sees. The right answers of the active run count in it at once (brief „Mince za odpověď ihned“), so the wallet is
+   * seeded with the rest; without it the balance is only those answer coins (4 for two right answers).
+   */
   coins?: number
   shownHintIds?: string[]
 }
 
 /** Seeds the run, continues it from the title with a stopped clock and waits in the pause it opens in. */
-async function continueRun(page: Page, run: RunState, { search = '', locale = 'en', coins = 0, shownHintIds = [] }: OpenOptions = {}) {
+async function continueRun(page: Page, run: RunState, { search = '', locale = 'en', coins, shownHintIds = [] }: OpenOptions = {}) {
   await seedStorage(page, { 'active-game': { ownerTabId: 'closed-tab', game: run }, settings: { locale, shownHintIds } })
-  if (coins > 0) await seedCoins(page, coins)
+  const runCoins = run.correct * coinsPerCorrectAnswer
+  if (coins !== undefined) {
+    expect(coins).toBeGreaterThan(runCoins)
+    await seedCoins(page, coins - runCoins)
+  }
   await installClock(page)
   await page.goto(`/${search}`)
   await pauseClock(page)
@@ -203,7 +212,7 @@ test('paying 60 coins skips at once: the result says Skipped, the streak and sco
   await expect(pauseWindow(page).getByRole('button', { name: texts.en.skip })).toHaveCount(0)
 })
 
-test('the payment survives a reload: 60 coins are gone once, and the next paid help sees the 40 left', async ({ page }) => {
+test('the payment survives a reload: 60 coins are gone once, and the next paid help sees the 40 left plus the next right answer', async ({ page }) => {
   await continueRun(page, runAt(parisRun(), 2), { coins: 100 })
   await openOffer(page)
   await payButton(page).click()
@@ -223,7 +232,8 @@ test('the payment survives a reload: 60 coins are gone once, and the next paid h
   await page.locator('.next').click()
   await expectState(page, 'question')
   await page.locator('[data-lifeline="fifty"]').click()
-  await expect(wallet(helpWindow(page))).toHaveText('40')
+  // 100 − 60, and the right answer to the fourth stop landed in the balance at once.
+  await expect(wallet(helpWindow(page))).toHaveText(String(40 + coinsPerCorrectAnswer))
   await expect(payButton(page)).toBeEnabled()
 })
 
@@ -263,7 +273,7 @@ test('with ?ads=none the pause still offers the skip for coins, and the offer ha
 test('with ?ads=none and no coins the offer has only the disabled coin button', async ({ page }) => {
   await continueRun(page, runAt(parisRun(), 2), { search: '?ads=none' })
   await openOffer(page)
-  await expect(helpWindow(page).getByRole('button')).toHaveText(['', '60 coins missing'])
+  await expect(helpWindow(page).getByRole('button')).toHaveText(['', texts.en.missing])
 })
 
 test('?ad=completed: input is blocked during the spot, then the question is skipped with the streak and score kept and no coins spent', async ({ page }) => {

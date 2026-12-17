@@ -216,27 +216,27 @@
 }
 
 .title-menu [data-focus-id='title-levels']::before {
-  background-image: url('/premium/wax-seal.webp');
+  background-image: url('/premium/small/wax-seal.webp');
 }
 
 .title-menu [data-focus-id='title-daily']::before {
-  background-image: url('/premium/gift.webp');
+  background-image: url('/premium/small/gift.webp');
 }
 
 .title-menu [data-focus-id='title-map']::before {
-  background-image: url('/premium/compass.webp');
+  background-image: url('/premium/small/compass.webp');
 }
 
 .title-menu [data-focus-id='title-collection']::before {
-  background-image: url('/premium/passport.webp');
+  background-image: url('/premium/small/passport.webp');
 }
 
 .title-menu [data-focus-id='title-settings']::before {
-  background-image: url('/premium/stamp-icon.webp');
+  background-image: url('/premium/small/stamp-icon.webp');
 }
 
 .title-menu .title-shop::before {
-  background-image: url('/premium/chest.webp');
+  background-image: url('/premium/small/chest.webp');
 }
 
 .title-shop-dot {
