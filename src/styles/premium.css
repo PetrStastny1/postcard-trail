@@ -254,7 +254,8 @@
   padding: 0 calc(var(--series-height) * 1.1) 0 calc(var(--series-height) * 0.85);
   border-style: solid;
   border-width: 0 14px;
-  border-image: url('/premium/plaque.webp') 0 40 fill / 0 14px stretch;
+  /* plaque.webp is 1400 × 306 with its ornamental ends in the outer 160 px: they keep their proportions at the height. */
+  border-image: url('/premium/plaque.webp') 0 160 fill / 0 calc(var(--series-height) * 0.52) stretch;
   color: var(--parchment-ink);
   filter: drop-shadow(0 3px 4px rgb(0 0 0 / 45%));
 }
@@ -363,7 +364,7 @@
   right: 3%;
   z-index: 1;
   width: 21%;
-  aspect-ratio: 166 / 142;
+  aspect-ratio: 500 / 420;
   background: url('/premium/plane-stamp.webp') center / contain no-repeat;
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 40%));
   transform: rotate(5deg);
@@ -410,7 +411,9 @@
   border-style: solid;
   border-width: 6px var(--ribbon-end);
   border-radius: 0;
-  border-image: url('/premium/ribbon.webp') 12 80 fill / 6px var(--ribbon-end) stretch;
+  /* ribbon.webp is 1600 × 368: the curls take 175 px at each end, the torn paper starts 60 px from the top and ends
+     30 px above the bottom. The slices keep the curls at their own proportions for the width of --ribbon-end. */
+  border-image: url('/premium/ribbon.webp') 60 175 30 175 fill / calc(var(--ribbon-end) * 0.34) var(--ribbon-end) calc(var(--ribbon-end) * 0.17) stretch;
   background: none;
   box-shadow: none;
   color: var(--parchment-ink);
@@ -419,7 +422,7 @@
 
 /* The motif of the shop "Meridians" lies on the paper of the ribbon: its middle is drawn as a background then. */
 .play[data-card='meridians'] .card {
-  border-image-slice: 12 80;
+  border-image-slice: 60 175 30 175;
   background:
     var(--meridians) center / 100% 100% no-repeat padding-box,
     var(--parchment) padding-box;
@@ -739,6 +742,28 @@
 
 .trail-chest {
   display: none;
+}
+
+/*
+ * The generated pictures, once loaded after the first screen (src/app/premiumArt.ts): the torn old map under the route
+ * and the walnut table under the city. Until then, and on a saved-data connection, the drawn stand-ins above stay.
+ * The strip keeps its proportions (cover from the top, so its torn upper edge is always the edge of the strip).
+ */
+:root[data-premium-art='ready'] .play .action-row::before {
+  background: url('/premium/route-strip.webp') center top / cover no-repeat;
+  filter: var(--strip-art-shadow);
+  -webkit-mask: none;
+  mask: none;
+}
+
+:root[data-premium-art='ready'] .play .action-row::after {
+  display: none;
+}
+
+:root[data-premium-art='ready'] .play-backdrop::after {
+  background:
+    var(--table-art-veil),
+    url('/premium/table-background.webp') center bottom / cover no-repeat;
 }
 
 /* Helps: two wax seals; the price rides on a gold chip. */
@@ -1210,7 +1235,7 @@
       padding: var(--space-3) calc(var(--ribbon-end) + var(--space-1)) var(--space-3);
       border-style: solid;
       border-width: 8px var(--ribbon-end);
-      border-image: url('/premium/ribbon.webp') 12 80 fill / 8px var(--ribbon-end) stretch;
+      border-image: url('/premium/ribbon.webp') 60 175 30 175 fill / calc(var(--ribbon-end) * 0.34) var(--ribbon-end) calc(var(--ribbon-end) * 0.17) stretch;
     }
 
     .play[data-state='result']:not([data-caption]) .zoom-button {

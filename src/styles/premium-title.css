@@ -25,6 +25,15 @@
   color: var(--parchment-ink);
 }
 
+/* The generated walnut table with the mountain sky above it (src/app/premiumArt.ts), once loaded after the first screen. */
+:root[data-premium-art='ready'] .title {
+  background:
+    var(--sky-veil),
+    radial-gradient(ellipse at 50% 15%, var(--title-p-glow), transparent 60%),
+    var(--table-art-veil),
+    url('/premium/table-background.webp') center bottom / cover no-repeat var(--wood-deep);
+}
+
 /* The medal of the traveller, top left; the logo stands in the middle of the same row. */
 .title-avatar {
   grid-area: top;
@@ -72,7 +81,7 @@
   top: 4%;
   right: 3%;
   width: 22%;
-  aspect-ratio: 166 / 142;
+  aspect-ratio: 500 / 420;
   background: url('/premium/plane-stamp.webp') center / contain no-repeat;
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 40%));
   transform: rotate(6deg);
