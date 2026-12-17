@@ -103,6 +103,15 @@ dialog.window:not(.zoom-window) {
   filter: none;
 }
 
+/* The generated walnut table (src/app/premiumArt.ts) under every screen, once loaded after the first screen. */
+:root[data-premium-art='ready'] .window-screen::before {
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--title-p-glow), transparent 60%),
+    var(--sky-veil),
+    var(--table-art-veil),
+    url('/premium/table-background.webp') center bottom / cover no-repeat var(--wood-deep);
+}
+
 /* The glass pills of the bars become brass-rimmed paper. */
 .window-bar .window-title,
 .window-bar :is(.icon-button, .window-home) {

@@ -29,6 +29,7 @@ import { completeFinishedGame, doubleOffer, gameMatchesStops, nextGameStart, req
 import { buyCosmetic, claimDaily, requestDailyVideo, useCosmetic, type DailyResult } from './rewardActions.ts'
 import { createVideoWait } from './rewardedVideo.ts'
 import { activeGameStorageKey, loadPlaceholderSceneIds, loadStops, reducedMotion, startPlay, type PlaySession } from './play.ts'
+import { loadPremiumArt } from './premiumArt.ts'
 import { changeSettings, type SettingsChange } from './settings.ts'
 import type { GameSession } from './start.ts'
 
@@ -61,6 +62,7 @@ function gameName(mode: GameMode): string {
  * Each screen is a render function, so a language change can draw the current one again.
  */
 export function mountApp(root: HTMLElement, session: GameSession, catalog: Catalog): void {
+  loadPremiumArt()
   const screenSlot = element('div', { class: 'screen' })
   const noticeSlot = element('div', { class: 'notice-slot' })
   const renderTitle = () => {
