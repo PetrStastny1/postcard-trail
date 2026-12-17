@@ -293,7 +293,8 @@ test('in Czech the flight names both cities in Czech, also after switching the l
   await page.goto('/')
   await continueGame(page)
   await page.keyboard.press('Escape')
-  await page.locator('[data-focus-id="pause-settings"]').click()
+  // The pause that Continue closed leaves the page a task later; only the open window counts.
+  await page.getByRole('dialog').locator('[data-focus-id="pause-settings"]').click()
   await page.getByRole('button', { name: 'Čeština' }).click()
   await page.keyboard.press('Escape')
   await page.getByRole('dialog').getByRole('button', { name: 'Pokračovat' }).click()

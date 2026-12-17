@@ -6,6 +6,8 @@ Petr schválil vzhled herní obrazovky podle [approved-premium/reference.jpg](..
 
 **Stav 17. 12. 2026: vygenerováno.** Všechny soubory z tabulky jsou nahrazené novou sadou ve vyšší kvalitě (WebP, průhledné kromě `paper.webp` a `table-background.webp`, dohromady asi 1,6 MB). Ikony tlačítek jsou oříznuté na obrys siluety. Úpravy v CSS: 9-slice stuhy `60 175 30 175` (konce se svitky drží poměr podle `--ribbon-end`), 9-slice štítku série `0 160` (ozdobné konce podle `--series-height`), poměr známky 500 / 420. Nové `route-strip.webp` a `table-background.webp` se načítají až po prvním vykreslení, když je prohlížeč volný (`src/app/premiumArt.ts`), a teprve po dekódování obou je `<html data-premium-art="ready">` přepne místo kreslených náhrad (dlaždice papíru se zubatým okrajem, hnědý přechod s léty); při úsporném připojení (Save-Data) zůstávají náhrady. Stůl leží pod titulní obrazovkou, pod spodní částí hry a pod okny (souhrn má dál vlastní mozaiku), pruh mapy pod trasou drží svůj poměr (`cover` od horního okraje). Pod minimem z tabulky zůstávají `logo`, `passport`, `ribbon`, `route-strip` a `table-background`; při dalším generování je vhodné je dodat ve větším rozměru.
 
+**Načítání (17. 12. 2026).** `table-background` a `route-strip` se stahují až 3 s po načtení stránky (`src/app/premiumArt.ts`). Ikony a logo úvodu se používají v plném rozlišení; zmenšené kopie Petr odmítl kvůli ostrosti, limit startu je proto 1250 kB.
+
 Prompty níže zůstávají pro případné další generování; nové soubory stačí uložit pod stejným názvem (rozměry v tabulce jsou minimum pro ostrý obraz na telefonu s DPR 3 a na počítači).
 
 Společný blok stylu, který patří na konec každého promptu:

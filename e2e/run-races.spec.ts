@@ -1,7 +1,7 @@
 import { expect, test, type Page, type Route as RoutedRequest } from '@playwright/test'
 import type { GameState } from '../src/game/logic/game.ts'
 import { dealLevelGame } from '../src/game/logic/levelRounds.ts'
-import { firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
+import { firstGameOpener, firstPlayerProgress } from '../src/game/logic/playerProgress.ts'
 import { answer, catalog, continueGame, expectState, levelGame, playStops, recordedEvents, savedSection, seedGame, seededStops, storageKey } from './game.ts'
 
 // Races between tabs and between loading and the player, found by the review of the whole first version.
@@ -268,7 +268,16 @@ test('a city played in another tab while the routes load deals the game again, s
   await page.addInitScript(() => {
     Math.random = () => 0.5
   })
-  const firstDeal = dealLevelGame({ level: 'easy', round: firstPlayerProgress(catalog).levelRounds.easy, catalog, lastPlayedCityId: null, random: () => 0.5 })
+  // The app deals the player's very first Easy game with the curated opener (PAR01, LON01, ROM01), so this deal does too.
+  const progress = firstPlayerProgress(catalog)
+  const firstDeal = dealLevelGame({
+    level: 'easy',
+    round: progress.levelRounds.easy,
+    catalog,
+    lastPlayedCityId: null,
+    random: () => 0.5,
+    opener: firstGameOpener(progress, 'easy'),
+  })
   const firstCityId = firstDeal.questions[0].cityId
   const held: RoutedRequest[] = []
   let holding = true

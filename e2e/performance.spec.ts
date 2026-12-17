@@ -10,7 +10,7 @@ import { catalog, correctChoice, readRoute, stopById, storageKey } from './game.
 // D4, brief §14: the production build served by `vite preview`, as a portal or GitHub Pages would serve it.
 
 const repoRoot = path.resolve(import.meta.dirname, '..')
-const maxStartBytes = 700_000
+const maxStartBytes = 1_250_000
 // Brief §14: CrazyGames takes at most 250 MB in 1500 files; Poki and CrazyGames want the first download below 8 MB.
 const maxBuildBytes = 250_000_000
 const maxBuildFiles = 1500
@@ -95,7 +95,7 @@ function trackNetwork(page: Page): () => Promise<void> {
 const routeRequests = (paths: string[]) => [...routeChunks].filter(([, file]) => paths.includes(file)).map(([cityId]) => cityId)
 const sceneRequests = (paths: string[]) => [...new Set(paths.filter((file) => file.startsWith('scenes/') && file.endsWith('.webp')).map((file) => path.basename(file, '.webp')))].sort()
 
-test('the start payload of the title stays within 700 kB gzip, the build within 250 MB and 1500 files, and no route or scene loads', async ({ page }) => {
+test('the start payload of the title stays within 1250 kB gzip, the build within 250 MB and 1500 files, and no route or scene loads', async ({ page }) => {
   const responses: Response[] = []
   page.on('response', (response) => responses.push(response))
   const paths = recordRequests(page)

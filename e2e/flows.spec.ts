@@ -52,6 +52,9 @@ async function reloadAndContinue(page: Page, press: Press) {
 }
 
 async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOptions) {
+  // A whole game of ten questions with three reloads, a turn and a language switch, in the game's own times (each
+  // question ≈ 2.5 s of flight, scene arrival and result): 25–30 s on its own, past the default 30 s on a busy runner.
+  test.slow()
   await installClock(page)
   await page.goto('/')
   await expect(page.locator('.title-progress li')).toHaveText(['postcards 0/20Postcards 0 of 20', 'collection 0/60Collection 0 of 60', '00 stars in total', 'streak 0 days'])
