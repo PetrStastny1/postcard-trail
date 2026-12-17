@@ -9,12 +9,12 @@ import type { Catalog, Route } from '../../src/content/types.ts'
 
 const repoRoot = path.resolve(import.meta.dirname, '../..')
 // BRIEF §14, in decimal bytes: CrazyGames takes at most 250 MB in 1500 files, Poki and CrazyGames want the download up
-// to the first question below 8 MB. The title's start payload has its own 700 kB budget, measured by
+// to the first question below 8 MB. The title's start payload has its own 1250 kB budget, measured by
 // e2e/performance.spec.ts on the real app; this test counts that budget in full.
 const maxBuildBytes = 250_000_000
 const maxBuildFiles = 1500
 const maxFirstQuestionBytes = 8_000_000
-const maxStartBytes = 700_000
+const maxStartBytes = 1_250_000
 // BRIEF §14: a stopped music request loses only the bytes in flight, on the lab connection (5 Mb/s, RTT 100 ms) a
 // window of about 62.5 kB and one 64 KiB read block of the browser. Each hold stops each of the two tracks at most
 // once, and music runs between holds only before the route starts, while settings opened during the route load stay

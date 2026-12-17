@@ -48,7 +48,7 @@ export function titleScreen({ totals, playText, onPlay, onOpenLevels, onOpenDail
   // The heading keeps its words for a screen reader and the measures of the logo face; the picture shows the logo.
   const logo = element('h1', { class: 'logo' })
   logo.innerHTML = logoMarkup
-  logo.prepend(element('img', { class: 'title-logo-art', src: `${import.meta.env.BASE_URL}premium/small/logo.webp`, alt: '', draggable: 'false' }))
+  logo.prepend(element('img', { class: 'title-logo-art', src: `${import.meta.env.BASE_URL}premium/logo.webp`, alt: '', draggable: 'false' }))
 
   // The traveller tips the hat once when the title opens; a tap leads to the choice of the traveller in settings.
   const avatar = createAvatar({ playSlap: () => undefined, reducedMotion: () => still }, traveller)

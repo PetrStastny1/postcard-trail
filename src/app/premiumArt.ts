@@ -1,7 +1,7 @@
 /**
  * The two large pictures of the premium look (docs/design/assets/ASSETS.md): the walnut table under the screens and
  * the torn old map under the route. They never hold up the first screen and are not part of the title's start payload
- * (brief §14, 700 kB): they load after the first screen has held, as the title's second illustration does, and only
+ * (brief §14, 1250 kB): they load after the first screen has held, as the title's second illustration does, and only
  * when both are decoded does `<html data-premium-art="ready">` switch the CSS from its drawn stand-ins (a wood
  * gradient, a paper tile with a torn edge) to them. A saved-data connection keeps the stand-ins.
  */

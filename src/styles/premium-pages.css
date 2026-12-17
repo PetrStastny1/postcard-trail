@@ -34,23 +34,23 @@
 }
 
 .window-screen.levels-screen > .window-bar .window-title::before {
-  background-image: url('/premium/small/wax-seal.webp');
+  background-image: url('/premium/wax-seal.webp');
 }
 
 .window-screen.daily-screen > .window-bar .window-title::before {
-  background-image: url('/premium/small/gift.webp');
+  background-image: url('/premium/gift.webp');
 }
 
 .window-screen.map-screen > .window-bar .window-title::before {
-  background-image: url('/premium/small/compass.webp');
+  background-image: url('/premium/compass.webp');
 }
 
 .window-screen.collection-screen > .window-bar .window-title::before {
-  background-image: url('/premium/small/passport.webp');
+  background-image: url('/premium/passport.webp');
 }
 
 .window-screen.shop-screen > .window-bar .window-title::before {
-  background-image: url('/premium/small/chest.webp');
+  background-image: url('/premium/chest.webp');
 }
 
 .window-screen > .window-bar :is(.icon-button, .window-home) {
@@ -394,15 +394,15 @@ dialog.window:not(.zoom-window) .sheet-head {
 }
 
 .pause-window .sheet-title::before {
-  background-image: url('/premium/small/wax-seal.webp');
+  background-image: url('/premium/wax-seal.webp');
 }
 
 .settings-window .sheet-title::before {
-  background-image: url('/premium/small/stamp-icon.webp');
+  background-image: url('/premium/stamp-icon.webp');
 }
 
 .daily-reward-window .sheet-title::before {
-  background-image: url('/premium/small/gift.webp');
+  background-image: url('/premium/gift.webp');
 }
 
 /* Settings on a short frame: tighter rows, so the window shows whole. */
