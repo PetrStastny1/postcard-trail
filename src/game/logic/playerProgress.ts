@@ -1,6 +1,6 @@
 import type { Catalog, Difficulty } from '../../content/types.ts'
 import type { GameState } from './game.ts'
-import { countLevelQuestion, firstLevelRounds, levels, mergeLevelRounds, type LevelRounds } from './levelRounds.ts'
+import { countLevelQuestion, firstGameOpenerIds, firstLevelRounds, levels, mergeLevelRounds, type LevelRounds } from './levelRounds.ts'
 
 export type Stars = 0 | 1 | 2 | 3
 
@@ -68,6 +68,16 @@ export interface LevelStats {
 const unlockRules: Partial<Record<Difficulty, UnlockRule>> = {
   hard: { fromLevel: 'easy', minCorrect: 4, minStars: starsFor(4) },
   expert: { fromLevel: 'hard', minCorrect: 7, minStars: starsFor(7) },
+}
+
+/**
+ * The curated opener for the player's very first game: an Easy game before any finished level game and before the
+ * player has seen any opener question. Otherwise an empty list, so the game is dealt as usual.
+ */
+export function firstGameOpener(progress: PlayerProgress, level: Difficulty): readonly string[] {
+  if (level !== 'easy' || Object.keys(progress.games).length > 0) return []
+  const played = new Set(progress.playedQuestionIds)
+  return firstGameOpenerIds.some((questionId) => played.has(questionId)) ? [] : firstGameOpenerIds
 }
 
 export function firstPlayerProgress(catalog: Catalog): PlayerProgress {

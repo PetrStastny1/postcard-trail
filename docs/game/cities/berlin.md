@@ -2,7 +2,7 @@
 
 **Trasa** — Braniborská brána → Reichstag → Unter den Linden → Muzejní ostrov → Alexanderplatz → Marienkirche.
 **Pohlednice** — scéna BER01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby BER01 a BER07 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: BER07. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u BER08 odstraněn únik odpovědi z polí Scéna a Popis scény. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby BER01 a BER07 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: BER07. Záběry BER05, BER06 a BER10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026, u BER08 odstraněn únik odpovědi z polí Scéna a Popis scény. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (BER04 → Těžká, BER07 → Lehká); texty otázek beze změny.
 
 ## BER01 · Lehká
 
@@ -37,16 +37,16 @@
 - **After answering EN** — At a corner of the Holocaust Memorial, you can see grey rectangular blocks of varying heights in a grid.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Memorial_to_the_Murdered_Jews_of_Europe>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Memorial_to_the_Murdered_Jews_of_Europeabove.jpg>)
 
-## BER04 · Lehká
+## BER07 · Lehká
 
-- **Místo CS / EN** — Na třídě Unter den Linden / On Unter den Linden.
-- **Scéna** — Jezdecká socha na vysokém podstavci v ose ulice. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Jezdecká socha na vysokém podstavci v ose ulice / A rider on a high plinth in line with the avenue.
-- **CS** — Jak se jmenuje berlínská třída, jejíž osu doplňuje tato jezdecká socha? **Unter den Linden** · Kurfürstendamm · Friedrichstraße · Karl-Marx-Allee.
-- **EN** — Which Berlin avenue has this equestrian statue along its central axis? **Unter den Linden** · Kurfürstendamm · Friedrichstraße · Karl-Marx-Allee.
-- **Po odpovědi CS** — Na třídě Unter den Linden je dobře vidět jezdecká socha na vysokém podstavci v ose ulice.
-- **After answering EN** — On Unter den Linden, you can see a rider on a high plinth in line with the avenue.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Equestrian_statue_of_Frederick_the_Great>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Berlin_UdL_monument_asv2018-05.jpg>)
+- **Místo CS / EN** — Na Lustgartenu / In the Lustgarten.
+- **Scéna** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem / A large green dome with smaller domes beyond a wide lawn.
+- **CS** — Kterou stavbu s kupolemi vidíš? Nová synagoga v Berlíně · Katedrála sv. Hedviky · **Berlínský dóm** · Francouzský dóm.
+- **EN** — Which domed building can you see? New Synagogue Berlin · St Hedwig’s Cathedral · **Berlin Cathedral** · French Cathedral.
+- **Po odpovědi CS** — Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem.
+- **After answering EN** — In the Lustgarten, you can see a large green dome with smaller domes beyond a wide lawn.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Berlin_Cathedral>), [Nová synagoga v Berlíně](<https://www.berlin.de/en/attractions-and-sights/3560461-3104052-new-synagogue.en.html>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg>)
 
 ## BER05 · Těžká
 
@@ -70,16 +70,16 @@
 - **After answering EN** — At the tip of Museum Island, the Spree flows past the Bode Museum and under the Monbijou Bridge.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Museum_Island>), [Bodeho muzeum](<https://en.wikipedia.org/wiki/Bode_Museum>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:2018-08-04_DE_Berlin-Mitte,_Spree,_Bode-Museum,_Monbijoubr%C3%BCcke,_Berliner_Fernsehturm_(49555802977).jpg>)
 
-## BER07 · Těžká
+## BER04 · Těžká
 
-- **Místo CS / EN** — Na Lustgartenu / In the Lustgarten.
-- **Scéna** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem / A large green dome with smaller domes beyond a wide lawn.
-- **CS** — Kterou stavbu s kupolemi vidíš? Nová synagoga v Berlíně · Katedrála sv. Hedviky · **Berlínský dóm** · Francouzský dóm.
-- **EN** — Which domed building can you see? New Synagogue Berlin · St Hedwig’s Cathedral · **Berlin Cathedral** · French Cathedral.
-- **Po odpovědi CS** — Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem.
-- **After answering EN** — In the Lustgarten, you can see a large green dome with smaller domes beyond a wide lawn.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Berlin_Cathedral>), [Nová synagoga v Berlíně](<https://www.berlin.de/en/attractions-and-sights/3560461-3104052-new-synagogue.en.html>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg>)
+- **Místo CS / EN** — Na třídě Unter den Linden / On Unter den Linden.
+- **Scéna** — Jezdecká socha na vysokém podstavci v ose ulice. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Jezdecká socha na vysokém podstavci v ose ulice / A rider on a high plinth in line with the avenue.
+- **CS** — Jak se jmenuje berlínská třída, jejíž osu doplňuje tato jezdecká socha? **Unter den Linden** · Kurfürstendamm · Friedrichstraße · Karl-Marx-Allee.
+- **EN** — Which Berlin avenue has this equestrian statue along its central axis? **Unter den Linden** · Kurfürstendamm · Friedrichstraße · Karl-Marx-Allee.
+- **Po odpovědi CS** — Na třídě Unter den Linden je dobře vidět jezdecká socha na vysokém podstavci v ose ulice.
+- **After answering EN** — On Unter den Linden, you can see a rider on a high plinth in line with the avenue.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Equestrian_statue_of_Frederick_the_Great>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Berlin_UdL_monument_asv2018-05.jpg>)
 
 ## BER08 · Těžká
 

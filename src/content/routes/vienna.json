@@ -131,61 +131,61 @@
       "stability": "stable"
     },
     {
-      "id": "VIE03",
+      "id": "VIE08",
       "place": {
-        "en": "In the pedestrian area between Graben and Petersplatz",
-        "cs": "V pěší zóně mezi Grabenem a Petersplatzem"
+        "en": "From the Opernring corner across the street",
+        "cs": "U rohu Opernringu při pohledu přes ulici"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/VIE03.webp",
+      "sceneAsset": "scenes/VIE08.webp",
       "sceneAlt": {
-        "en": "A stone column with clouds and gilded figures in the middle of a pedestrian street",
-        "cs": "Kamenný sloup s oblaky a zlatými postavami uprostřed pěší zóny"
+        "en": "A long arcade across the front loggia with two riders above it",
+        "cs": "Dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní"
       },
       "question": {
-        "en": "Which Vienna street has a white plague column with gilded figures in its pedestrian area?",
-        "cs": "Kterou vídeňskou ulici poznáš podle bílého morového sloupu s pozlacenými postavami v pěší zóně?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Graben",
-            "cs": "Graben"
+            "en": "Vienna State Opera",
+            "cs": "Vídeňská státní opera"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Kärntner Straße",
-            "cs": "Kärntner Straße"
+            "en": "Volksoper",
+            "cs": "Volksoper"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Mariahilfer Straße",
-            "cs": "Mariahilfer Straße"
+            "en": "Theater an der Wien",
+            "cs": "Theater an der Wien"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Ringstraße",
-            "cs": "Ringstraße"
+            "en": "Burgtheater",
+            "cs": "Burgtheater"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "The plague column rises between the buildings along Graben.",
-        "cs": "Uprostřed Grabenu vystupuje mezi fasádami morový sloup."
+        "en": "From the Opernring corner across the street, you can see a long arcade across the front loggia with two riders above it.",
+        "cs": "U rohu Opernringu při pohledu přes ulici je dobře vidět dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Plague_Column,_Vienna"
+        "https://en.wikipedia.org/wiki/Vienna_State_Opera"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Wien_Graben_Pests%C3%A4ule_Ostseite.jpg"
+        "https://commons.wikimedia.org/wiki/File:Wiener_Staatsoper_Front.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -431,61 +431,61 @@
       "stability": "stable"
     },
     {
-      "id": "VIE08",
+      "id": "VIE03",
       "place": {
-        "en": "From the Opernring corner across the street",
-        "cs": "U rohu Opernringu při pohledu přes ulici"
+        "en": "In the pedestrian area between Graben and Petersplatz",
+        "cs": "V pěší zóně mezi Grabenem a Petersplatzem"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/VIE08.webp",
+      "sceneAsset": "scenes/VIE03.webp",
       "sceneAlt": {
-        "en": "A long arcade across the front loggia with two riders above it",
-        "cs": "Dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní"
+        "en": "A stone column with clouds and gilded figures in the middle of a pedestrian street",
+        "cs": "Kamenný sloup s oblaky a zlatými postavami uprostřed pěší zóny"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Vienna street has a white plague column with gilded figures in its pedestrian area?",
+        "cs": "Kterou vídeňskou ulici poznáš podle bílého morového sloupu s pozlacenými postavami v pěší zóně?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Vienna State Opera",
-            "cs": "Vídeňská státní opera"
+            "en": "Graben",
+            "cs": "Graben"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Volksoper",
-            "cs": "Volksoper"
+            "en": "Kärntner Straße",
+            "cs": "Kärntner Straße"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Theater an der Wien",
-            "cs": "Theater an der Wien"
+            "en": "Mariahilfer Straße",
+            "cs": "Mariahilfer Straße"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Burgtheater",
-            "cs": "Burgtheater"
+            "en": "Ringstraße",
+            "cs": "Ringstraße"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the Opernring corner across the street, you can see a long arcade across the front loggia with two riders above it.",
-        "cs": "U rohu Opernringu při pohledu přes ulici je dobře vidět dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní."
+        "en": "The plague column rises between the buildings along Graben.",
+        "cs": "Uprostřed Grabenu vystupuje mezi fasádami morový sloup."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Vienna_State_Opera"
+        "https://en.wikipedia.org/wiki/Plague_Column,_Vienna"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Wiener_Staatsoper_Front.jpg"
+        "https://commons.wikimedia.org/wiki/File:Wien_Graben_Pests%C3%A4ule_Ostseite.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

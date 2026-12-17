@@ -2,7 +2,7 @@
 
 **Trasa** — Královský palác → Almudena → Plaza Mayor → Sol → Gran Vía → Paseo del Prado → Retiro.
 **Pohlednice** — scéna MAD09.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: MAD10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Místo a věta po odpovědi MAD08 a věta po odpovědi MAD10 upraveny 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: MAD10. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Místo a věta po odpovědi MAD08 a věta po odpovědi MAD10 upraveny 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (MAD02 → Těžká, MAD06 → Lehká); texty otázek beze změny.
 
 ## MAD01 · Lehká
 
@@ -15,16 +15,16 @@
 - **After answering EN** — On Plaza de la Armería, you can see matching wings and repeated windows on either side of a central entrance.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Royal_Palace_of_Madrid>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_Julio_2016_(cropped).jpg>)
 
-## MAD02 · Lehká
+## MAD06 · Lehká
 
-- **Místo CS / EN** — Na jižní straně náměstí u paláce / On the south side of the square by the palace.
-- **Scéna** — Z Plaza de la Armería zachytit průčelí na protější straně náměstí se dvěma hranatými věžemi, středovými sloupy a velkým štítem. Bez vlajek jako ústřední stopy.
-- **Popis scény CS / EN** — Světlé průčelí se sloupy a trojúhelníkovým štítem mezi dvěma hranatými věžemi / A pale columned façade with a triangular pediment framed by two square towers.
-- **CS** — Kterou madridskou stavbu poznáváš? **Katedrála Almudena** · Bazilika sv. Františka Velikého · Palacio de Cibeles · Klášter El Escorial.
-- **EN** — Which Madrid landmark can you recognise? **Almudena Cathedral** · San Francisco el Grande · Palacio de Cibeles · El Escorial.
-- **Po odpovědi CS** — Katedrála Almudena stojí průčelím proti paláci přes Plaza de la Armería.
-- **After answering EN** — Almudena Cathedral faces the palace across Plaza de la Armería.
-- **Stabilní** · [Zdroj](<https://www.esmadrid.com/en/tourist-information/catedral-de-la-almudena>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Almudena_2022_-_overview.jpg>).
+- **Místo CS / EN** — Na ostrově mezi pruhy u Cibeles / On the traffic island at Cibeles.
+- **Scéna** — Vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce / A goddess’s chariot drawn by two lions in front of a pale palace.
+- **CS** — Jak se jmenuje tato fontána? Neptunova fontána · Apollónova fontána · **Fontána Cibeles** · Fontána Galápagos.
+- **EN** — What is the name of this fountain? Fountain of Neptune · Fountain of Apollo · **Cibeles Fountain** · Galápagos Fountain.
+- **Po odpovědi CS** — Na ostrově mezi pruhy u Cibeles je dobře vidět vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce.
+- **After answering EN** — On the traffic island at Cibeles, you can see a goddess’s chariot drawn by two lions in front of a pale palace.
+- **Stabilní** · [Místní či oficiální zdroj](<https://www.esmadrid.com/informacion-turistica/fuente-de-la-cibeles>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Fountain_of_Cibeles>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fuente_de_Cibeles_-_Dec_2024.jpg>)
 
 ## MAD03 · Lehká
 
@@ -59,16 +59,16 @@
 - **After answering EN** — At the junction of Gran Vía and Alcalá, you can see a rounded corner building with a dark dome and a winged figure on top.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Metropolis_Building>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Edificio_Metrópolis,_calle_de_Alcalá,_Madrid,_España,_2017-05-18,_DD_08.jpg>)
 
-## MAD06 · Těžká
+## MAD02 · Těžká
 
-- **Místo CS / EN** — Na ostrově mezi pruhy u Cibeles / On the traffic island at Cibeles.
-- **Scéna** — Vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce / A goddess’s chariot drawn by two lions in front of a pale palace.
-- **CS** — Jak se jmenuje tato fontána? Neptunova fontána · Apollónova fontána · **Fontána Cibeles** · Fontána Galápagos.
-- **EN** — What is the name of this fountain? Fountain of Neptune · Fountain of Apollo · **Cibeles Fountain** · Galápagos Fountain.
-- **Po odpovědi CS** — Na ostrově mezi pruhy u Cibeles je dobře vidět vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce.
-- **After answering EN** — On the traffic island at Cibeles, you can see a goddess’s chariot drawn by two lions in front of a pale palace.
-- **Stabilní** · [Místní či oficiální zdroj](<https://www.esmadrid.com/informacion-turistica/fuente-de-la-cibeles>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Fountain_of_Cibeles>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fuente_de_Cibeles_-_Dec_2024.jpg>)
+- **Místo CS / EN** — Na jižní straně náměstí u paláce / On the south side of the square by the palace.
+- **Scéna** — Z Plaza de la Armería zachytit průčelí na protější straně náměstí se dvěma hranatými věžemi, středovými sloupy a velkým štítem. Bez vlajek jako ústřední stopy.
+- **Popis scény CS / EN** — Světlé průčelí se sloupy a trojúhelníkovým štítem mezi dvěma hranatými věžemi / A pale columned façade with a triangular pediment framed by two square towers.
+- **CS** — Kterou madridskou stavbu poznáváš? **Katedrála Almudena** · Bazilika sv. Františka Velikého · Palacio de Cibeles · Klášter El Escorial.
+- **EN** — Which Madrid landmark can you recognise? **Almudena Cathedral** · San Francisco el Grande · Palacio de Cibeles · El Escorial.
+- **Po odpovědi CS** — Katedrála Almudena stojí průčelím proti paláci přes Plaza de la Armería.
+- **After answering EN** — Almudena Cathedral faces the palace across Plaza de la Armería.
+- **Stabilní** · [Zdroj](<https://www.esmadrid.com/en/tourist-information/catedral-de-la-almudena>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Almudena_2022_-_overview.jpg>).
 
 ## MAD07 · Těžká
 

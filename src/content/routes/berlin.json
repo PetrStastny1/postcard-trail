@@ -194,61 +194,62 @@
       "stability": "stable"
     },
     {
-      "id": "BER04",
+      "id": "BER07",
       "place": {
-        "en": "On Unter den Linden",
-        "cs": "Na třídě Unter den Linden"
+        "en": "In the Lustgarten",
+        "cs": "Na Lustgartenu"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/BER04.webp",
+      "sceneAsset": "scenes/BER07.webp",
       "sceneAlt": {
-        "en": "A rider on a high plinth in line with the avenue",
-        "cs": "Jezdecká socha na vysokém podstavci v ose ulice"
+        "en": "A large green dome with smaller domes beyond a wide lawn",
+        "cs": "Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem"
       },
       "question": {
-        "en": "Which Berlin avenue has this equestrian statue along its central axis?",
-        "cs": "Jak se jmenuje berlínská třída, jejíž osu doplňuje tato jezdecká socha?"
+        "en": "Which domed building can you see?",
+        "cs": "Kterou stavbu s kupolemi vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Unter den Linden",
-            "cs": "Unter den Linden"
+            "en": "New Synagogue Berlin",
+            "cs": "Nová synagoga v Berlíně"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Kurfürstendamm",
-            "cs": "Kurfürstendamm"
+            "en": "St Hedwig’s Cathedral",
+            "cs": "Katedrála sv. Hedviky"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Friedrichstraße",
-            "cs": "Friedrichstraße"
+            "en": "Berlin Cathedral",
+            "cs": "Berlínský dóm"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Karl-Marx-Allee",
-            "cs": "Karl-Marx-Allee"
+            "en": "French Cathedral",
+            "cs": "Francouzský dóm"
           }
         }
       ],
-      "correctChoiceId": "a",
+      "correctChoiceId": "c",
       "feedback": {
-        "en": "On Unter den Linden, you can see a rider on a high plinth in line with the avenue.",
-        "cs": "Na třídě Unter den Linden je dobře vidět jezdecká socha na vysokém podstavci v ose ulice."
+        "en": "In the Lustgarten, you can see a large green dome with smaller domes beyond a wide lawn.",
+        "cs": "Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Equestrian_statue_of_Frederick_the_Great"
+        "https://en.wikipedia.org/wiki/Berlin_Cathedral",
+        "https://www.berlin.de/en/attractions-and-sights/3560461-3104052-new-synagogue.en.html"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Berlin_UdL_monument_asv2018-05.jpg"
+        "https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -375,62 +376,61 @@
       "stability": "stable"
     },
     {
-      "id": "BER07",
+      "id": "BER04",
       "place": {
-        "en": "In the Lustgarten",
-        "cs": "Na Lustgartenu"
+        "en": "On Unter den Linden",
+        "cs": "Na třídě Unter den Linden"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/BER07.webp",
+      "sceneAsset": "scenes/BER04.webp",
       "sceneAlt": {
-        "en": "A large green dome with smaller domes beyond a wide lawn",
-        "cs": "Velká zelená kupole s menšími kupolemi za rozlehlým trávníkem"
+        "en": "A rider on a high plinth in line with the avenue",
+        "cs": "Jezdecká socha na vysokém podstavci v ose ulice"
       },
       "question": {
-        "en": "Which domed building can you see?",
-        "cs": "Kterou stavbu s kupolemi vidíš?"
+        "en": "Which Berlin avenue has this equestrian statue along its central axis?",
+        "cs": "Jak se jmenuje berlínská třída, jejíž osu doplňuje tato jezdecká socha?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "New Synagogue Berlin",
-            "cs": "Nová synagoga v Berlíně"
+            "en": "Unter den Linden",
+            "cs": "Unter den Linden"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "St Hedwig’s Cathedral",
-            "cs": "Katedrála sv. Hedviky"
+            "en": "Kurfürstendamm",
+            "cs": "Kurfürstendamm"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Berlin Cathedral",
-            "cs": "Berlínský dóm"
+            "en": "Friedrichstraße",
+            "cs": "Friedrichstraße"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "French Cathedral",
-            "cs": "Francouzský dóm"
+            "en": "Karl-Marx-Allee",
+            "cs": "Karl-Marx-Allee"
           }
         }
       ],
-      "correctChoiceId": "c",
+      "correctChoiceId": "a",
       "feedback": {
-        "en": "In the Lustgarten, you can see a large green dome with smaller domes beyond a wide lawn.",
-        "cs": "Na Lustgartenu je dobře vidět velká zelená kupole s menšími kupolemi za rozlehlým trávníkem."
+        "en": "On Unter den Linden, you can see a rider on a high plinth in line with the avenue.",
+        "cs": "Na třídě Unter den Linden je dobře vidět jezdecká socha na vysokém podstavci v ose ulice."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Berlin_Cathedral",
-        "https://www.berlin.de/en/attractions-and-sights/3560461-3104052-new-synagogue.en.html"
+        "https://en.wikipedia.org/wiki/Equestrian_statue_of_Frederick_the_Great"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:141227_Berliner_Dom.jpg"
+        "https://commons.wikimedia.org/wiki/File:Berlin_UdL_monument_asv2018-05.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

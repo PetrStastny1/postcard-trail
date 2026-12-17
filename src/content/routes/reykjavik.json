@@ -191,61 +191,61 @@
       "stability": "stable"
     },
     {
-      "id": "REY04",
+      "id": "REY08",
       "place": {
-        "en": "On the lakeside path by Tjörnin",
-        "cs": "Na stezce u břehu Tjörnin"
+        "en": "At the harbour basin by Geirsgata",
+        "cs": "U přístavního bazénu poblíž Geirsgaty"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/REY04.webp",
+      "sceneAsset": "scenes/REY08.webp",
       "sceneAlt": {
-        "en": "Swans and ducks on calm water, geese on a grassy bank and a white church with a green spire among colourful houses across the water",
-        "cs": "Labutě a kachny na klidné vodě, husy na travnatém břehu a za vodou bílý kostel se zelenou věží mezi barevnými domy"
+        "en": "A long fishing quay with a row of colourful low buildings and a stone breakwater with a small lighthouse",
+        "cs": "Dlouhé molo s rybářskými loděmi, řada barevných nízkých domů a kamenný vlnolam s majáčkem"
       },
       "question": {
-        "en": "What is the small lake in the centre of Reykjavík with swans, ducks and geese called?",
-        "cs": "Jak se jmenuje malé jezero v centru Reykjavíku s labutěmi, kachnami a husami?"
+        "en": "Which Reykjavík waterfront area has a sheltered basin with fishing boats and low buildings along the quay?",
+        "cs": "Kterou část reykjavického pobřeží poznáš podle sevřeného bazénu s rybářskými loděmi a nízkými domečky u mola?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Tjörnin",
-            "cs": "Tjörnin"
+            "en": "Old Harbour",
+            "cs": "Starý přístav"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Mývatn",
-            "cs": "Mývatn"
+            "en": "Skarfabakki",
+            "cs": "Skarfabakki"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Þingvallavatn",
-            "cs": "Þingvallavatn"
+            "en": "Viðey",
+            "cs": "Viðey"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Jökulsárlón",
-            "cs": "Jökulsárlón"
+            "en": "Nauthólsvík",
+            "cs": "Nauthólsvík"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Swans and ducks swim on Tjörnin, with the white Fríkirkjan church and its green spire across the water.",
-        "cs": "Na jezírku Tjörnin plavou labutě a kachny a za vodou stojí bílý kostel Fríkirkjan se zelenou věží."
+        "en": "The Old Harbour has boats tied beside the low buildings along its quay.",
+        "cs": "Ve Starém přístavu kotví lodě u nízkých domků podél mola."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Tj%C3%B6rnin"
+        "https://visitreykjavik.is/old-harbour"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Fr%C3%ADkirkjan_and_Tj%C3%B6rnin_lake.jpg"
+        "https://visitreykjavik.is/old-harbour"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -432,61 +432,61 @@
       "stability": "stable"
     },
     {
-      "id": "REY08",
+      "id": "REY04",
       "place": {
-        "en": "At the harbour basin by Geirsgata",
-        "cs": "U přístavního bazénu poblíž Geirsgaty"
+        "en": "On the lakeside path by Tjörnin",
+        "cs": "Na stezce u břehu Tjörnin"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/REY08.webp",
+      "sceneAsset": "scenes/REY04.webp",
       "sceneAlt": {
-        "en": "A long fishing quay with a row of colourful low buildings and a stone breakwater with a small lighthouse",
-        "cs": "Dlouhé molo s rybářskými loděmi, řada barevných nízkých domů a kamenný vlnolam s majáčkem"
+        "en": "Swans and ducks on calm water, geese on a grassy bank and a white church with a green spire among colourful houses across the water",
+        "cs": "Labutě a kachny na klidné vodě, husy na travnatém břehu a za vodou bílý kostel se zelenou věží mezi barevnými domy"
       },
       "question": {
-        "en": "Which Reykjavík waterfront area has a sheltered basin with fishing boats and low buildings along the quay?",
-        "cs": "Kterou část reykjavického pobřeží poznáš podle sevřeného bazénu s rybářskými loděmi a nízkými domečky u mola?"
+        "en": "What is the small lake in the centre of Reykjavík with swans, ducks and geese called?",
+        "cs": "Jak se jmenuje malé jezero v centru Reykjavíku s labutěmi, kachnami a husami?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Old Harbour",
-            "cs": "Starý přístav"
+            "en": "Tjörnin",
+            "cs": "Tjörnin"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Skarfabakki",
-            "cs": "Skarfabakki"
+            "en": "Mývatn",
+            "cs": "Mývatn"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Viðey",
-            "cs": "Viðey"
+            "en": "Þingvallavatn",
+            "cs": "Þingvallavatn"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Nauthólsvík",
-            "cs": "Nauthólsvík"
+            "en": "Jökulsárlón",
+            "cs": "Jökulsárlón"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "The Old Harbour has boats tied beside the low buildings along its quay.",
-        "cs": "Ve Starém přístavu kotví lodě u nízkých domků podél mola."
+        "en": "Swans and ducks swim on Tjörnin, with the white Fríkirkjan church and its green spire across the water.",
+        "cs": "Na jezírku Tjörnin plavou labutě a kachny a za vodou stojí bílý kostel Fríkirkjan se zelenou věží."
       },
       "sourceUrls": [
-        "https://visitreykjavik.is/old-harbour"
+        "https://en.wikipedia.org/wiki/Tj%C3%B6rnin"
       ],
       "photoReferenceUrls": [
-        "https://visitreykjavik.is/old-harbour"
+        "https://commons.wikimedia.org/wiki/File:Fr%C3%ADkirkjan_and_Tj%C3%B6rnin_lake.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

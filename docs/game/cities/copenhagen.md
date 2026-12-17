@@ -2,7 +2,7 @@
 
 **Trasa** — Rådhuspladsen → Tivoli → Strøget a Rundetaarn → Slotsholmen → Nyhavn → Amalienborg → Kastellet → Churchillparken.
 **Pohlednice** — scéna CPH06.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby CPH01 ověřeny týž den. Záběry CPH08 a CPH09 upraveny podle finálních ilustrací 29. 11. 2026, týž den ze Scény a Popisu scény CPH03 a ze Scény CPH04 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi CPH07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby CPH01 ověřeny týž den. Záběry CPH08 a CPH09 upraveny podle finálních ilustrací 29. 11. 2026, týž den ze Scény a Popisu scény CPH03 a ze Scény CPH04 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi CPH07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (CPH04 → Těžká, CPH06 → Lehká); texty otázek beze změny.
 
 ## CPH01 · Lehká
 
@@ -37,16 +37,16 @@
 - **After answering EN** — On Købmagergade stands Rundetaarn, Copenhagen’s Round Tower, with a lookout at the top.
 - **Stabilní** · [Oficiální průvodce věží](<https://www.rundetaarn.dk/en/intro/around-the-tower/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Rundetaarn.jpg>).
 
-## CPH04 · Lehká
+## CPH06 · Lehká
 
-- **Místo CS / EN** — U průplavu k Slotsholmenu / At the canal by Slotsholmen.
-- **Scéna** — Datovaný stav před požárem roku 2024 se čtyřmi zapletenými dračími ocasy nad dlouhou cihlovou budovou se zelenou střechou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Čtyři propletené dračí ocasy na špičce střechy / Four dragon tails entwined at the tip of the roof.
-- **CS** — Která kodaňská budova je na dobovém pohledu poznat podle věže ze čtyř spletených dračích ocasů? **Stará burza Børsen** · Radnice · Christiansborg · Kulatá věž.
-- **EN** — Which Copenhagen building is known in this historical view for its spire of four entwined dragon tails? **Old Stock Exchange, Børsen** · City Hall · Christiansborg · Round Tower.
-- **Po odpovědi CS** — U průplavu k Slotsholmenu je dobře vidět čtyři propletené dračí ocasy na špičce střechy.
-- **After answering EN** — At the canal by Slotsholmen, you can see four dragon tails entwined at the tip of the roof.
-- **Stabilní** · [Místní či oficiální zdroj](<https://www.visitcopenhagen.com/copenhagen/planning/the-old-stock-exchange-borsen-gdk412232>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/B%C3%B8rsen>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Børsen_on_18_June_2022_(top),_and_Børsen_on_16_April_2024_(bottom).jpg>)
+- **Místo CS / EN** — Na nábřeží pod barevnými domy / On the quay lined with colourful houses.
+- **Scéna** — Řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola / A row of narrow colourful houses beside historic boats on a long straight quay.
+- **CS** — Který kodaňský kanál vidíš? Christianshavns Kanal · Frederiksholms Kanal · **Nyhavn** · Slotsholmskanalen.
+- **EN** — Which Copenhagen canal can you see? Christianshavns Kanal · Frederiksholms Kanal · **Nyhavn** · Slotsholmskanalen.
+- **Po odpovědi CS** — Na nábřeží pod barevnými domy je dobře vidět řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola.
+- **After answering EN** — On the quay lined with colourful houses, you can see a row of narrow colourful houses beside historic boats on a long straight quay.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Nyhavn>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_Nyhavn_Canal_3.jpg>)
 
 ## CPH05 · Těžká
 
@@ -59,16 +59,16 @@
 - **After answering EN** — In the Slotsholmen courtyard, you can see a large palace with a tall central tower beyond the riding ground.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Christiansborg_Palace>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Christiansborg_Slot_Copenhagen_2014_01.jpg>)
 
-## CPH06 · Těžká
+## CPH04 · Těžká
 
-- **Místo CS / EN** — Na nábřeží pod barevnými domy / On the quay lined with colourful houses.
-- **Scéna** — Řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola / A row of narrow colourful houses beside historic boats on a long straight quay.
-- **CS** — Který kodaňský kanál vidíš? Christianshavns Kanal · Frederiksholms Kanal · **Nyhavn** · Slotsholmskanalen.
-- **EN** — Which Copenhagen canal can you see? Christianshavns Kanal · Frederiksholms Kanal · **Nyhavn** · Slotsholmskanalen.
-- **Po odpovědi CS** — Na nábřeží pod barevnými domy je dobře vidět řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola.
-- **After answering EN** — On the quay lined with colourful houses, you can see a row of narrow colourful houses beside historic boats on a long straight quay.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Nyhavn>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_Nyhavn_Canal_3.jpg>)
+- **Místo CS / EN** — U průplavu k Slotsholmenu / At the canal by Slotsholmen.
+- **Scéna** — Datovaný stav před požárem roku 2024 se čtyřmi zapletenými dračími ocasy nad dlouhou cihlovou budovou se zelenou střechou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Čtyři propletené dračí ocasy na špičce střechy / Four dragon tails entwined at the tip of the roof.
+- **CS** — Která kodaňská budova je na dobovém pohledu poznat podle věže ze čtyř spletených dračích ocasů? **Stará burza Børsen** · Radnice · Christiansborg · Kulatá věž.
+- **EN** — Which Copenhagen building is known in this historical view for its spire of four entwined dragon tails? **Old Stock Exchange, Børsen** · City Hall · Christiansborg · Round Tower.
+- **Po odpovědi CS** — U průplavu k Slotsholmenu je dobře vidět čtyři propletené dračí ocasy na špičce střechy.
+- **After answering EN** — At the canal by Slotsholmen, you can see four dragon tails entwined at the tip of the roof.
+- **Stabilní** · [Místní či oficiální zdroj](<https://www.visitcopenhagen.com/copenhagen/planning/the-old-stock-exchange-borsen-gdk412232>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/B%C3%B8rsen>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Børsen_on_18_June_2022_(top),_and_Børsen_on_16_April_2024_(bottom).jpg>)
 
 ## CPH07 · Těžká
 

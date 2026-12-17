@@ -72,122 +72,121 @@
       "stability": "stable"
     },
     {
-      "id": "ROM02",
+      "id": "ROM06",
       "place": {
-        "en": "On the forecourt below the Palatine",
-        "cs": "Na prostranství pod Palatinem"
+        "en": "In the narrow streets by Palazzo Poli",
+        "cs": "V úzkých ulicích u Palazzo Poli"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/ROM02.webp",
+      "sceneAsset": "scenes/ROM06.webp",
       "sceneAlt": {
-        "en": "Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind",
-        "cs": "Tři průchody různé velikosti, kruhové reliéfy nad bočními průchody a v pozadí zelený kopec s piniemi"
+        "en": "A large turquoise basin and figures on rocks beneath a huge palace niche",
+        "cs": "Velká tyrkysová nádrž a sochy na skalách pod obří nikou paláce"
       },
       "question": {
-        "en": "Which Roman arch can you see?",
-        "cs": "Který římský oblouk vidíš?"
+        "en": "What is the name of this fountain?",
+        "cs": "Jak se jmenuje tato fontána?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Arch of Constantine",
-            "cs": "Konstantinův oblouk"
+            "en": "Trevi Fountain",
+            "cs": "Fontána di Trevi"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Arch of Titus",
-            "cs": "Titův oblouk"
+            "en": "Fountain of the Four Rivers",
+            "cs": "Fontána čtyř řek"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Arch of Septimius Severus",
-            "cs": "Oblouk Septimia Severa"
+            "en": "Fountain of the Bees",
+            "cs": "Fontána včel"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Arch of Janus",
-            "cs": "Janův oblouk"
+            "en": "Turtle Fountain",
+            "cs": "Fontána želv"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "The Arch of Constantine has round reliefs above its side openings.",
-        "cs": "Konstantinův oblouk má nad bočními průchody kulaté reliéfy."
+        "en": "In the narrow streets by Palazzo Poli, you can see a large turquoise basin and figures on rocks beneath a huge palace niche.",
+        "cs": "V úzkých ulicích u Palazzo Poli je dobře vidět velká tyrkysová nádrž a sochy na skalách pod obří nikou paláce."
       },
       "sourceUrls": [
-        "https://www.turismoroma.it/en/node/1025"
+        "https://en.wikipedia.org/wiki/Trevi_Fountain"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_and_Palatine_Hill_(32467143678).jpg"
+        "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
     },
     {
-      "id": "ROM03",
+      "id": "ROM07",
       "place": {
-        "en": "Above the Roman Forum",
-        "cs": "Nad římským Fórem"
+        "en": "On Piazza della Rotonda",
+        "cs": "Na Piazza della Rotonda"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/ROM03.webp",
+      "sceneAsset": "scenes/ROM07.webp",
       "sceneAlt": {
-        "en": "Groups of freestanding ancient columns among the ruins",
-        "cs": "Skupiny samostatně stojících antických sloupů mezi ruinami"
+        "en": "A triangular portico in front of a round building with a low dome",
+        "cs": "Průčelí s trojúhelným štítem před kruhovou stavbou s nízkou kupolí"
       },
       "question": {
-        "en": "Which Roman archaeological site can you see?",
-        "cs": "Které římské archeologické naleziště máš před sebou?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Roman Forum",
-            "cs": "Forum Romanum"
+            "en": "Colosseum",
+            "cs": "Koloseum"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Trajan’s Forum",
-            "cs": "Trajánovo fórum"
+            "en": "Pantheon",
+            "cs": "Pantheon"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Case Romane del Celio",
-            "cs": "Římské domy na Celiu"
+            "en": "Castel Sant’Angelo",
+            "cs": "Andělský hrad"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Theatre of Marcellus",
-            "cs": "Marcellovo divadlo"
+            "en": "Capitoline Museums",
+            "cs": "Kapitolská muzea"
           }
         }
       ],
-      "correctChoiceId": "a",
+      "correctChoiceId": "b",
       "feedback": {
-        "en": "Above the Roman Forum, you can see groups of freestanding ancient columns among the ruins.",
-        "cs": "Nad římským Fórem je dobře vidět skupiny samostatně stojících antických sloupů mezi ruinami."
+        "en": "On Piazza della Rotonda, you can see a triangular portico in front of a round building with a low dome.",
+        "cs": "Na Piazza della Rotonda je dobře vidět průčelí s trojúhelným štítem před kruhovou stavbou s nízkou kupolí."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Roman_Forum",
-        "https://www.turismoroma.it/en/places/case-romane-del-celio-sotto-ss-giovanni-e-paolo"
+        "https://en.wikipedia.org/wiki/Pantheon,_Rome"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg"
+        "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -313,121 +312,122 @@
       "stability": "stable"
     },
     {
-      "id": "ROM06",
+      "id": "ROM02",
       "place": {
-        "en": "In the narrow streets by Palazzo Poli",
-        "cs": "V úzkých ulicích u Palazzo Poli"
+        "en": "On the forecourt below the Palatine",
+        "cs": "Na prostranství pod Palatinem"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/ROM06.webp",
+      "sceneAsset": "scenes/ROM02.webp",
       "sceneAlt": {
-        "en": "A large turquoise basin and figures on rocks beneath a huge palace niche",
-        "cs": "Velká tyrkysová nádrž a sochy na skalách pod obří nikou paláce"
+        "en": "Three openings of different sizes with round reliefs above the side ones and a green hill with umbrella pines behind",
+        "cs": "Tři průchody různé velikosti, kruhové reliéfy nad bočními průchody a v pozadí zelený kopec s piniemi"
       },
       "question": {
-        "en": "What is the name of this fountain?",
-        "cs": "Jak se jmenuje tato fontána?"
+        "en": "Which Roman arch can you see?",
+        "cs": "Který římský oblouk vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Trevi Fountain",
-            "cs": "Fontána di Trevi"
+            "en": "Arch of Constantine",
+            "cs": "Konstantinův oblouk"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Fountain of the Four Rivers",
-            "cs": "Fontána čtyř řek"
+            "en": "Arch of Titus",
+            "cs": "Titův oblouk"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Fountain of the Bees",
-            "cs": "Fontána včel"
+            "en": "Arch of Septimius Severus",
+            "cs": "Oblouk Septimia Severa"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Turtle Fountain",
-            "cs": "Fontána želv"
+            "en": "Arch of Janus",
+            "cs": "Janův oblouk"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In the narrow streets by Palazzo Poli, you can see a large turquoise basin and figures on rocks beneath a huge palace niche.",
-        "cs": "V úzkých ulicích u Palazzo Poli je dobře vidět velká tyrkysová nádrž a sochy na skalách pod obří nikou paláce."
+        "en": "The Arch of Constantine has round reliefs above its side openings.",
+        "cs": "Konstantinův oblouk má nad bočními průchody kulaté reliéfy."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Trevi_Fountain"
+        "https://www.turismoroma.it/en/node/1025"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma.jpg"
+        "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_and_Palatine_Hill_(32467143678).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
     },
     {
-      "id": "ROM07",
+      "id": "ROM03",
       "place": {
-        "en": "On Piazza della Rotonda",
-        "cs": "Na Piazza della Rotonda"
+        "en": "Above the Roman Forum",
+        "cs": "Nad římským Fórem"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/ROM07.webp",
+      "sceneAsset": "scenes/ROM03.webp",
       "sceneAlt": {
-        "en": "A triangular portico in front of a round building with a low dome",
-        "cs": "Průčelí s trojúhelným štítem před kruhovou stavbou s nízkou kupolí"
+        "en": "Groups of freestanding ancient columns among the ruins",
+        "cs": "Skupiny samostatně stojících antických sloupů mezi ruinami"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Roman archaeological site can you see?",
+        "cs": "Které římské archeologické naleziště máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Colosseum",
-            "cs": "Koloseum"
+            "en": "Roman Forum",
+            "cs": "Forum Romanum"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Pantheon",
-            "cs": "Pantheon"
+            "en": "Trajan’s Forum",
+            "cs": "Trajánovo fórum"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Castel Sant’Angelo",
-            "cs": "Andělský hrad"
+            "en": "Case Romane del Celio",
+            "cs": "Římské domy na Celiu"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Capitoline Museums",
-            "cs": "Kapitolská muzea"
+            "en": "Theatre of Marcellus",
+            "cs": "Marcellovo divadlo"
           }
         }
       ],
-      "correctChoiceId": "b",
+      "correctChoiceId": "a",
       "feedback": {
-        "en": "On Piazza della Rotonda, you can see a triangular portico in front of a round building with a low dome.",
-        "cs": "Na Piazza della Rotonda je dobře vidět průčelí s trojúhelným štítem před kruhovou stavbou s nízkou kupolí."
+        "en": "Above the Roman Forum, you can see groups of freestanding ancient columns among the ruins.",
+        "cs": "Nad římským Fórem je dobře vidět skupiny samostatně stojících antických sloupů mezi ruinami."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+        "https://en.wikipedia.org/wiki/Roman_Forum",
+        "https://www.turismoroma.it/en/places/case-romane-del-celio-sotto-ss-giovanni-e-paolo"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg"
+        "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

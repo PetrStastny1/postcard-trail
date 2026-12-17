@@ -2,7 +2,7 @@
 
 **Trasa** — Heysel → metrem do centra → Grand-Place → Bourse → pasáž sv. Huberta → Sablon → Mont des Arts → Place Royale.
 **Pohlednice** — scéna BRU03.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi BRU07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi BRU07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (BRU04 → Těžká, BRU05 → Lehká); texty otázek beze změny.
 
 ## BRU01 · Lehká
 
@@ -37,18 +37,7 @@
 - **After answering EN** — In the middle of the Grand-Place, you can see gilded ornaments on the guildhouse gables.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Grand-Place>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels_-_panorama,_June_2018.jpg>)
 
-## BRU04 · Lehká
-
-- **Místo CS / EN** — Z bulváru kolem širokých schodů / From the boulevard by the broad steps.
-- **Scéna** — Čelní pohled z Boulevard Anspach na vysoké schodiště se dvěma kamennými lvy po stranách, mohutné sloupy a nízký trojúhelníkový štít. Oříznout čitelné názvy.
-- **Popis scény CS / EN** — Dva kamenní lvi rámují dlouhé schodiště ke sloupům a nízkému trojúhelníkovému štítu / Two stone lions flank a broad staircase leading up to columns and a low triangular pediment.
-- **CS** — Kterou bruselskou stavbu míjíš? Královský palác · **Bruselská burza** · Bruselská radnice · Královský dům.
-- **EN** — Which Brussels landmark are you passing? Royal Palace · **Brussels Stock Exchange** · Brussels Town Hall · King’s House.
-- **Po odpovědi CS** — Dva kamenní lvi stojí po stranách vstupu do Bruselské burzy.
-- **After answering EN** — Two stone lions flank the steps of the Brussels Stock Exchange.
-- **Stabilní** · [Zdroj](<https://www.visit.brussels/en/visitors/plan-your-trip/strolling-through-the-centre-of-brussels>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Brussels_Stock_Exchange_(former).jpg>).
-
-## BRU05 · Těžká
+## BRU05 · Lehká
 
 - **Místo CS / EN** — V kryté pasáži u Rue du Marché aux Herbes / In the covered arcade by Rue du Marché aux Herbes.
 - **Scéna** — Dlouhý průhled pasáží s půlkruhovou prosklenou střechou a plastickými shodnými fasádami po obou stranách, s názvy mimo záběr.
@@ -58,6 +47,17 @@
 - **Po odpovědi CS** — Krytá obchodní ulice s dlouhou skleněnou klenbou se jmenuje Královské galerie sv. Huberta.
 - **After answering EN** — This covered shopping street with its long glazed vault is the Royal Saint-Hubert Galleries.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Royal_Saint-Hubert_Galleries>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Galeries_Royales_Saint-Hubert_(Brussels)_-_Interior_view_of_the_Italianate_arcade_with_a_glass-paned_barrel-vaulted_roof_(3).jpg>)
+
+## BRU04 · Těžká
+
+- **Místo CS / EN** — Z bulváru kolem širokých schodů / From the boulevard by the broad steps.
+- **Scéna** — Čelní pohled z Boulevard Anspach na vysoké schodiště se dvěma kamennými lvy po stranách, mohutné sloupy a nízký trojúhelníkový štít. Oříznout čitelné názvy.
+- **Popis scény CS / EN** — Dva kamenní lvi rámují dlouhé schodiště ke sloupům a nízkému trojúhelníkovému štítu / Two stone lions flank a broad staircase leading up to columns and a low triangular pediment.
+- **CS** — Kterou bruselskou stavbu míjíš? Královský palác · **Bruselská burza** · Bruselská radnice · Královský dům.
+- **EN** — Which Brussels landmark are you passing? Royal Palace · **Brussels Stock Exchange** · Brussels Town Hall · King’s House.
+- **Po odpovědi CS** — Dva kamenní lvi stojí po stranách vstupu do Bruselské burzy.
+- **After answering EN** — Two stone lions flank the steps of the Brussels Stock Exchange.
+- **Stabilní** · [Zdroj](<https://www.visit.brussels/en/visitors/plan-your-trip/strolling-through-the-centre-of-brussels>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Brussels_Stock_Exchange_(former).jpg>).
 
 ## BRU06 · Těžká
 

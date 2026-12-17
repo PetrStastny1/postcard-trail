@@ -200,61 +200,61 @@
       "stability": "stable"
     },
     {
-      "id": "PAR04",
+      "id": "PAR08",
       "place": {
-        "en": "On the approach to Les Invalides",
-        "cs": "Na příjezdové cestě k Invalidovně"
+        "en": "In the Cour Napoléon",
+        "cs": "Na nádvoří Cour Napoléon"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/PAR04.webp",
+      "sceneAsset": "scenes/PAR08.webp",
       "sceneAlt": {
-        "en": "A gilded dome over a pale façade",
-        "cs": "Zlatá kupole nad světlým průčelím"
+        "en": "A large glass pyramid surrounded by palace wings",
+        "cs": "Velká skleněná pyramida obklopená palácovými křídly"
       },
       "question": {
-        "en": "Which Paris complex has this gilded dome above a broad courtyard?",
-        "cs": "Který pařížský komplex poznáš podle pozlacené kupole nad velkým nádvořím?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Les Invalides",
-            "cs": "Invalidovna"
+            "en": "Louvre",
+            "cs": "Louvre"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Panthéon",
-            "cs": "Panthéon"
+            "en": "Musée d’Orsay",
+            "cs": "Musée d’Orsay"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Sainte-Chapelle",
-            "cs": "Sainte-Chapelle"
+            "en": "Centre Pompidou",
+            "cs": "Centre Pompidou"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Palace of Versailles",
-            "cs": "Palác ve Versailles"
+            "en": "Petit Palais",
+            "cs": "Petit Palais"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "From the approach to Les Invalides, the gilded church dome dominates the view.",
-        "cs": "Z příjezdové cesty k Invalidovně dominuje výhledu zlatá kupole kostela."
+        "en": "In the Cour Napoléon, you can see a large glass pyramid surrounded by palace wings.",
+        "cs": "Na nádvoří Cour Napoléon je dobře vidět velká skleněná pyramida obklopená palácovými křídly."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Les_Invalides"
+        "https://en.wikipedia.org/wiki/Louvre_Pyramid"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Paris_7e_-_Place_Vauban,_vue_sur_l%27H%C3%B4tel_des_Invalides.jpg"
+        "https://commons.wikimedia.org/wiki/File:Louvre_Pyramid_and_Cour_Napol%C3%A9on%2C_Paris.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -441,61 +441,61 @@
       "stability": "stable"
     },
     {
-      "id": "PAR08",
+      "id": "PAR04",
       "place": {
-        "en": "In the Cour Napoléon",
-        "cs": "Na nádvoří Cour Napoléon"
+        "en": "On the approach to Les Invalides",
+        "cs": "Na příjezdové cestě k Invalidovně"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/PAR08.webp",
+      "sceneAsset": "scenes/PAR04.webp",
       "sceneAlt": {
-        "en": "A large glass pyramid surrounded by palace wings",
-        "cs": "Velká skleněná pyramida obklopená palácovými křídly"
+        "en": "A gilded dome over a pale façade",
+        "cs": "Zlatá kupole nad světlým průčelím"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Paris complex has this gilded dome above a broad courtyard?",
+        "cs": "Který pařížský komplex poznáš podle pozlacené kupole nad velkým nádvořím?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Louvre",
-            "cs": "Louvre"
+            "en": "Les Invalides",
+            "cs": "Invalidovna"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Musée d’Orsay",
-            "cs": "Musée d’Orsay"
+            "en": "Panthéon",
+            "cs": "Panthéon"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Centre Pompidou",
-            "cs": "Centre Pompidou"
+            "en": "Sainte-Chapelle",
+            "cs": "Sainte-Chapelle"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Petit Palais",
-            "cs": "Petit Palais"
+            "en": "Palace of Versailles",
+            "cs": "Palác ve Versailles"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In the Cour Napoléon, you can see a large glass pyramid surrounded by palace wings.",
-        "cs": "Na nádvoří Cour Napoléon je dobře vidět velká skleněná pyramida obklopená palácovými křídly."
+        "en": "From the approach to Les Invalides, the gilded church dome dominates the view.",
+        "cs": "Z příjezdové cesty k Invalidovně dominuje výhledu zlatá kupole kostela."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Louvre_Pyramid"
+        "https://en.wikipedia.org/wiki/Les_Invalides"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Louvre_Pyramid_and_Cour_Napol%C3%A9on%2C_Paris.jpg"
+        "https://commons.wikimedia.org/wiki/File:Paris_7e_-_Place_Vauban,_vue_sur_l%27H%C3%B4tel_des_Invalides.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

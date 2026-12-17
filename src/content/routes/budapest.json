@@ -73,62 +73,61 @@
       "stability": "stable"
     },
     {
-      "id": "B02",
+      "id": "B05",
       "place": {
-        "en": "Below the upper Sikló station",
-        "cs": "Pod horní stanicí Sikló"
+        "en": "On Kossuth Square",
+        "cs": "Na Kossuthově náměstí"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/B02.webp",
+      "sceneAsset": "scenes/B05.webp",
       "sceneAlt": {
-        "en": "A stepped wooden car on a steep track between brick walls, with a glazed upper station above",
-        "cs": "Stupňovitý dřevěný vůz na strmé trati mezi cihlovými zdmi a nad ním prosklená horní stanice"
+        "en": "A high central dome and two pointed towers above a long stone façade",
+        "cs": "Vysoká střední kupole a dvě štíhlé věže nad dlouhým kamenným průčelím"
       },
       "question": {
-        "en": "Which Budapest attraction can you see?",
-        "cs": "Kterou budapešťskou atrakci máš před sebou?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Sikló",
-            "cs": "Sikló"
+            "en": "Hungarian Parliament",
+            "cs": "Maďarský parlament"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Libegő",
-            "cs": "Libegő"
+            "en": "Hungarian State Opera",
+            "cs": "Maďarská státní opera"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Fogaskerekű",
-            "cs": "Fogaskerekű"
+            "en": "Hungarian National Gallery",
+            "cs": "Maďarská národní galerie"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Gyermekvasút",
-            "cs": "Gyermekvasút"
+            "en": "Museum of Ethnography",
+            "cs": "Etnografické muzeum"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Sikló, the funicular, climbs this steep hillside from the riverbank.",
-        "cs": "Lanovka Sikló šplhá po tomto strmém svahu od nábřeží."
+        "en": "On Kossuth Square, you can see the land-facing front of Parliament with a large central dome flanked by pointed towers.",
+        "cs": "Na Kossuthově náměstí je dobře vidět pešťské průčelí sídla Parlamentu s centrální vysokou kupolí a párem špičatých věží."
       },
       "sourceUrls": [
-        "https://bkk.hu/en/visiting-budapest/special-transport-services/",
-        "https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular"
+        "https://en.wikipedia.org/wiki/Hungarian_Parliament_Building"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:The_funicular_to_the_top_of_the_Castle_Hill,_Budapest,_Hungary.JPG"
+        "https://commons.wikimedia.org/wiki/File:Parlement_hongrois_Kossuth_Lajos_t%C3%A9r.JPG"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -255,61 +254,62 @@
       "stability": "stable"
     },
     {
-      "id": "B05",
+      "id": "B02",
       "place": {
-        "en": "On Kossuth Square",
-        "cs": "Na Kossuthově náměstí"
+        "en": "Below the upper Sikló station",
+        "cs": "Pod horní stanicí Sikló"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/B05.webp",
+      "sceneAsset": "scenes/B02.webp",
       "sceneAlt": {
-        "en": "A high central dome and two pointed towers above a long stone façade",
-        "cs": "Vysoká střední kupole a dvě štíhlé věže nad dlouhým kamenným průčelím"
+        "en": "A stepped wooden car on a steep track between brick walls, with a glazed upper station above",
+        "cs": "Stupňovitý dřevěný vůz na strmé trati mezi cihlovými zdmi a nad ním prosklená horní stanice"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Budapest attraction can you see?",
+        "cs": "Kterou budapešťskou atrakci máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Hungarian Parliament",
-            "cs": "Maďarský parlament"
+            "en": "Sikló",
+            "cs": "Sikló"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Hungarian State Opera",
-            "cs": "Maďarská státní opera"
+            "en": "Libegő",
+            "cs": "Libegő"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Hungarian National Gallery",
-            "cs": "Maďarská národní galerie"
+            "en": "Fogaskerekű",
+            "cs": "Fogaskerekű"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Museum of Ethnography",
-            "cs": "Etnografické muzeum"
+            "en": "Gyermekvasút",
+            "cs": "Gyermekvasút"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Kossuth Square, you can see the land-facing front of Parliament with a large central dome flanked by pointed towers.",
-        "cs": "Na Kossuthově náměstí je dobře vidět pešťské průčelí sídla Parlamentu s centrální vysokou kupolí a párem špičatých věží."
+        "en": "Sikló, the funicular, climbs this steep hillside from the riverbank.",
+        "cs": "Lanovka Sikló šplhá po tomto strmém svahu od nábřeží."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Hungarian_Parliament_Building"
+        "https://bkk.hu/en/visiting-budapest/special-transport-services/",
+        "https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Parlement_hongrois_Kossuth_Lajos_t%C3%A9r.JPG"
+        "https://commons.wikimedia.org/wiki/File:The_funicular_to_the_top_of_the_Castle_Hill,_Budapest,_Hungary.JPG"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

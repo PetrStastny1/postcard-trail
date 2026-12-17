@@ -2,7 +2,7 @@
 
 **Trasa** — Gellértův vrch → Hradní kopec → lanovka → Řetězový most → Parlament → Oktogon → Náměstí hrdinů → Rybářská bašta → M1 → Městský park.
 **Pohlednice** — scéna B05.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: B01. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08, volby B08 a B10 a rozlišovací znak B10, česká otázka B10 se ptá na stavbu s věžičkami a český popis scény B10 hrad nejmenuje a v poli Scéna B08 zdůrazněna kuželová střecha jako znak proti rozhledně; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace), vzhled zámku podle fotografie https://commons.wikimedia.org/wiki/File:Volt_Rudny%C3%A1nszky-kast%C3%A9ly_(1296._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: B01. Zastávka B08 nahrazena a ověřena 28. 11. 2026, týž den upravena otázka B08, volby B08 a B10 a rozlišovací znak B10, česká otázka B10 se ptá na stavbu s věžičkami a český popis scény B10 hrad nejmenuje a v poli Scéna B08 zdůrazněna kuželová střecha jako znak proti rozhledně; anglický název volby Nagytétény Castle podle museum.hu (Castle of Nagytétény, https://www.museum.hu/museum/61/Castle_of_Nagyteteny), tutéž stavbu Wikipedie uvádí jako Nagytétény Palace (https://en.wikipedia.org/wiki/Nagyt%C3%A9t%C3%A9ny_Palace), vzhled zámku podle fotografie https://commons.wikimedia.org/wiki/File:Volt_Rudny%C3%A1nszky-kast%C3%A9ly_(1296._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (B02 → Těžká, B05 → Lehká); texty otázek beze změny.
 
 ## B01 · Lehká
 
@@ -15,16 +15,16 @@
 - **After answering EN** — From Gellért Hill, you can see Buda Castle above its stone terraces.
 - **Stabilní** · [Zdroj](<https://whc.unesco.org/en/list/400/>), [Buda Tower, věž kostela Marie Magdaleny na Hradním vrchu](<https://www.lonelyplanet.com/hungary/budapest/attractions/magdalene-tower/a/poi-sig/1178255/359522>), [Kostel Marie Magdaleny](<https://en.wikipedia.org/wiki/Church_of_Mary_Magdalene,_Budapest>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Buda_Castle_from_Citadella_-_panoramio.jpg>).
 
-## B02 · Lehká
+## B05 · Lehká
 
-- **Místo CS / EN** — Pod horní stanicí Sikló / Below the upper Sikló station.
-- **Scéna** — Pohled vzhůru po strmé trati: stupňovitý dřevěný vůz s mosaznými lištami a kulatou lampou mezi cihlovými zdmi, nad ním prosklená zelená horní stanice. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Stupňovitý dřevěný vůz na strmé trati mezi cihlovými zdmi a nad ním prosklená horní stanice / A stepped wooden car on a steep track between brick walls, with a glazed upper station above.
-- **CS** — Kterou budapešťskou atrakci máš před sebou? **Sikló** · Libegő · Fogaskerekű · Gyermekvasút.
-- **EN** — Which Budapest attraction can you see? **Sikló** · Libegő · Fogaskerekű · Gyermekvasút.
-- **Po odpovědi CS** — Lanovka Sikló šplhá po tomto strmém svahu od nábřeží.
-- **After answering EN** — Sikló, the funicular, climbs this steep hillside from the riverbank.
-- **Stabilní** · [Místní či oficiální zdroj](<https://bkk.hu/en/visiting-budapest/special-transport-services/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_funicular_to_the_top_of_the_Castle_Hill,_Budapest,_Hungary.JPG>)
+- **Místo CS / EN** — Na Kossuthově náměstí / On Kossuth Square.
+- **Scéna** — Průčelí z velkého dlážděného náměstí: vysoká centrální kupole s párem špičatých věží nad dlouhým novogotickým průčelím, v popředí lavička a kavárenský stolek na mokré dlažbě s odrazy. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Vysoká střední kupole a dvě štíhlé věže nad dlouhým kamenným průčelím / A high central dome and two pointed towers above a long stone façade.
+- **CS** — Kterou stavbu máš před sebou? **Maďarský parlament** · Maďarská státní opera · Maďarská národní galerie · Etnografické muzeum.
+- **EN** — Which building is in front of you? **Hungarian Parliament** · Hungarian State Opera · Hungarian National Gallery · Museum of Ethnography.
+- **Po odpovědi CS** — Na Kossuthově náměstí je dobře vidět pešťské průčelí sídla Parlamentu s centrální vysokou kupolí a párem špičatých věží.
+- **After answering EN** — On Kossuth Square, you can see the land-facing front of Parliament with a large central dome flanked by pointed towers.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Hungarian_Parliament_Building>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Parlement_hongrois_Kossuth_Lajos_t%C3%A9r.JPG>)
 
 ## B03 · Lehká
 
@@ -48,16 +48,16 @@
 - **After answering EN** — From a bridge pavement, you can see the broad Danube with a sightseeing boat and a long row of houses on the Pest bank.
 - **Stabilní** · [Místní či oficiální zdroj](<https://whc.unesco.org/en/list/400/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Budapest#Cityscape>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Budapest_Pest_von_der_Kettenbr%C3%BCcke_1.JPG>)
 
-## B05 · Těžká
+## B02 · Těžká
 
-- **Místo CS / EN** — Na Kossuthově náměstí / On Kossuth Square.
-- **Scéna** — Průčelí z velkého dlážděného náměstí: vysoká centrální kupole s párem špičatých věží nad dlouhým novogotickým průčelím, v popředí lavička a kavárenský stolek na mokré dlažbě s odrazy. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Vysoká střední kupole a dvě štíhlé věže nad dlouhým kamenným průčelím / A high central dome and two pointed towers above a long stone façade.
-- **CS** — Kterou stavbu máš před sebou? **Maďarský parlament** · Maďarská státní opera · Maďarská národní galerie · Etnografické muzeum.
-- **EN** — Which building is in front of you? **Hungarian Parliament** · Hungarian State Opera · Hungarian National Gallery · Museum of Ethnography.
-- **Po odpovědi CS** — Na Kossuthově náměstí je dobře vidět pešťské průčelí sídla Parlamentu s centrální vysokou kupolí a párem špičatých věží.
-- **After answering EN** — On Kossuth Square, you can see the land-facing front of Parliament with a large central dome flanked by pointed towers.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Hungarian_Parliament_Building>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Parlement_hongrois_Kossuth_Lajos_t%C3%A9r.JPG>)
+- **Místo CS / EN** — Pod horní stanicí Sikló / Below the upper Sikló station.
+- **Scéna** — Pohled vzhůru po strmé trati: stupňovitý dřevěný vůz s mosaznými lištami a kulatou lampou mezi cihlovými zdmi, nad ním prosklená zelená horní stanice. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Stupňovitý dřevěný vůz na strmé trati mezi cihlovými zdmi a nad ním prosklená horní stanice / A stepped wooden car on a steep track between brick walls, with a glazed upper station above.
+- **CS** — Kterou budapešťskou atrakci máš před sebou? **Sikló** · Libegő · Fogaskerekű · Gyermekvasút.
+- **EN** — Which Budapest attraction can you see? **Sikló** · Libegő · Fogaskerekű · Gyermekvasút.
+- **Po odpovědi CS** — Lanovka Sikló šplhá po tomto strmém svahu od nábřeží.
+- **After answering EN** — Sikló, the funicular, climbs this steep hillside from the riverbank.
+- **Stabilní** · [Místní či oficiální zdroj](<https://bkk.hu/en/visiting-budapest/special-transport-services/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_funicular_to_the_top_of_the_Castle_Hill,_Budapest,_Hungary.JPG>)
 
 ## B06 · Těžká
 

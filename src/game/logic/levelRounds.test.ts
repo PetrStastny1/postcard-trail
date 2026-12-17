@@ -219,3 +219,25 @@ test('a level game needs at least 10 cities', () => {
   const catalog = mixedCatalog(9)
   assert.throws(() => dealLevelGame({ level: 'easy', round: firstLevelRound(catalog), catalog, lastPlayedCityId: null, random: mulberry32(1) }))
 })
+
+test('first game: the curated opener plays first in its order, the rest of the game is dealt as usual', () => {
+  const catalog = mixedCatalog(20)
+  const opener = [catalog.cities[3].questionIds.easy[1], catalog.cities[0].questionIds.easy[0], catalog.cities[7].questionIds.easy[2]]
+  for (const seed of [1, 2, 3, 4, 5]) {
+    const deal = dealLevelGame({ level: 'easy', round: firstLevelRound(catalog), catalog, lastPlayedCityId: null, random: mulberry32(seed), opener })
+    assert.deepEqual(deal.questions.slice(0, 3).map((question) => question.questionId), opener)
+    const cityIds = deal.questions.map((question) => question.cityId)
+    assert.equal(new Set(cityIds).size, 10)
+    assert.ok(deal.questions.every((question) => question.levelRoundNumber === 1))
+  }
+})
+
+test('first game: an opener question already played in the round is left out, the game keeps ten cities', () => {
+  const catalog = mixedCatalog(20)
+  const opener = [catalog.cities[0].questionIds.easy[0], catalog.cities[1].questionIds.easy[0]]
+  const round = { ...firstLevelRound(catalog), playedIds: [opener[0]] }
+  const deal = dealLevelGame({ level: 'easy', round, catalog, lastPlayedCityId: null, random: mulberry32(9), opener })
+  assert.equal(deal.questions[0].questionId, opener[1])
+  assert.ok(!deal.questions.some((question) => question.questionId === opener[0]))
+  assert.equal(new Set(deal.questions.map((question) => question.cityId)).size, 10)
+})

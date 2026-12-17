@@ -191,72 +191,12 @@
       "stability": "stable"
     },
     {
-      "id": "BRU04",
-      "place": {
-        "en": "From the boulevard by the broad steps",
-        "cs": "Z bulváru kolem širokých schodů"
-      },
-      "difficulty": "easy",
-      "sceneAsset": "scenes/BRU04.webp",
-      "sceneAlt": {
-        "en": "Two stone lions flank a broad staircase leading up to columns and a low triangular pediment",
-        "cs": "Dva kamenní lvi rámují dlouhé schodiště ke sloupům a nízkému trojúhelníkovému štítu"
-      },
-      "question": {
-        "en": "Which Brussels landmark are you passing?",
-        "cs": "Kterou bruselskou stavbu míjíš?"
-      },
-      "choices": [
-        {
-          "id": "a",
-          "label": {
-            "en": "Royal Palace",
-            "cs": "Královský palác"
-          }
-        },
-        {
-          "id": "b",
-          "label": {
-            "en": "Brussels Stock Exchange",
-            "cs": "Bruselská burza"
-          }
-        },
-        {
-          "id": "c",
-          "label": {
-            "en": "Brussels Town Hall",
-            "cs": "Bruselská radnice"
-          }
-        },
-        {
-          "id": "d",
-          "label": {
-            "en": "King’s House",
-            "cs": "Královský dům"
-          }
-        }
-      ],
-      "correctChoiceId": "b",
-      "feedback": {
-        "en": "Two stone lions flank the steps of the Brussels Stock Exchange.",
-        "cs": "Dva kamenní lvi stojí po stranách vstupu do Bruselské burzy."
-      },
-      "sourceUrls": [
-        "https://www.visit.brussels/en/visitors/plan-your-trip/strolling-through-the-centre-of-brussels"
-      ],
-      "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Brussels_Stock_Exchange_(former).jpg"
-      ],
-      "verifiedOn": "2026-11-26",
-      "stability": "stable"
-    },
-    {
       "id": "BRU05",
       "place": {
         "en": "In the covered arcade by Rue du Marché aux Herbes",
         "cs": "V kryté pasáži u Rue du Marché aux Herbes"
       },
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sceneAsset": "scenes/BRU05.webp",
       "sceneAlt": {
         "en": "A continuous glass barrel vault above parallel rows of matching façades",
@@ -306,6 +246,66 @@
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:Galeries_Royales_Saint-Hubert_(Brussels)_-_Interior_view_of_the_Italianate_arcade_with_a_glass-paned_barrel-vaulted_roof_(3).jpg"
+      ],
+      "verifiedOn": "2026-11-26",
+      "stability": "stable"
+    },
+    {
+      "id": "BRU04",
+      "place": {
+        "en": "From the boulevard by the broad steps",
+        "cs": "Z bulváru kolem širokých schodů"
+      },
+      "difficulty": "hard",
+      "sceneAsset": "scenes/BRU04.webp",
+      "sceneAlt": {
+        "en": "Two stone lions flank a broad staircase leading up to columns and a low triangular pediment",
+        "cs": "Dva kamenní lvi rámují dlouhé schodiště ke sloupům a nízkému trojúhelníkovému štítu"
+      },
+      "question": {
+        "en": "Which Brussels landmark are you passing?",
+        "cs": "Kterou bruselskou stavbu míjíš?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "en": "Royal Palace",
+            "cs": "Královský palác"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "en": "Brussels Stock Exchange",
+            "cs": "Bruselská burza"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "en": "Brussels Town Hall",
+            "cs": "Bruselská radnice"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "en": "King’s House",
+            "cs": "Královský dům"
+          }
+        }
+      ],
+      "correctChoiceId": "b",
+      "feedback": {
+        "en": "Two stone lions flank the steps of the Brussels Stock Exchange.",
+        "cs": "Dva kamenní lvi stojí po stranách vstupu do Bruselské burzy."
+      },
+      "sourceUrls": [
+        "https://www.visit.brussels/en/visitors/plan-your-trip/strolling-through-the-centre-of-brussels"
+      ],
+      "photoReferenceUrls": [
+        "https://commons.wikimedia.org/wiki/File:Brussels_Stock_Exchange_(former).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

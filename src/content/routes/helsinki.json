@@ -192,61 +192,61 @@
       "stability": "stable"
     },
     {
-      "id": "HEL04",
+      "id": "HEL07",
       "place": {
-        "en": "On the quay looking towards Katajanokka",
-        "cs": "Na nábřeží s výhledem ke Katajanokce"
+        "en": "Approaching the railway station",
+        "cs": "Při příchodu k nádraží"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/HEL04.webp",
+      "sceneAsset": "scenes/HEL07.webp",
       "sceneAlt": {
-        "en": "A paved space beside the sea, lined with stalls and ferry quays",
-        "cs": "Dlážděné prostranství se stánky a moly hned u moře"
+        "en": "A granite entrance under a great arch between pairs of large figures holding round lamps, with a clock tower beside it",
+        "cs": "Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle něj věž s hodinami"
       },
       "question": {
-        "en": "Which Helsinki square is in front of you?",
-        "cs": "Které helsinské náměstí máš před sebou?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Senaatintori",
-            "cs": "Senaatintori"
+            "en": "Helsinki City Hall",
+            "cs": "Helsinská radnice"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Kauppatori",
-            "cs": "Kauppatori"
+            "en": "Helsinki Central Station",
+            "cs": "Hlavní nádraží Helsinky"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Rautatientori",
-            "cs": "Rautatientori"
+            "en": "Finnish National Theatre",
+            "cs": "Národní divadlo"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Kansalaistori",
-            "cs": "Kansalaistori"
+            "en": "Finnish National Gallery",
+            "cs": "Finská národní galerie"
           }
         }
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "At Kauppatori, the market stalls run right up to the harbour quays.",
-        "cs": "Na Kauppatori končí řady stánků přímo u přístavních mol."
+        "en": "Approaching the railway station, you can see a granite station entrance between pairs of large figures holding round lamps.",
+        "cs": "Při příchodu k nádraží je dobře vidět granitový nádražní vstup mezi páry mohutných soch s kulovými lampami."
       },
       "sourceUrls": [
-        "https://www.myhelsinki.fi/places/market-square/"
+        "https://en.wikipedia.org/wiki/Helsinki_Central_Station"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Market_Square_in_Helsinki,_Finland,_2024_May.jpg"
+        "https://commons.wikimedia.org/wiki/File:HelsinkiStationEntranceAndClockTower.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -372,61 +372,61 @@
       "stability": "stable"
     },
     {
-      "id": "HEL07",
+      "id": "HEL04",
       "place": {
-        "en": "Approaching the railway station",
-        "cs": "Při příchodu k nádraží"
+        "en": "On the quay looking towards Katajanokka",
+        "cs": "Na nábřeží s výhledem ke Katajanokce"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/HEL07.webp",
+      "sceneAsset": "scenes/HEL04.webp",
       "sceneAlt": {
-        "en": "A granite entrance under a great arch between pairs of large figures holding round lamps, with a clock tower beside it",
-        "cs": "Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle něj věž s hodinami"
+        "en": "A paved space beside the sea, lined with stalls and ferry quays",
+        "cs": "Dlážděné prostranství se stánky a moly hned u moře"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Helsinki square is in front of you?",
+        "cs": "Které helsinské náměstí máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Helsinki City Hall",
-            "cs": "Helsinská radnice"
+            "en": "Senaatintori",
+            "cs": "Senaatintori"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Helsinki Central Station",
-            "cs": "Hlavní nádraží Helsinky"
+            "en": "Kauppatori",
+            "cs": "Kauppatori"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Finnish National Theatre",
-            "cs": "Národní divadlo"
+            "en": "Rautatientori",
+            "cs": "Rautatientori"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Finnish National Gallery",
-            "cs": "Finská národní galerie"
+            "en": "Kansalaistori",
+            "cs": "Kansalaistori"
           }
         }
       ],
       "correctChoiceId": "b",
       "feedback": {
-        "en": "Approaching the railway station, you can see a granite station entrance between pairs of large figures holding round lamps.",
-        "cs": "Při příchodu k nádraží je dobře vidět granitový nádražní vstup mezi páry mohutných soch s kulovými lampami."
+        "en": "At Kauppatori, the market stalls run right up to the harbour quays.",
+        "cs": "Na Kauppatori končí řady stánků přímo u přístavních mol."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Helsinki_Central_Station"
+        "https://www.myhelsinki.fi/places/market-square/"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:HelsinkiStationEntranceAndClockTower.jpg"
+        "https://commons.wikimedia.org/wiki/File:Market_Square_in_Helsinki,_Finland,_2024_May.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

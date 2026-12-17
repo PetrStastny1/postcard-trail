@@ -11,61 +11,61 @@
   "postcardQuestionId": "STO10",
   "stops": [
     {
-      "id": "STO01",
+      "id": "STO08",
       "place": {
-        "en": "At the edge of the sunken square by the broad steps",
-        "cs": "Na okraji sníženého náměstí u širokých schodů"
+        "en": "From Evert Taubes terrass on Riddarholmen",
+        "cs": "Z Evert Taubes terrass na Riddarholmenu"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/STO01.webp",
+      "sceneAsset": "scenes/STO08.webp",
       "sceneAlt": {
-        "en": "Black-and-white triangles across a sunken square, with broad steps and glass-fronted floors beside them",
-        "cs": "Černobílé trojúhelníky na sníženém náměstí s širokými schody a prosklenými patry po straně"
+        "en": "Through an archway and across the water, a long brick building on the far bank and a tall tower topped with three gold crowns",
+        "cs": "Pohled obloukovým průchodem přes vodu na dlouhou cihlovou stavbu na protějším břehu a vysokou věž se třemi zlatými korunami na vrcholu"
       },
       "question": {
-        "en": "Which Stockholm square is in view?",
-        "cs": "Které stockholmské náměstí vidíš?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Stortorget",
-            "cs": "Stortorget"
+            "en": "Stockholm Palace",
+            "cs": "Stockholmský palác"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Nytorget",
-            "cs": "Nytorget"
+            "en": "Stockholm City Hall",
+            "cs": "Stockholmská radnice"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Gustav Adolfs torg",
-            "cs": "Gustav Adolfs torg"
+            "en": "Swedish Parliament House",
+            "cs": "Švédský parlament"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Sergels torg",
-            "cs": "Sergels torg"
+            "en": "Nordic Museum",
+            "cs": "Nordické muzeum"
           }
         }
       ],
-      "correctChoiceId": "d",
+      "correctChoiceId": "b",
       "feedback": {
-        "en": "At Sergels torg, the black-and-white paving extends to the broad steps up to street level.",
-        "cs": "Na Sergels torg leží černobílá pěší plocha před širokými schody k úrovni ulice."
+        "en": "From Evert Taubes terrass on Riddarholmen, you can see a brick hall on the far bank with three crowns topping its tower.",
+        "cs": "Z Evert Taubes terrass na Riddarholmenu je dobře vidět cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu."
       },
       "sourceUrls": [
-        "https://www.visitstockholm.com/see-do/attractions/find-the-highlights-of-sergelstaden/"
+        "https://en.wikipedia.org/wiki/Stockholm_City_Hall"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Sergels_torg_-_20250830_-_02.jpg"
+        "https://commons.wikimedia.org/wiki/File:Stockholms_stadshus_February_2026_02.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -431,61 +431,61 @@
       "stability": "stable"
     },
     {
-      "id": "STO08",
+      "id": "STO01",
       "place": {
-        "en": "From Evert Taubes terrass on Riddarholmen",
-        "cs": "Z Evert Taubes terrass na Riddarholmenu"
+        "en": "At the edge of the sunken square by the broad steps",
+        "cs": "Na okraji sníženého náměstí u širokých schodů"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/STO08.webp",
+      "sceneAsset": "scenes/STO01.webp",
       "sceneAlt": {
-        "en": "Through an archway and across the water, a long brick building on the far bank and a tall tower topped with three gold crowns",
-        "cs": "Pohled obloukovým průchodem přes vodu na dlouhou cihlovou stavbu na protějším břehu a vysokou věž se třemi zlatými korunami na vrcholu"
+        "en": "Black-and-white triangles across a sunken square, with broad steps and glass-fronted floors beside them",
+        "cs": "Černobílé trojúhelníky na sníženém náměstí s širokými schody a prosklenými patry po straně"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Stockholm square is in view?",
+        "cs": "Které stockholmské náměstí vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Stockholm Palace",
-            "cs": "Stockholmský palác"
+            "en": "Stortorget",
+            "cs": "Stortorget"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Stockholm City Hall",
-            "cs": "Stockholmská radnice"
+            "en": "Nytorget",
+            "cs": "Nytorget"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Swedish Parliament House",
-            "cs": "Švédský parlament"
+            "en": "Gustav Adolfs torg",
+            "cs": "Gustav Adolfs torg"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Nordic Museum",
-            "cs": "Nordické muzeum"
+            "en": "Sergels torg",
+            "cs": "Sergels torg"
           }
         }
       ],
-      "correctChoiceId": "b",
+      "correctChoiceId": "d",
       "feedback": {
-        "en": "From Evert Taubes terrass on Riddarholmen, you can see a brick hall on the far bank with three crowns topping its tower.",
-        "cs": "Z Evert Taubes terrass na Riddarholmenu je dobře vidět cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu."
+        "en": "At Sergels torg, the black-and-white paving extends to the broad steps up to street level.",
+        "cs": "Na Sergels torg leží černobílá pěší plocha před širokými schody k úrovni ulice."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Stockholm_City_Hall"
+        "https://www.visitstockholm.com/see-do/attractions/find-the-highlights-of-sergelstaden/"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Stockholms_stadshus_February_2026_02.jpg"
+        "https://commons.wikimedia.org/wiki/File:Sergels_torg_-_20250830_-_02.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

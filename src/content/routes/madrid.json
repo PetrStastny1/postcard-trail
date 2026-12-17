@@ -71,61 +71,62 @@
       "stability": "stable"
     },
     {
-      "id": "MAD02",
+      "id": "MAD06",
       "place": {
-        "en": "On the south side of the square by the palace",
-        "cs": "Na jižní straně náměstí u paláce"
+        "en": "On the traffic island at Cibeles",
+        "cs": "Na ostrově mezi pruhy u Cibeles"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/MAD02.webp",
+      "sceneAsset": "scenes/MAD06.webp",
       "sceneAlt": {
-        "en": "A pale columned façade with a triangular pediment framed by two square towers",
-        "cs": "Světlé průčelí se sloupy a trojúhelníkovým štítem mezi dvěma hranatými věžemi"
+        "en": "A goddess’s chariot drawn by two lions in front of a pale palace",
+        "cs": "Vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce"
       },
       "question": {
-        "en": "Which Madrid landmark can you recognise?",
-        "cs": "Kterou madridskou stavbu poznáváš?"
+        "en": "What is the name of this fountain?",
+        "cs": "Jak se jmenuje tato fontána?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Almudena Cathedral",
-            "cs": "Katedrála Almudena"
+            "en": "Fountain of Neptune",
+            "cs": "Neptunova fontána"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "San Francisco el Grande",
-            "cs": "Bazilika sv. Františka Velikého"
+            "en": "Fountain of Apollo",
+            "cs": "Apollónova fontána"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Palacio de Cibeles",
-            "cs": "Palacio de Cibeles"
+            "en": "Cibeles Fountain",
+            "cs": "Fontána Cibeles"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "El Escorial",
-            "cs": "Klášter El Escorial"
+            "en": "Galápagos Fountain",
+            "cs": "Fontána Galápagos"
           }
         }
       ],
-      "correctChoiceId": "a",
+      "correctChoiceId": "c",
       "feedback": {
-        "en": "Almudena Cathedral faces the palace across Plaza de la Armería.",
-        "cs": "Katedrála Almudena stojí průčelím proti paláci přes Plaza de la Armería."
+        "en": "On the traffic island at Cibeles, you can see a goddess’s chariot drawn by two lions in front of a pale palace.",
+        "cs": "Na ostrově mezi pruhy u Cibeles je dobře vidět vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce."
       },
       "sourceUrls": [
-        "https://www.esmadrid.com/en/tourist-information/catedral-de-la-almudena"
+        "https://www.esmadrid.com/informacion-turistica/fuente-de-la-cibeles",
+        "https://en.wikipedia.org/wiki/Fountain_of_Cibeles"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Almudena_2022_-_overview.jpg"
+        "https://commons.wikimedia.org/wiki/File:Fuente_de_Cibeles_-_Dec_2024.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -311,62 +312,61 @@
       "stability": "stable"
     },
     {
-      "id": "MAD06",
+      "id": "MAD02",
       "place": {
-        "en": "On the traffic island at Cibeles",
-        "cs": "Na ostrově mezi pruhy u Cibeles"
+        "en": "On the south side of the square by the palace",
+        "cs": "Na jižní straně náměstí u paláce"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/MAD06.webp",
+      "sceneAsset": "scenes/MAD02.webp",
       "sceneAlt": {
-        "en": "A goddess’s chariot drawn by two lions in front of a pale palace",
-        "cs": "Vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce"
+        "en": "A pale columned façade with a triangular pediment framed by two square towers",
+        "cs": "Světlé průčelí se sloupy a trojúhelníkovým štítem mezi dvěma hranatými věžemi"
       },
       "question": {
-        "en": "What is the name of this fountain?",
-        "cs": "Jak se jmenuje tato fontána?"
+        "en": "Which Madrid landmark can you recognise?",
+        "cs": "Kterou madridskou stavbu poznáváš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Fountain of Neptune",
-            "cs": "Neptunova fontána"
+            "en": "Almudena Cathedral",
+            "cs": "Katedrála Almudena"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Fountain of Apollo",
-            "cs": "Apollónova fontána"
+            "en": "San Francisco el Grande",
+            "cs": "Bazilika sv. Františka Velikého"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Cibeles Fountain",
-            "cs": "Fontána Cibeles"
+            "en": "Palacio de Cibeles",
+            "cs": "Palacio de Cibeles"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Galápagos Fountain",
-            "cs": "Fontána Galápagos"
+            "en": "El Escorial",
+            "cs": "Klášter El Escorial"
           }
         }
       ],
-      "correctChoiceId": "c",
+      "correctChoiceId": "a",
       "feedback": {
-        "en": "On the traffic island at Cibeles, you can see a goddess’s chariot drawn by two lions in front of a pale palace.",
-        "cs": "Na ostrově mezi pruhy u Cibeles je dobře vidět vůz bohyně se dvěma lvy, v pozadí bílé průčelí paláce."
+        "en": "Almudena Cathedral faces the palace across Plaza de la Armería.",
+        "cs": "Katedrála Almudena stojí průčelím proti paláci přes Plaza de la Armería."
       },
       "sourceUrls": [
-        "https://www.esmadrid.com/informacion-turistica/fuente-de-la-cibeles",
-        "https://en.wikipedia.org/wiki/Fountain_of_Cibeles"
+        "https://www.esmadrid.com/en/tourist-information/catedral-de-la-almudena"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Fuente_de_Cibeles_-_Dec_2024.jpg"
+        "https://commons.wikimedia.org/wiki/File:Almudena_2022_-_overview.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

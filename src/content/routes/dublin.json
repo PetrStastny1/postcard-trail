@@ -23,8 +23,8 @@
         "cs": "Štíhlá kampanila s viditelným zvonem v otevřeném horním patře"
       },
       "question": {
-        "en": "Which Dublin university has a freestanding bell tower in this paved courtyard?",
-        "cs": "Kterou dublinskou univerzitu poznáš podle samostatné zvonice uprostřed dlážděného nádvoří?"
+        "en": "Which Dublin landmark has a freestanding bell tower in this paved courtyard?",
+        "cs": "Kterou dublinskou dominantu poznáš podle samostatné zvonice uprostřed dlážděného nádvoří?"
       },
       "choices": [
         {
@@ -37,22 +37,22 @@
         {
           "id": "b",
           "label": {
-            "en": "University College Dublin",
-            "cs": "University College Dublin"
+            "en": "Guinness Storehouse",
+            "cs": "Guinness Storehouse"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Dublin City University",
-            "cs": "Dublin City University"
+            "en": "Custom House",
+            "cs": "Custom House"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Technological University Dublin",
-            "cs": "Technological University Dublin"
+            "en": "Four Courts",
+            "cs": "Four Courts"
           }
         }
       ],
@@ -71,61 +71,61 @@
       "stability": "stable"
     },
     {
-      "id": "DUB02",
+      "id": "DUB07",
       "place": {
-        "en": "In the middle of Grafton Street",
-        "cs": "Uprostřed Grafton Street"
+        "en": "By the statue outside St Andrew’s Church",
+        "cs": "U pomníku před St Andrew’s Church"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/DUB02.webp",
+      "sceneAsset": "scenes/DUB07.webp",
       "sceneAlt": {
-        "en": "A busy paved shopping street between brick buildings, with a flower stall on the right and a guitar busker on the left",
-        "cs": "Dlážděná nákupní ulice plná chodců mezi cihlovými domy, vpravo stánek s květinami a vlevo hudebník s kytarou"
+        "en": "A statue of a woman pushing a two-wheeled cart with baskets",
+        "cs": "Socha ženy tlačící dvoukolový vozík s koši"
       },
       "question": {
-        "en": "Which Dublin street is this, with a busker and a flower stall?",
-        "cs": "Kterou dublinskou ulici s pouličním muzikantem a stánkem s květinami vidíš?"
+        "en": "Which Dublin statue shows a woman pushing a two-wheeled sale cart by St Andrew’s Church?",
+        "cs": "Kterou dublinskou sochu poznáš podle prodejkyně s dvoukolovým vozíkem u kostela sv. Ondřeje?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Grafton Street",
-            "cs": "Grafton Street"
+            "en": "Molly Malone",
+            "cs": "Molly Malone"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "O’Connell Street",
-            "cs": "O’Connell Street"
+            "en": "Oscar Wilde",
+            "cs": "Oscar Wilde"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Dame Street",
-            "cs": "Dame Street"
+            "en": "James Joyce",
+            "cs": "James Joyce"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Kildare Street",
-            "cs": "Kildare Street"
+            "en": "Phil Lynott",
+            "cs": "Phil Lynott"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "In the middle of Grafton Street, shoppers fill the whole width of the pedestrian street, with a guitar busker and a flower stall along the way.",
-        "cs": "Uprostřed Grafton Street vidíš chodce po celé šířce pěší ulice mezi výlohami, pouličního muzikanta s kytarou a stánek s květinami."
+        "en": "Outside St Andrew’s Church, the statue shows Molly Malone pushing a two-wheeled cart.",
+        "cs": "U kostela svatého Ondřeje zachycuje socha Molly Malone s dvoukolovým prodejním vozíkem."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Grafton_Street"
+        "https://en.wikipedia.org/wiki/Molly_Malone"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Grafton_St,_Dublin.jpg"
+        "https://commons.wikimedia.org/wiki/File:Dublin_-_Molly_Malone.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -371,61 +371,61 @@
       "stability": "stable"
     },
     {
-      "id": "DUB07",
+      "id": "DUB02",
       "place": {
-        "en": "By the statue outside St Andrew’s Church",
-        "cs": "U pomníku před St Andrew’s Church"
+        "en": "In the middle of Grafton Street",
+        "cs": "Uprostřed Grafton Street"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/DUB07.webp",
+      "sceneAsset": "scenes/DUB02.webp",
       "sceneAlt": {
-        "en": "A statue of a woman pushing a two-wheeled cart with baskets",
-        "cs": "Socha ženy tlačící dvoukolový vozík s koši"
+        "en": "A busy paved shopping street between brick buildings, with a flower stall on the right and a guitar busker on the left",
+        "cs": "Dlážděná nákupní ulice plná chodců mezi cihlovými domy, vpravo stánek s květinami a vlevo hudebník s kytarou"
       },
       "question": {
-        "en": "Which Dublin statue shows a woman pushing a two-wheeled sale cart by St Andrew’s Church?",
-        "cs": "Kterou dublinskou sochu poznáš podle prodejkyně s dvoukolovým vozíkem u kostela sv. Ondřeje?"
+        "en": "Which Dublin street is this, with a busker and a flower stall?",
+        "cs": "Kterou dublinskou ulici s pouličním muzikantem a stánkem s květinami vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Molly Malone",
-            "cs": "Molly Malone"
+            "en": "Grafton Street",
+            "cs": "Grafton Street"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Oscar Wilde",
-            "cs": "Oscar Wilde"
+            "en": "O’Connell Street",
+            "cs": "O’Connell Street"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "James Joyce",
-            "cs": "James Joyce"
+            "en": "Dame Street",
+            "cs": "Dame Street"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Phil Lynott",
-            "cs": "Phil Lynott"
+            "en": "Kildare Street",
+            "cs": "Kildare Street"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Outside St Andrew’s Church, the statue shows Molly Malone pushing a two-wheeled cart.",
-        "cs": "U kostela svatého Ondřeje zachycuje socha Molly Malone s dvoukolovým prodejním vozíkem."
+        "en": "In the middle of Grafton Street, shoppers fill the whole width of the pedestrian street, with a guitar busker and a flower stall along the way.",
+        "cs": "Uprostřed Grafton Street vidíš chodce po celé šířce pěší ulice mezi výlohami, pouličního muzikanta s kytarou a stánek s květinami."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Molly_Malone"
+        "https://en.wikipedia.org/wiki/Grafton_Street"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Dublin_-_Molly_Malone.jpg"
+        "https://commons.wikimedia.org/wiki/File:Grafton_St,_Dublin.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

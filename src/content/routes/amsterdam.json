@@ -72,61 +72,61 @@
       "stability": "stable"
     },
     {
-      "id": "AMS02",
+      "id": "AMS06",
       "place": {
-        "en": "On the waterfront by the old harbour",
-        "cs": "Na nábřeží u starého přístavu"
+        "en": "Across the Prinsengracht",
+        "cs": "Na protější straně Prinsengrachtu"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/AMS02.webp",
+      "sceneAsset": "scenes/AMS06.webp",
       "sceneAlt": {
-        "en": "A row of narrow houses with decorative gables rises straight from the water, with no pavement in front",
-        "cs": "Řada úzkých domů s ozdobnými štíty vyrůstá přímo z vody, bez chodníku před nimi"
+        "en": "Narrow old houses above a canal, a long queue of people along them and a modern glass entrance on the right",
+        "cs": "Úzké staré domy nad kanálem, podél nich dlouhá fronta lidí a vpravo moderní prosklený vstup"
       },
       "question": {
-        "en": "Which Amsterdam waterfront is in the scene?",
-        "cs": "Které amsterodamské nábřeží vidíš?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Prinsengracht",
-            "cs": "Prinsengracht"
+            "en": "Rembrandt House",
+            "cs": "Rembrandtův dům"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Herengracht",
-            "cs": "Herengracht"
+            "en": "Van Gogh Museum",
+            "cs": "Muzeum Van Gogha"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Brouwersgracht",
-            "cs": "Brouwersgracht"
+            "en": "Huis Marseille",
+            "cs": "Huis Marseille"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Damrak",
-            "cs": "Damrak"
+            "en": "Anne Frank House",
+            "cs": "Dům Anne Frankové"
           }
         }
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "On Damrak, the tall narrow houses rise straight from the old harbour.",
-        "cs": "Na Damraku vyrůstají vysoké úzké domy přímo nad hladinou starého přístavu."
+        "en": "On the Prinsengracht, the narrow old front of the Anne Frank House stands in the same row as the museum’s modern buildings.",
+        "cs": "Přes Prinsengracht vidíš dům Anne Frankové; jeho úzké staré průčelí je v jedné řadě s moderními budovami muzea."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Damrak"
+        "https://en.wikipedia.org/wiki/Anne_Frank_House"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Amsterdam_Damrak_Canal_Dancing_Houses_Tour_Boat_2026.jpg"
+        "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Anne-Frank-Huis_--_2015_--_7185.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -192,61 +192,61 @@
       "stability": "stable"
     },
     {
-      "id": "AMS04",
+      "id": "AMS08",
       "place": {
-        "en": "Above the canal ring west of the centre",
-        "cs": "Nad kanály západně od centra"
+        "en": "On Museumplein by the museum entrance",
+        "cs": "Na Museumplein před vstupem do muzea"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/AMS04.webp",
+      "sceneAsset": "scenes/AMS08.webp",
       "sceneAlt": {
-        "en": "A high view of several concentric curves of water and rows of bridges, with houses between them",
-        "cs": "Zvýšený pohled na několik soustředných vodních oblouků a řady mostů s domy mezi nimi"
+        "en": "A low oval stone wing, a curved glass entrance beside it and a pale rectangular building on the right",
+        "cs": "Nízké oválné kamenné křídlo, vedle něj zaoblený prosklený vstup a vpravo světlá hranatá budova"
       },
       "question": {
-        "en": "What is the ring of canals around old Amsterdam called?",
-        "cs": "Jak se jmenuje pás soustředných kanálů kolem starého Amsterdamu?"
+        "en": "Which Amsterdam cultural landmark has a low oval wing and a curved glass entrance on Museumplein?",
+        "cs": "Kterou amsterodamskou kulturní stavbu poznáš podle nízkého oválného křídla a zaobleného proskleného vstupu na Museumplein?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Grachtengordel",
-            "cs": "Grachtengordel"
+            "en": "Van Gogh Museum",
+            "cs": "Muzeum Van Gogha"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Jordaan",
-            "cs": "Jordaan"
+            "en": "Rijksmuseum",
+            "cs": "Rijksmuseum"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "De Pijp",
-            "cs": "De Pijp"
+            "en": "Concertgebouw",
+            "cs": "Concertgebouw"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Museumkwartier",
-            "cs": "Museumkwartier"
+            "en": "NEMO Science Museum",
+            "cs": "Muzeum Nemo"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Around old Amsterdam, the Grachtengordel forms a belt of concentric canals.",
-        "cs": "Kolem starého Amsterdamu se kanály Grachtengordelu skládají do soustředných oblouků."
+        "en": "On Museumplein the Van Gogh Museum has its curved glass entrance beside the Rietveld wing.",
+        "cs": "Na Museumplein vstoupíš do Muzea Van Gogha proskleným oblým vstupem vedle Rietveldova křídla."
       },
       "sourceUrls": [
-        "https://www.canonvannederland.nl/en/grachtengordel"
+        "https://en.wikipedia.org/wiki/Van_Gogh_Museum"
       ],
       "photoReferenceUrls": [
-        "https://whc.unesco.org/en/documents/115081"
+        "https://commons.wikimedia.org/wiki/File:Van_Gogh_Museum,_Kurokawa_wing.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -312,61 +312,61 @@
       "stability": "stable"
     },
     {
-      "id": "AMS06",
+      "id": "AMS02",
       "place": {
-        "en": "Across the Prinsengracht",
-        "cs": "Na protější straně Prinsengrachtu"
+        "en": "On the waterfront by the old harbour",
+        "cs": "Na nábřeží u starého přístavu"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/AMS06.webp",
+      "sceneAsset": "scenes/AMS02.webp",
       "sceneAlt": {
-        "en": "Narrow old houses above a canal, a long queue of people along them and a modern glass entrance on the right",
-        "cs": "Úzké staré domy nad kanálem, podél nich dlouhá fronta lidí a vpravo moderní prosklený vstup"
+        "en": "A row of narrow houses with decorative gables rises straight from the water, with no pavement in front",
+        "cs": "Řada úzkých domů s ozdobnými štíty vyrůstá přímo z vody, bez chodníku před nimi"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Amsterdam waterfront is in the scene?",
+        "cs": "Které amsterodamské nábřeží vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Rembrandt House",
-            "cs": "Rembrandtův dům"
+            "en": "Prinsengracht",
+            "cs": "Prinsengracht"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Van Gogh Museum",
-            "cs": "Muzeum Van Gogha"
+            "en": "Herengracht",
+            "cs": "Herengracht"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Huis Marseille",
-            "cs": "Huis Marseille"
+            "en": "Brouwersgracht",
+            "cs": "Brouwersgracht"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Anne Frank House",
-            "cs": "Dům Anne Frankové"
+            "en": "Damrak",
+            "cs": "Damrak"
           }
         }
       ],
       "correctChoiceId": "d",
       "feedback": {
-        "en": "On the Prinsengracht, the narrow old front of the Anne Frank House stands in the same row as the museum’s modern buildings.",
-        "cs": "Přes Prinsengracht vidíš dům Anne Frankové; jeho úzké staré průčelí je v jedné řadě s moderními budovami muzea."
+        "en": "On Damrak, the tall narrow houses rise straight from the old harbour.",
+        "cs": "Na Damraku vyrůstají vysoké úzké domy přímo nad hladinou starého přístavu."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Anne_Frank_House"
+        "https://en.wikipedia.org/wiki/Damrak"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Anne-Frank-Huis_--_2015_--_7185.jpg"
+        "https://commons.wikimedia.org/wiki/File:Amsterdam_Damrak_Canal_Dancing_Houses_Tour_Boat_2026.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -432,61 +432,61 @@
       "stability": "stable"
     },
     {
-      "id": "AMS08",
+      "id": "AMS04",
       "place": {
-        "en": "On Museumplein by the museum entrance",
-        "cs": "Na Museumplein před vstupem do muzea"
+        "en": "Above the canal ring west of the centre",
+        "cs": "Nad kanály západně od centra"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/AMS08.webp",
+      "sceneAsset": "scenes/AMS04.webp",
       "sceneAlt": {
-        "en": "A low oval stone wing, a curved glass entrance beside it and a pale rectangular building on the right",
-        "cs": "Nízké oválné kamenné křídlo, vedle něj zaoblený prosklený vstup a vpravo světlá hranatá budova"
+        "en": "A high view of several concentric curves of water and rows of bridges, with houses between them",
+        "cs": "Zvýšený pohled na několik soustředných vodních oblouků a řady mostů s domy mezi nimi"
       },
       "question": {
-        "en": "Which Amsterdam cultural landmark has a low oval wing and a curved glass entrance on Museumplein?",
-        "cs": "Kterou amsterodamskou kulturní stavbu poznáš podle nízkého oválného křídla a zaobleného proskleného vstupu na Museumplein?"
+        "en": "What is the ring of canals around old Amsterdam called?",
+        "cs": "Jak se jmenuje pás soustředných kanálů kolem starého Amsterdamu?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Van Gogh Museum",
-            "cs": "Muzeum Van Gogha"
+            "en": "Grachtengordel",
+            "cs": "Grachtengordel"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Rijksmuseum",
-            "cs": "Rijksmuseum"
+            "en": "Jordaan",
+            "cs": "Jordaan"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Concertgebouw",
-            "cs": "Concertgebouw"
+            "en": "De Pijp",
+            "cs": "De Pijp"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "NEMO Science Museum",
-            "cs": "Muzeum Nemo"
+            "en": "Museumkwartier",
+            "cs": "Museumkwartier"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "On Museumplein the Van Gogh Museum has its curved glass entrance beside the Rietveld wing.",
-        "cs": "Na Museumplein vstoupíš do Muzea Van Gogha proskleným oblým vstupem vedle Rietveldova křídla."
+        "en": "Around old Amsterdam, the Grachtengordel forms a belt of concentric canals.",
+        "cs": "Kolem starého Amsterdamu se kanály Grachtengordelu skládají do soustředných oblouků."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Van_Gogh_Museum"
+        "https://www.canonvannederland.nl/en/grachtengordel"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Van_Gogh_Museum,_Kurokawa_wing.jpg"
+        "https://whc.unesco.org/en/documents/115081"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

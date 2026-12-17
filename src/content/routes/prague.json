@@ -195,73 +195,12 @@
       "stability": "stable"
     },
     {
-      "id": "P04",
-      "place": {
-        "en": "From the right bank south of the bridge",
-        "cs": "Z pravého břehu jižně od mostu"
-      },
-      "difficulty": "easy",
-      "sceneAsset": "scenes/P04.webp",
-      "sceneAlt": {
-        "en": "A river with an arched stone bridge below a castle hill, with a Gothic tower at its near end",
-        "cs": "Řeka s kamenným mostem pod hradním svahem, na bližším konci mostu gotická věž"
-      },
-      "question": {
-        "en": "Which river flows through Prague?",
-        "cs": "Která řeka protéká Prahou?"
-      },
-      "choices": [
-        {
-          "id": "a",
-          "label": {
-            "en": "Elbe",
-            "cs": "Labe"
-          }
-        },
-        {
-          "id": "b",
-          "label": {
-            "en": "Vltava",
-            "cs": "Vltava"
-          }
-        },
-        {
-          "id": "c",
-          "label": {
-            "en": "Morava",
-            "cs": "Morava"
-          }
-        },
-        {
-          "id": "d",
-          "label": {
-            "en": "Ohře",
-            "cs": "Ohře"
-          }
-        }
-      ],
-      "correctChoiceId": "b",
-      "feedback": {
-        "en": "On the Old Town bank, you are above the Vltava, with a stone bridge lined with statues spanning the river.",
-        "cs": "Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami."
-      },
-      "sourceUrls": [
-        "https://prague.eu/en/objevujte/charles-bridge-karluv-most/",
-        "https://en.wikipedia.org/wiki/Charles_Bridge"
-      ],
-      "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Panoramatical_view_on_Charles_bridge_and_Prag's_castle_-_panoramio.jpg"
-      ],
-      "verifiedOn": "2026-11-26",
-      "stability": "stable"
-    },
-    {
       "id": "P05",
       "place": {
         "en": "In the middle of the bridge by the statue with a halo of stars",
         "cs": "Uprostřed mostu u sochy se svatozáří z hvězd"
       },
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sceneAsset": "scenes/P05.webp",
       "sceneAlt": {
         "en": "A paved pedestrian deck with rows of statues on stone plinths, a statue with a halo of stars in the foreground and a tall gate tower at the far end",
@@ -312,6 +251,67 @@
       ],
       "photoReferenceUrls": [
         "https://commons.wikimedia.org/wiki/File:7_of_10_-_Charles_Bridge,_PRAGUE.jpg"
+      ],
+      "verifiedOn": "2026-11-26",
+      "stability": "stable"
+    },
+    {
+      "id": "P04",
+      "place": {
+        "en": "From the right bank south of the bridge",
+        "cs": "Z pravého břehu jižně od mostu"
+      },
+      "difficulty": "hard",
+      "sceneAsset": "scenes/P04.webp",
+      "sceneAlt": {
+        "en": "A river with an arched stone bridge below a castle hill, with a Gothic tower at its near end",
+        "cs": "Řeka s kamenným mostem pod hradním svahem, na bližším konci mostu gotická věž"
+      },
+      "question": {
+        "en": "Which river flows through Prague?",
+        "cs": "Která řeka protéká Prahou?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "en": "Elbe",
+            "cs": "Labe"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "en": "Vltava",
+            "cs": "Vltava"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "en": "Morava",
+            "cs": "Morava"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "en": "Ohře",
+            "cs": "Ohře"
+          }
+        }
+      ],
+      "correctChoiceId": "b",
+      "feedback": {
+        "en": "On the Old Town bank, you are above the Vltava, with a stone bridge lined with statues spanning the river.",
+        "cs": "Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami."
+      },
+      "sourceUrls": [
+        "https://prague.eu/en/objevujte/charles-bridge-karluv-most/",
+        "https://en.wikipedia.org/wiki/Charles_Bridge"
+      ],
+      "photoReferenceUrls": [
+        "https://commons.wikimedia.org/wiki/File:Panoramatical_view_on_Charles_bridge_and_Prag's_castle_-_panoramio.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

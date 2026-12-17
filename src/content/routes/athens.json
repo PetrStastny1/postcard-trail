@@ -76,61 +76,61 @@
       "stability": "stable"
     },
     {
-      "id": "ATH02",
+      "id": "ATH07",
       "place": {
-        "en": "By the fountain in the lower part of a square in central Athens",
-        "cs": "U fontány v dolní části náměstí v centru"
+        "en": "At the top of the ancient citadel rock",
+        "cs": "Na vrcholu skály s chrámy"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/ATH02.webp",
+      "sceneAsset": "scenes/ATH07.webp",
       "sceneAlt": {
-        "en": "A round fountain, cafés under orange trees and broad steps up to a large white hotel with balconies",
-        "cs": "Kulatá fontána, kavárny pod pomerančovníky a široké schody k velkému bílému hotelu s balkony"
+        "en": "A massive rectangle ringed by columns and open to the sky",
+        "cs": "Masivní obdélník se sloupy po obvodu, bez střechy"
       },
       "question": {
-        "en": "Which Athens square is in front of you?",
-        "cs": "Které aténské náměstí máš před sebou?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Monastiraki",
-            "cs": "Monastiraki"
+            "en": "Erechtheion",
+            "cs": "Erechtheion"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Omonia",
-            "cs": "Omonia"
+            "en": "Parthenon",
+            "cs": "Parthenón"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Kotzia",
-            "cs": "Kotzia"
+            "en": "Temple of Athena Nike",
+            "cs": "Chrám Athény Niké"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Syntagma",
-            "cs": "Syntagma"
+            "en": "Temple of Hephaestus",
+            "cs": "Héfaistův chrám"
           }
         }
       ],
-      "correctChoiceId": "d",
+      "correctChoiceId": "b",
       "feedback": {
-        "en": "On Syntagma Square, broad steps lead up from the fountain, and the Hotel Grande Bretagne stands at the top of the square.",
-        "cs": "Na náměstí Syntagma vedou od fontány široké schody vzhůru a na horním konci náměstí stojí hotel Grande Bretagne."
+        "en": "At the top of the ancient citadel rock, you can see a massive rectangle ringed by columns and open to the sky.",
+        "cs": "Na vrcholu skály s chrámy je dobře vidět masivní obdélník se sloupy po obvodu, bez střechy."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Syntagma_Square"
+        "https://en.wikipedia.org/wiki/Parthenon"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Fountain_of_Syntagma_Square.jpg"
+        "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -378,61 +378,61 @@
       "stability": "stable"
     },
     {
-      "id": "ATH07",
+      "id": "ATH02",
       "place": {
-        "en": "At the top of the ancient citadel rock",
-        "cs": "Na vrcholu skály s chrámy"
+        "en": "By the fountain in the lower part of a square in central Athens",
+        "cs": "U fontány v dolní části náměstí v centru"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/ATH07.webp",
+      "sceneAsset": "scenes/ATH02.webp",
       "sceneAlt": {
-        "en": "A massive rectangle ringed by columns and open to the sky",
-        "cs": "Masivní obdélník se sloupy po obvodu, bez střechy"
+        "en": "A round fountain, cafés under orange trees and broad steps up to a large white hotel with balconies",
+        "cs": "Kulatá fontána, kavárny pod pomerančovníky a široké schody k velkému bílému hotelu s balkony"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Athens square is in front of you?",
+        "cs": "Které aténské náměstí máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Erechtheion",
-            "cs": "Erechtheion"
+            "en": "Monastiraki",
+            "cs": "Monastiraki"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Parthenon",
-            "cs": "Parthenón"
+            "en": "Omonia",
+            "cs": "Omonia"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Temple of Athena Nike",
-            "cs": "Chrám Athény Niké"
+            "en": "Kotzia",
+            "cs": "Kotzia"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Temple of Hephaestus",
-            "cs": "Héfaistův chrám"
+            "en": "Syntagma",
+            "cs": "Syntagma"
           }
         }
       ],
-      "correctChoiceId": "b",
+      "correctChoiceId": "d",
       "feedback": {
-        "en": "At the top of the ancient citadel rock, you can see a massive rectangle ringed by columns and open to the sky.",
-        "cs": "Na vrcholu skály s chrámy je dobře vidět masivní obdélník se sloupy po obvodu, bez střechy."
+        "en": "On Syntagma Square, broad steps lead up from the fountain, and the Hotel Grande Bretagne stands at the top of the square.",
+        "cs": "Na náměstí Syntagma vedou od fontány široké schody vzhůru a na horním konci náměstí stojí hotel Grande Bretagne."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Parthenon"
+        "https://en.wikipedia.org/wiki/Syntagma_Square"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+        "https://commons.wikimedia.org/wiki/File:Fountain_of_Syntagma_Square.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

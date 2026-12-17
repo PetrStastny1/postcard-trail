@@ -372,7 +372,7 @@ describe('catalog question IDs', () => {
       catalog.cities[3].questionIds.expert.push('BER10')
     })
     assert.deepEqual(factProblems(root), [
-      'catalog rome: questionIds.hard must be ROM05, ROM06, ROM07, ROM08 in route order, found ROM08, ROM07, ROM06, ROM05',
+      'catalog rome: questionIds.hard must be ROM05, ROM02, ROM03, ROM08 in route order, found ROM08, ROM03, ROM02, ROM05',
       'catalog berlin: questionIds.expert must be BER09, BER10 in route order, found BER09, BER10, BER10',
     ])
   })
@@ -381,14 +381,14 @@ describe('catalog question IDs', () => {
     const root = copyContent()
     editCatalog(root, (catalog) => {
       const { questionIds } = catalog.cities[9]
-      questionIds.easy = ['P01', 'P02', 'P03', 'P05']
-      questionIds.hard = ['P04', 'P06', 'P07', 'P08']
+      questionIds.easy = ['P01', 'P02', 'P03', 'P06']
+      questionIds.hard = ['P05', 'P04', 'P07', 'P08']
     })
     assert.deepEqual(factProblems(root), [
-      'catalog prague: questionIds.easy is missing P04',
-      'catalog prague: questionIds.easy lists P05, which belongs to the hard level',
-      'catalog prague: questionIds.hard is missing P05',
-      'catalog prague: questionIds.hard lists P04, which belongs to the easy level',
+      'catalog prague: questionIds.easy is missing P05',
+      'catalog prague: questionIds.easy lists P06, which belongs to the hard level',
+      'catalog prague: questionIds.hard is missing P06',
+      'catalog prague: questionIds.hard lists P05, which belongs to the easy level',
     ])
   })
 
@@ -420,20 +420,20 @@ describe('routes and stops', () => {
       stop.id = 'PAR05'
       stop.sceneAsset = 'scenes/PAR05.webp'
     })
-    editStop(root, 'rome', 'ROM06', (stop) => {
-      stop.id = 'rom6'
-      stop.sceneAsset = 'scenes/rom6.webp'
+    editStop(root, 'rome', 'ROM08', (stop) => {
+      stop.id = 'rom8'
+      stop.sceneAsset = 'scenes/rom8.webp'
     })
     assert.deepEqual(factProblems(root), [
       'catalog rome: questionIds.hard is missing PAR05',
-      'catalog rome: questionIds.hard is missing rom6',
+      'catalog rome: questionIds.hard is missing rom8',
       'catalog rome: questionIds.hard lists ROM05, which is not a stop of the route',
-      'catalog rome: questionIds.hard lists ROM06, which is not a stop of the route',
+      'catalog rome: questionIds.hard lists ROM08, which is not a stop of the route',
       'rome PAR05: duplicate stop ID',
-      'rome rom6: stop ID must match /^[A-Z]+[0-9]{2}$/',
-      'rome rom6: scene public/scenes/rom6.webp not found',
+      'rome rom8: stop ID must match /^[A-Z]+[0-9]{2}$/',
+      'rome rom8: scene public/scenes/rom8.webp not found',
       'public/scenes/ROM05.webp: not the scene of a catalog stop',
-      'public/scenes/ROM06.webp: not the scene of a catalog stop',
+      'public/scenes/ROM08.webp: not the scene of a catalog stop',
     ])
   })
 
@@ -478,10 +478,10 @@ describe('routes and stops', () => {
       stop.correctChoiceId = 'z'
     })
     assert.deepEqual(factProblems(root), [
+      'rome ROM05: correct choice "z" is not among the choices',
       'rome ROM02: choice IDs must be four distinct values',
       'rome ROM03: en choice labels must be four distinct values',
       'rome ROM03: cs choice labels must not be empty',
-      'rome ROM05: correct choice "z" is not among the choices',
       // The empty label was the only other choice naming Rome.
       'rome ROM03: only the correct cs choice "Forum Romanum" names the city',
     ])
@@ -505,13 +505,13 @@ describe('routes and stops', () => {
       stop.changeableFact = 'opening hours'
     })
     assert.deepEqual(factProblems(root), [
+      'rome ROM06: changeableFact is allowed only on a changeable stop',
+      'rome ROM05: changeable stop needs a non-empty changeableFact',
       'rome ROM02: sceneAsset must be "scenes/ROM02.webp", found "scenes/ROM02.png"',
       'rome ROM02: sourceUrls must contain at least one https:// address',
       'rome ROM02: photoReferenceUrls entry "http://example.org/photo" is not an https:// address',
       'rome ROM03: verifiedOn "2026-11-31" is not a valid YYYY-MM-DD date',
       'rome ROM03: stability must be "stable" or "changeable", found "fixed"',
-      'rome ROM05: changeable stop needs a non-empty changeableFact',
-      'rome ROM06: changeableFact is allowed only on a changeable stop',
     ])
   })
 })
@@ -560,9 +560,9 @@ describe('country and flag questions', () => {
       stop.question.cs = 'V kolika státech platí tahle mince?'
     })
     assert.deepEqual(factProblems(root), [
+      'rome ROM04: asks about a country or a flag, only PAR02 and P01 may',
       'rome ROM02: asks about a country or a flag, only PAR02 and P01 may',
       'rome ROM03: asks about a country or a flag, only PAR02 and P01 may',
-      'rome ROM04: asks about a country or a flag, only PAR02 and P01 may',
     ])
   })
 
@@ -915,11 +915,11 @@ describe('scenes', () => {
       'paris PAR01: scene public/scenes/PAR01.webp is not a valid WebP (no RIFF/WEBP signature, the file starts with 89 50 4e 47 0d 0a 1a 0a 00 00 00 0d)',
       'paris PAR02: scene public/scenes/PAR02.webp is not a valid WebP (truncated header, the file has only 4 bytes)',
       `paris PAR03: scene public/scenes/PAR03.webp is not a valid WebP (the RIFF header declares ${vp8x.length} bytes, the file has 1000)`,
-      'paris PAR04: scene public/scenes/PAR04.webp is not a valid WebP (truncated VP8X header, the file has 20 bytes, at least 30 needed)',
+      'paris PAR08: scene public/scenes/PAR08.webp is not a valid WebP (the VP8 chunk declares 9 bytes, at least 10 needed)',
       'paris PAR05: scene public/scenes/PAR05.webp is not a valid WebP (damaged VP8 header, the frame start code is 00 00 00 instead of 9d 01 2a)',
       'paris PAR06: scene public/scenes/PAR06.webp is not a valid WebP (damaged VP8L header, the signature byte is 00 instead of 2f)',
       'paris PAR07: scene public/scenes/PAR07.webp is not a valid WebP (unknown first chunk "ALPH", expected VP8, VP8L or VP8X)',
-      'paris PAR08: scene public/scenes/PAR08.webp is not a valid WebP (the VP8 chunk declares 9 bytes, at least 10 needed)',
+      'paris PAR04: scene public/scenes/PAR04.webp is not a valid WebP (truncated VP8X header, the file has 20 bytes, at least 30 needed)',
       'paris PAR09: scene public/scenes/PAR09.webp is not a valid WebP (the VP8X chunk declares 0 bytes, at least 10 needed)',
       'paris PAR10: scene public/scenes/PAR10.webp is not a valid WebP (the VP8L chunk declares 4 bytes, at least 5 needed)',
     ])

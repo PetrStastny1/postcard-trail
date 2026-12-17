@@ -2,7 +2,7 @@
 
 **Trasa** — Prašná brána → Staroměstské náměstí → Karlův most → Kampa → Valdštejnská zahrada → Hrad.
 **Pohlednice** — scéna P04.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací a ze Scény P01, P08 a P09 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběry P04 a P06 upraveny podle přegenerovaných ilustrací 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Zastávka P08 nahrazena a ověřena 29. 11. 2026, týž den upraveny záběry P02, P04, P05, P06 a P10 podle finálních ilustrací a ze Scény P01, P08 a P09 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběry P04 a P06 upraveny podle přegenerovaných ilustrací 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (P04 → Těžká, P05 → Lehká); texty otázek beze změny.
 
 ## P01 · Lehká
 
@@ -37,18 +37,7 @@
 - **After answering EN** — By the Old Town Hall you can see the Orloj’s dial with the Sun, Moon and zodiac.
 - **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Prague_astronomical_clock>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Astronomical_Clock_(8341899828).jpg>)
 
-## P04 · Lehká
-
-- **Místo CS / EN** — Z pravého břehu jižně od mostu / From the right bank south of the bridge.
-- **Scéna** — Pohled přes řeku s odlesky slunce na kamenné oblouky mostu se sochami na zábradlí; na bližším konci vpravo gotická mostecká věž s průjezdem, nad mostem domy na svahu a silueta Hradu s vysokou věží, v popředí okraj kamenného nábřeží. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem, na bližším konci mostu gotická věž / A river with an arched stone bridge below a castle hill, with a Gothic tower at its near end.
-- **CS** — Která řeka protéká Prahou? Labe · **Vltava** · Morava · Ohře.
-- **EN** — Which river flows through Prague? Elbe · **Vltava** · Morava · Ohře.
-- **Po odpovědi CS** — Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami.
-- **After answering EN** — On the Old Town bank, you are above the Vltava, with a stone bridge lined with statues spanning the river.
-- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Panoramatical_view_on_Charles_bridge_and_Prag's_castle_-_panoramio.jpg>)
-
-## P05 · Těžká
+## P05 · Lehká
 
 - **Místo CS / EN** — Uprostřed mostu u sochy se svatozáří z hvězd / In the middle of the bridge by the statue with a halo of stars.
 - **Scéna** — Pohled po dlážděné pěší mostovce k východnímu konci mostu: vlevo v popředí bronzová socha světce se svatozáří z pěti hvězd na kamenném soklu, podél obou zábradlí řady soch na soklech, na konci mostu vysoká věž s průjezdem a vlevo za ní zelená kupole. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
@@ -58,6 +47,17 @@
 - **Po odpovědi CS** — Na Karlově mostě míjíš sochu svatého Jana Nepomuckého se svatozáří z hvězd a díváš se ke Starému Městu.
 - **After answering EN** — On Charles Bridge, you pass the statue of St John of Nepomuk with its halo of stars, looking towards the Old Town.
 - **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:7_of_10_-_Charles_Bridge,_PRAGUE.jpg>)
+
+## P04 · Těžká
+
+- **Místo CS / EN** — Z pravého břehu jižně od mostu / From the right bank south of the bridge.
+- **Scéna** — Pohled přes řeku s odlesky slunce na kamenné oblouky mostu se sochami na zábradlí; na bližším konci vpravo gotická mostecká věž s průjezdem, nad mostem domy na svahu a silueta Hradu s vysokou věží, v popředí okraj kamenného nábřeží. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Řeka s kamenným mostem pod hradním svahem, na bližším konci mostu gotická věž / A river with an arched stone bridge below a castle hill, with a Gothic tower at its near end.
+- **CS** — Která řeka protéká Prahou? Labe · **Vltava** · Morava · Ohře.
+- **EN** — Which river flows through Prague? Elbe · **Vltava** · Morava · Ohře.
+- **Po odpovědi CS** — Na staroměstském břehu stojíš nad Vltavou, přes kterou se klene kamenný most se sochami.
+- **After answering EN** — On the Old Town bank, you are above the Vltava, with a stone bridge lined with statues spanning the river.
+- **Stabilní** · [Místní či oficiální zdroj](<https://prague.eu/en/objevujte/charles-bridge-karluv-most/>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Charles_Bridge>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Panoramatical_view_on_Charles_bridge_and_Prag's_castle_-_panoramio.jpg>)
 
 ## P06 · Těžká
 
