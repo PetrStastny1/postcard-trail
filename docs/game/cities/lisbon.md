@@ -2,7 +2,7 @@
 
 **Trasa** — Castelo → Alfama → Sé → Casa dos Bicos → Praça do Comércio → Rua Augusta → Torre de Belém → Rossio → Padrão dos Descobrimentos.
 **Pohlednice** — scéna LIS07.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby LIS07 ověřeny týž den. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede; týž den upraveny záběry LIS07, LIS08, LIS09 a LIS10 podle finálních ilustrací a ze Scény LIS01 a LIS02 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr LIS07 upraven podle přegenerované ilustrace a věta po odpovědi LIS06 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby LIS07 ověřeny týž den. Zastávky LIS08 a LIS10 nahrazeny a ověřeny 28. 11. 2026, týž den sjednocena česká volba Belémská věž v LIS02 a LIS04; 29. 11. 2026 dostala česká volba LIS10 ustálený název Památník objevitelů podle české Wikipedie (https://cs.wikipedia.org/wiki/Pam%C3%A1tn%C3%ADk_objevitel%C5%AF) a v LIS03 byla jedna chybná volba nahrazena tramvají 24, jejíž trasa podle Carris kolem Sé nevede; týž den upraveny záběry LIS07, LIS08, LIS09 a LIS10 podle finálních ilustrací a ze Scény LIS01 a LIS02 odstraněn únik odpovědi. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr LIS07 upraven podle přegenerované ilustrace a věta po odpovědi LIS06 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (LIS03 → Těžká, LIS05 → Lehká, LIS04 → Těžká, LIS08 → Lehká); texty otázek beze změny.
 
 ## LIS01 · Lehká
 
@@ -26,29 +26,7 @@
 - **After answering EN** — Above Lisbon’s roofs, the walls of São Jorge Castle follow a wooded ridge.
 - **Stabilní** · [Popis místa](<https://en.wikipedia.org/wiki/S%C3%A3o_Jorge_Castle>), [fotografický podklad – hrad od západu](<https://commons.wikimedia.org/wiki/Category:Views_of_Castelo_de_S%C3%A3o_Jorge_from_the_West>).
 
-## LIS03 · Lehká
-
-- **Místo CS / EN** — V ulici před katedrálou / In the street outside the cathedral.
-- **Scéna** — Žlutý krátký tramvajový vůz na uličních kolejích v zatáčce před průčelím lisabonské katedrály. Číslo linky nechat mimo záběr.
-- **Popis scény CS / EN** — Krátký žlutý tramvajový vůz před dvěma věžemi s rozetou, v úzké zatáčce / A short yellow tram rounding a narrow bend in front of twin towers and a rose window.
-- **CS** — Která slavná lisabonská linka projíždí kolem Sé v tomto žlutém jednovozovém provedení? **Tramvaj 28** · Tramvaj 15 · Tramvaj 18 · Tramvaj 24.
-- **EN** — Which well-known Lisbon route uses a yellow single-car tram past the Sé? **Tram 28** · Tram 15 · Tram 18 · Tram 24.
-- **Po odpovědi CS** — Před Sé tudy projíždí tramvaj 28, zatímco 15 směřuje k Belému po pobřežní trase.
-- **After answering EN** — Tram 28 passes the Sé here, while tram 15 heads towards Belém along the waterfront.
-- **Může se změnit (trasa linky)** · [Zdroj](<https://www.carris.pt/viaje/carreiras/28e/>), [Carris – trasa linky 24E mimo Sé](<https://www.carris.pt/viaje/carreiras/24e/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lisbon._Tram_28_passing_by_S%C3%A9_de_Lisboa._(41223895764).jpg>)
-
-## LIS04 · Lehká
-
-- **Místo CS / EN** — V Rua dos Bacalhoeiros pod Sé / On Rua dos Bacalhoeiros below the Sé.
-- **Scéna** — Průčelí u ulice má být čitelné od úrovně kamenných spodních dveří po okna nahoře. Nechat ostré reliéfní jehlany hustě pokrýt plochu stěny. Vynechat ceduli nad dveřmi.
-- **Popis scény CS / EN** — Kamenné průčelí pokryté stovkami malých vystupujících jehlanů, mezi nimi několik nestejných oken / A stone frontage studded with small raised pyramids and punctuated by windows of different sizes.
-- **CS** — Kterou lisabonskou stavbu vidíš? **Casa dos Bicos** · Palác Ajuda · Belémská věž · Klášter Jeronymitů.
-- **EN** — Which Lisbon landmark is in view? **Casa dos Bicos** · Ajuda Palace · Belém Tower · Jerónimos Monastery.
-- **Po odpovědi CS** — V ulici pod katedrálou stojí Casa dos Bicos s kamennými hroty po celém průčelí.
-- **After answering EN** — Below the cathedral stands Casa dos Bicos, with stone points across its façade.
-- **Stabilní** · [Zdroj](<https://www.visitlisboa.com/en/places/museum-of-lisbon-archaeology-section>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Casa_dos_Bicos,_Lisbon,_Portugal_julesvernex2.jpg>).
-
-## LIS05 · Těžká
+## LIS05 · Lehká
 
 - **Místo CS / EN** — Na nábřeží proti Cais das Colunas / On the waterfront by Cais das Colunas.
 - **Scéna** — Široká vodní plocha, schody v přílivovém nábřeží a dva sloupy. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
@@ -58,6 +36,28 @@
 - **Po odpovědi CS** — Na nábřeží proti Cais das Colunas je dobře vidět široká vodní plocha, schody v přílivovém nábřeží a dva sloupy.
 - **After answering EN** — On the waterfront by Cais das Colunas, you can see a broad stretch of water, tidal steps and two columns.
 - **Stabilní** · [Místní či oficiální zdroj](<https://pt.wikipedia.org/wiki/Cais_das_Colunas>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tagus>), [fotografický podklad](<https://commons.wikimedia.org/wiki/Category:Cais_das_Colunas>)
+
+## LIS08 · Lehká
+
+- **Místo CS / EN** — Na nábřeží na západním okraji města / On the waterfront at the western edge of the city.
+- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu, od okraje dlážděného nábřeží: čtyřhranná kamenná věž s balkony, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, vlevo vedle ní nízká bašta s kopulovitými věžičkami, obě stavby stojí přímo ve vodě, bez lávky z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě / A square stone tower with domed corner turrets and a low battlemented bastion standing in the water.
+- **CS** — Kterou lisabonskou dominantu máš před sebou? **Belémská věž** · Klášter Jeronymitů · Věž Vasco da Gama · Pevnost Bugio.
+- **EN** — Which Lisbon landmark is in front of you? **Belém Tower** · Jerónimos Monastery · Vasco da Gama Tower · Bugio Fort.
+- **Po odpovědi CS** — Belémská věž stojí na břehu řeky a její bašta s cimbuřím vybíhá přímo do vody.
+- **After answering EN** — Belém Tower stands at the river’s edge, with its battlemented bastion reaching out into the water.
+- **Stabilní** · [Místní či oficiální zdroj](<https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg>)
+
+## LIS03 · Těžká
+
+- **Místo CS / EN** — V ulici před katedrálou / In the street outside the cathedral.
+- **Scéna** — Žlutý krátký tramvajový vůz na uličních kolejích v zatáčce před průčelím lisabonské katedrály. Číslo linky nechat mimo záběr.
+- **Popis scény CS / EN** — Krátký žlutý tramvajový vůz před dvěma věžemi s rozetou, v úzké zatáčce / A short yellow tram rounding a narrow bend in front of twin towers and a rose window.
+- **CS** — Která slavná lisabonská linka projíždí kolem Sé v tomto žlutém jednovozovém provedení? **Tramvaj 28** · Tramvaj 15 · Tramvaj 18 · Tramvaj 24.
+- **EN** — Which well-known Lisbon route uses a yellow single-car tram past the Sé? **Tram 28** · Tram 15 · Tram 18 · Tram 24.
+- **Po odpovědi CS** — Před Sé tudy projíždí tramvaj 28, zatímco 15 směřuje k Belému po pobřežní trase.
+- **After answering EN** — Tram 28 passes the Sé here, while tram 15 heads towards Belém along the waterfront.
+- **Může se změnit (trasa linky)** · [Zdroj](<https://www.carris.pt/viaje/carreiras/28e/>), [Carris – trasa linky 24E mimo Sé](<https://www.carris.pt/viaje/carreiras/24e/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lisbon._Tram_28_passing_by_S%C3%A9_de_Lisboa._(41223895764).jpg>)
 
 ## LIS06 · Těžká
 
@@ -81,16 +81,16 @@
 - **After answering EN** — The Rua Augusta Arch has tall columns, a clock above the passage and a sculpture group on top.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Rua_Augusta_Arch>), [Arco das Amoreiras](<https://pt.wikipedia.org/wiki/Arco_das_Amoreiras>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Empty_Arco_da_Rua_Augusta_during_the_COVID-19_lockdown,_Lisbon,_Portugal_julesvernex2.jpg>)
 
-## LIS08 · Těžká
+## LIS04 · Těžká
 
-- **Místo CS / EN** — Na nábřeží na západním okraji města / On the waterfront at the western edge of the city.
-- **Scéna** — Doložený pohled ze severovýchodu podle fotopodkladu, od okraje dlážděného nábřeží: čtyřhranná kamenná věž s balkony, kopulovitými strážními věžičkami na rozích a cimbuřím se štíty, vlevo vedle ní nízká bašta s kopulovitými věžičkami, obě stavby stojí přímo ve vodě, bez lávky z břehu. Vlajku, nápisy a čísla vynechat. Věž i baštu držet celé v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě / A square stone tower with domed corner turrets and a low battlemented bastion standing in the water.
-- **CS** — Kterou lisabonskou dominantu máš před sebou? **Belémská věž** · Klášter Jeronymitů · Věž Vasco da Gama · Pevnost Bugio.
-- **EN** — Which Lisbon landmark is in front of you? **Belém Tower** · Jerónimos Monastery · Vasco da Gama Tower · Bugio Fort.
-- **Po odpovědi CS** — Belémská věž stojí na břehu řeky a její bašta s cimbuřím vybíhá přímo do vody.
-- **After answering EN** — Belém Tower stands at the river’s edge, with its battlemented bastion reaching out into the water.
-- **Stabilní** · [Místní či oficiální zdroj](<https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg>)
+- **Místo CS / EN** — V Rua dos Bacalhoeiros pod Sé / On Rua dos Bacalhoeiros below the Sé.
+- **Scéna** — Průčelí u ulice má být čitelné od úrovně kamenných spodních dveří po okna nahoře. Nechat ostré reliéfní jehlany hustě pokrýt plochu stěny. Vynechat ceduli nad dveřmi.
+- **Popis scény CS / EN** — Kamenné průčelí pokryté stovkami malých vystupujících jehlanů, mezi nimi několik nestejných oken / A stone frontage studded with small raised pyramids and punctuated by windows of different sizes.
+- **CS** — Kterou lisabonskou stavbu vidíš? **Casa dos Bicos** · Palác Ajuda · Belémská věž · Klášter Jeronymitů.
+- **EN** — Which Lisbon landmark is in view? **Casa dos Bicos** · Ajuda Palace · Belém Tower · Jerónimos Monastery.
+- **Po odpovědi CS** — V ulici pod katedrálou stojí Casa dos Bicos s kamennými hroty po celém průčelí.
+- **After answering EN** — Below the cathedral stands Casa dos Bicos, with stone points across its façade.
+- **Stabilní** · [Zdroj](<https://www.visitlisboa.com/en/places/museum-of-lisbon-archaeology-section>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Casa_dos_Bicos,_Lisbon,_Portugal_julesvernex2.jpg>).
 
 ## LIS09 · Expert
 

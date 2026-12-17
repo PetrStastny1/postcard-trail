@@ -71,61 +71,61 @@
       "stability": "stable"
     },
     {
-      "id": "WAW02",
+      "id": "WAW07",
       "place": {
-        "en": "On the main axis of the city garden",
-        "cs": "Na hlavní ose městské zahrady"
+        "en": "Below the tall column on Castle Square",
+        "cs": "Pod vysokým sloupem na Hradním náměstí"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/WAW02.webp",
+      "sceneAsset": "scenes/WAW07.webp",
       "sceneAlt": {
-        "en": "A raised bowl over a round pool at the end of a straight avenue, with pale statues among the trees on either side",
-        "cs": "Vysoká mísa nad kruhovou vodní plochou na konci rovné aleje, světlé sochy v zeleni po stranách"
+        "en": "A bronze figure with a cross and a sword high on a slender smooth shaft above steps, with colourful houses behind",
+        "cs": "Bronzová postava s křížem a mečem vysoko na štíhlém hladkém dříku nad stupni, za ní barevné domy"
       },
       "question": {
-        "en": "Which Warsaw garden is in the scene?",
-        "cs": "Kterou varšavskou zahradu vidíš?"
+        "en": "Which freestanding Warsaw monument raises a bronze figure with a sword and a cross high above the square?",
+        "cs": "Který samostatný varšavský pomník nese vysoko nad náměstím bronzovou postavu s mečem a křížem?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Royal Łazienki Park",
-            "cs": "Královské lázně"
+            "en": "Sigismund’s Column",
+            "cs": "Sloup Zikmunda III."
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Saxon Garden",
-            "cs": "Saská zahrada"
+            "en": "Nicolaus Copernicus Monument",
+            "cs": "Pomník Mikuláše Koperníka"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Wilanów Gardens",
-            "cs": "Zahrady Wilanówa"
+            "en": "Prince Poniatowski Monument",
+            "cs": "Pomník knížete Poniatowského"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Krasiński Garden",
-            "cs": "Krasińského zahrada"
+            "en": "Warsaw Uprising Monument",
+            "cs": "Pomník Varšavského povstání"
           }
         }
       ],
-      "correctChoiceId": "b",
+      "correctChoiceId": "a",
       "feedback": {
-        "en": "The stone fountain with its raised bowl stands on the main axis of the Saxon Garden.",
-        "cs": "Na hlavní ose Saské zahrady stojí kamenná kašna s vyvýšenou mísou."
+        "en": "Below the tall column on Castle Square, you can see a smooth tall column beneath a bronze figure with a cross and sword.",
+        "cs": "Pod vysokým sloupem na Hradním náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem."
       },
       "sourceUrls": [
-        "https://go2warsaw.pl/en/warsaw-is-awash-with-greenery/"
+        "https://en.wikipedia.org/wiki/Sigismund%27s_Column"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Warszawa-Ogr%C3%B3d_Saski_fontanna.jpg"
+        "https://commons.wikimedia.org/wiki/File:Kolumna_Zygmunta_III_Wazy,Warszawa.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -191,20 +191,20 @@
       "stability": "stable"
     },
     {
-      "id": "WAW04",
+      "id": "WAW06",
       "place": {
-        "en": "Outside the Presidential Palace",
-        "cs": "Před Prezidentským palácem"
+        "en": "On Castle Square",
+        "cs": "Na Plac Zamkowy"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/WAW04.webp",
+      "sceneAsset": "scenes/WAW06.webp",
       "sceneAlt": {
-        "en": "A bronze mounted figure in front of the pale entrance façade",
-        "cs": "Bronzová jezdecká socha před světlou vstupní fasádou"
+        "en": "A long red façade seen at an angle, with a green-spired clock tower above the entrance gate",
+        "cs": "Dlouhé červené průčelí v šikmém pohledu, nad vstupní branou hodinová věž se zelenou špicí"
       },
       "question": {
-        "en": "Which Warsaw landmark stands behind the equestrian statue of Prince Poniatowski?",
-        "cs": "Která významná varšavská budova stojí za jezdeckou sochou knížete Poniatowského?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
@@ -217,35 +217,35 @@
         {
           "id": "b",
           "label": {
-            "en": "Royal Castle",
-            "cs": "Královský hrad"
+            "en": "Wilanów Palace",
+            "cs": "Palác ve Wilanówě"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Palace of Culture and Science",
-            "cs": "Palác kultury a vědy"
+            "en": "Royal Castle",
+            "cs": "Královský hrad"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Wilanów Palace",
-            "cs": "Palác ve Wilanówě"
+            "en": "Krasiński Palace",
+            "cs": "Palác Krasińských"
           }
         }
       ],
-      "correctChoiceId": "a",
+      "correctChoiceId": "c",
       "feedback": {
-        "en": "Outside the Presidential Palace, you can see a bronze mounted figure in front of the pale entrance façade.",
-        "cs": "Před Prezidentským palácem je dobře vidět bronzová jezdecká socha před světlou vstupní fasádou."
+        "en": "On Castle Square, you can see a long red façade with a clock tower above the entrance.",
+        "cs": "Na Plac Zamkowy je dobře vidět dlouhé červené průčelí s hodinovou věží nad vstupem."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Presidential_Palace,_Warsaw"
+        "https://en.wikipedia.org/wiki/Royal_Castle,_Warsaw"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Warszawa_Pałac_Prezydencki_2011.jpg"
+        "https://commons.wikimedia.org/wiki/File:Royal_Castle_in_Warsaw,_Poland,_2022,_03.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -311,20 +311,20 @@
       "stability": "stable"
     },
     {
-      "id": "WAW06",
+      "id": "WAW04",
       "place": {
-        "en": "On Castle Square",
-        "cs": "Na Plac Zamkowy"
+        "en": "Outside the Presidential Palace",
+        "cs": "Před Prezidentským palácem"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/WAW06.webp",
+      "sceneAsset": "scenes/WAW04.webp",
       "sceneAlt": {
-        "en": "A long red façade seen at an angle, with a green-spired clock tower above the entrance gate",
-        "cs": "Dlouhé červené průčelí v šikmém pohledu, nad vstupní branou hodinová věž se zelenou špicí"
+        "en": "A bronze mounted figure in front of the pale entrance façade",
+        "cs": "Bronzová jezdecká socha před světlou vstupní fasádou"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which Warsaw landmark stands behind the equestrian statue of Prince Poniatowski?",
+        "cs": "Která významná varšavská budova stojí za jezdeckou sochou knížete Poniatowského?"
       },
       "choices": [
         {
@@ -337,95 +337,95 @@
         {
           "id": "b",
           "label": {
-            "en": "Wilanów Palace",
-            "cs": "Palác ve Wilanówě"
-          }
-        },
-        {
-          "id": "c",
-          "label": {
             "en": "Royal Castle",
             "cs": "Královský hrad"
           }
         },
         {
-          "id": "d",
-          "label": {
-            "en": "Krasiński Palace",
-            "cs": "Palác Krasińských"
-          }
-        }
-      ],
-      "correctChoiceId": "c",
-      "feedback": {
-        "en": "On Castle Square, you can see a long red façade with a clock tower above the entrance.",
-        "cs": "Na Plac Zamkowy je dobře vidět dlouhé červené průčelí s hodinovou věží nad vstupem."
-      },
-      "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Royal_Castle,_Warsaw"
-      ],
-      "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Royal_Castle_in_Warsaw,_Poland,_2022,_03.jpg"
-      ],
-      "verifiedOn": "2026-11-26",
-      "stability": "stable"
-    },
-    {
-      "id": "WAW07",
-      "place": {
-        "en": "Below the tall column on Castle Square",
-        "cs": "Pod vysokým sloupem na Hradním náměstí"
-      },
-      "difficulty": "hard",
-      "sceneAsset": "scenes/WAW07.webp",
-      "sceneAlt": {
-        "en": "A bronze figure with a cross and a sword high on a slender smooth shaft above steps, with colourful houses behind",
-        "cs": "Bronzová postava s křížem a mečem vysoko na štíhlém hladkém dříku nad stupni, za ní barevné domy"
-      },
-      "question": {
-        "en": "Which freestanding Warsaw monument raises a bronze figure with a sword and a cross high above the square?",
-        "cs": "Který samostatný varšavský pomník nese vysoko nad náměstím bronzovou postavu s mečem a křížem?"
-      },
-      "choices": [
-        {
-          "id": "a",
-          "label": {
-            "en": "Sigismund’s Column",
-            "cs": "Sloup Zikmunda III."
-          }
-        },
-        {
-          "id": "b",
-          "label": {
-            "en": "Nicolaus Copernicus Monument",
-            "cs": "Pomník Mikuláše Koperníka"
-          }
-        },
-        {
           "id": "c",
           "label": {
-            "en": "Prince Poniatowski Monument",
-            "cs": "Pomník knížete Poniatowského"
+            "en": "Palace of Culture and Science",
+            "cs": "Palác kultury a vědy"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Warsaw Uprising Monument",
-            "cs": "Pomník Varšavského povstání"
+            "en": "Wilanów Palace",
+            "cs": "Palác ve Wilanówě"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Below the tall column on Castle Square, you can see a smooth tall column beneath a bronze figure with a cross and sword.",
-        "cs": "Pod vysokým sloupem na Hradním náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem."
+        "en": "Outside the Presidential Palace, you can see a bronze mounted figure in front of the pale entrance façade.",
+        "cs": "Před Prezidentským palácem je dobře vidět bronzová jezdecká socha před světlou vstupní fasádou."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Sigismund%27s_Column"
+        "https://en.wikipedia.org/wiki/Presidential_Palace,_Warsaw"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Kolumna_Zygmunta_III_Wazy,Warszawa.jpg"
+        "https://commons.wikimedia.org/wiki/File:Warszawa_Pałac_Prezydencki_2011.jpg"
+      ],
+      "verifiedOn": "2026-11-26",
+      "stability": "stable"
+    },
+    {
+      "id": "WAW02",
+      "place": {
+        "en": "On the main axis of the city garden",
+        "cs": "Na hlavní ose městské zahrady"
+      },
+      "difficulty": "hard",
+      "sceneAsset": "scenes/WAW02.webp",
+      "sceneAlt": {
+        "en": "A raised bowl over a round pool at the end of a straight avenue, with pale statues among the trees on either side",
+        "cs": "Vysoká mísa nad kruhovou vodní plochou na konci rovné aleje, světlé sochy v zeleni po stranách"
+      },
+      "question": {
+        "en": "Which Warsaw garden is in the scene?",
+        "cs": "Kterou varšavskou zahradu vidíš?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "en": "Royal Łazienki Park",
+            "cs": "Královské lázně"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "en": "Saxon Garden",
+            "cs": "Saská zahrada"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "en": "Wilanów Gardens",
+            "cs": "Zahrady Wilanówa"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "en": "Krasiński Garden",
+            "cs": "Krasińského zahrada"
+          }
+        }
+      ],
+      "correctChoiceId": "b",
+      "feedback": {
+        "en": "The stone fountain with its raised bowl stands on the main axis of the Saxon Garden.",
+        "cs": "Na hlavní ose Saské zahrady stojí kamenná kašna s vyvýšenou mísou."
+      },
+      "sourceUrls": [
+        "https://go2warsaw.pl/en/warsaw-is-awash-with-greenery/"
+      ],
+      "photoReferenceUrls": [
+        "https://commons.wikimedia.org/wiki/File:Warszawa-Ogr%C3%B3d_Saski_fontanna.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

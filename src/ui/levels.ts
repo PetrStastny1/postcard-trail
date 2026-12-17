@@ -9,7 +9,8 @@ import { windowScreen } from './windowBar.ts'
 export interface LevelCard {
   level: Difficulty
   unlocked: boolean
-  timeLimitSeconds: number
+  /** `null` for a level played without a countdown (Easy). */
+  timeLimitSeconds: number | null
   round: LevelRoundProgress
   stats: LevelStats
   /** Stars of the best game, `null` before the first one. */
@@ -44,7 +45,9 @@ export function levelsScreen({ levels, hasActiveGame, onPlay, onContinue, onClos
     const name = t(`play.difficulty.${card.level}`)
     const focusId = `level-${card.level}`
     const facts = [
-      t('levels.facts', { seconds: card.timeLimitSeconds, round: card.round.number, played: card.round.played, total: card.round.total }),
+      card.timeLimitSeconds === null
+        ? t('levels.factsUntimed', { round: card.round.number, played: card.round.played, total: card.round.total })
+        : t('levels.facts', { seconds: card.timeLimitSeconds, round: card.round.number, played: card.round.played, total: card.round.total }),
       ...(card.stats.games > 0 ? [plural('levels.games', card.stats.games)] : []),
     ].join(' · ')
     const art = element('span', { class: 'level-art', 'data-level': card.level, 'aria-hidden': 'true' }, element('span', { class: 'level-picture' }), ...(card.unlocked ? [] : [icon('lock', { class: 'level-lock' })]))

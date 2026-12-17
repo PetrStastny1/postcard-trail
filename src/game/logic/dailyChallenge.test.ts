@@ -116,9 +116,9 @@ test('K5: the first day of a round and of the next round give different city ord
 })
 
 test('K5: the same date gives the same questions and choice orders on every device (pinned for the released catalog)', () => {
-  assert.deepEqual(challengeOn(releasedCatalog, '2026-12-01').slots.map((slot) => slot.questionId), ['AMS01', 'BRU03', 'PAR05', 'BER07', 'VIE09'])
-  assert.deepEqual(challengeOn(releasedCatalog, '2026-12-21').slots.map((slot) => slot.questionId), ['AMS02', 'BRU04', 'PAR06', 'BER08', 'VIE10'])
-  assert.deepEqual(challengeOn(releasedCatalog, '2027-01-10').slots.map((slot) => slot.questionId), ['LON01', 'BRA03', 'P05', 'B07', 'MAD09'])
+  assert.deepEqual(challengeOn(releasedCatalog, '2026-12-01').slots.map((slot) => slot.questionId), ['AMS01', 'BRU03', 'PAR05', 'BER04', 'VIE09'])
+  assert.deepEqual(challengeOn(releasedCatalog, '2026-12-21').slots.map((slot) => slot.questionId), ['AMS06', 'BRU05', 'PAR06', 'BER08', 'VIE10'])
+  assert.deepEqual(challengeOn(releasedCatalog, '2027-01-10').slots.map((slot) => slot.questionId), ['LON01', 'BRA03', 'P04', 'B07', 'MAD09'])
 
   const catalog = mixedCatalog(20)
   assert.deepEqual(startOn(catalog, '2026-12-09'), startOn(catalog, '2026-12-09'))

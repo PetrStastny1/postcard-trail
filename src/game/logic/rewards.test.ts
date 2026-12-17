@@ -2,9 +2,11 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { appearanceItems, buyAppearance, defaultAppearance, ownedAppearanceIds, rewardGoal, selectAppearance } from './appearances.ts'
 import {
+  answerCoins,
   claimDailyReward,
   claimedRewardDays,
   coinBreakdown,
+  coinsPerCorrectAnswer,
   dailyRewardOffer,
   doublingBonus,
   earnedCoins,
@@ -180,4 +182,13 @@ test('the claimed days of the daily reward series come from today, or from yeste
   assert.equal(claimedRewardDays(claims({ '2026-12-08': 3 }), '2026-12-10'), 0)
   assert.equal(claimedRewardDays(claims({ '2026-12-09': 7 }), '2026-12-10'), 0)
   assert.equal(claimedRewardDays(claims({ '2026-12-10': 7 }), '2026-12-10'), 7)
+})
+
+test('the coins of each right answer of the active game count at once, and once the game is credited only from there', () => {
+  const before = walletBalance(emptyWallet, null)
+  assert.equal(walletBalance(emptyWallet, { gameId: 'g1', coinsSpent: 0, correct: 3 }), before + 3 * coinsPerCorrectAnswer)
+  // The credited game holds the same answer coins: the balance does not jump when the summary credits them.
+  const credited = { ...emptyWallet, earned: { g1: earnedCoins({ correct: 3, stars: 0, newPieceCount: 0, unlockedLevel: false }) } }
+  assert.equal(walletBalance(credited, { gameId: 'g1', coinsSpent: 0, correct: 3 }), 3 * coinsPerCorrectAnswer)
+  assert.deepEqual(answerCoins(3), { answers: 3 * coinsPerCorrectAnswer, stars: 0, pieces: 0, unlock: 0, doubled: false })
 })

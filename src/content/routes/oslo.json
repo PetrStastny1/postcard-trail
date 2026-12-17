@@ -11,61 +11,62 @@
   "postcardQuestionId": "OSL03",
   "stops": [
     {
-      "id": "OSL01",
+      "id": "OSL07",
       "place": {
-        "en": "From the footbridge above the tracks east of Oslo Central",
-        "cs": "Z lávky nad východními kolejemi Oslo S"
+        "en": "Outside the city hall from Rådhusplassen",
+        "cs": "Před radnicí při pohledu z Rådhusplassen"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/OSL01.webp",
+      "sceneAsset": "scenes/OSL07.webp",
       "sceneAlt": {
-        "en": "A row of tall narrow buildings with slim gaps between them stands beside the railway tracks",
-        "cs": "Podél kolejí stojí řada štíhlých výškových domů oddělených úzkými mezerami"
+        "en": "Two massive dark-brick towers behind the harbourfront",
+        "cs": "Dvě masivní tmavě cihlové věže za nábřežím"
       },
       "question": {
-        "en": "Which group of Oslo buildings can you see?",
-        "cs": "Kterou skupinu budov v Oslu vidíš?"
+        "en": "Which building is in front of you?",
+        "cs": "Kterou stavbu máš před sebou?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Aker Brygge",
-            "cs": "Aker Brygge"
+            "en": "Oslo City Hall",
+            "cs": "Radnice v Oslu"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Tjuvholmen",
-            "cs": "Tjuvholmen"
+            "en": "National Museum of Norway",
+            "cs": "Norské národní muzeum"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Sørenga",
-            "cs": "Sørenga"
+            "en": "Parliament of Norway",
+            "cs": "Norský parlament"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Barcode",
-            "cs": "Barcode"
+            "en": "Oslo Opera House",
+            "cs": "Opera v Oslu"
           }
         }
       ],
-      "correctChoiceId": "d",
+      "correctChoiceId": "a",
       "feedback": {
-        "en": "The narrow buildings along the tracks make up Oslo’s Barcode skyline.",
-        "cs": "Úzké domy rovnoběžné s kolejemi tvoří osloský Barcode."
+        "en": "Outside the city hall from Rådhusplassen, you can see two massive dark-brick towers behind the harbourfront.",
+        "cs": "Před radnicí při pohledu z Rådhusplassen je dobře vidět dvě masivní tmavě cihlové věže za nábřežím."
       },
       "sourceUrls": [
-        "https://www.visitoslo.com/attraction/barcode"
+        "https://en.wikipedia.org/wiki/Oslo_City_Hall",
+        "https://en.wikipedia.org/wiki/Oslo_Opera_House"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Barcode_in_Oslo_seen_from_the_pedestrian_bridge_%22Akrobaten%22.jpg"
+        "https://commons.wikimedia.org/wiki/File:Lhôtel_de_ville_dOslo_(4854168964).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -371,62 +372,61 @@
       "stability": "stable"
     },
     {
-      "id": "OSL07",
+      "id": "OSL01",
       "place": {
-        "en": "Outside the city hall from Rådhusplassen",
-        "cs": "Před radnicí při pohledu z Rådhusplassen"
+        "en": "From the footbridge above the tracks east of Oslo Central",
+        "cs": "Z lávky nad východními kolejemi Oslo S"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/OSL07.webp",
+      "sceneAsset": "scenes/OSL01.webp",
       "sceneAlt": {
-        "en": "Two massive dark-brick towers behind the harbourfront",
-        "cs": "Dvě masivní tmavě cihlové věže za nábřežím"
+        "en": "A row of tall narrow buildings with slim gaps between them stands beside the railway tracks",
+        "cs": "Podél kolejí stojí řada štíhlých výškových domů oddělených úzkými mezerami"
       },
       "question": {
-        "en": "Which building is in front of you?",
-        "cs": "Kterou stavbu máš před sebou?"
+        "en": "Which group of Oslo buildings can you see?",
+        "cs": "Kterou skupinu budov v Oslu vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Oslo City Hall",
-            "cs": "Radnice v Oslu"
+            "en": "Aker Brygge",
+            "cs": "Aker Brygge"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "National Museum of Norway",
-            "cs": "Norské národní muzeum"
+            "en": "Tjuvholmen",
+            "cs": "Tjuvholmen"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Parliament of Norway",
-            "cs": "Norský parlament"
+            "en": "Sørenga",
+            "cs": "Sørenga"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Oslo Opera House",
-            "cs": "Opera v Oslu"
+            "en": "Barcode",
+            "cs": "Barcode"
           }
         }
       ],
-      "correctChoiceId": "a",
+      "correctChoiceId": "d",
       "feedback": {
-        "en": "Outside the city hall from Rådhusplassen, you can see two massive dark-brick towers behind the harbourfront.",
-        "cs": "Před radnicí při pohledu z Rådhusplassen je dobře vidět dvě masivní tmavě cihlové věže za nábřežím."
+        "en": "The narrow buildings along the tracks make up Oslo’s Barcode skyline.",
+        "cs": "Úzké domy rovnoběžné s kolejemi tvoří osloský Barcode."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Oslo_City_Hall",
-        "https://en.wikipedia.org/wiki/Oslo_Opera_House"
+        "https://www.visitoslo.com/attraction/barcode"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Lhôtel_de_ville_dOslo_(4854168964).jpg"
+        "https://commons.wikimedia.org/wiki/File:Barcode_in_Oslo_seen_from_the_pedestrian_bridge_%22Akrobaten%22.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

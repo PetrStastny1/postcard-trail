@@ -2,7 +2,7 @@
 
 **Trasa** — Syntagma → Národní zahrada → Panathénský stadion → Olympieion → Akropole → Plaka a Monastiraki.
 **Pohlednice** — scéna ATH08.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ATH03 a ATH09 ověřeny týž den. Otázka a volby ATH01 upraveny a ověřeny 1. 12. 2026 podle rozhodnutí arbitra. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběry ATH02 a ATH08 upraveny podle přegenerovaných ilustrací 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby ATH03 a ATH09 ověřeny týž den. Otázka a volby ATH01 upraveny a ověřeny 1. 12. 2026 podle rozhodnutí arbitra. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběry ATH02 a ATH08 upraveny podle přegenerovaných ilustrací 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (ATH02 → Těžká, ATH07 → Lehká); texty otázek beze změny.
 
 ## ATH01 · Lehká
 
@@ -15,16 +15,16 @@
 - **After answering EN** — In front of the Hellenic Parliament, an Evzone in red tsarouchia shoes guards the Tomb of the Unknown Soldier.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Evzones>), [Řecký parlament](<https://en.wikipedia.org/wiki/Hellenic_Parliament>), [Prezidentská garda a Hrob neznámého vojína](<https://en.wikipedia.org/wiki/Presidential_Guard_(Greece)>), [Zappeion](<https://en.wikipedia.org/wiki/Zappeion>), [Akademie v Aténách](<https://en.wikipedia.org/wiki/Academy_of_Athens_(modern)>), [Řecká národní knihovna](<https://en.wikipedia.org/wiki/National_Library_of_Greece>), [fotografický podklad](<https://en.wikipedia.org/wiki/Evzones#Uniform>)
 
-## ATH02 · Lehká
+## ATH07 · Lehká
 
-- **Místo CS / EN** — U fontány v dolní části náměstí v centru / By the fountain in the lower part of a square in central Athens.
-- **Scéna** — Z dlážděné dolní části náměstí: vpravo kulatá mramorová fontána, vlevo kavárenské stolky pod slunečníky a pomerančovníky, uprostřed široké mramorové schody nahoru a nad nimi velké bílé průčelí hotelu Grande Bretagne s balkony. Parlament není v záběru. Vynechat tabule metra a názvy.
-- **Popis scény CS / EN** — Kulatá fontána, kavárny pod pomerančovníky a široké schody k velkému bílému hotelu s balkony / A round fountain, cafés under orange trees and broad steps up to a large white hotel with balconies.
-- **CS** — Které aténské náměstí máš před sebou? Monastiraki · Omonia · Kotzia · **Syntagma**.
-- **EN** — Which Athens square is in front of you? Monastiraki · Omonia · Kotzia · **Syntagma**.
-- **Po odpovědi CS** — Na náměstí Syntagma vedou od fontány široké schody vzhůru a na horním konci náměstí stojí hotel Grande Bretagne.
-- **After answering EN** — On Syntagma Square, broad steps lead up from the fountain, and the Hotel Grande Bretagne stands at the top of the square.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Syntagma_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fountain_of_Syntagma_Square.jpg>).
+- **Místo CS / EN** — Na vrcholu skály s chrámy / At the top of the ancient citadel rock.
+- **Scéna** — Masivní obdélník se sloupy po obvodu, bez střechy. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Masivní obdélník se sloupy po obvodu, bez střechy / A massive rectangle ringed by columns and open to the sky.
+- **CS** — Kterou stavbu máš před sebou? Erechtheion · **Parthenón** · Chrám Athény Niké · Héfaistův chrám.
+- **EN** — Which building is in front of you? Erechtheion · **Parthenon** · Temple of Athena Nike · Temple of Hephaestus.
+- **Po odpovědi CS** — Na vrcholu skály s chrámy je dobře vidět masivní obdélník se sloupy po obvodu, bez střechy.
+- **After answering EN** — At the top of the ancient citadel rock, you can see a massive rectangle ringed by columns and open to the sky.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Parthenon>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg>)
 
 ## ATH03 · Lehká
 
@@ -70,16 +70,16 @@
 - **After answering EN** — On the southern slope below the ancient citadel rock, you can see semicircular seating facing a tall stone wall with several tiers of arches.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Odeon_of_Herodes_Atticus>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Odeon_of_Herodes_Atticus_(34580450331).jpg>)
 
-## ATH07 · Těžká
+## ATH02 · Těžká
 
-- **Místo CS / EN** — Na vrcholu skály s chrámy / At the top of the ancient citadel rock.
-- **Scéna** — Masivní obdélník se sloupy po obvodu, bez střechy. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Masivní obdélník se sloupy po obvodu, bez střechy / A massive rectangle ringed by columns and open to the sky.
-- **CS** — Kterou stavbu máš před sebou? Erechtheion · **Parthenón** · Chrám Athény Niké · Héfaistův chrám.
-- **EN** — Which building is in front of you? Erechtheion · **Parthenon** · Temple of Athena Nike · Temple of Hephaestus.
-- **Po odpovědi CS** — Na vrcholu skály s chrámy je dobře vidět masivní obdélník se sloupy po obvodu, bez střechy.
-- **After answering EN** — At the top of the ancient citadel rock, you can see a massive rectangle ringed by columns and open to the sky.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Parthenon>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg>)
+- **Místo CS / EN** — U fontány v dolní části náměstí v centru / By the fountain in the lower part of a square in central Athens.
+- **Scéna** — Z dlážděné dolní části náměstí: vpravo kulatá mramorová fontána, vlevo kavárenské stolky pod slunečníky a pomerančovníky, uprostřed široké mramorové schody nahoru a nad nimi velké bílé průčelí hotelu Grande Bretagne s balkony. Parlament není v záběru. Vynechat tabule metra a názvy.
+- **Popis scény CS / EN** — Kulatá fontána, kavárny pod pomerančovníky a široké schody k velkému bílému hotelu s balkony / A round fountain, cafés under orange trees and broad steps up to a large white hotel with balconies.
+- **CS** — Které aténské náměstí máš před sebou? Monastiraki · Omonia · Kotzia · **Syntagma**.
+- **EN** — Which Athens square is in front of you? Monastiraki · Omonia · Kotzia · **Syntagma**.
+- **Po odpovědi CS** — Na náměstí Syntagma vedou od fontány široké schody vzhůru a na horním konci náměstí stojí hotel Grande Bretagne.
+- **After answering EN** — On Syntagma Square, broad steps lead up from the fountain, and the Hotel Grande Bretagne stands at the top of the square.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Syntagma_Square>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fountain_of_Syntagma_Square.jpg>).
 
 ## ATH08 · Těžká
 

@@ -23,13 +23,13 @@
           "PAR01",
           "PAR02",
           "PAR03",
-          "PAR04"
+          "PAR08"
         ],
         "hard": [
           "PAR05",
           "PAR06",
           "PAR07",
-          "PAR08"
+          "PAR04"
         ],
         "expert": [
           "PAR09",
@@ -95,14 +95,14 @@
       "questionIds": {
         "easy": [
           "ROM01",
-          "ROM02",
-          "ROM03",
+          "ROM06",
+          "ROM07",
           "ROM04"
         ],
         "hard": [
           "ROM05",
-          "ROM06",
-          "ROM07",
+          "ROM02",
+          "ROM03",
           "ROM08"
         ],
         "expert": [
@@ -134,12 +134,12 @@
           "BER01",
           "BER02",
           "BER03",
-          "BER04"
+          "BER07"
         ],
         "hard": [
           "BER05",
           "BER06",
-          "BER07",
+          "BER04",
           "BER08"
         ],
         "expert": [
@@ -169,13 +169,13 @@
       "questionIds": {
         "easy": [
           "MAD01",
-          "MAD02",
+          "MAD06",
           "MAD03",
           "MAD04"
         ],
         "hard": [
           "MAD05",
-          "MAD06",
+          "MAD02",
           "MAD07",
           "MAD08"
         ],
@@ -206,15 +206,15 @@
       "questionIds": {
         "easy": [
           "AMS01",
-          "AMS02",
+          "AMS06",
           "AMS03",
-          "AMS04"
+          "AMS08"
         ],
         "hard": [
           "AMS05",
-          "AMS06",
+          "AMS02",
           "AMS07",
-          "AMS08"
+          "AMS04"
         ],
         "expert": [
           "AMS09",
@@ -243,14 +243,14 @@
       "questionIds": {
         "easy": [
           "ATH01",
-          "ATH02",
+          "ATH07",
           "ATH03",
           "ATH04"
         ],
         "hard": [
           "ATH05",
           "ATH06",
-          "ATH07",
+          "ATH02",
           "ATH08"
         ],
         "expert": [
@@ -318,14 +318,14 @@
         "easy": [
           "VIE01",
           "VIE02",
-          "VIE03",
+          "VIE08",
           "VIE04"
         ],
         "hard": [
           "VIE05",
           "VIE06",
           "VIE07",
-          "VIE08"
+          "VIE03"
         ],
         "expert": [
           "VIE09",
@@ -356,10 +356,10 @@
           "P01",
           "P02",
           "P03",
-          "P04"
+          "P05"
         ],
         "hard": [
-          "P05",
+          "P04",
           "P06",
           "P07",
           "P08"
@@ -392,14 +392,14 @@
         "easy": [
           "LIS01",
           "LIS02",
-          "LIS03",
-          "LIS04"
+          "LIS05",
+          "LIS08"
         ],
         "hard": [
-          "LIS05",
+          "LIS03",
           "LIS06",
           "LIS07",
-          "LIS08"
+          "LIS04"
         ],
         "expert": [
           "LIS09",
@@ -428,14 +428,14 @@
       "questionIds": {
         "easy": [
           "DUB01",
-          "DUB02",
+          "DUB07",
           "DUB03",
           "DUB04"
         ],
         "hard": [
           "DUB05",
           "DUB06",
-          "DUB07",
+          "DUB02",
           "DUB08"
         ],
         "expert": [
@@ -467,11 +467,11 @@
           "CPH01",
           "CPH02",
           "CPH03",
-          "CPH04"
+          "CPH06"
         ],
         "hard": [
           "CPH05",
-          "CPH06",
+          "CPH04",
           "CPH07",
           "CPH08"
         ],
@@ -501,7 +501,7 @@
       },
       "questionIds": {
         "easy": [
-          "STO01",
+          "STO08",
           "STO02",
           "STO03",
           "STO04"
@@ -510,7 +510,7 @@
           "STO05",
           "STO06",
           "STO07",
-          "STO08"
+          "STO01"
         ],
         "expert": [
           "STO09",
@@ -541,10 +541,10 @@
           "BRU01",
           "BRU02",
           "BRU03",
-          "BRU04"
+          "BRU05"
         ],
         "hard": [
-          "BRU05",
+          "BRU04",
           "BRU06",
           "BRU07",
           "BRU08"
@@ -576,12 +576,12 @@
       "questionIds": {
         "easy": [
           "B01",
-          "B02",
+          "B05",
           "B03",
           "B04"
         ],
         "hard": [
-          "B05",
+          "B02",
           "B06",
           "B07",
           "B08"
@@ -613,14 +613,14 @@
       "questionIds": {
         "easy": [
           "WAW01",
-          "WAW02",
+          "WAW07",
           "WAW03",
-          "WAW04"
+          "WAW06"
         ],
         "hard": [
           "WAW05",
-          "WAW06",
-          "WAW07",
+          "WAW04",
+          "WAW02",
           "WAW08"
         ],
         "expert": [
@@ -649,7 +649,7 @@
       },
       "questionIds": {
         "easy": [
-          "OSL01",
+          "OSL07",
           "OSL02",
           "OSL03",
           "OSL04"
@@ -657,7 +657,7 @@
         "hard": [
           "OSL05",
           "OSL06",
-          "OSL07",
+          "OSL01",
           "OSL08"
         ],
         "expert": [
@@ -689,12 +689,12 @@
           "HEL01",
           "HEL02",
           "HEL03",
-          "HEL04"
+          "HEL07"
         ],
         "hard": [
           "HEL05",
           "HEL06",
-          "HEL07",
+          "HEL04",
           "HEL08"
         ],
         "expert": [
@@ -726,13 +726,13 @@
           "REY01",
           "REY02",
           "REY03",
-          "REY04"
+          "REY08"
         ],
         "hard": [
           "REY05",
           "REY06",
           "REY07",
-          "REY08"
+          "REY04"
         ],
         "expert": [
           "REY09",

@@ -116,8 +116,8 @@ describe('real city files', () => {
 
   test('catalog question IDs list 4 easy, 4 hard and 2 expert stops per city in city file order', () => {
     assert.deepEqual(cities[0].questionIds, {
-      easy: ['PAR01', 'PAR02', 'PAR03', 'PAR04'],
-      hard: ['PAR05', 'PAR06', 'PAR07', 'PAR08'],
+      easy: ['PAR01', 'PAR02', 'PAR03', 'PAR08'],
+      hard: ['PAR05', 'PAR06', 'PAR07', 'PAR04'],
       expert: ['PAR09', 'PAR10'],
     })
     for (const [index, city] of cities.entries()) {

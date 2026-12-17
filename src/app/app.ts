@@ -2,9 +2,9 @@ import type { Catalog, CatalogCity, Difficulty, Stop } from '../content/types.ts
 import { collection, earnedPieces, titleTotals } from '../game/logic/collection.ts'
 import { dailyStreak, hasDailyResult, utcDateOf } from '../game/logic/daily.ts'
 import { dailyChallenge, startDailyGame, type DailyChallenge, type DailyScore } from '../game/logic/dailyChallenge.ts'
-import { levelTimeLimitMs, startLevelGame, type GameState } from '../game/logic/game.ts'
+import { levelIsTimed, levelTimeLimitMs, startLevelGame, type GameState } from '../game/logic/game.ts'
 import { dealLevelGame, levelRoundProgress, levels } from '../game/logic/levelRounds.ts'
-import { isLevelUnlocked, levelStats, starsFor } from '../game/logic/playerProgress.ts'
+import { firstGameOpener, isLevelUnlocked, levelStats, starsFor } from '../game/logic/playerProgress.ts'
 import { dailyRewardSeries, type DailyRewardOffer } from '../game/logic/rewards.ts'
 import { routeErrorScreen } from '../game/render/playScreen.ts'
 import { plural, setLocale, t, type MessageKey } from '../i18n/index.ts'
@@ -404,6 +404,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
       catalog,
       lastPlayedCityId: dealtFrom.lastPlayedCity?.cityId ?? null,
       random: Math.random,
+      opener: firstGameOpener(dealtFrom, level),
     })
     void openGame(
       deal.questions.map((question) => question.cityId),
@@ -423,7 +424,8 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
           startedAtMs: nextGameStart(progress, Date.now()),
           progress,
           catalog,
-          untimed: session.settings.untimed,
+          // Easy has no countdown; Hard and Expert follow the setting.
+          untimed: session.settings.untimed || !levelIsTimed(level),
           random: Math.random,
         })
         return beginGame(game)
@@ -476,7 +478,7 @@ export function mountApp(root: HTMLElement, session: GameSession, catalog: Catal
         return {
           level,
           unlocked: isLevelUnlocked(progress, level),
-          timeLimitSeconds: levelTimeLimitMs(level) / 1000,
+          timeLimitSeconds: levelIsTimed(level) ? levelTimeLimitMs(level) / 1000 : null,
           round: levelRoundProgress(progress.levelRounds[level], level, catalog),
           stats,
           bestStars: stats.bestCorrect === null ? null : starsFor(stats.bestCorrect),

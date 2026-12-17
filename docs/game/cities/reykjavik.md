@@ -2,7 +2,7 @@
 
 **Trasa** — Hallgrímskirkja → pěší centrum → Harpa → Tjörnin → Austurvöllur → Starý přístav → Sæbraut a Höfði.
 **Pohlednice** — scéna REY01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby REY05 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr REY02 upraven podle přegenerované ilustrace 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby REY05 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr REY02 upraven podle přegenerované ilustrace 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (REY04 → Těžká, REY08 → Lehká); texty otázek beze změny.
 
 ## REY01 · Lehká
 
@@ -37,16 +37,16 @@
 - **After answering EN** — Harpa concert hall stands on the northern quay with its geometric glass skin.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Harpa_(concert_hall)>), [fotografický podklad](<https://www.harpa.is/en/welcome>)
 
-## REY04 · Lehká
+## REY08 · Lehká
 
-- **Místo CS / EN** — Na stezce u břehu Tjörnin / On the lakeside path by Tjörnin.
-- **Scéna** — Klidná hladina s labutěmi a kachnami, na travnatém břehu v popředí husy a mokrá dlážděná cesta, za vodou bílý kostel se zelenou střechou a štíhlou zelenou věží a řada barevných domů. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Labutě a kachny na klidné vodě, husy na travnatém břehu a za vodou bílý kostel se zelenou věží mezi barevnými domy / Swans and ducks on calm water, geese on a grassy bank and a white church with a green spire among colourful houses across the water.
-- **CS** — Jak se jmenuje malé jezero v centru Reykjavíku s labutěmi, kachnami a husami? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
-- **EN** — What is the small lake in the centre of Reykjavík with swans, ducks and geese called? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
-- **Po odpovědi CS** — Na jezírku Tjörnin plavou labutě a kachny a za vodou stojí bílý kostel Fríkirkjan se zelenou věží.
-- **After answering EN** — Swans and ducks swim on Tjörnin, with the white Fríkirkjan church and its green spire across the water.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tj%C3%B6rnin>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fr%C3%ADkirkjan_and_Tj%C3%B6rnin_lake.jpg>)
+- **Místo CS / EN** — U přístavního bazénu poblíž Geirsgaty / At the harbour basin by Geirsgata.
+- **Scéna** — Sevřený bazén s řadou pracovních lodí u mola, barevné dvoupatrové domy a sklady u Geirsgaty, v dálce kamenný vlnolam s majáčkem, v popředí balvany, nápisy mimo záběr.
+- **Popis scény CS / EN** — Dlouhé molo s rybářskými loděmi, řada barevných nízkých domů a kamenný vlnolam s majáčkem / A long fishing quay with a row of colourful low buildings and a stone breakwater with a small lighthouse.
+- **CS** — Kterou část reykjavického pobřeží poznáš podle sevřeného bazénu s rybářskými loděmi a nízkými domečky u mola? **Starý přístav** · Skarfabakki · Viðey · Nauthólsvík.
+- **EN** — Which Reykjavík waterfront area has a sheltered basin with fishing boats and low buildings along the quay? **Old Harbour** · Skarfabakki · Viðey · Nauthólsvík.
+- **Po odpovědi CS** — Ve Starém přístavu kotví lodě u nízkých domků podél mola.
+- **After answering EN** — The Old Harbour has boats tied beside the low buildings along its quay.
+- **Stabilní** · [Zdroj](<https://visitreykjavik.is/old-harbour>), [fotografický podklad](<https://visitreykjavik.is/old-harbour>)
 
 ## REY05 · Těžká
 
@@ -81,16 +81,16 @@
 - **After answering EN** — A statue of Jón Sigurðsson, leader of Iceland’s independence movement, stands in the middle of the Austurvöllur lawn.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Austurv%C3%B6llur>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Austurv%C3%B6llur_-_a_sunny_day.jpg>)
 
-## REY08 · Těžká
+## REY04 · Těžká
 
-- **Místo CS / EN** — U přístavního bazénu poblíž Geirsgaty / At the harbour basin by Geirsgata.
-- **Scéna** — Sevřený bazén s řadou pracovních lodí u mola, barevné dvoupatrové domy a sklady u Geirsgaty, v dálce kamenný vlnolam s majáčkem, v popředí balvany, nápisy mimo záběr.
-- **Popis scény CS / EN** — Dlouhé molo s rybářskými loděmi, řada barevných nízkých domů a kamenný vlnolam s majáčkem / A long fishing quay with a row of colourful low buildings and a stone breakwater with a small lighthouse.
-- **CS** — Kterou část reykjavického pobřeží poznáš podle sevřeného bazénu s rybářskými loděmi a nízkými domečky u mola? **Starý přístav** · Skarfabakki · Viðey · Nauthólsvík.
-- **EN** — Which Reykjavík waterfront area has a sheltered basin with fishing boats and low buildings along the quay? **Old Harbour** · Skarfabakki · Viðey · Nauthólsvík.
-- **Po odpovědi CS** — Ve Starém přístavu kotví lodě u nízkých domků podél mola.
-- **After answering EN** — The Old Harbour has boats tied beside the low buildings along its quay.
-- **Stabilní** · [Zdroj](<https://visitreykjavik.is/old-harbour>), [fotografický podklad](<https://visitreykjavik.is/old-harbour>)
+- **Místo CS / EN** — Na stezce u břehu Tjörnin / On the lakeside path by Tjörnin.
+- **Scéna** — Klidná hladina s labutěmi a kachnami, na travnatém břehu v popředí husy a mokrá dlážděná cesta, za vodou bílý kostel se zelenou střechou a štíhlou zelenou věží a řada barevných domů. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Labutě a kachny na klidné vodě, husy na travnatém břehu a za vodou bílý kostel se zelenou věží mezi barevnými domy / Swans and ducks on calm water, geese on a grassy bank and a white church with a green spire among colourful houses across the water.
+- **CS** — Jak se jmenuje malé jezero v centru Reykjavíku s labutěmi, kachnami a husami? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
+- **EN** — What is the small lake in the centre of Reykjavík with swans, ducks and geese called? **Tjörnin** · Mývatn · Þingvallavatn · Jökulsárlón.
+- **Po odpovědi CS** — Na jezírku Tjörnin plavou labutě a kachny a za vodou stojí bílý kostel Fríkirkjan se zelenou věží.
+- **After answering EN** — Swans and ducks swim on Tjörnin, with the white Fríkirkjan church and its green spire across the water.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tj%C3%B6rnin>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Fr%C3%ADkirkjan_and_Tj%C3%B6rnin_lake.jpg>)
 
 ## REY09 · Expert
 

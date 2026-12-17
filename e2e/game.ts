@@ -127,7 +127,7 @@ let seedings = 0
 const seededClockDays = ['2026-11-30', '2026-12-05', '2026-12-10']
 
 /**
- * The flight between two questions takes 2 s in the game (tokens.css); a test that does not look at it flies in 400 ms,
+ * The flight between two questions takes about 1.3 s in the game (tokens.css); a test that does not look at it flies in 400 ms,
  * as before, and gets no still picture with less motion, so the suite does not wait for every flight. A test of the
  * flight itself calls `realFlightTimes` first.
  */

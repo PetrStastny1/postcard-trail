@@ -311,16 +311,16 @@ test('a payment with coins is saved with the help in one write, and a reload nei
   assert.equal(save.saveGameCheckpoint(game), 'written')
   assert.ok(!writes.includes('wallet'), 'the checkpoint carries the payment, the wallet is not written')
   assert.equal(store.values.get('wallet'), walletBefore)
-  assert.equal(save.loadRewards().balance, 70)
+  assert.equal(save.loadRewards().balance, 72)
 
   const reloaded = new PlayerSave(store, 'tab-a', catalog)
-  assert.equal(reloaded.loadRewards().balance, 70)
+  assert.equal(reloaded.loadRewards().balance, 72)
   const resumed = reloaded.resumeGame()
   assert.ok(resumed)
   assert.equal(resumed.coinsSpent, 30)
-  assert.deepEqual(helpOffer(resumed, 'fiftyFifty', 70), { status: 'unavailable' })
-  assert.equal(reduceRun(resumed, { type: 'useFiftyFifty', round: 2, elapsedMs: 0, payment: { method: 'coins', balance: 70 } }).coinsSpent, 30)
-  assert.equal(new PlayerSave(store, 'tab-b', catalog).loadRewards().balance, 70)
+  assert.deepEqual(helpOffer(resumed, 'fiftyFifty', 72), { status: 'unavailable' })
+  assert.equal(reduceRun(resumed, { type: 'useFiftyFifty', round: 2, elapsedMs: 0, payment: { method: 'coins', balance: 72 } }).coinsSpent, 30)
+  assert.equal(new PlayerSave(store, 'tab-b', catalog).loadRewards().balance, 72)
 })
 
 test('paid helps stay paid when the game is discarded or replaced by a new game', () => {
@@ -333,7 +333,7 @@ test('paid helps stay paid when the game is discarded or replaced by a new game'
     if (ending === 'discard') assert.equal(save.discardGame(game), 'written')
     else save.startGame(levelGame('hard', 'g2'))
     assert.equal(stored(store, playerSaveKeys.wallet) !== undefined, true)
-    assert.equal(new PlayerSave(store, 'tab-b', catalog).loadRewards().balance, 70, ending)
+    assert.equal(new PlayerSave(store, 'tab-b', catalog).loadRewards().balance, 72, ending)
   }
 })
 
@@ -352,13 +352,13 @@ test('a discarded or replaced game stays stored with its payments while the wall
     if (ending === 'discard') assert.equal(save.discardGame(game), 'written')
     else save.startGame(levelGame('hard', 'g2'))
     assert.equal(save.loadActiveGame()?.gameId, ending === 'discard' ? undefined : 'g2', `${ending}: the session goes on without the game`)
-    assert.equal(save.loadRewards().balance, 70, ending)
+    assert.equal(save.loadRewards().balance, 72, ending)
     assert.equal(save.takeUnavailableNotice(), true)
     store.write = write
 
     const reloaded = new PlayerSave(store, 'tab-a', catalog)
     assert.equal(reloaded.loadActiveGame()?.gameId, 'g1', `${ending}: the stored game keeps the payment`)
-    assert.equal(reloaded.loadRewards().balance, 70, ending)
+    assert.equal(reloaded.loadRewards().balance, 72, ending)
   }
 })
 
@@ -559,7 +559,8 @@ test('a save of version 1 keeps all progress and settings, starts with 0 coins a
   assert.deepEqual(save.loadSettings(), { ...before.settings, traveller: 'fotografka' })
   assert.deepEqual(save.loadDailyScores(), before.dailyScores)
   assert.equal(save.formatNoticePending(), false)
-  assert.equal(save.loadRewards().balance, 0)
+  // The stored game's right answer already counts its coins.
+  assert.equal(save.loadRewards().balance, 2)
   assert.deepEqual(save.loadRewards().appearance, defaultAppearance)
   assert.equal(save.dailyRewardOffer('2026-12-04')?.day, 1)
 

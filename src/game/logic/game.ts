@@ -53,6 +53,14 @@ export function levelTimeLimitMs(level: Difficulty): number {
 }
 
 /**
+ * Easy plays without a countdown (Petr, 17. 12. 2026): the app starts its games untimed, as the "Untimed" setting does,
+ * so the timer and the +10 s help are hidden and the rewards stay the same. Hard and Expert keep their time.
+ */
+export function levelIsTimed(level: Difficulty): boolean {
+  return level !== 'easy'
+}
+
+/**
  * Starts the dealt level game. `stops` hold at least the dealt questions (the routes of the ten cities, in any order).
  * Choice orders are shuffled from `random` and kept in the state, except B09.
  */

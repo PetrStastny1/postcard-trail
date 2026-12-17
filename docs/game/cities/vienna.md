@@ -2,7 +2,7 @@
 
 **Trasa** — Stephansplatz → Graben → Hofburg → Ringstraße → Karlovo náměstí.
 **Pohlednice** — scéna VIE01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby VIE10 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: VIE10. Ilustrace všech deseti zastávek porovnány s texty 2. 12. 2026, popisy scén VIE04, VIE05 a VIE06 upraveny podle nich, u VIE05 otázka v jednotném čísle a věty po odpovědi VIE04 a VIE05, u VIE06 správná volba Budova parlamentu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby VIE10 ověřeny týž den. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: VIE10. Ilustrace všech deseti zastávek porovnány s texty 2. 12. 2026, popisy scén VIE04, VIE05 a VIE06 upraveny podle nich, u VIE05 otázka v jednotném čísle a věty po odpovědi VIE04 a VIE05, u VIE06 správná volba Budova parlamentu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (VIE03 → Těžká, VIE08 → Lehká); texty otázek beze změny.
 
 ## VIE01 · Lehká
 
@@ -26,16 +26,16 @@
 - **After answering EN** — In a Viennese café, Sachertorte is served with whipped cream and has an apricot layer inside.
 - **Stabilní** · [Zdroj](<https://www.wien.info/en/dine-drink/viennese-cuisine/recipes/sweets-desserts/sachertorte-357042>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Sachertorte_DSC03027_retouched.jpg>).
 
-## VIE03 · Lehká
+## VIE08 · Lehká
 
-- **Místo CS / EN** — V pěší zóně mezi Grabenem a Petersplatzem / In the pedestrian area between Graben and Petersplatz.
-- **Scéna** — Pěší vyústění s morovým sloupem v plném měřítku v ose pěší ulice, zlaté figury nad sochařskými oblaky.
-- **Popis scény CS / EN** — Kamenný sloup s oblaky a zlatými postavami uprostřed pěší zóny / A stone column with clouds and gilded figures in the middle of a pedestrian street.
-- **CS** — Kterou vídeňskou ulici poznáš podle bílého morového sloupu s pozlacenými postavami v pěší zóně? **Graben** · Kärntner Straße · Mariahilfer Straße · Ringstraße.
-- **EN** — Which Vienna street has a white plague column with gilded figures in its pedestrian area? **Graben** · Kärntner Straße · Mariahilfer Straße · Ringstraße.
-- **Po odpovědi CS** — Uprostřed Grabenu vystupuje mezi fasádami morový sloup.
-- **After answering EN** — The plague column rises between the buildings along Graben.
-- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Plague_Column,_Vienna>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Wien_Graben_Pests%C3%A4ule_Ostseite.jpg>)
+- **Místo CS / EN** — U rohu Opernringu při pohledu přes ulici / From the Opernring corner across the street.
+- **Scéna** — Dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní / A long arcade across the front loggia with two riders above it.
+- **CS** — Kterou stavbu máš před sebou? **Vídeňská státní opera** · Volksoper · Theater an der Wien · Burgtheater.
+- **EN** — Which building is in front of you? **Vienna State Opera** · Volksoper · Theater an der Wien · Burgtheater.
+- **Po odpovědi CS** — U rohu Opernringu při pohledu přes ulici je dobře vidět dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní.
+- **After answering EN** — From the Opernring corner across the street, you can see a long arcade across the front loggia with two riders above it.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Vienna_State_Opera>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Wiener_Staatsoper_Front.jpg>)
 
 ## VIE04 · Lehká
 
@@ -81,16 +81,16 @@
 - **After answering EN** — Outside City Hall on the Ringstraße, you can see a wide façade with a slender central tower and smaller side spires.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Vienna_City_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Wien_Rathaus_hochauflösend.jpg>)
 
-## VIE08 · Těžká
+## VIE03 · Těžká
 
-- **Místo CS / EN** — U rohu Opernringu při pohledu přes ulici / From the Opernring corner across the street.
-- **Scéna** — Dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní / A long arcade across the front loggia with two riders above it.
-- **CS** — Kterou stavbu máš před sebou? **Vídeňská státní opera** · Volksoper · Theater an der Wien · Burgtheater.
-- **EN** — Which building is in front of you? **Vienna State Opera** · Volksoper · Theater an der Wien · Burgtheater.
-- **Po odpovědi CS** — U rohu Opernringu při pohledu přes ulici je dobře vidět dlouhá řada oblouků v přední lodžii a dvě sochy jezdců nad ní.
-- **After answering EN** — From the Opernring corner across the street, you can see a long arcade across the front loggia with two riders above it.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Vienna_State_Opera>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Wiener_Staatsoper_Front.jpg>)
+- **Místo CS / EN** — V pěší zóně mezi Grabenem a Petersplatzem / In the pedestrian area between Graben and Petersplatz.
+- **Scéna** — Pěší vyústění s morovým sloupem v plném měřítku v ose pěší ulice, zlaté figury nad sochařskými oblaky.
+- **Popis scény CS / EN** — Kamenný sloup s oblaky a zlatými postavami uprostřed pěší zóny / A stone column with clouds and gilded figures in the middle of a pedestrian street.
+- **CS** — Kterou vídeňskou ulici poznáš podle bílého morového sloupu s pozlacenými postavami v pěší zóně? **Graben** · Kärntner Straße · Mariahilfer Straße · Ringstraße.
+- **EN** — Which Vienna street has a white plague column with gilded figures in its pedestrian area? **Graben** · Kärntner Straße · Mariahilfer Straße · Ringstraße.
+- **Po odpovědi CS** — Uprostřed Grabenu vystupuje mezi fasádami morový sloup.
+- **After answering EN** — The plague column rises between the buildings along Graben.
+- **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Plague_Column,_Vienna>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Wien_Graben_Pests%C3%A4ule_Ostseite.jpg>)
 
 ## VIE09 · Expert
 

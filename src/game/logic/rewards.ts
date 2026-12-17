@@ -92,13 +92,24 @@ export function coinBreakdown(coins: GameCoins): CoinBreakdown {
  * The balance, never below 0. `activeGame` is the stored unfinished game: its payments count at once, because they are
  * saved with the game and reach `helpSpent` only when the game ends.
  */
-export function walletBalance(wallet: Wallet, activeGame: { gameId: string; coinsSpent: number } | null): number {
+/**
+ * The balance. The coins of each right answer of the active game count at once, before the game is credited (the
+ * player sees them land in the bar); once the game is credited under its ID they count from there only, so the summary
+ * total and the balance stay the same as before.
+ */
+export function walletBalance(wallet: Wallet, activeGame: { gameId: string; coinsSpent: number; correct?: number } | null): number {
   const earned = Object.values(wallet.earned).reduce((sum, coins) => sum + coinBreakdown(coins).total, 0)
   const claimed = Object.values(wallet.dailyClaims).reduce((sum, claim) => sum + claim.coins, 0)
   const bought = Object.values(wallet.purchases).reduce((sum, price) => sum + price, 0)
   const settledHelp = Object.values(wallet.helpSpent).reduce((sum, coins) => sum + coins, 0)
   const activeHelp = activeGame === null ? 0 : Math.max(0, activeGame.coinsSpent - (wallet.helpSpent[activeGame.gameId] ?? 0))
-  return Math.max(0, earned + claimed - bought - settledHelp - activeHelp)
+  const activeAnswers = activeGame === null || activeGame.gameId in wallet.earned ? 0 : (activeGame.correct ?? 0) * coinsPerCorrectAnswer
+  return Math.max(0, earned + claimed + activeAnswers - bought - settledHelp - activeHelp)
+}
+
+/** The coins of the right answers alone, for a game that ends without completion: they were in the balance already. */
+export function answerCoins(correct: number): GameCoins {
+  return { answers: correct * coinsPerCorrectAnswer, stars: 0, pieces: 0, unlock: 0, doubled: false }
 }
 
 export function mergeGameCoins(a: GameCoins, b: GameCoins): GameCoins {

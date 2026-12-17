@@ -226,8 +226,8 @@ test('without reduced motion the check does find the motion', async ({ page }) =
   await expect(expectNoLongMotion(page, 'title')).rejects.toThrow(/title-shot/)
 })
 
-// Petr, 14. 12. 2026: the flight is slow enough to see where it goes, and a tap skips it.
-test('without reduced motion the plane flies for 1.3 s, holds 0.7 s on the destination, whose name stands out, and a tap skips the rest', async ({ page }) => {
+// Petr, 14. 12. 2026: the flight is slow enough to see where it goes, and a tap skips it; 17. 12. 2026 shorter.
+test('without reduced motion the plane flies for 0.7 s, holds 0.6 s on the destination, whose name stands out, and a tap skips the rest', async ({ page }) => {
   await realFlightTimes(page)
   await seedGame(page, levelGame())
   await page.goto('/')
@@ -242,7 +242,7 @@ test('without reduced motion the plane flies for 1.3 s, holds 0.7 s on the desti
     const hold = document.querySelector('.flight')?.getAnimations()[0]
     return { travel: travel?.effect?.getComputedTiming().duration, easing: travel?.effect?.getTiming().easing, hold: hold?.effect?.getComputedTiming().duration }
   })
-  expect(timing).toEqual({ travel: 1300, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', hold: 700 })
+  expect(timing).toEqual({ travel: 700, easing: 'cubic-bezier(0.45, 0, 0.55, 1)', hold: 600 })
   await expect(flight).toHaveClass(/is-arrived/)
   await expect(flight.locator('.flight-name[data-to]')).toHaveText('London')
   await flight.click()
@@ -375,10 +375,10 @@ for (const { name, viewport, deviceScaleFactor } of [
     test.use({ viewport, deviceScaleFactor })
 
     test('the line behind the plane has only the small gaps of its dashes, during the flight and on arrival', async ({ page }) => {
-      await flyLondonToRome(page, 1000)
+      await flyLondonToRome(page, 500)
       expect(await longestGapInFlightLine(page)).toBeLessThan(12)
       await page.evaluate(() => {
-        for (const animation of document.querySelector('.flight')?.getAnimations({ subtree: true }) ?? []) animation.currentTime = 1300
+        for (const animation of document.querySelector('.flight')?.getAnimations({ subtree: true }) ?? []) animation.currentTime = 700
       })
       expect(await longestGapInFlightLine(page)).toBeLessThan(12)
     })

@@ -593,38 +593,10 @@
     var(--focus-halo-b);
 }
 
-/* The number stays for the keys 1–4; the landmark takes its place on the enamel. */
+/* The number stays for the keys 1–4; the enamel shows the plain name, with the first column kept empty so the name stays
+   centred between it and the mark. */
 .play .choice-key {
   display: none;
-}
-
-.choice-icon {
-  grid-column: 1;
-  width: var(--enamel-icon);
-  height: calc(var(--enamel-icon) * 0.85);
-  background: var(--enamel-text);
-  -webkit-mask: center / contain no-repeat;
-  mask: center / contain no-repeat;
-}
-
-.choice-icon[data-icon='castle'] {
-  -webkit-mask-image: url('/premium/icon-castle.webp');
-  mask-image: url('/premium/icon-castle.webp');
-}
-
-.choice-icon[data-icon='wheel'] {
-  -webkit-mask-image: url('/premium/icon-wheel.webp');
-  mask-image: url('/premium/icon-wheel.webp');
-}
-
-.choice-icon[data-icon='domes'] {
-  -webkit-mask-image: url('/premium/icon-domes.webp');
-  mask-image: url('/premium/icon-domes.webp');
-}
-
-.choice-icon[data-icon='towers'] {
-  -webkit-mask-image: url('/premium/icon-towers.webp');
-  mask-image: url('/premium/icon-towers.webp');
 }
 
 .play .choice-label {
@@ -638,7 +610,7 @@
   margin: 0;
 }
 
-/* A long name gives up the landmark first, then the room it kept on the right. */
+/* A long name gives up the room the columns keep on both sides. */
 /* The engraved serif is wide: a long name switches to the text face, which the fit of play.css measures the same way. */
 .play:is([data-tiles='compact'], [data-tiles='bare'], [data-tiles='tight']) .play-button.choice {
   font-family: var(--font-text);
@@ -649,10 +621,6 @@
 .play:is([data-tiles='bare'], [data-tiles='tight']) .play-button.choice {
   grid-template-columns: 0 minmax(0, 1fr) var(--glyph);
   gap: var(--space-1);
-}
-
-.play:is([data-tiles='bare'], [data-tiles='tight']) .choice-icon {
-  display: none;
 }
 
 /* Locked while the scene loads: the enamel dims, the text stays far above AA. */
@@ -691,10 +659,6 @@
 
 .play[data-state='result'] :is(.is-correct, .is-wrong) .choice-mark {
   display: block;
-}
-
-.play[data-state='result'] :is(.is-correct, .is-wrong) .choice-icon {
-  visibility: hidden;
 }
 
 .play .play-button.choice.is-removed {
@@ -1335,9 +1299,6 @@
     line-height: 1.05;
   }
 
-  .play .choice-icon {
-    display: none;
-  }
 }
 
 /* A narrow phone gives the choices the full width; the bar keeps the coins and the postcards. */
@@ -1650,9 +1611,6 @@
     font-size: var(--type-choice);
   }
 
-  .play .choice-icon {
-    display: none;
-  }
 
   .play .choice-mark {
     margin-left: var(--space-1);

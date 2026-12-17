@@ -2,7 +2,7 @@
 
 **Trasa** — Martovo pole → Trocadéro → Invalidovna → Place de la Concorde → Tuilerie → Île de la Cité → levý břeh.
 **Pohlednice** — scéna PAR01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby PAR01 a PAR03 ověřeny týž den. Záběry PAR03, PAR04, PAR09 a PAR10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr PAR03 upraven podle přegenerované ilustrace a věta po odpovědi PAR07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby PAR01 a PAR03 ověřeny týž den. Záběry PAR03, PAR04, PAR09 a PAR10 upraveny podle finálních ilustrací a ověřeny 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Záběr PAR03 upraven podle přegenerované ilustrace a věta po odpovědi PAR07 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (PAR04 → Těžká, PAR08 → Lehká); texty otázek beze změny.
 
 ## PAR01 · Lehká
 
@@ -37,16 +37,16 @@
 - **After answering EN** — From the quay, you can see the Seine with a tour boat and the Pont d’Iéna, its piers decorated with eagles, leading to the tall iron tower on the far bank.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Seine>), [Marna u Paříže](<https://en.wikipedia.org/wiki/Marne_(river)>), [Bièvre v Paříži](<https://en.wikipedia.org/wiki/Bi%C3%A8vre_(river)>), [Oisa u Paříže](<https://en.wikipedia.org/wiki/Oise_(river)>), [Pont d’Iéna](<https://en.wikipedia.org/wiki/Pont_d%27I%C3%A9na>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Bateau_Mouche_on_river_Seine_near_the_Pont_d'Iéna_and_Eiffel_Tower_in_Paris,_France.jpg>)
 
-## PAR04 · Lehká
+## PAR08 · Lehká
 
-- **Místo CS / EN** — Na příjezdové cestě k Invalidovně / On the approach to Les Invalides.
-- **Scéna** — Zlatá kupole nad světlým průčelím. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Zlatá kupole nad světlým průčelím / A gilded dome over a pale façade.
-- **CS** — Který pařížský komplex poznáš podle pozlacené kupole nad velkým nádvořím? **Invalidovna** · Panthéon · Sainte-Chapelle · Palác ve Versailles.
-- **EN** — Which Paris complex has this gilded dome above a broad courtyard? **Les Invalides** · Panthéon · Sainte-Chapelle · Palace of Versailles.
-- **Po odpovědi CS** — Z příjezdové cesty k Invalidovně dominuje výhledu zlatá kupole kostela.
-- **After answering EN** — From the approach to Les Invalides, the gilded church dome dominates the view.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Les_Invalides>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Paris_7e_-_Place_Vauban,_vue_sur_l%27H%C3%B4tel_des_Invalides.jpg>)
+- **Místo CS / EN** — Na nádvoří Cour Napoléon / In the Cour Napoléon.
+- **Scéna** — Velká skleněná pyramida obklopená palácovými křídly. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Velká skleněná pyramida obklopená palácovými křídly / A large glass pyramid surrounded by palace wings.
+- **CS** — Kterou stavbu máš před sebou? **Louvre** · Musée d’Orsay · Centre Pompidou · Petit Palais.
+- **EN** — Which building is in front of you? **Louvre** · Musée d’Orsay · Centre Pompidou · Petit Palais.
+- **Po odpovědi CS** — Na nádvoří Cour Napoléon je dobře vidět velká skleněná pyramida obklopená palácovými křídly.
+- **After answering EN** — In the Cour Napoléon, you can see a large glass pyramid surrounded by palace wings.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Louvre_Pyramid>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Louvre_Pyramid_and_Cour_Napol%C3%A9on%2C_Paris.jpg>)
 
 ## PAR05 · Těžká
 
@@ -81,16 +81,16 @@
 - **After answering EN** — In the Tuileries, you can see a straight avenue, formal beds and an octagonal pool in line.
 - **Stabilní** · [Místní či oficiální zdroj](<https://musee.louvre.fr/en/explore/the-palace/from-royal-garden-to-public-park>), [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tuileries_Garden>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Grand_Bassin_Octogonal_Jardin_Tuileries_Paris_1.jpg>)
 
-## PAR08 · Těžká
+## PAR04 · Těžká
 
-- **Místo CS / EN** — Na nádvoří Cour Napoléon / In the Cour Napoléon.
-- **Scéna** — Velká skleněná pyramida obklopená palácovými křídly. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Velká skleněná pyramida obklopená palácovými křídly / A large glass pyramid surrounded by palace wings.
-- **CS** — Kterou stavbu máš před sebou? **Louvre** · Musée d’Orsay · Centre Pompidou · Petit Palais.
-- **EN** — Which building is in front of you? **Louvre** · Musée d’Orsay · Centre Pompidou · Petit Palais.
-- **Po odpovědi CS** — Na nádvoří Cour Napoléon je dobře vidět velká skleněná pyramida obklopená palácovými křídly.
-- **After answering EN** — In the Cour Napoléon, you can see a large glass pyramid surrounded by palace wings.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Louvre_Pyramid>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Louvre_Pyramid_and_Cour_Napol%C3%A9on%2C_Paris.jpg>)
+- **Místo CS / EN** — Na příjezdové cestě k Invalidovně / On the approach to Les Invalides.
+- **Scéna** — Zlatá kupole nad světlým průčelím. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Zlatá kupole nad světlým průčelím / A gilded dome over a pale façade.
+- **CS** — Který pařížský komplex poznáš podle pozlacené kupole nad velkým nádvořím? **Invalidovna** · Panthéon · Sainte-Chapelle · Palác ve Versailles.
+- **EN** — Which Paris complex has this gilded dome above a broad courtyard? **Les Invalides** · Panthéon · Sainte-Chapelle · Palace of Versailles.
+- **Po odpovědi CS** — Z příjezdové cesty k Invalidovně dominuje výhledu zlatá kupole kostela.
+- **After answering EN** — From the approach to Les Invalides, the gilded church dome dominates the view.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Les_Invalides>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Paris_7e_-_Place_Vauban,_vue_sur_l%27H%C3%B4tel_des_Invalides.jpg>)
 
 ## PAR09 · Expert
 

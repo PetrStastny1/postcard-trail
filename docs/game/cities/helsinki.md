@@ -2,7 +2,7 @@
 
 **Trasa** — Senátní náměstí → tržiště → Katajanokka → Esplanadi → hlavní nádraží → Töölönlahti.
 **Pohlednice** — scéna HEL01.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby HEL01 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi HEL01 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby HEL01 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Věta po odpovědi HEL01 upravena 3. 12. 2026. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (HEL04 → Těžká, HEL07 → Lehká); texty otázek beze změny.
 
 ## HEL01 · Lehká
 
@@ -37,16 +37,16 @@
 - **After answering EN** — From Helsinki’s harbour, the Gulf of Finland opens into the Baltic Sea.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Gulf_of_Finland>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Ryss%C3%A4nsaari_Island_in_front_of_Helsinki.jpg>)
 
-## HEL04 · Lehká
+## HEL07 · Lehká
 
-- **Místo CS / EN** — Na nábřeží s výhledem ke Katajanokce / On the quay looking towards Katajanokka.
-- **Scéna** — Z dlážděného nábřeží šikmý pohled podél mola směrem ke Katajanokce. Řady stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody. V popředí kavárenský stolek s proutěnými židlemi.
-- **Popis scény CS / EN** — Dlážděné prostranství se stánky a moly hned u moře / A paved space beside the sea, lined with stalls and ferry quays.
-- **CS** — Které helsinské náměstí máš před sebou? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
-- **EN** — Which Helsinki square is in front of you? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
-- **Po odpovědi CS** — Na Kauppatori končí řady stánků přímo u přístavních mol.
-- **After answering EN** — At Kauppatori, the market stalls run right up to the harbour quays.
-- **Stabilní** · [Zdroj](<https://www.myhelsinki.fi/places/market-square/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Market_Square_in_Helsinki,_Finland,_2024_May.jpg>).
+- **Místo CS / EN** — Při příchodu k nádraží / Approaching the railway station.
+- **Scéna** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle štíhlá věž s hodinami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle něj věž s hodinami / A granite entrance under a great arch between pairs of large figures holding round lamps, with a clock tower beside it.
+- **CS** — Kterou stavbu máš před sebou? Helsinská radnice · **Hlavní nádraží Helsinky** · Národní divadlo · Finská národní galerie.
+- **EN** — Which building is in front of you? Helsinki City Hall · **Helsinki Central Station** · Finnish National Theatre · Finnish National Gallery.
+- **Po odpovědi CS** — Při příchodu k nádraží je dobře vidět granitový nádražní vstup mezi páry mohutných soch s kulovými lampami.
+- **After answering EN** — Approaching the railway station, you can see a granite station entrance between pairs of large figures holding round lamps.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Helsinki_Central_Station>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:HelsinkiStationEntranceAndClockTower.jpg>)
 
 ## HEL05 · Těžká
 
@@ -70,16 +70,16 @@
 - **After answering EN** — On the straight pedestrian axis of the park, you can see a straight pedestrian avenue with raised beds and urban façades on either side.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Esplanadi>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Esplanadin_puisto_2020.jpg>)
 
-## HEL07 · Těžká
+## HEL04 · Těžká
 
-- **Místo CS / EN** — Při příchodu k nádraží / Approaching the railway station.
-- **Scéna** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle štíhlá věž s hodinami. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Granitový vstup pod velkým obloukem mezi páry mohutných soch s kulovými lampami, vedle něj věž s hodinami / A granite entrance under a great arch between pairs of large figures holding round lamps, with a clock tower beside it.
-- **CS** — Kterou stavbu máš před sebou? Helsinská radnice · **Hlavní nádraží Helsinky** · Národní divadlo · Finská národní galerie.
-- **EN** — Which building is in front of you? Helsinki City Hall · **Helsinki Central Station** · Finnish National Theatre · Finnish National Gallery.
-- **Po odpovědi CS** — Při příchodu k nádraží je dobře vidět granitový nádražní vstup mezi páry mohutných soch s kulovými lampami.
-- **After answering EN** — Approaching the railway station, you can see a granite station entrance between pairs of large figures holding round lamps.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Helsinki_Central_Station>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:HelsinkiStationEntranceAndClockTower.jpg>)
+- **Místo CS / EN** — Na nábřeží s výhledem ke Katajanokce / On the quay looking towards Katajanokka.
+- **Scéna** — Z dlážděného nábřeží šikmý pohled podél mola směrem ke Katajanokce. Řady stánků s oranžovými plachtami těsně u mola s přívozy. V záběru ukázat, že stánky stojí na souvislém otevřeném prostranství u vody. V popředí kavárenský stolek s proutěnými židlemi.
+- **Popis scény CS / EN** — Dlážděné prostranství se stánky a moly hned u moře / A paved space beside the sea, lined with stalls and ferry quays.
+- **CS** — Které helsinské náměstí máš před sebou? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
+- **EN** — Which Helsinki square is in front of you? Senaatintori · **Kauppatori** · Rautatientori · Kansalaistori.
+- **Po odpovědi CS** — Na Kauppatori končí řady stánků přímo u přístavních mol.
+- **After answering EN** — At Kauppatori, the market stalls run right up to the harbour quays.
+- **Stabilní** · [Zdroj](<https://www.myhelsinki.fi/places/market-square/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Market_Square_in_Helsinki,_Finland,_2024_May.jpg>).
 
 ## HEL08 · Těžká
 

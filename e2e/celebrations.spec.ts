@@ -4,6 +4,7 @@ import { correctChoice, expectState, savedGame, seededStops, seedStorage, startP
 // FEEL § Oslavy: the moments after an answer, the last five seconds, and what less motion leaves of them.
 
 const coins = (page: Page) => page.locator('.game-coins-value')
+const hudCoins = (page: Page) => page.locator('.hud-stat[data-stat="coins"] .hud-value')
 const timerValue = (page: Page) => page.locator('.timer-value')
 
 /** Animations and transitions of the page still running that last longer than 100 ms (brief §8, A13). */
@@ -18,16 +19,19 @@ function longMotion(page: Page): Promise<string[]> {
   })
 }
 
-test('a right answer is saved at once, while its coins count in the game only once they have flown into the counter', async ({ page }) => {
+// Petr, 17. 12. 2026: the coins of a right answer fly from the tile into the balance of the bar, which runs up at once.
+test('a right answer is saved at once, and its coins fly into the balance of the bar, which runs up as they land', async ({ page }) => {
   await startParis(page)
   // Before the answer nothing of the celebration is on the page: no layer piece, no counter, no marker ahead.
   await expect(page.locator('.celebration')).toBeEmpty()
   await expect(page.locator('.game-coins')).toBeHidden()
   await expect(page.locator('.trail-stop.is-next')).toHaveCount(0)
+  await expect(hudCoins(page)).toHaveText('0')
+  await expect(page.locator('.hud-stat[data-stat="coins"]')).toHaveAttribute('title', /^Coins: 0\./)
 
   await correctChoice(page, seededStops[0]).click()
-  const atAnswer = await page.evaluate((key) => ({ shown: document.querySelector('.game-coins-value')?.textContent, saved: localStorage.getItem(key) }), storageKey('active-game'))
-  expect(atAnswer.shown, 'the counter waits for the coins').toBe('0')
+  const atAnswer = await page.evaluate((key) => ({ shown: document.querySelector('.hud-stat[data-stat="coins"] .hud-value')?.textContent, saved: localStorage.getItem(key) }), storageKey('active-game'))
+  expect(atAnswer.shown, 'the balance waits for the coins').toBe('0')
   const saved = JSON.parse(atAnswer.saved ?? '{}') as { data: { game: { results: { outcome: string }[] } } }
   expect(saved.data.game.results.map((entry) => entry.outcome), 'the answer is saved before any animation ends').toEqual(['correct'])
   await expect(page.locator('.celebration .cheer')).toHaveText('Correct!')
@@ -35,9 +39,17 @@ test('a right answer is saved at once, while its coins count in the game only on
   await expect(page.locator('.celebration .confetto')).not.toHaveCount(0)
   // The layer never takes input: Next works while it plays.
   await expect(page.locator('.celebration')).toHaveCSS('pointer-events', 'none')
+  // The coins fly towards the balance of the bar, above the choices.
+  const [coinTop, hudBottom] = await Promise.all([
+    page.locator('.celebration .flying-coin').first().evaluate((node) => node.getBoundingClientRect().top),
+    page.locator('.hud-stat[data-stat="coins"]').evaluate((node) => node.getBoundingClientRect().bottom),
+  ])
+  expect(coinTop).toBeGreaterThan(hudBottom)
 
+  await expect(hudCoins(page)).toHaveText('2')
+  await expect(page.locator('.hud-stat[data-stat="coins"]')).toHaveAttribute('title', /^Coins: 2\./)
+  // The chip of the game shows the coins this game earned, and a screen reader gets the number at once.
   await expect(coins(page)).toHaveText('2')
-  // A screen reader gets the final number at once, from the hidden text beside the shown one.
   await expect(page.locator('.game-coins .visually-hidden').last()).toHaveText('2')
   await expect(page.locator('.trail-stop.is-next')).toHaveCount(1)
   await expect(page.locator('.celebration')).toBeEmpty()
@@ -85,6 +97,7 @@ for (const [mode, setting] of [
       await correctChoice(page, seededStops[0]).click()
       await expectState(page, 'result')
       expect(await coins(page).textContent()).toBe('2')
+      expect(await hudCoins(page).textContent(), 'the balance of the bar changes at once, with no coins flying').toBe('2')
       await expect(page.locator('.celebration')).toBeEmpty()
       await expect(page.locator('.trail-stop.is-next')).toHaveCount(1)
       await expect(page.locator('.choice.is-correct')).toHaveCSS('animation-name', 'none')

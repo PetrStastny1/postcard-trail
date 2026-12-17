@@ -9,8 +9,8 @@ const settingsIn = (locale: 'en' | 'cs') => ({ locale, soundEnabled: false, volu
 /** A player with postcards, a silver stamp and a complete card in Rome. */
 const progress = {
   'legacy-postcards': ['london', 'paris', 'rome'],
-  'correct-questions': ['ROM02', 'ROM03', 'ROM05', 'ROM06', 'ROM09', 'ROM10', 'P05', 'P06'],
-  'played-questions': ['PAR03', 'ROM02', 'ROM03', 'ROM05', 'ROM06', 'ROM09', 'ROM10', 'P05', 'P06'],
+  'correct-questions': ['ROM06', 'ROM07', 'ROM05', 'ROM02', 'ROM09', 'ROM10', 'P04', 'P06'],
+  'played-questions': ['PAR03', 'ROM06', 'ROM07', 'ROM05', 'ROM02', 'ROM09', 'ROM10', 'P04', 'P06'],
   'unlocked-levels': ['easy', 'hard', 'expert'],
   'route-migration': { formatNoticePending: false },
 }

@@ -8,7 +8,6 @@ import { summaryClose } from './screens.ts'
 type Press = (target: Locator) => Promise<void>
 type Size = { width: number; height: number }
 
-const timer = (page: Page) => page.locator('.timer-value')
 const pause = (page: Page, name = 'Paused') => page.getByRole('dialog', { name })
 const choiceLabels = (page: Page) => page.locator('.choice-label').allTextContents()
 
@@ -85,25 +84,24 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   await expect(page.locator('.result-word')).toHaveText('Not quite')
   await next()
 
-  // 3: +10 s adds ten seconds to the 25 s of Easy, then correct.
+  // 3: Easy has no countdown (Petr, 17. 12. 2026): no time and no +10 s, then correct.
   await expectState(page, 'question')
-  await expect(timer(page)).toHaveText('25 s')
-  await press(page.locator('[data-lifeline="time"]'))
-  await expect(timer(page)).toHaveText('35 s')
+  await expect(page.locator('.timer')).toBeHidden()
+  await expect(page.locator('[data-lifeline="time"]')).toBeHidden()
   await answer(page, 'correct', 'en', press)
   await next()
 
-  // 4: the controlled clock runs the whole time out.
+  // 4: the controlled clock runs far past the 25 s of a timed question, and nothing times out; then a wrong answer.
   await expectState(page, 'question')
-  await page.clock.runFor((await savedGame(page)).remainingMs)
-  await expectState(page, 'result')
-  await expect(page.locator('.result-word')).toHaveText('Time’s up')
+  await page.clock.runFor(60_000)
+  await expectState(page, 'question')
+  await answer(page, 'wrong', 'en', press)
+  await expect(page.locator('.result-word')).toHaveText('Not quite')
   await next()
 
   // 5: the question survives a turn of the phone, a reload and a language switch in the pause.
   await expectState(page, 'question')
   await page.clock.runFor(3_000)
-  await expect(timer(page)).toHaveText('22 s')
   const order = await choiceLabels(page)
   const { stop: stop5, question: question5 } = await currentQuestion(page)
   if (turn) {
@@ -112,17 +110,13 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
     await expect(page.locator('.play-main')).toHaveCSS('grid-template-columns', /^[\d.]+px [\d.]+px$/)
     await playLaidOut(page)
     await expectState(page, 'question')
-    await expect(timer(page)).toHaveText('22 s')
     expect(await choiceLabels(page)).toEqual(order)
     await expectPlayLayout(page, 'landscape question')
-    // The time keeps running after the turn.
     await page.clock.runFor(1_000)
-    await expect(timer(page)).toHaveText('21 s')
     await page.setViewportSize(turn)
     await expect(page.locator('.play-main')).toHaveCSS('grid-template-columns', /^[\d.]+px$/)
     await playLaidOut(page)
     await expectState(page, 'question')
-    await expect(timer(page)).toHaveText('21 s')
     expect(await choiceLabels(page)).toEqual(order)
     await expectPlayLayout(page, 'portrait question after the turn')
   }
@@ -133,7 +127,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   await expect(page.locator('.question')).toHaveText(stop5.question.en)
   expect(await choiceLabels(page)).toEqual(order)
   expect((await savedGame(page)).remainingMs).toBe(remaining5)
-  await expect(timer(page)).toHaveText(`${Math.ceil(remaining5 / 1000)} s`)
+  await expect(page.locator('.timer')).toBeHidden()
 
   await press(pause(page).getByRole('button', { name: 'Settings' }))
   await press(page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name: 'Čeština' }))
@@ -189,7 +183,7 @@ async function playFirstGameThroughTheUi(page: Page, { press, turn }: FlowOption
   await press(page.getByRole('button', { name: 'Levels' }))
   const level = (name: string) => page.locator('.level-card').filter({ has: page.getByRole('heading', { name }) })
   await expect(level('Easy')).toContainText('best 6/10')
-  await expect(level('Easy')).toContainText('round 1 · 10 of 80 · 1 game')
+  await expect(level('Easy')).toContainText('No time limit · round 1 · 10 of 80 · 1 game')
   await expect(level('Hard').getByRole('button', { name: 'Play' })).toBeVisible()
   await expect(level('Expert')).toContainText('Unlocks after a Hard game with 2 ★')
   await expect(level('Expert').getByRole('button')).toHaveCount(0)

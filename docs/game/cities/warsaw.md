@@ -2,7 +2,7 @@
 
 **Trasa** — Plac Defilad → Saská zahrada → Krakowskie Przedmieście → Staré Město → Barbakan.
 **Pohlednice** — scéna WAW08.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Ilustrace všech deseti zastávek porovnány s texty 2. 12. 2026, místo a popis scény WAW05 a popisy scén WAW06 a WAW10 upraveny podle nich; otázka a popis scény WAW07 bez slova sloup, chybná volba WAW10 Fort Bema místo pevnosti Modlin mimo Varšavu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Ilustrace všech deseti zastávek porovnány s texty 2. 12. 2026, místo a popis scény WAW05 a popisy scén WAW06 a WAW10 upraveny podle nich; otázka a popis scény WAW07 bez slova sloup, chybná volba WAW10 Fort Bema místo pevnosti Modlin mimo Varšavu. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (WAW02 → Těžká, WAW07 → Lehká, WAW04 → Těžká, WAW06 → Lehká); texty otázek beze změny.
 
 ## WAW01 · Lehká
 
@@ -15,16 +15,16 @@
 - **After answering EN** — On Plac Defilad, you can see the stepped Palace of Culture tower with clocks and a tall spire.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Palace_of_Culture_and_Science>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Pałac_Kultury_i_Nauki_24-05-2026.jpg>)
 
-## WAW02 · Lehká
+## WAW07 · Lehká
 
-- **Místo CS / EN** — Na hlavní ose městské zahrady / On the main axis of the city garden.
-- **Scéna** — Z pěší osy ukázat tvarem charakteristickou širokou vyvýšenou mísu kašny s kruhovou spodní nádrží, rovnou alej a světlé zahradní sochy po jejích stranách. Zůstat mimo osu památníku ze zastávky WAW03.
-- **Popis scény CS / EN** — Vysoká mísa nad kruhovou vodní plochou na konci rovné aleje, světlé sochy v zeleni po stranách / A raised bowl over a round pool at the end of a straight avenue, with pale statues among the trees on either side.
-- **CS** — Kterou varšavskou zahradu vidíš? Královské lázně · **Saská zahrada** · Zahrady Wilanówa · Krasińského zahrada.
-- **EN** — Which Warsaw garden is in the scene? Royal Łazienki Park · **Saxon Garden** · Wilanów Gardens · Krasiński Garden.
-- **Po odpovědi CS** — Na hlavní ose Saské zahrady stojí kamenná kašna s vyvýšenou mísou.
-- **After answering EN** — The stone fountain with its raised bowl stands on the main axis of the Saxon Garden.
-- **Stabilní** · [Zdroj](<https://go2warsaw.pl/en/warsaw-is-awash-with-greenery/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Warszawa-Ogr%C3%B3d_Saski_fontanna.jpg>).
+- **Místo CS / EN** — Pod vysokým sloupem na Hradním náměstí / Below the tall column on Castle Square.
+- **Scéna** — Bronzová postava s korunou, křížem a mečem vysoko na štíhlém hladkém dříku s korintskou hlavicí nad stupňovitým podstavcem, na stupních sedí lidé, za ní řada barevných domů. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Bronzová postava s křížem a mečem vysoko na štíhlém hladkém dříku nad stupni, za ní barevné domy / A bronze figure with a cross and a sword high on a slender smooth shaft above steps, with colourful houses behind.
+- **CS** — Který samostatný varšavský pomník nese vysoko nad náměstím bronzovou postavu s mečem a křížem? **Sloup Zikmunda III.** · Pomník Mikuláše Koperníka · Pomník knížete Poniatowského · Pomník Varšavského povstání.
+- **EN** — Which freestanding Warsaw monument raises a bronze figure with a sword and a cross high above the square? **Sigismund’s Column** · Nicolaus Copernicus Monument · Prince Poniatowski Monument · Warsaw Uprising Monument.
+- **Po odpovědi CS** — Pod vysokým sloupem na Hradním náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem.
+- **After answering EN** — Below the tall column on Castle Square, you can see a smooth tall column beneath a bronze figure with a cross and sword.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Sigismund%27s_Column>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kolumna_Zygmunta_III_Wazy,Warszawa.jpg>)
 
 ## WAW03 · Lehká
 
@@ -37,16 +37,16 @@
 - **After answering EN** — At the end of a city garden by the open plaza, you can see a remnant of a stone arcade with guards and a flame.
 - **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Tomb_of_the_Unknown_Soldier_(Warsaw)>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Grob_Nieznanego_Zołnierza_w_Warszawie_2010_(2).JPG>)
 
-## WAW04 · Lehká
+## WAW06 · Lehká
 
-- **Místo CS / EN** — Před Prezidentským palácem / Outside the Presidential Palace.
-- **Scéna** — Bronzová jezdecká socha před světlou vstupní fasádou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Bronzová jezdecká socha před světlou vstupní fasádou / A bronze mounted figure in front of the pale entrance façade.
-- **CS** — Která významná varšavská budova stojí za jezdeckou sochou knížete Poniatowského? **Prezidentský palác** · Královský hrad · Palác kultury a vědy · Palác ve Wilanówě.
-- **EN** — Which Warsaw landmark stands behind the equestrian statue of Prince Poniatowski? **Presidential Palace** · Royal Castle · Palace of Culture and Science · Wilanów Palace.
-- **Po odpovědi CS** — Před Prezidentským palácem je dobře vidět bronzová jezdecká socha před světlou vstupní fasádou.
-- **After answering EN** — Outside the Presidential Palace, you can see a bronze mounted figure in front of the pale entrance façade.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Presidential_Palace,_Warsaw>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Warszawa_Pałac_Prezydencki_2011.jpg>)
+- **Místo CS / EN** — Na Plac Zamkowy / On Castle Square.
+- **Scéna** — Šikmý pohled z dlážděného náměstí na dlouhé červené průčelí s oranžovou střechou a vikýři, nad vstupní branou hranolová hodinová věž se zelenou špicí, pomník na náměstí mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dlouhé červené průčelí v šikmém pohledu, nad vstupní branou hodinová věž se zelenou špicí / A long red façade seen at an angle, with a green-spired clock tower above the entrance gate.
+- **CS** — Kterou stavbu máš před sebou? Prezidentský palác · Palác ve Wilanówě · **Královský hrad** · Palác Krasińských.
+- **EN** — Which building is in front of you? Presidential Palace · Wilanów Palace · **Royal Castle** · Krasiński Palace.
+- **Po odpovědi CS** — Na Plac Zamkowy je dobře vidět dlouhé červené průčelí s hodinovou věží nad vstupem.
+- **After answering EN** — On Castle Square, you can see a long red façade with a clock tower above the entrance.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Royal_Castle,_Warsaw>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Royal_Castle_in_Warsaw,_Poland,_2022,_03.jpg>)
 
 ## WAW05 · Těžká
 
@@ -59,27 +59,27 @@
 - **After answering EN** — At the end of Krakowskie Przedmieście, St Anne’s bell tower stands at the entrance to Castle Square.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Krakowskie_Przedmie%C5%9Bcie>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Widok_na_krakowskie_przedmiescie_po_remoncie.jpg>)
 
-## WAW06 · Těžká
+## WAW04 · Těžká
 
-- **Místo CS / EN** — Na Plac Zamkowy / On Castle Square.
-- **Scéna** — Šikmý pohled z dlážděného náměstí na dlouhé červené průčelí s oranžovou střechou a vikýři, nad vstupní branou hranolová hodinová věž se zelenou špicí, pomník na náměstí mimo záběr. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dlouhé červené průčelí v šikmém pohledu, nad vstupní branou hodinová věž se zelenou špicí / A long red façade seen at an angle, with a green-spired clock tower above the entrance gate.
-- **CS** — Kterou stavbu máš před sebou? Prezidentský palác · Palác ve Wilanówě · **Královský hrad** · Palác Krasińských.
-- **EN** — Which building is in front of you? Presidential Palace · Wilanów Palace · **Royal Castle** · Krasiński Palace.
-- **Po odpovědi CS** — Na Plac Zamkowy je dobře vidět dlouhé červené průčelí s hodinovou věží nad vstupem.
-- **After answering EN** — On Castle Square, you can see a long red façade with a clock tower above the entrance.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Royal_Castle,_Warsaw>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Royal_Castle_in_Warsaw,_Poland,_2022,_03.jpg>)
+- **Místo CS / EN** — Před Prezidentským palácem / Outside the Presidential Palace.
+- **Scéna** — Bronzová jezdecká socha před světlou vstupní fasádou. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Bronzová jezdecká socha před světlou vstupní fasádou / A bronze mounted figure in front of the pale entrance façade.
+- **CS** — Která významná varšavská budova stojí za jezdeckou sochou knížete Poniatowského? **Prezidentský palác** · Královský hrad · Palác kultury a vědy · Palác ve Wilanówě.
+- **EN** — Which Warsaw landmark stands behind the equestrian statue of Prince Poniatowski? **Presidential Palace** · Royal Castle · Palace of Culture and Science · Wilanów Palace.
+- **Po odpovědi CS** — Před Prezidentským palácem je dobře vidět bronzová jezdecká socha před světlou vstupní fasádou.
+- **After answering EN** — Outside the Presidential Palace, you can see a bronze mounted figure in front of the pale entrance façade.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Presidential_Palace,_Warsaw>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Warszawa_Pałac_Prezydencki_2011.jpg>)
 
-## WAW07 · Těžká
+## WAW02 · Těžká
 
-- **Místo CS / EN** — Pod vysokým sloupem na Hradním náměstí / Below the tall column on Castle Square.
-- **Scéna** — Bronzová postava s korunou, křížem a mečem vysoko na štíhlém hladkém dříku s korintskou hlavicí nad stupňovitým podstavcem, na stupních sedí lidé, za ní řada barevných domů. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Bronzová postava s křížem a mečem vysoko na štíhlém hladkém dříku nad stupni, za ní barevné domy / A bronze figure with a cross and a sword high on a slender smooth shaft above steps, with colourful houses behind.
-- **CS** — Který samostatný varšavský pomník nese vysoko nad náměstím bronzovou postavu s mečem a křížem? **Sloup Zikmunda III.** · Pomník Mikuláše Koperníka · Pomník knížete Poniatowského · Pomník Varšavského povstání.
-- **EN** — Which freestanding Warsaw monument raises a bronze figure with a sword and a cross high above the square? **Sigismund’s Column** · Nicolaus Copernicus Monument · Prince Poniatowski Monument · Warsaw Uprising Monument.
-- **Po odpovědi CS** — Pod vysokým sloupem na Hradním náměstí je dobře vidět vysoký hladký sloup pod bronzovou postavou s křížem a mečem.
-- **After answering EN** — Below the tall column on Castle Square, you can see a smooth tall column beneath a bronze figure with a cross and sword.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Sigismund%27s_Column>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Kolumna_Zygmunta_III_Wazy,Warszawa.jpg>)
+- **Místo CS / EN** — Na hlavní ose městské zahrady / On the main axis of the city garden.
+- **Scéna** — Z pěší osy ukázat tvarem charakteristickou širokou vyvýšenou mísu kašny s kruhovou spodní nádrží, rovnou alej a světlé zahradní sochy po jejích stranách. Zůstat mimo osu památníku ze zastávky WAW03.
+- **Popis scény CS / EN** — Vysoká mísa nad kruhovou vodní plochou na konci rovné aleje, světlé sochy v zeleni po stranách / A raised bowl over a round pool at the end of a straight avenue, with pale statues among the trees on either side.
+- **CS** — Kterou varšavskou zahradu vidíš? Královské lázně · **Saská zahrada** · Zahrady Wilanówa · Krasińského zahrada.
+- **EN** — Which Warsaw garden is in the scene? Royal Łazienki Park · **Saxon Garden** · Wilanów Gardens · Krasiński Garden.
+- **Po odpovědi CS** — Na hlavní ose Saské zahrady stojí kamenná kašna s vyvýšenou mísou.
+- **After answering EN** — The stone fountain with its raised bowl stands on the main axis of the Saxon Garden.
+- **Stabilní** · [Zdroj](<https://go2warsaw.pl/en/warsaw-is-awash-with-greenery/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Warszawa-Ogr%C3%B3d_Saski_fontanna.jpg>).
 
 ## WAW08 · Těžká
 

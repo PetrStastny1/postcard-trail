@@ -131,12 +131,134 @@
       "stability": "stable"
     },
     {
+      "id": "LIS05",
+      "place": {
+        "en": "On the waterfront by Cais das Colunas",
+        "cs": "Na nábřeží proti Cais das Colunas"
+      },
+      "difficulty": "easy",
+      "sceneAsset": "scenes/LIS05.webp",
+      "sceneAlt": {
+        "en": "A broad stretch of water, tidal steps and two columns",
+        "cs": "Široká vodní plocha, schody v přílivovém nábřeží a dva sloupy"
+      },
+      "question": {
+        "en": "Which river is in front of you?",
+        "cs": "Kterou řeku máš před sebou?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "en": "Douro",
+            "cs": "Douro"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "en": "Guadiana",
+            "cs": "Guadiana"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "en": "Mondego",
+            "cs": "Mondego"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "en": "Tagus",
+            "cs": "Tejo"
+          }
+        }
+      ],
+      "correctChoiceId": "d",
+      "feedback": {
+        "en": "On the waterfront by Cais das Colunas, you can see a broad stretch of water, tidal steps and two columns.",
+        "cs": "Na nábřeží proti Cais das Colunas je dobře vidět široká vodní plocha, schody v přílivovém nábřeží a dva sloupy."
+      },
+      "sourceUrls": [
+        "https://pt.wikipedia.org/wiki/Cais_das_Colunas",
+        "https://en.wikipedia.org/wiki/Tagus"
+      ],
+      "photoReferenceUrls": [
+        "https://commons.wikimedia.org/wiki/Category:Cais_das_Colunas"
+      ],
+      "verifiedOn": "2026-11-26",
+      "stability": "stable"
+    },
+    {
+      "id": "LIS08",
+      "place": {
+        "en": "On the waterfront at the western edge of the city",
+        "cs": "Na nábřeží na západním okraji města"
+      },
+      "difficulty": "easy",
+      "sceneAsset": "scenes/LIS08.webp",
+      "sceneAlt": {
+        "en": "A square stone tower with domed corner turrets and a low battlemented bastion standing in the water",
+        "cs": "Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě"
+      },
+      "question": {
+        "en": "Which Lisbon landmark is in front of you?",
+        "cs": "Kterou lisabonskou dominantu máš před sebou?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "label": {
+            "en": "Belém Tower",
+            "cs": "Belémská věž"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "en": "Jerónimos Monastery",
+            "cs": "Klášter Jeronymitů"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "en": "Vasco da Gama Tower",
+            "cs": "Věž Vasco da Gama"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "en": "Bugio Fort",
+            "cs": "Pevnost Bugio"
+          }
+        }
+      ],
+      "correctChoiceId": "a",
+      "feedback": {
+        "en": "Belém Tower stands at the river’s edge, with its battlemented bastion reaching out into the water.",
+        "cs": "Belémská věž stojí na břehu řeky a její bašta s cimbuřím vybíhá přímo do vody."
+      },
+      "sourceUrls": [
+        "https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem",
+        "https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower"
+      ],
+      "photoReferenceUrls": [
+        "https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg"
+      ],
+      "verifiedOn": "2026-11-26",
+      "stability": "stable"
+    },
+    {
       "id": "LIS03",
       "place": {
         "en": "In the street outside the cathedral",
         "cs": "V ulici před katedrálou"
       },
-      "difficulty": "easy",
+      "difficulty": "hard",
       "sceneAsset": "scenes/LIS03.webp",
       "sceneAlt": {
         "en": "A short yellow tram rounding a narrow bend in front of twin towers and a rose window",
@@ -191,127 +313,6 @@
       "verifiedOn": "2026-11-26",
       "stability": "changeable",
       "changeableFact": "trasa linky"
-    },
-    {
-      "id": "LIS04",
-      "place": {
-        "en": "On Rua dos Bacalhoeiros below the Sé",
-        "cs": "V Rua dos Bacalhoeiros pod Sé"
-      },
-      "difficulty": "easy",
-      "sceneAsset": "scenes/LIS04.webp",
-      "sceneAlt": {
-        "en": "A stone frontage studded with small raised pyramids and punctuated by windows of different sizes",
-        "cs": "Kamenné průčelí pokryté stovkami malých vystupujících jehlanů, mezi nimi několik nestejných oken"
-      },
-      "question": {
-        "en": "Which Lisbon landmark is in view?",
-        "cs": "Kterou lisabonskou stavbu vidíš?"
-      },
-      "choices": [
-        {
-          "id": "a",
-          "label": {
-            "en": "Casa dos Bicos",
-            "cs": "Casa dos Bicos"
-          }
-        },
-        {
-          "id": "b",
-          "label": {
-            "en": "Ajuda Palace",
-            "cs": "Palác Ajuda"
-          }
-        },
-        {
-          "id": "c",
-          "label": {
-            "en": "Belém Tower",
-            "cs": "Belémská věž"
-          }
-        },
-        {
-          "id": "d",
-          "label": {
-            "en": "Jerónimos Monastery",
-            "cs": "Klášter Jeronymitů"
-          }
-        }
-      ],
-      "correctChoiceId": "a",
-      "feedback": {
-        "en": "Below the cathedral stands Casa dos Bicos, with stone points across its façade.",
-        "cs": "V ulici pod katedrálou stojí Casa dos Bicos s kamennými hroty po celém průčelí."
-      },
-      "sourceUrls": [
-        "https://www.visitlisboa.com/en/places/museum-of-lisbon-archaeology-section"
-      ],
-      "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Casa_dos_Bicos,_Lisbon,_Portugal_julesvernex2.jpg"
-      ],
-      "verifiedOn": "2026-11-26",
-      "stability": "stable"
-    },
-    {
-      "id": "LIS05",
-      "place": {
-        "en": "On the waterfront by Cais das Colunas",
-        "cs": "Na nábřeží proti Cais das Colunas"
-      },
-      "difficulty": "hard",
-      "sceneAsset": "scenes/LIS05.webp",
-      "sceneAlt": {
-        "en": "A broad stretch of water, tidal steps and two columns",
-        "cs": "Široká vodní plocha, schody v přílivovém nábřeží a dva sloupy"
-      },
-      "question": {
-        "en": "Which river is in front of you?",
-        "cs": "Kterou řeku máš před sebou?"
-      },
-      "choices": [
-        {
-          "id": "a",
-          "label": {
-            "en": "Douro",
-            "cs": "Douro"
-          }
-        },
-        {
-          "id": "b",
-          "label": {
-            "en": "Guadiana",
-            "cs": "Guadiana"
-          }
-        },
-        {
-          "id": "c",
-          "label": {
-            "en": "Mondego",
-            "cs": "Mondego"
-          }
-        },
-        {
-          "id": "d",
-          "label": {
-            "en": "Tagus",
-            "cs": "Tejo"
-          }
-        }
-      ],
-      "correctChoiceId": "d",
-      "feedback": {
-        "en": "On the waterfront by Cais das Colunas, you can see a broad stretch of water, tidal steps and two columns.",
-        "cs": "Na nábřeží proti Cais das Colunas je dobře vidět široká vodní plocha, schody v přílivovém nábřeží a dva sloupy."
-      },
-      "sourceUrls": [
-        "https://pt.wikipedia.org/wiki/Cais_das_Colunas",
-        "https://en.wikipedia.org/wiki/Tagus"
-      ],
-      "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/Category:Cais_das_Colunas"
-      ],
-      "verifiedOn": "2026-11-26",
-      "stability": "stable"
     },
     {
       "id": "LIS06",
@@ -435,62 +436,61 @@
       "stability": "stable"
     },
     {
-      "id": "LIS08",
+      "id": "LIS04",
       "place": {
-        "en": "On the waterfront at the western edge of the city",
-        "cs": "Na nábřeží na západním okraji města"
+        "en": "On Rua dos Bacalhoeiros below the Sé",
+        "cs": "V Rua dos Bacalhoeiros pod Sé"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/LIS08.webp",
+      "sceneAsset": "scenes/LIS04.webp",
       "sceneAlt": {
-        "en": "A square stone tower with domed corner turrets and a low battlemented bastion standing in the water",
-        "cs": "Čtyřhranná kamenná věž s kopulovitými věžičkami na rozích a nízká bašta s cimbuřím přímo ve vodě"
+        "en": "A stone frontage studded with small raised pyramids and punctuated by windows of different sizes",
+        "cs": "Kamenné průčelí pokryté stovkami malých vystupujících jehlanů, mezi nimi několik nestejných oken"
       },
       "question": {
-        "en": "Which Lisbon landmark is in front of you?",
-        "cs": "Kterou lisabonskou dominantu máš před sebou?"
+        "en": "Which Lisbon landmark is in view?",
+        "cs": "Kterou lisabonskou stavbu vidíš?"
       },
       "choices": [
         {
           "id": "a",
+          "label": {
+            "en": "Casa dos Bicos",
+            "cs": "Casa dos Bicos"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "en": "Ajuda Palace",
+            "cs": "Palác Ajuda"
+          }
+        },
+        {
+          "id": "c",
           "label": {
             "en": "Belém Tower",
             "cs": "Belémská věž"
           }
         },
         {
-          "id": "b",
+          "id": "d",
           "label": {
             "en": "Jerónimos Monastery",
             "cs": "Klášter Jeronymitů"
-          }
-        },
-        {
-          "id": "c",
-          "label": {
-            "en": "Vasco da Gama Tower",
-            "cs": "Věž Vasco da Gama"
-          }
-        },
-        {
-          "id": "d",
-          "label": {
-            "en": "Bugio Fort",
-            "cs": "Pevnost Bugio"
           }
         }
       ],
       "correctChoiceId": "a",
       "feedback": {
-        "en": "Belém Tower stands at the river’s edge, with its battlemented bastion reaching out into the water.",
-        "cs": "Belémská věž stojí na břehu řeky a její bašta s cimbuřím vybíhá přímo do vody."
+        "en": "Below the cathedral stands Casa dos Bicos, with stone points across its façade.",
+        "cs": "V ulici pod katedrálou stojí Casa dos Bicos s kamennými hroty po celém průčelí."
       },
       "sourceUrls": [
-        "https://www.museusemonumentos.pt/pt/museus-e-monumentos/torre-de-belem",
-        "https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower"
+        "https://www.visitlisboa.com/en/places/museum-of-lisbon-archaeology-section"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Torre_Bel%C3%A9m_April_2009-4a.jpg"
+        "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_Casa_dos_Bicos,_Lisbon,_Portugal_julesvernex2.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

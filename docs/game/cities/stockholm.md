@@ -2,18 +2,18 @@
 
 **Trasa** — Norrmalm → most Norrbro → Královský palác → Skeppsbron → Gamla stan → Riddarholmen → Slussen → Södermalm.
 **Pohlednice** — scéna STO10.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: STO09. Otázky STO03 a STO10 upraveny a ověřeny 29. 11. 2026, ilustrace všech deseti zastávek porovnány s texty 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md. Po redakční kontrole upraveno a ověřeno 1. 12. 2026: STO09. Otázky STO03 a STO10 upraveny a ověřeny 29. 11. 2026, ilustrace všech deseti zastávek porovnány s texty 29. 11. 2026. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (STO01 → Těžká, STO08 → Lehká); texty otázek beze změny.
 
-## STO01 · Lehká
+## STO08 · Lehká
 
-- **Místo CS / EN** — Na okraji sníženého náměstí u širokých schodů / At the edge of the sunken square by the broad steps.
-- **Scéna** — Z dolní pěší úrovně ukázat černobílou trojúhelníkovou dlažbu, široké stoupající schody a podlaží proskleného Kulturhusetu na jejich levé straně. Názvy na fasádě a výlohách mimo čitelný výřez.
-- **Popis scény CS / EN** — Černobílé trojúhelníky na sníženém náměstí s širokými schody a prosklenými patry po straně / Black-and-white triangles across a sunken square, with broad steps and glass-fronted floors beside them.
-- **CS** — Které stockholmské náměstí vidíš? Stortorget · Nytorget · Gustav Adolfs torg · **Sergels torg**.
-- **EN** — Which Stockholm square is in view? Stortorget · Nytorget · Gustav Adolfs torg · **Sergels torg**.
-- **Po odpovědi CS** — Na Sergels torg leží černobílá pěší plocha před širokými schody k úrovni ulice.
-- **After answering EN** — At Sergels torg, the black-and-white paving extends to the broad steps up to street level.
-- **Stabilní** · [Zdroj](<https://www.visitstockholm.com/see-do/attractions/find-the-highlights-of-sergelstaden/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Sergels_torg_-_20250830_-_02.jpg>).
+- **Místo CS / EN** — Z Evert Taubes terrass na Riddarholmenu / From Evert Taubes terrass on Riddarholmen.
+- **Scéna** — Obloukovým průchodem mezi domy a přes kamennou balustrádu terasy pohled přes vodu na protější břeh: dlouhá cihlová stavba se zelenou střechou a arkádami u vody, na jejím pravém konci vysoká hranatá cihlová věž se třemi zlatými korunami na vrcholu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Pohled obloukovým průchodem přes vodu na dlouhou cihlovou stavbu na protějším břehu a vysokou věž se třemi zlatými korunami na vrcholu / Through an archway and across the water, a long brick building on the far bank and a tall tower topped with three gold crowns.
+- **CS** — Kterou stavbu máš před sebou? Stockholmský palác · **Stockholmská radnice** · Švédský parlament · Nordické muzeum.
+- **EN** — Which building is in front of you? Stockholm Palace · **Stockholm City Hall** · Swedish Parliament House · Nordic Museum.
+- **Po odpovědi CS** — Z Evert Taubes terrass na Riddarholmenu je dobře vidět cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu.
+- **After answering EN** — From Evert Taubes terrass on Riddarholmen, you can see a brick hall on the far bank with three crowns topping its tower.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Stockholm_City_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Stockholms_stadshus_February_2026_02.jpg>)
 
 ## STO02 · Lehká
 
@@ -83,16 +83,16 @@
 - **After answering EN** — From Västerlånggatan, Tyska Brinken climbs towards the church at the top.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Tyska_Brinken>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Tyska_Brinken_februari_2007.jpg>)
 
-## STO08 · Těžká
+## STO01 · Těžká
 
-- **Místo CS / EN** — Z Evert Taubes terrass na Riddarholmenu / From Evert Taubes terrass on Riddarholmen.
-- **Scéna** — Obloukovým průchodem mezi domy a přes kamennou balustrádu terasy pohled přes vodu na protější břeh: dlouhá cihlová stavba se zelenou střechou a arkádami u vody, na jejím pravém konci vysoká hranatá cihlová věž se třemi zlatými korunami na vrcholu. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Pohled obloukovým průchodem přes vodu na dlouhou cihlovou stavbu na protějším břehu a vysokou věž se třemi zlatými korunami na vrcholu / Through an archway and across the water, a long brick building on the far bank and a tall tower topped with three gold crowns.
-- **CS** — Kterou stavbu máš před sebou? Stockholmský palác · **Stockholmská radnice** · Švédský parlament · Nordické muzeum.
-- **EN** — Which building is in front of you? Stockholm Palace · **Stockholm City Hall** · Swedish Parliament House · Nordic Museum.
-- **Po odpovědi CS** — Z Evert Taubes terrass na Riddarholmenu je dobře vidět cihlová radnice přímo u vody a tři koruny na vrcholu věže na protějším břehu.
-- **After answering EN** — From Evert Taubes terrass on Riddarholmen, you can see a brick hall on the far bank with three crowns topping its tower.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Stockholm_City_Hall>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Stockholms_stadshus_February_2026_02.jpg>)
+- **Místo CS / EN** — Na okraji sníženého náměstí u širokých schodů / At the edge of the sunken square by the broad steps.
+- **Scéna** — Z dolní pěší úrovně ukázat černobílou trojúhelníkovou dlažbu, široké stoupající schody a podlaží proskleného Kulturhusetu na jejich levé straně. Názvy na fasádě a výlohách mimo čitelný výřez.
+- **Popis scény CS / EN** — Černobílé trojúhelníky na sníženém náměstí s širokými schody a prosklenými patry po straně / Black-and-white triangles across a sunken square, with broad steps and glass-fronted floors beside them.
+- **CS** — Které stockholmské náměstí vidíš? Stortorget · Nytorget · Gustav Adolfs torg · **Sergels torg**.
+- **EN** — Which Stockholm square is in view? Stortorget · Nytorget · Gustav Adolfs torg · **Sergels torg**.
+- **Po odpovědi CS** — Na Sergels torg leží černobílá pěší plocha před širokými schody k úrovni ulice.
+- **After answering EN** — At Sergels torg, the black-and-white paving extends to the broad steps up to street level.
+- **Stabilní** · [Zdroj](<https://www.visitstockholm.com/see-do/attractions/find-the-highlights-of-sergelstaden/>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Sergels_torg_-_20250830_-_02.jpg>).
 
 ## STO09 · Expert
 

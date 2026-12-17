@@ -2,18 +2,18 @@
 
 **Trasa** — Lávka Akrobaten a Barcode → galerie MUNCH → opera a nábřeží Bjørvika → Akershus → radnice → Aker Brygge → Tjuvholmen.
 **Pohlednice** — scéna OSL03.
-**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby OSL07 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání.
+**Ověřeno** — 26. 11. 2026. Texty upraveny 30. 11. 2026 pro hru podle obtížnosti podle NAVRH-MIX-OTAZKY.md, nové chybné volby OSL07 ověřeny týž den. Záběr v návrhu se při výrobě srovná s označenou fotografií podle §9 zadání. Tučně je správná volba. Zobrazené pořadí určuje §3 zadání. Úrovně přeřazeny 17. 12. 2026, aby Lehká obsahovala jen světoznámé dominanty (OSL01 → Těžká, OSL07 → Lehká); texty otázek beze změny.
 
-## OSL01 · Lehká
+## OSL07 · Lehká
 
-- **Místo CS / EN** — Z lávky nad východními kolejemi Oslo S / From the footbridge above the tracks east of Oslo Central.
-- **Scéna** — Pohled z lávky Akrobaten: v pozadí dlouhá řada štíhlých, různě vysokých pravoúhlých budov s pravidelnými mezerami, v popředí železniční kolejiště. Držet přirozený šikmý úhel z referenčního záběru.
-- **Popis scény CS / EN** — Podél kolejí stojí řada štíhlých výškových domů oddělených úzkými mezerami / A row of tall narrow buildings with slim gaps between them stands beside the railway tracks.
-- **CS** — Kterou skupinu budov v Oslu vidíš? Aker Brygge · Tjuvholmen · Sørenga · **Barcode**.
-- **EN** — Which group of Oslo buildings can you see? Aker Brygge · Tjuvholmen · Sørenga · **Barcode**.
-- **Po odpovědi CS** — Úzké domy rovnoběžné s kolejemi tvoří osloský Barcode.
-- **After answering EN** — The narrow buildings along the tracks make up Oslo’s Barcode skyline.
-- **Stabilní** · [Zdroj](<https://www.visitoslo.com/attraction/barcode>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Barcode_in_Oslo_seen_from_the_pedestrian_bridge_%22Akrobaten%22.jpg>).
+- **Místo CS / EN** — Před radnicí při pohledu z Rådhusplassen / Outside the city hall from Rådhusplassen.
+- **Scéna** — Dvě masivní tmavě cihlové věže za nábřežím. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
+- **Popis scény CS / EN** — Dvě masivní tmavě cihlové věže za nábřežím / Two massive dark-brick towers behind the harbourfront.
+- **CS** — Kterou stavbu máš před sebou? **Radnice v Oslu** · Norské národní muzeum · Norský parlament · Opera v Oslu.
+- **EN** — Which building is in front of you? **Oslo City Hall** · National Museum of Norway · Parliament of Norway · Oslo Opera House.
+- **Po odpovědi CS** — Před radnicí při pohledu z Rådhusplassen je dobře vidět dvě masivní tmavě cihlové věže za nábřežím.
+- **After answering EN** — Outside the city hall from Rådhusplassen, you can see two massive dark-brick towers behind the harbourfront.
+- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Oslo_City_Hall>), [Opera v Oslu](<https://en.wikipedia.org/wiki/Oslo_Opera_House>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lhôtel_de_ville_dOslo_(4854168964).jpg>)
 
 ## OSL02 · Lehká
 
@@ -71,16 +71,16 @@
 - **After answering EN** — Below the fortress ramparts is Vippetangen, a harbour point with ferry quays.
 - **Stabilní** · [Zdroj](<https://en.wikipedia.org/wiki/Vippetangen>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Vippetangen.jpg>)
 
-## OSL07 · Těžká
+## OSL01 · Těžká
 
-- **Místo CS / EN** — Před radnicí při pohledu z Rådhusplassen / Outside the city hall from Rådhusplassen.
-- **Scéna** — Dvě masivní tmavě cihlové věže za nábřežím. Hlavní stopu držet čitelnou v centrálních 80 % obrazu.
-- **Popis scény CS / EN** — Dvě masivní tmavě cihlové věže za nábřežím / Two massive dark-brick towers behind the harbourfront.
-- **CS** — Kterou stavbu máš před sebou? **Radnice v Oslu** · Norské národní muzeum · Norský parlament · Opera v Oslu.
-- **EN** — Which building is in front of you? **Oslo City Hall** · National Museum of Norway · Parliament of Norway · Oslo Opera House.
-- **Po odpovědi CS** — Před radnicí při pohledu z Rådhusplassen je dobře vidět dvě masivní tmavě cihlové věže za nábřežím.
-- **After answering EN** — Outside the city hall from Rådhusplassen, you can see two massive dark-brick towers behind the harbourfront.
-- **Stabilní** · [Popis místa nebo znaku](<https://en.wikipedia.org/wiki/Oslo_City_Hall>), [Opera v Oslu](<https://en.wikipedia.org/wiki/Oslo_Opera_House>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Lhôtel_de_ville_dOslo_(4854168964).jpg>)
+- **Místo CS / EN** — Z lávky nad východními kolejemi Oslo S / From the footbridge above the tracks east of Oslo Central.
+- **Scéna** — Pohled z lávky Akrobaten: v pozadí dlouhá řada štíhlých, různě vysokých pravoúhlých budov s pravidelnými mezerami, v popředí železniční kolejiště. Držet přirozený šikmý úhel z referenčního záběru.
+- **Popis scény CS / EN** — Podél kolejí stojí řada štíhlých výškových domů oddělených úzkými mezerami / A row of tall narrow buildings with slim gaps between them stands beside the railway tracks.
+- **CS** — Kterou skupinu budov v Oslu vidíš? Aker Brygge · Tjuvholmen · Sørenga · **Barcode**.
+- **EN** — Which group of Oslo buildings can you see? Aker Brygge · Tjuvholmen · Sørenga · **Barcode**.
+- **Po odpovědi CS** — Úzké domy rovnoběžné s kolejemi tvoří osloský Barcode.
+- **After answering EN** — The narrow buildings along the tracks make up Oslo’s Barcode skyline.
+- **Stabilní** · [Zdroj](<https://www.visitoslo.com/attraction/barcode>), [fotografický podklad](<https://commons.wikimedia.org/wiki/File:Barcode_in_Oslo_seen_from_the_pedestrian_bridge_%22Akrobaten%22.jpg>).
 
 ## OSL08 · Těžká
 

@@ -3,11 +3,12 @@ import { test } from 'node:test'
 import type { Difficulty } from '../../content/types.ts'
 import { dailyChallenge, mulberry32, startDailyGame } from './dailyChallenge.ts'
 import { startLevelGame, type LevelGameState } from './game.ts'
-import { dealLevelGame, levelRoundProgress } from './levelRounds.ts'
+import { dealLevelGame, firstGameOpenerIds, levelRoundProgress } from './levelRounds.ts'
 import { migrateRouteDailyResults, migrateRouteProgress, type DailyResults, type Progress } from './migration.ts'
 import { cityId, mixedCatalog, mixedStops, nextStart, playOutcomes } from './mixedCatalog.test.ts'
 import {
   applyGame,
+  firstGameOpener,
   firstPlayerProgress,
   isLevelUnlocked,
   levelStats,
@@ -218,4 +219,14 @@ test('stars follow the correct-answer bands at every boundary', () => {
     expected.map((_stars, correct) => starsFor(correct)),
     expected,
   )
+})
+
+test('first game opener: only for the very first Easy game and only until an opener question was seen', () => {
+  const catalog = mixedCatalog(20)
+  const fresh = firstPlayerProgress(catalog)
+  assert.deepEqual(firstGameOpener(fresh, 'easy'), firstGameOpenerIds)
+  assert.deepEqual(firstGameOpener(fresh, 'hard'), [])
+  assert.deepEqual(firstGameOpener({ ...fresh, playedQuestionIds: [firstGameOpenerIds[1]] }, 'easy'), [])
+  const finished: PlayerProgress = { ...fresh, games: { g1: {} as PlayerProgress['games'][string] } }
+  assert.deepEqual(firstGameOpener(finished, 'easy'), [])
 })

@@ -192,62 +192,61 @@
       "stability": "stable"
     },
     {
-      "id": "CPH04",
+      "id": "CPH06",
       "place": {
-        "en": "At the canal by Slotsholmen",
-        "cs": "U průplavu k Slotsholmenu"
+        "en": "On the quay lined with colourful houses",
+        "cs": "Na nábřeží pod barevnými domy"
       },
       "difficulty": "easy",
-      "sceneAsset": "scenes/CPH04.webp",
+      "sceneAsset": "scenes/CPH06.webp",
       "sceneAlt": {
-        "en": "Four dragon tails entwined at the tip of the roof",
-        "cs": "Čtyři propletené dračí ocasy na špičce střechy"
+        "en": "A row of narrow colourful houses beside historic boats on a long straight quay",
+        "cs": "Řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola"
       },
       "question": {
-        "en": "Which Copenhagen building is known in this historical view for its spire of four entwined dragon tails?",
-        "cs": "Která kodaňská budova je na dobovém pohledu poznat podle věže ze čtyř spletených dračích ocasů?"
+        "en": "Which Copenhagen canal can you see?",
+        "cs": "Který kodaňský kanál vidíš?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Old Stock Exchange, Børsen",
-            "cs": "Stará burza Børsen"
+            "en": "Christianshavns Kanal",
+            "cs": "Christianshavns Kanal"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "City Hall",
-            "cs": "Radnice"
+            "en": "Frederiksholms Kanal",
+            "cs": "Frederiksholms Kanal"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Christiansborg",
-            "cs": "Christiansborg"
+            "en": "Nyhavn",
+            "cs": "Nyhavn"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Round Tower",
-            "cs": "Kulatá věž"
+            "en": "Slotsholmskanalen",
+            "cs": "Slotsholmskanalen"
           }
         }
       ],
-      "correctChoiceId": "a",
+      "correctChoiceId": "c",
       "feedback": {
-        "en": "At the canal by Slotsholmen, you can see four dragon tails entwined at the tip of the roof.",
-        "cs": "U průplavu k Slotsholmenu je dobře vidět čtyři propletené dračí ocasy na špičce střechy."
+        "en": "On the quay lined with colourful houses, you can see a row of narrow colourful houses beside historic boats on a long straight quay.",
+        "cs": "Na nábřeží pod barevnými domy je dobře vidět řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola."
       },
       "sourceUrls": [
-        "https://www.visitcopenhagen.com/copenhagen/planning/the-old-stock-exchange-borsen-gdk412232",
-        "https://en.wikipedia.org/wiki/B%C3%B8rsen"
+        "https://en.wikipedia.org/wiki/Nyhavn"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:Børsen_on_18_June_2022_(top),_and_Børsen_on_16_April_2024_(bottom).jpg"
+        "https://commons.wikimedia.org/wiki/File:The_Nyhavn_Canal_3.jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"
@@ -313,61 +312,62 @@
       "stability": "stable"
     },
     {
-      "id": "CPH06",
+      "id": "CPH04",
       "place": {
-        "en": "On the quay lined with colourful houses",
-        "cs": "Na nábřeží pod barevnými domy"
+        "en": "At the canal by Slotsholmen",
+        "cs": "U průplavu k Slotsholmenu"
       },
       "difficulty": "hard",
-      "sceneAsset": "scenes/CPH06.webp",
+      "sceneAsset": "scenes/CPH04.webp",
       "sceneAlt": {
-        "en": "A row of narrow colourful houses beside historic boats on a long straight quay",
-        "cs": "Řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola"
+        "en": "Four dragon tails entwined at the tip of the roof",
+        "cs": "Čtyři propletené dračí ocasy na špičce střechy"
       },
       "question": {
-        "en": "Which Copenhagen canal can you see?",
-        "cs": "Který kodaňský kanál vidíš?"
+        "en": "Which Copenhagen building is known in this historical view for its spire of four entwined dragon tails?",
+        "cs": "Která kodaňská budova je na dobovém pohledu poznat podle věže ze čtyř spletených dračích ocasů?"
       },
       "choices": [
         {
           "id": "a",
           "label": {
-            "en": "Christianshavns Kanal",
-            "cs": "Christianshavns Kanal"
+            "en": "Old Stock Exchange, Børsen",
+            "cs": "Stará burza Børsen"
           }
         },
         {
           "id": "b",
           "label": {
-            "en": "Frederiksholms Kanal",
-            "cs": "Frederiksholms Kanal"
+            "en": "City Hall",
+            "cs": "Radnice"
           }
         },
         {
           "id": "c",
           "label": {
-            "en": "Nyhavn",
-            "cs": "Nyhavn"
+            "en": "Christiansborg",
+            "cs": "Christiansborg"
           }
         },
         {
           "id": "d",
           "label": {
-            "en": "Slotsholmskanalen",
-            "cs": "Slotsholmskanalen"
+            "en": "Round Tower",
+            "cs": "Kulatá věž"
           }
         }
       ],
-      "correctChoiceId": "c",
+      "correctChoiceId": "a",
       "feedback": {
-        "en": "On the quay lined with colourful houses, you can see a row of narrow colourful houses beside historic boats on a long straight quay.",
-        "cs": "Na nábřeží pod barevnými domy je dobře vidět řada barevných úzkých domů vedle historických lodí u dlouhé rovné hrany mola."
+        "en": "At the canal by Slotsholmen, you can see four dragon tails entwined at the tip of the roof.",
+        "cs": "U průplavu k Slotsholmenu je dobře vidět čtyři propletené dračí ocasy na špičce střechy."
       },
       "sourceUrls": [
-        "https://en.wikipedia.org/wiki/Nyhavn"
+        "https://www.visitcopenhagen.com/copenhagen/planning/the-old-stock-exchange-borsen-gdk412232",
+        "https://en.wikipedia.org/wiki/B%C3%B8rsen"
       ],
       "photoReferenceUrls": [
-        "https://commons.wikimedia.org/wiki/File:The_Nyhavn_Canal_3.jpg"
+        "https://commons.wikimedia.org/wiki/File:Børsen_on_18_June_2022_(top),_and_Børsen_on_16_April_2024_(bottom).jpg"
       ],
       "verifiedOn": "2026-11-26",
       "stability": "stable"

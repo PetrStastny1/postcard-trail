@@ -1,5 +1,6 @@
 import type { Locale, Stop } from '../../content/types.ts'
 import { t, type MessageKey } from '../../i18n/index.ts'
+import { countUp } from '../../ui/countUp.ts'
 import { element } from '../../ui/element.ts'
 import { landPaths, type MapPoint } from '../../ui/europeMap.ts'
 import type { Appearance } from '../logic/appearances.ts'
@@ -148,14 +149,12 @@ const lastSeconds = 5000
 /** The pictures of the approved premium screen (docs/design/approved-premium/), served from public/premium/. */
 const premiumArt = (name: string) => `${import.meta.env.BASE_URL}premium/${name}.webp`
 
-/** A landmark on each enamel choice by its position, never by its name, so it tells nothing about the answer. */
-const choiceIcons = ['castle', 'wheel', 'domes', 'towers'] as const
-
-/** A counter of the bar: an icon, the spoken name and the number. */
+/** A counter of the bar: an icon, the spoken name and the number; the name is also its tooltip. */
 function hudStat(kind: 'postcards' | 'coins' | 'stamps') {
   const label = element('span', { class: 'visually-hidden' })
   const value = element('span', { class: 'hud-value' })
   const icon = kind === 'coins' ? playIcon('coin', 'hud-icon') : element('span', { class: 'hud-icon', 'aria-hidden': 'true' })
+  icon.setAttribute('aria-hidden', 'true')
   return { node: element('p', { class: 'hud-stat', 'data-stat': kind }, icon, label, value), label, value }
 }
 
@@ -305,8 +304,11 @@ export function createPlayScreen(
   let caption: HTMLElement | null = null
   let backdropSource = ''
   let lastView: PlayView | undefined
-  /** The coins of a right answer are on their way: the counter keeps the number before them until they land. */
+  /** The coins of a right answer are on their way: the counter of the bar keeps the number before them until they land. */
   let coinsInFlight = false
+  /** The balance the bar shows now; it runs up to the new one when the coins of a right answer land. */
+  let hudCoinsShown: number | null = null
+  let stopHudCount: (() => void) | null = null
   /** The round whose result shows the marker on the next stop; it gets there with its hop. */
   let markerAheadRound = -1
   /** What the route circles show now; drawn again only when it changes. */
@@ -375,6 +377,8 @@ export function createPlayScreen(
     const stopNumber = run.stopIndex + 1
     celebration.clear()
     coinsInFlight = false
+    stopHudCount?.()
+    stopHudCount = null
     coinsWord.textContent = t('play.gameCoins')
     leave.setAttribute('aria-label', t('play.leave'))
     pause.setAttribute('aria-label', t('play.pause'))
@@ -408,7 +412,6 @@ export function createPlayScreen(
         'button',
         { class: 'play-button choice', type: 'button', 'data-focus-id': `choice-${index + 1}` },
         element('span', { class: 'choice-key', 'aria-hidden': 'true' }, String(index + 1)),
-        element('span', { class: 'choice-icon', 'aria-hidden': 'true', 'data-icon': choiceIcons[index] }),
         element('span', { class: 'choice-label' }, choice.label[locale]),
         mark,
       )
@@ -594,6 +597,8 @@ export function createPlayScreen(
     stake.dataset.done = String(view.stake.progress?.earned ?? false)
     stakeStamp.replaceChildren(playIcon('award'))
     drawSticker(view, state)
+    const outcome = state === 'result' ? run.results[run.stopIndex].outcome : undefined
+    if (celebrate && outcome === 'correct') coinsInFlight = true
     drawHud(view)
     if (state !== 'result') delete root.dataset.verdict
     drawTrail(view, state)
@@ -612,8 +617,6 @@ export function createPlayScreen(
 
     streak.hidden = run.streak < 2
     streakCount.textContent = String(run.streak)
-    const outcome = state === 'result' ? run.results[run.stopIndex].outcome : undefined
-    if (celebrate && outcome === 'correct') coinsInFlight = true
     drawCoins(view, state)
     markChoices(view, state)
 
@@ -645,17 +648,41 @@ export function createPlayScreen(
   function drawHud({ hud: totals }: PlayView): void {
     for (const kind of ['postcards', 'coins', 'stamps'] as const) {
       hudStats[kind].label.textContent = `${t(`play.hud.${kind}`)} `
-      hudStats[kind].value.textContent = String(totals[kind])
+      hudStats[kind].node.title = t(`play.hud.${kind}Title`, { count: totals[kind] })
+      if (kind !== 'coins') hudStats[kind].value.textContent = String(totals[kind])
     }
+    // The coins of a right answer count from the moment they land; until then, and while they run up, the bar keeps
+    // its own number. Any other change (a paid help, a new question) shows at once.
+    if (!coinsInFlight && stopHudCount === null) showHudCoins(totals.coins)
     series.setAttribute('aria-label', t('play.seriesSpoken', { days: totals.rewardDays, total: dailyRewardSeries.length }))
     for (const [index, day] of [...seriesDays.children].entries()) day.classList.toggle('is-claimed', index < totals.rewardDays)
+  }
+
+  function showHudCoins(coins: number): void {
+    hudCoinsShown = coins
+    hudStats.coins.value.textContent = String(coins)
+  }
+
+  /** The bar's balance runs up to the one with the answer's coins, from the number it shows. */
+  function countHudCoins(): void {
+    const to = lastView?.hud.coins
+    if (to === undefined) return
+    const from = hudCoinsShown ?? to
+    stopHudCount?.()
+    stopHudCount = null
+    if (from === to) return showHudCoins(to)
+    const stop = countUp([from], [to], { durationMs: durationOf(root, '--duration-coins-count') }, ([value]) => {
+      showHudCoins(value)
+      if (value === to && stopHudCount === stop) stopHudCount = null
+    })
+    stopHudCount = stop
   }
 
   /** The chip shows from the result on; it gives way where the scene is too narrow for it beside the streak. */
   function drawCoins(view: PlayView, state: PlayState): void {
     const coins = view.game.correct * coinsPerCorrectAnswer
     coinsSpoken.textContent = ` ${coins}`
-    coinsShown.textContent = String(coinsInFlight ? coins - coinsPerCorrectAnswer : coins)
+    coinsShown.textContent = String(coins)
     gameCoins.hidden = state !== 'result'
     if (!gameCoins.hidden && !streak.hidden && overlaps(gameCoins.getBoundingClientRect(), streak.getBoundingClientRect())) gameCoins.hidden = true
   }
@@ -669,10 +696,13 @@ export function createPlayScreen(
       celebration.cheer(frame, rightTile, t('play.verdict.correct'))
       const landed = () => {
         coinsInFlight = false
-        if (lastView?.game.round === round) drawCoins(lastView, 'result')
+        if (lastView?.game.round === round) countHudCoins()
       }
-      if (gameCoins.hidden) landed()
-      else celebration.flyCoins(rightTile, gameCoins, coinsPerCorrectAnswer, landed)
+      // The coins fly into the balance of the bar; where a low frame hides the bar, into the chip on the scene.
+      const hudCoins = hudStats.coins.node
+      const target = hudCoins.getClientRects().length > 0 ? hudCoins : gameCoins.hidden ? null : gameCoins
+      if (target === null) landed()
+      else celebration.flyCoins(rightTile, target, coinsPerCorrectAnswer, landed)
     }
     if (outcome === 'wrong' || outcome === 'timeout') celebration.miss()
     const missed = outcome === 'wrong' || outcome === 'timeout'

@@ -17,6 +17,7 @@ import {
   type PlayerProgress,
 } from '../logic/playerProgress.ts'
 import {
+  answerCoins,
   claimDailyReward,
   claimedRewardDays,
   coinBreakdown,
@@ -288,7 +289,10 @@ export class PlayerSave {
     return 'written'
   }
 
-  /** Counts the results the player saw (the rest stays in its round) and removes the game; paid helps stay paid. */
+  /**
+   * Counts the results the player saw (the rest stays in its round) and removes the game; paid helps stay paid and the
+   * coins of its right answers, which the bar showed the moment they were earned, stay earned.
+   */
   discardGame(game: GameState): GameWriteResult {
     if (!this.#owns(game.gameId)) return 'notOwner'
     this.#record(game)
@@ -366,13 +370,19 @@ export class PlayerSave {
   }
 
   /**
-   * A game that ends without completion (discarded, replaced) keeps its payments: they move to the wallet. Until they
+   * A game that ends without completion (discarded, replaced) keeps its payments and the coins of its right answers:
+   * they move to the wallet. Until they
    * are stored there the stored game holds them, so when the wallet write fails the game stays in the store and this
    * session goes on without it (as `#complete` does); otherwise a reload would refund the payments.
    */
   #settleHelpSpending(game: GameState): void {
-    if (game.coinsSpent === 0) return
-    this.#mergeWallet({ ...emptyWallet, helpSpent: { [game.gameId]: game.coinsSpent } })
+    const answered = game.correct > 0 && this.#loadWallet().earned[game.gameId] === undefined
+    if (game.coinsSpent === 0 && !answered) return
+    this.#mergeWallet({
+      ...emptyWallet,
+      earned: answered ? { [game.gameId]: answerCoins(game.correct) } : {},
+      helpSpent: game.coinsSpent > 0 ? { [game.gameId]: game.coinsSpent } : {},
+    })
     if (this.#sections.failed(playerSaveKeys.wallet)) this.#sections.detach(playerSaveKeys.activeGame)
   }
 
@@ -386,7 +396,7 @@ export class PlayerSave {
 
   #balance(wallet: Wallet): number {
     const active = this.#activeGame()?.game
-    return walletBalance(wallet, active === undefined ? null : { gameId: active.gameId, coinsSpent: active.coinsSpent })
+    return walletBalance(wallet, active === undefined ? null : { gameId: active.gameId, coinsSpent: active.coinsSpent, correct: active.correct })
   }
 
   #firstPlayed(): string | null {
