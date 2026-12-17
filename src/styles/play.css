@@ -1789,13 +1789,18 @@
   vector-effect: non-scaling-stroke;
 }
 
+/*
+ * The mask that uncovers the line behind the plane. Its dashes count in the path's own length (pathLength="1"), so it
+ * keeps the map's scale: with a non-scaling stroke the browser counts them in screen pixels instead, and on a map drawn
+ * larger than its units the one dash ended part way and left a long gap in the line. Its width is in screen pixels
+ * through --unit.
+ */
 .flight-trace {
   fill: none;
   stroke: #fff;
-  stroke-width: 8;
+  stroke-width: calc(16 * var(--unit));
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  vector-effect: non-scaling-stroke;
 }
 
 .flight.is-still .flight-trace {
