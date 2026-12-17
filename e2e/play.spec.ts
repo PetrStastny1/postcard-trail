@@ -425,6 +425,30 @@ test('learning the game: the 50:50 hint on stop 2, the streak from 2 and the mar
   await expect(page.locator('.streak')).toBeHidden()
 })
 
+// Kuba, 17. 12. 2026: with every second of the countdown the marker moved on to the next circle. Each tick drew the
+// route anew, and the new circles played the marker's step of the third question again.
+test('the ticks of the countdown leave the route as it is: the marker steps once on stop 3 and then stands', async ({ page }) => {
+  await startParis(page, { pausedClock: true })
+  for (const stop of seededStops.slice(0, 2)) {
+    await correctChoice(page, stop).click()
+    await page.locator('.next').click()
+    await expectState(page, 'question')
+  }
+  const current = page.locator('.trail .current')
+  await expect(current).toHaveCSS('animation-name', 'trail-advance')
+  await current.evaluate((node) => node.setAttribute('data-drawn', 'first'))
+  const steps = () => page.evaluate(() => document.querySelector('.trail')?.getAnimations({ subtree: true }).filter((animation) => (animation as CSSAnimation).animationName === 'trail-advance').length)
+  await expect.poll(steps).toBe(0)
+  await expect(timer(page)).toHaveText('25 s')
+  for (const shown of ['24 s', '23 s', '22 s']) {
+    await page.clock.runFor(1_000)
+    await expect(timer(page)).toHaveText(shown)
+    expect(await steps()).toBe(0)
+  }
+  await expect(page.locator('.trail .current[data-drawn="first"]')).toHaveCount(1)
+  await expect(page.locator('.trail li').nth(2)).toHaveClass(/current/)
+})
+
 test('an answer within the 1 500 ms of the 50:50 hint takes the hint away, also from the next stop', async ({ page }) => {
   await startParis(page, { pausedClock: true })
   await correctChoice(page, seededStops[0]).click()

@@ -309,6 +309,8 @@ export function createPlayScreen(
   let coinsInFlight = false
   /** The round whose result shows the marker on the next stop; it gets there with its hop. */
   let markerAheadRound = -1
+  /** What the route circles show now; drawn again only when it changes. */
+  let drawnTrailKey = ''
 
   const lowFrameQuery = matchMedia(lowFrame)
   /**
@@ -432,6 +434,11 @@ export function createPlayScreen(
     const wrong = run.results.filter((entry) => entry.outcome === 'wrong' || entry.outcome === 'timeout').length
     const skipped = run.results.filter((entry) => entry.outcome === 'skipped').length
     trail.setAttribute('aria-label', skipped > 0 ? t('play.trailSkipped', { correct: run.correct, wrong, skipped }) : t('play.trail', { correct: run.correct, wrong }))
+    // The screen is drawn again on every second of the countdown; the circles are made anew only when the route changes,
+    // so the marker's step on the third question plays once and does not start over with each tick.
+    const trailKey = [run.round, run.stopIndex, aheadIndex, marker, ...run.stops.map((_stop, index) => (index < resolved ? run.results[index].outcome : ''))].join(':')
+    if (trailKey === drawnTrailKey) return
+    drawnTrailKey = trailKey
     trail.replaceChildren(
       ...run.stops.map((_stop, index) => {
         const outcome = index < resolved ? run.results[index].outcome : undefined

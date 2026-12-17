@@ -302,3 +302,95 @@ test('in Czech the flight names both cities in Czech, also after switching the l
   await page.locator('.next').click()
   await expect(page.locator('.flight .flight-name')).toHaveText(['Paříž', 'Londýn'])
 })
+
+/**
+ * The longest stretch of the flight line, in screen pixels, where its colour is missing, once the plane has arrived.
+ * The start is left out, where the city mark covers the line, and so is everything from the plane on.
+ */
+async function longestGapInFlightLine(page: Page): Promise<number> {
+  // Two frames, so the picture shows the animations where they were stopped.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+  const shot = (await page.screenshot({ animations: 'allow' })).toString('base64')
+  return page.evaluate(async (png) => {
+    const line = document.querySelector<SVGPathElement>('.flight-line') as SVGPathElement
+    const matrix = line.getScreenCTM() as DOMMatrix
+    const ends = [0, line.getTotalLength()].map((at) => new DOMPoint(line.getPointAtLength(at).x, line.getPointAtLength(at).y).matrixTransform(matrix))
+    const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob())
+    const canvas = new OffscreenCanvas(image.width, image.height)
+    const context = canvas.getContext('2d') as OffscreenCanvasRenderingContext2D
+    context.drawImage(image, 0, 0)
+    const scale = image.width / innerWidth
+    const [red, green, blue] = (getComputedStyle(line).stroke.match(/\d+/g) ?? []).map(Number)
+    const length = Math.hypot(ends[1].x - ends[0].x, ends[1].y - ends[0].y)
+    // Up to the plane, which covers the line around it; past it the line is not drawn yet.
+    const plane = (document.querySelector('.flight-dot circle') as SVGCircleElement).getBoundingClientRect()
+    const reached = Math.hypot(plane.x + plane.width / 2 - ends[0].x, plane.y + plane.height / 2 - ends[0].y)
+    let gap = 0
+    let longest = 0
+    for (let at = 12; at < Math.min(length, reached) - plane.width / 2 - 8; at += 0.5) {
+      const x = ends[0].x + ((ends[1].x - ends[0].x) * at) / length
+      const y = ends[0].y + ((ends[1].y - ends[0].y) * at) / length
+      // The darkest pixel across the stroke, so a thin antialiased line still counts.
+      let nearest = Infinity
+      for (let across = -1; across <= 1; across += 1) {
+        const [r, g, b] = context.getImageData(Math.round((x + across) * scale), Math.round(y * scale), 1, 1).data
+        nearest = Math.min(nearest, Math.hypot(r - red, g - green, b - blue))
+      }
+      gap = nearest < 90 ? 0 : gap + 0.5
+      longest = Math.max(longest, gap)
+    }
+    return longest
+  }, shot)
+}
+
+/** Plays the game to the flight from London to Rome, the longer second one, and stops its animations at `atMs`. */
+async function flyLondonToRome(page: Page, atMs: number) {
+  await realFlightTimes(page)
+  await seedGame(page, levelGame())
+  await page.goto('/')
+  await continueGame(page)
+  await correctChoice(page, paris.stops[0]).click()
+  await page.locator('.next').click()
+  await page.locator('.flight').click()
+  await expect(page.locator('.flight')).toHaveCount(0)
+  await correctChoice(page, paris.stops[1]).click()
+  await page.locator('.next').click()
+  await expect(page.locator('.flight .flight-name')).toHaveText(['London', 'Rome'])
+  await page.evaluate((at) => {
+    for (const animation of document.querySelector('.flight')?.getAnimations({ subtree: true }) ?? []) {
+      animation.pause()
+      animation.currentTime = at
+    }
+  }, atMs)
+}
+
+// Kuba, 17. 12. 2026: the line behind the plane had big gaps. Its mask counted the dashes of its path length in screen
+// pixels, so on a map drawn larger than its units the line broke off part way.
+for (const { name, viewport, deviceScaleFactor } of [
+  { name: 'a phone', viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 },
+  { name: 'a computer', viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 },
+  { name: 'a large screen', viewport: { width: 2560, height: 1440 }, deviceScaleFactor: 1 },
+]) {
+  test.describe(`on ${name}`, () => {
+    test.use({ viewport, deviceScaleFactor })
+
+    test('the line behind the plane has only the small gaps of its dashes, during the flight and on arrival', async ({ page }) => {
+      await flyLondonToRome(page, 1000)
+      expect(await longestGapInFlightLine(page)).toBeLessThan(12)
+      await page.evaluate(() => {
+        for (const animation of document.querySelector('.flight')?.getAnimations({ subtree: true }) ?? []) animation.currentTime = 1300
+      })
+      expect(await longestGapInFlightLine(page)).toBeLessThan(12)
+    })
+  })
+}
+
+test.describe('with reduced motion on a large screen', () => {
+  test.use({ viewport: { width: 2560, height: 1440 }, deviceScaleFactor: 1, reducedMotion: 'reduce' })
+
+  test('the still flight shows the whole line with only the small gaps of its dashes', async ({ page }) => {
+    await flyLondonToRome(page, 0)
+    await expect(page.locator('.flight')).toHaveClass(/is-still/)
+    expect(await longestGapInFlightLine(page)).toBeLessThan(12)
+  })
+})
